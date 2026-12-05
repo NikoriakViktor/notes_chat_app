@@ -1,88 +1,560 @@
-# Bootstrap 5 — Architecture and Components
+# Bootstrap 5 — grid, responsiveness and components
 
-> Bootstrap is an abstraction layer that turns web design from "writing raw CSS"
-> into "composing ready-made architectural blocks".
-> For a backend developer, Bootstrap is the same thing as Django Admin:
-> a ready-made, proven tool so you don't have to build from scratch.
+> This chapter is for a Django developer who is not a designer.
+> First we learn to **see a page the way a designer does** (boxes, columns, screen width),
+> then to **read Bootstrap classes** like sentences, and only then do we get to components.
+> All the examples with "live" windows below are real Bootstrap 5.3: drag the width slider and watch the page rearrange itself.
+
+**Practice project:** lesson 35 of the course, `django_bootstrap_project` (Bootstrap Notes) — templates `base.html`, `note_list.html`, `note_form.html`. Step by step — [Zero to Hero · step 2](../tutorials/02_first_model/modelform_and_crud.md). The lesson folder contains the presentation `Як працює Bootstrap.html` ("How Bootstrap works") with the same ideas.
+
+**Chapter route:**
+
+| § | Question | What you will understand |
+|---|---------|--------------|
+| [0](#what) | What is Bootstrap for Django? | Django prints classes, the browser lays out the page |
+| [1](#designer) | How does a designer see a page? | boxes inside boxes |
+| [2](#grid) | How does the grid work? | `container → row → col`, 12 parts, spacing |
+| [3](#breakpoints) | Why is it different on a phone? | `sm/md/lg`, mobile first |
+| [4](#class-grammar) | How to read classes? | `what-from_which_screen-how_much` |
+| [5](#django-flow) | Who does what: Django or the browser? | the path from view to pixels |
+| [6](#project-map) | What does it look like in our project? | walkthrough of `note_list.html` and `note_form.html` |
+| [7](#setup) | How to include it? | CDN, `base.html`, `django-bootstrap5` |
+| 8–18 | Utilities, components, JS, accessibility, mistakes | reference |
 
 ---
 
----
+## 0. What Bootstrap is for a Django developer { #what }
 
-- 🧠 Mental model: **Bootstrap** is a ready-made LEGO set. Without it, you sculpt the pieces out of clay (raw CSS). With it, you snap ready-made blocks together.
-- 📚 Why it exists: **Before Bootstrap (2011)** every team built its own grid, its own buttons, its own modal windows — all slightly different, all buggy. Twitter Bootstrap appeared to standardize UI development.
-- 🌐 What Bootstrap does under the hood: **Bootstrap** is one big CSS file (~190KB before minification) with thousands of ready-made classes + one JS file that adds behavior to components (Modal, Dropdown, Tooltip, etc.). You simply include them and use the classes.
-- ❌ Common beginner mistake: **Thinking that Bootstrap is "just styles"**. Bootstrap also provides JavaScript behavior (hamburger menu, modal windows, tabs), a grid system and accessibility out of the box.
- 
----
+### The problem: there is data, but no design
 
-**Context for Django developers:** You write Python/Django views — your strength is the backend. Bootstrap lets you build a professional UI without being a CSS expert. Instead of spending 10 hours writing responsive navigation, you write 20 lines of HTML with Bootstrap classes and get a finished result.
+In lesson 34 the notes list already worked: the view takes `Note.objects.all()`, the template prints `{% for note in notes %}`. But the page looked like a document from 1995: Times font, blue underlined links, everything stretched across the whole monitor.
 
-**Historical context:** Before 2011 every web team built CSS from scratch. Buttons looked different on every site. Internet Explorer 6, 7 and 8 had different bugs — and every developer wrote their own compatibility "hacks". Bootstrap solved this problem: one stable, tested CSS that works everywhere.
+The naive solution is to write your own CSS: spacing, colors, "three cards in a row, but one on a phone". That is hundreds of lines, and every team writes them again from scratch (each with different bugs).
 
-## 0. Why CSS frameworks exist
+### The solution: a ready-made set of classes
 
-### The fundamental problem without Bootstrap
+**Bootstrap** is one big CSS file (plus a separate JS file) that the browser downloads from a CDN. The file already describes thousands of rules: `.btn`, `.card`, `.row`, `.col-md-6`, `.mb-3`… You **don't write CSS — you choose classes** in your HTML.
 
+```html
+<!-- lesson 34: bare HTML -->
+<li><a href="/notes/1/">Купити молоко</a></li>
+
+<!-- lesson 35: the same data + Bootstrap classes -->
+<div class="col">
+  <div class="card h-100 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ note.title }}</h5>
+    </div>
+  </div>
+</div>
 ```
-Every project → its own CSS for buttons, cards, navigation
-              → cross-browser bugs
-              → non-standardized UI
-              → new team — has to learn the structure all over again
-```
 
-### What Bootstrap solves
+!!! tip "The key sentence of this chapter"
+    **Django returns HTML text with classes, and the browser lays out the page.**
+    The view and the model know nothing about columns, colors or screen width. Bootstrap lives only in the templates (and in the browser).
 
-| Problem | Bootstrap's solution |
-|----------|-------------------|
-| Writing CSS for every button | Ready-made classes: `.btn`, `.btn-primary` |
-| Cross-browser bugs | `Reboot` — style normalization for all browsers |
-| Responsiveness — separate versions | 12-column grid + breakpoints |
-| Non-standard UI | A unified design system through classes |
-| Modal/Dropdown logic from scratch | Data API: `data-bs-toggle="modal"` |
-
-### Bootstrap vs Tailwind — the philosophical difference
+### Bootstrap vs Tailwind — the difference in philosophy
 
 | | Bootstrap | Tailwind |
 |-|-----------|----------|
 | **Approach** | Component-First | Utility-First |
 | **Ready-made components** | Yes (Navbar, Card, Modal) | No (you build them yourself) |
-| **Customization** | Sass variables, override | Atomic utilities |
+| **Customization** | Sass variables, overrides | Atomic utilities |
 | **Speed of getting started** | Very high | Medium |
 | **Custom design** | Takes effort | Native |
-| **For Django** | Ideal | Needs a build tool |
+| **For Django** | Included with a single `<link>` | Needs a build tool |
 
-> **Bootstrap mental model:** A LEGO construction set for UI.
-> You don't manufacture the pieces (raw CSS) — you assemble from ready-made ones.
+**Historical context:** before 2011 every web team built its CSS from scratch, and Internet Explorer 6–8 each had different bugs. Twitter Bootstrap standardized the grid, buttons and forms: one tested CSS file that works everywhere.
+
+---
+
+## 1. Think in boxes: how a designer sees a page { #designer }
+
+Before writing any classes, a designer draws **rectangles**. Not colors and not fonts — but answers to three questions:
+
+1. **What boxes are on the page?** (menu, heading, list, form)
+2. **What is inside what?** (a card inside a column, a column inside a row)
+3. **How many boxes stand side by side** — on a phone, on a tablet, on a laptop?
+
+The notes list page as a sketch:
+
+```text
+┌──────────────────── navbar ────────────────────┐
+│ ┌────────────────── container ───────────────┐ │
+│ │  Мої нотатки                [+ Нова]       │ │  ← d-flex justify-content-between
+│ │ ┌──────────────── row ───────────────────┐ │ │
+│ │ │ ┌─ col ──┐   ┌─ col ──┐   ┌─ col ──┐   │ │ │
+│ │ │ │ card   │   │ card   │   │ card   │   │ │ │
+│ │ │ └────────┘   └────────┘   └────────┘   │ │ │
+│ │ └────────────────────────────────────────┘ │ │
+│ └────────────────────────────────────────────┘ │
+└────────────────────────────────────────────────┘
+```
+
+Bootstrap gives each box a **name** (a class). Your job is to see a box and name it:
+
+| Box in the sketch | Bootstrap class | Job |
+|---|---|---|
+| menu bar | `navbar` | navigation, hamburger on a phone |
+| page margins | `container` | limit the width, center it |
+| "push to the edges" | `d-flex justify-content-between` | heading on the left, button on the right |
+| shelf for columns | `row` | put children side by side, wrap them |
+| cell | `col`, `col-md-6` | width out of 12 parts |
+| content | `card`, `btn`, `form-control` | ready-made components |
+
+!!! example "Try it in the browser"
+    Open any site built with Bootstrap, press **F12** → the element picker icon → hover the cursor over the page. DevTools highlights exactly these boxes: `container`, `row`, `col`. That is how a designer "reads" someone else's page.
 
 ---
 
+## 2. The grid: container → row → col { #grid }
+
+### 12 columns is a ruler, not 12 boxes
+
+A row is divided into **12 equal parts**. A column says **how many parts** it takes:
+
+- `col-12` = 12/12 = the full width;
+- `col-6` = 6/12 = half;
+- `col-4` = 4/12 = a third;
+- `col-3` = 3/12 = a quarter.
+
+**Why 12?** 12 is divisible by 1, 2, 3, 4 and 6 — halves, thirds and quarters all come out as whole numbers.
+
+**Sum greater than 12 → wrap.** `col-7` + `col-7` = 14: the second column doesn't fit and moves to a new line. This is not a bug but the foundation of responsiveness: on a phone we deliberately use `col-12`, and all the boxes stack into a single column.
+
+Live example — drag the width, open the HTML and change the numbers:
+
+<div class="bs-lab" data-preset="ruler" data-width="1000"></div>
+
+```html
+<!-- Equal columns: .col without a number splits the space evenly -->
+<div class="row">
+    <div class="col">Авто</div>     <!-- 1/N of the available width -->
+    <div class="col">Авто</div>
+    <div class="col">Авто</div>
+</div>
+
+<!-- Explicit width (sum in the row = 12) -->
+<div class="row">
+    <div class="col-8">8/12 = 66.7%</div>
+    <div class="col-4">4/12 = 33.3%</div>
+</div>
+
+<!-- If the sum > 12 → flex-wrap moves it to a new line -->
+<div class="row">
+    <div class="col-7">7/12</div>
+    <div class="col-7">7/12 → переноситься (7+7=14 > 12)</div>
+</div>
+
+<!-- Vertical alignment -->
+<div class="row align-items-center">    <!-- center | start | end | stretch -->
+    <div class="col">...</div>
+</div>
+
+<!-- Horizontal alignment -->
+<div class="row justify-content-center"> <!-- start | end | center | between | around | evenly -->
+    <div class="col-6">Центрована колонка</div>
+</div>
+```
+
+### Four floors, always in this order
+
+```text
+.container   → limits the width and adds a 12px margin on each side
+  .row       → puts children in a row (flex), margin −12px on each side
+    .col-*   → width out of 12 parts, padding 12px on each side (half the gap)
+      content → card, text, form — ONLY inside a col
+```
+
+Each floor has one job, and they are **designed to work together**:
+
+| Floor | CSS in Bootstrap 5.3 (abridged) | Why |
+|---|---|---|
+| `.container` | `width: 100%; padding-inline: .75rem; margin-inline: auto; max-width: 960px` (at lg) | page margins and centering |
+| `.row` | `display: flex; flex-wrap: wrap; margin-inline: -.75rem` | a row + "eats up" the container's margin |
+| `.col-6` | `flex: 0 0 auto; width: 50%; padding-inline: .75rem` | width + half the gap |
+
+`.75rem` = 12px. Where do −12 and +12 come from? The container's margin (12px) is "eaten up" by the row's negative margin (−12px), and the column gives its 12px back. The result:
+
+- **the text of the outer columns sits exactly on the line of the page heading**;
+- between neighboring columns there is 12 + 12 = **24px** of gap (the gutter).
+
+The negative margin is not a bug, it is a math trick. There are two ways to break it — both are in the live example (the red line is the edge of the text in the container):
+
+<div class="bs-lab" data-preset="nest" data-width="900"></div>
+
+```text
+❌ Content directly in .row      → sticks out past the line by 12px (nothing gave back the −12px margin)
+❌ .container inside .container  → two 12px margins, the content is shifted inward
+✅ .container → .row → .col     → everything is on one line
+```
+
+!!! note "The gap between columns — `g-*`"
+    The gutter is changed with classes on `.row`: `g-0` (no gap) … `g-5`. `gx-*` — horizontal only, `gy-*` — vertical only (between rows of cards). In our project: `row ... g-4` = 24px in both directions.
+
+### Container types
+
+`.container` — for most pages (on large screens the content doesn't stretch to the edges). `.container-fluid` — for full-screen sections (hero, maps, dashboards). `.container-md` — a hybrid: full width on mobile, fixed width from tablet up.
+
+```html
+<!-- Fixed maximum width at every breakpoint -->
+<div class="container">...</div>
+
+<!-- Always 100% of the viewport width -->
+<div class="container-fluid">...</div>
+
+<!-- 100% up to md, then fixed -->
+<div class="container-md">...</div>
+
+<!-- 100% up to lg, then fixed -->
+<div class="container-lg">...</div>
+```
+
+| Class | xs | sm | md | lg | xl | xxl |
+|------|----|----|----|----|----|----|
+| `.container` | 100% | 540px | 720px | 960px | 1140px | 1320px |
+| `.container-fluid` | 100% | 100% | 100% | 100% | 100% | 100% |
+| `.container-md` | 100% | 100% | 720px | 960px | 1140px | 1320px |
+
+### Nested grids
+
+Any column can contain its own `.row` with fresh 12-column math. The inner 12 parts are 12 parts **of the parent column's width**, not of the whole page.
+
+```html
+<div class="row">
+    <div class="col-8">
+        Основна колонка (8/12)
+        <!-- Nested grid — new math from scratch -->
+        <div class="row">
+            <div class="col-6">Вкладена 1 (6/12 від col-8)</div>
+            <div class="col-6">Вкладена 2</div>
+        </div>
+    </div>
+    <div class="col-4">Бічна колонка (4/12)</div>
+</div>
+```
+
 ---
-- **🧠 Mental model:** A CDN is like music streaming (the file is on a server, you listen to it). Local is like downloading a track (the file is yours, always available). CDN is faster for getting started, Local is more reliable for production.
-- **📚 Why it exists:** Including Bootstrap via a CDN lets you start working in 30 seconds with no setup. For learning projects this is ideal. In production, npm + a bundler are often used to include only the parts of Bootstrap that are actually needed.
-- **🌐 What Bootstrap does under the hood:** When Bootstrap's CSS loads, the browser parses ~10,000 CSS rules and builds the CSSOM (CSS Object Model). This happens while blocking rendering — that's why CSS goes in `<head>` and JS goes before `</body>`.
-- **❌ Common beginner mistake:** Including Bootstrap JS before Bootstrap CSS, or including your own styles BEFORE Bootstrap CSS. The order is critically important.
+
+## 3. Screen width: breakpoints and mobile first { #breakpoints }
+
+### The problem: one HTML — screens from 320px to 2560px
+
+Three cards in a row on a laptop — fine. Three cards in a row on a 390px phone — 120px each, the text is unreadable. What we need: **1 on a phone, 2 on a tablet, 3 on a laptop** — and without three separate templates.
+
+### The solution: the letters in a class are a width threshold
+
+| Prefix | Name | Applies from (min-width) | Typical device |
+|--------|-------|-----------|------------------|
+| *(none)* | Extra small | 0 | phone (portrait) |
+| `sm` | Small | 576px | phone (landscape) |
+| `md` | Medium | 768px | tablet |
+| `lg` | Large | 992px | laptop |
+| `xl` | X-Large | 1200px | monitor |
+| `xxl` | XX-Large | 1400px | large monitor |
+
+`col-md-6` reads as: **"from 768px and wider — 6 parts out of 12"**. Not "only on a tablet"!
+
+### Mobile first: read the classes left to right, like steps
+
+```html
+<div class="col-12 col-sm-6 col-md-4 col-lg-3">Елемент</div>
+```
+
+```text
+0px    → col-12    → 12/12 = 100%   (1 per row)
+576px  → col-sm-6  →  6/12 = 50%    (2 per row)
+768px  → col-md-4  →  4/12 = 33%    (3 per row)
+992px  → col-lg-3  →  3/12 = 25%    (4 per row)
+```
+
+A class without letters applies **always**. Each next one **overrides** the previous one as soon as the screen is wide enough. Drag the slider and watch at which widths A B C D jump:
+
+<div class="bs-lab" data-preset="steps" data-width="700"></div>
+
+**The mechanics under the hood.** Bootstrap is written with `min-width` media queries:
+
+```css
+.col-12 { flex: 0 0 auto; width: 100%; }                       /* no condition — always */
+@media (min-width: 768px) { .col-md-4 { flex: 0 0 auto; width: 33.333333%; } }
+@media (min-width: 992px) { .col-lg-3 { flex: 0 0 auto; width: 25%; } }
+```
+
+On a 1000px screen all three rules are active, but `col-lg-3` is declared **later in the file** — by the CSS cascade, with equal specificity the rule further down wins. That is why a larger breakpoint always beats a smaller one.
+
+!!! warning "Only the browser knows the width"
+    Django **does not know** whether the request came from a phone or a monitor: the screen width is not sent to the server. So responsiveness is not an `if` in the view, but classes in the template that the browser applies on its own. Resize the window — the page rearranges itself **without a new request** to Django.
+
+### Prediction Quiz
+
+Think first, then check with the slider in the example above.
+
+```html
+<div class="row">
+    <div class="col-12 col-md-6 col-lg-4">Блок</div>  × 3
+</div>
+```
+
+??? success "Answer"
+    | Viewport | Active class | Width | Blocks per row |
+    |----------|--------------|--------|----------------|
+    | 480px | `col-12` | 100% | 1 |
+    | 800px | `col-md-6` | 50% | **2** (6+6=12, the third one wraps) |
+    | 1200px | `col-lg-4` | 33% | **3** (4+4+4=12) |
+
+### `row-cols-*`: "how many per row" instead of "what width"
+
+When all the columns are the same (cards, a gallery), it is more convenient to say **on the row** how many go in a row:
+
+```html
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col">…</div>   <!-- no number needed: row-cols sets the width -->
+    <div class="col">…</div>
+</div>
+```
+
+This is exactly how the notes list in the project is built. Live example — the markup from `note_list.html` (with data filled in):
+
+<div class="bs-lab" data-preset="cards" data-width="1100"></div>
+
 ---
 
-**CDN vs Local — when to use which:**
+## 4. Class grammar: read, don't memorize { #class-grammar }
 
-CDN (Content Delivery Network) means the Bootstrap file lives on a remote server (cdn.jsdelivr.net). The browser downloads it from there. Advantages: fast, simple, nothing to install. Drawback: you need internet access, and you depend on an external server.
+Almost every Bootstrap class is a sentence of three words:
 
-Local means you download Bootstrap and serve it from your own server. Advantages: works offline, you don't depend on external services. Drawback: it needs to be set up.
+```text
+  col   -   md   -   6
+  what   from which   how many /
+         screen       what value
+```
 
-**Include order — why it matters:**
+"A column, **from tablet up**, **6 out of 12** wide". The middle word may be missing — then the rule applies on all screens.
 
-Bootstrap CSS MUST come before your own CSS — then your styles can override Bootstrap. Bootstrap JS MUST go before `</body>` — because JS manipulates the DOM, and the DOM must already be built. JS in `<head>` blocks page rendering.
+| Class | What | From which screen | Value | In plain words |
+|---|---|---|---|---|
+| `col-12` | column | always | 12 | full width |
+| `col-md-8` | column | from 768px | 8 | two thirds |
+| `row-cols-lg-3` | columns per row | from 992px | 3 | three in a row (goes on `.row`) |
+| `g-4` | gutter | always | 4 | 24px gap |
+| `mb-3` | margin-bottom | always | 3 | 16px at the bottom |
+| `my-4` | margin on the y axis | always | 4 | 24px top and bottom |
+| `d-none` | display | always | none | hide |
+| `d-md-block` | display | from 768px | block | show from tablet up |
+| `justify-content-between` | flex alignment | always | between | push to the edges |
+| `text-muted` | text color | always | muted | muted gray |
 
-**The `integrity` attribute — security through cryptography:**
+**Spacing scale** (`m`/`p` + side + step): side — `t` top, `b` bottom, `s` start (left), `e` end (right), `x` both sides, `y` top and bottom, no letter — all sides. Step: `0`=0, `1`=4px, `2`=8px, `3`=16px, `4`=24px, `5`=48px.
 
-`integrity="sha384-..."` is the SHA-384 hash of the file. The browser downloads the file, computes its hash and compares it with the given one. If the CDN server was hacked and the file was swapped — the hash will not match and the browser will REFUSE to execute the script. This protects against supply chain attacks.
+Combinations you should recognize at a glance:
 
-## 1. Including Bootstrap 5
+| Combination | Means |
+|---|---|
+| `d-none d-md-block` | hidden on a phone, visible from tablet up |
+| `d-block d-md-none` | visible only on a phone |
+| `col-12 col-md-6` | phone — full width, from tablet up — half |
+| `row justify-content-center` + `col-md-8` | a narrow centered column (forms!) |
+| `mx-auto` | center a block horizontally |
+
+!!! note "Components are the “nouns”"
+    `btn`, `card`, `navbar`, `alert`, `form-control` are component names; modifiers are added to them: `btn btn-primary btn-sm`, `alert alert-success`. We **always** write the base class (`btn`) together with the modifier.
+
+---
+
+## 5. From view to pixels: who does what { #django-flow }
+
+The most common confusion among Django developers: "where exactly does Bootstrap arrange the columns?" Let's follow one request to `/notes/` in `django_bootstrap_project`:
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant D as Django (server)
+    participant CDN as cdn.jsdelivr.net
+    B->>D: GET /notes/
+    D->>D: urls.py → note_list()
+    D->>D: Note.objects.all() → context notes
+    D->>D: render note_list.html + base.html<br>for loop prints N × div.col
+    D-->>B: 200 OK, HTML text with classes
+    B->>CDN: GET bootstrap.min.css (link from base.html)
+    CDN-->>B: CSS rules for the classes
+    B->>B: measures window width, turns on @media
+    B->>B: layout: 1 / 2 / 3 cards per row
+    B->>CDN: GET bootstrap.bundle.min.js
+    CDN-->>B: JS: hamburger, closing alerts
+```
+
+| Step | Who | What happens | What you see |
+|---|---|---|---|
+| 1 | browser | `GET /notes/` | the screen width is **not** sent |
+| 2 | Django | `urls.py` → `views.note_list` | the route from lesson 34 |
+| 3 | Django | `notes = Note.objects.all()`, `context = {'notes': notes}` | only **data**, not a word about columns |
+| 4 | Django | `render(request, 'hello_app/note_list.html', context)`: `{% extends 'hello_app/base.html' %}`, `{% for note in notes %}` | the template engine **copies the classes as text** and fills in `{{ note.title }}` |
+| 5 | Django | response `200 OK`, `Content-Type: text/html` | Ctrl+U in the browser shows exactly this HTML |
+| 6 | browser | sees `<link … bootstrap.min.css>` and downloads the file from the CDN | Django never even sees this file |
+| 7 | browser + Bootstrap CSS | measures the width, turns on `@media (min-width: …)` | at 390px — `row-cols-1`, at 1280px — `row-cols-lg-3` |
+| 8 | browser | lays out the boxes and paints the pixels | when the width changes — recalculated without a request to Django |
+| 9 | browser + Bootstrap JS | `bootstrap.bundle.min.js` reads `data-bs-*` | hamburger, `btn-close` in an alert |
+
+**What this means for a Django developer:**
+
+- the view is the same for bare HTML and for Bootstrap — **the look changes only in the templates**;
+- "one column on a phone" is not done with an `if` in Python — only with classes;
+- an empty list is already **template logic**: `{% if notes %} … {% else %}` Empty State `{% endif %}`;
+- classes can also come from Python: `widgets = {'title': forms.TextInput(attrs={'class': 'form-control'})}` in `forms.py` — Django simply prints the `class` attribute in the `<input>`.
+
+---
+
+## 6. Project walkthrough: note_list.html and note_form.html { #project-map }
+
+### note_list.html — a grid of cards
+
+The real file `hello_app/templates/hello_app/note_list.html` (lesson 35) without comments, abridged:
+
+```html
+{% extends 'hello_app/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">   {# ① header #}
+    <div>
+        <h1 class="h2 mb-1">Мої нотатки</h1>
+        <p class="text-muted mb-0">{{ notes|length }} нотаток</p>
+    </div>
+    <a href="{% url 'hello_app:note_create' %}" class="btn btn-primary">Нова нотатка</a>
+</div>
+
+{% if notes %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">        {# ② row #}
+        {% for note in notes %}
+        <div class="col">                                               {# ③ column #}
+            <div class="card h-100 shadow-sm">                          {# ④ card #}
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="{% url 'hello_app:note_detail' pk=note.pk %}"
+                           class="text-decoration-none text-dark">{{ note.title }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ note.content|truncatechars:100 }}</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">  {# ⑤ #}
+                    <small class="text-muted">{{ note.created_at|timesince }} тому</small>
+                    <div class="btn-group btn-group-sm">…edit / delete…</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">…Ще немає нотаток…</div>             {# ⑥ Empty State #}
+{% endif %}
+{% endblock %}
+```
+
+| № | Markup | Box in the sketch | Explanation |
+|---|---|---|---|
+| ① | `d-flex justify-content-between align-items-center mb-4` | heading + button | **flex, not the grid**: two boxes at the edges, vertically centered, 24px at the bottom |
+| ② | `row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4` | shelf | how many per row: 1 → 2 (from 768) → 3 (from 992), 24px gaps |
+| ③ | `col` | cell | no number — the width comes from `row-cols-*`; `{% for %}` prints it N times |
+| ④ | `card h-100 shadow-sm` | card | the column's content; `h-100` — equal card heights within a row |
+| ⑤ | `card-footer … d-flex justify-content-between` | bottom of the card | flex again: date on the left, buttons on the right |
+| ⑥ | `text-center py-5` | placeholder | the `{% else %}` branch, when `notes` is empty |
+
+Where is the `.container` here? It is in `base.html`: `<main class="container my-4 flex-grow-1">` — once for all pages. That's why `note_list.html` doesn't have it (otherwise it would be "a container inside a container").
+
+In the line `<h5 class="card-title">{{ note.title }}</h5>` two systems meet: `{{ note.title }}` is **data from Django**, `card-title` is **the look from Bootstrap**.
+
+### note_form.html — a narrow centered form
+
+A form stretched across the whole monitor is awkward: a field 1200px wide. So the form is placed in a narrower centered column:
+
+```html
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header"><h1 class="h4 mb-0">{{ title }}</h1></div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    …buttons…
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+- `justify-content-center` puts the column in the middle of the row;
+- width: 12/12 on a phone → 8/12 from 768px → 6/12 from 992px;
+- `mb-3` — 16px between fields;
+- the `form-control` class on the `<input>` comes **from Python**: `NoteForm.Meta.widgets` in `forms.py`;
+- `invalid-feedback d-block` — the Bootstrap error style; the error text (`field.errors`) comes from Django validation.
+
+<div class="bs-lab" data-preset="form" data-width="1100"></div>
+
+| Who adds the Bootstrap class to a form field | Where | Lesson 35 project |
+|---|---|---|
+| `widgets = {... attrs={'class': 'form-control'}}` | `forms.py` | project 1, `django_bootstrap_project` |
+| `{% bootstrap_form form %}` (`django-bootstrap5`) | template | see [§7](#setup) |
+| `{% crispy form %}` (`django-crispy-forms` + `crispy-bootstrap5`) | template + `FormHelper` | project 2, `crispy_notes_project` |
+
+### Algorithm: from sketch to classes
+
+1. **Sketch in boxes** on paper: what is on the page and in what order.
+2. **Phone first**: everything in one column, in order of importance.
+3. **Wider**: what goes side by side? How many per row on a tablet, on a laptop?
+4. **Rewrite as classes**: `container → row → col-12 col-md-…` → content.
+5. **Components** into the columns: `card`, `btn`, `form-control`, `alert`.
+6. **Spacing with utilities** (`mb-3`, `g-4`), not `style="…"`.
+7. **Check**: F12 → Ctrl+Shift+M (device mode), drag the width.
+
+!!! question "Task: a filter panel"
+    Add a **filter panel** to the notes page. On a phone — **above** the list. On a laptop (lg) — **on the left**, 3/12 of the width; the list — 9/12, with **2 cards** per row from md up. The view does not change.
+
+    ```text
+    phone              laptop (lg)
+    ┌────────┐         ┌────┬──────────────┐
+    │ filter │         │filt│ [card][card] │
+    ├────────┤         │ er │ [card][card] │
+    │ [card] │         │    │              │
+    │ [card] │         └────┴──────────────┘
+    └────────┘
+    ```
+
+??? success "Solution"
+    ```html
+    <div class="row g-4">
+      <aside class="col-12 col-lg-3"> … filter … </aside>
+      <section class="col-12 col-lg-9">
+        <div class="row row-cols-1 row-cols-md-2 g-4">   {# nested grid #}
+          {% for note in notes %}
+          <div class="col"><div class="card h-100">…</div></div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+    ```
+    The inner `.row` is a nested grid: its parts are counted from the width of the `col-lg-9` column, not from the whole page. Check it with the slider:
+
+    <div class="bs-lab" data-preset="sidebar" data-width="1100"></div>
+
+---
+
+## 7. Including Bootstrap 5 { #setup }
+
+- **CDN vs Local:** a CDN is like streaming music (the file is on jsdelivr's server, you're up and running in 30 seconds, internet required). Local is like a downloaded track (the file is in `static/`, works offline, needs setting up). For learning — CDN; for production, often npm + a bundler, so you only take the parts you need.
+- **Order:** Bootstrap CSS goes in `<head>` (it's needed before rendering), **your CSS goes after** Bootstrap (so it can override it). JS goes before `</body>` or with `defer` (the DOM must already exist).
+- **`integrity="sha384-..."`** is a hash of the file. The browser compares it with the downloaded file; if the CDN was hacked and the file swapped, the hash won't match and the browser **won't execute** the file. The hash must match the version exactly: a broken hash = Bootstrap won't load at all.
 
 ### CDN (the fastest way — for learning)
 
-This HTML template is the minimum required for Bootstrap to work. Pay attention to `<meta name="viewport">` — without it, mobile browsers render the page as a desktop page and scale it down, breaking responsiveness. Bootstrap CSS goes in `<head>` (needed before rendering), JS goes before `</body>` (doesn't block display).
+A minimal template. `<meta name="viewport">` is required: without it a mobile browser renders the page as a desktop one (980px) and scales it down — breakpoints won't work.
 
 ```html
 <!DOCTYPE html>
@@ -106,7 +578,7 @@ This HTML template is the minimum required for Bootstrap to work. Pay attention 
     <!-- Bootstrap JS + Popper — before </body> (doesn't block rendering) -->
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmxfkOHv9y4m/sPyFG5p5TtVQOS"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"
     ></script>
 </body>
@@ -115,7 +587,7 @@ This HTML template is the minimum required for Bootstrap to work. Pay attention 
 
 ### In Django Templates
 
-In a Django project, Bootstrap is included in `base.html` — the base template that all others inherit from. Note the `{% block extra_css %}` and `{% block extra_js %}` blocks — they let child templates add page-specific styles and scripts without duplicating the base structure. Your own styles (`custom.css`) are included AFTER Bootstrap — this lets you override Bootstrap styles.
+Bootstrap is included **once** in `base.html`, which all pages inherit from. The `{% block extra_css %}` and `{% block extra_js %}` blocks let child templates add their own styles and scripts. Your own styles (`custom.css`) go AFTER Bootstrap.
 
 ```html
 {# base.html #}
@@ -125,7 +597,7 @@ In a Django project, Bootstrap is included in `base.html` — the base template 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Site{% endblock %}</title>
+    <title>{% block title %}Сайт{% endblock %}</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -150,7 +622,7 @@ In a Django project, Bootstrap is included in `base.html` — the base template 
 
 ### Using django-bootstrap5
 
-`django-bootstrap5` is a package that provides Django template tags for Bootstrap. The `{% bootstrap_form form %}` tag automatically renders all fields of a Django form with the correct Bootstrap classes (`form-control`, `form-label`, `invalid-feedback`). This saves dozens of lines of HTML for every form.
+`django-bootstrap5` is a package of template tags for Bootstrap. The `{% bootstrap_form form %}` tag renders all the fields of a Django form with the right classes (`form-control`, `form-label`, `invalid-feedback`) — without a manual loop and without `widgets` in `forms.py`.
 
 ```python
 # settings.py
@@ -169,262 +641,19 @@ INSTALLED_APPS = [
 <form method="post">
     {% csrf_token %}
     {% bootstrap_form form %}
-    {% bootstrap_button "Save" button_type="submit" button_class="btn-primary" %}
+    {% bootstrap_button "Зберегти" button_type="submit" button_class="btn-primary" %}
 </form>
 ```
 
 ---
 
----
-- **🧠 Mental model:** The Grid is a three-level matryoshka doll. The container is the outer doll (sets the maximum width). The Row is the middle one (a flex container). The Col is the inner one (the actual content with padding).
-- **📚 Why it exists:** Before grid systems, developers used tables (`<table>`) for page layout — and it was awful. Bootstrap Grid solved the problem of responsive layout with flexbox and 12-column math.
-- **🌐 What Bootstrap does under the hood:** Bootstrap generates CSS with `flex: 0 0 X%` for each column, where X = (N/12)*100. `col-6` → `flex: 0 0 50%; max-width: 50%`. The Row gets `display: flex; flex-wrap: wrap; margin: 0 -12px` to compensate for the container's padding.
-- **❌ Common beginner mistake:** Writing content directly in `.row` without `.col`, or nesting `.container` inside `.container`. Both break the spacing math.
----
+## 8. Bootstrap utilities
 
-**Understanding the Grid deeply before the code:**
-
-Bootstrap Grid is built on 3 nested concepts:
-
-```
-Container  → sets max-width and centers everything
-  └── Row  → creates a flex container, uses a negative margin to compensate for the gutter
-       └── Col → each column has padding (that same "gutter")
-```
-
-**Why exactly 12 columns?** 12 is divisible by 1, 2, 3, 4, 6, 12 — maximum flexibility. You don't need to write fractions — you just say "3 columns" (col-4 × 3 = 12) or "4 columns" (col-3 × 4 = 12).
-
-**Grid math — in detail:**
-
-```
-Container: max-width: 960px
-  padding: 0 12px ← compensates for the Row's negative margin
-    ↓
-  Row: margin: 0 -12px  ← "eats" the container's padding
-    display: flex; flex-wrap: wrap;
-    ↓
-    Col-6: flex: 0 0 50%; padding: 0 12px ← "gutter" (the gap between columns)
-    Col-6: flex: 0 0 50%; padding: 0 12px
-
-Result: two equal columns with a 24px total gap between them
-(12px padding to the right of the first + 12px padding to the left of the second)
-```
-
-The negative margin on the Row is not a bug, it's a math trick: without it, the first and last columns would have a double indent from the edges of the container.
-
-## 2. Grid System — Grid architecture
-
-### Hierarchy: Container → Row → Column → Content
-
-The next block shows the CORRECT and INCORRECT Grid hierarchy. Remember: content always goes inside `.col`, never directly into `.row`. Nested containers are also forbidden — they double the padding and break the math.
-
-```
-❌ WRONG:
-<div class="row">
-    <p>Content directly in row</p>   ← breaks the margin/padding math
-</div>
-
-❌ WRONG:
-<div class="container">
-    <div class="container">       ← nested containers
-        ...
-    </div>
-</div>
-
-✅ CORRECT:
-<div class="container">
-    <div class="row">
-        <div class="col-12 col-md-6">Content</div>
-        <div class="col-12 col-md-6">Content</div>
-    </div>
-</div>
-```
-
-### Grid math diagram
-
-This diagram shows how Bootstrap Grid works from the inside. Note the `margin: 0 -12px` on the Row — this is the key trick that aligns the columns with the container's edges. The padding on Col is the "gutter" (the gap between columns).
-
-```
-Container (.container)
-│ max-width: 960px (at lg)
-│ padding: 0 12px  ← compensates for the row's negative margin
-│
-└── Row (.row)
-    │ display: flex; flex-wrap: wrap;
-    │ margin: 0 -12px  ← the negative margin "takes back" the container's padding
-    │
-    ├── Column (.col-md-6)
-    │   │ flex: 0 0 50%; max-width: 50%
-    │   │ padding: 0 12px  ← gutter (the distance between columns)
-    │   │
-    │   └── [Content here]  ← padding protects from the edges
-    │
-    └── Column (.col-md-6)
-        │ padding: 0 12px
-        └── [Content here]
-```
-
-**Why a negative margin?**
-The Row gets `margin: 0 -12px` to compensate for the container's padding.
-This guarantees that the first and last columns are aligned with the container's edges.
-
-### Container types
-
-The choice of container type depends on the design. `.container` — for most pages (content doesn't stretch to the edges on large screens). `.container-fluid` — for full-screen sections (hero, maps, dashboards). `.container-md` — a hybrid: full width on mobile, fixed width on tablets and up.
-
-```html
-<!-- Fixed maximum width at each breakpoint -->
-<div class="container">...</div>
-
-<!-- Always 100% of the viewport width -->
-<div class="container-fluid">...</div>
-
-<!-- 100% up to md, then fixed -->
-<div class="container-md">...</div>
-
-<!-- 100% up to lg, then fixed -->
-<div class="container-lg">...</div>
-```
-
-| Class | xs | sm | md | lg | xl | xxl |
-|------|----|----|----|----|----|----|
-| `.container` | 100% | 540px | 720px | 960px | 1140px | 1320px |
-| `.container-fluid` | 100% | 100% | 100% | 100% | 100% | 100% |
-| `.container-md` | 100% | 100% | 720px | 960px | 1140px | 1320px |
-
-### Columns — the math of 12 units
-
-These examples show different ways to set column widths. `.col` (without a number) automatically distributes the available space equally among all columns. Explicit numbers give precise control. If the sum is > 12 — flex-wrap moves the columns to the next line.
-
-```html
-<!-- Equal columns -->
-<div class="row">
-    <div class="col">Auto</div>     <!-- 1/N of the available width -->
-    <div class="col">Auto</div>
-    <div class="col">Auto</div>
-</div>
-
-<!-- Explicit width (sum in a row = 12) -->
-<div class="row">
-    <div class="col-8">8/12 = 66.7%</div>
-    <div class="col-4">4/12 = 33.3%</div>
-</div>
-
-<!-- If the sum > 12 → flex-wrap moves it to a new line -->
-<div class="row">
-    <div class="col-7">7/12</div>
-    <div class="col-7">7/12 → wraps (7+7=14 > 12)</div>
-</div>
-
-<!-- Vertical alignment -->
-<div class="row align-items-center">    <!-- center | start | end | stretch -->
-    <div class="col">...</div>
-</div>
-
-<!-- Horizontal alignment -->
-<div class="row justify-content-center"> <!-- start | end | center | between | around -->
-    <div class="col-6">Centered column</div>
-</div>
-```
-
-### Nested grids
-
-Nested grids are a powerful pattern for complex layouts. Each column can contain its own Row with 12-column math. Important: the inner 12 is 12 of the parent column's width, not of the whole container.
-
-```html
-<!-- A column can be split into its own 12-column grid -->
-<div class="row">
-    <div class="col-8">
-        Main column (8/12)
-        <!-- Nested grid — new math from scratch -->
-        <div class="row">
-            <div class="col-6">Nested 1 (6/12 of col-8)</div>
-            <div class="col-6">Nested 2</div>
-        </div>
-    </div>
-    <div class="col-4">Side column (4/12)</div>
-</div>
-```
-
----
-
----
-- **🧠 Mental model:** Breakpoints are "thresholds" — the MOMENT when the layout switches from phone to tablet. Imagine a thermostat: below 20° — heating, above 20° — air conditioning. Breakpoints are your temperature.
-- **📚 Why it exists:** The same HTML code has to look good on screens from 320px (a small phone) to 2560px (a large monitor). Breakpoints let you define different grid behavior for different sizes without duplicating HTML.
-- **🌐 What Bootstrap does under the hood:** Bootstrap CSS is written with `min-width` media queries. `col-md-6` generates: `@media (min-width: 768px) { .col-md-6 { flex: 0 0 50%; } }`. Rules for larger screens are declared later in the file, so they win in the CSS cascade.
-- **❌ Common beginner mistake:** Thinking that `col-md-6` means "only on md". It actually means "from md and up". Bootstrap is Mobile First — rules layer on top of each other from top to bottom rather than replacing each other.
----
-
-**Mobile First — why Bootstrap is built this way:**
-
-Bootstrap uses `min-width` media queries. This means: first you describe the smallest screen, then you add rules for larger ones. This is the "Mobile First" approach.
-
-Cascade mechanics:
-- `col-12` — applies from 0px (no media query, always active)
-- `col-md-6` — applies from 768px (has `@media (min-width: 768px)`)
-- On an 800px screen BOTH rules are active, but `col-md-6` is declared LATER in the file → it wins
-
-Why later? The CSS cascade: with equal specificity, the rule that appears lower in the file wins. Bootstrap orders its media queries from smaller to larger — so a larger breakpoint always beats a smaller one.
-
-## 3. Breakpoints and Mobile First
-
-### Bootstrap 5 breakpoint table
-
-Memorize this table — it is the foundation of all responsive layout in Bootstrap. The prefix (`sm`, `md`, `lg`, etc.) is added to any utility class to make it depend on the screen size.
-
-| Prefix | Name | min-width | Typical device |
-|--------|-------|-----------|------------------|
-| *(none)* | Extra small | 0 | Phone (portrait) |
-| `sm` | Small | 576px | Phone (landscape) |
-| `md` | Medium | 768px | Tablet |
-| `lg` | Large | 992px | Desktop |
-| `xl` | X-Large | 1200px | Large monitor |
-| `xxl` | XX-Large | 1400px | Very large screen |
-
-### How to read a class: Mobile First = left → right
-
-This code shows how one element changes its behavior at 4 different screen sizes. Read the classes from left to right — from the smallest screen to the largest. The first class without a prefix is the base (mobile) one, and each following one adds a rule for a larger screen.
-
-```html
-<div class="col-12 col-sm-6 col-md-4 col-lg-3">Item</div>
-```
-
-```
-0px    → col-12    → 12/12 = 100%   (1 per row)
-576px  → col-sm-6  →  6/12 = 50%   (2 per row)
-768px  → col-md-4  →  4/12 = 33%   (3 per row)
-992px  → col-lg-3  →  3/12 = 25%   (4 per row)
-```
-
-**Mechanics:** Each following prefix has a higher `min-width` → the CSS rule with the larger `min-width`
-is declared later in the file → it wins in the cascade.
-
-### Prediction Quiz — the answer
-
-Check your understanding: how many blocks will be in a row on different screens? Count: for each viewport only ONE class is active (the largest one that still applies). The sum of the columns in a row determines the number of items.
-
-```html
-<div class="row">
-    <div class="col-12 col-md-6 col-lg-4">Block</div>  × 3
-</div>
-```
-
-| Viewport | Active class | Width | Blocks per row |
-|----------|--------------|--------|----------------|
-| 480px | `col-12` | 100% | 1 |
-| 800px | `col-md-6` | 50% | **2** (6+6=12) |
-| 1200px | `col-lg-4` | 33% | **3** (4+4+4=12) |
-
-**Answer:** mobile (480px): 1 block, tablet (800px): 2 blocks, monitor (1200px): 3 blocks.
-
----
-
----
-- **🧠 Mental model:** Bootstrap utilities are like Tailwind, but less granular. `mt-3` = `margin-top: 1rem` (16px). Instead of writing CSS, you compose from classes right in the HTML. This is the atomic CSS approach.
-- **📚 Why it exists:** Instead of opening a CSS file for every small margin, Bootstrap lets you write `mb-3` right in the HTML. This speeds up development and keeps "small" styles next to the HTML structure, where they belong.
-- **🌐 What Bootstrap does under the hood:** `mt-3` generates `margin-top: 1rem !important`. Note the `!important` — it guarantees that the utility class beats any other CSS. This is intentional: utilities have the highest priority.
-- **❌ Common beginner mistake:** Writing your own CSS `style="margin-top: 16px"` instead of using `mt-3`. Or not knowing that `mx-auto` centers a block element (margin: 0 auto).
----
+!!! abstract "In short"
+    - **🧠 Mental model:** Bootstrap utilities are like Tailwind, but less granular. `mt-3` = `margin-top: 1rem` (16px). Instead of writing CSS, you compose from classes right in the HTML. This is the atomic CSS approach.
+    - **📚 Why it exists:** Instead of opening a CSS file for every small margin, Bootstrap lets you write `mb-3` right in the HTML. This speeds up development and keeps "small" styles next to the HTML structure, where they belong.
+    - **🌐 What Bootstrap does under the hood:** `mt-3` generates `margin-top: 1rem !important`. Note the `!important` — it guarantees that the utility class beats any other CSS. This is intentional: utilities have the highest priority.
+    - **❌ Common beginner mistake:** Writing your own CSS `style="margin-top: 16px"` instead of using `mt-3`. Or not knowing that `mx-auto` centers a block element (margin: 0 auto).
 
 **The spacing scale — memorize it once and for all:**
 
@@ -441,7 +670,6 @@ Learn this scale and you'll never write `margin-top: 16px` by hand again.
 
 `d-none d-md-block` = hidden on mobile, visible on tablets+. This is one of the most frequent patterns in Bootstrap. The opposite: `d-block d-md-none` = visible only on mobile.
 
-## 4. Bootstrap utilities
 
 ### Spacing — spacing scale
 
@@ -603,14 +831,13 @@ Border and shadow utilities let you add borders, rounded corners and shadows wit
 <div class="shadow-none">No shadow</div>
 ```
 
----
+## 9. Components — Navbar { #components }
 
----
-- **🧠 Mental model:** A Navbar is a responsive flex container with built-in collapse behavior. On large screens — a horizontal menu. On small ones — a hamburger button that expands a vertical menu.
-- **📚 Why it exists:** Responsive navigation is one of the hardest tasks in CSS. Bootstrap Navbar solves it with one component: it tracks the screen size, hides/shows elements, animates the collapse and adds ARIA attributes.
-- **🌐 What Bootstrap does under the hood:** `navbar-expand-lg` generates `@media (min-width: 992px) { .navbar-expand-lg .navbar-collapse { display: flex !important; } }`. On small screens `.collapse` = `display: none`. Bootstrap JS adds/removes the `show` class when the hamburger is clicked.
-- **❌ Common beginner mistake:** Forgetting `data-bs-target="#navbarMenu"` on the button or `id="navbarMenu"` on the collapse div — they MUST match, otherwise the hamburger doesn't work.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** A Navbar is a responsive flex container with built-in collapse behavior. On large screens — a horizontal menu. On small ones — a hamburger button that expands a vertical menu.
+    - **📚 Why it exists:** Responsive navigation is one of the hardest tasks in CSS. Bootstrap Navbar solves it with one component: it tracks the screen size, hides/shows elements, animates the collapse and adds ARIA attributes.
+    - **🌐 What Bootstrap does under the hood:** `navbar-expand-lg` generates `@media (min-width: 992px) { .navbar-expand-lg .navbar-collapse { display: flex !important; } }`. On small screens `.collapse` = `display: none`. Bootstrap JS adds/removes the `show` class when the hamburger is clicked.
+    - **❌ Common beginner mistake:** Forgetting `data-bs-target="#navbarMenu"` on the button or `id="navbarMenu"` on the collapse div — they MUST match, otherwise the hamburger doesn't work.
 
 **What `navbar-expand-lg` means:**
 
@@ -628,7 +855,6 @@ Click on hamburger → Bootstrap JS reads data-bs-target="#navbarMenu"
 
 **Why ARIA attributes on the hamburger button:** Screen reader users can't "see" that the menu has opened. `aria-expanded="false/true"` lets the screen reader ANNOUNCE the button's state. `aria-controls="navbarMenu"` indicates WHICH element it controls.
 
-## 5. Components — Navbar
 
 ### Basic Navbar structure
 
@@ -722,14 +948,13 @@ Navbar themes are controlled by two classes: `navbar-dark/navbar-light` (the col
 <nav class="navbar navbar-dark" style="background: transparent; position: absolute; width: 100%;">
 ```
 
----
+## 10. Components — Card
 
----
-- **🧠 Mental model:** A Card is a rectangular box with an optional header, body and footer. Think of it as a physical card with information — it is self-contained and can stand next to others.
-- **📚 Why it exists:** The Card is the most versatile UI pattern. Products in a shop, blog posts, user profiles, notes — they are all naturally displayed as cards.
-- **🌐 What Bootstrap does under the hood:** `.card` = `position: relative; display: flex; flex-direction: column; background-color: #fff; border: 1px solid rgba(0,0,0,.125); border-radius: .375rem`. Flexbox inside the card lets `.card-footer` always stay at the bottom via `margin-top: auto`.
-- **❌ Common beginner mistake:** Not adding `h-100` to cards in a grid. Without it, cards with different content have different heights — the grid looks "ragged". ALWAYS use `h-100` in card grids.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** A Card is a rectangular box with an optional header, body and footer. Think of it as a physical card with information — it is self-contained and can stand next to others.
+    - **📚 Why it exists:** The Card is the most versatile UI pattern. Products in a shop, blog posts, user profiles, notes — they are all naturally displayed as cards.
+    - **🌐 What Bootstrap does under the hood:** `.card` = `position: relative; display: flex; flex-direction: column; background-color: #fff; border: 1px solid rgba(0,0,0,.125); border-radius: .375rem`. Flexbox inside the card lets `.card-footer` always stay at the bottom via `margin-top: auto`.
+    - **❌ Common beginner mistake:** Not adding `h-100` to cards in a grid. Without it, cards with different content have different heights — the grid looks "ragged". ALWAYS use `h-100` in card grids.
 
 **Why `h-100` is mandatory in card grids:**
 
@@ -741,7 +966,6 @@ In a card grid (`row-cols-3`), each card in a row has its own height, which depe
 
 `g-4` = `gap: 24px` between cards in the grid. Bootstrap uses CSS `gap` on the flex/grid container. Without `g-4`, the cards touch each other — there's no breathing room. `g-0` = no gaps, `g-5` = a large gap.
 
-## 6. Components — Card
 
 ### Anatomy of a Card
 
@@ -812,14 +1036,13 @@ A hover effect for cards is a popular pattern that gives a sense of interactivit
 <div class="card card-hover border-0 shadow-sm">...</div>
 ```
 
----
+## 11. Components — Forms
 
-----
-- **🧠 Mental model:** Bootstrap form classes style HTML inputs — they don't change HOW forms work, only HOW they look. Form logic (validation, saving) still lives in Django.
-- **📚 Why it exists:** Native HTML inputs without styles look different in every browser. `form-control` unifies the look: the same padding, border, border-radius and focus ring in all browsers.
-- **🌐 What Bootstrap does under the hood:** `form-control` generates: `display: block; width: 100%; padding: .375rem .75rem; border: 1px solid #ced4da; border-radius: .375rem; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out`. On focus, a blue shadow is added via `box-shadow`.
-- **❌ Common beginner mistake:** Relying ONLY on the browser's client-side validation (`required`, `type="email"`). It can be bypassed. Django validation in `views.py` or `forms.py` is the ONLY reliable validation.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** Bootstrap form classes style HTML inputs — they don't change HOW forms work, only HOW they look. Form logic (validation, saving) still lives in Django.
+    - **📚 Why it exists:** Native HTML inputs without styles look different in every browser. `form-control` unifies the look: the same padding, border, border-radius and focus ring in all browsers.
+    - **🌐 What Bootstrap does under the hood:** `form-control` generates: `display: block; width: 100%; padding: .375rem .75rem; border: 1px solid #ced4da; border-radius: .375rem; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out`. On focus, a blue shadow is added via `box-shadow`.
+    - **❌ Common beginner mistake:** Relying ONLY on the browser's client-side validation (`required`, `type="email"`). It can be bypassed. Django validation in `views.py` or `forms.py` is the ONLY reliable validation.
 
 **Client-side vs server-side validation — critically important:**
 
@@ -836,7 +1059,6 @@ Bootstrap's .is-invalid class: only VISUALLY shows Django validation errors
 
 Rule: always validate on the server (Django). Client-side validation is just a UX improvement.
 
-## 7. Components — Forms
 
 ### Bootstrap Forms with django-bootstrap5
 
@@ -949,14 +1171,13 @@ The `{% bootstrap_form form %}` tag automatically renders all fields with the co
 </form>
 ```
 
----
+## 12. Components — Alerts and Flash messages
 
----
-- **🧠 Mental model:** An Alert is a temporary message that tells the user what just happened. Green = good. Red = bad. Yellow = attention. Blue = information.
-- **📚 Why it exists:** Users need feedback after their actions. Saved a note? Say "Saved!". An error occurred? Say "Something went wrong". Without alerts, users don't know whether their action worked.
-- **🌐 What Bootstrap does under the hood:** `alert-success` = a green background via Bootstrap CSS variables. `alert-dismissible` adds padding on the right for the close button. `fade show` — CSS transition: opacity 0.15s. The `show` class = opacity: 1. Without it, the alert is invisible (opacity: 0).
-- **❌ Common beginner mistake:** Not configuring `MESSAGE_TAGS` in `settings.py`. By default Django uses the `error` tag, but Bootstrap expects `danger`. Without the mapping, `alert-error` is not a valid Bootstrap class.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** An Alert is a temporary message that tells the user what just happened. Green = good. Red = bad. Yellow = attention. Blue = information.
+    - **📚 Why it exists:** Users need feedback after their actions. Saved a note? Say "Saved!". An error occurred? Say "Something went wrong". Without alerts, users don't know whether their action worked.
+    - **🌐 What Bootstrap does under the hood:** `alert-success` = a green background via Bootstrap CSS variables. `alert-dismissible` adds padding on the right for the close button. `fade show` — CSS transition: opacity 0.15s. The `show` class = opacity: 1. Without it, the alert is invisible (opacity: 0).
+    - **❌ Common beginner mistake:** Not configuring `MESSAGE_TAGS` in `settings.py`. By default Django uses the `error` tag, but Bootstrap expects `danger`. Without the mapping, `alert-error` is not a valid Bootstrap class.
 
 **Django Messages → Bootstrap Alerts — how it works:**
 
@@ -973,7 +1194,6 @@ The user sees: a green banner with the text "Saved!"
 
 Key point: messages are one-time messages. After being displayed, they disappear. If you refresh the page, the banner won't appear again.
 
-## 8. Components — Alerts and Flash messages
 
 ### Django messages → Bootstrap alerts
 
@@ -1043,14 +1263,13 @@ Static alerts are for permanent messages (not flash). `role="alert"` is an impor
 </div>
 ```
 
----
+## 13. Components — Modal
 
----
-- **🧠 Mental model:** A Modal is a dialog window that appears ON TOP of the page. The page becomes unclickable (backdrop). The user focuses on one task — confirming, filling in a form, viewing details.
-- **📚 Why it exists:** Modal windows let you perform an action without navigating to a new page. "Are you sure you want to delete?" — you don't need a separate confirmation page, a modal is enough.
-- **🌐 What Bootstrap does under the hood:** Bootstrap JS adds a modal-backdrop (a dark overlay) directly into `<body>`, sets `overflow: hidden` on `<body>` (the scrollbar disappears), manages z-index so the modal is always on top of everything, and tracks clicks outside the modal to close it.
-- **❌ Common beginner mistake:** Placing a Modal inside a `.card` or an element with `transform`, `filter` or its own z-index stacking context. The Modal may end up under the backdrop or be positioned relative to the parent. Bootstrap recommends placing a Modal as close to the top level of the DOM as possible: in Django, at the end of `{% block content %}` outside any cards, or in a separate block before `</body>`.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** A Modal is a dialog window that appears ON TOP of the page. The page becomes unclickable (backdrop). The user focuses on one task — confirming, filling in a form, viewing details.
+    - **📚 Why it exists:** Modal windows let you perform an action without navigating to a new page. "Are you sure you want to delete?" — you don't need a separate confirmation page, a modal is enough.
+    - **🌐 What Bootstrap does under the hood:** Bootstrap JS adds a modal-backdrop (a dark overlay) directly into `<body>`, sets `overflow: hidden` on `<body>` (the scrollbar disappears), manages z-index so the modal is always on top of everything, and tracks clicks outside the modal to close it.
+    - **❌ Common beginner mistake:** Placing a Modal inside a `.card` or an element with `transform`, `filter` or its own z-index stacking context. The Modal may end up under the backdrop or be positioned relative to the parent. Bootstrap recommends placing a Modal as close to the top level of the DOM as possible: in Django, at the end of `{% block content %}` outside any cards, or in a separate block before `</body>`.
 
 **Why a Modal is best kept at the top level of the DOM:**
 
@@ -1084,7 +1303,6 @@ Bootstrap fires the shown.bs.modal event (transition FINISHED)
 The user sees the modal, the page is covered by a semi-transparent backdrop
 ```
 
-## 9. Components — Modal
 
 ### Modal architecture
 
@@ -1211,14 +1429,13 @@ Bootstrap provides 7 Modal sizes and 2 behavior modifiers. `modal-dialog-centere
 <div class="modal-dialog modal-dialog-scrollable"> <!-- Scrolling inside -->
 ```
 
----
+## 14. Bootstrap JavaScript — Data API and Event Lifecycle
 
----
-- **🧠 Mental model:** Bootstrap JS has TWO APIs — a declarative one (HTML attributes) and a programmatic one (JavaScript). Declarative = "describe what you want in HTML". Programmatic = "control behavior through code".
-- **📚 Why it exists:** The declarative API (data-bs-*) is for simple cases without JS. The programmatic JS API is for dynamic scenarios where behavior has to be controlled from code (open a Modal after an AJAX load, close it after a successful submit, etc.).
-- **🌐 What Bootstrap does under the hood:** When the page loads, Bootstrap JS reads the whole DOM and automatically initializes components with `data-bs-*` attributes. This happens through a `DOMContentLoaded` listener. Tooltip and Popover are the exception: they require explicit initialization via JS.
-- **❌ Common beginner mistake:** Using `data-bs-toggle="tooltip"` without JavaScript initialization. Unlike Modal and Collapse, Tooltip and Popover REQUIRE a call to `new bootstrap.Tooltip(element)`.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** Bootstrap JS has TWO APIs — a declarative one (HTML attributes) and a programmatic one (JavaScript). Declarative = "describe what you want in HTML". Programmatic = "control behavior through code".
+    - **📚 Why it exists:** The declarative API (data-bs-*) is for simple cases without JS. The programmatic JS API is for dynamic scenarios where behavior has to be controlled from code (open a Modal after an AJAX load, close it after a successful submit, etc.).
+    - **🌐 What Bootstrap does under the hood:** When the page loads, Bootstrap JS reads the whole DOM and automatically initializes components with `data-bs-*` attributes. This happens through a `DOMContentLoaded` listener. Tooltip and Popover are the exception: they require explicit initialization via JS.
+    - **❌ Common beginner mistake:** Using `data-bs-toggle="tooltip"` without JavaScript initialization. Unlike Modal and Collapse, Tooltip and Popover REQUIRE a call to `new bootstrap.Tooltip(element)`.
 
 **Data API = the HTML-driven approach:**
 
@@ -1231,7 +1448,6 @@ Create instances and call methods programmatically. Needed when:
 - You need to react to lifecycle events (`shown.bs.modal`)
 - You need to destroy an instance and avoid memory leaks (`modal.dispose()`)
 
-## 10. Bootstrap JavaScript — Data API and Event Lifecycle
 
 ### The declarative approach — Data API
 
@@ -1360,14 +1576,13 @@ Popper.js is already included in `bootstrap.bundle.min.js`. If you include Boots
 **Note:** For a Dropdown inside `.navbar`, Popper is **not used**.
 Static positioning is sufficient inside a navbar.
 
----
+## 15. Accessibility in Bootstrap
 
----
-- **🧠 Mental model:** ARIA (Accessible Rich Internet Applications) is a "hidden layer" of HTML, invisible to the eye but understandable to screen readers. Imagine that a screen reader is a blind but very smart reader: it reads the text and the ARIA hints to describe the structure of the page.
-- **📚 Why it exists:** Websites must be accessible to people with disabilities (about 15% of the population). Laws in many countries require web accessibility (the WCAG standard). Bootstrap helps you meet these requirements out of the box.
-- **🌐 What Bootstrap does under the hood:** Bootstrap JS automatically manages ARIA attributes on dynamic components. For example, when a Dropdown opens, Bootstrap JS changes `aria-expanded` from `false` to `true`. You describe the initial state, and Bootstrap keeps it up to date.
-- **❌ Common beginner mistake:** Thinking it's enough to just make it look good. A button with an icon and no text (`<button><svg/></button>`) is silence for a screen reader. ALWAYS add an `aria-label` or `visually-hidden` text.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** ARIA (Accessible Rich Internet Applications) is a "hidden layer" of HTML, invisible to the eye but understandable to screen readers. Imagine that a screen reader is a blind but very smart reader: it reads the text and the ARIA hints to describe the structure of the page.
+    - **📚 Why it exists:** Websites must be accessible to people with disabilities (about 15% of the population). Laws in many countries require web accessibility (the WCAG standard). Bootstrap helps you meet these requirements out of the box.
+    - **🌐 What Bootstrap does under the hood:** Bootstrap JS automatically manages ARIA attributes on dynamic components. For example, when a Dropdown opens, Bootstrap JS changes `aria-expanded` from `false` to `true`. You describe the initial state, and Bootstrap keeps it up to date.
+    - **❌ Common beginner mistake:** Thinking it's enough to just make it look good. A button with an icon and no text (`<button><svg/></button>`) is silence for a screen reader. ALWAYS add an `aria-label` or `visually-hidden` text.
 
 **Why Bootstrap includes ARIA:**
 
@@ -1381,7 +1596,6 @@ It's not enough for a site to LOOK accessible. Screen readers need SEMANTIC hint
 
 CSS positions the element outside the viewport (1×1 pixel, clipped) — it is in the DOM and available to screen readers, but invisible to users. This is the standard pattern for adding context to icon buttons.
 
-## 11. Accessibility in Bootstrap
 
 ### ARIA standards — required attributes
 
@@ -1447,7 +1661,7 @@ The `visually-hidden` class is the standard way to add context for screen reader
 
 ---
 
-## 12. Anti-patterns — Common mistakes
+## 16. Anti-patterns — Common mistakes
 
 ### Grid Anti-patterns
 
@@ -1525,14 +1739,13 @@ modal.dispose();
 // overflow-y: hidden from .table-responsive will clip the dropdown menu!
 ```
 
----
+## 17. Complete example — Django + Bootstrap 5
 
----
-- **🧠 Mental model:** This complete example is like an assembly line: `base.html` = the factory frame (navigation, flash messages, footer), `note_list.html` = a specific product (a Grid of cards + a Modal). Every part you've learned — Grid, Navbar, Card, Modal, Flash Messages — comes together here.
-- **📚 Why it exists:** Learning examples often show components separately. This example shows how they all interact in a real Django project: template inheritance, passing JS through blocks, one Modal for many items.
-- **🌐 What Bootstrap does under the hood:** `d-flex flex-column min-vh-100` on `<body>` + `flex-grow-1` on `<main>` = the "sticky footer" pattern. The footer is always at the bottom of the viewport even if there's little content. `sticky-top` on the navbar = the navbar stays attached to the top while scrolling.
-- **❌ Common beginner mistake:** Not understanding that `{% block extra_js %}{% endblock %}` in base.html lets child templates add page-specific JavaScript. Without this block, the JavaScript for the Modal in `note_list.html` won't be included in `base.html`.
----
+!!! abstract "In short"
+    - **🧠 Mental model:** This complete example is like an assembly line: `base.html` = the factory frame (navigation, flash messages, footer), `note_list.html` = a specific product (a Grid of cards + a Modal). Every part you've learned — Grid, Navbar, Card, Modal, Flash Messages — comes together here.
+    - **📚 Why it exists:** Learning examples often show components separately. This example shows how they all interact in a real Django project: template inheritance, passing JS through blocks, one Modal for many items.
+    - **🌐 What Bootstrap does under the hood:** `d-flex flex-column min-vh-100` on `<body>` + `flex-grow-1` on `<main>` = the "sticky footer" pattern. The footer is always at the bottom of the viewport even if there's little content. `sticky-top` on the navbar = the navbar stays attached to the top while scrolling.
+    - **❌ Common beginner mistake:** Not understanding that `{% block extra_js %}{% endblock %}` in base.html lets child templates add page-specific JavaScript. Without this block, the JavaScript for the Modal in `note_list.html` won't be included in `base.html`.
 
 **How to read this example:**
 
@@ -1541,7 +1754,6 @@ modal.dispose();
 3. Note `{% block extra_js %}` at the end of `note_list.html` — this is where page-specific JavaScript is passed into the base template
 4. The Modal sits at the end of `{% block content %}`, outside the cards. This works because `.modal` has `position: fixed`, and the `<main>` and `.container` wrappers in this `base.html` have no `transform` or z-index stacking context of their own. If such wrappers appear, move the Modal into a separate block before `</body>`
 
-## 13. Complete example — Django + Bootstrap 5
 
 ### Project structure
 
@@ -1748,7 +1960,7 @@ deleteModal.addEventListener('show.bs.modal', function(e) {
 
 ---
 
-## 14. Self-check questions
+## 18. Self-check questions
 
 1. Why must `<div class="row">` always be inside a `.container`?
 2. What does `col-12 col-md-6 col-lg-4` mean? Describe the behavior at 3 screen sizes.
