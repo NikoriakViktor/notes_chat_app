@@ -1,0 +1,124 @@
+# ViewSet і роутер
+
+## `NoteViewSet`: лише координація { #viewset }
+
+```python
+# notes_app/api.py
+from rest_framework import permissions, serializers, viewsets
+from rest_framework.decorators import action
+from rest_framework.exceptions import NotFound
+from rest_framework.response import Response
+
+from . import selectors, services
+from .models import Note
+
+
+class NoteViewSet(viewsets.ViewSet):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def _get_note(self, request, pk):
+        try:
+            return selectors.get_note_detail(request.user, pk)
+        except Note.DoesNotExist:
+            raise NotFound("Нотатку не знайдено.")
+
+    def list(self, request):
+        notes = selectors.get_user_notes(request.user, search=request.query_params.get("search"))
+        return Response(NoteOutputSerializer(notes, many=True).data)
+
+    def retrieve(self, request, pk=None):
+        return Response(NoteOutputSerializer(self._get_note(request, pk)).data)
+
+    def create(self, request):
+        data = NoteInputSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        note = services.create_note(user=request.user, **data.validated_data)
+        return Response(NoteOutputSerializer(note).data, status=201)
+
+    @action(detail=True, methods=["post"])
+    def pin(self, request, pk=None):
+        note = services.toggle_pin_note(self._get_note(request, pk))
+        return Response(NoteOutputSerializer(note).data)
+```
+
+Кожен метод — три рядки за однією схемою: **прочитати або перевірити → викликати selector чи service → серіалізувати**.
+
+| Метод | HTTP | Що викликає |
+|---|---|---|
+| `list` | `GET /api/notes/` | `selectors.get_user_notes(user, search=...)` — нотатки користувача і його груп, `select_related`/`prefetch_related` |
+| `retrieve` | `GET /api/notes/<id>/` | `selectors.get_note_detail(user, pk)` |
+| `create` | `POST /api/notes/` | `NoteInputSerializer` → `services.create_note(user=request.user, ...)` |
+| `pin` | `POST /api/notes/<id>/pin/` | `selectors.get_note_detail` → `services.toggle_pin_note(note)` |
+
+### Чому `ViewSet`, а не `ModelViewSet`
+
+`ModelViewSet` з `queryset = Note.objects.all()` дає повний CRUD одним рядком, і саме тому він небезпечний тут: він працює з **усіма** нотатками і зберігає їх через серіалізатор, в обхід services. Довелося б переписувати `get_queryset`, `perform_create` і права. `viewsets.ViewSet` нічого не робить сам — ми явно пишемо кожну дію і явно кличемо selectors і services.
+
+### Чому чужа нотатка — `404`, а не `403`
+
+`get_note_detail` шукає нотатку лише серед `Q(user=user) | Q(group__in=user_groups)`. Для Боба особиста нотатка Аліси **не існує** → `Note.DoesNotExist` → `NotFound`. Відповідь `403` сказала б «така нотатка є, але не твоя» — і дозволила б перебором id дізнатися, які нотатки існують.
+
+---
+
+## Роутер: адреси з одного класу { #router }
+
+```python
+# notes_project/urls.py
+from rest_framework.routers import DefaultRouter
+
+from notes_app.api import NoteViewSet
+
+# REST API: /api/notes/, /api/notes/<id>/, /api/notes/<id>/pin/ (див. notes_app/api.py)
+router = DefaultRouter()
+router.register("notes", NoteViewSet, basename="api-note")
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/", include(router.urls)),
+    # Django built-in auth: login, logout, password change
+    path("accounts/", include("django.contrib.auth.urls")),
+    path("", include("notes_app.urls", namespace="notes_app")),
+] + debug_toolbar_urls()
+```
+
+`DefaultRouter` дивиться, які методи є у ViewSet, і сам будує маршрути: `list`/`create` → `api/notes/`, `retrieve` → `api/notes/<pk>/`, `@action(detail=True)` `pin` → `api/notes/<pk>/pin/`. `basename="api-note"` потрібен, бо в `ViewSet` немає `queryset`, з якого роутер узяв би ім'я; з нього утворюються імена маршрутів `api-note-list`, `api-note-detail`, `api-note-pin`.
+
+`/api/` має стояти **перед** `path("", include("notes_app.urls", ...))`, щоб маршрути застосунку не перехопили його.
+
+---
+
+## Що відповідає API: реальна сесія { #session }
+
+Аліса і Боб у групі «Сім'я». В Аліси дві нотатки: особиста (`id=1`) і «Список покупок» (`id=2`) у групі. Запити зроблено через тестовий клієнт DRF на PostgreSQL 16 у Docker:
+
+```text
+anon  GET  /api/notes/            403 {"detail": "Реквізити перевірки достовірності не надані."}
+bob   GET  /api/notes/            200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": false, "notebook": null}]
+bob   GET  /api/notes/1/          404 {"detail": "Нотатку не знайдено."}
+bob   POST /api/notes/            201 {"id": 3, "title": "Нотатка Боба", "content": "", "priority": 4, "priority_label": "🔴 Терміново", "is_pinned": false, "notebook": null}
+bob   POST /api/notes/            400 {"title": ["Це поле обов'язкове."], "priority": ["\"9\" не є коректним вибором."]}
+bob   POST /api/notes/2/pin/      200 {"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}
+bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}]
+```
+
+Що тут видно:
+
+- **Анонім — `403`, не `401`.** `SessionAuthentication` не задає заголовок `WWW-Authenticate`, тож DRF відповідає `403`. З JWT буде `401` (див. [Що далі: JWT і кеш](jwt_and_cache.md)).
+- **Боб бачить лише нотатку групи.** Особиста нотатка Аліси не в списку, а за прямим id — `404`.
+- **Власник нової нотатки — Боб**, хоча в тілі запиту про власника нічого немає.
+- **Боб може закріпити нотатку групи.** Доступ визначає selector: член групи має доступ до спільної нотатки.
+- **`?search=`** доходить до `get_user_notes(search=...)`.
+
+### Спробувати самому в браузері
+
+```bash
+docker compose up -d
+```
+
+Увійди на `http://localhost:8001/accounts/login/` (демо-користувачі — з `seed_demo_data`, див. [Seed Data](../09_deployment/seed_data.md)) і відкрий `http://localhost:8001/api/notes/`. DRF покаже **Browsable API** — HTML-сторінку з тим самим JSON і формою для `POST`: сесія і CSRF-токен підставляються самі.
+
+---
+
+**Поглиблено:** [REST API: Django REST Framework](../../06_application_architecture/drf_rest_api_full.md) — що відбувається в `APIView.dispatch()`, `has_permission` і `has_object_permission`, пагінація, throttling.
+
+**Далі:** [Тести API](testing.md).

@@ -17,6 +17,7 @@
 | [Автентифікація](auth_basics_full.md) | `authenticate()`, `login()`, `logout()`, `request.user`, password hashing |
 | [Сесії](sessions_flow_full.md) | session engine, `SESSION_COOKIE_HTTPONLY`, `CSRF_COOKIE_SECURE`, lifecycle |
 | [Права доступу](permissions_full.md) | `@login_required`, object-level permission, `Q`-scoped QuerySet, IDOR |
+| [JWT і токени для API](jwt_tokens_full.md) | сесія vs токен, будова JWT, access і refresh, `djangorestframework-simplejwt`, blacklist |
 | [Архітектура безпеки Django](django_security_architecture_full.md) | middleware order, CSRF, clickjacking, XSS, SQL injection |
 | [Основи безпеки](security_foundations_full.md) | CIA тріада, threat modeling, принцип найменших привілеїв |
 | [Типові помилки](security_misconceptions_full.md) | `@login_required` ≠ permission, публічний `pk`, масове призначення |

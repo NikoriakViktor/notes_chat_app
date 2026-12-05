@@ -214,4 +214,6 @@ System check identified 5 issues (0 silenced).
 
 ## Що далі { #next }
 
+[Крок 10. REST API](../10_rest_api/index.md) — ті самі нотатки для мобільного застосунку, бота й скрипта: DRF поверх наявних selectors і services.
+
 [Notes Chat App: огляд проєкту](../../12_final_project/README.md) — архітектура, моделі, тести й деплоймент фінального застосунку однією картиною.

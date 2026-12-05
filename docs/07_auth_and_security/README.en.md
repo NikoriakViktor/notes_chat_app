@@ -17,6 +17,7 @@
 | [Authentication](auth_basics_full.md) | `authenticate()`, `login()`, `logout()`, `request.user`, password hashing |
 | [Sessions](sessions_flow_full.md) | session engine, `SESSION_COOKIE_HTTPONLY`, `CSRF_COOKIE_SECURE`, lifecycle |
 | [Permissions](permissions_full.md) | `@login_required`, object-level permission, `Q`-scoped QuerySet, IDOR |
+| [JWT and API tokens](jwt_tokens_full.md) | session vs token, JWT structure, access and refresh, `djangorestframework-simplejwt`, blacklist |
 | [Django security architecture](django_security_architecture_full.md) | middleware order, CSRF, clickjacking, XSS, SQL injection |
 | [Security foundations](security_foundations_full.md) | CIA triad, threat modeling, principle of least privilege |
 | [Common mistakes](security_misconceptions_full.md) | `@login_required` ≠ permission, public `pk`, mass assignment |

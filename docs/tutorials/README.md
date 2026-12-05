@@ -13,10 +13,13 @@
                                                                       │
                                                                       ▼
 [9] Deployment ◄── [8] Celery ◄── [7] WebSocket ◄── [6] Тести ◄── [5] Auth ◄── [4] Forms + UI
+      │
+      ▼
+[10] REST API
 ```
 
 Кроки 1–4 — standalone навчальні проєкти.
-Кроки 5–9 — розвиток **notes_chat_app** (фінальний production-застосунок).
+Кроки 5–10 — розвиток **notes_chat_app** (фінальний production-застосунок).
 
 ---
 
@@ -27,7 +30,7 @@ hello_project        ← Крок 1  — один view, SQLite, без моде�
 bootstrap_notes      ← Крок 2  — перша модель, Django Admin
 notes_project        ← Крок 3  — CRUD, selectors/services, PostgreSQL
 crispy_notes         ← Крок 4  — ModelForm, Bootstrap 5, template inheritance
-notes_chat_app       ← Кроки 5–9 — auth, testing, WebSocket, Celery, Docker, CI
+notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
 ```
 
 Кожен standalone-проєкт — **окремий репозиторій**, не гілка notes_chat_app.
@@ -49,6 +52,7 @@ notes_chat_app       ← Кроки 5–9 — auth, testing, WebSocket, Celery, 
 | 7 | [WebSocket](#крок-7-async-та-websocket) | notes_chat_app | Channels, Redis, ASGI | IX | consumer-тест проходить |
 | 8 | [Celery](#крок-8-celery-та-фонові-задачі) | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | нагадування надходять по email + toast у браузері |
 | 9 | [Deployment](#крок-9-deployment-та-ci) | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
+| 10 | [REST API](#крок-10-rest-api) | notes_chat_app | DRF: серіалізатори, ViewSet, роутер; далі JWT і кеш | VI, VII | `test_api` — 4 тести зелені |
 
 ---
 
@@ -441,6 +445,35 @@ jobs:
 
 ---
 
+## Крок 10. REST API
+
+> **Туторіал:** [10 — REST API](10_rest_api/index.md)
+
+**Проблема:** нотатки доступні лише браузеру; мобільному застосунку, боту чи скрипту потрібен JSON.
+
+**Що будуємо:** `notes_app/api.py` — DRF API нотаток **поверх наявних** selectors і services:
+
+```text
+GET  /api/notes/            список (нотатки користувача і його груп, ?search=)
+POST /api/notes/            створити; власник — request.user
+GET  /api/notes/<id>/       одна нотатка; чужа → 404
+POST /api/notes/<id>/pin/   закріпити / відкріпити
+```
+
+**Архітектура на цьому кроці:**
+
+```
+браузер  → views.py ─┐
+                     ├─► selectors.py / services.py → models.py
+програма → api.py  ──┘
+```
+
+**Нові концепти:** Input/Output-серіалізатори, `viewsets.ViewSet`, `@action`, `DefaultRouter`, `APITestCase`, `force_authenticate`.
+
+**Що далі в цьому кроці:** [JWT](../07_auth_and_security/jwt_tokens_full.md) для клієнтів без браузера і [кеш](../06_application_architecture/django_cache_full.md) для повторюваних читань — вправи з повними главами в книзі.
+
+---
+
 ## Архітектурна еволюція за весь маршрут
 
 | Крок | DB | Auth | Форми | Тести | Deploy | Фоновий процес |
@@ -454,6 +487,7 @@ jobs:
 | 7 | PostgreSQL | ✓ | ✓ | + consumer | Daphne ASGI | — |
 | 8 | PostgreSQL | ✓ | ✓ | + test_tasks | Daphne ASGI | Celery Worker + Beat |
 | 9 | PostgreSQL | ✓ | ✓ | + Selenium | Docker + Nginx + CI | Celery Worker + Beat |
+| 10 | PostgreSQL | + API (session) | + серіалізатори | + test_api | Docker + Nginx + CI | Celery Worker + Beat |
 
 ---
 

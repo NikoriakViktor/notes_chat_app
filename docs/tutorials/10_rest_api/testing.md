@@ -1,0 +1,96 @@
+# Тести API
+
+## `APITestCase` і дві групи користувачів { #setup }
+
+```python
+# notes_app/tests/test_api.py
+from django.contrib.auth.models import Group, User
+from rest_framework.test import APITestCase
+
+from notes_app import services
+
+
+class NoteApiTests(APITestCase):
+    def setUp(self):
+        self.alice = User.objects.create_user("alice", password="pass-alice")
+        self.bob = User.objects.create_user("bob", password="pass-bob")
+        self.family = Group.objects.create(name="Сім'я")
+        self.alice.groups.add(self.family)
+        self.bob.groups.add(self.family)
+        self.private = services.create_note(user=self.alice, title="Особиста нотатка Аліси")
+        self.shared = services.create_note(user=self.alice, title="Список покупок", group=self.family)
+```
+
+- `APITestCase` — той самий `TestCase` з транзакцією на тест, але `self.client` — це `APIClient`: уміє `format="json"` і `force_authenticate`.
+- Дані створюються **через services**, як у справжньому застосунку, а не через `Note.objects.create`.
+- Дві нотатки Аліси — особиста і групова — дають обидва випадки доступу для Боба.
+
+---
+
+## Чотири тести — чотири правила { #tests }
+
+```python
+    def test_login_required(self):
+        self.assertEqual(self.client.get("/api/notes/").status_code, 403)
+
+    def test_bob_sees_only_group_notes(self):
+        self.client.force_authenticate(self.bob)
+        titles = [n["title"] for n in self.client.get("/api/notes/").data]
+        self.assertEqual(titles, ["Список покупок"])
+        self.assertEqual(self.client.get(f"/api/notes/{self.private.pk}/").status_code, 404)
+
+    def test_create_sets_owner_from_request(self):
+        self.client.force_authenticate(self.bob)
+        response = self.client.post("/api/notes/", {"title": "Нотатка Боба", "priority": 4}, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["priority_label"], "🔴 Терміново")
+        self.assertEqual(services.Note.objects.get(pk=response.data["id"]).user, self.bob)
+
+    def test_pin_toggles(self):
+        self.client.force_authenticate(self.alice)
+        first = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
+        second = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
+        self.assertEqual((first, second), (True, False))
+```
+
+| Тест | Яке правило захищає | Що зламається, якщо тест упаде |
+|---|---|---|
+| `test_login_required` | API без входу закрите | будь-хто читає нотатки |
+| `test_bob_sees_only_group_notes` | **IDOR**: список і пряма адреса обмежені selector-ом | Боб читає особисті нотатки Аліси |
+| `test_create_sets_owner_from_request` | власник — з `request.user`, не з тіла | нотатки «від імені» інших |
+| `test_pin_toggles` | `pin` перемикає туди й назад | дія ламає стан нотатки |
+
+`force_authenticate(user)` пропускає вхід: тест перевіряє API, а не форму логіну. Як працює сам вхід, перевіряють тести views з [Кроку 6](../06_testing/test_views.md).
+
+!!! tip "Переконайся, що IDOR-тест справді ловить помилку"
+    Тимчасово заміни в `NoteViewSet.list` виклик selector-а на `Note.objects.all()` і запусти тести: `test_bob_sees_only_group_notes` має впасти. Поверни selector — тест знову зелений. Тест, який ніколи не падав, нічого не доводить.
+
+---
+
+## Запуск { #run }
+
+З кореня репозиторію, у Docker (PostgreSQL піднімається автоматично):
+
+```text
+$ docker compose run --rm web python manage.py test notes_app.tests.test_api -v 2
+...
+System check identified no issues (0 silenced).
+test_bob_sees_only_group_notes (notes_app.tests.test_api.NoteApiTests.test_bob_sees_only_group_notes) ... ok
+test_create_sets_owner_from_request (notes_app.tests.test_api.NoteApiTests.test_create_sets_owner_from_request) ... ok
+test_login_required (notes_app.tests.test_api.NoteApiTests.test_login_required) ... ok
+test_pin_toggles (notes_app.tests.test_api.NoteApiTests.test_pin_toggles) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.959s
+
+OK
+Destroying test database for alias 'default' ('test_notes_db')...
+```
+
+У CI (`.github/workflows/django-tests.yml`) `notes_app.tests.test_api` входить і в основний прогін тестів, і в звіт покриття — нічого додавати не треба.
+
+---
+
+**Поглиблено:** [Django Testing](../../08_testing_and_quality/django_testing_full.md), [Testing Cheatsheet](../../reference/testing_cheatsheet.md).
+
+**Далі:** [Що далі: JWT і кеш](jwt_and_cache.md).

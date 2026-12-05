@@ -214,4 +214,6 @@ You know how to:
 
 ## What's next { #next }
 
+[Step 10. REST API](../10_rest_api/index.md): the same notes for a mobile app, a bot and a script: DRF on top of the existing selectors and services.
+
 [Notes Chat App: project overview](../../12_final_project/README.md): the architecture, models, tests and deployment of the final application in one picture.

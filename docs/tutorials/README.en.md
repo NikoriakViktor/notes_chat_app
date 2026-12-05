@@ -13,10 +13,13 @@ Each step solves **one specific problem** and leaves behind a working applicatio
                                                                       │
                                                                       ▼
 [9] Deployment ◄── [8] Celery ◄── [7] WebSocket ◄── [6] Tests ◄── [5] Auth ◄── [4] Forms + UI
+      │
+      ▼
+[10] REST API
 ```
 
 Steps 1–4 are standalone learning projects.
-Steps 5–9 develop **notes_chat_app** (the final production application).
+Steps 5–10 develop **notes_chat_app** (the final production application).
 
 ---
 
@@ -27,7 +30,7 @@ hello_project        ← Step 1  — one view, SQLite, no models
 bootstrap_notes      ← Step 2  — the first model, Django Admin
 notes_project        ← Step 3  — CRUD, selectors/services, PostgreSQL
 crispy_notes         ← Step 4  — ModelForm, Bootstrap 5, template inheritance
-notes_chat_app       ← Steps 5–9 — auth, testing, WebSocket, Celery, Docker, CI
+notes_chat_app       ← Steps 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
 ```
 
 Each standalone project is a **separate repository**, not a branch of notes_chat_app.
@@ -49,6 +52,7 @@ It shows only the concept needed at that step.
 | 7 | [WebSocket](#step-7-async-and-websocket) | notes_chat_app | Channels, Redis, ASGI | IX | the consumer test passes |
 | 8 | [Celery](#step-8-celery-and-background-tasks) | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | reminders arrive by email + toast in the browser |
 | 9 | [Deployment](#step-9-deployment-and-ci) | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
+| 10 | [REST API](#step-10-rest-api) | notes_chat_app | DRF: serializers, ViewSet, router; then JWT and cache | VI, VII | `test_api`: 4 tests green |
 
 ---
 
@@ -441,6 +445,35 @@ jobs:
 
 ---
 
+## Step 10. REST API
+
+> **Tutorial:** [10: REST API](10_rest_api/index.md)
+
+**Problem:** the notes are available only to the browser; a mobile app, a bot or a script needs JSON.
+
+**What we build:** `notes_app/api.py`, a DRF notes API **on top of the existing** selectors and services:
+
+```text
+GET  /api/notes/            list (the user's notes and their groups' notes, ?search=)
+POST /api/notes/            create; the owner is request.user
+GET  /api/notes/<id>/       one note; someone else's → 404
+POST /api/notes/<id>/pin/   pin / unpin
+```
+
+**Architecture at this step:**
+
+```
+browser  → views.py ─┐
+                     ├─► selectors.py / services.py → models.py
+program  → api.py  ──┘
+```
+
+**New concepts:** Input/Output serializers, `viewsets.ViewSet`, `@action`, `DefaultRouter`, `APITestCase`, `force_authenticate`.
+
+**What's next in this step:** [JWT](../07_auth_and_security/jwt_tokens_full.md) for clients without a browser and a [cache](../06_application_architecture/django_cache_full.md) for repeated reads: exercises with full chapters in the book.
+
+---
+
 ## Architectural evolution across the whole route
 
 | Step | DB | Auth | Forms | Tests | Deploy | Background process |
@@ -454,6 +487,7 @@ jobs:
 | 7 | PostgreSQL | ✓ | ✓ | + consumer | Daphne ASGI | — |
 | 8 | PostgreSQL | ✓ | ✓ | + test_tasks | Daphne ASGI | Celery Worker + Beat |
 | 9 | PostgreSQL | ✓ | ✓ | + Selenium | Docker + Nginx + CI | Celery Worker + Beat |
+| 10 | PostgreSQL | + API (session) | + serializers | + test_api | Docker + Nginx + CI | Celery Worker + Beat |
 
 ---
 
