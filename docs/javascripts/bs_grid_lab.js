@@ -52,7 +52,7 @@
       '<div class="container">\n' +
       '<div class="d-flex justify-content-between align-items-center mb-4">\n  <div><h1 class="h2 mb-1">Мої нотатки</h1><p class="text-muted mb-0">5 нотаток</p></div>\n  <a class="btn btn-primary">+ Нова нотатка</a>\n</div>\n' +
       '<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">\n' +
-      CARD("Купити молоко", "2 л, 2.5%") + CARD("Урок 35: форми", "Повторити ModelForm і PRG") + CARD("Ідеї для проєкту", "Сітка карток, пошук, теги") + CARD("Подзвонити мамі", "") + CARD("Розділ про Bootstrap", "container → row → col") +
+      CARD("Купити молоко", "2 л, 2.5%") + CARD("Вивчити форми", "Повторити ModelForm і PRG") + CARD("Ідеї для проєкту", "Сітка карток, пошук, теги") + CARD("Подзвонити мамі", "") + CARD("Розділ про Bootstrap", "container → row → col") +
       '</div>\n</div>',
     form:
       '<div class="container">\n' +
@@ -62,7 +62,7 @@
       '        <div class="d-flex justify-content-between"><a class="btn btn-outline-secondary">Скасувати</a><button class="btn btn-primary">Створити</button></div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>',
     sidebar:
       '<div class="container">\n<div class="row g-4">\n  <aside class="col-12 col-lg-3">\n    <div class="card"><div class="card-body"><h6>Фільтр</h6><input class="form-control form-control-sm" placeholder="Пошук…"></div></div>\n  </aside>\n  <section class="col-12 col-lg-9">\n    <div class="row row-cols-1 row-cols-md-2 g-4">\n' +
-      CARD("Купити молоко", "2 л, 2.5%") + CARD("Урок 35: форми", "Повторити ModelForm і PRG") + CARD("Ідеї для проєкту", "Сітка карток, пошук, теги") +
+      CARD("Купити молоко", "2 л, 2.5%") + CARD("Вивчити форми", "Повторити ModelForm і PRG") + CARD("Ідеї для проєкту", "Сітка карток, пошук, теги") +
       '    </div>\n  </section>\n</div>\n</div>'
   };
   var DEMO_CSS =

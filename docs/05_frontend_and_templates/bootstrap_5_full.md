@@ -5,7 +5,7 @@
 > потім — **читати класи** Bootstrap як речення, і лише потім — компоненти.
 > Усі приклади з «живими» вікнами нижче — справжній Bootstrap 5.3: тягни повзунок ширини і дивись, як перебудовується сторінка.
 
-**Проєкт для практики:** урок 35 курсу, `django_bootstrap_project` (Bootstrap Notes) — шаблони `base.html`, `note_list.html`, `note_form.html`. Покроково — [Zero to Hero · крок 2](../tutorials/02_first_model/modelform_and_crud.md). У папці уроку є презентація `Як працює Bootstrap.html` з тими самими ідеями.
+**Проєкт для практики:** Bootstrap Notes з маршруту Zero to Hero — шаблони `base.html`, `note_list.html`, `note_form.html`. Покроково — [крок 2](../tutorials/02_first_model/modelform_and_crud.md).
 
 **Маршрут розділу:**
 
@@ -27,7 +27,7 @@
 
 ### Проблема: дані є, дизайну немає
 
-В уроці 34 список нотаток уже працював: view бере `Note.objects.all()`, шаблон друкує `{% for note in notes %}`. Але сторінка виглядала як документ 1995 року: шрифт Times, сині підкреслені посилання, усе на всю ширину монітора.
+Уявімо: список нотаток уже працює: view бере `Note.objects.all()`, шаблон друкує `{% for note in notes %}`. Але сторінка виглядала як документ 1995 року: шрифт Times, сині підкреслені посилання, усе на всю ширину монітора.
 
 Наївне рішення — написати свій CSS: відступи, кольори, «три картки в ряд, а на телефоні одна». Це сотні рядків, і кожна команда пише їх заново (і з різними багами).
 
@@ -36,10 +36,10 @@
 **Bootstrap** — це один великий CSS-файл (і окремий JS-файл), який браузер завантажує з CDN. У файлі вже описані тисячі правил: `.btn`, `.card`, `.row`, `.col-md-6`, `.mb-3`… Ти **не пишеш CSS — ти обираєш класи** в HTML.
 
 ```html
-<!-- урок 34: голий HTML -->
+<!-- без Bootstrap: голий HTML -->
 <li><a href="/notes/1/">Купити молоко</a></li>
 
-<!-- урок 35: ті самі дані + класи Bootstrap -->
+<!-- з Bootstrap: ті самі дані + класи -->
 <div class="col">
   <div class="card h-100 shadow-sm">
     <div class="card-body">
@@ -363,7 +363,7 @@ Bootstrap дає кожній коробці **ім'я** (клас). Твоя р
 
 ## 5. Від view до пікселів: хто що робить { #django-flow }
 
-Найчастіша плутанина у Django-програмістів: «де саме Bootstrap розставляє колонки?» Пройдімо один запит до `/notes/` у `django_bootstrap_project`:
+Найчастіша плутанина у Django-програмістів: «де саме Bootstrap розставляє колонки?» Пройдімо один запит до `/notes/` у Bootstrap Notes ([крок 2](../tutorials/02_first_model/modelform_and_crud.md)):
 
 ```mermaid
 sequenceDiagram
@@ -386,7 +386,7 @@ sequenceDiagram
 | Крок | Хто | Що відбувається | Що видно |
 |---|---|---|---|
 | 1 | браузер | `GET /notes/` | ширина екрана **не** надсилається |
-| 2 | Django | `urls.py` → `views.note_list` | маршрут з уроку 34 |
+| 2 | Django | `urls.py` → `views.note_list` | звичайна маршрутизація |
 | 3 | Django | `notes = Note.objects.all()`, `context = {'notes': notes}` | лише **дані**, жодного слова про колонки |
 | 4 | Django | `render(request, 'hello_app/note_list.html', context)`: `{% extends 'hello_app/base.html' %}`, `{% for note in notes %}` | шаблонізатор **копіює класи як текст** і підставляє `{{ note.title }}` |
 | 5 | Django | відповідь `200 OK`, `Content-Type: text/html` | Ctrl+U у браузері покаже саме цей HTML |
@@ -408,7 +408,7 @@ sequenceDiagram
 
 ### note_list.html — сітка карток
 
-Справжній файл `hello_app/templates/hello_app/note_list.html` (урок 35) без коментарів, скорочено:
+Файл `hello_app/templates/hello_app/note_list.html` з [кроку 2](../tutorials/02_first_model/modelform_and_crud.md) без коментарів, скорочено:
 
 ```html
 {% extends 'hello_app/base.html' %}
@@ -498,11 +498,11 @@ sequenceDiagram
 
 <div class="bs-lab" data-preset="form" data-width="1100"></div>
 
-| Хто додає Bootstrap-клас до поля форми | Де | Проєкт уроку 35 |
+| Хто додає Bootstrap-клас до поля форми | Де | Де в книзі |
 |---|---|---|
-| `widgets = {... attrs={'class': 'form-control'}}` | `forms.py` | проєкт 1, `django_bootstrap_project` |
+| `widgets = {... attrs={'class': 'form-control'}}` | `forms.py` | Bootstrap Notes, [крок 2](../tutorials/02_first_model/modelform_and_crud.md) |
 | `{% bootstrap_form form %}` (`django-bootstrap5`) | шаблон | див. [§7](#setup) |
-| `{% crispy form %}` (`django-crispy-forms` + `crispy-bootstrap5`) | шаблон + `FormHelper` | проєкт 2, `crispy_notes_project` |
+| `{% crispy form %}` (`django-crispy-forms` + `crispy-bootstrap5`) | шаблон + `FormHelper` | `crispy_notes`, [крок 4](../tutorials/04_templates_and_forms/crispy_forms.md) |
 
 ### Алгоритм: від ескізу до класів
 

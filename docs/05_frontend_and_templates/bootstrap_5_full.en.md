@@ -5,7 +5,7 @@
 > then to **read Bootstrap classes** like sentences, and only then do we get to components.
 > All the examples with "live" windows below are real Bootstrap 5.3: drag the width slider and watch the page rearrange itself.
 
-**Practice project:** lesson 35 of the course, `django_bootstrap_project` (Bootstrap Notes) — templates `base.html`, `note_list.html`, `note_form.html`. Step by step — [Zero to Hero · step 2](../tutorials/02_first_model/modelform_and_crud.md). The lesson folder contains the presentation `Як працює Bootstrap.html` ("How Bootstrap works") with the same ideas.
+**Practice project:** Bootstrap Notes from the Zero to Hero route — templates `base.html`, `note_list.html`, `note_form.html`. Step by step — [step 2](../tutorials/02_first_model/modelform_and_crud.md).
 
 **Chapter route:**
 
@@ -27,7 +27,7 @@
 
 ### The problem: there is data, but no design
 
-In lesson 34 the notes list already worked: the view takes `Note.objects.all()`, the template prints `{% for note in notes %}`. But the page looked like a document from 1995: Times font, blue underlined links, everything stretched across the whole monitor.
+Imagine the notes list already works: the view takes `Note.objects.all()`, the template prints `{% for note in notes %}`. But the page looked like a document from 1995: Times font, blue underlined links, everything stretched across the whole monitor.
 
 The naive solution is to write your own CSS: spacing, colors, "three cards in a row, but one on a phone". That is hundreds of lines, and every team writes them again from scratch (each with different bugs).
 
@@ -36,10 +36,10 @@ The naive solution is to write your own CSS: spacing, colors, "three cards in a 
 **Bootstrap** is one big CSS file (plus a separate JS file) that the browser downloads from a CDN. The file already describes thousands of rules: `.btn`, `.card`, `.row`, `.col-md-6`, `.mb-3`… You **don't write CSS — you choose classes** in your HTML.
 
 ```html
-<!-- lesson 34: bare HTML -->
+<!-- without Bootstrap: bare HTML -->
 <li><a href="/notes/1/">Купити молоко</a></li>
 
-<!-- lesson 35: the same data + Bootstrap classes -->
+<!-- with Bootstrap: the same data + classes -->
 <div class="col">
   <div class="card h-100 shadow-sm">
     <div class="card-body">
@@ -363,7 +363,7 @@ Combinations you should recognize at a glance:
 
 ## 5. From view to pixels: who does what { #django-flow }
 
-The most common confusion among Django developers: "where exactly does Bootstrap arrange the columns?" Let's follow one request to `/notes/` in `django_bootstrap_project`:
+The most common confusion among Django developers: "where exactly does Bootstrap arrange the columns?" Let's follow one request to `/notes/` in Bootstrap Notes ([step 2](../tutorials/02_first_model/modelform_and_crud.md)):
 
 ```mermaid
 sequenceDiagram
@@ -386,7 +386,7 @@ sequenceDiagram
 | Step | Who | What happens | What you see |
 |---|---|---|---|
 | 1 | browser | `GET /notes/` | the screen width is **not** sent |
-| 2 | Django | `urls.py` → `views.note_list` | the route from lesson 34 |
+| 2 | Django | `urls.py` → `views.note_list` | ordinary routing |
 | 3 | Django | `notes = Note.objects.all()`, `context = {'notes': notes}` | only **data**, not a word about columns |
 | 4 | Django | `render(request, 'hello_app/note_list.html', context)`: `{% extends 'hello_app/base.html' %}`, `{% for note in notes %}` | the template engine **copies the classes as text** and fills in `{{ note.title }}` |
 | 5 | Django | response `200 OK`, `Content-Type: text/html` | Ctrl+U in the browser shows exactly this HTML |
@@ -408,7 +408,7 @@ sequenceDiagram
 
 ### note_list.html — a grid of cards
 
-The real file `hello_app/templates/hello_app/note_list.html` (lesson 35) without comments, abridged:
+The file `hello_app/templates/hello_app/note_list.html` from [step 2](../tutorials/02_first_model/modelform_and_crud.md) without comments, abridged:
 
 ```html
 {% extends 'hello_app/base.html' %}
@@ -498,11 +498,11 @@ A form stretched across the whole monitor is awkward: a field 1200px wide. So th
 
 <div class="bs-lab" data-preset="form" data-width="1100"></div>
 
-| Who adds the Bootstrap class to a form field | Where | Lesson 35 project |
+| Who adds the Bootstrap class to a form field | Where | Where in the book |
 |---|---|---|
-| `widgets = {... attrs={'class': 'form-control'}}` | `forms.py` | project 1, `django_bootstrap_project` |
+| `widgets = {... attrs={'class': 'form-control'}}` | `forms.py` | Bootstrap Notes, [step 2](../tutorials/02_first_model/modelform_and_crud.md) |
 | `{% bootstrap_form form %}` (`django-bootstrap5`) | template | see [§7](#setup) |
-| `{% crispy form %}` (`django-crispy-forms` + `crispy-bootstrap5`) | template + `FormHelper` | project 2, `crispy_notes_project` |
+| `{% crispy form %}` (`django-crispy-forms` + `crispy-bootstrap5`) | template + `FormHelper` | `crispy_notes`, [step 4](../tutorials/04_templates_and_forms/crispy_forms.md) |
 
 ### Algorithm: from sketch to classes
 
