@@ -628,6 +628,9 @@ flowchart TD
 
 - [Serializers — Transport Layer](django_serializers_full.md) — Input/Output-серіалізатори, порядок валідації, перетворення помилок домену на HTTP.
 - [Права доступу](../07_auth_and_security/permissions_full.md) і [OWASP Top 10](../07_auth_and_security/owasp_top_10_full.md) — IDOR і контроль доступу.
+- [JWT і токени для API](../07_auth_and_security/jwt_tokens_full.md) — вхід для мобільних і сторонніх клієнтів без cookie.
+- [Кешування в Django](django_cache_full.md) — коли API читає те саме знову і знову.
+- [Крок 10. REST API](../tutorials/10_rest_api/index.md) — той самий API покроково в маршруті Zero to Hero.
 - [Django Testing](../08_testing_and_quality/django_testing_full.md) — `APITestCase` і тестова база.
 - [Django Ninja](django_ninja_templates_full.md) — альтернативний підхід до API на Django.
 - Документація: [Django REST framework](https://www.django-rest-framework.org/), [drf-spectacular](https://drf-spectacular.readthedocs.io/).

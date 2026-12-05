@@ -16,6 +16,7 @@ A fat view is the first sign that an application has outgrown its initial struct
 | [Selectors (in depth)](django_selectors_full.md) | scoped QuerySet, Q-filter, `select_related`, returning materialized data |
 | [Serializers](django_serializers_full.md) | DRF-compatible serializers for the API layer |
 | [Celery Tasks](django_tasks_full.md) | background tasks, broker, results, retry |
+| [Caching in Django](django_cache_full.md) | `CACHES`, cache levels, `cache.get_or_set` in selectors, key deletion in services, Redis as a cache |
 
 ---
 

@@ -17,6 +17,7 @@ Fat view — це перший симптом того, що застосуно�
 | [REST API: Django REST Framework](drf_rest_api_full.md) | серіалізатори, ViewSet, роутер, права; API нотаток поверх наявних selectors/services, захист від IDOR, DRF vs Ninja vs FastAPI |
 | [Serializers](django_serializers_full.md) | DRF-сумісні серіалізатори для API-шару |
 | [Celery Tasks](django_tasks_full.md) | background tasks, broker, результати, retry |
+| [Кешування в Django](django_cache_full.md) | `CACHES`, рівні кешу, `cache.get_or_set` у selectors, видалення ключа в services, Redis як кеш |
 
 ---
 
