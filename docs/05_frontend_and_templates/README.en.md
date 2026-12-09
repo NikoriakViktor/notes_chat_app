@@ -20,6 +20,7 @@ The Django Template Language (DTL) turns a Python context into HTML. Bootstrap 5
 | [Django Admin Unfold](django_admin_unfold_full.md) | a modernized admin with Unfold |
 | [Design Foundations](design_foundations_full.md) | color, typography, spacing, UX principles |
 | [From mockup to template](ui_design_tools_full.md) | Figma and Penpot, UI builders, free UI kits, mockup → Django Templates |
+| [Claude Design → Django](claude_design_django_full.md) | design from a prompt, the "Django contract", prompts for pages, forms and moving into templates |
 
 ---
 

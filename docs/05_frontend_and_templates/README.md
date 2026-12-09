@@ -20,6 +20,7 @@ Django Template Language (DTL) перетворює Python-контекст на
 | [Django Admin Unfold](django_admin_unfold_full.md) | модернізований admin з Unfold |
 | [Дизайн-основи](design_foundations_full.md) | колір, типографіка, відступи, UX-принципи |
 | [Від макета до шаблону](ui_design_tools_full.md) | Figma і Penpot, UI-конструктори, безкоштовні UI-набори, макет → Django Templates |
+| [Claude Design → Django](claude_design_django_full.md) | дизайн за промптом, «контракт Django», промпти для сторінок, форм і перенесення в шаблони |
 
 ---
 

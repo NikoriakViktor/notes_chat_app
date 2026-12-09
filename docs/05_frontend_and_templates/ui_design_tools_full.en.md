@@ -135,7 +135,7 @@ flowchart TD
     G --> C["Visual builders<br>Bootstrap Studio · Pinegrow · Windframe"]:::step
     G --> K["Ready UI kits<br>Tabler · AdminLTE · Flowbite · DaisyUI"]:::step
     G --> P["Sandboxes<br>CodePen · Codeply · Tailwind Play"]:::step
-    G --> A["AI generators<br>Google Stitch · v0 · Figma Make"]:::step
+    G --> A["AI generators<br>Claude Design · Stitch · v0"]:::step
     D --> D1["mockup image<br>you write the code yourself"]:::decision
     C --> C1["HTML + CSS<br>with the mouse"]:::decision
     K --> K1["ready HTML<br>copy and adapt"]:::success
@@ -198,7 +198,9 @@ A sandbox is the best place to "try out" a component from the documentation befo
 
 ### 2.5 AI generators — a draft from a description
 
-[Google Stitch](https://stitch.withgoogle.com/), [v0](https://v0.app/) and Figma Make generate an interface from a text description. v0 targets React and Tailwind, so for Django Templates the result has to be rewritten: remove the JSX, `className` → `class`, components → `{% include %}`.
+**Claude Design** (in Claude: **Output → Design** or the Artifacts tab → Design template; available on the Free plan too) draws an interface on a canvas from a chat description and exports HTML or hands the design off to Claude Code. How to write prompts so the result drops straight into Django templates and forms is its own chapter, [Claude Design → Django](claude_design_django_full.md).
+
+[Google Stitch](https://stitch.withgoogle.com/), [v0](https://v0.app/) and Figma Make also generate an interface from a text description. v0 targets React and Tailwind, so for Django Templates the result has to be rewritten: remove the JSX, `className` → `class`, components → `{% include %}`.
 
 !!! warning "AI gives a draft, not a template"
     Generated code often has made-up classes, non-existent icons, forms without `{% csrf_token %}` and hard-coded data. Treat it as a mockup: take the structure, check the code line by line.
@@ -212,6 +214,7 @@ The whole path from idea to page can be done without paying anything:
 | Stage | Free tool | Result |
 |---|---|---|
 | Page sketch | Figma Starter or Penpot | a frame with boxes: header, sidebar, card grid |
+| Design from a description | Claude Design (Free plan) with the "Django contract" | screens and forms ready to move into templates ([chapter](claude_design_django_full.md)) |
 | Ready parts | Bootstrap Examples, Tabler, Bootswatch | HTML that already works on any screen |
 | Component experiment | CodePen, Codeply, Tailwind Play | a tested piece of HTML |
 | Moving into Django | your code editor | `base.html`, `components/*.html`, pages with `{% for %}` |
