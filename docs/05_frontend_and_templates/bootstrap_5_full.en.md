@@ -64,6 +64,8 @@ The naive solution is to write your own CSS: spacing, colors, "three cards in a 
 | **Custom design** | Takes effort | Native |
 | **For Django** | Included with a single `<link>` | Needs a build tool |
 
+How to choose between them, a live "one button, two frameworks" builder, Figma, Penpot and free UI kits are in the chapter [From mockup to template](ui_design_tools_full.md).
+
 **Historical context:** before 2011 every web team built its CSS from scratch, and Internet Explorer 6–8 each had different bugs. Twitter Bootstrap standardized the grid, buttons and forms: one tested CSS file that works everywhere.
 
 ---
