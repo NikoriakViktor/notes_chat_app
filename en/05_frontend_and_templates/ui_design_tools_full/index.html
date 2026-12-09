@@ -1,0 +1,6272 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Django course from the basics to a production-ready application with a WebSocket chat">
+      
+      
+      
+        <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/05_frontend_and_templates/ui_design_tools_full/">
+      
+      
+        <link rel="prev" href="../design_foundations_full/">
+      
+      
+        <link rel="next" href="../../06_application_architecture/">
+      
+      
+        
+          <link rel="alternate" href="../../../05_frontend_and_templates/ui_design_tools_full/" hreflang="uk">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>From mockup to template: Figma and UI kits - Notes Chat App — Django Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#from-mockup-to-template-figma-ui-builders-and-free-ui-kits" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Notes Chat App — Django Course" class="md-header__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Notes Chat App — Django Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              From mockup to template: Figma and UI kits
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../05_frontend_and_templates/ui_design_tools_full/" hreflang="uk" class="md-select__link">
+              Українська
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NikoriakViktor/notes_chat_app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/notes_chat_app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../00_getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../01_web_foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Django Book
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorials/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Zero to Hero
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../12_final_project/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Notes Chat App
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../labs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Practice
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../TEACHING_GUIDE/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  For Teachers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Notes Chat App — Django Course" class="md-nav__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Notes Chat App — Django Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NikoriakViktor/notes_chat_app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NikoriakViktor/notes_chat_app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../00_getting_started/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Django Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01_web_foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I. Web Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I. Web Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/network_foundation_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/http_https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP and HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/http_requests_docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Requests: Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/browser_server_lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser ↔ Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Servers and the Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_web_foundations/network_mermaid_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02_django_core/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part II. Django Core
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part II. Django Core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/django_architecture_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/url_routing_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    URL Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/views_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/request_lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/wsgi_vs_asgi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSGI vs ASGI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/project_structure_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/management_commands_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_django_core/django_mermaid_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03_database_and_orm/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part III. Models, Database and ORM
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part III. Models, Database and ORM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/relational_db_foundations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relational Databases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django ORM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/postgresql_advanced_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/indexing_deep_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indexes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/transactions_concurrency_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/orm_mermaid_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ORM Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04_forms_and_validation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part IV. Forms and Validation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part IV. Forms and Validation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04_forms_and_validation/django_forms_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04_forms_and_validation/crispy_forms_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crispy Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part V. Templates and Frontend
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part V. Templates and Frontend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../html_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTML Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../css_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSS Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_templates_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced_templates_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bootstrap_5_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bootstrap 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_admin_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Admin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_admin_unfold_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Admin Unfold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design_foundations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From mockup to template: Figma and UI kits
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From mockup to template: Figma and UI kits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Why a backend developer needs a mockup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Why a backend developer needs a mockup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-problem-it-works-but-its-ugly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: "it works, but it's ugly"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-solution-decide-how-it-should-look-first-then-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The solution: decide how it should look first, then code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. One button — two approaches
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. One button — two approaches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-to-choose-for-a-django-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to choose for a Django project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tool map
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tool map">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-design-editors--drawing-the-mockup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Design editors — drawing the mockup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-visual-builders--html-with-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Visual builders — HTML with the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ready-ui-kits--the-fastest-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Ready UI kits — the fastest path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sandboxes--write-code-see-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Sandboxes — write code, see the result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ai-generators--a-draft-from-a-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 AI generators — a draft from a description
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A free stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Figma for a backend developer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Figma for a backend developer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-glossary-figma--cssbootstrap--django" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Glossary: Figma → CSS/Bootstrap → Django
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-a-first-mockup-in-20-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 A first mockup in 20 minutes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-how-to-read-a-mockup-when-writing-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 How to read a mockup when writing code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-exporting-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Exporting images
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penpot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Penpot — a free alternative
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#to-django" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. From mockup to Django Templates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. From mockup to Django Templates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-the-algorithm-cut-it-into-pieces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 The algorithm: cut it into pieces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-example-a-card-from-the-mockup--template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Example: a card from the mockup → template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-example-a-table-from-a-ui-kit---for-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Example: a table from a UI kit → {% for %}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. HTML from a builder → Django: checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../06_application_architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part VI. Application Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part VI. Application Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/services_selectors_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services and Selectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_services_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services (In Depth)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_selectors_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selectors (In Depth)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/drf_rest_api_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API: Django REST Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_serializers_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serializers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_tasks_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Celery Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_cache_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06_application_architecture/django_ninja_templates_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Ninja
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../07_auth_and_security/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part VII. Authentication and Security
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part VII. Authentication and Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/auth_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/sessions_flow_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/permissions_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/jwt_tokens_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT and API Tokens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/django_security_architecture_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/security_foundations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/security_misconceptions_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common Misconceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/owasp_top_10_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OWASP Top 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/zero_trust_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero Trust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07_auth_and_security/siem_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../08_testing_and_quality/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part VIII. Testing and Quality
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part VIII. Testing and Quality
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/testing_foundations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/unittest_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    unittest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/pytest_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pytest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/django_testing_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/mocking_and_patching_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/test_data_and_fixtures_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/selenium_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selenium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/ci_cd_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08_testing_and_quality/testing_practice_project_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing in Practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../09_async_and_realtime/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part IX. Async and Real-Time
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part IX. Async and Real-Time
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_01_sync_vs_async_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync vs Async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_02_asyncio_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    asyncio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/asyncio_event_loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    asyncio: Event Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_03_asgi_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASGI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_04_django_async_views_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django Async Views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_05_async_orm_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Async ORM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_06_sync_to_async_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sync_to_async
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_07_async_http_clients_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Async HTTP Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_08_benchmarking_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/async_09_async_use_cases_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Async Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_async_and_realtime/channels_websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket and Channels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../10_linux_and_devops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part X. Linux, DevOps and Deployment
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part X. Linux, DevOps and Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_01_mental_model_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux Mental Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_02_terminal_and_shell_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal and Shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_03_filesystem_navigation_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_04_files_permissions_users_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files and Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_05_processes_ports_services_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes and Ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_06_package_managers_and_software_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_07_ssh_and_remote_server_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH and Servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_08_environment_variables_and_secrets_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_09_bash_scripts_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/linux_10_makefile_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makefile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/docker_and_runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker and Runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10_linux_and_devops/docker_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker: Complete Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_11_django_on_linux_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Django on Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx + Gunicorn/Uvicorn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_13_logs_monitoring_debugging_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_14_docker_basics_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15_docker_compose_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_16_devops_workflow_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_17_kubernetes_overview_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_18_roadmap_next_steps_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../tutorials/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero to Hero
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../12_final_project/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes Chat App
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../labs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../TEACHING_GUIDE/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Teachers
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Why a backend developer needs a mockup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Why a backend developer needs a mockup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-problem-it-works-but-its-ugly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: "it works, but it's ugly"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-solution-decide-how-it-should-look-first-then-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The solution: decide how it should look first, then code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. One button — two approaches
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. One button — two approaches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-to-choose-for-a-django-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to choose for a Django project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tool map
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Tool map">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-design-editors--drawing-the-mockup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Design editors — drawing the mockup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-visual-builders--html-with-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Visual builders — HTML with the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ready-ui-kits--the-fastest-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Ready UI kits — the fastest path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sandboxes--write-code-see-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Sandboxes — write code, see the result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-ai-generators--a-draft-from-a-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 AI generators — a draft from a description
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A free stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Figma for a backend developer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Figma for a backend developer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-glossary-figma--cssbootstrap--django" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Glossary: Figma → CSS/Bootstrap → Django
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-a-first-mockup-in-20-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 A first mockup in 20 minutes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-how-to-read-a-mockup-when-writing-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 How to read a mockup when writing code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-exporting-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Exporting images
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penpot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Penpot — a free alternative
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#to-django" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. From mockup to Django Templates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. From mockup to Django Templates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-the-algorithm-cut-it-into-pieces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 The algorithm: cut it into pieces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-example-a-card-from-the-mockup--template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Example: a card from the mockup → template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-example-a-table-from-a-ui-kit---for-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Example: a table from a UI kit → {% for %}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. HTML from a builder → Django: checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../01_web_foundations/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Django Book
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part V. Templates and Frontend
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="from-mockup-to-template-figma-ui-builders-and-free-ui-kits">From mockup to template: Figma, UI builders and free UI kits<a class="headerlink" href="#from-mockup-to-template-figma-ui-builders-and-free-ui-kits" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>This chapter is for a backend developer who needs a page to <strong>look decent</strong> but does not want to become a frontend designer.
+We do not teach "drawing". We teach <strong>the path</strong>: idea → mockup → ready HTML with Bootstrap or Tailwind → Django Templates with data from the database.
+The live windows below are real Bootstrap 5.3 and Tailwind CSS 4 from a CDN: change the parameters and the HTML and watch the result.</p>
+</blockquote>
+<p><strong>Practice project:</strong> Notes Chat App — templates <code>templates/base.html</code>, <code>templates/layouts/dashboard.html</code>, <code>templates/components/*.html</code> and the pages in <code>notes_app/templates/notes_app/</code>. How these templates are put together — see the <a href="../bootstrap_5_full/">Bootstrap 5</a> and <a href="../advanced_templates_full/">Advanced Templates</a> chapters.</p>
+<p><strong>Chapter route:</strong></p>
+<table>
+<thead>
+<tr>
+<th>§</th>
+<th>Question</th>
+<th>What you will understand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#why">0</a></td>
+<td>Why does a backend developer need a mockup?</td>
+<td>who is responsible for data, structure and appearance</td>
+</tr>
+<tr>
+<td><a href="#one-button">1</a></td>
+<td>Bootstrap or Tailwind?</td>
+<td>one button — two approaches, a live builder</td>
+</tr>
+<tr>
+<td><a href="#tools-map">2</a></td>
+<td>What kinds of tools are there?</td>
+<td>5 categories: from Figma to AI generators</td>
+</tr>
+<tr>
+<td><a href="#free">3</a></td>
+<td>Which of them are free?</td>
+<td>a free stack with no payment at all</td>
+</tr>
+<tr>
+<td><a href="#figma">4</a></td>
+<td>How to work in Figma?</td>
+<td>frame, Auto Layout, grid, components, handoff to code</td>
+</tr>
+<tr>
+<td><a href="#penpot">5</a></td>
+<td>What about without Figma's limits?</td>
+<td>Penpot — an open alternative with a Code tab</td>
+</tr>
+<tr>
+<td><a href="#to-django">6</a></td>
+<td>How does a mockup become a Django template?</td>
+<td>the algorithm for cutting it into <code>base.html</code>, <code>include</code>, <code>{% for %}</code></td>
+</tr>
+<tr>
+<td><a href="#export">7</a></td>
+<td>What to do with a builder export?</td>
+<td>checklist "HTML from a builder → Django"</td>
+</tr>
+<tr>
+<td><a href="#mistakes">8</a></td>
+<td>Common mistakes</td>
+<td>what not to do</td>
+</tr>
+<tr>
+<td><a href="#practice">9</a></td>
+<td>Practice</td>
+<td>a one-evening assignment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="why">0. Why a backend developer needs a mockup<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<h3 id="the-problem-it-works-but-its-ugly">The problem: "it works, but it's ugly"<a class="headerlink" href="#the-problem-it-works-but-its-ugly" title="Permanent link">&para;</a></h3>
+<p>The model exists, the view returns <code>Note.objects.all()</code>, the form saves data. But the page is a blank sheet in Times New Roman. You open an empty <code>note_list.html</code> and don't know <strong>where to start</strong>: what width, where the button goes, which colors.</p>
+<p>The naive solution is to write HTML straight away and "tweak" classes until it looks nice. The result:</p>
+<ul>
+<li>every page looks slightly different (12px spacing here, 20px there);</li>
+<li>the card markup is copied into five templates, and a fix in one never reaches the others;</li>
+<li>hours go into "moving the button 4 pixels".</li>
+</ul>
+<h3 id="the-solution-decide-how-it-should-look-first-then-code">The solution: decide how it should look first, then code<a class="headerlink" href="#the-solution-decide-how-it-should-look-first-then-code" title="Permanent link">&para;</a></h3>
+<p>Designers always do this: first a <strong>mockup</strong> (a picture of the page where it is already decided what goes where), then the code. For a backend developer, the mockup can be:</p>
+<ol>
+<li><strong>a ready UI kit</strong> (Tabler, AdminLTE, Bootstrap examples) — someone has already drawn and coded the mockup;</li>
+<li><strong>a quick sketch in Figma or Penpot</strong> — 20 minutes of boxes, no beauty;</li>
+<li><strong>an AI generator</strong> — text description → draft HTML.</li>
+</ol>
+<p>Who does what in the finished application:</p>
+<pre class="mermaid"><code>flowchart TD
+    M["Mockup&lt;br&gt;Figma · Penpot · UI kit"]:::warning --&gt; H["HTML + classes&lt;br&gt;Bootstrap or Tailwind"]:::step
+    H --&gt; T["Django Templates&lt;br&gt;base.html · include · block"]:::step
+    V["View + ORM&lt;br&gt;which data to show"]:::decision --&gt; T
+    T --&gt; B["Browser&lt;br&gt;lays out and paints the page"]:::success
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">The key sentence of this chapter</p>
+<p><strong>Django is responsible for data, HTML for structure, Bootstrap or Tailwind for appearance, and the mockup for the "how it should look" decision made before any code.</strong>
+The mockup does not go into the project. What goes into the project is the HTML made from it.</p>
+</div>
+<hr />
+<h2 id="one-button">1. One button — two approaches<a class="headerlink" href="#one-button" title="Permanent link">&para;</a></h2>
+<p>A CSS framework is a ready-made CSS file in which classes are already defined. The difference between Bootstrap and Tailwind is <strong>what unit</strong> you hold in your hands.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cm">&lt;!-- bare HTML: the browser draws a gray system button --&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">&lt;</span><span class="nt">button</span><span class="p">&gt;</span>Зберегти<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cm">&lt;!-- Bootstrap: one class = a ready component --&gt;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn btn-primary"</span><span class="p">&gt;</span>Зберегти<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="cm">&lt;!-- Tailwind: the button is assembled from small utilities --&gt;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"bg-blue-600 text-white px-4 py-2 rounded-lg"</span><span class="p">&gt;</span>Зберегти<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></div>
+<ul>
+<li><strong>Bootstrap</strong> is like LEGO with large ready-made pieces: <code>btn</code>, <code>card</code>, <code>navbar</code>, <code>modal</code>. Name the piece — get the styling.</li>
+<li><strong>Tailwind</strong> is LEGO made of small bricks: background color, spacing, rounding — each separately. More freedom, more classes.</li>
+</ul>
+<p>Builder: pick a framework, color and size — and watch both the appearance and the HTML change.</p>
+<div class="ui-lab" data-mode="button"></div>
+
+<p>The same component in two frameworks side by side. Open "Example HTML" and compare the length of the classes:</p>
+<div class="ui-lab" data-mode="compare" data-preset="card"></div>
+
+<div class="ui-lab" data-mode="compare" data-preset="form"></div>
+
+<h3 id="what-to-choose-for-a-django-project">What to choose for a Django project<a class="headerlink" href="#what-to-choose-for-a-django-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Bootstrap 5</th>
+<th>Tailwind CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How to include it</td>
+<td>one <code>&lt;link&gt;</code> from a CDN in <code>base.html</code></td>
+<td>production needs a build step (Tailwind CLI or <code>django-tailwind</code>); the CDN script is for prototypes only</td>
+</tr>
+<tr>
+<td>Ready components</td>
+<td>yes: navbar, card, modal, alert, forms</td>
+<td>no; they come from kits (Flowbite, DaisyUI, Preline, HyperUI)</td>
+</tr>
+<tr>
+<td>Django forms</td>
+<td><code>django-bootstrap5</code>, <code>crispy-bootstrap5</code></td>
+<td><code>crispy-tailwind</code> or hand-written markup</td>
+</tr>
+<tr>
+<td>JS behavior (menus, modals)</td>
+<td>built-in <code>bootstrap.bundle.min.js</code></td>
+<td>your own JS or the kit's library</td>
+</tr>
+<tr>
+<td>Custom "one-of-a-kind" design</td>
+<td>requires overrides</td>
+<td>the natural approach</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TD
+    Q1{"Backend is the focus,&lt;br&gt;design just 'tidy enough'?"}:::decision
+    Q1 -- yes --&gt; BS["Bootstrap 5&lt;br&gt;+ ready kit (Tabler, AdminLTE)"]:::success
+    Q1 -- no --&gt; Q2{"Is there a design mockup&lt;br&gt;with its own style?"}:::decision
+    Q2 -- yes --&gt; TW["Tailwind CSS&lt;br&gt;+ build step in the project"]:::success
+    Q2 -- no --&gt; Q3{"Ready to set up&lt;br&gt;a CSS build?"}:::decision
+    Q3 -- yes --&gt; TWK["Tailwind + DaisyUI / Flowbite"]:::step
+    Q3 -- no --&gt; BS
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<p>Notes Chat App uses Bootstrap 5.3 from a CDN (see <code>templates/base.html</code>), so the examples from here on are in Bootstrap; the algorithm is the same for Tailwind.</p>
+<hr />
+<h2 id="tools-map">2. Tool map<a class="headerlink" href="#tools-map" title="Permanent link">&para;</a></h2>
+<p>There are hundreds of tools, but each falls into one of five categories. What matters is understanding the <strong>category</strong>: it tells you what you get as output.</p>
+<pre class="mermaid"><code>flowchart TD
+    G["How to get an interface"]:::warning
+    G --&gt; D["Design editors&lt;br&gt;Figma · Penpot"]:::step
+    G --&gt; C["Visual builders&lt;br&gt;Bootstrap Studio · Pinegrow · Windframe"]:::step
+    G --&gt; K["Ready UI kits&lt;br&gt;Tabler · AdminLTE · Flowbite · DaisyUI"]:::step
+    G --&gt; P["Sandboxes&lt;br&gt;CodePen · Codeply · Tailwind Play"]:::step
+    G --&gt; A["AI generators&lt;br&gt;Google Stitch · v0 · Figma Make"]:::step
+    D --&gt; D1["mockup image&lt;br&gt;you write the code yourself"]:::decision
+    C --&gt; C1["HTML + CSS&lt;br&gt;with the mouse"]:::decision
+    K --&gt; K1["ready HTML&lt;br&gt;copy and adapt"]:::success
+    P --&gt; P1["code experiment&lt;br&gt;instant result"]:::decision
+    A --&gt; A1["code draft&lt;br&gt;must be checked"]:::decision
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<h3 id="21-design-editors--drawing-the-mockup">2.1 Design editors — drawing the mockup<a class="headerlink" href="#21-design-editors--drawing-the-mockup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Price</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.figma.com/">Figma</a></td>
+<td>free Starter plan; education plan for verified students and teachers</td>
+<td>the professional standard: frames, Auto Layout, components, a community with thousands of free UI kits</td>
+</tr>
+<tr>
+<td><a href="https://penpot.app/">Penpot</a></td>
+<td>free, open source, can be self-hosted</td>
+<td>the same range of tasks; the <strong>Inspect → Code</strong> tab shows CSS and HTML at no extra cost</td>
+</tr>
+</tbody>
+</table>
+<p>Details — <a href="#figma">§ 4</a> and <a href="#penpot">§ 5</a>.</p>
+<h3 id="22-visual-builders--html-with-the-mouse">2.2 Visual builders — HTML with the mouse<a class="headerlink" href="#22-visual-builders--html-with-the-mouse" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Framework</th>
+<th>Price</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://bootstrapstudio.io/">Bootstrap Studio</a></td>
+<td>Bootstrap</td>
+<td>paid license; included in the <a href="https://education.github.com/pack">GitHub Student Developer Pack</a></td>
+<td>assemble a page from components and see the HTML tree</td>
+</tr>
+<tr>
+<td><a href="https://pinegrow.com/">Pinegrow</a></td>
+<td>Bootstrap, Tailwind</td>
+<td>paid, has a trial period</td>
+<td>visually edit <strong>existing</strong> HTML files</td>
+</tr>
+<tr>
+<td><a href="https://bootstrap.build/">bootstrap.build</a></td>
+<td>Bootstrap</td>
+<td>free</td>
+<td>customize a theme (colors, fonts) and templates</td>
+</tr>
+<tr>
+<td><a href="https://windframe.dev/">Windframe</a></td>
+<td>Tailwind</td>
+<td>free to start, advanced features are paid</td>
+<td>Tailwind pages from blocks, HTML import</td>
+</tr>
+<tr>
+<td><a href="https://shuffle.dev/">Shuffle</a></td>
+<td>Bootstrap, Tailwind</td>
+<td>free to start, full features are paid</td>
+<td>pages from ready UI blocks</td>
+</tr>
+<tr>
+<td><a href="https://windbase.dev/">Windbase</a></td>
+<td>Tailwind (+ DaisyUI, Flowbite)</td>
+<td>open source</td>
+<td>drag-and-drop components, HTML export</td>
+</tr>
+<tr>
+<td><a href="https://grapesjs.com/">GrapesJS</a></td>
+<td>any</td>
+<td>open source core</td>
+<td>a builder you can <strong>embed in your own Django application</strong> (for example, a landing-page editor for the admin)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-ready-ui-kits--the-fastest-path">2.3 Ready UI kits — the fastest path<a class="headerlink" href="#23-ready-ui-kits--the-fastest-path" title="Permanent link">&para;</a></h3>
+<p>Nothing to draw here: the pages are already coded, you copy the HTML and plug in Django data.</p>
+<table>
+<thead>
+<tr>
+<th>Kit</th>
+<th>Framework</th>
+<th>License</th>
+<th>What's inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://getbootstrap.com/docs/5.3/examples/">Bootstrap Examples</a></td>
+<td>Bootstrap</td>
+<td>MIT</td>
+<td>official examples: dashboard, sign-in, checkout, album, blog</td>
+</tr>
+<tr>
+<td><a href="https://tabler.io/">Tabler</a></td>
+<td>Bootstrap 5</td>
+<td>MIT</td>
+<td>dashboard, tables, forms, login pages, icons</td>
+</tr>
+<tr>
+<td><a href="https://adminlte.io/">AdminLTE</a></td>
+<td>Bootstrap 5</td>
+<td>MIT</td>
+<td>a classic admin panel with a sidebar</td>
+</tr>
+<tr>
+<td><a href="https://bootswatch.com/">Bootswatch</a></td>
+<td>Bootstrap</td>
+<td>MIT</td>
+<td>free themes: replace one <code>&lt;link&gt;</code> — and the whole site looks different</td>
+</tr>
+<tr>
+<td><a href="https://flowbite.com/">Flowbite</a></td>
+<td>Tailwind</td>
+<td>MIT (base components)</td>
+<td>components and pages, with some paid blocks</td>
+</tr>
+<tr>
+<td><a href="https://preline.co/">Preline UI</a></td>
+<td>Tailwind</td>
+<td>free components + paid Pro</td>
+<td>modern interfaces with interactivity</td>
+</tr>
+<tr>
+<td><a href="https://daisyui.com/">DaisyUI</a></td>
+<td>Tailwind</td>
+<td>MIT</td>
+<td>short component classes (<code>btn</code>, <code>card</code>) on top of Tailwind and ready themes</td>
+</tr>
+<tr>
+<td><a href="https://www.hyperui.dev/">HyperUI</a></td>
+<td>Tailwind</td>
+<td>MIT</td>
+<td>HTML blocks to copy</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Check the license</p>
+<p>Tool prices and terms change. Before using one in a real project, open its license page: MIT allows commercial use, while "free" in builders often means "free with export limits".</p>
+</div>
+<h3 id="24-sandboxes--write-code-see-the-result">2.4 Sandboxes — write code, see the result<a class="headerlink" href="#24-sandboxes--write-code-see-the-result" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://codepen.io/pen/">CodePen</a> — HTML/CSS/JS in three panes; in the pen settings you include Bootstrap from a CDN;</li>
+<li><a href="https://www.codeply.com/">Codeply</a> — a sandbox with ready Bootstrap and Tailwind templates;</li>
+<li><a href="https://play.tailwindcss.com/">Tailwind Play</a> — the official Tailwind sandbox with class hints.</li>
+</ul>
+<p>A sandbox is the best place to "try out" a component from the documentation before bringing it into a template.</p>
+<h3 id="25-ai-generators--a-draft-from-a-description">2.5 AI generators — a draft from a description<a class="headerlink" href="#25-ai-generators--a-draft-from-a-description" title="Permanent link">&para;</a></h3>
+<p><a href="https://stitch.withgoogle.com/">Google Stitch</a>, <a href="https://v0.app/">v0</a> and Figma Make generate an interface from a text description. v0 targets React and Tailwind, so for Django Templates the result has to be rewritten: remove the JSX, <code>className</code> → <code>class</code>, components → <code>{% include %}</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">AI gives a draft, not a template</p>
+<p>Generated code often has made-up classes, non-existent icons, forms without <code>{% csrf_token %}</code> and hard-coded data. Treat it as a mockup: take the structure, check the code line by line.</p>
+</div>
+<hr />
+<h2 id="free">3. A free stack<a class="headerlink" href="#free" title="Permanent link">&para;</a></h2>
+<p>The whole path from idea to page can be done without paying anything:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Free tool</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page sketch</td>
+<td>Figma Starter or Penpot</td>
+<td>a frame with boxes: header, sidebar, card grid</td>
+</tr>
+<tr>
+<td>Ready parts</td>
+<td>Bootstrap Examples, Tabler, Bootswatch</td>
+<td>HTML that already works on any screen</td>
+</tr>
+<tr>
+<td>Component experiment</td>
+<td>CodePen, Codeply, Tailwind Play</td>
+<td>a tested piece of HTML</td>
+</tr>
+<tr>
+<td>Moving into Django</td>
+<td>your code editor</td>
+<td><code>base.html</code>, <code>components/*.html</code>, pages with <code>{% for %}</code></td>
+</tr>
+<tr>
+<td>Checking on a phone</td>
+<td>browser DevTools (device mode)</td>
+<td>the page at 390px and 1400px</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="figma">4. Figma for a backend developer<a class="headerlink" href="#figma" title="Permanent link">&para;</a></h2>
+<p>Figma is an interface editor in the browser (there is also a desktop app for Windows/macOS). You don't need all of its features. You need five concepts — and each one has a <strong>direct counterpart in code</strong>.</p>
+<h3 id="41-glossary-figma--cssbootstrap--django">4.1 Glossary: Figma → CSS/Bootstrap → Django<a class="headerlink" href="#41-glossary-figma--cssbootstrap--django" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Figma</th>
+<th>What it is</th>
+<th>In code</th>
+<th>In Django</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frame</strong> (<code>F</code>)</td>
+<td>a rectangular area — a "screen" or a "box"</td>
+<td><code>&lt;div&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;body&gt;</code></td>
+<td>a page template or a block</td>
+</tr>
+<tr>
+<td><strong>Layout grid</strong></td>
+<td>a column grid over the frame</td>
+<td><code>container → row → col-*</code></td>
+<td><code>base.html</code> with a <code>container</code></td>
+</tr>
+<tr>
+<td><strong>Auto Layout</strong> (<code>Shift</code>+<code>A</code>)</td>
+<td>elements line up in a row or column with spacing</td>
+<td><code>display: flex</code>, <code>gap</code>; in Bootstrap <code>d-flex gap-3</code>, <code>row g-3</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Component</strong> (<code>Ctrl</code>+<code>Alt</code>+<code>K</code>)</td>
+<td>a repeated element: change the original — the copies change</td>
+<td>one class or a piece of HTML</td>
+<td><code>{% include "components/note_card.html" %}</code></td>
+</tr>
+<tr>
+<td><strong>Variants</strong></td>
+<td>component states: primary/danger, small/large</td>
+<td>modifiers <code>btn-primary</code>, <code>btn-sm</code></td>
+<td>a parameter <code>{% include ... with level="danger" %}</code></td>
+</tr>
+<tr>
+<td><strong>Styles / Variables</strong></td>
+<td>saved colors, fonts, spacing</td>
+<td>CSS variables; in Bootstrap <code>--bs-primary</code></td>
+<td>one file <code>static/css/theme.css</code></td>
+</tr>
+<tr>
+<td><strong>Prototype</strong></td>
+<td>clickable transitions between frames</td>
+<td>links</td>
+<td><code>{% url 'notes_app:note_detail' note.pk %}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-a-first-mockup-in-20-minutes">4.2 A first mockup in 20 minutes<a class="headerlink" href="#42-a-first-mockup-in-20-minutes" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Account.</strong> Sign up at figma.com — the Starter plan is free. Students and teachers can apply for the education plan (Figma for Education). Starter has limits (number of files in team projects, version history, no Dev Mode), but you won't feel them for a learning mockup.</li>
+<li><strong>File.</strong> "New design file". Name the file after the project: <code>Notes — макет</code>.</li>
+<li><strong>Page frame.</strong> Press <code>F</code>, on the right pick the <code>Desktop</code> preset (1440 px). Next to it — another <code>iPhone</code> frame (390 px): you think about the phone from the start.</li>
+<li><strong>Bootstrap grid.</strong> Select the frame → <strong>Layout grid</strong> panel → <code>+</code> → type <code>Columns</code>, <code>Count: 12</code>, <code>Gutter: 24</code>, <code>Margin</code> to match the <code>container</code> width (at 1440 px the Bootstrap container is 1320 px, i.e. 60 px margins). Now the boxes sit on the same 12 columns as <code>col-*</code>.</li>
+<li><strong>Boxes instead of beauty.</strong> Rectangles (<code>R</code>) and text (<code>T</code>): header, sidebar, heading, three cards. Gray rectangles are fine. This is a wireframe.</li>
+<li><strong>Auto Layout.</strong> Select the three cards → <code>Shift</code>+<code>A</code>. Now it is a row with equal spacing — the same as <code>row g-3</code> in Bootstrap. Change the <code>gap</code> to 24 — that's <code>g-4</code>.</li>
+<li><strong>Card component.</strong> Select one card → <code>Ctrl</code>+<code>Alt</code>+<code>K</code> (on Mac <code>⌘</code>+<code>⌥</code>+<code>K</code>). Make the other cards copies of the component (<code>Alt</code> + drag). Now you have one "card", just as there will be one <code>components/note_card.html</code>.</li>
+<li><strong>A ready UI kit instead of drawing.</strong> Open <strong>Community</strong> in Figma and search for "Bootstrap 5 UI kit" or "Tailwind UI kit". Click "Open in Figma" — the kit is copied into your files, and buttons/forms/navbar are already drawn following the framework's rules.</li>
+<li><strong>Prototype.</strong> <strong>Prototype</strong> tab: drag an arrow from a card to the "Note details" frame. The ▶ button shows a clickable model — handy for agreeing on things with the client <strong>before</strong> writing views.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TD
+    subgraph S1["Desktop 1440 frame"]
+        direction LR
+        F1["Layout grid&lt;br&gt;12 columns, gutter 24"]:::step --&gt; F2["Boxes&lt;br&gt;header · sidebar · cards"]:::step
+    end
+    subgraph S2["Auto Layout + component"]
+        direction LR
+        A1["3 cards → Shift+A&lt;br&gt;row with gap 24"]:::warning --&gt; A2["Ctrl+Alt+K&lt;br&gt;'Card' component"]:::step
+    end
+    subgraph S3["Handoff to code"]
+        direction LR
+        C1["row g-4&lt;br&gt;col-md-4"]:::success --&gt; C2["components/&lt;br&gt;note_card.html"]:::success
+    end
+    S1 --&gt; S2 --&gt; S3
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<h3 id="43-how-to-read-a-mockup-when-writing-code">4.3 How to read a mockup when writing code<a class="headerlink" href="#43-how-to-read-a-mockup-when-writing-code" title="Permanent link">&para;</a></h3>
+<p>Select any element — the right panel shows <strong>size, spacing, color (HEX), font, corner radius</strong>. That is enough to choose classes:</p>
+<table>
+<thead>
+<tr>
+<th>You see in Figma</th>
+<th>You write in Bootstrap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>width 4 of 12 columns</td>
+<td><code>col-md-4</code></td>
+</tr>
+<tr>
+<td>Auto Layout, horizontal, gap 16</td>
+<td><code>d-flex gap-3</code> (<code>gap-3</code> = 1rem = 16 px)</td>
+</tr>
+<tr>
+<td>padding 24 on all sides</td>
+<td><code>p-4</code></td>
+</tr>
+<tr>
+<td>corner radius 8</td>
+<td><code>rounded-2</code></td>
+</tr>
+<tr>
+<td>shadow</td>
+<td><code>shadow-sm</code></td>
+</tr>
+<tr>
+<td>color <code>#0D6EFD</code></td>
+<td><code>btn-primary</code>, <code>text-primary</code></td>
+</tr>
+<tr>
+<td>gray 14 px text</td>
+<td><code>small text-muted</code> (or <code>text-body-secondary</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Dev Mode is paid</p>
+<p><strong>Dev Mode</strong> in Figma (the developer mode with ready CSS snippets and version comparison) is available only on paid plans. On Starter you see the properties in the right panel and translate them into classes by hand — for Bootstrap that is even better, because you write <code>p-4</code>, not <code>padding: 24px</code>. If you need free "code from the mockup", see <a href="#penpot">Penpot</a>.</p>
+</div>
+<h3 id="44-exporting-images">4.4 Exporting images<a class="headerlink" href="#44-exporting-images" title="Permanent link">&para;</a></h3>
+<p>Icons and illustrations: select the element → <strong>Export</strong> panel → format <code>SVG</code> (icons, logos) or <code>PNG</code>/<code>WebP</code> (photos, <code>2x</code> for sharp screens). Put the files in <code>static/img/</code> and include them via <code>{% static %}</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">{%</span> <span class="k">load</span> <span class="nv">static</span> <span class="cp">%}</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="x">&lt;img src="</span><span class="cp">{%</span> <span class="k">static</span> <span class="s1">'img/logo.svg'</span> <span class="cp">%}</span><span class="x">" alt="Notes" height="32"&gt;</span>
+</code></pre></div>
+<hr />
+<h2 id="penpot">5. Penpot — a free alternative<a class="headerlink" href="#penpot" title="Permanent link">&para;</a></h2>
+<p><a href="https://penpot.app/">Penpot</a> is an open-source interface editor in the browser. It works with the same concepts: <strong>Board</strong> (= frame), <strong>Flex Layout</strong> and <strong>Grid Layout</strong> (= Auto Layout, but directly on CSS flexbox and grid), <strong>Components</strong>.</p>
+<p>Why it is useful to a backend developer:</p>
+<ul>
+<li><strong>free and with no file limits</strong>; can be self-hosted on your own server (Docker);</li>
+<li>the <strong>Inspect → Code</strong> tab shows CSS and HTML/SVG for the selected element — what Figma offers only in paid Dev Mode;</li>
+<li>mockups are stored in open formats, without lock-in to a single service.</li>
+</ul>
+<p>The workflow is the same as in <a href="#figma">§ 4.2</a>: Board 1440 → 12-column grid → boxes → Flex Layout → components → Inspect to check the spacing.</p>
+<div class="admonition tip">
+<p class="admonition-title">CSS from Inspect is a reference, not a ready file</p>
+<p>Penpot will show <code>display: flex; gap: 24px; padding: 24px</code>. In a Bootstrap project you <strong>do not copy</strong> this CSS; you translate it into classes: <code>d-flex gap-4 p-4</code>. Your own CSS file is only for what Bootstrap doesn't have.</p>
+</div>
+<hr />
+<h2 id="to-django">6. From mockup to Django Templates<a class="headerlink" href="#to-django" title="Permanent link">&para;</a></h2>
+<p>The mockup is ready (your own or from a UI kit). Now comes the most important part for a backend developer: turning <strong>one static page</strong> into <strong>a template system</strong>.</p>
+<h3 id="61-the-algorithm-cut-it-into-pieces">6.1 The algorithm: cut it into pieces<a class="headerlink" href="#61-the-algorithm-cut-it-into-pieces" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>What repeats on every page?</strong> <code>&lt;head&gt;</code>, CSS/JS includes, navbar, messages, footer → <code>templates/base.html</code>.</li>
+<li><strong>What repeats on a group of pages?</strong> the dashboard sidebar → <code>templates/layouts/dashboard.html</code> (<code>{% extends "base.html" %}</code>).</li>
+<li><strong>What repeats within a page?</strong> card, empty state, pagination → <code>templates/components/*.html</code> via <code>{% include %}</code>.</li>
+<li><strong>What is unique?</strong> the content of a specific page → <code>{% block content %}</code> in <code>notes_app/templates/notes_app/note_list.html</code>.</li>
+<li><strong>Where is the static data?</strong> «Купити молоко» in the mockup → <code>{{ note.title }}</code>; three identical cards → one inside <code>{% for %}</code>; «Нотаток немає» → <code>{% empty %}</code>.</li>
+<li><strong>Where are the links and files?</strong> <code>href="detail.html"</code> → <code>{% url %}</code>, <code>src="img/logo.svg"</code> → <code>{% static %}</code>.</li>
+<li><strong>Where are the forms?</strong> hand-written <code>&lt;input&gt;</code> → <code>{{ form }}</code>, <code>django-bootstrap5</code> or <code>{% crispy form %}</code>; <code>{% csrf_token %}</code> in every <code>POST</code> form.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TD
+    subgraph P1["Static HTML from the mockup"]
+        direction LR
+        H1["head + navbar + footer"]:::step --&gt; H2["sidebar"]:::step --&gt; H3["3 identical cards&lt;br&gt;'Buy milk'"]:::warning
+    end
+    subgraph P2["Cut into templates"]
+        direction LR
+        B1["base.html"]:::success --&gt; B2["layouts/dashboard.html"]:::success --&gt; B3["note_list.html&lt;br&gt;block content"]:::success
+    end
+    subgraph P3["Plugged in the data"]
+        direction LR
+        D1["for note in notes"]:::decision --&gt; D2["include components/&lt;br&gt;card with note"]:::success --&gt; D3["empty →&lt;br&gt;components/empty_state.html"]:::step
+    end
+    P1 --&gt; P2 --&gt; P3
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<p>The structure you end up with (this is exactly how Notes Chat App is built):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>templates/
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── base.html                  ← head, navbar, messages, Bootstrap includes
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── layouts/
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│   └── dashboard.html         ← sidebar + {% block content %}
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>└── components/
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    ├── empty_state.html       ← "nothing here yet"
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    ├── pagination.html
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    └── confirm_modal.html
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>notes_app/templates/notes_app/
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>├── note_list.html             ← {% extends "layouts/dashboard.html" %}
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>├── note_detail.html
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>└── note_form.html
+</code></pre></div>
+<h3 id="62-example-a-card-from-the-mockup--template">6.2 Example: a card from the mockup → template<a class="headerlink" href="#62-example-a-card-from-the-mockup--template" title="Permanent link">&para;</a></h3>
+<p>Before — static HTML copied from a UI kit or exported from a builder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row row-cols-1 row-cols-md-3 g-4"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"col"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"card h-100 shadow-sm"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"card-body"</span><span class="p">&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="p">&lt;</span><span class="nt">h5</span> <span class="na">class</span><span class="o">=</span><span class="s">"card-title"</span><span class="p">&gt;</span>Купити молоко<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"card-text text-muted small"</span><span class="p">&gt;</span>2 л, нежирне<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"note.html"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn btn-sm btn-outline-primary"</span><span class="p">&gt;</span>Відкрити<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  <span class="cm">&lt;!-- two more identical cards --&gt;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>After — a template with data from the database (the Bootstrap classes <strong>did not change</strong>, only the data did):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="x">&lt;div class="row row-cols-1 row-cols-md-3 g-4"&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="x">  </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">note</span> <span class="k">in</span> <span class="nv">notes</span> <span class="cp">%}</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="x">    &lt;div class="col"&gt;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="x">      &lt;div class="card h-100 shadow-sm"&gt;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="x">        &lt;div class="card-body"&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="x">          &lt;h5 class="card-title"&gt;</span><span class="cp">{{</span> <span class="nv">note.title</span> <span class="cp">}}</span><span class="x">&lt;/h5&gt;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="x">          &lt;p class="card-text text-muted small"&gt;</span><span class="cp">{{</span> <span class="nv">note.content</span><span class="o">|</span><span class="nf">truncatechars</span><span class="o">:</span><span class="m">80</span> <span class="cp">}}</span><span class="x">&lt;/p&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="x">          &lt;a href="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'notes_app:note_detail'</span> <span class="nv">note.pk</span> <span class="cp">%}</span><span class="x">" class="btn btn-sm btn-outline-primary"&gt;Відкрити&lt;/a&gt;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="x">        &lt;/div&gt;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="x">      &lt;/div&gt;</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="x">    &lt;/div&gt;</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="x">  </span><span class="cp">{%</span> <span class="k">empty</span> <span class="cp">%}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"components/empty_state.html"</span> <span class="cp">%}</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="x">  </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="x">&lt;/div&gt;</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Check the names in your project</p>
+<p>Field names (<code>title</code>, <code>content</code>), URL names (<code>notes_app:note_detail</code>) and context variables (<code>notes</code>) come from your <code>models.py</code>, <code>urls.py</code> and view. Open them and compare before pasting the template.</p>
+</div>
+<h3 id="63-example-a-table-from-a-ui-kit---for-">6.3 Example: a table from a UI kit → <code>{% for %}</code><a class="headerlink" href="#63-example-a-table-from-a-ui-kit---for-" title="Permanent link">&para;</a></h3>
+<p>Tabler or AdminLTE give you a nice table. Django gives you a list of objects. Let's stitch them together:</p>
+<div class="ui-lab" data-mode="compare" data-preset="table"></div>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="x">&lt;table class="table table-striped table-hover"&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="x">  &lt;thead&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="x">    &lt;tr&gt;&lt;th&gt;Назва&lt;/th&gt;&lt;th&gt;Записник&lt;/th&gt;&lt;/tr&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="x">  &lt;/thead&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="x">  &lt;tbody&gt;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">note</span> <span class="k">in</span> <span class="nv">notes</span> <span class="cp">%}</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="x">      &lt;tr&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="x">        &lt;td&gt;&lt;a href="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'notes_app:note_detail'</span> <span class="nv">note.pk</span> <span class="cp">%}</span><span class="x">"&gt;</span><span class="cp">{{</span> <span class="nv">note.title</span> <span class="cp">}}</span><span class="x">&lt;/a&gt;&lt;/td&gt;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="x">        &lt;td&gt;</span><span class="cp">{{</span> <span class="nv">note.notebook.title</span><span class="o">|</span><span class="nf">default</span><span class="s2">:"—"</span> <span class="cp">}}</span><span class="x">&lt;/td&gt;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="x">      &lt;/tr&gt;</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="x">  &lt;/tbody&gt;</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="x">&lt;/table&gt;</span>
+</code></pre></div>
+<hr />
+<h2 id="export">7. HTML from a builder → Django: checklist<a class="headerlink" href="#export" title="Permanent link">&para;</a></h2>
+<p>Bootstrap Studio, Pinegrow, Windframe and AI generators export a <strong>static site</strong>: a folder with <code>index.html</code>, <code>assets/css</code>, <code>assets/js</code>, <code>assets/img</code>. Django doesn't work that way. Go through the list before committing:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What's in the export</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>several <code>*.html</code> files with identical <code>&lt;head&gt;</code> and navbar</td>
+<td>shared parts → <code>base.html</code>, pages → <code>{% extends %}</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>href="assets/css/style.css"</code></td>
+<td>the file goes into <code>static/css/</code>, in the template <code>{% static 'css/style.css' %}</code> after <code>{% load static %}</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>href="about.html"</code></td>
+<td><code>{% url 'about' %}</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>repeated blocks (cards, table rows)</td>
+<td>one block inside <code>{% for %}</code> or <code>{% include %}</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;form&gt;</code> without <code>method</code> and without a token</td>
+<td><code>method="post"</code> + <code>{% csrf_token %}</code>; fields come from a Django form</td>
+</tr>
+<tr>
+<td>6</td>
+<td>embedded analytics scripts, fonts, trackers</td>
+<td>remove everything you don't understand</td>
+</tr>
+<tr>
+<td>7</td>
+<td>its own copy of an old Bootstrap version</td>
+<td>one version from a CDN in <code>base.html</code> (Notes Chat App: Bootstrap 5.3.3)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>placeholder texts (<code>Lorem ipsum</code>)</td>
+<td><code>{{ ... }}</code> from the context or translatable strings</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>&lt;img&gt;</code> without <code>alt</code></td>
+<td><code>alt</code> for accessibility</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TD
+    E["Builder export&lt;br&gt;index.html + assets/"]:::warning --&gt; Q1{"Shared header&lt;br&gt;and footer?"}:::decision
+    Q1 -- yes --&gt; B["base.html&lt;br&gt;+ extends"]:::success
+    Q1 -- no --&gt; Q2
+    B --&gt; Q2{"Any&lt;br&gt;assets/... paths?"}:::decision
+    Q2 -- yes --&gt; S["static/ +&lt;br&gt;{% static %}"]:::success
+    Q2 -- no --&gt; Q3
+    S --&gt; Q3{"Any forms?"}:::decision
+    Q3 -- yes --&gt; F["method=post&lt;br&gt;+ csrf_token + Django form"]:::success
+    Q3 -- no --&gt; R["Ready template"]:::success
+    F --&gt; R
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;</code></pre>
+<hr />
+<h2 id="mistakes">8. Common mistakes<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it's bad</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spending a week drawing a "pixel-perfect" mockup</td>
+<td>the backend stalls, and the mockup will change anyway</td>
+<td>a 20-minute wireframe or a ready kit</td>
+</tr>
+<tr>
+<td>Mixing Bootstrap and Tailwind on one page</td>
+<td>class conflicts (<code>container</code>, <code>hidden</code>), two different styles</td>
+<td>one framework per project</td>
+</tr>
+<tr>
+<td>Tailwind via the CDN script in production</td>
+<td>the script generates CSS in every visitor's browser</td>
+<td>a CSS build (Tailwind CLI / <code>django-tailwind</code>)</td>
+</tr>
+<tr>
+<td>Copying a card into 5 templates</td>
+<td>a fix never reaches the copies</td>
+<td><code>components/*.html</code> + <code>{% include %}</code></td>
+</tr>
+<tr>
+<td>Pasting AI code without checking</td>
+<td>made-up classes, forms without CSRF, data in the markup</td>
+<td>read every line, compare with the documentation</td>
+</tr>
+<tr>
+<td>Writing your own CSS <code>padding: 24px</code> next to Bootstrap</td>
+<td>two sources of truth</td>
+<td>utility classes <code>p-4</code>; your own CSS only for unique things</td>
+</tr>
+<tr>
+<td>A mockup only for 1440 px</td>
+<td>everything falls apart on a phone</td>
+<td>always a second 390 px frame; check in DevTools</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="practice">9. Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p><strong>A one-evening assignment:</strong></p>
+<ol>
+<li>In Figma (Starter) or Penpot, create two frames: <code>Desktop 1440</code> and <code>iPhone 390</code>, with a 12-column grid.</li>
+<li>Draw a wireframe of the notes list page: navbar, a heading with a "New note" button, a card grid.</li>
+<li>Make the card a component and show 3 copies using Auto Layout (Flex Layout in Penpot).</li>
+<li>Open <a href="https://getbootstrap.com/docs/5.3/examples/">Bootstrap Examples</a> or <a href="https://tabler.io/">Tabler</a> and find ready markup closest to your mockup.</li>
+<li>Cut it up following the algorithm in <a href="#to-django">§ 6.1</a>: <code>base.html</code> → <code>layouts/</code> → <code>components/</code> → page.</li>
+<li>Replace the static cards with <code>{% for note in notes %}</code> … <code>{% empty %}</code>.</li>
+<li>Check the page in DevTools at 390 px and 1400 px.</li>
+</ol>
+<p><strong>Self-check:</strong></p>
+<ol>
+<li>What in Figma corresponds to <code>row g-4</code>, and what to <code>{% include %}</code>?</li>
+<li>Why is Tailwind not included via the CDN script in production?</li>
+<li>Which three things must be changed in HTML exported from a builder before it becomes a Django template?</li>
+<li>What does Penpot give for free compared to Figma Starter?</li>
+</ol>
+<details class="success">
+<summary>Answers</summary>
+<ol>
+<li><code>row g-4</code> — Auto Layout with a 24 px gap; <code>{% include %}</code> — a component (Component) with copies.</li>
+<li>The CDN script generates CSS in every visitor's browser; for production, CSS is built ahead of time into one file.</li>
+<li>File paths → <code>{% static %}</code>, links → <code>{% url %}</code>, forms → <code>method="post"</code> + <code>{% csrf_token %}</code> (and shared markup → <code>base.html</code>).</li>
+<li>Open source code, the option to self-host, and the Inspect → Code tab with CSS and HTML, which in Figma exists only in paid Dev Mode.</li>
+</ol>
+</details>
+<hr />
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Figma: <a href="https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview">Starter plan</a>, <a href="https://www.figma.com/education/">Figma for Education</a>, <a href="https://help.figma.com/hc/en-us/articles/360040451373">Auto Layout</a>, <a href="https://www.figma.com/community">Community</a></li>
+<li>Penpot: <a href="https://penpot.app/">penpot.app</a>, <a href="https://help.penpot.app/user-guide/inspect/">Inspect designs</a></li>
+<li>Bootstrap: <a href="https://getbootstrap.com/docs/5.3/examples/">Examples</a>, <a href="https://getbootstrap.com/docs/5.3/components/buttons/">Components</a>, <a href="https://bootswatch.com/">Bootswatch</a></li>
+<li>Tailwind CSS: <a href="https://tailwindcss.com/docs">documentation</a>, <a href="https://play.tailwindcss.com/">Tailwind Play</a></li>
+<li>Kits: <a href="https://tabler.io/">Tabler</a>, <a href="https://adminlte.io/">AdminLTE</a>, <a href="https://flowbite.com/">Flowbite</a>, <a href="https://preline.co/">Preline UI</a>, <a href="https://daisyui.com/">DaisyUI</a>, <a href="https://www.hyperui.dev/">HyperUI</a></li>
+<li>Django: <a href="https://docs.djangoproject.com/en/5.2/ref/templates/language/">The Django template language</a>, <a href="https://docs.djangoproject.com/en/5.2/howto/static-files/">Managing static files</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../design_foundations_full/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Design Foundations">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Design Foundations
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../06_application_architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.prune", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mermaid_labels.js"></script>
+      
+        <script src="../../../javascripts/sidebars.js"></script>
+      
+        <script src="../../../javascripts/bs_grid_lab.js"></script>
+      
+        <script src="../../../javascripts/ui_lab.js"></script>
+      
+    
+  </body>
+</html>
