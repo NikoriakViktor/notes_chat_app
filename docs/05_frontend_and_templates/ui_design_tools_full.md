@@ -135,7 +135,7 @@ flowchart TD
     G --> C["Візуальні конструктори<br>Bootstrap Studio · Pinegrow · Windframe"]:::step
     G --> K["Готові UI-набори<br>Tabler · AdminLTE · Flowbite · DaisyUI"]:::step
     G --> P["Пісочниці<br>CodePen · Codeply · Tailwind Play"]:::step
-    G --> A["AI-генератори<br>Google Stitch · v0 · Figma Make"]:::step
+    G --> A["AI-генератори<br>Claude Design · Stitch · v0"]:::step
     D --> D1["макет-картинка<br>код пишеш сам"]:::decision
     C --> C1["HTML + CSS<br>мишкою"]:::decision
     K --> K1["готовий HTML<br>копіюєш і адаптуєш"]:::success
@@ -198,7 +198,9 @@ flowchart TD
 
 ### 2.5 AI-генератори — чернетка за описом
 
-[Google Stitch](https://stitch.withgoogle.com/), [v0](https://v0.app/), Figma Make генерують інтерфейс за текстовим описом. v0 орієнтований на React і Tailwind, тож для Django Templates результат доведеться переписати: прибрати JSX, `className` → `class`, компоненти → `{% include %}`.
+**Claude Design** (у Claude: **Output → Design** або вкладка Artifacts → шаблон Design; доступний і на плані Free) малює інтерфейс на полотні за описом у чаті й експортує HTML або передає дизайн у Claude Code. Як писати промпти так, щоб результат одразу лягав у Django-шаблони й форми, — окремий розділ [Claude Design → Django](claude_design_django_full.md).
+
+[Google Stitch](https://stitch.withgoogle.com/), [v0](https://v0.app/), Figma Make також генерують інтерфейс за текстовим описом. v0 орієнтований на React і Tailwind, тож для Django Templates результат доведеться переписати: прибрати JSX, `className` → `class`, компоненти → `{% include %}`.
 
 !!! warning "AI дає чернетку, а не шаблон"
     Згенерований код часто має вигадані класи, неіснуючі іконки, форми без `{% csrf_token %}` і жорстко вписані дані. Сприймай його як макет: структуру береш, код перевіряєш рядок за рядком.
@@ -212,6 +214,7 @@ flowchart TD
 | Етап | Безкоштовний інструмент | Результат |
 |---|---|---|
 | Ескіз сторінки | Figma Starter або Penpot | фрейм з коробками: шапка, sidebar, сітка карток |
+| Дизайн за описом | Claude Design (план Free) з «контрактом Django» | екрани й форми, готові до перенесення в шаблони ([розділ](claude_design_django_full.md)) |
 | Готові деталі | Bootstrap Examples, Tabler, Bootswatch | HTML, який уже працює на будь-якому екрані |
 | Експеримент з компонентом | CodePen, Codeply, Tailwind Play | перевірений шматок HTML |
 | Перенесення в Django | твій редактор коду | `base.html`, `components/*.html`, сторінки з `{% for %}` |
