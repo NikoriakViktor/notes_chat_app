@@ -13,7 +13,7 @@ from django.contrib.auth.models import Group
 from django.db.models import Count, Q, Prefetch
 from django.utils import timezone
 
-from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, Reminder
+from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, Reminder, GroupOwnership
 
 
 def get_user_notes(user, *, archived=False, notebook=None, tag=None, search=None):
@@ -86,9 +86,21 @@ def get_todo_list_detail(user, pk):
     try:
         return TodoList.objects.prefetch_related(
             'items', 'shared_with'
-        ).get(Q(user=user) | Q(shared_with=user), pk=pk)
+        ).filter(Q(user=user) | Q(shared_with=user), pk=pk).distinct().get()
     except TodoList.DoesNotExist:
         return None
+
+
+def shopping_list_access_q(user):
+    """
+    Одне правило доступу до списку покупок для ВСІХ місць, що його читають:
+    власник, користувач у shared_with або учасник групи списку.
+
+    Якщо список показується в переліку, він має відкриватися й на detail-сторінці —
+    тому і перелік, і detail, і дії з товарами використовують цю функцію.
+    JOIN з M2M може дублювати рядки → завжди разом з .distinct().
+    """
+    return Q(user=user) | Q(shared_with=user) | Q(group__in=user.groups.all())
 
 
 def get_user_shopping_lists(user):
@@ -112,7 +124,7 @@ def get_shopping_list_detail(user, pk):
     try:
         return ShoppingList.objects.prefetch_related(
             'items', 'shared_with'
-        ).get(Q(user=user) | Q(shared_with=user), pk=pk)
+        ).filter(shopping_list_access_q(user), pk=pk).distinct().get()
     except ShoppingList.DoesNotExist:
         return None
 
@@ -130,6 +142,22 @@ def get_user_groups(user):
     return user.groups.annotate(
         member_count=Count('user')
     ).order_by('name')
+
+
+def get_group_owner(group):
+    """Returns the owner User of the group, or None (legacy group / owner deleted)."""
+    try:
+        return group.ownership.owner
+    except GroupOwnership.DoesNotExist:
+        return None
+
+
+def can_manage_group(group, user):
+    """Only the owner (or a superuser) may remove members or delete the group."""
+    if user.is_superuser:
+        return True
+    owner = get_group_owner(group)
+    return owner is not None and owner.pk == user.pk
 
 
 def get_group_with_members(group_id, user):

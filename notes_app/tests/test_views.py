@@ -56,6 +56,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from notes_app.models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, ShopItem
+from notes_app import services
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1074,3 +1075,199 @@ class GroupChatViewTest(BaseViewTest):
             reverse('notes_app:group_chat', args=[self.group.pk])
         )
         self.assertEqual(response.status_code, 302)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SECURITY — доступ, редиректи, екранування, Host
+# ─────────────────────────────────────────────────────────────────────────────
+
+class SharedWithManyUsersTest(BaseViewTest):
+    """
+    Q(user=...) | Q(shared_with=...) робить JOIN з M2M: якщо список поділено
+    з двома людьми, власник отримує два рядки → без .distinct() .get() падає
+    з MultipleObjectsReturned (500).
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.carol = User.objects.create_user('carol', password='pass123')
+        self.todo = TodoList.objects.create(user=self.alice, title='Shared todo')
+        self.todo.shared_with.add(self.bob, self.carol)
+        self.shopping = ShoppingList.objects.create(user=self.alice, title='Shared shop')
+        self.shopping.shared_with.add(self.bob, self.carol)
+        self.client.force_login(self.alice)
+
+    def test_owner_opens_todo_shared_with_two_users(self):
+        for name in ('notes_app:todo_detail', 'notes_app:todo_edit'):
+            response = self.client.get(reverse(name, args=[self.todo.pk]))
+            self.assertEqual(response.status_code, 200, name)
+
+    def test_owner_opens_shopping_list_shared_with_two_users(self):
+        for name in ('notes_app:shopping_detail', 'notes_app:shopping_edit'):
+            response = self.client.get(reverse(name, args=[self.shopping.pk]))
+            self.assertEqual(response.status_code, 200, name)
+
+
+class TagCreateRedirectTest(BaseViewTest):
+    """?next= має вести лише на наш сайт (open redirect)."""
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.alice)
+
+    def test_external_next_is_ignored(self):
+        response = self.client.post(
+            reverse('notes_app:tag_create'),
+            {'name': 'evil', 'color': '#ff0000', 'next': 'https://evil.example/phish'},
+        )
+        self.assertRedirects(response, reverse('notes_app:note_create'), fetch_redirect_response=False)
+
+    def test_local_next_is_kept(self):
+        target = reverse('notes_app:note_list')
+        response = self.client.post(
+            reverse('notes_app:tag_create'),
+            {'name': 'work', 'color': '#ff0000', 'next': target},
+        )
+        self.assertRedirects(response, target, fetch_redirect_response=False)
+
+
+class GroupNameEscapingTest(BaseViewTest):
+    """Назва групи в onclick="confirm('...')" має бути екранована для JS."""
+
+    def test_group_name_cannot_break_out_of_js_string(self):
+        group = Group.objects.create(name="x');alert(1);('")
+        group.user_set.add(self.alice)
+        self.client.force_login(self.alice)
+        response = self.client.get(reverse('notes_app:group_detail', args=[group.pk]))
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertNotIn("x');alert(1)", html)
+        # HTML-екранований варіант браузер декодує назад в атрибуті onclick → XSS.
+        self.assertNotIn("confirm('Покинути групу «x&#x27;", html)
+        self.assertIn('x\\u0027)\\u003Balert(1)\\u003B(\\u0027', html)
+
+
+class GroupOwnershipViewTest(BaseViewTest):
+    """
+    Лише власник групи (або суперкористувач) може виключати учасників
+    і видаляти групу. Звичайний учасник може лише покинути групу.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.carol = User.objects.create_user('carol', password='pass123')
+        self.group = services.create_group(name='Team', creator=self.alice)
+        self.group.user_set.add(self.bob, self.carol)
+
+    def _remove(self, user_pk):
+        return self.client.post(
+            reverse('notes_app:group_detail', args=[self.group.pk]),
+            {'action': 'remove', 'user_pk': user_pk},
+        )
+
+    def test_member_cannot_remove_other_member(self):
+        self.client.force_login(self.bob)
+        response = self._remove(self.carol.pk)
+        self.assertEqual(response.status_code, 403)
+        self.assertIn(self.carol, self.group.user_set.all())
+
+    def test_owner_can_remove_member(self):
+        self.client.force_login(self.alice)
+        self._remove(self.carol.pk)
+        self.assertNotIn(self.carol, self.group.user_set.all())
+
+    def test_non_numeric_user_pk_is_not_500(self):
+        self.client.force_login(self.alice)
+        response = self._remove('abc')
+        self.assertEqual(response.status_code, 302)
+
+    def test_owner_cannot_remove_user_outside_group(self):
+        outsider = User.objects.create_user('dave', password='pass123')
+        self.client.force_login(self.alice)
+        self._remove(outsider.pk)
+        self.assertEqual(self.group.user_set.count(), 3)
+
+    def test_member_cannot_delete_group(self):
+        self.client.force_login(self.bob)
+        url = reverse('notes_app:group_delete', args=[self.group.pk])
+        self.assertEqual(self.client.get(url).status_code, 403)
+        self.assertEqual(self.client.post(url).status_code, 403)
+        self.assertTrue(Group.objects.filter(pk=self.group.pk).exists())
+
+    def test_owner_can_delete_group(self):
+        self.client.force_login(self.alice)
+        self.client.post(reverse('notes_app:group_delete', args=[self.group.pk]))
+        self.assertFalse(Group.objects.filter(pk=self.group.pk).exists())
+
+    def test_member_does_not_see_manage_buttons(self):
+        self.client.force_login(self.bob)
+        response = self.client.get(reverse('notes_app:group_detail', args=[self.group.pk]))
+        self.assertNotContains(response, reverse('notes_app:group_delete', args=[self.group.pk]))
+        self.assertNotContains(response, 'name="action" value="remove"')
+        self.assertContains(response, 'Власник')
+
+    def test_owner_sees_manage_buttons(self):
+        self.client.force_login(self.alice)
+        response = self.client.get(reverse('notes_app:group_detail', args=[self.group.pk]))
+        self.assertContains(response, reverse('notes_app:group_delete', args=[self.group.pk]))
+        self.assertContains(response, 'name="action" value="remove"')
+
+    def test_legacy_group_without_owner_only_superuser_can_delete(self):
+        legacy = Group.objects.create(name='Legacy')
+        legacy.user_set.add(self.alice)
+        url = reverse('notes_app:group_delete', args=[legacy.pk])
+        self.client.force_login(self.alice)
+        self.assertEqual(self.client.post(url).status_code, 403)
+        admin = User.objects.create_superuser('root', password='pass123')
+        self.client.force_login(admin)
+        self.client.post(url)
+        self.assertFalse(Group.objects.filter(pk=legacy.pk).exists())
+
+
+class GroupShoppingListAccessTest(BaseViewTest):
+    """Груповий список покупок: якщо він є в переліку — він відкривається і з ним можна працювати."""
+
+    def setUp(self):
+        super().setUp()
+        self.group = services.create_group(name='Family', creator=self.alice)
+        self.group.user_set.add(self.bob)
+        self.sl = ShoppingList.objects.create(user=self.alice, title='Groceries', group=self.group)
+        self.item = ShopItem.objects.create(shopping_list=self.sl, name='Milk')
+        self.client.force_login(self.bob)
+
+    def test_group_member_sees_list_and_opens_detail(self):
+        self.assertContains(self.client.get(reverse('notes_app:shopping_list')), 'Groceries')
+        self.assertEqual(self.client.get(reverse('notes_app:shopping_detail', args=[self.sl.pk])).status_code, 200)
+
+    def test_group_member_can_toggle_item(self):
+        self.client.post(reverse('notes_app:shop_item_toggle', args=[self.item.pk]))
+        self.item.refresh_from_db()
+        self.assertTrue(self.item.is_purchased)
+
+    def test_outsider_gets_404(self):
+        outsider = User.objects.create_user('eve', password='pass123')
+        self.client.force_login(outsider)
+        self.assertEqual(self.client.get(reverse('notes_app:shopping_detail', args=[self.sl.pk])).status_code, 404)
+        self.assertEqual(self.client.post(reverse('notes_app:shop_item_toggle', args=[self.item.pk])).status_code, 404)
+
+
+class HostHeaderTest(BaseViewTest):
+    """
+    ALLOWED_HOSTS більше не '*': запит із чужим Host (або X-Forwarded-Host,
+    бо USE_X_FORWARDED_HOST=True) відхиляється з 400 ще до view, тож посилання
+    в листі скидання пароля не можна підмінити на домен атакувальника.
+    """
+
+    def test_foreign_host_is_rejected(self):
+        response = self.client.get(reverse('password_reset'), HTTP_HOST='evil.example')
+        self.assertEqual(response.status_code, 400)
+
+    def test_foreign_forwarded_host_is_rejected(self):
+        response = self.client.get(
+            reverse('password_reset'), HTTP_HOST='localhost', HTTP_X_FORWARDED_HOST='evil.example'
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_allowed_host_works(self):
+        response = self.client.get(reverse('password_reset'), HTTP_HOST='localhost')
+        self.assertEqual(response.status_code, 200)

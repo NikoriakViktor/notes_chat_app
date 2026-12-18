@@ -4,10 +4,14 @@ services.py — INSERT / UPDATE / DELETE with business logic.
 Детально про services і selectors:
 https://nikoriakviktor.github.io/notes_chat_app/tutorials/03_crud_and_architecture/services_and_selectors/
 """
+import logging
+
 from django.db import transaction
 from django.db.models import F, Max
 
-from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, ShopItem, Reminder
+from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, ShopItem, Reminder, GroupOwnership
+
+logger = logging.getLogger(__name__)
 
 
 def create_note(*, user, title, content='', notebook=None, priority=1, group=None, tag_ids=None):
@@ -244,10 +248,12 @@ def delete_reminder(reminder):
 # ─── Group (built-in django.contrib.auth.models.Group) ───────────────────────
 
 def create_group(*, name, creator):
-    """Creates a Group and adds the creator as first member."""
+    """Creates a Group, adds the creator as first member and makes them the owner."""
     from django.contrib.auth.models import Group
-    group = Group.objects.create(name=name)
-    group.user_set.add(creator)
+    with transaction.atomic():
+        group = Group.objects.create(name=name)
+        group.user_set.add(creator)
+        GroupOwnership.objects.create(group=group, owner=creator)
     return group
 
 
@@ -264,11 +270,54 @@ def add_user_to_group(group, username):
     return True, ''
 
 
+def _notify_group_chat(group_pk, event):
+    """
+    Надсилає подію всім WebSocket-з'єднанням чату групи через channel layer.
+
+    Викликається з transaction.on_commit(): подія йде лише після того,
+    як зміна справді збережена в БД. Помилка Redis не повинна ламати
+    HTTP-запит, тому лише логуємо її (consumer і так перевіряє членство
+    перед кожним повідомленням).
+    """
+    from asgiref.sync import async_to_sync
+    from channels.layers import get_channel_layer
+
+    channel_layer = get_channel_layer()
+    if channel_layer is None:
+        return
+    try:
+        async_to_sync(channel_layer.group_send)(f'chat_group_{group_pk}', event)
+    except Exception:
+        logger.exception('Не вдалося надіслати подію %s у чат групи %s', event.get('type'), group_pk)
+
+
 def remove_user_from_group(group, user):
-    """Removes user from group."""
-    group.user_set.remove(user)
+    """
+    Removes user from group.
+
+    Якщо групу покидає власник — власність переходить до учасника
+    з найменшим pk (найстаріший акаунт). Якщо учасників не лишилось —
+    група залишається без власника.
+    """
+    with transaction.atomic():
+        group.user_set.remove(user)
+        ownership = (
+            GroupOwnership.objects.select_for_update()
+            .filter(group=group, owner=user)
+            .first()
+        )
+        if ownership:
+            ownership.owner = group.user_set.order_by('pk').first()
+            ownership.save(update_fields=['owner'])
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
 
 
 def delete_group(group):
     """Deletes the group. Notes/lists become personal (group=None via SET_NULL)."""
-    group.delete()
+    group_pk = group.pk
+    with transaction.atomic():
+        group.delete()
+        transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))

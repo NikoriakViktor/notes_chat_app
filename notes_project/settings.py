@@ -20,7 +20,18 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 
-ALLOWED_HOSTS = ['*']
+# ALLOWED_HOSTS — лише явно дозволені домени.
+# '*' небезпечний: разом з USE_X_FORWARDED_HOST атакувальник підставляє свій Host,
+# і Django будує з нього посилання (наприклад, у листі скидання пароля).
+# Задається через DJANGO_ALLOWED_HOSTS (через кому), напр. "example.com,www.example.com".
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
+# WEB_HOST — ім'я контейнера, за яким Selenium звертається до live server у тестах.
+if os.environ.get("WEB_HOST"):
+    ALLOWED_HOSTS.append(os.environ["WEB_HOST"])
 
 # CSRF_TRUSTED_ORIGINS — дозволені origins для HTTPS POST-запитів.
 # Потрібно коли запити йдуть через зворотній проксі (ngrok, nginx) по HTTPS:
@@ -35,6 +46,7 @@ _extra_csrf_origins = [
 CSRF_TRUSTED_ORIGINS = _extra_csrf_origins
 if _ngrok_domain:
     CSRF_TRUSTED_ORIGINS.append(f'https://{_ngrok_domain}')
+    ALLOWED_HOSTS.append(_ngrok_domain)
 
 INSTALLED_APPS = [
     # ── daphne ПЕРШИМ — перевизначає runserver щоб він запускався через ASGI.
@@ -297,11 +309,20 @@ X_FRAME_OPTIONS = "DENY"
 # Захищає від XSS через завантажені файли.
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
-# ── Production HTTPS (розкоментувати на сервері з SSL) ───────────────────────
-# SESSION_COOKIE_SECURE = True    # cookie тільки через HTTPS
-# CSRF_COOKIE_SECURE = True       # CSRF cookie тільки через HTTPS
-# SECURE_SSL_REDIRECT = True      # HTTP → 301 → HTTPS
-# SECURE_HSTS_SECONDS = 31536000  # браузер запам'ятовує HTTPS на 1 рік
+# ── Production HTTPS (вмикається через env на сервері з SSL) ─────────────────
+# DJANGO_SECURE=1 — сайт працює лише через HTTPS (за nginx з сертифікатом).
+# Локально (http://localhost) лишаємо 0, інакше cookie не надсилатимуться.
+# Перевірка: python manage.py check --deploy
+# https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE   # session cookie тільки через HTTPS
+CSRF_COOKIE_SECURE = _SECURE      # CSRF cookie тільки через HTTPS
+# HSTS: браузер запам'ятовує "лише HTTPS". Починайте з малого значення (3600),
+# переконайтеся, що все працює, і лише потім збільшуйте до року (31536000).
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+# HTTP → HTTPS зазвичай робить nginx. Вмикайте в Django лише якщо проксі цього не робить
+# (healthcheck контейнера ходить на http://127.0.0.1 і теж отримав би 301).
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
 
 # ── Celery ────────────────────────────────────────────────────────────────────
 # Брокер і result backend — той самий Redis що й для Channels (різні DB-номери).

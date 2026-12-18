@@ -25,14 +25,17 @@
               {% if member == request.user %}
                 <span class="badge bg-success ms-1 small">Ти</span>
               {% endif %}
+              {% if owner and member == owner %}
+                <span class="badge bg-warning text-dark ms-1 small">Власник</span>
+              {% endif %}
             </span>
-            {% if member != request.user %}
+            {% if can_manage and member != request.user %}
             <form method="post" class="m-0">
               {% csrf_token %}
               <input type="hidden" name="action" value="remove">
               <input type="hidden" name="user_pk" value="{{ member.pk }}">
               <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2"
-                      onclick="return confirm('Видалити {{ member.username }} з групи?')">
+                      onclick="return confirm('Видалити {{ member.username|escapejs }} з групи?')">
                 <i class="bi bi-x"></i>
               </button>
             </form>
@@ -88,15 +91,17 @@
           {% csrf_token %}
           <input type="hidden" name="action" value="leave">
           <button type="submit" class="btn btn-outline-danger btn-sm me-2"
-                  onclick="return confirm('Покинути групу «{{ group.name }}»?')">
+                  onclick="return confirm('Покинути групу «{{ group.name|escapejs }}»?')">
             <i class="bi bi-box-arrow-left me-1"></i>Покинути групу
           </button>
         </form>
+        {% if can_manage %}
         <a href="{% url 'notes_app:group_delete' group.pk %}"
            class="btn btn-danger btn-sm"
-           onclick="return confirm('ВИДАЛИТИ групу «{{ group.name }}»? Всі спільні нотатки стануть особистими.')">
+           onclick="return confirm('ВИДАЛИТИ групу «{{ group.name|escapejs }}»? Всі спільні нотатки стануть особистими.')">
           <i class="bi bi-trash me-1"></i>Видалити групу
         </a>
+        {% endif %}
       </div>
     </div>
   </div>

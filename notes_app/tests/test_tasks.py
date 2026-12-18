@@ -16,6 +16,8 @@ from django.utils import timezone
 from datetime import timedelta
 from django.core import mail
 
+from unittest import mock
+
 from notes_app.models import Note, Reminder
 from notes_app.tasks import send_email_message, send_reminder_notifications
 
@@ -118,6 +120,48 @@ class SendReminderTaskTest(TestCase):
         self.assertTrue(r1.is_sent)
         self.assertTrue(r2.is_sent)
         self.assertEqual(len(mail.outbox), 2)
+
+
+class SendReminderIdempotencyTest(TestCase):
+    """Повторний прогін задачі не створює дублів; невдалий лист буде повторено."""
+
+    def setUp(self):
+        self.user = User.objects.create_user('alice', email='alice@test.com', password='pass123')
+        self.note = Note.objects.create(user=self.user, title='Idem', content='')
+
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+    def test_second_run_sends_nothing_and_creates_no_duplicates(self):
+        Reminder.objects.create(
+            note=self.note, remind_at=timezone.now() - timedelta(minutes=5), repeat_pattern='daily'
+        )
+        self.assertEqual(send_reminder_notifications(), 1)
+        self.assertEqual(send_reminder_notifications(), 0)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(Reminder.objects.filter(note=self.note, is_sent=False).count(), 1)
+
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+    def test_next_repeat_is_in_future_after_downtime(self):
+        Reminder.objects.create(
+            note=self.note, remind_at=timezone.now() - timedelta(days=10), repeat_pattern='daily'
+        )
+        send_reminder_notifications()
+        upcoming = Reminder.objects.filter(note=self.note, is_sent=False)
+        self.assertEqual(upcoming.count(), 1)
+        self.assertGreater(upcoming.get().remind_at, timezone.now())
+
+    def test_failed_email_is_retried_later(self):
+        reminder = Reminder.objects.create(
+            note=self.note, remind_at=timezone.now() - timedelta(minutes=5), repeat_pattern='daily'
+        )
+        with mock.patch('notes_app.tasks.send_mail', side_effect=OSError('SMTP down')), \
+                self.assertLogs('notes_app.tasks', level='ERROR'):
+            self.assertEqual(send_reminder_notifications(), 0)
+        reminder.refresh_from_db()
+        self.assertFalse(reminder.is_sent)
+        # Повторний прогін не створює другого "наступного" нагадування.
+        with mock.patch('notes_app.tasks.send_mail', return_value=1):
+            self.assertEqual(send_reminder_notifications(), 1)
+        self.assertEqual(Reminder.objects.filter(note=self.note, is_sent=False).count(), 1)
 
 
 class SendEmailMessageTaskTest(TestCase):

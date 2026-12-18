@@ -655,6 +655,32 @@ class GroupServiceTest(BaseServiceTest):
 
         self.assertNotIn(self.bob, group.user_set.all())
 
+    def test_create_group_makes_creator_owner(self):
+        """create_group() записує творця як власника (GroupOwnership)."""
+        group = services.create_group(name='Owned', creator=self.alice)
+        self.assertEqual(group.ownership.owner, self.alice)
+
+    def test_owner_leaving_transfers_ownership(self):
+        """Власник покидає групу → власність переходить до учасника з найменшим pk."""
+        group = services.create_group(name='Handover', creator=self.alice)
+        group.user_set.add(self.bob)
+        services.remove_user_from_group(group, self.alice)
+        group.ownership.refresh_from_db()
+        self.assertEqual(group.ownership.owner, self.bob)
+
+    def test_last_owner_leaving_leaves_group_without_owner(self):
+        group = services.create_group(name='Empty', creator=self.alice)
+        services.remove_user_from_group(group, self.alice)
+        group.ownership.refresh_from_db()
+        self.assertIsNone(group.ownership.owner)
+
+    def test_removing_regular_member_keeps_owner(self):
+        group = services.create_group(name='Keep', creator=self.alice)
+        group.user_set.add(self.bob)
+        services.remove_user_from_group(group, self.bob)
+        group.ownership.refresh_from_db()
+        self.assertEqual(group.ownership.owner, self.alice)
+
     def test_delete_group_removes_group(self):
         """
         ЩО ПЕРЕВІРЯЄМО: delete_group() видаляє групу з БД.

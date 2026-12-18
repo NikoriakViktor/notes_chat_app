@@ -14,6 +14,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from .models import Note, Tag, Notebook, TodoList, TodoItem, ShoppingList, ShopItem, Reminder
 from .forms import (
@@ -280,7 +281,12 @@ def notebook_delete(request, pk):
 
 @login_required
 def tag_create(request):
-    next_url = request.GET.get('next') or request.POST.get('next') or 'notes_app:note_create'
+    next_url = request.GET.get('next') or request.POST.get('next')
+    # Open redirect: дозволяємо лише відносні URL нашого сайту.
+    if not next_url or not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        next_url = 'notes_app:note_create'
 
     if request.method == 'POST':
         form = TagForm(request.POST)
@@ -355,7 +361,7 @@ def todo_list_detail(request, pk):
 @login_required
 def todo_list_edit(request, pk):
     todo = get_object_or_404(
-        TodoList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)),
+        TodoList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)).distinct(),
         pk=pk,
     )
     if todo.user != request.user:
@@ -381,7 +387,7 @@ def todo_list_edit(request, pk):
 @login_required
 def todo_list_delete(request, pk):
     todo = get_object_or_404(
-        TodoList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)),
+        TodoList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)).distinct(),
         pk=pk,
     )
     if todo.user != request.user:
@@ -512,7 +518,7 @@ def shopping_list_detail(request, pk):
 @login_required
 def shopping_list_edit(request, pk):
     sl = get_object_or_404(
-        ShoppingList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)),
+        ShoppingList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)).distinct(),
         pk=pk,
     )
     if sl.user != request.user:
@@ -539,7 +545,7 @@ def shopping_list_edit(request, pk):
 @login_required
 def shopping_list_delete(request, pk):
     sl = get_object_or_404(
-        ShoppingList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)),
+        ShoppingList.objects.filter(Q(user=request.user) | Q(shared_with=request.user)).distinct(),
         pk=pk,
     )
     if sl.user != request.user:
@@ -573,10 +579,12 @@ def shop_item_add(request, list_pk):
 
 @login_required
 def shop_item_toggle(request, pk):
-    item = get_object_or_404(ShopItem, pk=pk)
+    item = get_object_or_404(
+        ShopItem,
+        pk=pk,
+        shopping_list__in=ShoppingList.objects.filter(selectors.shopping_list_access_q(request.user)),
+    )
     sl = item.shopping_list
-    if sl.user != request.user and not sl.shared_with.filter(pk=request.user.pk).exists():
-        raise Http404
     if request.method == 'POST':
         services.toggle_shop_item_purchased(item)
     return redirect('notes_app:shopping_detail', pk=sl.pk)
@@ -682,6 +690,7 @@ def group_detail(request, pk):
 
     add_form = GroupAddMemberForm()
     error = None
+    can_manage = selectors.can_manage_group(group, request.user)
 
     if request.method == 'POST':
         action = request.POST.get('action')
@@ -695,17 +704,19 @@ def group_detail(request, pk):
                 else:
                     error = msg
         elif action == 'remove':
-            from django.contrib.auth.models import User as AuthUser
-            remove_pk = request.POST.get('user_pk')
-            try:
-                target = AuthUser.objects.get(pk=remove_pk)
-                if target == request.user:
-                    messages.warning(request, 'Вийти з групи можна через кнопку «Покинути групу».')
-                else:
-                    services.remove_user_from_group(group, target)
-                    messages.success(request, f'Користувача «{target.username}» видалено з групи.')
-            except AuthUser.DoesNotExist:
-                pass
+            # Виключати інших може лише власник групи (або суперкористувач).
+            if not can_manage:
+                raise PermissionDenied
+            remove_pk = request.POST.get('user_pk', '')
+            # Нечисловий pk не передаємо в ORM (інакше ValueError → 500).
+            target = group.user_set.filter(pk=remove_pk).first() if remove_pk.isdigit() else None
+            if target is None:
+                messages.error(request, 'Такого учасника в групі немає.')
+            elif target == request.user:
+                messages.warning(request, 'Вийти з групи можна через кнопку «Покинути групу».')
+            else:
+                services.remove_user_from_group(group, target)
+                messages.success(request, f'Користувача «{target.username}» видалено з групи.')
             return redirect('notes_app:group_detail', pk=pk)
         elif action == 'leave':
             services.remove_user_from_group(group, request.user)
@@ -717,13 +728,16 @@ def group_detail(request, pk):
         'members': group.user_set.all(),
         'add_form': add_form,
         'error': error,
+        'can_manage': can_manage,
+        'owner': selectors.get_group_owner(group),
     })
 
 
 @login_required
 def group_delete(request, pk):
     group = get_object_or_404(Group, pk=pk)
-    if not group.user_set.filter(pk=request.user.pk).exists():
+    # Видалити групу (і всю історію чату — CASCADE) може лише власник.
+    if not selectors.can_manage_group(group, request.user):
         raise PermissionDenied
     if request.method == 'POST':
         name = group.name
@@ -758,15 +772,9 @@ def group_chat(request, pk):
     if not group.user_set.filter(pk=request.user.pk).exists():
         messages.error(request, 'Ти не є членом цієї групи.')
         return redirect('notes_app:group_list')
-    try:
-        return render(request, 'notes_app/group_chat.html', {'group': group})
-    except Exception as _e:
-        import traceback, sys
-        tb = traceback.format_exc()
-        print(f"[VIEW ERROR group_chat] {_e}", flush=True)
-        print(tb, flush=True)
-        from django.http import HttpResponse
-        return HttpResponse(f"<pre>{tb}</pre>", status=500, content_type='text/html')
+    # Помилки рендерингу не перехоплюємо: Django сам покаже traceback лише при DEBUG=True,
+    # а в production віддасть стандартну сторінку 500 і запише помилку в лог.
+    return render(request, 'notes_app/group_chat.html', {'group': group})
 
 
 # ── Reminders API ─────────────────────────────────────────────────────────────

@@ -35,3 +35,11 @@ class NoteApiTests(APITestCase):
         first = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         second = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         self.assertEqual((first, second), (True, False))
+
+    def test_group_member_cannot_pin_others_note(self):
+        """Учасник групи бачить групову нотатку, але змінювати її може лише власник."""
+        self.client.force_authenticate(self.bob)
+        response = self.client.post(f"/api/notes/{self.shared.pk}/pin/")
+        self.assertEqual(response.status_code, 403)
+        self.shared.refresh_from_db()
+        self.assertFalse(self.shared.is_pinned)

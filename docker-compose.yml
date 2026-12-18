@@ -10,6 +10,10 @@ x-app-environment: &app-environment
   DJANGO_SETTINGS_MODULE: notes_project.settings
   SECRET_KEY: ${SECRET_KEY:-django-insecure-notes-chat-dev-key-change-me}
   DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1],nginx,web}
+  DJANGO_SECURE: ${DJANGO_SECURE:-0}
+  DJANGO_HSTS_SECONDS: ${DJANGO_HSTS_SECONDS:-3600}
+  DJANGO_SSL_REDIRECT: ${DJANGO_SSL_REDIRECT:-0}
   DATABASE_URL: postgres://${POSTGRES_USER:-notes_user}:${POSTGRES_PASSWORD:-notes_pass}@db:5432/${POSTGRES_DB:-notes_db}
   REDIS_URL: redis://redis:6379/0
   EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
