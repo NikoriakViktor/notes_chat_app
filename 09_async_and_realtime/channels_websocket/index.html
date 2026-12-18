@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчальний курс Django від основ до production-ready застосунку з WebSocket чатом">
+        <meta name="description" content="Книга Django від основ до production-ready застосунку з WebSocket чатом">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/09_async_and_realtime/channels_websocket/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>WebSocket та Channels - Notes Chat App — Курс Django</title>
+        <title>WebSocket та Channels - Notes Chat App — книга Django · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href="../.." title="Notes Chat App — Курс Django" class="md-header__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Курс Django
+            Notes Chat App — книга Django · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -446,13 +448,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Notes Chat App — Курс Django" class="md-nav__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Курс Django
+    Notes Chat App — книга Django · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4636,6 +4638,8 @@
       
         
       
+        
+      
     
     
     
@@ -4988,6 +4992,10 @@
 <li>Розуміти, що всі шляхи в документації відносні до кореня <code>notes_chat_app</code>.</li>
 </ul>
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Інтерактивна схема</p>
+<p><a href="../../interactive/websocket_chat_flow.html" target="_blank">Груповий чат через WebSocket: підключення, повідомлення, відмова, перепідключення</a></p>
+</div>
 <pre class="mermaid"><code>sequenceDiagram
 Browser-&gt;&gt;ASGI: WebSocket handshake (Origin, Cookie)
 ASGI-&gt;&gt;ASGI: Origin у ALLOWED_HOSTS? AuthMiddlewareStack
@@ -4997,8 +5005,16 @@ Browser-&gt;&gt;Consumer: message
 Consumer-&gt;&gt;ChannelLayer: group_send
 ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <h2 id="channel-layer">Channel layer<a class="headerlink" href="#channel-layer" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Інтерактивна схема</p>
+<p><a href="../../interactive/channel_layer_flow.html" target="_blank">Channel layer: одне повідомлення, два процеси — InMemory чи Redis</a></p>
+</div>
 <p>Якщо <code>REDIS_URL</code> задано, використовується Redis. Якщо ні - <code>InMemoryChannelLayer</code>, придатний лише для одного процесу.</p>
 <h2 id="безпека-websocket-що-змінюється-порівняно-з-http">Безпека WebSocket: що змінюється порівняно з HTTP<a class="headerlink" href="#безпека-websocket-що-змінюється-порівняно-з-http" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Інтерактивна схема</p>
+<p><a href="../../interactive/group_events_flow.html" target="_blank">Від HTTP-дії до події в чаті: виключення учасника, видалення групи, збій Redis</a></p>
+</div>
 <p>HTTP-захист Django спирається на дві речі, яких у WebSocket немає:</p>
 <table>
 <thead>
@@ -5023,8 +5039,8 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <pre class="mermaid"><code>flowchart TD
     subgraph L1["Лінія 1: перевірка при кожному повідомленні"]
         direction LR
-        R1["receive()&lt;br&gt;валідний content"] --&gt; R2{"check_membership()"}
-        R2 --&gt;|ні| R3["close(4003)&lt;br&gt;без збереження"]
+        R1["receive()&lt;br&gt;валідний content"] --&gt; R2{"check_access()"}
+        R2 --&gt;|ні| R3["close(4003 / 4004)&lt;br&gt;без збереження"]
         R2 --&gt;|так| R4["save_message()&lt;br&gt;group_send()"]
     end
     subgraph L2["Лінія 2: push-подія після зміни доступу"]
@@ -5085,7 +5101,7 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </table>
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <p>Створіть групу, відкрийте chat page у двох browser sessions і перевірте broadcast.</p>
-<p>Потім виключіть другого учасника зі сторінки групи, не закриваючи його вкладку чату. У DevTools → Network → WS цієї вкладки має з'явитися закриття з кодом <code>4003</code>, а нові повідомлення групи туди більше не доходять.</p>
+<p>Потім виключіть другого учасника зі сторінки групи, не закриваючи його вкладку чату. У DevTools → Network → WS цієї вкладки має з'явитися закриття з кодом <code>4003</code>, а нові повідомлення групи туди більше не доходять. Статус чату показує «Ви більше не є учасником цієї групи.», нових спроб підключення немає.</p>
 <h2 id="контрольні-питання">Контрольні питання<a class="headerlink" href="#контрольні-питання" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Що є входом у цей процес?</li>
@@ -5118,7 +5134,17 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <tr>
 <td>права лише в <code>connect()</code></td>
 <td>виключений учасник далі читає й пише</td>
-<td><code>check_membership()</code> у <code>receive()</code> + події <code>member.removed</code> / <code>group.deleted</code></td>
+<td><code>check_access()</code> у <code>receive()</code> + події <code>member.removed</code> / <code>group.deleted</code></td>
+</tr>
+<tr>
+<td>відмова в <code>connect()</code> через <code>close()</code> до <code>accept()</code></td>
+<td>браузер бачить лише <code>1006</code> і не знає причини</td>
+<td><code>accept()</code> + <code>close(code=4001/4003/4004)</code></td>
+</tr>
+<tr>
+<td>клієнт перепідключається на будь-який код, крім <code>1000</code>/<code>1001</code></td>
+<td>після <code>4003</code>/<code>4004</code> — нескінченні спроби</td>
+<td><code>4001</code>/<code>4003</code>/<code>4004</code> — кінцевий стан із повідомленням у чаті</td>
 </tr>
 <tr>
 <td><code>group_send</code> до коміту транзакції</td>
@@ -5196,6 +5222,10 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT
+    </div>
   
   
     Made with

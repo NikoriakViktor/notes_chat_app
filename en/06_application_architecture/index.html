@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Django course from the basics to a production-ready application with a WebSocket chat">
+        <meta name="description" content="A Django book from the basics to a production-ready application with a WebSocket chat">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/06_application_architecture/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>Overview - Notes Chat App — Django Course</title>
+        <title>Overview - Notes Chat App — Django book · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../" title="Notes Chat App — Django Course" class="md-header__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Django Course
+            Notes Chat App — Django book · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -446,13 +448,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../" title="Notes Chat App — Django Course" class="md-nav__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Django Course
+    Notes Chat App — Django book · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4479,6 +4481,8 @@
       
         
       
+        
+      
     
     
     
@@ -4670,6 +4674,17 @@
     <span class="md-ellipsis">
       
         Review questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4913,17 +4928,20 @@
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">return</span> <span class="n">note</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_note</span><span class="p">(</span><span class="n">note</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                <span class="n">notebook</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group</span><span class="o">=...</span><span class="p">,</span> <span class="n">tag_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                <span class="n">notebook</span><span class="o">=...</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group</span><span class="o">=...</span><span class="p">,</span> <span class="n">tag_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">changed</span> <span class="o">=</span> <span class="p">[]</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">if</span> <span class="n">title</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="n">note</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="n">title</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span>    <span class="c1"># Ellipsis = "not passed"; None = "remove the group"</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">note</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">group</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'group'</span><span class="p">)</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">note</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="n">changed</span><span class="p">)</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">if</span> <span class="n">tag_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">note</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">pk__in</span><span class="o">=</span><span class="n">tag_ids</span><span class="p">))</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">note</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">if</span> <span class="n">notebook</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span> <span class="c1"># Ellipsis = "not passed"; None = "remove the notebook"</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">note</span><span class="o">.</span><span class="n">notebook</span> <span class="o">=</span> <span class="n">notebook</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'notebook'</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span>    <span class="c1"># Ellipsis = "not passed"; None = "remove the group"</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">note</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">group</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'group'</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>  <span class="c1"># UPDATE and tags.set(): both or nothing</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="n">note</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">changed</span><span class="p">,</span> <span class="s1">'updated_at'</span><span class="p">])</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">if</span> <span class="n">tag_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">note</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">pk__in</span><span class="o">=</span><span class="n">tag_ids</span><span class="p">))</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">return</span> <span class="n">note</span>
 </code></pre></div>
 <hr />
 <h2 id="where-this-lives-in-notes-chat-app">Where this lives in Notes Chat App<a class="headerlink" href="#where-this-lives-in-notes-chat-app" title="Permanent link">&para;</a></h2>
@@ -4975,10 +4993,33 @@
 <li>What is a "fat view"? Name 3 signs of a fat view.</li>
 <li>What is the difference between a selector and a service? Which of them can mutate state?</li>
 <li>Why should a selector return materialized data (for example <code>list()</code>) if it is called from async code?</li>
-<li>What does <code>group=...</code> (Ellipsis) mean in <code>update_note</code>? Why is a sentinel needed instead of <code>None</code>?</li>
+<li>What does <code>notebook=...</code> / <code>group=...</code> (Ellipsis) mean in <code>update_note</code>? Why is a sentinel needed instead of <code>None</code>?</li>
 <li>How do you test a service without an HTTP request?</li>
 <li>Why are <code>tag_ids</code> filtered through <code>Tag.objects.filter(user=note.user, ...)</code> rather than just using <code>tag_ids</code>?</li>
 </ul>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>Correct approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if notebook is not None:</code> in <code>update_note</code></td>
+<td>choosing «── Без записника ──» is not saved: the old notebook stays</td>
+<td>the <code>notebook=...</code> sentinel: <code>...</code> means do not change, <code>None</code> means clear</td>
+</tr>
+<tr>
+<td><code>UPDATE</code> and <code>tags.set()</code> without a transaction</td>
+<td>an error on the tags leaves the note half-updated</td>
+<td><code>with transaction.atomic():</code> around both steps</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <p><strong>Next →</strong> <a href="../07_auth_and_security/">Part VII. Authentication and Security</a> — who can do what.</p>
 
@@ -5048,6 +5089,10 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
   
   
     Made with

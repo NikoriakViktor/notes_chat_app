@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редагування і видалення нотатки</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "django-crud-update-delete-flow",
+ "title": "<b>Редагування</b> і <b>видалення</b> нотатки",
+ "subtitle": "note_edit → NoteForm → services.update_note → UPDATE · note_delete: GET підтвердження, POST → CASCADE",
+ "board": {
+  "w": 1080,
+  "h": 1140
+ },
+ "scenes": [
+  {
+   "id": "get",
+   "label": "① GET — форма редагування",
+   "color": "#2f6df0",
+   "seq": [
+    "browser",
+    "urls",
+    "edit",
+    "method",
+    "getform",
+    "getrender"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ]
+  },
+  {
+   "id": "ok",
+   "label": "② POST ✓ — update_note",
+   "color": "#1aa05a",
+   "seq": [
+    "browser",
+    "urls",
+    "edit",
+    "method",
+    "bound",
+    "valid",
+    "update",
+    "dbupd",
+    "redirect"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e7",
+    "e8",
+    "e11",
+    "e12",
+    "e13",
+    "e14"
+   ]
+  },
+  {
+   "id": "err",
+   "label": "③ POST ✗ — помилки",
+   "color": "#e0533d",
+   "seq": [
+    "browser",
+    "urls",
+    "edit",
+    "method",
+    "bound",
+    "valid",
+    "err"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e7",
+    "e8",
+    "e9",
+    "e10"
+   ]
+  },
+  {
+   "id": "del",
+   "label": "④ Видалення: підтвердження → POST",
+   "color": "#8a5cf0",
+   "seq": [
+    "browser",
+    "urls",
+    "delview",
+    "confirm",
+    "browser",
+    "urls",
+    "delview",
+    "delsvc",
+    "cascade",
+    "dellist"
+   ],
+   "edges": [
+    "e1",
+    "e15",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 540,
+   "y": 58,
+   "w": 380,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер",
+   "sub": "Аліса редагує і видаляє нотатку 7",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Аліса відкриває нотатку «Книги до прочитання» (<code>/notes/7/</code>), тисне «Редагувати», а згодом — «Видалити». Кожна дія — це GET (показати сторінку) і POST (змінити дані).",
+    "code": [
+     [
+      "GET  /notes/7/edit/     → форма з даними"
+     ],
+     [
+      "POST /notes/7/edit/     → зберегти"
+     ],
+     [
+      "GET  /notes/7/delete/   → підтвердження"
+     ],
+     [
+      "POST /notes/7/delete/   → видалити"
+     ]
+    ],
+    "src": "notes_app/urls.py · note_edit, note_delete"
+   }
+  },
+  {
+   "id": "urls",
+   "x": 540,
+   "y": 180,
+   "w": 360,
+   "h": 76,
+   "cat": "url",
+   "ic": "🗺️",
+   "title": "notes_app/urls.py",
+   "sub": "<code>notes/7/edit/</code> · <code>notes/7/delete/</code>",
+   "d": {
+    "tag": "URL",
+    "lead": "Дві адреси, дві view. <code>&lt;int:pk&gt;</code> перетворюється на аргумент <code>pk=7</code>.",
+    "code": [
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/edit/'"
+      ],
+      ", views.note_edit,"
+     ],
+     [
+      "     name=",
+      [
+       "s",
+       "'note_edit'"
+      ],
+      "),"
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/delete/'"
+      ],
+      ", views.note_delete,"
+     ],
+     [
+      "     name=",
+      [
+       "s",
+       "'note_delete'"
+      ],
+      "),"
+     ]
+    ],
+    "src": "notes_app/urls.py · urlpatterns"
+   }
+  },
+  {
+   "id": "edit",
+   "x": 540,
+   "y": 300,
+   "w": 360,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "note_edit(request, pk)",
+   "sub": "знайти нотатку · перевірити автора",
+   "d": {
+    "tag": "View",
+    "lead": "Спершу view шукає нотатку серед доступних (свої + групові) і пускає далі лише <b>автора</b>. Чужий отримає 404, учасник групи — 302 з повідомленням.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_edit"
+      ],
+      "(request, pk):"
+     ],
+     [
+      "    user_groups = request.user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    note = ",
+      [
+       "f",
+       "get_object_or_404"
+      ],
+      "("
+     ],
+     [
+      "        Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "            ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=request.user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups)),"
+     ],
+     [
+      "        pk=pk,"
+     ],
+     [
+      "    )"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " note.user != request.user:"
+     ],
+     [
+      "        …"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_detail'"
+      ],
+      ", pk=pk)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "method",
+   "x": 540,
+   "y": 430,
+   "w": 250,
+   "h": 108,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "request.method?",
+   "shape": "diamond",
+   "d": {
+    "tag": "GET чи POST",
+    "lead": "Одна view — дві ролі: на <b>GET</b> показати форму з поточними даними, на <b>POST</b> перевірити й зберегти.",
+    "code": [
+     [
+      [
+       "k",
+       "if"
+      ],
+      " request.method == ",
+      [
+       "s",
+       "'POST'"
+      ],
+      ":"
+     ],
+     [
+      "    form = ",
+      [
+       "f",
+       "NoteForm"
+      ],
+      "(request.POST, instance=note,"
+     ],
+     [
+      "                    user=request.user)"
+     ],
+     [
+      "    …"
+     ],
+     [
+      [
+       "k",
+       "else"
+      ],
+      ":"
+     ],
+     [
+      "    form = ",
+      [
+       "f",
+       "NoteForm"
+      ],
+      "(instance=note, user=request.user)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "getform",
+   "x": 905,
+   "y": 430,
+   "w": 240,
+   "h": 80,
+   "cat": "get",
+   "ic": "📄",
+   "title": "GET-форма",
+   "sub": "<code>NoteForm(instance=note)</code>",
+   "d": {
+    "tag": "GET: форма",
+    "lead": "<code>instance=note</code> бере початкові значення з нотатки. <code>user=request.user</code> обмежує списки записників, тегів і груп лише тими, що належать Алісі.",
+    "code": [
+     [
+      "form = ",
+      [
+       "f",
+       "NoteForm"
+      ],
+      "(instance=note, user=request.user)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit; notes_app/forms.py · NoteForm"
+   }
+  },
+  {
+   "id": "getrender",
+   "x": 905,
+   "y": 570,
+   "w": 240,
+   "h": 80,
+   "cat": "get",
+   "ic": "🖼️",
+   "title": "render() → 200",
+   "sub": "note_form.html · «Зберегти зміни»",
+   "d": {
+    "tag": "GET: відповідь",
+    "lead": "Той самий шаблон, що й для створення, але з іншим заголовком і кнопкою.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_form.html'"
+      ],
+      ", {"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'form'"
+      ],
+      ": form,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'note'"
+      ],
+      ": note,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'title'"
+      ],
+      ": f",
+      [
+       "s",
+       "'Редагувати: {note.title}'"
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'action'"
+      ],
+      ": ",
+      [
+       "s",
+       "'Зберегти зміни'"
+      ],
+      ","
+     ],
+     [
+      "})"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "bound",
+   "x": 540,
+   "y": 570,
+   "w": 360,
+   "h": 80,
+   "cat": "form",
+   "ic": "📋",
+   "title": "NoteForm(request.POST)",
+   "sub": "<code>instance=note</code> · bound form",
+   "d": {
+    "tag": "POST: форма",
+    "lead": "Форма отримує <b>сирі рядки</b> з POST і ту саму нотатку. Довіряти даним ще не можна — спочатку перевірка.",
+    "code": [
+     [
+      "form = ",
+      [
+       "f",
+       "NoteForm"
+      ],
+      "(request.POST, instance=note,"
+     ],
+     [
+      "                user=request.user)"
+     ]
+    ],
+    "note": "<code>is_valid()</code> у ModelForm уже переписує поля обʼєкта <code>note</code> у памʼяті, але <b>не зберігає</b> його. Зберігає сервіс.",
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "valid",
+   "x": 540,
+   "y": 700,
+   "w": 250,
+   "h": 108,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "form.is_valid()?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Валідація",
+    "lead": "Перевіряються поля моделі: <code>title</code> обовʼязковий (до 200 символів), <code>priority</code> — один із 4 варіантів, записник/теги/група — лише з дозволених queryset.",
+    "code": [
+     [
+      [
+       "k",
+       "if"
+      ],
+      " form.",
+      [
+       "f",
+       "is_valid"
+      ],
+      "():"
+     ],
+     [
+      "    tags = form.cleaned_data.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'tags'"
+      ],
+      ")"
+     ],
+     [
+      "    tag_ids = [t.id ",
+      [
+       "k",
+       "for"
+      ],
+      " t ",
+      [
+       "k",
+       "in"
+      ],
+      " tags] ",
+      [
+       "k",
+       "if"
+      ],
+      " tags ",
+      [
+       "k",
+       "else"
+      ],
+      " []"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit; notes_app/models.py · Note"
+   }
+  },
+  {
+   "id": "err",
+   "x": 905,
+   "y": 700,
+   "w": 240,
+   "h": 84,
+   "cat": "err",
+   "ic": "❌",
+   "title": "200 + form.errors",
+   "sub": "порожній заголовок",
+   "d": {
+    "tag": "POST: помилка",
+    "lead": "Аліса стерла заголовок. Форма невалідна — <b>нічого не зберігається</b>, сторінка показується знову з помилками і введеними даними, статус 200.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_form.html'"
+      ],
+      ", {"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'form'"
+      ],
+      ": form,"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "})"
+     ]
+    ],
+    "note": "Тест: <code>test_invalid_edit_shows_form_errors</code>.",
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "update",
+   "x": 540,
+   "y": 830,
+   "w": 360,
+   "h": 80,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "services.update_note()",
+   "sub": "завжди дописує <code>updated_at</code>",
+   "d": {
+    "tag": "Service",
+    "lead": "Сервіс збирає список змінених полів і зберігає <b>лише їх</b>. <code>updated_at</code> додається завжди: <code>auto_now</code> спрацьовує, тільки коли поле є в <code>update_fields</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "update_note"
+      ],
+      "(note, *, …, notebook=..., is_pinned=",
+      [
+       "k",
+       "None"
+      ],
+      ","
+     ],
+     [
+      "                group=..., tag_ids=",
+      [
+       "k",
+       "None"
+      ],
+      "):"
+     ],
+     [
+      "    changed_fields = []"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " title ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "        note.title = title"
+     ],
+     [
+      "        changed_fields.",
+      [
+       "f",
+       "append"
+      ],
+      "(",
+      [
+       "s",
+       "'title'"
+      ],
+      ")"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " notebook ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ...:"
+     ],
+     [
+      "        note.notebook = notebook"
+     ],
+     [
+      "        changed_fields.",
+      [
+       "f",
+       "append"
+      ],
+      "(",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ")"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "with"
+      ],
+      " transaction.",
+      [
+       "f",
+       "atomic"
+      ],
+      "():"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "if"
+      ],
+      " changed_fields:"
+     ],
+     [
+      "            ",
+      [
+       "c",
+       "# auto_now записує updated_at лише тоді,"
+      ]
+     ],
+     [
+      "            ",
+      [
+       "c",
+       "# коли поле є в update_fields"
+      ]
+     ],
+     [
+      "            note.",
+      [
+       "f",
+       "save"
+      ],
+      "(update_fields=[*changed_fields, ",
+      [
+       "s",
+       "'updated_at'"
+      ],
+      "])"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "if"
+      ],
+      " tag_ids ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "            valid_tags = Tag.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "(id__in=tag_ids,"
+     ],
+     [
+      "                                            user=note.user)"
+     ],
+     [
+      "            note.tags.",
+      [
+       "f",
+       "set"
+      ],
+      "(valid_tags)"
+     ]
+    ],
+    "note": "<code>notebook=...</code> і <code>group=...</code> — sentinel «не передано». <code>None</code> означає «очистити»: вибір «── Без записника ──» зберігається як <code>notebook_id = NULL</code> (тест <code>test_edit_can_clear_notebook</code>).",
+    "src": "notes_app/services.py · update_note"
+   }
+  },
+  {
+   "id": "dbupd",
+   "x": 540,
+   "y": 950,
+   "w": 360,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "UPDATE + теги",
+   "sub": "лише змінені поля",
+   "d": {
+    "tag": "База даних",
+    "lead": "Один UPDATE з переліченими полями, потім <code>tags.set()</code> прибирає зайві звʼязки в таблиці <code>notes_app_note_tags</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "UPDATE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "SET"
+      ],
+      " ",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      " = …, ",
+      [
+       "s",
+       "\"notebook_id\""
+      ],
+      " = …, ",
+      [
+       "s",
+       "\"title\""
+      ],
+      " = …,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"content\""
+      ],
+      " = …, ",
+      [
+       "s",
+       "\"priority\""
+      ],
+      " = 2, ",
+      [
+       "s",
+       "\"is_pinned\""
+      ],
+      " = false,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"updated_at\""
+      ],
+      " = …"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      " = 7"
+     ],
+     "",
+     [
+      [
+       "k",
+       "DELETE"
+      ],
+      " ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " (",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      " = 7"
+     ],
+     [
+      "       ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"tag_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (…))"
+     ]
+    ],
+    "note": "UPDATE і зміна тегів ідуть в одному <code>transaction.atomic()</code>, як і в <code>create_note</code>: помилка на тегах відкочує й UPDATE (тест <code>test_update_note_is_atomic_when_tags_fail</code>).",
+    "src": "SQL з тестової БД (CaptureQueriesContext)"
+   }
+  },
+  {
+   "id": "redirect",
+   "x": 540,
+   "y": 1070,
+   "w": 360,
+   "h": 80,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → /notes/7/",
+   "sub": "PRG · «Нотатку … оновлено!»",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Після успішного POST — <b>редирект</b>. Оновлення сторінки не надішле форму вдруге (Post / Redirect / Get).",
+    "code": [
+     [
+      "messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'✅ Нотатку \"{note.title}\" оновлено!'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_detail'"
+      ],
+      ", pk=note.pk)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "delview",
+   "x": 185,
+   "y": 300,
+   "w": 250,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "note_delete(pk)",
+   "sub": "та сама перевірка доступу",
+   "d": {
+    "tag": "View",
+    "lead": "Пошук нотатки й перевірка автора — як у <code>note_edit</code>. Учасник групи отримає 302 на список із повідомленням.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_delete"
+      ],
+      "(request, pk):"
+     ],
+     [
+      "    user_groups = request.user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    note = ",
+      [
+       "f",
+       "get_object_or_404"
+      ],
+      "("
+     ],
+     [
+      "        Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "            ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=request.user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups)),"
+     ],
+     [
+      "        pk=pk,"
+     ],
+     [
+      "    )"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " note.user != request.user:"
+     ],
+     [
+      "        …"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_list'"
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/views.py · note_delete"
+   }
+  },
+  {
+   "id": "confirm",
+   "x": 185,
+   "y": 430,
+   "w": 250,
+   "h": 80,
+   "cat": "get",
+   "ic": "⚠️",
+   "title": "GET → 200",
+   "sub": "note_confirm_delete.html",
+   "d": {
+    "tag": "Підтвердження",
+    "lead": "GET <b>нічого не видаляє</b> — лише показує сторінку «Підтвердити видалення» з формою на POST.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_confirm_delete.html'"
+      ],
+      ","
+     ],
+     [
+      "              {",
+      [
+       "s",
+       "'note'"
+      ],
+      ": note})"
+     ],
+     "",
+     [
+      "<form method=",
+      [
+       "s",
+       "\"post\""
+      ],
+      ">"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "csrf_token"
+      ],
+      " ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      "  <button type=",
+      [
+       "s",
+       "\"submit\""
+      ],
+      " ",
+      [
+       "k",
+       "class"
+      ],
+      "=",
+      [
+       "s",
+       "\"btn btn-danger\""
+      ],
+      ">"
+     ]
+    ],
+    "note": "Видалення через GET-посилання було б небезпечним: його можна підсунути в <code>&lt;img src&gt;</code> на чужій сторінці. Тест: <code>test_delete_get_shows_confirm_page</code>.",
+    "src": "notes_app/views.py · note_delete; notes_app/templates/notes_app/note_confirm_delete.html"
+   }
+  },
+  {
+   "id": "delsvc",
+   "x": 185,
+   "y": 620,
+   "w": 250,
+   "h": 80,
+   "cat": "service",
+   "ic": "🗑️",
+   "title": "services.delete_note()",
+   "sub": "лише на POST",
+   "d": {
+    "tag": "Service",
+    "lead": "На POST view запамʼятовує заголовок (для повідомлення) і кличе сервіс. Сервіс просто викликає <code>note.delete()</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "if"
+      ],
+      " request.method == ",
+      [
+       "s",
+       "'POST'"
+      ],
+      ":"
+     ],
+     [
+      "    title = note.title"
+     ],
+     [
+      "    services.",
+      [
+       "f",
+       "delete_note"
+      ],
+      "(note)"
+     ],
+     "",
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "delete_note"
+      ],
+      "(note):"
+     ],
+     [
+      "    note.",
+      [
+       "f",
+       "delete"
+      ],
+      "()"
+     ]
+    ],
+    "src": "notes_app/views.py · note_delete; notes_app/services.py · delete_note"
+   }
+  },
+  {
+   "id": "cascade",
+   "x": 185,
+   "y": 750,
+   "w": 250,
+   "h": 80,
+   "cat": "db",
+   "ic": "💾",
+   "title": "CASCADE",
+   "sub": "нотатка + нагадування + звʼязки",
+   "d": {
+    "tag": "Каскад у базі",
+    "lead": "Django сам видаляє залежні рядки: звʼязки з тегами і всі <b>Reminder</b> цієї нотатки (<code>on_delete=models.CASCADE</code>). Самі теги й записник лишаються.",
+    "code": [
+     [
+      "note = models.",
+      [
+       "f",
+       "ForeignKey"
+      ],
+      "(Note, on_delete=models.CASCADE,"
+     ],
+     [
+      "                         related_name=",
+      [
+       "s",
+       "'reminders'"
+      ],
+      ")"
+     ],
+     "",
+     [
+      [
+       "k",
+       "BEGIN"
+      ]
+     ],
+     [
+      [
+       "k",
+       "DELETE"
+      ],
+      " ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      " ",
+      [
+       "k",
+       "WHERE"
+      ],
+      " … ",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (7)"
+     ],
+     [
+      [
+       "k",
+       "DELETE"
+      ],
+      " ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_reminder\""
+      ],
+      " ",
+      [
+       "k",
+       "WHERE"
+      ],
+      " … ",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (7)"
+     ],
+     [
+      [
+       "k",
+       "DELETE"
+      ],
+      " ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      " ",
+      [
+       "k",
+       "WHERE"
+      ],
+      " … ",
+      [
+       "s",
+       "\"id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (7)"
+     ],
+     [
+      [
+       "k",
+       "COMMIT"
+      ]
+     ]
+    ],
+    "note": "Усе в одній транзакції: <code>Model.delete()</code> Django виконує атомарно.",
+    "src": "notes_app/models.py · Reminder.note; SQL з тестової БД"
+   }
+  },
+  {
+   "id": "dellist",
+   "x": 185,
+   "y": 880,
+   "w": 250,
+   "h": 80,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → /notes/",
+   "sub": "«Нотатку … видалено.»",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Нотатки більше немає, тож редирект — на список.",
+    "code": [
+     [
+      "messages.",
+      [
+       "f",
+       "warning"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'🗑️ Нотатку \"{title}\" видалено.'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_list'"
+      ],
+      ")"
+     ]
+    ],
+    "note": "Тест: <code>test_delete_redirects_to_note_list</code>.",
+    "src": "notes_app/views.py · note_delete"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "browser",
+   "to": "urls",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "urls",
+   "to": "edit",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "edit",
+   "to": "method",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "method",
+   "to": "getform",
+   "t": "req",
+   "kind": "hR"
+  },
+  {
+   "id": "e5",
+   "from": "getform",
+   "to": "getrender",
+   "t": "neutral",
+   "kind": "v"
+  },
+  {
+   "id": "e6",
+   "from": "getrender",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1040,
+   "chTop": 118,
+   "entry": 640
+  },
+  {
+   "id": "e7",
+   "from": "method",
+   "to": "bound",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e8",
+   "from": "bound",
+   "to": "valid",
+   "t": "neutral",
+   "kind": "v"
+  },
+  {
+   "id": "e9",
+   "from": "valid",
+   "to": "err",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e10",
+   "from": "err",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1054,
+   "chTop": 130,
+   "entry": 680
+  },
+  {
+   "id": "e11",
+   "from": "valid",
+   "to": "update",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e12",
+   "from": "update",
+   "to": "dbupd",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e13",
+   "from": "dbupd",
+   "to": "redirect",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e14",
+   "from": "redirect",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1068,
+   "chTop": 142,
+   "entry": 720
+  },
+  {
+   "id": "e15",
+   "from": "urls",
+   "to": "delview",
+   "t": "req",
+   "kind": "curve",
+   "f": [
+    360,
+    180
+   ],
+   "c1": [
+    185,
+    180
+   ],
+   "c2": [
+    185,
+    220
+   ],
+   "t2": [
+    185,
+    258
+   ]
+  },
+  {
+   "id": "e16",
+   "from": "delview",
+   "to": "confirm",
+   "t": "neutral",
+   "kind": "v"
+  },
+  {
+   "id": "e17",
+   "from": "confirm",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 20,
+   "chTop": 118,
+   "entry": 400
+  },
+  {
+   "id": "e18",
+   "from": "delview",
+   "to": "delsvc",
+   "t": "success",
+   "kind": "poly",
+   "pts": [
+    [
+     310,
+     300
+    ],
+    [
+     338,
+     300
+    ],
+    [
+     338,
+     620
+    ],
+    [
+     310,
+     620
+    ]
+   ]
+  },
+  {
+   "id": "e19",
+   "from": "delsvc",
+   "to": "cascade",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e20",
+   "from": "cascade",
+   "to": "dellist",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e21",
+   "from": "dellist",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 38,
+   "chTop": 130,
+   "entry": 430
+  }
+ ],
+ "labels": [
+  {
+   "x": 690,
+   "y": 406,
+   "text": "GET",
+   "t": "req",
+   "edges": [
+    "e4"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 498,
+   "text": "POST",
+   "t": "req",
+   "edges": [
+    "e7"
+   ]
+  },
+  {
+   "x": 690,
+   "y": 676,
+   "text": "ні",
+   "t": "error",
+   "edges": [
+    "e9"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 768,
+   "text": "так",
+   "t": "success",
+   "edges": [
+    "e11"
+   ]
+  },
+  {
+   "x": 208,
+   "y": 196,
+   "text": "delete/",
+   "t": "req",
+   "edges": [
+    "e15"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 232,
+   "text": "edit/",
+   "t": "req",
+   "edges": [
+    "e2"
+   ]
+  },
+  {
+   "x": 208,
+   "y": 362,
+   "text": "GET",
+   "t": "neutral",
+   "edges": [
+    "e16"
+   ]
+  },
+  {
+   "x": 346,
+   "y": 450,
+   "text": "POST",
+   "t": "success",
+   "edges": [
+    "e18"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "text": "200",
+   "t": "resp",
+   "edges": [
+    "e17"
+   ],
+   "rot": true
+  },
+  {
+   "x": 38,
+   "y": 560,
+   "text": "302 /notes/",
+   "t": "resp",
+   "edges": [
+    "e21"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1040,
+   "y": 280,
+   "text": "200 форма",
+   "t": "resp",
+   "edges": [
+    "e6"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1054,
+   "y": 860,
+   "text": "200 + errors",
+   "t": "resp",
+   "edges": [
+    "e10"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1068,
+   "y": 1000,
+   "text": "302",
+   "t": "resp",
+   "edges": [
+    "e14"
+   ],
+   "rot": true
+  }
+ ],
+ "intro": {
+  "heading": "Що відбувається, коли натискаєш «Зберегти» або «Видалити»?",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит іде <b>вглиб</b>"
+   },
+   {
+    "t": "success",
+    "text": "Успішний шлях → зміна в базі"
+   },
+   {
+    "t": "error",
+    "text": "Помилка валідації"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Відповідь <b>повертається</b> у браузер"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "Аліса (<code>demo_alice</code>) змінює пріоритет нотатки «Книги до прочитання» (<code>/notes/7/edit/</code>), один раз помиляється з порожнім заголовком, а потім видаляє нотатку разом з її нагадуваннями."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

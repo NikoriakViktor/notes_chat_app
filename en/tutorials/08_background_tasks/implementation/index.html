@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Django course from the basics to a production-ready application with a WebSocket chat">
+        <meta name="description" content="A Django book from the basics to a production-ready application with a WebSocket chat">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/tutorials/08_background_tasks/implementation/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>Implementation - Notes Chat App — Django Course</title>
+        <title>Implementation - Notes Chat App — Django book · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../../" title="Notes Chat App — Django Course" class="md-header__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Django Course
+            Notes Chat App — Django book · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -444,13 +446,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../" title="Notes Chat App — Django Course" class="md-nav__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Django Course
+    Notes Chat App — Django book · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4299,6 +4301,8 @@
       
         
       
+        
+      
     
     
     
@@ -4893,60 +4897,66 @@
 <a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>        <span class="n">user</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">user</span>
 <a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>        <span class="c1"># (a User can be created without an email by the default UserCreationForm)</span>
 <a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
-<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>            <span class="k">continue</span>
-<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>        <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>            <span class="n">send_mail</span><span class="p">(</span>
-<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>                <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
-<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a>                <span class="n">message</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">message</span> <span class="ow">or</span> <span class="sa">f</span><span class="s1">'Час нагадування для «</span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">».'</span><span class="p">,</span>
-<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>                <span class="n">from_email</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">DEFAULT_FROM_EMAIL</span><span class="p">,</span>
-<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>                <span class="n">recipient_list</span><span class="o">=</span><span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">],</span>
-<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>                <span class="c1"># fail_silently=False: we must SEE an SMTP error to reset is_sent.</span>
-<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>            <span class="p">)</span>
-<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>            <span class="n">sent</span> <span class="o">+=</span> <span class="mi">1</span>
-<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>            <span class="c1"># One SMTP failure does not stop the processing of the other reminders:</span>
-<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>            <span class="c1"># log it and reset is_sent=False → the next run will try again.</span>
-<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Не вдалося надіслати нагадування </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
-<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a>            <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>    <span class="k">return</span> <span class="n">sent</span>   <span class="c1"># Celery stores the number of emails as the task result</span>
-<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a>
-<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a>
-<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a><span class="k">def</span><span class="w"> </span><span class="nf">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a><span class="w">    </span><span class="sd">"""Creates the next reminder for repeating notes."""</span>
-<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a>    <span class="k">if</span> <span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
-<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>        <span class="k">return</span>  <span class="c1"># one-off: nothing to do</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>            <span class="c1"># There is nowhere to send the email: the reminder stays is_sent=True,</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>            <span class="c1"># otherwise every Beat run would take it again. But not silently: log it.</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>                <span class="s1">'Нагадування </span><span class="si">%s</span><span class="s1"> не надіслано: у користувача </span><span class="si">%s</span><span class="s1"> немає email'</span><span class="p">,</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a>                <span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>            <span class="p">)</span>
+<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>            <span class="k">continue</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>            <span class="n">send_mail</span><span class="p">(</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>                <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>                <span class="n">message</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">message</span> <span class="ow">or</span> <span class="sa">f</span><span class="s1">'Час нагадування для «</span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">».'</span><span class="p">,</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>                <span class="n">from_email</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">DEFAULT_FROM_EMAIL</span><span class="p">,</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>                <span class="n">recipient_list</span><span class="o">=</span><span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">],</span>
+<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>                <span class="c1"># fail_silently=False: we must SEE an SMTP error to reset is_sent.</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a>            <span class="p">)</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>            <span class="n">sent</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a>        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a>            <span class="c1"># One SMTP failure does not stop the processing of the other reminders:</span>
+<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a>            <span class="c1"># log it and reset is_sent=False → the next run will try again.</span>
+<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Не вдалося надіслати нагадування </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a>            <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>    <span class="k">return</span> <span class="n">sent</span>   <span class="c1"># Celery stores the number of emails as the task result</span>
 <a id="__codelineno-6-75" name="__codelineno-6-75" href="#__codelineno-6-75"></a>
-<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
-<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
-<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a>
-<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a>    <span class="c1"># relativedelta instead of timedelta for months:</span>
-<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a>    <span class="c1"># timedelta(days=30) for January 31 gives March 1 in 2024 (March 2 in a non-leap year), skipping February!</span>
-<a id="__codelineno-6-81" name="__codelineno-6-81" href="#__codelineno-6-81"></a>    <span class="c1"># relativedelta(months=1) for January 31 gives February 28/29 (correct)</span>
-<a id="__codelineno-6-82" name="__codelineno-6-82" href="#__codelineno-6-82"></a>    <span class="n">delta_map</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-6-83" name="__codelineno-6-83" href="#__codelineno-6-83"></a>        <span class="s1">'daily'</span><span class="p">:</span>   <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-84" name="__codelineno-6-84" href="#__codelineno-6-84"></a>        <span class="s1">'weekly'</span><span class="p">:</span>  <span class="n">relativedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-85" name="__codelineno-6-85" href="#__codelineno-6-85"></a>        <span class="s1">'monthly'</span><span class="p">:</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-86" name="__codelineno-6-86" href="#__codelineno-6-86"></a>    <span class="p">}</span>
-<a id="__codelineno-6-87" name="__codelineno-6-87" href="#__codelineno-6-87"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">delta_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">)</span>
-<a id="__codelineno-6-88" name="__codelineno-6-88" href="#__codelineno-6-88"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">delta</span><span class="p">:</span>
-<a id="__codelineno-6-89" name="__codelineno-6-89" href="#__codelineno-6-89"></a>        <span class="k">return</span>
-<a id="__codelineno-6-90" name="__codelineno-6-90" href="#__codelineno-6-90"></a>
-<a id="__codelineno-6-91" name="__codelineno-6-91" href="#__codelineno-6-91"></a>    <span class="c1"># The next repeat is never in the past: if the worker was down for a long time,</span>
-<a id="__codelineno-6-92" name="__codelineno-6-92" href="#__codelineno-6-92"></a>    <span class="c1"># take the nearest FUTURE moment instead of creating the missed repeats in a batch.</span>
-<a id="__codelineno-6-93" name="__codelineno-6-93" href="#__codelineno-6-93"></a>    <span class="n">now</span> <span class="o">=</span> <span class="n">now</span> <span class="ow">or</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
-<a id="__codelineno-6-94" name="__codelineno-6-94" href="#__codelineno-6-94"></a>    <span class="n">next_at</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">remind_at</span> <span class="o">+</span> <span class="n">delta</span>
-<a id="__codelineno-6-95" name="__codelineno-6-95" href="#__codelineno-6-95"></a>    <span class="k">while</span> <span class="n">next_at</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
-<a id="__codelineno-6-96" name="__codelineno-6-96" href="#__codelineno-6-96"></a>        <span class="n">next_at</span> <span class="o">+=</span> <span class="n">delta</span>
-<a id="__codelineno-6-97" name="__codelineno-6-97" href="#__codelineno-6-97"></a>
-<a id="__codelineno-6-98" name="__codelineno-6-98" href="#__codelineno-6-98"></a>    <span class="c1"># get_or_create is an idempotent step: a repeated run (for example, after</span>
-<a id="__codelineno-6-99" name="__codelineno-6-99" href="#__codelineno-6-99"></a>    <span class="c1"># a failed email) finds the already created reminder and makes no duplicate.</span>
-<a id="__codelineno-6-100" name="__codelineno-6-100" href="#__codelineno-6-100"></a>    <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span>
-<a id="__codelineno-6-101" name="__codelineno-6-101" href="#__codelineno-6-101"></a>        <span class="n">note</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="p">,</span>
-<a id="__codelineno-6-102" name="__codelineno-6-102" href="#__codelineno-6-102"></a>        <span class="n">remind_at</span><span class="o">=</span><span class="n">next_at</span><span class="p">,</span>
-<a id="__codelineno-6-103" name="__codelineno-6-103" href="#__codelineno-6-103"></a>        <span class="n">repeat_pattern</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">,</span>
-<a id="__codelineno-6-104" name="__codelineno-6-104" href="#__codelineno-6-104"></a>        <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s1">'message'</span><span class="p">:</span> <span class="n">reminder</span><span class="o">.</span><span class="n">message</span><span class="p">,</span> <span class="s1">'is_sent'</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
-<a id="__codelineno-6-105" name="__codelineno-6-105" href="#__codelineno-6-105"></a>    <span class="p">)</span>
+<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a>
+<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a><span class="k">def</span><span class="w"> </span><span class="nf">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a><span class="w">    </span><span class="sd">"""Creates the next reminder for repeating notes."""</span>
+<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a>    <span class="k">if</span> <span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
+<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a>        <span class="k">return</span>  <span class="c1"># one-off: nothing to do</span>
+<a id="__codelineno-6-81" name="__codelineno-6-81" href="#__codelineno-6-81"></a>
+<a id="__codelineno-6-82" name="__codelineno-6-82" href="#__codelineno-6-82"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
+<a id="__codelineno-6-83" name="__codelineno-6-83" href="#__codelineno-6-83"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
+<a id="__codelineno-6-84" name="__codelineno-6-84" href="#__codelineno-6-84"></a>
+<a id="__codelineno-6-85" name="__codelineno-6-85" href="#__codelineno-6-85"></a>    <span class="c1"># relativedelta instead of timedelta for months:</span>
+<a id="__codelineno-6-86" name="__codelineno-6-86" href="#__codelineno-6-86"></a>    <span class="c1"># timedelta(days=30) for January 31 gives March 1 in 2024 (March 2 in a non-leap year), skipping February!</span>
+<a id="__codelineno-6-87" name="__codelineno-6-87" href="#__codelineno-6-87"></a>    <span class="c1"># relativedelta(months=1) for January 31 gives February 28/29 (correct)</span>
+<a id="__codelineno-6-88" name="__codelineno-6-88" href="#__codelineno-6-88"></a>    <span class="n">delta_map</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-6-89" name="__codelineno-6-89" href="#__codelineno-6-89"></a>        <span class="s1">'daily'</span><span class="p">:</span>   <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-90" name="__codelineno-6-90" href="#__codelineno-6-90"></a>        <span class="s1">'weekly'</span><span class="p">:</span>  <span class="n">relativedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-91" name="__codelineno-6-91" href="#__codelineno-6-91"></a>        <span class="s1">'monthly'</span><span class="p">:</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-92" name="__codelineno-6-92" href="#__codelineno-6-92"></a>    <span class="p">}</span>
+<a id="__codelineno-6-93" name="__codelineno-6-93" href="#__codelineno-6-93"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">delta_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">)</span>
+<a id="__codelineno-6-94" name="__codelineno-6-94" href="#__codelineno-6-94"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">delta</span><span class="p">:</span>
+<a id="__codelineno-6-95" name="__codelineno-6-95" href="#__codelineno-6-95"></a>        <span class="k">return</span>
+<a id="__codelineno-6-96" name="__codelineno-6-96" href="#__codelineno-6-96"></a>
+<a id="__codelineno-6-97" name="__codelineno-6-97" href="#__codelineno-6-97"></a>    <span class="c1"># The next repeat is never in the past: if the worker was down for a long time,</span>
+<a id="__codelineno-6-98" name="__codelineno-6-98" href="#__codelineno-6-98"></a>    <span class="c1"># take the nearest FUTURE moment instead of creating the missed repeats in a batch.</span>
+<a id="__codelineno-6-99" name="__codelineno-6-99" href="#__codelineno-6-99"></a>    <span class="n">now</span> <span class="o">=</span> <span class="n">now</span> <span class="ow">or</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-6-100" name="__codelineno-6-100" href="#__codelineno-6-100"></a>    <span class="n">next_at</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">remind_at</span> <span class="o">+</span> <span class="n">delta</span>
+<a id="__codelineno-6-101" name="__codelineno-6-101" href="#__codelineno-6-101"></a>    <span class="k">while</span> <span class="n">next_at</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+<a id="__codelineno-6-102" name="__codelineno-6-102" href="#__codelineno-6-102"></a>        <span class="n">next_at</span> <span class="o">+=</span> <span class="n">delta</span>
+<a id="__codelineno-6-103" name="__codelineno-6-103" href="#__codelineno-6-103"></a>
+<a id="__codelineno-6-104" name="__codelineno-6-104" href="#__codelineno-6-104"></a>    <span class="c1"># get_or_create is an idempotent step: a repeated run (for example, after</span>
+<a id="__codelineno-6-105" name="__codelineno-6-105" href="#__codelineno-6-105"></a>    <span class="c1"># a failed email) finds the already created reminder and makes no duplicate.</span>
+<a id="__codelineno-6-106" name="__codelineno-6-106" href="#__codelineno-6-106"></a>    <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span>
+<a id="__codelineno-6-107" name="__codelineno-6-107" href="#__codelineno-6-107"></a>        <span class="n">note</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="p">,</span>
+<a id="__codelineno-6-108" name="__codelineno-6-108" href="#__codelineno-6-108"></a>        <span class="n">remind_at</span><span class="o">=</span><span class="n">next_at</span><span class="p">,</span>
+<a id="__codelineno-6-109" name="__codelineno-6-109" href="#__codelineno-6-109"></a>        <span class="n">repeat_pattern</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">,</span>
+<a id="__codelineno-6-110" name="__codelineno-6-110" href="#__codelineno-6-110"></a>        <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s1">'message'</span><span class="p">:</span> <span class="n">reminder</span><span class="o">.</span><span class="n">message</span><span class="p">,</span> <span class="s1">'is_sent'</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+<a id="__codelineno-6-111" name="__codelineno-6-111" href="#__codelineno-6-111"></a>    <span class="p">)</span>
 </code></pre></div>
 <h3 id="why-the-task-must-be-idempotent">Why the task must be idempotent<a class="headerlink" href="#why-the-task-must-be-idempotent" title="Permanent link">&para;</a></h3>
 <p>An <strong>idempotent</strong> task gives the same result no matter how many times it runs with the same data. For <code>send_reminder_notifications</code> this means one email per reminder and one "next" reminder per repeat, even if the task ran twice.</p>
@@ -5018,12 +5028,18 @@
 <td>the next repeat is always in the future</td>
 </tr>
 <tr>
+<td>A user without an email</td>
+<td><code>logger.warning(...)</code>, <code>is_sent</code> stays <code>True</code></td>
+<td>the reminder does not loop every minute, and the skip is visible in the worker log</td>
+</tr>
+<tr>
 <td>Result</td>
 <td><code>return sent</code></td>
 <td>the Celery log shows how many emails went out</td>
 </tr>
 </tbody>
 </table>
+<p><strong>How retries really work.</strong> <code>send_reminder_notifications</code> has no <code>autoretry_for</code> or <code>self.retry()</code>: the task does not fail on an SMTP error, it sets <code>is_sent=False</code> itself. The retry is the next Beat run (<code>CELERY_BEAT_SCHEDULE</code>, every 60 s), and there is no attempt limit: while SMTP is down, the reminder is tried every minute. <code>autoretry_for=(Exception,)</code>, <code>retry_backoff=True</code> and <code>max_retries=3</code> belong to another task, <code>send_email_message</code>.</p>
 <p>Step by step: two overlapping runs. For clarity <code>batch_size=2</code> (100 by default). At 10:00 three reminders are overdue: R11 (<code>none</code>, alice), R12 (<code>daily</code>, bob), R13 (<code>none</code>, carol).</p>
 <pre class="mermaid"><code>flowchart TD
     subgraph S1["10:00:00 · worker 1: claim"]
@@ -5325,6 +5341,11 @@
 <td>locks are held while SMTP answers</td>
 <td>side effects after the commit</td>
 </tr>
+<tr>
+<td><code>if not user.email: continue</code> with no log</td>
+<td>the reminder silently becomes "sent"</td>
+<td><code>logger.warning(...)</code> before <code>continue</code></td>
+</tr>
 </tbody>
 </table>
 <h3 id="modulenotfounderror-no-module-named-celery"><code>ModuleNotFoundError: No module named 'celery'</code><a class="headerlink" href="#modulenotfounderror-no-module-named-celery" title="Permanent link">&para;</a></h3>
@@ -5436,6 +5457,10 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
   
   
     Made with

@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчальний курс Django від основ до production-ready застосунку з WebSocket чатом">
+        <meta name="description" content="Книга Django від основ до production-ready застосунку з WebSocket чатом">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/12_final_project/async_and_chat/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>Async та Chat - Notes Chat App — Курс Django</title>
+        <title>Async та Chat - Notes Chat App — книга Django · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href="../.." title="Notes Chat App — Курс Django" class="md-header__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Курс Django
+            Notes Chat App — книга Django · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -444,13 +446,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Notes Chat App — Курс Django" class="md-nav__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Курс Django
+    Notes Chat App — книга Django · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -1485,6 +1487,8 @@
       
         
       
+        
+      
     
     
     
@@ -1885,9 +1889,10 @@
 <h2 id="groupchatconsumer--lifecycle">GroupChatConsumer — lifecycle<a class="headerlink" href="#groupchatconsumer--lifecycle" title="Permanent link">&para;</a></h2>
 <h3 id="connect">connect()<a class="headerlink" href="#connect" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Перевіряє <code>scope["user"].is_authenticated</code> → <code>close()</code> якщо ні.</li>
+<li>Перевіряє <code>scope["user"].is_authenticated</code> → якщо ні, <code>reject(4001)</code>.</li>
 <li>Читає <code>group_pk</code> з <code>scope["url_route"]["kwargs"]</code>.</li>
-<li>Перевіряє існування групи і членство через <code>database_sync_to_async</code> (<code>check_membership</code>) — <code>close()</code> якщо не member.</li>
+<li>Перевіряє існування групи і членство через <code>database_sync_to_async</code> (<code>check_access</code>) → групи немає: <code>reject(4004)</code>, не учасник: <code>reject(4003)</code>.
+   <code>reject(code)</code> — це <code>accept()</code> і одразу <code>close(code=...)</code>: браузер отримує код причини, а не <code>1006</code>.</li>
 <li>Додає канал до room group: <code>channel_layer.group_add(room_group_name, self.channel_name)</code>.</li>
 <li><code>accept()</code> — рукостискання WebSocket.</li>
 <li>Завантажує останні 50 повідомлень (<code>load_history</code>) і відправляє клієнту кадрами з <code>"type": "history"</code>.</li>
@@ -1896,6 +1901,7 @@
 <ol>
 <li>Парсить JSON: <code>{"content": "..."}</code>.</li>
 <li>Перевіряє <code>content</code> — якщо порожній або довший за 2000 символів, ігнорує.</li>
+<li>Ще раз перевіряє доступ (<code>check_access</code>) → <code>close(code=4003)</code> / <code>close(code=4004)</code> без збереження.</li>
 <li>Зберігає <code>ChatMessage</code> через <code>database_sync_to_async</code>.</li>
 <li>Публікує подію у channel group: <code>channel_layer.group_send(room_group_name, {...})</code>.</li>
 <li>Кожен consumer у групі отримує подію через <code>chat_message()</code> і відправляє JSON клієнту.</li>
@@ -2034,6 +2040,10 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT
+    </div>
   
   
     Made with

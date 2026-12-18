@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Django course from the basics to a production-ready application with a WebSocket chat">
+        <meta name="description" content="A Django book from the basics to a production-ready application with a WebSocket chat">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/03_database_and_orm/django_orm_full/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>Django ORM - Notes Chat App — Django Course</title>
+        <title>Django ORM - Notes Chat App — Django book · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../" title="Notes Chat App — Django Course" class="md-header__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Django Course
+            Notes Chat App — Django book · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -446,13 +448,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../" title="Notes Chat App — Django Course" class="md-nav__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Django Course
+    Notes Chat App — Django book · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4825,6 +4827,8 @@
       
         
       
+        
+      
     
     
     
@@ -5356,6 +5360,10 @@ You write <code>Note.objects.filter(user=user)</code> — Django generates <code
 But the ORM is <strong>smart</strong>: it runs SQL only when needed, caches results, and protects against SQL injection.</p>
 </blockquote>
 <hr />
+<div class="admonition tip">
+<p class="admonition-title">Interactive diagram</p>
+<p><a href="../../../interactive/django_orm_architecture_board.html" target="_blank">Django ORM — Architecture Board: tables, relations, QuerySet, N+1</a> (in Ukrainian)</p>
+</div>
 <h2 id="why-the-orm-and-not-raw-sql">Why the ORM and Not Raw SQL<a class="headerlink" href="#why-the-orm-and-not-raw-sql" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Without the ORM — dangerous and hard:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SELECT * FROM notes WHERE user_id = </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -6042,6 +6050,10 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
   
   
     Made with

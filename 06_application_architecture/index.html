@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчальний курс Django від основ до production-ready застосунку з WebSocket чатом">
+        <meta name="description" content="Книга Django від основ до production-ready застосунку з WebSocket чатом">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/06_application_architecture/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>Огляд - Notes Chat App — Курс Django</title>
+        <title>Огляд - Notes Chat App — книга Django · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Хедер">
-    <a href=".." title="Notes Chat App — Курс Django" class="md-header__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href=".." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Курс Django
+            Notes Chat App — книга Django · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -446,13 +448,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навігація" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Notes Chat App — Курс Django" class="md-nav__button md-logo" aria-label="Notes Chat App — Курс Django" data-md-component="logo">
+    <a href=".." title="Notes Chat App — книга Django · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — книга Django · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Курс Django
+    Notes Chat App — книга Django · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4479,6 +4481,8 @@
       
         
       
+        
+      
     
     
     
@@ -4670,6 +4674,17 @@
     <span class="md-ellipsis">
       
         Контрольні питання
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
       
     </span>
   </a>
@@ -4917,17 +4932,20 @@
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">return</span> <span class="n">note</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">update_note</span><span class="p">(</span><span class="n">note</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                <span class="n">notebook</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group</span><span class="o">=...</span><span class="p">,</span> <span class="n">tag_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                <span class="n">notebook</span><span class="o">=...</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group</span><span class="o">=...</span><span class="p">,</span> <span class="n">tag_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">changed</span> <span class="o">=</span> <span class="p">[]</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">if</span> <span class="n">title</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="n">note</span><span class="o">.</span><span class="n">title</span> <span class="o">=</span> <span class="n">title</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span>    <span class="c1"># Ellipsis = "не передано"; None = "прибрати групу"</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">note</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">group</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'group'</span><span class="p">)</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">note</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="n">changed</span><span class="p">)</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">if</span> <span class="n">tag_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">note</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">pk__in</span><span class="o">=</span><span class="n">tag_ids</span><span class="p">))</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">note</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">if</span> <span class="n">notebook</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span> <span class="c1"># Ellipsis = "не передано"; None = "прибрати записник"</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">note</span><span class="o">.</span><span class="n">notebook</span> <span class="o">=</span> <span class="n">notebook</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'notebook'</span><span class="p">)</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">:</span>    <span class="c1"># Ellipsis = "не передано"; None = "прибрати групу"</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">note</span><span class="o">.</span><span class="n">group</span> <span class="o">=</span> <span class="n">group</span><span class="p">;</span> <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'group'</span><span class="p">)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>  <span class="c1"># UPDATE і tags.set() — разом або нічого</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>            <span class="n">note</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">changed</span><span class="p">,</span> <span class="s1">'updated_at'</span><span class="p">])</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">if</span> <span class="n">tag_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">note</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">pk__in</span><span class="o">=</span><span class="n">tag_ids</span><span class="p">))</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">return</span> <span class="n">note</span>
 </code></pre></div>
 <hr />
 <h2 id="де-це-у-notes-chat-app">Де це у Notes Chat App<a class="headerlink" href="#де-це-у-notes-chat-app" title="Permanent link">&para;</a></h2>
@@ -4979,10 +4997,33 @@
 <li>Що таке "fat view"? Назви 3 ознаки fat view.</li>
 <li>Яка різниця між selector і service? Що з них може мутувати стан?</li>
 <li>Чому selector повинен повертати матеріалізовані дані (наприклад <code>list()</code>) якщо викликається з async-коду?</li>
-<li>Що означає <code>group=...</code> (Ellipsis) у <code>update_note</code>? Навіщо потрібен sentinel замість <code>None</code>?</li>
+<li>Що означає <code>notebook=...</code> / <code>group=...</code> (Ellipsis) у <code>update_note</code>? Навіщо потрібен sentinel замість <code>None</code>?</li>
 <li>Як протестувати service без HTTP-запиту?</li>
 <li>Чому <code>tag_ids</code> фільтруються через <code>Tag.objects.filter(user=note.user, ...)</code> а не просто <code>tag_ids</code>?</li>
 </ul>
+<hr />
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if notebook is not None:</code> в <code>update_note</code></td>
+<td>вибір «── Без записника ──» не зберігається: старий записник лишається</td>
+<td>sentinel <code>notebook=...</code>: <code>...</code> — не змінювати, <code>None</code> — очистити</td>
+</tr>
+<tr>
+<td><code>UPDATE</code> і <code>tags.set()</code> без транзакції</td>
+<td>помилка на тегах лишає нотатку наполовину оновленою</td>
+<td><code>with transaction.atomic():</code> навколо обох кроків</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <p><strong>Далі →</strong> <a href="../07_auth_and_security/">Частина VII. Authentication і Security</a> — хто і що може робити.</p>
 
@@ -5052,6 +5093,10 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT
+    </div>
   
   
     Made with

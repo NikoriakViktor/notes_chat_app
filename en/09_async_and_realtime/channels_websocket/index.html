@@ -6,8 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Django course from the basics to a production-ready application with a WebSocket chat">
+        <meta name="description" content="A Django book from the basics to a production-ready application with a WebSocket chat">
       
+      
+        <meta name="author" content="Viktor Nikoriak">
       
       
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/09_async_and_realtime/channels_websocket/">
@@ -31,7 +33,7 @@
     
     
       
-        <title>WebSocket and Channels - Notes Chat App — Django Course</title>
+        <title>WebSocket and Channels - Notes Chat App — Django book · Viktor Nikoriak</title>
       
     
     
@@ -98,7 +100,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../" title="Notes Chat App — Django Course" class="md-header__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -112,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Notes Chat App — Django Course
+            Notes Chat App — Django book · Viktor Nikoriak
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -446,13 +448,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../" title="Notes Chat App — Django Course" class="md-nav__button md-logo" aria-label="Notes Chat App — Django Course" data-md-component="logo">
+    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    Notes Chat App — Django Course
+    Notes Chat App — Django book · Viktor Nikoriak
   </label>
   
     <div class="md-nav__source">
@@ -4636,6 +4638,8 @@
       
         
       
+        
+      
     
     
     
@@ -4988,6 +4992,10 @@
 <li>Understand that all paths in the documentation are relative to the <code>notes_chat_app</code> root.</li>
 </ul>
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Interactive diagram</p>
+<p><a href="../../../interactive/websocket_chat_flow.html" target="_blank">Group chat over WebSocket: connect, message, rejection, reconnect</a> (in Ukrainian)</p>
+</div>
 <pre class="mermaid"><code>sequenceDiagram
 Browser-&gt;&gt;ASGI: WebSocket handshake (Origin, Cookie)
 ASGI-&gt;&gt;ASGI: Origin in ALLOWED_HOSTS? AuthMiddlewareStack
@@ -4997,8 +5005,16 @@ Browser-&gt;&gt;Consumer: message
 Consumer-&gt;&gt;ChannelLayer: group_send
 ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <h2 id="channel-layer">Channel layer<a class="headerlink" href="#channel-layer" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Interactive diagram</p>
+<p><a href="../../../interactive/channel_layer_flow.html" target="_blank">Channel layer: one message, two processes — InMemory or Redis</a> (in Ukrainian)</p>
+</div>
 <p>If <code>REDIS_URL</code> is set, Redis is used. If not, <code>InMemoryChannelLayer</code> is used, which is suitable for a single process only.</p>
 <h2 id="websocket-security-what-changes-compared-with-http">WebSocket security: what changes compared with HTTP<a class="headerlink" href="#websocket-security-what-changes-compared-with-http" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Interactive diagram</p>
+<p><a href="../../../interactive/group_events_flow.html" target="_blank">From an HTTP action to a chat event: removing a member, deleting a group, Redis failure</a> (in Ukrainian)</p>
+</div>
 <p>Django's HTTP protection relies on two things that WebSocket does not have:</p>
 <table>
 <thead>
@@ -5023,8 +5039,8 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <pre class="mermaid"><code>flowchart TD
     subgraph L1["Line 1: a check on every message"]
         direction LR
-        R1["receive()&lt;br&gt;valid content"] --&gt; R2{"check_membership()"}
-        R2 --&gt;|no| R3["close(4003)&lt;br&gt;nothing saved"]
+        R1["receive()&lt;br&gt;valid content"] --&gt; R2{"check_access()"}
+        R2 --&gt;|no| R3["close(4003 / 4004)&lt;br&gt;nothing saved"]
         R2 --&gt;|yes| R4["save_message()&lt;br&gt;group_send()"]
     end
     subgraph L2["Line 2: a push event after an access change"]
@@ -5085,7 +5101,7 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </table>
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <p>Create a group, open the chat page in two browser sessions and check the broadcast.</p>
-<p>Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code <code>4003</code> should appear, and new group messages no longer reach it.</p>
+<p>Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code <code>4003</code> should appear, and new group messages no longer reach it. The chat status shows «Ви більше не є учасником цієї групи.», and there are no new connection attempts.</p>
 <h2 id="review-questions">Review questions<a class="headerlink" href="#review-questions" title="Permanent link">&para;</a></h2>
 <ul>
 <li>What is the input to this process?</li>
@@ -5118,7 +5134,17 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <tr>
 <td>permissions only in <code>connect()</code></td>
 <td>a removed member keeps reading and writing</td>
-<td><code>check_membership()</code> in <code>receive()</code> + the <code>member.removed</code> / <code>group.deleted</code> events</td>
+<td><code>check_access()</code> in <code>receive()</code> + the <code>member.removed</code> / <code>group.deleted</code> events</td>
+</tr>
+<tr>
+<td>a refusal in <code>connect()</code> through <code>close()</code> before <code>accept()</code></td>
+<td>the browser sees only <code>1006</code> and does not know the reason</td>
+<td><code>accept()</code> + <code>close(code=4001/4003/4004)</code></td>
+</tr>
+<tr>
+<td>the client reconnects on any code except <code>1000</code>/<code>1001</code></td>
+<td>endless attempts after <code>4003</code>/<code>4004</code></td>
+<td><code>4001</code>/<code>4003</code>/<code>4004</code> are a final state with a message in the chat</td>
 </tr>
 <tr>
 <td><code>group_send</code> before the transaction commits</td>
@@ -5196,6 +5222,10 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT
+    </div>
   
   
     Made with

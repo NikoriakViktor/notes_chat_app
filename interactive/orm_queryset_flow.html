@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Від get_user_notes() до SQL і назад</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "django-orm-queryset-flow",
+ "title": "Від <b>get_user_notes()</b> до SQL і назад",
+ "subtitle": "Лінивий QuerySet · Q-фільтр доступу · select_related і prefetch_related · коли саме йде запит",
+ "board": {
+  "w": 1080,
+  "h": 1230
+ },
+ "scenes": [
+  {
+   "id": "opt",
+   "label": "① select_related + prefetch → 2 запити",
+   "color": "#1aa05a",
+   "seq": [
+    "view",
+    "selector",
+    "qfilter",
+    "sr",
+    "pr",
+    "lazy",
+    "template",
+    "sql1",
+    "sql2",
+    "cache"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9"
+   ]
+  },
+  {
+   "id": "n1",
+   "label": "② Без них → N+1",
+   "color": "#e0533d",
+   "seq": [
+    "view",
+    "selector",
+    "qfilter",
+    "bare",
+    "lazy",
+    "template",
+    "sql1",
+    "nloop",
+    "n1"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e10",
+    "e11",
+    "e6",
+    "e7",
+    "e12",
+    "e13"
+   ]
+  },
+  {
+   "id": "unused",
+   "label": "③ QuerySet, який ніхто не читає",
+   "color": "#5d6679",
+   "seq": [
+    "view",
+    "unused",
+    "zero"
+   ],
+   "edges": [
+    "e14",
+    "e15"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "view",
+   "x": 540,
+   "y": 58,
+   "w": 380,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "note_list(request)",
+   "sub": "просить у селектора нотатки Аліси",
+   "d": {
+    "tag": "View",
+    "lead": "View отримує від селектора <b>QuerySet</b>, а не список. Поки ніхто не читає його елементи, до бази не йде жоден запит.",
+    "code": [
+     [
+      "notes = selectors.",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "("
+     ],
+     [
+      "    request.user,"
+     ],
+     [
+      "    search=search ",
+      [
+       "k",
+       "or"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ","
+     ],
+     [
+      "    tag=tag,"
+     ],
+     [
+      "    notebook=notebook,"
+     ],
+     [
+      ")"
+     ],
+     [
+      "notebooks = selectors.",
+      [
+       "f",
+       "get_user_notebooks"
+      ],
+      "(request.user)"
+     ],
+     [
+      "tags = selectors.",
+      [
+       "f",
+       "get_user_tags"
+      ],
+      "(request.user)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_list"
+   }
+  },
+  {
+   "id": "selector",
+   "x": 540,
+   "y": 180,
+   "w": 380,
+   "h": 76,
+   "cat": "get",
+   "ic": "🔎",
+   "title": "get_user_notes(user)",
+   "sub": "збирає QuerySet ланцюжком",
+   "d": {
+    "tag": "Selector",
+    "lead": "Кожен виклик <code>.filter()</code>, <code>.select_related()</code>, <code>.order_by()</code> повертає <b>новий QuerySet</b> з доданою умовою. Це лише опис майбутнього SQL.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "(user, *, archived=",
+      [
+       "k",
+       "False"
+      ],
+      ", …):"
+     ],
+     [
+      "    user_groups = user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    qs = Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups),"
+     ],
+     [
+      "        is_archived=archived,"
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "select_related"
+      ],
+      "(",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ", ",
+      [
+       "s",
+       "'group'"
+      ],
+      ").",
+      [
+       "f",
+       "prefetch_related"
+      ],
+      "(",
+      [
+       "s",
+       "'tags'"
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/selectors.py · get_user_notes"
+   }
+  },
+  {
+   "id": "qfilter",
+   "x": 540,
+   "y": 300,
+   "w": 380,
+   "h": 76,
+   "cat": "orm",
+   "ic": "🧩",
+   "title": "Q(user=user) | Q(group__in=…)",
+   "sub": "свої нотатки АБО нотатки груп",
+   "d": {
+    "tag": "Фільтр доступу",
+    "lead": "<code>|</code> між двома <code>Q</code> дає <b>OR</b> у SQL. <code>user.groups.all()</code> теж лінивий — Django вбудовує його як <b>підзапит</b>, окремого запиту немає.",
+    "code": [
+     [
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups), is_archived=archived"
+     ],
+     "",
+     [
+      [
+       "c",
+       "-- що згенерував Django:"
+      ]
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ((",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"user_id\""
+      ],
+      " = 1"
+     ],
+     [
+      "     ",
+      [
+       "k",
+       "OR"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " ("
+     ],
+     [
+      "          ",
+      [
+       "k",
+       "SELECT"
+      ],
+      " U0.",
+      [
+       "s",
+       "\"id\""
+      ],
+      " ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      " U0"
+     ],
+     [
+      "          ",
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_user_groups\""
+      ],
+      " U1"
+     ],
+     [
+      "                  ",
+      [
+       "k",
+       "ON"
+      ],
+      " (U0.",
+      [
+       "s",
+       "\"id\""
+      ],
+      " = U1.",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      ")"
+     ],
+     [
+      "          ",
+      [
+       "k",
+       "WHERE"
+      ],
+      " U1.",
+      [
+       "s",
+       "\"user_id\""
+      ],
+      " = 1))"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "k",
+       "NOT"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"is_archived\""
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/selectors.py · get_user_notes (SQL з str(qs.query))"
+   }
+  },
+  {
+   "id": "sr",
+   "x": 540,
+   "y": 420,
+   "w": 380,
+   "h": 76,
+   "cat": "orm",
+   "ic": "🔗",
+   "title": "select_related(…)",
+   "sub": "<code>'notebook', 'group'</code> → JOIN у тому ж запиті",
+   "d": {
+    "tag": "select_related",
+    "lead": "Для <b>ForeignKey</b> Django додає JOIN: записник і група приходять у тому самому рядку, що й нотатка. Обидва FK можуть бути <code>NULL</code>, тому JOIN — <code>LEFT OUTER</code>.",
+    "code": [
+     [
+      "notebook = models.",
+      [
+       "f",
+       "ForeignKey"
+      ],
+      "("
+     ],
+     [
+      "    Notebook, on_delete=models.SET_NULL, null=",
+      [
+       "k",
+       "True"
+      ],
+      ", blank=",
+      [
+       "k",
+       "True"
+      ],
+      ","
+     ],
+     [
+      "    related_name=",
+      [
+       "s",
+       "'notes'"
+      ]
+     ],
+     [
+      ")"
+     ],
+     "",
+     [
+      [
+       "c",
+       "-- у SQL:"
+      ]
+     ],
+     [
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_group\""
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "ON"
+      ],
+      " (",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      " = ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "ON"
+      ],
+      " (",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"notebook_id\""
+      ],
+      " = ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/models.py · Note.notebook, Note.group"
+   }
+  },
+  {
+   "id": "pr",
+   "x": 540,
+   "y": 540,
+   "w": 380,
+   "h": 76,
+   "cat": "orm",
+   "ic": "🏷️",
+   "title": "prefetch_related('tags')",
+   "sub": "другий запит з IN (…)",
+   "d": {
+    "tag": "prefetch_related",
+    "lead": "<code>tags</code> — це <b>ManyToMany</b>. JOIN розмножив би рядки нотаток, тому Django робить <b>окремий</b> запит за тегами всіх нотаток одразу і сам розкладає їх по обʼєктах.",
+    "code": [
+     [
+      "tags = models.",
+      [
+       "f",
+       "ManyToManyField"
+      ],
+      "("
+     ],
+     [
+      "    Tag, blank=",
+      [
+       "k",
+       "True"
+      ],
+      ", related_name=",
+      [
+       "s",
+       "'notes'"
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/models.py · Note.tags"
+   }
+  },
+  {
+   "id": "lazy",
+   "x": 540,
+   "y": 660,
+   "w": 380,
+   "h": 76,
+   "cat": "neutral",
+   "ic": "💤",
+   "title": "QuerySet готовий · 0 SQL",
+   "sub": ".order_by('-is_pinned', '-priority', '-updated_at')",
+   "d": {
+    "tag": "Лінивість",
+    "lead": "Селектор повертає QuerySet, view кладе його в контекст. Досі виконано <b>0 запитів</b> за нотатками — є лише план.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " qs.",
+      [
+       "f",
+       "order_by"
+      ],
+      "(",
+      [
+       "s",
+       "'-is_pinned'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-priority'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-updated_at'"
+      ],
+      ")"
+     ]
+    ],
+    "note": "Подивитися SQL без виконання можна через <code>str(qs.query)</code> у <code>python manage.py shell</code>.",
+    "src": "notes_app/selectors.py · get_user_notes"
+   }
+  },
+  {
+   "id": "template",
+   "x": 540,
+   "y": 790,
+   "w": 420,
+   "h": 80,
+   "cat": "resp",
+   "ic": "🖼️",
+   "title": "{% for note in notes %}",
+   "sub": "<code>{% if notes %}</code> уже запускає SQL",
+   "d": {
+    "tag": "Шаблон",
+    "lead": "<code>{% if notes %}</code> питає «чи є хоч один рядок?» — це і є момент виконання. Результат кешується, тож <code>{% for %}</code> вже не ходить у базу вдруге.",
+    "code": [
+     [
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "if"
+      ],
+      " notes ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "for"
+      ],
+      " note ",
+      [
+       "k",
+       "in"
+      ],
+      " notes ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "for"
+      ],
+      " tag ",
+      [
+       "k",
+       "in"
+      ],
+      " note.tags.all ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    {{ note.notebook.title|truncatechars:15 }}"
+     ]
+    ],
+    "src": "notes_app/templates/notes_app/note_list.html"
+   }
+  },
+  {
+   "id": "sql1",
+   "x": 540,
+   "y": 920,
+   "w": 380,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "Запит 1: нотатки + JOIN",
+   "sub": "notebook і group вже в рядку",
+   "d": {
+    "tag": "SQL №1",
+    "lead": "Один SELECT повертає нотатки разом із полями записника й групи.",
+    "code": [
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      ", …, ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      ".",
+      [
+       "s",
+       "\"name\""
+      ],
+      ","
+     ],
+     [
+      "       ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      ".",
+      [
+       "s",
+       "\"title\""
+      ],
+      ", …"
+     ],
+     [
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      " ",
+      [
+       "k",
+       "ON"
+      ],
+      " (…)"
+     ],
+     [
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      " ",
+      [
+       "k",
+       "ON"
+      ],
+      " (…)"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " (… ",
+      [
+       "k",
+       "OR"
+      ],
+      " … ",
+      [
+       "k",
+       "IN"
+      ],
+      " (",
+      [
+       "k",
+       "SELECT"
+      ],
+      " …))"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "k",
+       "NOT"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"is_archived\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "ORDER"
+      ],
+      " ",
+      [
+       "k",
+       "BY"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"is_pinned\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ],
+      ","
+     ],
+     [
+      "         ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"priority\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ],
+      ","
+     ],
+     [
+      "         ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"updated_at\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ]
+     ]
+    ],
+    "src": "SQL, перехоплений CaptureQueriesContext"
+   }
+  },
+  {
+   "id": "sql2",
+   "x": 540,
+   "y": 1040,
+   "w": 380,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "Запит 2: теги",
+   "sub": "<code>WHERE note_id IN (5, 4, 3, 2, 1)</code>",
+   "d": {
+    "tag": "SQL №2 (prefetch)",
+    "lead": "Одразу після першого запиту Django бере id усіх нотаток і за <b>один</b> раз дістає їхні теги.",
+    "code": [
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " (",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      ")"
+     ],
+     [
+      "         AS ",
+      [
+       "s",
+       "\"_prefetch_related_val_note_id\""
+      ],
+      ","
+     ],
+     [
+      "       ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      ".",
+      [
+       "s",
+       "\"name\""
+      ],
+      ", …"
+     ],
+     [
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "ON"
+      ],
+      " (",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      " = ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"tag_id\""
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (5, 4, 3, 2, 1)"
+     ],
+     [
+      [
+       "k",
+       "ORDER"
+      ],
+      " ",
+      [
+       "k",
+       "BY"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      ".",
+      [
+       "s",
+       "\"name\""
+      ],
+      " ASC"
+     ]
+    ],
+    "src": "SQL, перехоплений CaptureQueriesContext"
+   }
+  },
+  {
+   "id": "cache",
+   "x": 540,
+   "y": 1160,
+   "w": 380,
+   "h": 80,
+   "cat": "safe",
+   "ic": "✅",
+   "title": "2 запити на будь-яку кількість",
+   "sub": "note.notebook · note.tags.all() — з памʼяті",
+   "d": {
+    "tag": "Результат",
+    "lead": "У циклі <code>note.notebook</code> і <code>note.tags.all()</code> беруться з уже завантажених даних. 5 нотаток чи 500 — для них усе одно <b>2 запити</b>.",
+    "note": "Уся сторінка <code>/notes/</code> робить 9 запитів: ще сесія, користувач і 5 запитів <code>sidebar_context</code> (лічильники, групи, записники, теги).",
+    "src": "виміряно на тестовій БД: 5 нотаток, по 2 теги, 1 записник"
+   }
+  },
+  {
+   "id": "bare",
+   "x": 180,
+   "y": 480,
+   "w": 270,
+   "h": 84,
+   "cat": "err",
+   "ic": "⚠️",
+   "title": "без оптимізації",
+   "sub": "контрприклад: лише <code>filter()</code>",
+   "d": {
+    "tag": "Що буде без оптимізації",
+    "lead": "Припустімо, у селекторі лишився тільки <code>filter()</code>. Запит нотаток стане простішим — але всі звертання до звʼязків у шаблоні підуть у базу <b>по одному</b>.",
+    "code": [
+     [
+      [
+       "c",
+       "# контрприклад: так у проєкті НЕ написано"
+      ]
+     ],
+     [
+      "Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups),"
+     ],
+     [
+      "    is_archived=archived,"
+     ],
+     [
+      ")"
+     ]
+    ],
+    "danger": true,
+    "src": "порівняння з notes_app/selectors.py · get_user_notes"
+   }
+  },
+  {
+   "id": "nloop",
+   "x": 180,
+   "y": 1040,
+   "w": 270,
+   "h": 84,
+   "cat": "err",
+   "ic": "🔁",
+   "title": "+1 запит на звʼязок",
+   "sub": "notebook і tags — для кожної нотатки",
+   "d": {
+    "tag": "N+1",
+    "lead": "На кожній ітерації <code>note.notebook</code> робить свій SELECT, і <code>note.tags.all()</code> — ще один.",
+    "code": [
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      " = 1 …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      " ",
+      [
+       "k",
+       "ON"
+      ],
+      " (…)"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"note_id\""
+      ],
+      " = 5 …"
+     ],
+     [
+      "… і так для кожної нотатки"
+     ]
+    ],
+    "src": "SQL, перехоплений CaptureQueriesContext"
+   }
+  },
+  {
+   "id": "n1",
+   "x": 180,
+   "y": 1160,
+   "w": 270,
+   "h": 80,
+   "cat": "err",
+   "ic": "🐢",
+   "title": "11 запитів",
+   "sub": "1 + 5 + 5 · на 100 нотаток — 201",
+   "d": {
+    "tag": "Підсумок",
+    "lead": "Кількість запитів росте разом із кількістю нотаток. Локально цього не видно, а на реальних даних сторінка гальмує.",
+    "note": "Знайти N+1 допомагає <code>debug_toolbar</code> (він є в <code>INSTALLED_APPS</code>) і <code>assertNumQueries</code> у тестах.",
+    "danger": true,
+    "src": "виміряно на тестовій БД: 5 нотаток"
+   }
+  },
+  {
+   "id": "unused",
+   "x": 905,
+   "y": 180,
+   "w": 240,
+   "h": 80,
+   "cat": "neutral",
+   "ic": "📦",
+   "title": "notebooks · tags",
+   "sub": "у контексті, але шаблон їх не читає",
+   "d": {
+    "tag": "Непрочитаний QuerySet",
+    "lead": "View кладе в контекст ще два QuerySet. Шаблон <code>note_list.html</code> їх <b>не використовує</b>.",
+    "code": [
+     [
+      "notebooks = selectors.",
+      [
+       "f",
+       "get_user_notebooks"
+      ],
+      "(request.user)"
+     ],
+     [
+      "tags = selectors.",
+      [
+       "f",
+       "get_user_tags"
+      ],
+      "(request.user)"
+     ],
+     "",
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_list.html'"
+      ],
+      ", {"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'notes'"
+      ],
+      ": notes,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'notebooks'"
+      ],
+      ": notebooks,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'tags'"
+      ],
+      ": tags,"
+     ],
+     [
+      "    …"
+     ]
+    ],
+    "src": "notes_app/views.py · note_list"
+   }
+  },
+  {
+   "id": "zero",
+   "x": 905,
+   "y": 300,
+   "w": 240,
+   "h": 76,
+   "cat": "safe",
+   "ic": "✅",
+   "title": "0 SQL",
+   "sub": "лінивий QS нічого не коштує",
+   "d": {
+    "tag": "Результат",
+    "lead": "Оскільки ніхто не ітерує ці QuerySet, SQL для них <b>не виконується взагалі</b>.",
+    "code": [
+     [
+      [
+       "c",
+       "# notes_app/context_processors.py · sidebar_context"
+      ]
+     ],
+     [
+      "notebooks = ",
+      [
+       "f",
+       "list"
+      ],
+      "(",
+      [
+       "f",
+       "get_user_notebooks"
+      ],
+      "(user))"
+     ],
+     [
+      "tags = ",
+      [
+       "f",
+       "list"
+      ],
+      "(",
+      [
+       "f",
+       "get_user_tags"
+      ],
+      "(user))"
+     ]
+    ],
+    "note": "А в <code>sidebar_context</code> той самий селектор обгорнутий у <code>list()</code> — там запит іде одразу, і саме його бачить бокове меню.",
+    "src": "виміряно: на сторінці немає окремих запитів для цих змінних view"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "view",
+   "to": "selector",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "selector",
+   "to": "qfilter",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "qfilter",
+   "to": "sr",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "sr",
+   "to": "pr",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e5",
+   "from": "pr",
+   "to": "lazy",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e6",
+   "from": "lazy",
+   "to": "template",
+   "t": "neutral",
+   "kind": "v"
+  },
+  {
+   "id": "e7",
+   "from": "template",
+   "to": "sql1",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e8",
+   "from": "sql1",
+   "to": "sql2",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e9",
+   "from": "sql2",
+   "to": "cache",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e10",
+   "from": "qfilter",
+   "to": "bare",
+   "t": "error",
+   "kind": "curve",
+   "f": [
+    350,
+    300
+   ],
+   "c1": [
+    180,
+    300
+   ],
+   "c2": [
+    180,
+    380
+   ],
+   "t2": [
+    180,
+    438
+   ]
+  },
+  {
+   "id": "e11",
+   "from": "bare",
+   "to": "lazy",
+   "t": "error",
+   "kind": "curve",
+   "f": [
+    180,
+    522
+   ],
+   "c1": [
+    180,
+    630
+   ],
+   "c2": [
+    260,
+    660
+   ],
+   "t2": [
+    350,
+    660
+   ]
+  },
+  {
+   "id": "e12",
+   "from": "sql1",
+   "to": "nloop",
+   "t": "error",
+   "kind": "curve",
+   "f": [
+    350,
+    920
+   ],
+   "c1": [
+    180,
+    920
+   ],
+   "c2": [
+    180,
+    960
+   ],
+   "t2": [
+    180,
+    998
+   ]
+  },
+  {
+   "id": "e13",
+   "from": "nloop",
+   "to": "n1",
+   "t": "error",
+   "kind": "v"
+  },
+  {
+   "id": "e14",
+   "from": "view",
+   "to": "unused",
+   "t": "neutral",
+   "kind": "hR"
+  },
+  {
+   "id": "e15",
+   "from": "unused",
+   "to": "zero",
+   "t": "success",
+   "kind": "v"
+  }
+ ],
+ "labels": [
+  {
+   "x": 566,
+   "y": 846,
+   "text": "запит 1",
+   "t": "req",
+   "edges": [
+    "e7"
+   ]
+  },
+  {
+   "x": 208,
+   "y": 340,
+   "text": "прибрали",
+   "t": "error",
+   "edges": [
+    "e10"
+   ]
+  },
+  {
+   "x": 208,
+   "y": 950,
+   "text": "у циклі",
+   "t": "error",
+   "edges": [
+    "e12"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 968,
+   "text": "+ prefetch",
+   "t": "success",
+   "edges": [
+    "e8"
+   ]
+  }
+ ],
+ "intro": {
+  "heading": "Коли Django насправді звертається до бази?",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Виклик або виконання запиту"
+   },
+   {
+    "t": "success",
+    "text": "Оптимізований шлях"
+   },
+   {
+    "t": "error",
+    "text": "N+1: зайві запити"
+   },
+   {
+    "t": "neutral",
+    "text": "QuerySet передається далі без SQL"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "Аліса відкриває <code>/notes/</code>. У неї 5 нотаток, кожна в записнику і з 2 тегами. Порахуємо, скільки SQL-запитів зробить Django з оптимізацією, без неї і для змінних, які шаблон не читає."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

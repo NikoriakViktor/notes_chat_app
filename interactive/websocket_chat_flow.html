@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Груповий чат: WebSocket і Channels</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "websocket-chat-flow",
+ "title": "Груповий чат: <b>WebSocket</b> і <b>Channels</b>",
+ "subtitle": "Шлях кадру від group_chat.js через ASGI-стек до GroupChatConsumer і назад до кожного учасника",
+ "board": {
+  "w": 1080,
+  "h": 1420
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "label": "① Підключення",
+   "color": "#2f6df0",
+   "seq": [
+    "browser",
+    "router",
+    "origin",
+    "auth",
+    "urlrouter",
+    "connect",
+    "accept",
+    "history"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e9",
+    "e10",
+    "e11"
+   ]
+  },
+  {
+   "id": "send",
+   "label": "② Повідомлення всім ✅",
+   "color": "#1aa05a",
+   "seq": [
+    "browser",
+    "receive",
+    "save",
+    "groupsend",
+    "chatmsg"
+   ],
+   "edges": [
+    "e12",
+    "e14",
+    "e15",
+    "e16",
+    "e17"
+   ]
+  },
+  {
+   "id": "deny",
+   "label": "③ Не увійшов / не учасник / групи немає ⛔",
+   "color": "#e0533d",
+   "seq": [
+    "browser",
+    "router",
+    "origin",
+    "auth",
+    "urlrouter",
+    "connect",
+    "reject",
+    "fatal"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+   ]
+  },
+  {
+   "id": "junk",
+   "label": "④ Некоректне повідомлення",
+   "color": "#c98e1c",
+   "seq": [
+    "browser",
+    "receive",
+    "invalid"
+   ],
+   "edges": [
+    "e12",
+    "e13"
+   ]
+  },
+  {
+   "id": "drop",
+   "label": "⑤ Обрив → перепідключення",
+   "color": "#8a5cf0",
+   "seq": [
+    "browser",
+    "reconnect",
+    "router",
+    "origin",
+    "auth",
+    "urlrouter",
+    "connect",
+    "accept",
+    "history"
+   ],
+   "edges": [
+    "e18",
+    "e8",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e9",
+    "e10",
+    "e11"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 540,
+   "y": 60,
+   "w": 420,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер · group_chat.js",
+   "sub": "new WebSocket(WS_URL) → /ws/groups/7/chat/",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Сторінку <code>/groups/7/chat/</code> віддала звичайна HTTP-view <code>group_chat</code>. Далі <b>group_chat.js</b> відкриває WebSocket: це HTTP GET із заголовком <code>Upgrade: websocket</code>, і браузер сам додає до нього <b>session cookie</b>.",
+    "code": [
+     [
+      "",
+      "const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';"
+     ],
+     [
+      "",
+      "const WS_URL   = `${protocol}://${window.location.host}/ws/groups/${GROUP_PK}/chat/`;"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "socket = new WebSocket(WS_URL);"
+     ]
+    ],
+    "note": "Поле вводу й кнопка вимкнені (<code>disabled</code>), доки не спрацює <code>onopen</code>.",
+    "src": "notes_app/static/notes_app/js/group_chat.js · connect()"
+   }
+  },
+  {
+   "id": "reconnect",
+   "x": 185,
+   "y": 200,
+   "w": 290,
+   "h": 84,
+   "cat": "client",
+   "ic": "🔁",
+   "title": "onclose → backoff",
+   "sub": "1006: 1 с → 2 с … ≤ 30 с",
+   "d": {
+    "tag": "Клієнт · перепідключення",
+    "lead": "Обрив мережі чи перезапуск сервера (<b>1006</b>) запускає нову спробу <code>connect()</code>. Затримка подвоюється до 30 с, <code>onopen</code> скидає її до 1 с. Коди відмови <b>4001 / 4003 / 4004</b> сюди не потрапляють — це кінцевий стан.",
+    "code": [
+     [
+      "",
+      "socket.onclose = function (event) {"
+     ],
+     [
+      "",
+      "    …"
+     ],
+     [
+      "",
+      "    if (event.code in FATAL_CLOSE_CODES) {"
+     ],
+     [
+      "",
+      "        showFatal(FATAL_CLOSE_CODES[event.code]);"
+     ],
+     [
+      "",
+      "        return;"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
+      "    if (event.code === 1000 || event.code === 1001) {"
+     ],
+     [
+      "",
+      "        setStatus('closed');"
+     ],
+     [
+      "",
+      "        return;"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
+      "    setStatus(opened ? 'disconnected' : 'unreachable');"
+     ],
+     [
+      "",
+      "    const jitter = Math.random() * 1000;"
+     ],
+     [
+      "",
+      "    setTimeout(connect, reconnectDelay + jitter);"
+     ],
+     [
+      "",
+      "    reconnectDelay = Math.min(reconnectDelay * 2, 30000);"
+     ],
+     [
+      "",
+      "};"
+     ]
+    ],
+    "note": "1006 ще до <code>onopen</code> (сервер недоступний або <code>Origin</code> відхилено, HTTP 403) браузер не відрізняє від обриву — статус «Сервер недоступний», спроби тривають.",
+    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose"
+   }
+  },
+  {
+   "id": "router",
+   "x": 540,
+   "y": 200,
+   "w": 380,
+   "h": 70,
+   "cat": "url",
+   "ic": "🔀",
+   "title": "ProtocolTypeRouter",
+   "sub": "тип з'єднання: \"websocket\"",
+   "d": {
+    "tag": "ASGI · asgi.py",
+    "lead": "uvicorn передає з'єднання в <code>application</code>. <b>ProtocolTypeRouter</b> дивиться на тип: <code>\"http\"</code> іде у звичайний Django, <code>\"websocket\"</code> — у стек Channels.",
+    "code": [
+     [
+      "",
+      "django_asgi_app = get_asgi_application()"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "application = ProtocolTypeRouter({"
+     ],
+     [
+      "",
+      "    \"http\": ASGIStaticFilesHandler(django_asgi_app),"
+     ],
+     [
+      "",
+      "    \"websocket\": AllowedHostsOriginValidator("
+     ],
+     [
+      "",
+      "        AuthMiddlewareStack("
+     ],
+     [
+      "",
+      "            URLRouter(websocket_urlpatterns)"
+     ],
+     [
+      "",
+      "        )"
+     ],
+     [
+      "",
+      "    ),"
+     ],
+     [
+      "",
+      "})"
+     ]
+    ],
+    "note": "<code>get_asgi_application()</code> викликається <b>до</b> імпорту <code>routing</code>/<code>consumers</code>, інакше — <code>AppRegistryNotReady</code>.",
+    "src": "notes_project/asgi.py · application"
+   }
+  },
+  {
+   "id": "origin",
+   "x": 540,
+   "y": 315,
+   "w": 420,
+   "h": 70,
+   "cat": "mw",
+   "ic": "🛡️",
+   "title": "AllowedHostsOriginValidator",
+   "sub": "заголовок Origin є в ALLOWED_HOSTS?",
+   "d": {
+    "tag": "Захист handshake",
+    "lead": "Порівнює заголовок <code>Origin</code> з <code>ALLOWED_HOSTS</code>. Чужий сайт → handshake <b>відхилено</b>, consumer навіть не створюється.",
+    "code": [
+     [
+      "",
+      "\"websocket\": AllowedHostsOriginValidator("
+     ],
+     [
+      "",
+      "    AuthMiddlewareStack(…)"
+     ],
+     [
+      "",
+      ")"
+     ],
+     [
+      "c",
+      "# notes_app/tests/test_consumers.py"
+     ],
+     [
+      "",
+      "validator.valid_origin(urlparse('http://localhost:8001'))   # True"
+     ],
+     [
+      "",
+      "validator.valid_origin(urlparse('https://evil.example'))    # False"
+     ]
+    ],
+    "note": "Браузер додає session cookie до WebSocket-запиту <b>навіть з чужої сторінки</b>. Без цієї перевірки чужий сайт читав би й писав чат від імені користувача (Cross-Site WebSocket Hijacking).",
+    "danger": true,
+    "src": "notes_project/asgi.py · AllowedHostsOriginValidator"
+   }
+  },
+  {
+   "id": "auth",
+   "x": 540,
+   "y": 430,
+   "w": 420,
+   "h": 70,
+   "cat": "mw",
+   "ic": "🍪",
+   "title": "AuthMiddlewareStack",
+   "sub": "session cookie → scope['user']",
+   "d": {
+    "tag": "Автентифікація",
+    "lead": "Читає <b>session cookie</b> із заголовків handshake і завантажує користувача в <code>scope['user']</code>. Немає сесії — там <b>AnonymousUser</b>.",
+    "code": [
+     [
+      "",
+      "AuthMiddlewareStack("
+     ],
+     [
+      "",
+      "    URLRouter(websocket_urlpatterns)"
+     ],
+     [
+      "",
+      ")"
+     ],
+     [
+      "c",
+      "# у consumer:"
+     ],
+     [
+      "",
+      "self.user = self.scope['user']"
+     ]
+    ],
+    "note": "У consumer немає <code>request</code> — є <code>scope</code> (аналог request для всього з'єднання).",
+    "src": "notes_project/asgi.py · consumers.py · connect()"
+   }
+  },
+  {
+   "id": "urlrouter",
+   "x": 540,
+   "y": 545,
+   "w": 420,
+   "h": 70,
+   "cat": "url",
+   "ic": "🗺️",
+   "title": "URLRouter · routing.py",
+   "sub": "group_pk = 7 → GroupChatConsumer",
+   "d": {
+    "tag": "WebSocket-маршрут",
+    "lead": "Як <code>urls.py</code>, але для WebSocket. Іменована група з regex потрапляє в <code>scope['url_route']['kwargs']</code>.",
+    "code": [
+     [
+      "",
+      "websocket_urlpatterns = ["
+     ],
+     [
+      "",
+      "    re_path(r'^ws/groups/(?P<group_pk>\\d+)/chat/$', consumers.GroupChatConsumer.as_asgi()),"
+     ],
+     [
+      "",
+      "]"
+     ],
+     [
+      "c",
+      "# у connect():"
+     ],
+     [
+      "",
+      "self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])"
+     ]
+    ],
+    "note": "Префікс <code>/ws/</code> відокремлює WebSocket-адреси від HTTP: сторінка — <code>/groups/7/chat/</code>, сокет — <code>/ws/groups/7/chat/</code>.",
+    "src": "notes_project/routing.py · websocket_urlpatterns"
+   }
+  },
+  {
+   "id": "connect",
+   "x": 540,
+   "y": 680,
+   "w": 270,
+   "h": 116,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "connect(): пускати?",
+   "shape": "diamond",
+   "d": {
+    "tag": "GroupChatConsumer.connect()",
+    "lead": "Дві перевірки: користувач <b>увійшов</b> і він <b>учасник групи</b> (група існує і є в <code>user_set</code>). ORM-запит іде через <code>@database_sync_to_async</code>.",
+    "code": [
+     [
+      "",
+      "if not self.user.is_authenticated:"
+     ],
+     [
+      "",
+      "    await self.reject(4001)"
+     ],
+     [
+      "",
+      "    return"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "access = await self.check_access(self.group_pk, self.user)"
+     ],
+     [
+      "",
+      "if access != 'ok':"
+     ],
+     [
+      "",
+      "    await self.reject(4004 if access == 'not_found' else 4003)"
+     ],
+     [
+      "",
+      "    return"
+     ]
+    ],
+    "note": "<code>check_access</code> розрізняє «групи немає» (<code>'not_found'</code> → 4004) і «не учасник» (<code>'not_member'</code> → 4003).",
+    "src": "notes_app/consumers.py · connect() · check_access()"
+   }
+  },
+  {
+   "id": "reject",
+   "x": 185,
+   "y": 680,
+   "w": 290,
+   "h": 84,
+   "cat": "err",
+   "ic": "⛔",
+   "title": "accept() + close(code)",
+   "sub": "101 → close 4001 / 4003 / 4004",
+   "d": {
+    "tag": "Відмова з кодом",
+    "lead": "<code>reject()</code> спершу приймає з'єднання, а потім закриває його <b>з кодом причини</b>. До групи consumer не підписаний і history не надсилав — нічого не витікає.",
+    "code": [
+     [
+      "",
+      "async def reject(self, code):"
+     ],
+     [
+      "",
+      "    await self.accept()"
+     ],
+     [
+      "",
+      "    await self.close(code=code)"
+     ],
+     [
+      "c",
+      "# notes_app/tests/test_consumers.py"
+     ],
+     [
+      "",
+      "self.assertEqual(output['type'], 'websocket.close')"
+     ],
+     [
+      "",
+      "self.assertEqual(output.get('code'), 4003)"
+     ]
+    ],
+    "note": "<code>close()</code> <b>до</b> <code>accept()</code> Channels перетворює на HTTP 403, і браузер бачить лише 1006 — так само, як обрив мережі. Тому спершу <code>accept()</code>.",
+    "src": "notes_app/consumers.py · reject()"
+   }
+  },
+  {
+   "id": "fatal",
+   "x": 185,
+   "y": 820,
+   "w": 290,
+   "h": 84,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "showFatal(причина)",
+   "sub": "без перепідключення",
+   "d": {
+    "tag": "Клієнт · відмова",
+    "lead": "<code>onclose</code> отримує <b>4001</b> (сесія завершилась), <b>4003</b> (не учасник) або <b>4004</b> (групу видалено): статус і повідомлення в стрічці чату, нових спроб немає.",
+    "code": [
+     [
+      "",
+      "const FATAL_CLOSE_CODES = {"
+     ],
+     [
+      "",
+      "    4001: 'Сесія завершилась. Увійдіть знову, щоб продовжити чат.',"
+     ],
+     [
+      "",
+      "    4003: 'Ви більше не є учасником цієї групи.',"
+     ],
+     [
+      "",
+      "    4004: 'Цю групу видалено.',"
+     ],
+     [
+      "",
+      "};"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "if (event.code in FATAL_CLOSE_CODES) {"
+     ],
+     [
+      "",
+      "    showFatal(FATAL_CLOSE_CODES[event.code]);"
+     ],
+     [
+      "",
+      "    return;"
+     ],
+     [
+      "",
+      "}"
+     ]
+    ],
+    "note": "<code>showFatal()</code> пише текст через <code>textContent</code>, тож HTML у ньому не виконується.",
+    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose · showFatal()"
+   }
+  },
+  {
+   "id": "accept",
+   "x": 540,
+   "y": 820,
+   "w": 360,
+   "h": 76,
+   "cat": "ws",
+   "ic": "📡",
+   "title": "group_add + accept()",
+   "sub": "chat_group_7 ← self.channel_name",
+   "d": {
+    "tag": "Підписка на групу",
+    "lead": "Кожне з'єднання має унікальний <code>channel_name</code>. Його підписують на групу <b>chat_group_7</b>, потім <code>accept()</code> → браузер отримує 101 і <code>onopen</code>.",
+    "code": [
+     [
+      "",
+      "self.room_group_name = f\"chat_group_{self.group_pk}\""
+     ],
+     [
+      "",
+      "await self.channel_layer.group_add("
+     ],
+     [
+      "",
+      "    self.room_group_name,"
+     ],
+     [
+      "",
+      "    self.channel_name,"
+     ],
+     [
+      "",
+      ")"
+     ],
+     [
+      "",
+      "await self.accept()"
+     ]
+    ],
+    "note": "При закритті <code>disconnect(close_code)</code> робить <code>group_discard</code>, щоб channel layer не слав у мертвий канал.",
+    "src": "notes_app/consumers.py · connect() · disconnect()"
+   }
+  },
+  {
+   "id": "history",
+   "x": 900,
+   "y": 820,
+   "w": 240,
+   "h": 84,
+   "cat": "orm",
+   "ic": "🗂️",
+   "title": "load_history()",
+   "sub": "50 останніх · type: history",
+   "d": {
+    "tag": "Історія чату",
+    "lead": "Одразу після <code>accept()</code> consumer читає 50 останніх повідомлень і шле кожне окремим кадром з <code>\"type\": \"history\"</code>.",
+    "code": [
+     [
+      "",
+      "qs = ("
+     ],
+     [
+      "",
+      "    ChatMessage.objects"
+     ],
+     [
+      "",
+      "    .filter(group_id=group_pk)"
+     ],
+     [
+      "",
+      "    .select_related('author')"
+     ],
+     [
+      "",
+      "    .order_by('-timestamp')[:50]"
+     ],
+     [
+      "",
+      ")"
+     ],
+     [
+      "",
+      "messages = list(qs.values('id', 'author__username', 'content', 'timestamp'))"
+     ],
+     [
+      "",
+      "messages.reverse()"
+     ],
+     [
+      "",
+      "return messages"
+     ]
+    ],
+    "note": "Повертаємо <b>list</b>, а не QuerySet: лінивий QuerySet в async-коді дав би <code>SynchronousOnlyOperation</code>. Після перепідключення ці 50 кадрів приходять знову — клієнт пропускає вже показані <code>message_id</code>.",
+    "src": "notes_app/consumers.py · load_history()"
+   }
+  },
+  {
+   "id": "receive",
+   "x": 540,
+   "y": 950,
+   "w": 360,
+   "h": 76,
+   "cat": "ws",
+   "ic": "📨",
+   "title": "receive(text_data)",
+   "sub": "json.loads · content.strip()",
+   "d": {
+    "tag": "Нове повідомлення",
+    "lead": "Браузер надіслав <code>socket.send(JSON.stringify({ content: content }))</code>. Consumer розбирає JSON і дістає <code>content</code>.",
+    "code": [
+     [
+      "",
+      "try:"
+     ],
+     [
+      "",
+      "    data = json.loads(text_data)"
+     ],
+     [
+      "",
+      "    content = data.get('content', '').strip()"
+     ],
+     [
+      "",
+      "except (json.JSONDecodeError, AttributeError):"
+     ],
+     [
+      "",
+      "    return"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "",
+      "if not content or len(content) > 2000:"
+     ],
+     [
+      "",
+      "    return"
+     ]
+    ],
+    "note": "Той самий consumer-обʼєкт живе, поки відкритий сокет, і викликає <code>receive()</code> на кожен кадр.",
+    "src": "notes_app/consumers.py · receive()"
+   }
+  },
+  {
+   "id": "invalid",
+   "x": 900,
+   "y": 950,
+   "w": 240,
+   "h": 84,
+   "cat": "err",
+   "ic": "🔇",
+   "title": "return — тиша",
+   "sub": "не JSON / порожньо / > 2000",
+   "d": {
+    "tag": "Некоректне повідомлення",
+    "lead": "Не JSON, не обʼєкт, <code>content</code> не рядок, порожній чи довший за 2000 символів → consumer просто <b>виходить</b>. Нічого не зберігається, браузер <b>відповіді не отримує</b>, сокет лишається відкритим.",
+    "code": [
+     [
+      "c",
+      "# notes_app/tests/test_consumers.py · test_empty_message_not_broadcast"
+     ],
+     [
+      "c",
+      "# порожнє повідомлення → receive_nothing() == True"
+     ],
+     [
+      "c",
+      "# клієнт теж не шле порожнє:"
+     ],
+     [
+      "",
+      "const content = inputEl.value.trim();"
+     ],
+     [
+      "",
+      "if (!content) return;"
+     ]
+    ],
+    "note": "<code>{\"content\": 5}</code> чи <code>[1, 2]</code> дають <code>AttributeError</code> — його теж перехоплено.",
+    "src": "notes_app/consumers.py · receive() · notes_app/static/notes_app/js/group_chat.js"
+   }
+  },
+  {
+   "id": "save",
+   "x": 540,
+   "y": 1080,
+   "w": 440,
+   "h": 76,
+   "cat": "orm",
+   "ic": "💾",
+   "title": "check_access + save_message",
+   "sub": "@database_sync_to_async → INSERT ChatMessage",
+   "d": {
+    "tag": "Перевірка і запис у БД",
+    "lead": "З'єднання може жити годинами, тому членство перевіряється <b>ще раз</b>. Потім ORM у потоці Django thread pool створює <code>ChatMessage</code>.",
+    "code": [
+     [
+      "",
+      "access = await self.check_access(self.group_pk, self.user)"
+     ],
+     [
+      "",
+      "if access != 'ok':"
+     ],
+     [
+      "",
+      "    await self.close(code=4004 if access == 'not_found' else 4003)"
+     ],
+     [
+      "",
+      "    return"
+     ],
+     [
+      "",
+      "msg = await self.save_message(self.group_pk, self.user, content)"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "@database_sync_to_async"
+     ],
+     [
+      "",
+      "def save_message(self, group_pk, user, content):"
+     ],
+     [
+      "",
+      "    return ChatMessage.objects.create("
+     ],
+     [
+      "",
+      "        group_id=group_pk,"
+     ],
+     [
+      "",
+      "        author=user,"
+     ],
+     [
+      "",
+      "        content=content,"
+     ],
+     [
+      "",
+      "    )"
+     ]
+    ],
+    "note": "Сокет уже прийнятий, тож браузер отримує 4003 / 4004 і показує причину без перепідключення. Без <code>database_sync_to_async</code> — <code>SynchronousOnlyOperation</code>.",
+    "src": "notes_app/consumers.py · receive() · save_message()"
+   }
+  },
+  {
+   "id": "groupsend",
+   "x": 540,
+   "y": 1210,
+   "w": 440,
+   "h": 76,
+   "cat": "queue",
+   "ic": "📢",
+   "title": "group_send('chat_group_7')",
+   "sub": "{'type': 'chat_message', …}",
+   "d": {
+    "tag": "Channel layer",
+    "lead": "Повідомлення йде <b>в групу</b>, а не одному сокету. Channel layer доставляє його кожному <code>channel_name</code> у <code>chat_group_7</code> — і відправнику теж.",
+    "code": [
+     [
+      "",
+      "await self.channel_layer.group_send("
+     ],
+     [
+      "",
+      "    self.room_group_name,"
+     ],
+     [
+      "",
+      "    {"
+     ],
+     [
+      "",
+      "        'type': 'chat_message',"
+     ],
+     [
+      "",
+      "        'message_id': msg.id,"
+     ],
+     [
+      "",
+      "        'author': self.user.username,"
+     ],
+     [
+      "",
+      "        'content': content,"
+     ],
+     [
+      "",
+      "        'timestamp': msg.timestamp.isoformat(),"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
+      ")"
+     ]
+    ],
+    "note": "Без <code>REDIS_URL</code> працює <code>InMemoryChannelLayer</code> — лише в межах одного процесу. Див. схему «Channel layer».",
+    "src": "notes_app/consumers.py · receive()"
+   }
+  },
+  {
+   "id": "chatmsg",
+   "x": 540,
+   "y": 1340,
+   "w": 440,
+   "h": 76,
+   "cat": "ws",
+   "ic": "📬",
+   "title": "chat_message(event)",
+   "sub": "у кожного consumer групи → self.send()",
+   "d": {
+    "tag": "Обробник події",
+    "lead": "<code>'type': 'chat_message'</code> → Channels викликає метод <code>chat_message()</code> у кожному consumer групи. Він пересилає JSON <b>своєму</b> браузеру з <code>\"type\": \"message\"</code>.",
+    "code": [
+     [
+      "",
+      "async def chat_message(self, event):"
+     ],
+     [
+      "",
+      "    await self.send(text_data=json.dumps({"
+     ],
+     [
+      "",
+      "        'type': 'message',"
+     ],
+     [
+      "",
+      "        'message_id': event['message_id'],"
+     ],
+     [
+      "",
+      "        'author': event['author'],"
+     ],
+     [
+      "",
+      "        …"
+     ],
+     [
+      "",
+      "    }))"
+     ],
+     [
+      "c",
+      "// group_chat.js · onmessage"
+     ],
+     [
+      "",
+      "if (data.type === 'history' || data.type === 'message') {"
+     ],
+     [
+      "",
+      "    if (data.message_id &&"
+     ],
+     [
+      "",
+      "        messagesEl.querySelector(`[data-message-id=\"${data.message_id}\"]`)) {"
+     ],
+     [
+      "",
+      "        return;   // уже показане (history після перепідключення)"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
+      "    appendMessage(data);"
+     ],
+     [
+      "",
+      "}"
+     ]
+    ],
+    "note": "<code>appendMessage()</code> пропускає автора й текст через <code>escapeHtml()</code> перед <code>innerHTML</code> — захист від XSS.",
+    "src": "notes_app/consumers.py · chat_message() · notes_app/static/notes_app/js/group_chat.js · appendMessage()"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "browser",
+   "to": "router",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "router",
+   "to": "origin",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "origin",
+   "to": "auth",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "auth",
+   "to": "urlrouter",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e5",
+   "from": "urlrouter",
+   "to": "connect",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e6",
+   "from": "connect",
+   "to": "reject",
+   "t": "error",
+   "kind": "hL"
+  },
+  {
+   "id": "e7",
+   "from": "reject",
+   "to": "fatal",
+   "t": "resp",
+   "kind": "v"
+  },
+  {
+   "id": "e8",
+   "from": "reconnect",
+   "to": "router",
+   "t": "req",
+   "kind": "hR"
+  },
+  {
+   "id": "e9",
+   "from": "connect",
+   "to": "accept",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e10",
+   "from": "accept",
+   "to": "history",
+   "t": "success",
+   "kind": "hR"
+  },
+  {
+   "id": "e11",
+   "from": "history",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1040,
+   "chTop": 128,
+   "entry": 680
+  },
+  {
+   "id": "e12",
+   "from": "browser",
+   "to": "receive",
+   "t": "req",
+   "kind": "poly",
+   "pts": [
+    [
+     330,
+     44
+    ],
+    [
+     22,
+     44
+    ],
+    [
+     22,
+     950
+    ],
+    [
+     360,
+     950
+    ]
+   ]
+  },
+  {
+   "id": "e13",
+   "from": "receive",
+   "to": "invalid",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e14",
+   "from": "receive",
+   "to": "save",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e15",
+   "from": "save",
+   "to": "groupsend",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e16",
+   "from": "groupsend",
+   "to": "chatmsg",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e17",
+   "from": "chatmsg",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1062,
+   "chTop": 114,
+   "entry": 720
+  },
+  {
+   "id": "e18",
+   "from": "browser",
+   "to": "reconnect",
+   "t": "error",
+   "kind": "poly",
+   "pts": [
+    [
+     330,
+     80
+    ],
+    [
+     185,
+     80
+    ],
+    [
+     185,
+     158
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "x": 372,
+   "y": 662,
+   "text": "ні",
+   "t": "error",
+   "edges": [
+    "e6"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 756,
+   "text": "так",
+   "t": "success",
+   "edges": [
+    "e9"
+   ]
+  },
+  {
+   "x": 262,
+   "y": 752,
+   "text": "close 4001/4003/4004",
+   "t": "resp",
+   "edges": [
+    "e7"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 520,
+   "text": "socket.send(JSON)",
+   "t": "req",
+   "edges": [
+    "e12"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1040,
+   "y": 470,
+   "text": "кадри type: history",
+   "t": "resp",
+   "edges": [
+    "e11"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1062,
+   "y": 1010,
+   "text": "type: message → кожному учаснику",
+   "t": "resp",
+   "edges": [
+    "e17"
+   ],
+   "rot": true
+  },
+  {
+   "x": 750,
+   "y": 932,
+   "text": "return",
+   "t": "error",
+   "edges": [
+    "e13"
+   ]
+  },
+  {
+   "x": 258,
+   "y": 80,
+   "text": "обрив 1006",
+   "t": "error",
+   "edges": [
+    "e18"
+   ]
+  }
+ ],
+ "intro": {
+  "heading": "Як повідомлення потрапляє до всіх?",
+  "hint": "Натисни на <b>будь-який блок</b>, щоб побачити код із проєкту.<br><br>Або обери <b>сценарій угорі</b> й крокуй кнопками <b>‹ ›</b>.",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Handshake або кадр <b>від браузера</b>"
+   },
+   {
+    "t": "success",
+    "text": "Перевірку пройдено"
+   },
+   {
+    "t": "error",
+    "text": "Відмова, тиша або обрив"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Кадри <b>назад у браузер</b>"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "<code>demo_alice</code> відкриває чат групи «Команда розробки» (нехай її pk = 7, як у коментарях коду) і пише «Привіт команда! Починаємо новий спринт 🚀». <code>demo_bob</code>, який сидить у тому самому чаті, бачить повідомлення без перезавантаження сторінки."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>
