@@ -1916,4 +1916,4 @@ Next step: [07 — Async and WebSocket](07_async.md) — ASGI, Django Channels, 
 Documentation modules:
 - [README_7.md](README_7.md) — Testing: a detailed tutorial with a CI/CD pipeline (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker Selenium Remote WebDriver details
-- [docs/08_testing_and_quality/](../08_testing_and_quality/) — theory materials: pytest, Selenium, CI/CD
+- [docs/08_testing_and_quality/](../08_testing_and_quality/README.md) — theory materials: pytest, Selenium, CI/CD

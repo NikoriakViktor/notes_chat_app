@@ -343,7 +343,7 @@ docker compose exec web python manage.py test \
 
 ## Related sections
 
-- [Tutorial 09 — Celery and background tasks](../tutorials/09_celery.md)
+- [Tutorial 09 — Celery and background tasks](../tutorials/08_celery.md)
 - [Celery Tasks — theory](../06_application_architecture/django_tasks_full.md)
 - [Async and Chat](async_and_chat.md)
 - [Testing Strategy](testing_strategy.md)

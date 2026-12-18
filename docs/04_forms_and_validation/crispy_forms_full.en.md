@@ -695,5 +695,5 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = ('bootstrap5', 'chocolate')
 | File | What it shows |
 |------|-----------|
 | [DESIGN_FOUNDATIONS.md §14](../05_frontend_and_templates/design_foundations_full.md#14-detailed-crispy-forms-architecture) | Architecture, pipelines, before/after comparison |
-| [crispy_notes_app/forms.py](../../notes_app/forms.py) | **Real code** — NoteForm, NotebookForm, TagForm with FormHelper + Layout |
-| [crispy_notes_chat_app/README.md](../../README.md) | A step-by-step crispy tutorial with a 3-level comparison |
+| [crispy_notes_app/forms.py](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/forms.py) | **Real code** — NoteForm, NotebookForm, TagForm with FormHelper + Layout |
+| [crispy_notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | A step-by-step crispy tutorial with a 3-level comparison |

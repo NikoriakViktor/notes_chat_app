@@ -1916,4 +1916,4 @@ notes_chat_app/
 Модулі документації:
 - [README_7.md](README_7.md) — Testing: детальний туторіал з CI/CD pipeline (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker Selenium Remote WebDriver деталі
-- [docs/08_testing_and_quality/](../08_testing_and_quality/) — теоретичні матеріали: pytest, Selenium, CI/CD
+- [docs/08_testing_and_quality/](../08_testing_and_quality/README.md) — теоретичні матеріали: pytest, Selenium, CI/CD

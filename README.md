@@ -134,7 +134,9 @@ flowchart TD
 
 ## Документація
 
-Документація побудована на [MkDocs + Material](https://squidfunk.github.io/mkdocs-material/).
+Книга збирається [Zensical](https://zensical.org/) (наступник Material for MkDocs) з того самого `mkdocs.yml`.
+Zensical не запускає `mkdocs-static-i18n`, тому `tools/build_site.py` збирає дві мови: українську в `site/`,
+англійську (`*.en.md`, меню з `nav_translations`) у `site/en/`.
 
 **Онлайн:** https://nikoriakviktor.github.io/notes_chat_app/
 
@@ -143,22 +145,29 @@ flowchart TD
 ```bash
 source .venv/bin/activate
 pip install -r requirements-docs.txt
-mkdocs serve
+python tools/build_site.py
+python -m http.server -d site 8000
 ```
 
-Відкрий у браузері: **http://localhost:8000**
+Відкрий у браузері: **http://localhost:8000** (англійська версія — **http://localhost:8000/en/**).
 
-`mkdocs serve` автоматично перезавантажує при зміні будь-якого `.md` файлу.
+Запасний варіант — MkDocs з того самого `mkdocs.yml` (з автоперезавантаженням при зміні `.md`):
+
+```bash
+pip install -r requirements-mkdocs.txt
+mkdocs serve
+```
 
 ### Публікація на GitHub Pages
 
 ```bash
-git add mkdocs.yml requirements-docs.txt docs/ .github/workflows/docs.yml
+git add mkdocs.yml requirements-docs.txt requirements-mkdocs.txt tools/build_site.py docs/ .github/workflows/docs.yml
 git commit -m "docs: update documentation"
 git push
 ```
 
-GitHub Actions автоматично збудує сайт і задеплоїть у гілку `gh-pages`.
+GitHub Actions автоматично збудує сайт (Zensical) і задеплоїть у гілку `gh-pages`.
+Якщо Zensical зламається: **Actions → Docs — Build & Deploy → Run workflow**, `builder` = `mkdocs`.
 Статус: https://github.com/NikoriakViktor/notes_chat_app/actions
 
 > **Перший деплой:** зайди в **Settings → Pages**, вибери Source = `gh-pages` / `/ (root)`, натисни Save.

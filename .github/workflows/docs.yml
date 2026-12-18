@@ -1,5 +1,8 @@
-# GitHub Actions — MkDocs Build & Deploy to GitHub Pages
-# Based on: https://squidfunk.github.io/mkdocs-material/publishing-your-site/
+# Build the book and publish it to GitHub Pages (gh-pages branch). Pull requests only build, to check the site.
+# Default builder: Zensical (successor of Material for MkDocs), two passes via tools/build_site.py —
+# Ukrainian at the site root, English under /en/. Fallback: run the workflow by hand with builder=mkdocs
+# (MkDocs + mkdocs-static-i18n from the same mkdocs.yml).
+# Material for MkDocs reaches end of life on 2027-05-05: https://zensical.org/docs/compatibility/mkdocs/migration/
 
 name: Docs — Build & Deploy
 
@@ -9,47 +12,60 @@ on:
     paths:
       - 'docs/**'
       - 'mkdocs.yml'
+      - 'tools/build_site.py'
       - 'requirements-docs.txt'
+      - 'requirements-mkdocs.txt'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+      - 'tools/build_site.py'
+      - 'requirements-docs.txt'
+      - 'requirements-mkdocs.txt'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
+    inputs:
+      builder:
+        description: 'Site builder'
+        type: choice
+        options: [zensical, mkdocs]
+        default: zensical
 
 permissions:
   contents: write
 
 jobs:
-  deploy:
-    name: Build & publish to GitHub Pages
+  build:
+    name: Build (and publish from main)
     runs-on: ubuntu-latest
-
+    env:
+      BUILDER: ${{ inputs.builder || 'zensical' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Configure Git Credentials
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build with Zensical
+        if: env.BUILDER == 'zensical'
+        run: |
+          pip install -r requirements-docs.txt
+          python tools/build_site.py
+
+      - name: Build with MkDocs (fallback)
+        if: env.BUILDER == 'mkdocs'
+        run: |
+          pip install -r requirements-mkdocs.txt
+          mkdocs build --strict
+
+      - name: Publish to GitHub Pages
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: 3.x
-
-      - name: Set weekly cache key
-        run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: ~/.cache
-          restore-keys: |
-            mkdocs-material-
-
-      - name: Install MkDocs Material
-        run: pip install -r requirements-docs.txt
-
-      - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy --force --clean
-        # --force:  force-push до gh-pages (не відхиляти через non-fast-forward)
-        # --clean:  видаляє з gh-pages файли яких більше немає у docs/
-        #           без --clean: видалені .md файли залишаються на сайті нескінченно
+          pip install ghp-import
+          ghp-import --no-jekyll --push --force --message "Deploy $GITHUB_SHA ($BUILDER)" site

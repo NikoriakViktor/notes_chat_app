@@ -7,6 +7,8 @@ repo_name: NikoriakViktor/notes_chat_app
 copyright: '© 2026 Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT'
 docs_dir: docs
 site_dir: site
+# Two builders read this file. MkDocs: `mkdocs build` (mkdocs-static-i18n builds /en/).
+# Zensical: `python tools/build_site.py` (it does what mkdocs-static-i18n does, see the script).
 
 theme:
   name: material
@@ -66,6 +68,7 @@ plugins:
       lang:
         - uk
         - en
+  # Zensical ignores this plugin; tools/build_site.py reads languages[en] to build /en/.
   - i18n:
       docs_structure: suffix
       fallback_to_default: true

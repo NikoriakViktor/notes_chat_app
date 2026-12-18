@@ -1232,5 +1232,5 @@ urlpatterns = [
 | Forms (Trust Boundary, Validation Pipeline) | [DJANGO_FORMS.md](../04_forms_and_validation/django_forms_full.md) |
 | Services (бізнес-логіка, atomic, on_commit) | [DJANGO_SERVICES.md](../06_application_architecture/django_services_full.md) |
 | Selectors (читання даних, N+1) | [DJANGO_SELECTORS.md](../06_application_architecture/django_selectors_full.md) |
-| ORM: QuerySet, select_related, prefetch_related | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_deep_full.md) |
-| Практичний проект (notes_chat_app) | [notes_chat_app/README.md](../../README.md) |
+| ORM: QuerySet, select_related, prefetch_related | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
+| Практичний проект (notes_chat_app) | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) |

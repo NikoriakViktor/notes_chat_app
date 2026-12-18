@@ -610,8 +610,8 @@ View → Service → Selector → ORM. Ніяких стрибків через 
 
 | Тема | Файл |
 |------|------|
-| Загальна архітектура Django | [django_architecture.md](django_architecture.md) |
-| ORM, QuerySet, N+1, транзакції | [Django_ORM.md](Django_ORM.md) |
-| Views: FBV, CBV, Generic | [Django_Views.md](Django_Views.md) |
-| Архітектурні схеми (Mermaid) | [django_mermaid.md](django_mermaid.md) |
-| Структура проєкту | [DJANGO_PROJECT_STRUCTURE.md](DJANGO_PROJECT_STRUCTURE.md) |
+| Загальна архітектура Django | [django_architecture_full.md](../02_django_core/django_architecture_full.md) |
+| ORM, QuerySet, N+1, транзакції | [django_orm_full.md](../03_database_and_orm/django_orm_full.md) |
+| Views: FBV, CBV, Generic | [views_full.md](../02_django_core/views_full.md) |
+| Архітектурні схеми (Mermaid) | [django_mermaid_full.md](../02_django_core/django_mermaid_full.md) |
+| Структура проєкту | [project_structure_full.md](../02_django_core/project_structure_full.md) |

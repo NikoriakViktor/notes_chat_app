@@ -4,7 +4,7 @@ An interactive diagram of the main models in the Notes Chat App project: relatio
 fields, foreign keys, and many-to-many relations.
 
 <iframe
-  src="../../../interactive/django_orm_architecture_board.html"
+  src="/notes_chat_app/interactive/django_orm_architecture_board.html"
   width="100%"
   height="900px"
   style="border:none; border-radius:4px;"

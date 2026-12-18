@@ -2075,9 +2075,9 @@ notes_chat_app/
 
 ## Next
 
-Next step: [06 — Testing](06_testing.md) — TestCase, the AAA pattern, service/view tests, Selenium E2E.
+Next step: [06 — Testing](06_testing_tutorial.md) — TestCase, the AAA pattern, service/view tests, Selenium E2E.
 
 Documentation modules:
 - [README_6.md](README_6.md) — Auth & Security: a detailed tutorial with full code (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker+nginx+ngrok+Redis for notes_chat_app
-- [docs/07_auth_and_security/](../07_auth_and_security/) — theoretical materials: OWASP, Zero Trust, SIEM
+- [docs/07_auth_and_security/](../07_auth_and_security/README.md) — theoretical materials: OWASP, Zero Trust, SIEM

@@ -434,5 +434,5 @@ def <model>s_get_for_<condition>(*, <param>) -> QuerySet:
 |------|------|
 | Services (business logic, mutations, transactions) | [DJANGO_SERVICES.md](django_services_full.md) |
 | Services + Selectors + Serializers (the full picture) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
-| ORM: QuerySet API, N+1, `select_related` | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_deep_full.md) |
-| Views: how to call a Selector from a View | [notes_chat_app/README.md](../../README.md) — Step 8 |
+| ORM: QuerySet API, N+1, `select_related` | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
+| Views: how to call a Selector from a View | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Step 8 |

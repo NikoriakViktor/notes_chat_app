@@ -13,7 +13,7 @@ Models — це Python-опис домену. ORM перетворює Python-в
 |----------|-----------|
 | [Реляційні БД](relational_db_foundations_full.md) | таблиці, ключі, JOIN, ACID, SQL основи |
 | [Django Models](django_orm_full.md) | `models.Model`, поля, зв'язки, `Meta`, `__str__`, constraints |
-| [ORM поглиблено](django_orm_deep_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
+| [ORM поглиблено](django_orm_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
 | [Міграції](django_migrations_full.md) | `makemigrations`, `migrate`, squash, data migrations |
 | [PostgreSQL](postgresql_advanced_full.md) | типи даних, `jsonb`, повнотекстовий пошук, `EXPLAIN ANALYZE` |
 | [Індекси](indexing_deep_full.md) | B-tree, частковий індекс, composite index, `db_index=True` |

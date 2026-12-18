@@ -63,7 +63,7 @@ LEVEL 9: A real Django project
 | File | Levels | What it gives you |
 |------|-------|--------|
 | [RELATIONAL_DB_FOUNDATIONS.md](../../03_database_and_orm/relational_db_foundations_full.md) | 1–3 | The foundation of relational databases: tables, keys, normalization, SQL, Query Execution Flow, Predicate Pushdown, JOIN algorithms, **SQL Injection + Trust Boundary Architecture** |
-| [DJANGO_ORM_DEEP.md](../../03_database_and_orm/django_orm_deep_full.md) | 4–7 | Django ORM: QuerySets, Lazy Evaluation, Migrations, Field System, N+1, select_related, prefetch_related, F(), atomic() |
+| [DJANGO_ORM_DEEP.md](../../03_database_and_orm/django_orm_full.md) | 4–7 | Django ORM: QuerySets, Lazy Evaluation, Migrations, Field System, N+1, select_related, prefetch_related, F(), atomic() |
 | [DJANGO_FORMS.md](../../04_forms_and_validation/django_forms_full.md) | 8 | Forms: Trust Boundary, Validation Pipeline, ModelForm, Widget/Bootstrap CSS injection, CSRF, the PRG pattern, Crispy Forms |
 | [DJANGO_SERVICES_SELECTORS.md](../../06_application_architecture/services_selectors_full.md) | 9 | **The full business-layer architecture:** View→InputSerializer→Service→Selector→ORM→OutputSerializer. Data flow, anti-patterns, a responsibility table. Serializers as the transport layer. |
 | [DJANGO_SELECTORS.md](../../06_application_architecture/django_selectors_full.md) | 9 | **Selector — the read layer:** CQRS-light (Reads vs Writes), centralizing N+1 fixes, QuerySet vs evaluated list, selector + django-filter without leaking the ORM, naming convention, template |
@@ -79,8 +79,8 @@ LEVEL 9: A real Django project
 
 | Project | Folder | What's inside |
 |--------|-------|--------------|
-| [Notes Platform — FBV](../../../README.md) | `notes_chat_app/` | A notes platform: 9 models (UserProfile, Notebook, Tag, Note, Reminder, TodoList, TodoItem, ShoppingList, ShopItem). Services/Selectors architecture. All relationship types. QuerySet API. SQLite→PostgreSQL migration. |
-| [Notes Platform — CBV](../../../README.md) | `notes_chat_app/` | The same platform, but `views.py` and `urls.py` are rewritten as Class-Based Views: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginRequiredMixin`, `UserQuerySetMixin`. |
+| [Notes Platform — FBV](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | `notes_chat_app/` | A notes platform: 9 models (UserProfile, Notebook, Tag, Note, Reminder, TodoList, TodoItem, ShoppingList, ShopItem). Services/Selectors architecture. All relationship types. QuerySet API. SQLite→PostgreSQL migration. |
+| [Notes Platform — CBV](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | `notes_chat_app/` | The same platform, but `views.py` and `urls.py` are rewritten as Class-Based Views: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginRequiredMixin`, `UserQuerySetMixin`. |
 
 ### Recommended project order
 
@@ -107,8 +107,8 @@ notes_chat_app/ ← then: the same models/services, but views → CBV
 
 | File | What changed |
 |------|--------------|
-| [`notes_app/views.py`](../../../notes_app/views.py) | ★ Rewritten as CBV: `LoginRequiredMixin`, `UserQuerySetMixin`, `ListView`/`DetailView`/`CreateView`/`UpdateView`/`DeleteView` |
-| [`notes_app/urls.py`](../../../notes_app/urls.py) | ★ `.as_view()` in every `path()` instead of functions |
+| [`notes_app/views.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/views.py) | ★ Rewritten as CBV: `LoginRequiredMixin`, `UserQuerySetMixin`, `ListView`/`DetailView`/`CreateView`/`UpdateView`/`DeleteView` |
+| [`notes_app/urls.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/urls.py) | ★ `.as_view()` in every `path()` instead of functions |
 | [`notes_app/views_fbv_backup.py`](../legacy_source/legacy_missing_reference.md) | The FBV original for comparison (with CBV equivalents in every function) |
 | [`notes_app/forms_views_laboratory.ipynb`](../legacy_source/forms_views_laboratory_reference.md) | 🔬 **Interactive lab** — 45 cells: Trust Boundary, Validation Pipeline, user= queryset, instance= edit, Widget HTML, RequestFactory, django.test.Client, reverse(), CSRF |
 | All other files | Unchanged — the same models, forms, selectors, services, templates |
