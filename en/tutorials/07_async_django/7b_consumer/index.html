@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3082,10 +3082,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#access-revoked-during-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access revoked during a connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone" class="md-nav__link">
     <span class="md-ellipsis">
       
         The full flow: from pressing Enter to the message appearing for everyone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4559,10 +4581,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#access-revoked-during-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access revoked during a connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone" class="md-nav__link">
     <span class="md-ellipsis">
       
         The full flow: from pressing Enter to the message appearing for everyone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4684,17 +4728,21 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  │                                                   │
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  │ 2. receive() ← the browser sent a message        │
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  │    ├── validates content                          │
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  │    ├── save_message() → PostgreSQL               │
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  │    └── group_send() → broadcast to everyone      │
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  │                 │                                 │
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  │ 3. chat_message() ← the channel layer delivered  │
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  │    └── send() → sends to the browser             │
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>  │                                                   │
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>  │    (2 and 3 repeat N times)                      │
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  │                                                   │
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  │ 4. disconnect()                                   │
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  │    └── group_discard() → unsubscribes            │
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>  └─────────────────────────────────────────────────┘
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  │    ├── check_membership() again → no: close(4003)│
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  │    ├── save_message() → PostgreSQL               │
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  │    └── group_send() → broadcast to everyone      │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  │                 │                                 │
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  │ 3. chat_message() ← the channel layer delivered  │
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>  │    └── send() → sends to the browser             │
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>  │                                                   │
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  │    (2 and 3 repeat N times)                      │
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  │                                                   │
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  │ 3a. member_removed() / group_deleted()           │
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>  │    └── access revoked → close(4003 / 4004)       │
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>  │                                                   │
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>  │ 4. disconnect()                                   │
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>  │    └── group_discard() → unsubscribes            │
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>  └─────────────────────────────────────────────────┘
 </code></pre></div>
 <h3 id="the-difference-between-receive-and-chat_message">The difference between receive() and chat_message()<a class="headerlink" href="#the-difference-between-receive-and-chat_message" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>receive()      — the browser of THIS connection sent a message
@@ -4793,63 +4841,81 @@
 <a id="__codelineno-2-83" name="__codelineno-2-83" href="#__codelineno-2-83"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">content</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2000</span><span class="p">:</span>
 <a id="__codelineno-2-84" name="__codelineno-2-84" href="#__codelineno-2-84"></a>            <span class="k">return</span>
 <a id="__codelineno-2-85" name="__codelineno-2-85" href="#__codelineno-2-85"></a>
-<a id="__codelineno-2-86" name="__codelineno-2-86" href="#__codelineno-2-86"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_message</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">group_pk</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
-<a id="__codelineno-2-87" name="__codelineno-2-87" href="#__codelineno-2-87"></a>
-<a id="__codelineno-2-88" name="__codelineno-2-88" href="#__codelineno-2-88"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">channel_layer</span><span class="o">.</span><span class="n">group_send</span><span class="p">(</span>
-<a id="__codelineno-2-89" name="__codelineno-2-89" href="#__codelineno-2-89"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">room_group_name</span><span class="p">,</span>
-<a id="__codelineno-2-90" name="__codelineno-2-90" href="#__codelineno-2-90"></a>            <span class="p">{</span>
-<a id="__codelineno-2-91" name="__codelineno-2-91" href="#__codelineno-2-91"></a>                <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'chat_message'</span><span class="p">,</span>
-<a id="__codelineno-2-92" name="__codelineno-2-92" href="#__codelineno-2-92"></a>                <span class="s1">'message_id'</span><span class="p">:</span> <span class="n">msg</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
-<a id="__codelineno-2-93" name="__codelineno-2-93" href="#__codelineno-2-93"></a>                <span class="s1">'author'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">,</span>
-<a id="__codelineno-2-94" name="__codelineno-2-94" href="#__codelineno-2-94"></a>                <span class="s1">'content'</span><span class="p">:</span> <span class="n">content</span><span class="p">,</span>
-<a id="__codelineno-2-95" name="__codelineno-2-95" href="#__codelineno-2-95"></a>                <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">msg</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
-<a id="__codelineno-2-96" name="__codelineno-2-96" href="#__codelineno-2-96"></a>            <span class="p">}</span>
-<a id="__codelineno-2-97" name="__codelineno-2-97" href="#__codelineno-2-97"></a>        <span class="p">)</span>
-<a id="__codelineno-2-98" name="__codelineno-2-98" href="#__codelineno-2-98"></a>
-<a id="__codelineno-2-99" name="__codelineno-2-99" href="#__codelineno-2-99"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">chat_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
-<a id="__codelineno-2-100" name="__codelineno-2-100" href="#__codelineno-2-100"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">text_data</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
-<a id="__codelineno-2-101" name="__codelineno-2-101" href="#__codelineno-2-101"></a>            <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'message'</span><span class="p">,</span>
-<a id="__codelineno-2-102" name="__codelineno-2-102" href="#__codelineno-2-102"></a>            <span class="s1">'message_id'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'message_id'</span><span class="p">],</span>
-<a id="__codelineno-2-103" name="__codelineno-2-103" href="#__codelineno-2-103"></a>            <span class="s1">'author'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'author'</span><span class="p">],</span>
-<a id="__codelineno-2-104" name="__codelineno-2-104" href="#__codelineno-2-104"></a>            <span class="s1">'content'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'content'</span><span class="p">],</span>
-<a id="__codelineno-2-105" name="__codelineno-2-105" href="#__codelineno-2-105"></a>            <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'timestamp'</span><span class="p">],</span>
-<a id="__codelineno-2-106" name="__codelineno-2-106" href="#__codelineno-2-106"></a>        <span class="p">}))</span>
-<a id="__codelineno-2-107" name="__codelineno-2-107" href="#__codelineno-2-107"></a>
-<a id="__codelineno-2-108" name="__codelineno-2-108" href="#__codelineno-2-108"></a>    <span class="c1"># ─── ORM helpers ─────────────────────────────────────────────────</span>
-<a id="__codelineno-2-109" name="__codelineno-2-109" href="#__codelineno-2-109"></a>
-<a id="__codelineno-2-110" name="__codelineno-2-110" href="#__codelineno-2-110"></a>    <span class="nd">@database_sync_to_async</span>
-<a id="__codelineno-2-111" name="__codelineno-2-111" href="#__codelineno-2-111"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check_membership</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
-<a id="__codelineno-2-112" name="__codelineno-2-112" href="#__codelineno-2-112"></a>        <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-113" name="__codelineno-2-113" href="#__codelineno-2-113"></a>            <span class="n">group</span> <span class="o">=</span> <span class="n">Group</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span>
-<a id="__codelineno-2-114" name="__codelineno-2-114" href="#__codelineno-2-114"></a>            <span class="k">return</span> <span class="n">group</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
-<a id="__codelineno-2-115" name="__codelineno-2-115" href="#__codelineno-2-115"></a>        <span class="k">except</span> <span class="n">Group</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
-<a id="__codelineno-2-116" name="__codelineno-2-116" href="#__codelineno-2-116"></a>            <span class="k">return</span> <span class="kc">False</span>
-<a id="__codelineno-2-117" name="__codelineno-2-117" href="#__codelineno-2-117"></a>
-<a id="__codelineno-2-118" name="__codelineno-2-118" href="#__codelineno-2-118"></a>    <span class="nd">@database_sync_to_async</span>
-<a id="__codelineno-2-119" name="__codelineno-2-119" href="#__codelineno-2-119"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">):</span>
-<a id="__codelineno-2-120" name="__codelineno-2-120" href="#__codelineno-2-120"></a>        <span class="n">qs</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-2-121" name="__codelineno-2-121" href="#__codelineno-2-121"></a>            <span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span>
-<a id="__codelineno-2-122" name="__codelineno-2-122" href="#__codelineno-2-122"></a>            <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">group_id</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span>
-<a id="__codelineno-2-123" name="__codelineno-2-123" href="#__codelineno-2-123"></a>            <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'author'</span><span class="p">)</span>
-<a id="__codelineno-2-124" name="__codelineno-2-124" href="#__codelineno-2-124"></a>            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-timestamp'</span><span class="p">)[:</span><span class="mi">50</span><span class="p">]</span>
-<a id="__codelineno-2-125" name="__codelineno-2-125" href="#__codelineno-2-125"></a>        <span class="p">)</span>
-<a id="__codelineno-2-126" name="__codelineno-2-126" href="#__codelineno-2-126"></a>        <span class="n">messages</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">qs</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="s1">'author__username'</span><span class="p">,</span> <span class="s1">'content'</span><span class="p">,</span> <span class="s1">'timestamp'</span><span class="p">))</span>
-<a id="__codelineno-2-127" name="__codelineno-2-127" href="#__codelineno-2-127"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
-<a id="__codelineno-2-128" name="__codelineno-2-128" href="#__codelineno-2-128"></a>        <span class="k">return</span> <span class="n">messages</span>
-<a id="__codelineno-2-129" name="__codelineno-2-129" href="#__codelineno-2-129"></a>
-<a id="__codelineno-2-130" name="__codelineno-2-130" href="#__codelineno-2-130"></a>    <span class="nd">@database_sync_to_async</span>
-<a id="__codelineno-2-131" name="__codelineno-2-131" href="#__codelineno-2-131"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
-<a id="__codelineno-2-132" name="__codelineno-2-132" href="#__codelineno-2-132"></a>        <span class="k">return</span> <span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-<a id="__codelineno-2-133" name="__codelineno-2-133" href="#__codelineno-2-133"></a>            <span class="n">group_id</span><span class="o">=</span><span class="n">group_pk</span><span class="p">,</span>
-<a id="__codelineno-2-134" name="__codelineno-2-134" href="#__codelineno-2-134"></a>            <span class="n">author</span><span class="o">=</span><span class="n">user</span><span class="p">,</span>
-<a id="__codelineno-2-135" name="__codelineno-2-135" href="#__codelineno-2-135"></a>            <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">,</span>
-<a id="__codelineno-2-136" name="__codelineno-2-136" href="#__codelineno-2-136"></a>        <span class="p">)</span>
+<a id="__codelineno-2-86" name="__codelineno-2-86" href="#__codelineno-2-86"></a>        <span class="c1"># Re-check the membership: connect() checks access only once,</span>
+<a id="__codelineno-2-87" name="__codelineno-2-87" href="#__codelineno-2-87"></a>        <span class="c1"># but the connection can live for hours. If the user has already been removed</span>
+<a id="__codelineno-2-88" name="__codelineno-2-88" href="#__codelineno-2-88"></a>        <span class="c1"># from the group (or the group was deleted), do not save the message and close the socket.</span>
+<a id="__codelineno-2-89" name="__codelineno-2-89" href="#__codelineno-2-89"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_membership</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">group_pk</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-2-90" name="__codelineno-2-90" href="#__codelineno-2-90"></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="mi">4003</span><span class="p">)</span>
+<a id="__codelineno-2-91" name="__codelineno-2-91" href="#__codelineno-2-91"></a>            <span class="k">return</span>
+<a id="__codelineno-2-92" name="__codelineno-2-92" href="#__codelineno-2-92"></a>
+<a id="__codelineno-2-93" name="__codelineno-2-93" href="#__codelineno-2-93"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_message</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">group_pk</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
+<a id="__codelineno-2-94" name="__codelineno-2-94" href="#__codelineno-2-94"></a>
+<a id="__codelineno-2-95" name="__codelineno-2-95" href="#__codelineno-2-95"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">channel_layer</span><span class="o">.</span><span class="n">group_send</span><span class="p">(</span>
+<a id="__codelineno-2-96" name="__codelineno-2-96" href="#__codelineno-2-96"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">room_group_name</span><span class="p">,</span>
+<a id="__codelineno-2-97" name="__codelineno-2-97" href="#__codelineno-2-97"></a>            <span class="p">{</span>
+<a id="__codelineno-2-98" name="__codelineno-2-98" href="#__codelineno-2-98"></a>                <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'chat_message'</span><span class="p">,</span>
+<a id="__codelineno-2-99" name="__codelineno-2-99" href="#__codelineno-2-99"></a>                <span class="s1">'message_id'</span><span class="p">:</span> <span class="n">msg</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-2-100" name="__codelineno-2-100" href="#__codelineno-2-100"></a>                <span class="s1">'author'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">,</span>
+<a id="__codelineno-2-101" name="__codelineno-2-101" href="#__codelineno-2-101"></a>                <span class="s1">'content'</span><span class="p">:</span> <span class="n">content</span><span class="p">,</span>
+<a id="__codelineno-2-102" name="__codelineno-2-102" href="#__codelineno-2-102"></a>                <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">msg</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
+<a id="__codelineno-2-103" name="__codelineno-2-103" href="#__codelineno-2-103"></a>            <span class="p">}</span>
+<a id="__codelineno-2-104" name="__codelineno-2-104" href="#__codelineno-2-104"></a>        <span class="p">)</span>
+<a id="__codelineno-2-105" name="__codelineno-2-105" href="#__codelineno-2-105"></a>
+<a id="__codelineno-2-106" name="__codelineno-2-106" href="#__codelineno-2-106"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">chat_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-107" name="__codelineno-2-107" href="#__codelineno-2-107"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">text_data</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+<a id="__codelineno-2-108" name="__codelineno-2-108" href="#__codelineno-2-108"></a>            <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'message'</span><span class="p">,</span>
+<a id="__codelineno-2-109" name="__codelineno-2-109" href="#__codelineno-2-109"></a>            <span class="s1">'message_id'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'message_id'</span><span class="p">],</span>
+<a id="__codelineno-2-110" name="__codelineno-2-110" href="#__codelineno-2-110"></a>            <span class="s1">'author'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'author'</span><span class="p">],</span>
+<a id="__codelineno-2-111" name="__codelineno-2-111" href="#__codelineno-2-111"></a>            <span class="s1">'content'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'content'</span><span class="p">],</span>
+<a id="__codelineno-2-112" name="__codelineno-2-112" href="#__codelineno-2-112"></a>            <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="s1">'timestamp'</span><span class="p">],</span>
+<a id="__codelineno-2-113" name="__codelineno-2-113" href="#__codelineno-2-113"></a>        <span class="p">}))</span>
+<a id="__codelineno-2-114" name="__codelineno-2-114" href="#__codelineno-2-114"></a>
+<a id="__codelineno-2-115" name="__codelineno-2-115" href="#__codelineno-2-115"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">member_removed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-116" name="__codelineno-2-116" href="#__codelineno-2-116"></a>        <span class="c1"># Event from services.remove_user_from_group() (type='member.removed').</span>
+<a id="__codelineno-2-117" name="__codelineno-2-117" href="#__codelineno-2-117"></a>        <span class="c1"># Every consumer of the group receives it; only the removed user is closed.</span>
+<a id="__codelineno-2-118" name="__codelineno-2-118" href="#__codelineno-2-118"></a>        <span class="k">if</span> <span class="n">event</span><span class="p">[</span><span class="s1">'user_id'</span><span class="p">]</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span>
+<a id="__codelineno-2-119" name="__codelineno-2-119" href="#__codelineno-2-119"></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="mi">4003</span><span class="p">)</span>
+<a id="__codelineno-2-120" name="__codelineno-2-120" href="#__codelineno-2-120"></a>
+<a id="__codelineno-2-121" name="__codelineno-2-121" href="#__codelineno-2-121"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">group_deleted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-2-122" name="__codelineno-2-122" href="#__codelineno-2-122"></a>        <span class="c1"># Event from services.delete_group() (type='group.deleted'): close every connection of the group.</span>
+<a id="__codelineno-2-123" name="__codelineno-2-123" href="#__codelineno-2-123"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="mi">4004</span><span class="p">)</span>
+<a id="__codelineno-2-124" name="__codelineno-2-124" href="#__codelineno-2-124"></a>
+<a id="__codelineno-2-125" name="__codelineno-2-125" href="#__codelineno-2-125"></a>    <span class="c1"># ─── ORM helpers ─────────────────────────────────────────────────</span>
+<a id="__codelineno-2-126" name="__codelineno-2-126" href="#__codelineno-2-126"></a>
+<a id="__codelineno-2-127" name="__codelineno-2-127" href="#__codelineno-2-127"></a>    <span class="nd">@database_sync_to_async</span>
+<a id="__codelineno-2-128" name="__codelineno-2-128" href="#__codelineno-2-128"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">check_membership</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-2-129" name="__codelineno-2-129" href="#__codelineno-2-129"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-130" name="__codelineno-2-130" href="#__codelineno-2-130"></a>            <span class="n">group</span> <span class="o">=</span> <span class="n">Group</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span>
+<a id="__codelineno-2-131" name="__codelineno-2-131" href="#__codelineno-2-131"></a>            <span class="k">return</span> <span class="n">group</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+<a id="__codelineno-2-132" name="__codelineno-2-132" href="#__codelineno-2-132"></a>        <span class="k">except</span> <span class="n">Group</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
+<a id="__codelineno-2-133" name="__codelineno-2-133" href="#__codelineno-2-133"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-2-134" name="__codelineno-2-134" href="#__codelineno-2-134"></a>
+<a id="__codelineno-2-135" name="__codelineno-2-135" href="#__codelineno-2-135"></a>    <span class="nd">@database_sync_to_async</span>
+<a id="__codelineno-2-136" name="__codelineno-2-136" href="#__codelineno-2-136"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">):</span>
+<a id="__codelineno-2-137" name="__codelineno-2-137" href="#__codelineno-2-137"></a>        <span class="n">qs</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-2-138" name="__codelineno-2-138" href="#__codelineno-2-138"></a>            <span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span>
+<a id="__codelineno-2-139" name="__codelineno-2-139" href="#__codelineno-2-139"></a>            <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">group_id</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span>
+<a id="__codelineno-2-140" name="__codelineno-2-140" href="#__codelineno-2-140"></a>            <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'author'</span><span class="p">)</span>
+<a id="__codelineno-2-141" name="__codelineno-2-141" href="#__codelineno-2-141"></a>            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-timestamp'</span><span class="p">)[:</span><span class="mi">50</span><span class="p">]</span>
+<a id="__codelineno-2-142" name="__codelineno-2-142" href="#__codelineno-2-142"></a>        <span class="p">)</span>
+<a id="__codelineno-2-143" name="__codelineno-2-143" href="#__codelineno-2-143"></a>        <span class="n">messages</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">qs</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="s1">'author__username'</span><span class="p">,</span> <span class="s1">'content'</span><span class="p">,</span> <span class="s1">'timestamp'</span><span class="p">))</span>
+<a id="__codelineno-2-144" name="__codelineno-2-144" href="#__codelineno-2-144"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<a id="__codelineno-2-145" name="__codelineno-2-145" href="#__codelineno-2-145"></a>        <span class="k">return</span> <span class="n">messages</span>
+<a id="__codelineno-2-146" name="__codelineno-2-146" href="#__codelineno-2-146"></a>
+<a id="__codelineno-2-147" name="__codelineno-2-147" href="#__codelineno-2-147"></a>    <span class="nd">@database_sync_to_async</span>
+<a id="__codelineno-2-148" name="__codelineno-2-148" href="#__codelineno-2-148"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group_pk</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+<a id="__codelineno-2-149" name="__codelineno-2-149" href="#__codelineno-2-149"></a>        <span class="k">return</span> <span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<a id="__codelineno-2-150" name="__codelineno-2-150" href="#__codelineno-2-150"></a>            <span class="n">group_id</span><span class="o">=</span><span class="n">group_pk</span><span class="p">,</span>
+<a id="__codelineno-2-151" name="__codelineno-2-151" href="#__codelineno-2-151"></a>            <span class="n">author</span><span class="o">=</span><span class="n">user</span><span class="p">,</span>
+<a id="__codelineno-2-152" name="__codelineno-2-152" href="#__codelineno-2-152"></a>            <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">,</span>
+<a id="__codelineno-2-153" name="__codelineno-2-153" href="#__codelineno-2-153"></a>        <span class="p">)</span>
 </code></pre></div>
 <p>Compared with an "ideal" consumer, the decisions here are deliberately simple:</p>
 <ul>
 <li>a refusal (<code>not is_authenticated</code>, not a group member) is a plain <code>await self.close()</code> without a custom code. Because <code>accept()</code> has not been called yet, the server rejects the handshake (HTTP 403), and the browser sees <code>onclose</code> with code <code>1006</code>;</li>
 <li>an empty or too long (&gt; 2000 characters) message is just ignored; no error is sent to the client. The client-side limit is <code>maxlength="2000"</code> on the <code>&lt;input&gt;</code>;</li>
-<li>every frame carries <code>message_id</code> (the <code>ChatMessage</code> record id), which the JS client stores in <code>data-message-id</code>.</li>
+<li>every frame carries <code>message_id</code> (the <code>ChatMessage</code> record id), which the JS client stores in <code>data-message-id</code>;</li>
+<li>when access is revoked <strong>after</strong> <code>accept()</code>, the consumer closes with a custom code: <code>4003</code> means the user is no longer a group member, <code>4004</code> means the group was deleted (see <a href="#access-revoked-during-a-connection">Access revoked during a connection</a>).</li>
 </ul>
 <p>The full docstrings with explanations are in the file <code>notes_app/consumers.py</code> itself.</p>
 <hr />
@@ -5065,9 +5131,28 @@ The pub/sub logic is the same for both.</p>
 <td><code>len(content) &gt; 2000</code></td>
 <td><em>(ignore)</em></td>
 </tr>
+<tr>
+<td>Membership <strong>at the time of the message</strong></td>
+<td><code>check_membership()</code> again in <code>receive()</code></td>
+<td><code>close(code=4003)</code>, the message is not saved</td>
+</tr>
+<tr>
+<td>Removal from the group</td>
+<td>the <code>member_removed()</code> handler</td>
+<td><code>close(code=4003)</code> only for the removed user</td>
+</tr>
+<tr>
+<td>Group deletion</td>
+<td>the <code>group_deleted()</code> handler</td>
+<td><code>close(code=4004)</code> for everyone</td>
+</tr>
 </tbody>
 </table>
-<p><code>close()</code> without an argument passes no custom code: the handshake is rejected, and the browser gets <code>onclose</code> with code <code>1006</code>. Custom codes (for example, <code>4001</code> for not authenticated, <code>4003</code> for no access) can be added as an improvement: <code>await self.close(code=4003)</code>. Then the client can tell a refused access from a network drop.</p>
+<p><code>close()</code> in <code>connect()</code> without an argument passes no custom code: the handshake is rejected, and the browser gets <code>onclose</code> with code <code>1006</code>. After <code>accept()</code> the project already uses custom codes: <code>4003</code> means no access, <code>4004</code> means the group no longer exists. With them the client can tell a refused access from a network drop.</p>
+<div class="admonition note">
+<p class="admonition-title">How the JS client reacts to <code>4003</code>/<code>4004</code></p>
+<p><code>notes_app/static/notes_app/js/group_chat.js</code> reconnects with exponential backoff on any code except <code>1000</code> and <code>1001</code>, so on <code>4003</code>/<code>4004</code> as well. The new connection is then rejected by <code>connect()</code>, because there is no membership. Checking <code>event.code === 4003 || event.code === 4004</code> and showing "chat access closed" without reconnecting is a good exercise.</p>
+</div>
 <h3 id="disconnect-cleanup">disconnect() cleanup<a class="headerlink" href="#disconnect-cleanup" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">close_code</span><span class="p">):</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="c1"># The hasattr check is MANDATORY:</span>
@@ -5080,6 +5165,59 @@ The pub/sub logic is the same for both.</p>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="p">)</span>
 </code></pre></div>
 <hr />
+<h2 id="access-revoked-during-a-connection">Access revoked during a connection<a class="headerlink" href="#access-revoked-during-a-connection" title="Permanent link">&para;</a></h2>
+<p>An HTTP view checks permissions on every request, but a WebSocket connection lives for hours. So <code>connect()</code> is only the first of three checks:</p>
+<ol>
+<li><strong><code>receive()</code></strong> calls <code>check_membership()</code> again before every save; no membership → <code>close(code=4003)</code>, no <code>ChatMessage</code> is created. This holds even when the event from item 2 did not arrive (for example, Redis is unavailable).</li>
+<li><strong>An event from the service</strong> closes the socket right away, so a removed user who writes nothing does not keep <em>reading</em> the chat. After the commit, <code>services.remove_user_from_group()</code> and <code>services.delete_group()</code> send the <code>member.removed</code> and <code>group.deleted</code> events to the <code>chat_group_&lt;pk&gt;</code> channel group; Channels calls the <code>member_removed()</code> method (closes only the removed user's connection, <code>4003</code>) and <code>group_deleted()</code> (closes all of them, <code>4004</code>).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># notes_app/services.py</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_notify_group_chat</span><span class="p">(</span><span class="n">group_pk</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">asgiref.sync</span><span class="w"> </span><span class="kn">import</span> <span class="n">async_to_sync</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">channels.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_channel_layer</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">channel_layer</span> <span class="o">=</span> <span class="n">get_channel_layer</span><span class="p">()</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="k">if</span> <span class="n">channel_layer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="k">return</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="n">async_to_sync</span><span class="p">(</span><span class="n">channel_layer</span><span class="o">.</span><span class="n">group_send</span><span class="p">)(</span><span class="sa">f</span><span class="s1">'chat_group_</span><span class="si">{</span><span class="n">group_pk</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Не вдалося надіслати подію </span><span class="si">%s</span><span class="s1"> у чат групи </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'type'</span><span class="p">),</span> <span class="n">group_pk</span><span class="p">)</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">remove_user_from_group</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>        <span class="n">group</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>        <span class="c1"># ... ownership transfer (GroupOwnership) if the owner left ...</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>        <span class="n">group_pk</span><span class="p">,</span> <span class="n">user_pk</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="o">.</span><span class="n">pk</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>        <span class="n">transaction</span><span class="o">.</span><span class="n">on_commit</span><span class="p">(</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>            <span class="k">lambda</span><span class="p">:</span> <span class="n">_notify_group_chat</span><span class="p">(</span><span class="n">group_pk</span><span class="p">,</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span> <span class="s1">'member.removed'</span><span class="p">,</span> <span class="s1">'user_id'</span><span class="p">:</span> <span class="n">user_pk</span><span class="p">})</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>        <span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>transaction.on_commit()</code>: the event is sent only after the commit, so the consumer sees the saved state, and nothing is closed on a rollback;</li>
+<li><code>group_pk</code>, <code>user_pk</code> are saved before <code>on_commit</code>: after <code>group.delete()</code>, <code>group.pk</code> is already <code>None</code>;</li>
+<li><code>async_to_sync</code>: the services are synchronous, while <code>group_send</code> is a coroutine;</li>
+<li><code>try/except</code>: a Redis error does not break the HTTP request, and the check in <code>receive()</code> still prevents writing.</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as services.remove_user_from_group
+    participant DB as PostgreSQL
+    participant L as Channel layer
+    participant CM as Mark's consumer
+    participant CO as Olya's consumer
+    S-&gt;&gt;DB: user_set.remove(Mark)
+    DB--&gt;&gt;S: COMMIT
+    S-&gt;&gt;L: on_commit → group_send("chat_group_7",&lt;br&gt;member.removed, user_id=Mark)
+    par to all subscribers
+        L-&gt;&gt;CM: member_removed(event)
+        L-&gt;&gt;CO: member_removed(event)
+    end
+    CM--&gt;&gt;CM: user_id matches → close(4003)
+    CO--&gt;&gt;CO: different user_id → nothing</code></pre>
+<p><code>check_membership()</code> is wrapped in <code>@database_sync_to_async</code> and returns a <code>bool</code>, not a QuerySet. Both lines are checked by <code>GroupChatAccessRevokedTest</code> (<code>TransactionTestCase</code>, because <code>on_commit()</code> does not fire in a <code>TestCase</code>).</p>
+<p><strong>Documentation:</strong> <a href="https://channels.readthedocs.io/en/stable/topics/consumers.html">Channels: Consumers</a> · <a href="https://channels.readthedocs.io/en/stable/topics/channel_layers.html">Channels: Channel Layers</a> · <a href="https://channels.readthedocs.io/en/stable/topics/testing.html">Channels: Testing</a> · <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit">Django: <code>transaction.on_commit()</code></a></p>
+<hr />
 <h2 id="the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone">The full flow: from pressing Enter to the message appearing for everyone<a class="headerlink" href="#the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
     participant Viktor_JS as Viktor's browser (JS)
@@ -5090,6 +5228,8 @@ The pub/sub logic is the same for both.</p>
     participant DB as PostgreSQL
 
     Viktor_JS-&gt;&gt;Viktor_WS: ws.send({content: "Hi!"})
+    Viktor_WS-&gt;&gt;DB: check_membership(): still allowed?
+    DB--&gt;&gt;Viktor_WS: True
     Viktor_WS-&gt;&gt;DB: save_message() via database_sync_to_async
     DB--&gt;&gt;Viktor_WS: ChatMessage(id=42, timestamp=...)
     Viktor_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
@@ -5101,6 +5241,39 @@ The pub/sub logic is the same for both.</p>
     Olya_WS-&gt;&gt;Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
     Note over Viktor_JS,Olya_JS: "Hi!" appears simultaneously in both browsers</code></pre>
 <p>This whole path happens <strong>without a single HTTP request</strong>. Only WebSocket frames.</p>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permissions checked only in <code>connect()</code></td>
+<td>A removed member keeps reading and writing the chat</td>
+<td><code>check_membership()</code> in <code>receive()</code> + the <code>member_removed()</code> / <code>group_deleted()</code> handlers</td>
+</tr>
+<tr>
+<td><code>group_send</code> directly in the service, before the commit</td>
+<td>The consumer closes on a state that can still roll back</td>
+<td><code>transaction.on_commit(lambda: _notify_group_chat(...))</code></td>
+</tr>
+<tr>
+<td>ORM directly in <code>async def receive()</code></td>
+<td><code>SynchronousOnlyOperation</code></td>
+<td><code>@database_sync_to_async</code>, return a <code>bool</code> / <code>list</code></td>
+</tr>
+<tr>
+<td><code>TestCase</code> for tests with <code>on_commit()</code></td>
+<td>The event is not sent, the test fails for the wrong reason</td>
+<td><code>TransactionTestCase</code></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next chapter: <strong><a href="../7b_websocket_client/">7B. WebSocket JS client</a></strong> — the vanilla JS WebSocket API, the full client, XSS protection, escapeHtml.</p>

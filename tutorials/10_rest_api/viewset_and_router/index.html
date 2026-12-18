@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3768,6 +3768,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pin-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pin: читати може учасник групи, змінювати — лише власник
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3809,6 +3820,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4270,6 +4292,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pin-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pin: читати може учасник групи, змінювати — лише власник
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4311,6 +4344,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4405,7 +4449,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># notes_app/api.py</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">permissions</span><span class="p">,</span> <span class="n">serializers</span><span class="p">,</span> <span class="n">viewsets</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">action</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span><span class="p">,</span> <span class="n">PermissionDenied</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">selectors</span><span class="p">,</span> <span class="n">services</span>
@@ -4436,8 +4480,13 @@
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"post"</span><span class="p">])</span>
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">))</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="c1"># Читати групову нотатку може кожен учасник групи, а змінювати — лише власник</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="c1"># (так само, як у views.note_edit). Без цієї перевірки API обходило б правило HTML-частини.</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user_id</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">"Змінювати нотатку може лише її власник."</span><span class="p">)</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div>
 <p>Кожен метод — три рядки за однією схемою: <strong>прочитати або перевірити → викликати selector чи service → серіалізувати</strong>.</p>
 <table>
@@ -4467,7 +4516,7 @@
 <tr>
 <td><code>pin</code></td>
 <td><code>POST /api/notes/&lt;id&gt;/pin/</code></td>
-<td><code>selectors.get_note_detail</code> → <code>services.toggle_pin_note(note)</code></td>
+<td><code>selectors.get_note_detail</code> → перевірка власника (<code>PermissionDenied</code>, 403) → <code>services.toggle_pin_note(note)</code></td>
 </tr>
 </tbody>
 </table>
@@ -4475,6 +4524,14 @@
 <p><code>ModelViewSet</code> з <code>queryset = Note.objects.all()</code> дає повний CRUD одним рядком, і саме тому він небезпечний тут: він працює з <strong>усіма</strong> нотатками і зберігає їх через серіалізатор, в обхід services. Довелося б переписувати <code>get_queryset</code>, <code>perform_create</code> і права. <code>viewsets.ViewSet</code> нічого не робить сам — ми явно пишемо кожну дію і явно кличемо selectors і services.</p>
 <h3 id="чому-чужа-нотатка--404-а-не-403">Чому чужа нотатка — <code>404</code>, а не <code>403</code><a class="headerlink" href="#чому-чужа-нотатка--404-а-не-403" title="Permanent link">&para;</a></h3>
 <p><code>get_note_detail</code> шукає нотатку лише серед <code>Q(user=user) | Q(group__in=user_groups)</code>. Для Боба особиста нотатка Аліси <strong>не існує</strong> → <code>Note.DoesNotExist</code> → <code>NotFound</code>. Відповідь <code>403</code> сказала б «така нотатка є, але не твоя» — і дозволила б перебором id дізнатися, які нотатки існують.</p>
+<h3 id="pin-owner"><code>pin</code>: читати може учасник групи, змінювати — лише власник<a class="headerlink" href="#pin-owner" title="Permanent link">&para;</a></h3>
+<p><code>_get_note()</code> повертає нотатку, яку користувач має право <strong>бачити</strong>: власну або групову. Для <code>retrieve</code> цього досить. А <code>pin</code> <strong>змінює</strong> нотатку, тому в ньому друге правило — те саме, що в HTML-частині (<code>views.note_edit</code>): <code>note.user_id != request.user.id</code> → <code>PermissionDenied</code>.</p>
+<p>Групову нотатку Боб <strong>бачить</strong> (<code>GET /api/notes/2/</code> → <code>200</code>), тож приховувати її існування нема сенсу: DRF перетворює <code>PermissionDenied</code> на <code>403</code> з полем <code>detail</code>. Перевіряє тест <code>test_group_member_cannot_pin_others_note</code> (див. <a href="../testing/">Тести API</a>).</p>
+<p><strong>Документація:</strong></p>
+<ul>
+<li><a href="https://www.django-rest-framework.org/api-guide/permissions/">DRF: Permissions</a> — <code>has_permission</code> / <code>has_object_permission</code>: таку перевірку можна винести в permission-клас</li>
+<li><a href="https://www.django-rest-framework.org/api-guide/exceptions/#permissiondenied">DRF: <code>PermissionDenied</code></a></li>
+</ul>
 <hr />
 <h2 id="router">Роутер: адреси з одного класу<a class="headerlink" href="#router" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># notes_project/urls.py</span>
@@ -4504,21 +4561,44 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>bob   GET  /api/notes/1/          404 {"detail": "Нотатку не знайдено."}
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>bob   POST /api/notes/            201 {"id": 3, "title": "Нотатка Боба", "content": "", "priority": 4, "priority_label": "🔴 Терміново", "is_pinned": false, "notebook": null}
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>bob   POST /api/notes/            400 {"title": ["Це поле обов'язкове."], "priority": ["\"9\" не є коректним вибором."]}
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>bob   POST /api/notes/2/pin/      200 {"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}]
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>bob   POST /api/notes/2/pin/      403 {"detail": "Змінювати нотатку може лише її власник."}
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": false, "notebook": null}]
 </code></pre></div>
 <p>Що тут видно:</p>
 <ul>
 <li><strong>Анонім — <code>403</code>, не <code>401</code>.</strong> <code>SessionAuthentication</code> не задає заголовок <code>WWW-Authenticate</code>, тож DRF відповідає <code>403</code>. З JWT буде <code>401</code> (див. <a href="../jwt_and_cache/">Що далі: JWT і кеш</a>).</li>
 <li><strong>Боб бачить лише нотатку групи.</strong> Особиста нотатка Аліси не в списку, а за прямим id — <code>404</code>.</li>
 <li><strong>Власник нової нотатки — Боб</strong>, хоча в тілі запиту про власника нічого немає.</li>
-<li><strong>Боб може закріпити нотатку групи.</strong> Доступ визначає selector: член групи має доступ до спільної нотатки.</li>
+<li><strong>Боб не може закріпити нотатку групи</strong> — <code>403</code>: бачити її може, а змінювати — лише власниця (<a href="#pin-owner">чому</a>); <code>is_pinned</code> лишається <code>false</code>.</li>
 <li><strong><code>?search=</code></strong> доходить до <code>get_user_notes(search=...)</code>.</li>
 </ul>
 <h3 id="спробувати-самому-в-браузері">Спробувати самому в браузері<a class="headerlink" href="#спробувати-самому-в-браузері" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
 <p>Увійди на <code>http://localhost:8001/accounts/login/</code> (демо-користувачі — з <code>seed_demo_data</code>, див. <a href="../../09_deployment/seed_data/">Seed Data</a>) і відкрий <code>http://localhost:8001/api/notes/</code>. DRF покаже <strong>Browsable API</strong> — HTML-сторінку з тим самим JSON і формою для <code>POST</code>: сесія і CSRF-токен підставляються самі.</p>
+<hr />
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дія, що змінює об'єкт, перевіряє лише доступ на читання</td>
+<td>учасник групи змінює чужу нотатку через API, хоча в HTML не може</td>
+<td>перевірка власника → <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
+<td><code>403</code> для чужої особистої нотатки</td>
+<td>перебором id можна дізнатися, які нотатки існують</td>
+<td><code>NotFound</code> (404)</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <p><strong>Поглиблено:</strong> <a href="../../../06_application_architecture/drf_rest_api_full/">REST API: Django REST Framework</a> — що відбувається в <code>APIView.dispatch()</code>, <code>has_permission</code> і <code>has_object_permission</code>, пагінація, throttling.</p>
 <p><strong>Далі:</strong> <a href="../testing/">Тести API</a>.</p>

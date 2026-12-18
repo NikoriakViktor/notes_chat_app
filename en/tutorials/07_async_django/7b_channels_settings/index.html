@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5030,7 +5030,8 @@
 <div class="admonition note">
 <p class="admonition-title">The Redis timeout fix in notes_chat_app</p>
 <p>This fix is applied in <code>notes_project/settings.py</code>; see the comment next to <code>CHANNEL_LAYERS</code>.
-<code>socket_timeout=None</code> in the <code>RedisChannelLayer CONFIG</code> fixes <code>TimeoutError</code> on idle WebSocket connections.</p>
+<code>socket_timeout=None</code> in the connection dict inside <code>CONFIG["hosts"]</code> fixes <code>TimeoutError</code> on idle WebSocket connections.
+It belongs there, not at the <code>CONFIG</code> level: <code>RedisChannelLayer</code> passes the keys of a <code>hosts</code> dict to the Redis client, and it does not accept an unknown key at the <code>CONFIG</code> level.</p>
 </div>
 <hr />
 <h2 id="full-settings-check">Full settings check<a class="headerlink" href="#full-settings-check" title="Permanent link">&para;</a></h2>
@@ -5074,17 +5075,20 @@
 <a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
 <a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolTypeRouter</span><span class="p">,</span> <span class="n">URLRouter</span>
 <a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthMiddlewareStack</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
-<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
-<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="c1"># HTTP → the standard Django ASGI handler (+ /static/ via ASGIStaticFilesHandler)</span>
-<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
-<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>
-<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="c1"># WebSocket → AuthMiddlewareStack → URLRouter → Consumer</span>
-<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
-<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>        <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
-<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    <span class="p">),</span>
-<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a><span class="p">})</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.security.websocket</span><span class="w"> </span><span class="kn">import</span> <span class="n">AllowedHostsOriginValidator</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="c1"># HTTP → the standard Django ASGI handler (+ /static/ via ASGIStaticFilesHandler)</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>    <span class="c1"># WebSocket → AllowedHostsOriginValidator → AuthMiddlewareStack → URLRouter → Consumer</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AllowedHostsOriginValidator</span><span class="p">(</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>        <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>            <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="p">)</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>    <span class="p">),</span>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a><span class="p">})</span>
 </code></pre></div>
 <p><strong>What each middleware does:</strong></p>
 <table>
@@ -5097,7 +5101,7 @@
 <tbody>
 <tr>
 <td><code>AllowedHostsOriginValidator</code></td>
-<td>Rejects WS connections whose Origin is not in <code>ALLOWED_HOSTS</code> (<strong>not</strong> used in the project; see below)</td>
+<td>Outer layer: rejects a WS handshake whose <code>Origin</code> is not in <code>ALLOWED_HOSTS</code></td>
 </tr>
 <tr>
 <td><code>AuthMiddlewareStack</code></td>
@@ -5109,7 +5113,11 @@
 </tr>
 </tbody>
 </table>
-<p>The real <code>asgi.py</code> has no <code>AllowedHostsOriginValidator</code>. For production it is worth adding as protection against Cross-Site WebSocket Hijacking: <code>"websocket": AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))</code> (imported from <code>channels.security.websocket</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Protection against Cross-Site WebSocket Hijacking</p>
+<p>The browser itself attaches the session cookie to a WS handshake from any page, so the outer <code>"websocket"</code> layer is <code>AllowedHostsOriginValidator</code>. It lets through only an <code>Origin</code> from <code>ALLOWED_HOSTS</code> (in <code>notes_project/settings.py</code> it comes from the <code>DJANGO_ALLOWED_HOSTS</code> variable, without <code>'*'</code>).
+More in <a href="../7b_asgi_stack/#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking">7B. The ASGI stack</a>, <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels: Security</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a>.</p>
+</div>
 <hr />
 <h2 id="debugging-why-the-websocket-does-not-connect">Debugging: why the WebSocket does not connect<a class="headerlink" href="#debugging-why-the-websocket-does-not-connect" title="Permanent link">&para;</a></h2>
 <h3 id="step-1--browser-devtools--network--ws">Step 1 — Browser DevTools → Network → WS<a class="headerlink" href="#step-1--browser-devtools--network--ws" title="Permanent link">&para;</a></h3>
@@ -5124,9 +5132,10 @@
 <a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
 <a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>2. Status 101 Switching Protocols → WS established ✓
 <a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>3. Status 403 → the consumer called close() before accept() (not logged in
-<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>                or not a group member); with AllowedHostsOriginValidator, also a foreign Origin
-<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>4. Status 404 → URL not found → check routing.py
-<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>5. Status 500 → error in the Consumer or asgi.py → check the logs
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>                or not a group member) or AllowedHostsOriginValidator rejected the Origin
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>                (the domain is not in ALLOWED_HOSTS)
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>4. Status 404 → URL not found → check routing.py
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>5. Status 500 → error in the Consumer or asgi.py → check the logs
 </code></pre></div>
 <p><strong>The Messages tab in DevTools:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>▲ sent   → {"content": "Hi"}   (JavaScript → server)
@@ -5234,8 +5243,8 @@
 </tr>
 <tr>
 <td>WS connection 403</td>
-<td>The consumer rejected the handshake (not logged in or not a group member); or <code>AllowedHostsOriginValidator</code> rejects the Origin, if it was added</td>
-<td>Log in / check the membership; for the validator, add the hostname to <code>ALLOWED_HOSTS</code></td>
+<td>The consumer rejected the handshake (not logged in or not a group member); or <code>AllowedHostsOriginValidator</code> rejected the <code>Origin</code></td>
+<td>Log in / check the membership; for the validator, add the hostname to <code>DJANGO_ALLOWED_HOSTS</code> (it ends up in <code>ALLOWED_HOSTS</code>)</td>
 </tr>
 <tr>
 <td><code>AppRegistryNotReady</code> in asgi.py</td>
@@ -5286,6 +5295,8 @@
 <li><a href="https://channels.readthedocs.io/en/latest/topics/channel_layers.html">Django Channels: Channel Layers</a> — InMemory vs Redis, configuration</li>
 <li><a href="https://github.com/django/channels_redis">channels_redis: docs</a> — CONFIG parameters, socket_timeout</li>
 <li><a href="https://docs.djangoproject.com/en/5.2/howto/deployment/asgi/">Django: ASGI deployment</a> — asgi.py, ProtocolTypeRouter</li>
+<li><a href="https://channels.readthedocs.io/en/stable/topics/security.html">Django Channels: Security</a> — <code>AllowedHostsOriginValidator</code>, the <code>Origin</code> check</li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> — the list the validator uses</li>
 <li><a href="https://nginx.org/en/docs/http/websocket.html">nginx: WebSocket proxying</a> — proxy_http_version, Upgrade headers</li>
 </ul>
 <hr />

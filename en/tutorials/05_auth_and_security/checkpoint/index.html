@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2261,6 +2261,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#security-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security tests: group owner, escaping, access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#manual-idor-test-in-the-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4304,6 +4315,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#security-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security tests: group owner, escaping, access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#manual-idor-test-in-the-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4548,23 +4570,36 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alice.password → pbkdf2_sha256$1000000$...
 </code></pre></div>
+<h3 id="security-tests">Security tests: group owner, escaping, access<a class="headerlink" href="#security-tests" title="Permanent link">&para;</a></h3>
+<p>Tests for the group owner, escaping and access rules:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>notes_app.tests.test_views.GroupOwnershipViewTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>notes_app.tests.test_views.GroupNameEscapingTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>notes_app.tests.test_views.GroupShoppingListAccessTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>notes_app.tests.test_views.SharedWithManyUsersTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>notes_app.tests.test_views.TagCreateRedirectTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span>notes_app.tests.test_services.GroupServiceTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span>notes_app.tests.test_api<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span>-v<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, <code>escapejs</code>), <a href="../object_permissions/#read-vs-modify">Object Permissions</a> (reading ≠ modifying, shopping list), <a href="../../../03_database_and_orm/django_orm_full/#q-m2m-duplicates">ORM: Q + M2M</a> and <a href="../../03_crud_and_architecture/views_fundamentals/#open-redirect">Views: open redirect</a>.</p>
 <h3 id="manual-idor-test-in-the-browser">Manual IDOR test in the browser<a class="headerlink" href="#manual-idor-test-in-the-browser" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1. Log in as alice (demo_alice / demo1234)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>2. Go to /notes/ and remember the pk of one of your notes WITHOUT a group (for example pk=3)
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>3. Open an incognito window and log in as bob (demo_bob / demo1234)
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>4. In bob's window, type the URL by hand:
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>   http://localhost/notes/3/edit/     ← alice's note pk!
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>   (through nginx, port 80; directly to web: http://localhost:8001/notes/3/edit/)
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>5. Expected result:
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>   ✓ 404 Not Found  — IDOR protection works
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>   ✗ If the edit form is shown — IDOR vulnerability!
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>6. Also check:
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>   http://localhost/notes/3/delete/   → also 404
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Log in as alice (demo_alice / demo1234)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>2. Go to /notes/ and remember the pk of one of your notes WITHOUT a group (for example pk=3)
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Open an incognito window and log in as bob (demo_bob / demo1234)
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. In bob's window, type the URL by hand:
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← alice's note pk!
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>   (through nginx, port 80; directly to web: http://localhost:8001/notes/3/edit/)
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>5. Expected result:
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>   ✓ 404 Not Found  — IDOR protection works
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>   ✗ If the edit form is shown — IDOR vulnerability!
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>6. Also check:
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>   http://localhost/notes/3/delete/   → also 404
 </code></pre></div>
 <h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
 <p><strong>AuthN and sessions</strong></p>
@@ -4588,10 +4623,19 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Shared notes: the Q filter <code>Q(user=user) | Q(group__in=user_groups)</code> + a <code>note.user != request.user</code> check before editing; a group member can read (<code>200</code>) but not edit (<code>302</code> to the detail page).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Note.group</code> and <code>ShoppingList.group</code> use <code>on_delete=SET_NULL</code>: deleting a group turns its notes into personal ones instead of deleting them.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>services.create_group(name=..., creator=...)</code> creates the group and immediately adds the author as the first member; <code>selectors.get_user_groups</code> uses <code>annotate(member_count=Count('user'))</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> There is a <code>GroupOwnership</code> model (migration <code>0005_groupownership</code>); <code>create_group</code> creates the group, the member and the ownership record in one <code>transaction.atomic()</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Only the owner or a superuser may remove members and delete the group (<code>selectors.can_manage_group</code>); a regular member gets <code>403</code> and does not see the management buttons; the owner has the "Власник" badge.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> When the owner leaves the group, ownership passes to the member with the lowest <code>pk</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Values inserted into a JS string in <code>onclick="..."</code> go through <code>|escapejs</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every <code>Q(user=...) | Q(shared_with=...)</code> (M2M) has <code>.distinct()</code> before <code>.get()</code> / <code>get_object_or_404</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> API actions that modify a note (<code>pin</code>) check the owner the same way <code>note_edit</code> does.</li>
 </ul>
 <p><strong>Security settings</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>X_FRAME_OPTIONS = "DENY"</code>, <code>SESSION_COOKIE_SAMESITE = "Lax"</code>; in production <code>DEBUG = False</code>, <code>ALLOWED_HOSTS</code> lists only real domains, the HTTPS settings are ready to be switched on.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ALLOWED_HOSTS</code> comes from <code>DJANGO_ALLOWED_HOSTS</code>, there is no <code>'*'</code> anywhere; <code>curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/</code> → <code>400</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> HTTPS is switched on with the <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code> variables, not by editing code; you can explain why HSTS starts at <code>3600</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> On the server <code>SECRET_KEY</code> is set in <code>.env</code>; <code>check --deploy</code> does not show <code>security.W009</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You can explain why someone else's object gives <code>404</code> and not <code>403</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using <code>/notes/1/edit/</code> for <code>demo_bob</code> as the example.</li>
 </ul>
@@ -4645,38 +4689,68 @@
 <td>the domain is not in <code>CSRF_TRUSTED_ORIGINS</code></td>
 <td>the <code>NGROK_DOMAIN</code> variable (settings adds it to <code>CSRF_TRUSTED_ORIGINS</code>) or <code>CSRF_TRUSTED_ORIGINS=https://...</code></td>
 </tr>
+<tr>
+<td><code>400 Bad Request</code> on the server after deploying, <code>DisallowedHost</code> in the logs</td>
+<td>the domain is not in <code>DJANGO_ALLOWED_HOSTS</code></td>
+<td>add the domain to <code>.env</code>: <code>DJANGO_ALLOWED_HOSTS=example.com,www.example.com</code></td>
+</tr>
+<tr>
+<td>Locally after <code>DJANGO_SECURE=1</code> the login "does not stick", <code>403 CSRF</code></td>
+<td>the browser does not send a <code>Secure</code> cookie over <code>http://</code></td>
+<td>locally <code>DJANGO_SECURE=0</code>; <code>1</code> only behind HTTPS</td>
+</tr>
+<tr>
+<td><code>MultipleObjectsReturned</code> (500) on a list shared with several people</td>
+<td><code>Q(user=...) &#124; Q(shared_with=...)</code> produces duplicate rows through the M2M JOIN</td>
+<td>add <code>.distinct()</code> before <code>.get()</code> / in the queryset for <code>get_object_or_404</code></td>
+</tr>
+<tr>
+<td><code>RelatedObjectDoesNotExist: Group has no ownership.</code></td>
+<td>an old group without a <code>GroupOwnership</code> record, and the code accesses <code>group.ownership</code> directly</td>
+<td><code>selectors.get_group_owner()</code> with <code>try/except GroupOwnership.DoesNotExist</code>; assign the owner in <code>/admin/</code></td>
+</tr>
+<tr>
+<td>A regular member deleted the group together with the chat history</td>
+<td><code>group_delete</code> checks only membership</td>
+<td><code>if not selectors.can_manage_group(group, request.user): raise PermissionDenied</code></td>
+</tr>
+<tr>
+<td>A group name with <code>'</code> breaks the button or runs JS</td>
+<td><code>onclick="confirm('{{ group.name }}')"</code> has only HTML escaping</td>
+<td><code>{{ group.name&#124;escapejs }}</code></td>
+</tr>
 </tbody>
 </table>
 <details class="note">
 <summary>Fix examples in code</summary>
 <p><strong>IDOR for shared objects</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Middleware order</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="o">...</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s1">'django.contrib.sessions.middleware.SessionMiddleware'</span><span class="p">,</span>     <span class="c1"># ← Session first</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="o">...</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s1">'django.contrib.auth.middleware.AuthenticationMiddleware'</span><span class="p">,</span>  <span class="c1"># ← then Auth</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="o">...</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="o">...</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="s1">'django.contrib.sessions.middleware.SessionMiddleware'</span><span class="p">,</span>     <span class="c1"># ← Session first</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="o">...</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="s1">'django.contrib.auth.middleware.AuthenticationMiddleware'</span><span class="p">,</span>  <span class="c1"># ← then Auth</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="o">...</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">]</span>
 </code></pre></div>
 <p><strong>A group without cascading deletion of notes</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">group</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">Group</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">SET_NULL</span><span class="p">,</span>   <span class="c1"># ← SET_NULL, not CASCADE!</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">related_name</span><span class="o">=</span><span class="s1">'notes'</span><span class="p">,</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># After this, create a new migration: python manage.py makemigrations</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">group</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">Group</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">SET_NULL</span><span class="p">,</span>   <span class="c1"># ← SET_NULL, not CASCADE!</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">related_name</span><span class="o">=</span><span class="s1">'notes'</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># After this, create a new migration: python manage.py makemigrations</span>
 </code></pre></div>
 </details>
 <h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
@@ -4685,26 +4759,26 @@
 <ol>
 <li>
 <p><strong>Find it or 404.</strong> The queryset is limited to what the user is allowed to see:</p>
-<div class="highlight"><span class="filename">notes_app/views.py (note_edit, excerpt)</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
+<div class="highlight"><span class="filename">notes_app/views.py (note_edit, excerpt)</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </code></pre></div>
 <p>For alice's personal note (<code>pk=3</code>) bob matches neither condition → <code>404</code>. The fact that the note exists is not revealed.</p>
 </li>
 <li>
 <p><strong>Reading ≠ changing.</strong> The note <code>pk=1</code> is found (bob is in the group), but:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
 </code></pre></div>
 </li>
 <li>
 <p><strong>Result</strong> (measured):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>bob GET /notes/3/edit/   404
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>bob GET /notes/1/        200
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>bob GET /notes/1/edit/   302 /notes/1/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bob GET /notes/3/edit/   404
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>bob GET /notes/1/        200
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>bob GET /notes/1/edit/   302 /notes/1/
 </code></pre></div>
 </li>
 </ol>
@@ -4775,7 +4849,7 @@
 </tr>
 <tr>
 <td>Q filter</td>
-<td><code>selectors.py</code>: <code>Q(user=user) \| Q(group__in=user_groups)</code></td>
+<td><code>selectors.py</code>: <code>Q(user=user) &#124; Q(group__in=user_groups)</code></td>
 </tr>
 <tr>
 <td>N+1 protection</td>
@@ -4790,12 +4864,28 @@
 <td><code>views.py</code> <code>group_detail</code>: <code>action='add'/'remove'/'leave'</code></td>
 </tr>
 <tr>
+<td>Group owner</td>
+<td><code>models.py</code>: <code>GroupOwnership</code>; <code>selectors.py</code>: <code>get_group_owner</code>, <code>can_manage_group</code>; migration <code>0005_groupownership</code></td>
+</tr>
+<tr>
+<td>JS escaping</td>
+<td><code>group_detail.html</code>: <code>onclick</code> with <code>&#124;escapejs</code></td>
+</tr>
+<tr>
+<td>One shopping-list access rule</td>
+<td><code>selectors.py</code>: <code>shopping_list_access_q()</code></td>
+</tr>
+<tr>
 <td>SET_NULL on group deletion</td>
 <td><code>notes_app/templates/notes_app/group_confirm_delete.html</code>: explains that the notes will become personal</td>
 </tr>
 <tr>
 <td>Security settings</td>
 <td><code>settings.py</code>: <code>SESSION_COOKIE_HTTPONLY</code>, <code>SESSION_COOKIE_SAMESITE</code>, <code>X_FRAME_OPTIONS</code>, <code>DEBUG</code> from the <code>DJANGO_DEBUG</code> variable</td>
+</tr>
+<tr>
+<td>Hosts and HTTPS</td>
+<td><code>settings.py</code>: <code>ALLOWED_HOSTS</code> from <code>DJANGO_ALLOWED_HOSTS</code>; <code>DJANGO_SECURE</code> / <code>DJANGO_HSTS_SECONDS</code> / <code>DJANGO_SSL_REDIRECT</code></td>
 </tr>
 <tr>
 <td>ngrok CSRF</td>
@@ -4814,6 +4904,9 @@
 <li>Why does <code>GET /accounts/logout/</code> return <code>405</code>?</li>
 <li>What happens to notes tagged with a group if the group is deleted?</li>
 <li>Why does <code>sessionid</code> need <code>HttpOnly</code>?</li>
+<li>Why does a group member get <code>403</code> when trying to delete the group, while an outsider gets <code>404</code> on the group page?</li>
+<li>Why is <code>{{ group.name }}</code> inside <code>onclick="confirm('...')"</code> dangerous even though Django escapes HTML?</li>
+<li>What is dangerous about <code>ALLOWED_HOSTS = ['*']</code> together with <code>USE_X_FORWARDED_HOST = True</code>?</li>
 </ol>
 <details class="success">
 <summary>Answers</summary>
@@ -4823,6 +4916,9 @@
 <li>Logging out changes state, so since Django 5.0 <code>LogoutView</code> accepts only POST with a CSRF token. A GET logout could be triggered from someone else's page.</li>
 <li><code>on_delete=SET_NULL</code>: <code>group_id</code> becomes <code>NULL</code>, and the notes stay with their owners as personal notes. The group's chat messages (<code>ChatMessage.group</code>, <code>CASCADE</code>) are deleted.</li>
 <li>JavaScript on the page (including code injected through XSS) cannot read the cookie via <code>document.cookie</code>, so it cannot steal the session.</li>
+<li>The member already sees the group, so there is no point hiding it: <code>403</code> honestly says "this action is not for you" (only the owner manages). For an outsider <code>group_detail</code> returns <code>404</code> so as not to reveal that the group exists.</li>
+<li>The browser HTML-decodes the attribute value (<code>&amp;#x27;</code> → <code>'</code>) and only then runs the JS — the quote closes the string and the rest of the name runs as code. <code>|escapejs</code> turns characters into <code>\uXXXX</code>, which JS reads as text inside the string.</li>
+<li>An attacker sends a password reset request for the victim with <code>X-Forwarded-Host: evil.example</code>; Django builds the link from that host, and the email with the token points to the attacker's site. With a list of domains Django answers <code>400</code>.</li>
 </ol>
 </details>
 <h2 id="next">What's next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

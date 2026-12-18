@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1717,15 +1717,23 @@
 </tr>
 <tr>
 <td><code>DEBUG</code></td>
-<td><code>False</code></td>
+<td><code>False</code> — <code>DJANGO_DEBUG=0</code></td>
 </tr>
 <tr>
 <td><code>ALLOWED_HOSTS</code></td>
-<td>Конкретні домени, не <code>['*']</code></td>
+<td>Конкретні домени, не <code>['*']</code> — <code>DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com</code></td>
+</tr>
+<tr>
+<td>HTTPS cookies + HSTS</td>
+<td><code>DJANGO_SECURE=1</code>, <code>DJANGO_HSTS_SECONDS=3600</code> (після перевірки — <code>31536000</code>)</td>
+</tr>
+<tr>
+<td><code>SECURE_SSL_REDIRECT</code></td>
+<td><code>DJANGO_SSL_REDIRECT=1</code> лише якщо HTTP → HTTPS не робить nginx</td>
 </tr>
 <tr>
 <td><code>CSRF_TRUSTED_ORIGINS</code></td>
-<td>Включає ngrok домен</td>
+<td>Включає ngrok домен (додається автоматично з <code>NGROK_DOMAIN</code>)</td>
 </tr>
 <tr>
 <td><code>DATABASE_URL</code></td>
@@ -1753,15 +1761,19 @@
 <h2 id="змінні-середовища">Змінні середовища<a class="headerlink" href="#змінні-середовища" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># .env — обов'язкові:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">SECRET_KEY</span><span class="o">=</span>&lt;<span class="m">50</span>+<span class="w"> </span>символів&gt;
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nv">DEBUG</span><span class="o">=</span>False
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nv">ALLOWED_HOSTS</span><span class="o">=</span>localhost,your-domain.com
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nv">DATABASE_URL</span><span class="o">=</span>postgres://user:pass@db:5432/dbname
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nv">REDIS_URL</span><span class="o">=</span>redis://redis:6379/0
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nv">NGROK_AUTHTOKEN</span><span class="o">=</span>&lt;з<span class="w"> </span>ngrok<span class="w"> </span>dashboard&gt;
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nv">NGROK_DOMAIN</span><span class="o">=</span>&lt;your-subdomain.ngrok-free.app&gt;
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Генерувати SECRET_KEY:</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nv">DJANGO_DEBUG</span><span class="o">=</span><span class="m">0</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nv">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span>localhost,your-domain.com
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Лише на сервері з HTTPS (локально лишай 0):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nv">DJANGO_SECURE</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nv">DJANGO_HSTS_SECONDS</span><span class="o">=</span><span class="m">3600</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nv">DJANGO_SSL_REDIRECT</span><span class="o">=</span><span class="m">0</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nv">DATABASE_URL</span><span class="o">=</span>postgres://user:pass@db:5432/dbname
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nv">REDIS_URL</span><span class="o">=</span>redis://redis:6379/0
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nv">NGROK_AUTHTOKEN</span><span class="o">=</span>&lt;з<span class="w"> </span>ngrok<span class="w"> </span>dashboard&gt;
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nv">NGROK_DOMAIN</span><span class="o">=</span>&lt;your-subdomain.ngrok-free.app&gt;
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1"># Генерувати SECRET_KEY:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</span>
 </code></pre></div>
 <hr />
 <h2 id="docker-compose--типові-команди">Docker Compose — типові команди<a class="headerlink" href="#docker-compose--типові-команди" title="Permanent link">&para;</a></h2>
@@ -1806,7 +1818,22 @@
 <tr>
 <td><code>403 CSRF</code> через ngrok</td>
 <td><code>CSRF_TRUSTED_ORIGINS</code> не налаштовано</td>
-<td>Додати домен у settings.py</td>
+<td>Задати <code>NGROK_DOMAIN</code> у <code>.env</code> (додається в <code>CSRF_TRUSTED_ORIGINS</code> і <code>ALLOWED_HOSTS</code>)</td>
+</tr>
+<tr>
+<td><code>400 Bad Request</code>, у логах <code>Invalid HTTP_HOST header</code></td>
+<td>домену немає в <code>ALLOWED_HOSTS</code></td>
+<td>Додати домен у <code>DJANGO_ALLOWED_HOSTS</code> (не <code>*</code>)</td>
+</tr>
+<tr>
+<td>Не вдається увійти по <code>http://</code></td>
+<td><code>DJANGO_SECURE=1</code> без HTTPS: <code>Secure</code>-cookie не надсилаються</td>
+<td>Локально <code>DJANGO_SECURE=0</code></td>
+</tr>
+<tr>
+<td>Після проблем з SSL браузер не відкриває сайт по HTTP</td>
+<td>одразу великий <code>SECURE_HSTS_SECONDS</code></td>
+<td>Старт з <code>DJANGO_HSTS_SECONDS=3600</code>, рік — лише після перевірки</td>
 </tr>
 <tr>
 <td><code>ERR_NGROK_8012</code></td>
@@ -1837,22 +1864,30 @@
 </table>
 <hr />
 <h2 id="https-у-production">HTTPS у production<a class="headerlink" href="#https-у-production" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># settings.py — після налаштування SSL:</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">SECURE_SSL_REDIRECT</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">SECURE_HSTS_SECONDS</span> <span class="o">=</span> <span class="mi">31536000</span>
+<p>Код <code>settings.py</code> не редагується — HTTPS-налаштування вмикаються через env:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># .env на сервері після налаштування SSL:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">DJANGO_SECURE</span><span class="o">=</span><span class="m">1</span><span class="w">            </span><span class="c1"># SESSION_COOKIE_SECURE і CSRF_COOKIE_SECURE = True, вмикає HSTS</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nv">DJANGO_HSTS_SECONDS</span><span class="o">=</span><span class="m">3600</span><span class="w">   </span><span class="c1"># почни з години; після перевірки — 31536000 (рік)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nv">DJANGO_SSL_REDIRECT</span><span class="o">=</span><span class="m">0</span><span class="w">      </span><span class="c1"># 1 лише якщо redirect HTTP → HTTPS не робить nginx</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># nginx.conf — SSL termination:</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">443</span><span class="w"> </span><span class="s">ssl</span><span class="p">;</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kn">ssl_certificate</span><span class="w">     </span><span class="s">/etc/nginx/ssl/cert.pem</span><span class="p">;</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="kn">ssl_certificate_key</span><span class="w"> </span><span class="s">/etc/nginx/ssl/key.pem</span><span class="p">;</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">}</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="kn">return</span><span class="w"> </span><span class="mi">301</span><span class="w"> </span><span class="s">https://</span><span class="nv">$host$request_uri</span><span class="p">;</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># notes_project/settings.py — як це читається:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">SECURE_HSTS_SECONDS</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_HSTS_SECONDS"</span><span class="p">,</span> <span class="s2">"3600"</span><span class="p">))</span> <span class="k">if</span> <span class="n">_SECURE</span> <span class="k">else</span> <span class="mi">0</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">SECURE_SSL_REDIRECT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+</code></pre></div>
+<p>Документація: <a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds"><code>SECURE_HSTS_SECONDS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/middleware/#http-strict-transport-security">HSTS middleware</a>, <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># nginx.conf — SSL termination:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">443</span><span class="w"> </span><span class="s">ssl</span><span class="p">;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="kn">ssl_certificate</span><span class="w">     </span><span class="s">/etc/nginx/ssl/cert.pem</span><span class="p">;</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="kn">ssl_certificate_key</span><span class="w"> </span><span class="s">/etc/nginx/ssl/key.pem</span><span class="p">;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">}</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="kn">return</span><span class="w"> </span><span class="mi">301</span><span class="w"> </span><span class="s">https://</span><span class="nv">$host$request_uri</span><span class="p">;</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">}</span>
 </code></pre></div>
 
 

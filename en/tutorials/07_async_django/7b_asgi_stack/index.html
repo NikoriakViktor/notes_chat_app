@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2926,6 +2926,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AllowedHostsOriginValidator: protection against Cross-Site WebSocket Hijacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#routingpy--websocket-url-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4409,6 +4420,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AllowedHostsOriginValidator: protection against Cross-Site WebSocket Hijacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#routingpy--websocket-url-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4629,14 +4651,16 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>      │
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>      └── protocol == "websocket"
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>              ▼
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>          AuthMiddlewareStack
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>          AllowedHostsOriginValidator  (Origin ∈ ALLOWED_HOSTS?)
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>              ▼
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>          WebSocket URLRouter  (notes_project/routing.py)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>          AuthMiddlewareStack
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>              ▼
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>          GroupChatConsumer  (notes_app/consumers.py)
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>              │
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>              ├──► PostgreSQL (via database_sync_to_async)
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>              └──► InMemoryChannelLayer / RedisChannelLayer (pub/sub)
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>          WebSocket URLRouter  (notes_project/routing.py)
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>              ▼
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>          GroupChatConsumer  (notes_app/consumers.py)
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>              │
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>              ├──► PostgreSQL (via database_sync_to_async)
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>              └──► InMemoryChannelLayer / RedisChannelLayer (pub/sub)
 </code></pre></div>
 <table>
 <thead>
@@ -4651,6 +4675,11 @@
 <td><code>ProtocolTypeRouter</code></td>
 <td>Distinguishes HTTP and WS by protocol type</td>
 <td><code>ROOT_URLCONF</code></td>
+</tr>
+<tr>
+<td><code>AllowedHostsOriginValidator</code></td>
+<td>Rejects a WS handshake from a foreign <code>Origin</code></td>
+<td><code>CsrfViewMiddleware</code> (checks where a request comes from)</td>
 </tr>
 <tr>
 <td><code>AuthMiddlewareStack</code></td>
@@ -4692,20 +4721,24 @@
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># Only after get_asgi_application() is it safe to import from notes_app</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolTypeRouter</span><span class="p">,</span> <span class="n">URLRouter</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthMiddlewareStack</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="c1"># HTTP → regular Django (views.py, templates);</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="c1"># ASGIStaticFilesHandler serves /static/ straight from Django (handy in development;</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="c1"># in the Docker stack nginx serves /static/)</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="c1"># WebSocket → Auth middleware → URL router → Consumer</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    <span class="p">),</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="p">})</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.security.websocket</span><span class="w"> </span><span class="kn">import</span> <span class="n">AllowedHostsOriginValidator</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="c1"># HTTP → regular Django (views.py, templates);</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="c1"># ASGIStaticFilesHandler serves /static/ straight from Django (handy in development;</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="c1"># in the Docker stack nginx serves /static/)</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="c1"># WebSocket → Origin check → Auth middleware → URL router → Consumer</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AllowedHostsOriginValidator</span><span class="p">(</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>        <span class="p">)</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    <span class="p">),</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="p">})</span>
 </code></pre></div>
+<p>The order of the wrappers matters: <code>AllowedHostsOriginValidator</code> is the <strong>outer</strong> layer. A foreign handshake is rejected before <code>AuthMiddlewareStack</code> goes to the database for the session. Why it is needed is explained in the <a href="#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking">AllowedHostsOriginValidator</a> section below.</p>
 <h3 id="the-critical-import-order">The critical import order<a class="headerlink" href="#the-critical-import-order" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ❌ WRONG — AppRegistryNotReady:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>   <span class="c1"># ← BEFORE get_asgi_application()</span>
@@ -4766,6 +4799,30 @@
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">group_pk</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scope</span><span class="p">[</span><span class="s1">'url_route'</span><span class="p">][</span><span class="s1">'kwargs'</span><span class="p">][</span><span class="s1">'group_pk'</span><span class="p">])</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="c1"># ↑ group_pk from the URL /ws/groups/&lt;group_pk&gt;/chat/</span>
 </code></pre></div>
+<hr />
+<h2 id="allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking">AllowedHostsOriginValidator: protection against Cross-Site WebSocket Hijacking<a class="headerlink" href="#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking" title="Permanent link">&para;</a></h2>
+<p>Django has a CSRF token for HTTP forms, but not for WebSocket: the handshake is an ordinary <code>GET</code> with <code>Upgrade: websocket</code>, and the browser adds the site's cookies to it by itself, including <code>sessionid</code>. The Same-Origin Policy and CORS do not restrict WebSocket, so a page on any site can run <code>new WebSocket("wss://your-site/ws/...")</code> on behalf of the logged-in user. <code>SameSite=Lax</code> (the project has <code>SESSION_COOKIE_SAMESITE = "Lax"</code>) does not help here: it compares the <em>site</em>, not the <em>origin</em>, so the cookie is sent from a neighbouring subdomain too.</p>
+<p><code>AllowedHostsOriginValidator</code> (package <code>channels.security.websocket</code>) reads the <code>Origin</code> header of the handshake and compares its hostname with <code>settings.ALLOWED_HOSTS</code>. If the hostname does not match or there is no <code>Origin</code>, the connection is rejected by <code>WebsocketDenier</code> (the browser sees <strong>403</strong>), and neither <code>AuthMiddlewareStack</code> nor the consumer is called.</p>
+<pre class="mermaid"><code>flowchart TD
+    H["WS handshake&lt;br&gt;with an Origin header"] --&gt; Q{"Origin present?"}
+    Q --&gt;|no| R1["403&lt;br&gt;WebsocketDenier"]
+    Q --&gt;|yes| Q2{"hostname ∈&lt;br&gt;ALLOWED_HOSTS?"}
+    Q2 --&gt;|no| R1
+    Q2 --&gt;|yes| AUTH["AuthMiddlewareStack&lt;br&gt;scope['user']"]
+    AUTH --&gt; CONS["GroupChatConsumer.connect()&lt;br&gt;membership check"]
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class H step
+    class Q,Q2 decision
+    class R1 error
+    class AUTH step
+    class CONS success</code></pre>
+<p>The validator has no list of its own: it uses <code>ALLOWED_HOSTS</code>. In <code>notes_project/settings.py</code> the list comes from the <code>DJANGO_ALLOWED_HOSTS</code> variable (comma-separated, <code>localhost,127.0.0.1,[::1]</code> by default). The value <code>'*'</code> turns the protection off, and <code>.example.com</code> allows every subdomain. The configuration is checked by <code>WebSocketOriginTest</code> in <code>notes_app/tests/test_consumers.py</code>.</p>
+<p><strong>Documentation:</strong> <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels: Security</a> · <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels: Authentication</a> · <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Django: Host header validation</a></p>
 <hr />
 <h2 id="routingpy--websocket-url-patterns">routing.py — WebSocket URL patterns<a class="headerlink" href="#routingpy--websocket-url-patterns" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># notes_project/routing.py</span>
@@ -4852,6 +4909,21 @@ A WebSocket can stay open for hours without traffic → increase the timeout to 
 <td><code>scope['user']</code> is AnonymousUser</td>
 <td><code>AuthMiddlewareStack</code> is missing or the session has expired</td>
 <td>Check <code>is_authenticated</code> in <code>connect()</code></td>
+</tr>
+<tr>
+<td>WS 403 with working HTTP after a deployment</td>
+<td><code>AllowedHostsOriginValidator</code> did not find the domain in <code>ALLOWED_HOSTS</code></td>
+<td>Add the domain to <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>"websocket"</code> without <code>AllowedHostsOriginValidator</code></td>
+<td>A foreign page opens the chat on behalf of the user (CSWSH)</td>
+<td>Outer layer <code>AllowedHostsOriginValidator(AuthMiddlewareStack(...))</code></td>
+</tr>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>The validator lets any <code>Origin</code> through</td>
+<td>An explicit list in <code>DJANGO_ALLOWED_HOSTS</code></td>
 </tr>
 </tbody>
 </table>

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1281,6 +1281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1554,6 +1565,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#далі" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1650,13 +1672,14 @@
 </ul>
 <h2 id="потрібно-перед-production">Потрібно перед production<a class="headerlink" href="#потрібно-перед-production" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>DEBUG=False</code>.</li>
-<li>Real <code>ALLOWED_HOSTS</code>.</li>
+<li><code>DEBUG=False</code> — у <code>.env</code>: <code>DJANGO_DEBUG=0</code>.</li>
+<li>Real <code>ALLOWED_HOSTS</code> — у <code>.env</code>: <code>DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com</code> (через кому, ніколи <code>*</code>).</li>
 <li><code>SECRET_KEY</code> з environment.</li>
 <li>PostgreSQL з backup strategy.</li>
 <li>Redis для Channels.</li>
 <li><code>collectstatic</code> і static serving.</li>
-<li>HTTPS і secure cookies.</li>
+<li>HTTPS і secure cookies — у <code>.env</code>: <code>DJANGO_SECURE=1</code> (secure cookies + HSTS), <code>DJANGO_HSTS_SECONDS=3600</code> на старті, після перевірки — <code>31536000</code>; <code>DJANGO_SSL_REDIRECT=1</code> лише якщо redirect HTTP → HTTPS не робить nginx.</li>
+<li><code>python manage.py check --deploy</code> без попереджень.</li>
 <li>Application server без <code>--reload</code>.</li>
 <li>Reverse proxy.</li>
 <li>Logging і monitoring.</li>
@@ -1678,10 +1701,15 @@
 </tr>
 <tr>
 <td><code>.env.example</code></td>
-<td>env template</td>
+<td>env template: <code>DJANGO_DEBUG</code>, <code>DJANGO_ALLOWED_HOSTS</code>, <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code></td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code></td>
+<td><code>x-app-environment</code>: значення за замовчуванням цих змінних для контейнерів</td>
 </tr>
 </tbody>
 </table>
+<p>Документація: <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS</a>.</p>
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <p>Складіть список environment variables, яких не вистачає settings.py.</p>
 <h2 id="контрольні-питання">Контрольні питання<a class="headerlink" href="#контрольні-питання" title="Permanent link">&para;</a></h2>
@@ -1690,6 +1718,13 @@
 <li>Який результат очікується?</li>
 <li>Де найчастіше виникає помилка?</li>
 <li>Яка команда або test допомагає перевірити зміну?</li>
+</ul>
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ALLOWED_HOSTS = ['*']</code> → Django приймає підроблений <code>Host</code>; як правильно: явні домени в <code>DJANGO_ALLOWED_HOSTS</code>.</li>
+<li><code>DEBUG=True</code> на сервері → traceback бачать усі; як правильно: <code>DJANGO_DEBUG=0</code>.</li>
+<li><code>DJANGO_SECURE=1</code> без HTTPS → не працює вхід (cookie <code>Secure</code> не надсилаються); як правильно: вмикати лише після налаштування SSL.</li>
+<li>Пропущено <code>check --deploy</code> → незамічені небезпечні налаштування; як правильно: запускати перед кожним деплоєм.</li>
 </ul>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Далі: <a href="../../12_final_project/">Final project</a>.</p>

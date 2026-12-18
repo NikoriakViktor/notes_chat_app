@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3571,6 +3571,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#websocket-security-what-changes-compared-with-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebSocket security: what changes compared with HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-find-it-in-the-final-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3597,6 +3608,17 @@
     <span class="md-ellipsis">
       
         Review questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4790,6 +4812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#websocket-security-what-changes-compared-with-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebSocket security: what changes compared with HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-find-it-in-the-final-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4816,6 +4849,17 @@
     <span class="md-ellipsis">
       
         Review questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4945,7 +4989,8 @@
 </ul>
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
-Browser-&gt;&gt;ASGI: WebSocket handshake
+Browser-&gt;&gt;ASGI: WebSocket handshake (Origin, Cookie)
+ASGI-&gt;&gt;ASGI: Origin in ALLOWED_HOSTS? AuthMiddlewareStack
 ASGI-&gt;&gt;Consumer: connect
 Consumer-&gt;&gt;ChannelLayer: group_add
 Browser-&gt;&gt;Consumer: message
@@ -4953,6 +4998,56 @@ Consumer-&gt;&gt;ChannelLayer: group_send
 ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <h2 id="channel-layer">Channel layer<a class="headerlink" href="#channel-layer" title="Permanent link">&para;</a></h2>
 <p>If <code>REDIS_URL</code> is set, Redis is used. If not, <code>InMemoryChannelLayer</code> is used, which is suitable for a single process only.</p>
+<h2 id="websocket-security-what-changes-compared-with-http">WebSocket security: what changes compared with HTTP<a class="headerlink" href="#websocket-security-what-changes-compared-with-http" title="Permanent link">&para;</a></h2>
+<p>Django's HTTP protection relies on two things that WebSocket does not have:</p>
+<table>
+<thead>
+<tr>
+<th>HTTP</th>
+<th>WebSocket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CsrfViewMiddleware</code> checks the CSRF token in every POST</td>
+<td>the handshake is a <code>GET</code>, there is no CSRF token; the Same-Origin Policy and CORS do not restrict it</td>
+</tr>
+<tr>
+<td>permissions are checked <strong>on every request</strong> (<code>@login_required</code>, selectors)</td>
+<td><code>connect()</code> checks permissions <strong>once</strong> per connection, which lives for hours</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule 1. Check the handshake <code>Origin</code>.</strong> The browser attaches the site's cookies to any WebSocket handshake, whichever page opened it, so without an <code>Origin</code> check a foreign page opens the chat on behalf of the user (<strong>Cross-Site WebSocket Hijacking</strong>). <code>SameSite=Lax</code> does not help: it compares the site, not the origin. That is why the outer layer in <code>notes_project/asgi.py</code> is <code>AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))</code>: it lets through only an <code>Origin</code> from <code>ALLOWED_HOSTS</code> (in <code>settings.py</code> it comes from the <code>DJANGO_ALLOWED_HOSTS</code> variable, without <code>'*'</code>). More in <a href="../../tutorials/07_async_django/7b_asgi_stack/#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking">7B. The ASGI stack</a>.</p>
+<p><strong>Rule 2. Authorization in <code>connect()</code> is a snapshot, not a guarantee.</strong> A user can be removed from the group, or the group deleted, while the socket is open. So access is checked by two more mechanisms:</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph L1["Line 1: a check on every message"]
+        direction LR
+        R1["receive()&lt;br&gt;valid content"] --&gt; R2{"check_membership()"}
+        R2 --&gt;|no| R3["close(4003)&lt;br&gt;nothing saved"]
+        R2 --&gt;|yes| R4["save_message()&lt;br&gt;group_send()"]
+    end
+    subgraph L2["Line 2: a push event after an access change"]
+        direction LR
+        S1["remove_user_from_group()&lt;br&gt;delete_group()"] --&gt; S2["transaction.on_commit()"]
+        S2 --&gt; S3["group_send&lt;br&gt;member.removed / group.deleted"]
+        S3 --&gt; S4["close(4003 / 4004)&lt;br&gt;right away"]
+    end
+    L1 ~~~ L2
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class R1,S1 step
+    class R2 decision
+    class R3 error
+    class R4 success
+    class S2,S3 warning
+    class S4 success</code></pre>
+<p>Line 1 guarantees that without membership a message never reaches the database, even if the event was lost; line 2 closes the socket right away, even if the user is silent. The events are sent by <code>_notify_group_chat()</code> in <code>notes_app/services.py</code> through <code>transaction.on_commit()</code> and <code>async_to_sync(channel_layer.group_send)</code>; it only logs a channel layer error. The code is in <a href="../../tutorials/07_async_django/7b_consumer/#access-revoked-during-a-connection">7B. Consumer</a>; the tests are <code>WebSocketOriginTest</code> and <code>GroupChatAccessRevokedTest</code>.</p>
+<p><strong>Documentation:</strong> <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels: Security</a> · <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels: Authentication</a> · <a href="https://channels.readthedocs.io/en/stable/topics/channel_layers.html">Channels: Channel Layers</a> · <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit">Django: Performing actions after commit</a></p>
 <h2 id="where-to-find-it-in-the-final-project">Where to find it in the final project<a class="headerlink" href="#where-to-find-it-in-the-final-project" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4963,8 +5058,20 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </thead>
 <tbody>
 <tr>
+<td><code>notes_project/asgi.py</code></td>
+<td><code>AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(...)))</code></td>
+</tr>
+<tr>
 <td><code>notes_app/consumers.py</code></td>
-<td>connect, receive, disconnect</td>
+<td>connect, receive (membership re-check), <code>member_removed</code>, <code>group_deleted</code>, disconnect</td>
+</tr>
+<tr>
+<td><code>notes_app/services.py</code></td>
+<td><code>_notify_group_chat()</code>, <code>remove_user_from_group()</code>, <code>delete_group()</code></td>
+</tr>
+<tr>
+<td><code>notes_app/tests/test_consumers.py</code></td>
+<td><code>GroupChatAccessRevokedTest</code>, <code>WebSocketOriginTest</code></td>
 </tr>
 <tr>
 <td><code>notes_app/static/notes_app/js/group_chat.js</code></td>
@@ -4978,13 +5085,48 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </table>
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <p>Create a group, open the chat page in two browser sessions and check the broadcast.</p>
+<p>Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code <code>4003</code> should appear, and new group messages no longer reach it.</p>
 <h2 id="review-questions">Review questions<a class="headerlink" href="#review-questions" title="Permanent link">&para;</a></h2>
 <ul>
 <li>What is the input to this process?</li>
 <li>What result is expected?</li>
 <li>Where does an error most often occur?</li>
 <li>Which command or test helps verify the change?</li>
+<li>Why does a WebSocket handshake need an <code>Origin</code> check, even though the session cookie has <code>SameSite=Lax</code>?</li>
+<li>Why is a membership check in <code>connect()</code> not enough, and what does the consumer do when a user is removed from the group?</li>
 </ul>
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"websocket": AuthMiddlewareStack(...)</code> without the validator</td>
+<td>a foreign page reads and writes the chat on behalf of the user</td>
+<td><code>AllowedHostsOriginValidator(AuthMiddlewareStack(...))</code></td>
+</tr>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>the validator lets any <code>Origin</code> through</td>
+<td>an explicit list in <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td>permissions only in <code>connect()</code></td>
+<td>a removed member keeps reading and writing</td>
+<td><code>check_membership()</code> in <code>receive()</code> + the <code>member.removed</code> / <code>group.deleted</code> events</td>
+</tr>
+<tr>
+<td><code>group_send</code> before the transaction commits</td>
+<td>the socket closes on a state that can roll back</td>
+<td><code>transaction.on_commit()</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next: <a href="../../10_linux_and_devops/">Linux and DevOps</a>.</p>
 

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1318,6 +1318,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1674,6 +1685,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1764,15 +1786,27 @@
 </tr>
 <tr>
 <td><code>DEBUG</code></td>
-<td><code>True</code></td>
+<td><code>False</code> (<code>DJANGO_DEBUG=0</code>); <code>True</code> лише з <code>DJANGO_DEBUG=1</code></td>
 <td><code>False</code></td>
-<td><code>.env</code> → <code>os.environ</code></td>
+<td><code>DJANGO_DEBUG</code> у <code>.env</code> → <code>os.environ</code></td>
 </tr>
 <tr>
 <td><code>ALLOWED_HOSTS</code></td>
-<td><code>['*']</code> або <code>['localhost']</code></td>
-<td>Конкретні домени</td>
-<td><code>.env</code> → <code>os.environ</code></td>
+<td><code>localhost,127.0.0.1,[::1]</code> (+ <code>nginx,web</code> у Docker)</td>
+<td>Конкретні домени, ніколи <code>'*'</code></td>
+<td><code>DJANGO_ALLOWED_HOSTS</code> у <code>.env</code> → <code>os.environ</code> (+ <code>WEB_HOST</code>, <code>NGROK_DOMAIN</code>)</td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code>, <code>SECURE_HSTS_SECONDS</code></td>
+<td>вимкнено (<code>DJANGO_SECURE=0</code>)</td>
+<td><code>DJANGO_SECURE=1</code></td>
+<td><code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code> у <code>.env</code></td>
+</tr>
+<tr>
+<td><code>SECURE_SSL_REDIRECT</code></td>
+<td><code>False</code></td>
+<td><code>True</code> лише якщо redirect не робить nginx</td>
+<td><code>DJANGO_SSL_REDIRECT</code> у <code>.env</code></td>
 </tr>
 <tr>
 <td><code>DATABASE_URL</code></td>
@@ -1919,16 +1953,68 @@
 - Production: nginx → <code>/staticfiles/</code> volume (без Django)</p>
 <hr />
 <h2 id="csrf-і-security">CSRF і security<a class="headerlink" href="#csrf-і-security" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Для ngrok (HTTPS):</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">if</span> <span class="n">_ngrok_domain</span> <span class="k">else</span> <span class="p">[]</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Production HTTPS (розкоментувати після отримання SSL сертифіката):</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># SESSION_COOKIE_SECURE = True</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># CSRF_COOKIE_SECURE = True</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># SECURE_SSL_REDIRECT = True</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c1"># SECURE_HSTS_SECONDS = 31536000</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ALLOWED_HOSTS — лише явно дозволені домени (не '*'):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">host</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">for</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_ALLOWED_HOSTS"</span><span class="p">,</span> <span class="s2">"localhost,127.0.0.1,[::1]"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">if</span> <span class="n">host</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">]</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># WEB_HOST — ім'я контейнера, за яким Selenium звертається до live server у тестах.</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"WEB_HOST"</span><span class="p">):</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">ALLOWED_HOSTS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WEB_HOST"</span><span class="p">])</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1"># Для ngrok (HTTPS): домен додається і в CSRF_TRUSTED_ORIGINS, і в ALLOWED_HOSTS</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">_extra_csrf_origins</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">origin</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">for</span> <span class="n">origin</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"CSRF_TRUSTED_ORIGINS"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="k">if</span> <span class="n">origin</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="p">]</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="n">_extra_csrf_origins</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="k">if</span> <span class="n">_ngrok_domain</span><span class="p">:</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="n">CSRF_TRUSTED_ORIGINS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="n">ALLOWED_HOSTS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_ngrok_domain</span><span class="p">)</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="c1"># Production HTTPS — вмикається через env (DJANGO_SECURE=1 на сервері з SSL):</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="n">SECURE_HSTS_SECONDS</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_HSTS_SECONDS"</span><span class="p">,</span> <span class="s2">"3600"</span><span class="p">))</span> <span class="k">if</span> <span class="n">_SECURE</span> <span class="k">else</span> <span class="mi">0</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="n">SECURE_SSL_REDIRECT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
 </code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Env</th>
+<th>Значення за замовчуванням</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DJANGO_ALLOWED_HOSTS</code></td>
+<td><code>localhost,127.0.0.1,[::1]</code> (у <code>docker-compose.yml</code>: <code>localhost,127.0.0.1,[::1],nginx,web</code>)</td>
+<td>список хостів через кому → <code>ALLOWED_HOSTS</code>; чужий <code>Host</code> → 400</td>
+</tr>
+<tr>
+<td><code>DJANGO_SECURE</code></td>
+<td><code>0</code></td>
+<td><code>1</code> → <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code>, HSTS</td>
+</tr>
+<tr>
+<td><code>DJANGO_HSTS_SECONDS</code></td>
+<td><code>3600</code></td>
+<td><code>SECURE_HSTS_SECONDS</code>, лише при <code>DJANGO_SECURE=1</code>; після перевірки — <code>31536000</code></td>
+</tr>
+<tr>
+<td><code>DJANGO_SSL_REDIRECT</code></td>
+<td><code>0</code></td>
+<td><code>1</code> → <code>SECURE_SSL_REDIRECT</code>; не потрібно, якщо HTTP → HTTPS робить nginx</td>
+</tr>
+</tbody>
+</table>
+<p>Локально <code>DJANGO_SECURE=0</code>: cookie з прапорцем <code>Secure</code> не надсилаються по <code>http://localhost</code>.
+Документація: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds"><code>SECURE_HSTS_SECONDS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect"><code>SECURE_SSL_REDIRECT</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header"><code>SECURE_PROXY_SSL_HEADER</code></a>, <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a>.</p>
 <hr />
 <h2 id="auth-і-session">Auth і Session<a class="headerlink" href="#auth-і-session" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
@@ -1985,16 +2071,57 @@
 <hr />
 <h2 id="швидка-довідка--що-де-встановлюється">Швидка довідка — що де встановлюється<a class="headerlink" href="#швидка-довідка--що-де-встановлюється" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>.env файл:
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  SECRET_KEY, DEBUG, ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  NGROK_DOMAIN, NGROK_AUTHTOKEN, SEED_DEMO_DATA
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>settings.py (читає з os.environ):
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>  всі вищезазначені + INSTALLED_APPS, MIDDLEWARE, CHANNEL_LAYERS, CELERY_*, STATIC_ROOT, ...
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>docker-compose.yml (передає у контейнер):
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>  DATABASE_URL, REDIS_URL, SECRET_KEY, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST,
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>  DJANGO_SETTINGS_MODULE (для celery-worker і celery-beat)
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT, CSRF_TRUSTED_ORIGINS,
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  NGROK_DOMAIN, NGROK_AUTHTOKEN, SEED_DEMO_DATA
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>settings.py (читає з os.environ):
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>  всі вищезазначені + INSTALLED_APPS, MIDDLEWARE, CHANNEL_LAYERS, CELERY_*, STATIC_ROOT, ...
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>docker-compose.yml (передає у контейнер):
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>  DATABASE_URL, REDIS_URL, SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS,
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT,
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>  CSRF_TRUSTED_ORIGINS, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST (лише сервіс selenium-tests),
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>  DJANGO_SETTINGS_MODULE (для celery-worker і celery-beat)
 </code></pre></div>
+<hr />
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>будь-який <code>Host</code> приймається, підроблені абсолютні посилання</td>
+<td><code>DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com</code></td>
+</tr>
+<tr>
+<td><code>DEBUG=True</code> у production</td>
+<td>traceback з налаштуваннями й змінними видно всім</td>
+<td><code>DJANGO_DEBUG=0</code> (значення за замовчуванням)</td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE = True</code> прямо в <code>settings.py</code></td>
+<td>локально по <code>http://</code> не вдається увійти</td>
+<td><code>DJANGO_SECURE=1</code> лише на сервері з HTTPS</td>
+</tr>
+<tr>
+<td>одразу <code>SECURE_HSTS_SECONDS = 31536000</code></td>
+<td>якщо HTTPS зламається, браузери рік не відкриють сайт по HTTP</td>
+<td>старт з <code>DJANGO_HSTS_SECONDS=3600</code></td>
+</tr>
+<tr>
+<td><code>DJANGO_SSL_REDIRECT=1</code>, коли redirect уже робить nginx</td>
+<td>зайвий шар redirect; за проксі без <code>SECURE_PROXY_SSL_HEADER</code> — нескінченний цикл</td>
+<td>redirect в одному місці</td>
+</tr>
+</tbody>
+</table>
 
 
 

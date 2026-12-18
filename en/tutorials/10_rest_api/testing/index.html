@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3777,7 +3777,7 @@
   <a href="#tests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Four tests, four rules
+        Five tests, five rules
       
     </span>
   </a>
@@ -3789,6 +3789,17 @@
     <span class="md-ellipsis">
       
         Running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4206,7 +4217,7 @@
   <a href="#tests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Four tests, four rules
+        Five tests, five rules
       
     </span>
   </a>
@@ -4218,6 +4229,17 @@
     <span class="md-ellipsis">
       
         Running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4335,7 +4357,7 @@
 <li>Alice's two notes, a personal one and a group one, give Bob both access cases.</li>
 </ul>
 <hr />
-<h2 id="tests">Four tests, four rules<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<h2 id="tests">Five tests, five rules<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_login_required</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -4357,6 +4379,14 @@
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">((</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_group_member_cannot_pin_others_note</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">        </span><span class="sd">"""A group member sees the group note, but only the owner may modify it."""</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bob</span><span class="p">)</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">is_pinned</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -4387,12 +4417,18 @@
 <td><code>pin</code> toggles back and forth</td>
 <td>the action breaks the note's state</td>
 </tr>
+<tr>
+<td><code>test_group_member_cannot_pin_others_note</code></td>
+<td><strong>reading ≠ modifying</strong>: a group member sees the note, but <code>pin</code> gives them <code>403</code></td>
+<td>the API bypasses the <code>note_edit</code> rule: Bob modifies Alice's note (<a href="../viewset_and_router/#pin-owner">why</a>)</td>
+</tr>
 </tbody>
 </table>
 <p><code>force_authenticate(user)</code> skips the login: the test checks the API, not the login form. The login itself is checked by the view tests from <a href="../../06_testing/test_views/">Step 6</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Make sure the IDOR test really catches the bug</p>
 <p>Temporarily replace the selector call in <code>NoteViewSet.list</code> with <code>Note.objects.all()</code> and run the tests: <code>test_bob_sees_only_group_notes</code> must fail. Put the selector back and the test is green again. A test that has never failed proves nothing.</p>
+<p>The same with <code>test_group_member_cannot_pin_others_note</code>: remove the <code>PermissionDenied</code> lines from <code>pin</code> — the test fails with <code>200 != 403</code>.</p>
 </div>
 <hr />
 <h2 id="run">Running<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
@@ -4402,16 +4438,41 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>System check identified no issues (0 silenced).
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>test_bob_sees_only_group_notes (notes_app.tests.test_api.NoteApiTests.test_bob_sees_only_group_notes) ... ok
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>test_create_sets_owner_from_request (notes_app.tests.test_api.NoteApiTests.test_create_sets_owner_from_request) ... ok
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>test_login_required (notes_app.tests.test_api.NoteApiTests.test_login_required) ... ok
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>test_pin_toggles (notes_app.tests.test_api.NoteApiTests.test_pin_toggles) ... ok
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>----------------------------------------------------------------------
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>Ran 4 tests in 0.959s
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>OK
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>Destroying test database for alias 'default' ('test_notes_db')...
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>test_group_member_cannot_pin_others_note (notes_app.tests.test_api.NoteApiTests.test_group_member_cannot_pin_others_note)
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>Учасник групи бачить групову нотатку, але змінювати її може лише власник. ... ok
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>test_login_required (notes_app.tests.test_api.NoteApiTests.test_login_required) ... ok
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>test_pin_toggles (notes_app.tests.test_api.NoteApiTests.test_pin_toggles) ... ok
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>----------------------------------------------------------------------
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>Ran 5 tests in 1.292s
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>OK
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>Destroying test database for alias 'default' ('test_notes_db')...
 </code></pre></div>
 <p>In CI (<code>.github/workflows/django-tests.yml</code>), <code>notes_app.tests.test_api</code> is part of both the main test run and the coverage report, so there is nothing to add.</p>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testing only "reading" a group note</td>
+<td>an action that modifies it (<code>pin</code>) can let a non-owner through unnoticed</td>
+<td>a separate test for <code>403</code> for a group member</td>
+</tr>
+<tr>
+<td>A test that has never failed</td>
+<td>proves nothing</td>
+<td>temporarily break the check and make sure the test goes red</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <p><strong>In depth:</strong> <a href="../../../08_testing_and_quality/django_testing_full/">Django Testing</a>, <a href="../../../reference/testing_cheatsheet/">Testing Cheatsheet</a>.</p>
 <p><strong>Next:</strong> <a href="../jwt_and_cache/">What's next: JWT and cache</a>.</p>

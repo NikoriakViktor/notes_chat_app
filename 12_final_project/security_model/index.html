@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1109,10 +1109,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#патерн-доступу-через-selectors" class="md-nav__link">
+  <a href="#патерн-доступу-через-selectors-і-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Патерн доступу через selectors
+        Патерн доступу через selectors і views
       
     </span>
   </a>
@@ -1143,6 +1143,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Групове ділення">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#власник-групи-groupownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Власник групи: GroupOwnership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1184,6 +1201,17 @@
     <span class="md-ellipsis">
       
         Паролі та SECRET_KEY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
       
     </span>
   </a>
@@ -1601,10 +1629,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#патерн-доступу-через-selectors" class="md-nav__link">
+  <a href="#патерн-доступу-через-selectors-і-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Патерн доступу через selectors
+        Патерн доступу через selectors і views
       
     </span>
   </a>
@@ -1635,6 +1663,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Групове ділення">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#власник-групи-groupownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Власник групи: GroupOwnership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1676,6 +1721,17 @@
     <span class="md-ellipsis">
       
         Паролі та SECRET_KEY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
       
     </span>
   </a>
@@ -1784,20 +1840,34 @@
 <hr />
 <h2 id="авторизація-і-idor-захист">Авторизація і IDOR захист<a class="headerlink" href="#авторизація-і-idor-захист" title="Permanent link">&para;</a></h2>
 <p>Всі об'єктні запити використовують scoped QuerySet — ніколи просто <code>Note.objects.get(pk=pk)</code>.</p>
-<h3 id="патерн-доступу-через-selectors">Патерн доступу через selectors<a class="headerlink" href="#патерн-доступу-через-selectors" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># selectors.py — read: owner або group member</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<h3 id="патерн-доступу-через-selectors-і-views">Патерн доступу через selectors і views<a class="headerlink" href="#патерн-доступу-через-selectors-і-views" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># notes_app/selectors.py — read: owner або group member</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_detail</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">note_id</span><span class="p">):</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">return</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">),</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># selectors.py — edit/delete: тільки owner</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_edit</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">return</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="s1">'notebook'</span><span class="p">,</span> <span class="s1">'user'</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="c1"># ... tags, upcoming reminders</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">note_id</span><span class="p">)</span>
 </code></pre></div>
-<p>Якщо <code>None</code> → <code>Http404</code> або <code>PermissionDenied</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># notes_app/views.py — edit/delete: знаходимо серед доступних, змінювати може тільки owner</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nd">@login_required</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">note_edit</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+</code></pre></div>
+<p><code>get_note_detail</code> піднімає <code>Note.DoesNotExist</code> → view перетворює його на <code>Http404</code>.
+Для списків покупок одне правило читання винесено в <code>selectors.shopping_list_access_q(user)</code>
+(owner, <code>shared_with</code> або учасник групи); його використовують <code>get_shopping_list_detail</code> і <code>shop_item_toggle</code>.
+Фільтри з <code>OR</code> через M2M (<code>shared_with</code>) завжди мають <code>.distinct()</code> — інакше <code>get()</code> падає з <code>MultipleObjectsReturned</code>.</p>
 <h3 id="що-захищає">Що захищає<a class="headerlink" href="#що-захищає" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1821,7 +1891,19 @@
 </tr>
 <tr>
 <td>Масове призначення тегів</td>
-<td><code>tag_ids</code> фільтруються: <code>Tag.objects.filter(user=user, pk__in=tag_ids)</code></td>
+<td><code>tag_ids</code> фільтруються: <code>Tag.objects.filter(id__in=tag_ids, user=user)</code></td>
+</tr>
+<tr>
+<td>Учасник групи змінює чужу нотатку через API</td>
+<td><code>NoteViewSet.pin</code>: <code>note.user_id != request.user.id</code> → DRF <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
+<td>Учасник групи виключає інших або видаляє групу</td>
+<td><code>selectors.can_manage_group()</code> → <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
+<td>Open redirect через <code>?next=</code></td>
+<td><code>url_has_allowed_host_and_scheme()</code> у <code>tag_create</code></td>
 </tr>
 </tbody>
 </table>
@@ -1853,14 +1935,84 @@
 </tr>
 </tbody>
 </table>
+<h3 id="власник-групи-groupownership">Власник групи: <code>GroupOwnership</code><a class="headerlink" href="#власник-групи-groupownership" title="Permanent link">&para;</a></h3>
+<p>Вбудований <code>Group</code> не має поля «власник», тому <code>notes_app/models.py</code> додає модель <code>GroupOwnership</code>
+(<code>group = OneToOneField(Group, CASCADE, related_name='ownership')</code>, <code>owner = FK(User, SET_NULL, null=True)</code>),
+міграція <code>0005_groupownership</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Дія</th>
+<th>Хто може</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>бачити групу, нотатки, чат</td>
+<td>будь-який учасник</td>
+</tr>
+<tr>
+<td>додати учасника</td>
+<td>будь-який учасник</td>
+</tr>
+<tr>
+<td>покинути групу</td>
+<td>будь-який учасник</td>
+</tr>
+<tr>
+<td>виключити іншого учасника</td>
+<td>власник або superuser (<code>selectors.can_manage_group</code>)</td>
+</tr>
+<tr>
+<td>видалити групу (і з нею, через CASCADE, історію чату)</td>
+<td>власник або superuser</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>services.create_group()</code> робить творця власником в одній транзакції.</li>
+<li><code>services.remove_user_from_group()</code>: якщо виходить власник — власність переходить учаснику з найменшим <code>pk</code>; якщо учасників немає — <code>owner = None</code>.</li>
+<li>Групи, створені до міграції, власника не мають: керувати ними може лише superuser (у т. ч. призначити власника в admin, <code>GroupOwnershipAdmin</code>).</li>
+</ul>
 <hr />
 <h2 id="websocket-авторизація">WebSocket авторизація<a class="headerlink" href="#websocket-авторизація" title="Permanent link">&para;</a></h2>
-<p><code>GroupChatConsumer.connect()</code> перевіряє:</p>
+<p>Перевірка відбувається на трьох рівнях:</p>
 <ol>
-<li><code>scope["user"].is_authenticated</code> — анонімний → <code>close(4003)</code>.</li>
-<li>Чи є <code>scope["user"]</code> членом групи <code>group_pk</code> → не член → <code>close(4004)</code>.</li>
+<li><strong>Origin</strong> — <code>notes_project/asgi.py</code> обгортає WebSocket-стек в <code>AllowedHostsOriginValidator</code>:
+   handshake зі сторінки чужого домену (заголовок <code>Origin</code> не з <code>ALLOWED_HOSTS</code>) відхиляється ще до consumer'а.
+   Це захист від Cross-Site WebSocket Hijacking.</li>
+<li><strong><code>GroupChatConsumer.connect()</code></strong> — <code>scope["user"].is_authenticated</code> і <code>check_membership(group_pk, user)</code> через
+   <code>database_sync_to_async</code> до <code>accept()</code>. Анонім або не учасник → <code>self.close()</code> без коду до <code>accept()</code>, handshake відхиляється.</li>
+<li><strong>Повторна перевірка на відкритому з'єднанні:</strong><ul>
+<li><code>receive()</code> викликає <code>check_membership()</code> перед збереженням кожного повідомлення → не учасник → <code>close(code=4003)</code>;</li>
+<li><code>services.remove_user_from_group()</code> після коміту (<code>transaction.on_commit</code>) надсилає в channel layer подію
+  <code>member.removed</code> → <code>member_removed()</code> закриває сокет саме цього користувача з кодом <code>4003</code>;</li>
+<li><code>services.delete_group()</code> надсилає <code>group.deleted</code> → <code>group_deleted()</code> закриває всі сокети групи з кодом <code>4004</code>.</li>
+</ul>
+</li>
 </ol>
-<p>Перевірка відбувається через <code>database_sync_to_async</code> до <code>accept()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Код закриття</th>
+<th>Коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>без коду, до <code>accept()</code></td>
+<td>анонім або не учасник під час <code>connect()</code></td>
+</tr>
+<tr>
+<td><code>4003</code></td>
+<td>доступ відкликано (виключили або вийшов з групи)</td>
+</tr>
+<tr>
+<td><code>4004</code></td>
+<td>групу видалено</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="csrf">CSRF<a class="headerlink" href="#csrf" title="Permanent link">&para;</a></h2>
 <p>Django CSRF middleware активна за замовчуванням (<code>CsrfViewMiddleware</code> у <code>MIDDLEWARE</code>).</p>
@@ -1868,17 +2020,78 @@
 <hr />
 <h2 id="debugexceptionmiddleware"><code>DebugExceptionMiddleware</code><a class="headerlink" href="#debugexceptionmiddleware" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
-<p class="admonition-title">Production security issue</p>
-<p><code>notes_project/middleware.py</code> реалізує <code>DebugExceptionMiddleware</code>, який повертає повний traceback у браузер <strong>без перевірки <code>DEBUG</code></strong>.
-У production це розкриває деталі реалізації клієнтам.
-Залишається у навчальних цілях — перед деплоєм у production необхідно видалити або обмежити умовою <code>if settings.DEBUG</code>.</p>
+<p class="admonition-title">Лише для розробки</p>
+<p><code>notes_project/middleware.py</code> реалізує <code>DebugExceptionMiddleware</code>, який повертає повний traceback у браузер.
+У <code>notes_project/settings.py</code> він додається в <code>MIDDLEWARE</code> <strong>лише всередині <code>if DEBUG:</code></strong>, тому з <code>DJANGO_DEBUG=0</code> не активний.
+Ніколи не вмикай <code>DEBUG</code> у production: traceback розкриває шляхи, версії і значення змінних.
+Так само view не повинні перехоплювати <code>Exception</code>, щоб повернути traceback:
+при <code>DEBUG=False</code> Django сам віддає стандартну сторінку 500 і пише помилку в лог.</p>
 </div>
 <hr />
 <h2 id="паролі-та-secret_key">Паролі та SECRET_KEY<a class="headerlink" href="#паролі-та-secret_key" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Паролі хешуються Django PBKDF2 за замовчуванням.</li>
 <li><code>SECRET_KEY</code> читається з environment variable (<code>.env</code> → <code>docker-compose.yml</code>).</li>
-<li><code>DEBUG=False</code> і <code>ALLOWED_HOSTS</code> потрібні перед production деплоєм.</li>
+<li><code>DEBUG</code> читається з <code>DJANGO_DEBUG</code> (<code>"1"</code> → <code>True</code>, за замовчуванням <code>False</code>).</li>
+<li><code>ALLOWED_HOSTS</code> читається з <code>DJANGO_ALLOWED_HOSTS</code> (через кому); до нього додаються <code>WEB_HOST</code> і <code>NGROK_DOMAIN</code>, якщо задані. <code>'*'</code> не використовується.</li>
+<li>Secure cookies і HSTS вмикаються <code>DJANGO_SECURE=1</code> (<code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code>). Перевірка: <code>python manage.py check --deploy</code>.</li>
+</ul>
+<p>Перевіряють тести <code>GroupOwnershipViewTest</code>, <code>GroupShoppingListAccessTest</code>, <code>GroupChatAccessRevokedTest</code>, <code>WebSocketOriginTest</code>.</p>
+<hr />
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Note.objects.get(pk=pk)</code> без фільтра за користувачем</td>
+<td>IDOR: чужа нотатка за <code>pk</code></td>
+<td>scoped QuerySet <code>Q(user=user) \| Q(group__in=user_groups)</code></td>
+</tr>
+<tr>
+<td><code>OR</code>-фільтр через M2M без <code>.distinct()</code></td>
+<td>дублікати рядків, <code>get()</code> → <code>MultipleObjectsReturned</code></td>
+<td><code>.distinct()</code></td>
+</tr>
+<tr>
+<td><code>?next=</code> без перевірки</td>
+<td>open redirect на чужий сайт</td>
+<td><code>url_has_allowed_host_and_scheme()</code></td>
+</tr>
+<tr>
+<td>API-дія без перевірки власника</td>
+<td>учасник групи змінює чужу нотатку</td>
+<td><code>note.user_id != request.user.id</code> → <code>PermissionDenied</code></td>
+</tr>
+<tr>
+<td>керувати групою може будь-який учасник</td>
+<td>видалення групи з усією історією чату</td>
+<td><code>GroupOwnership</code> + <code>can_manage_group()</code></td>
+</tr>
+<tr>
+<td>членство перевіряється лише в <code>connect()</code></td>
+<td>виключений учасник далі пише в чат</td>
+<td><code>check_membership()</code> у <code>receive()</code> + подія <code>member.removed</code></td>
+</tr>
+<tr>
+<td>view перехоплює <code>Exception</code> і віддає traceback</td>
+<td>витік шляхів, версій, змінних</td>
+<td>не перехоплювати; при <code>DEBUG=False</code> Django віддає сторінку 500</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Документація:</strong></p>
+<ul>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/security/">Безпека в Django</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#debug"><code>DEBUG</code></a>, <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects">Q-об'єкти</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct"><code>distinct()</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/exceptions/#multipleobjectsreturned"><code>MultipleObjectsReturned</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield"><code>OneToOneField</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model"><code>Group</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/migrations/">Міграції</a>, <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit"><code>on_commit</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView"><code>LoginView</code> і <code>next</code></a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html">OWASP: Unvalidated Redirects</a></li>
+<li><a href="https://www.django-rest-framework.org/api-guide/permissions/">DRF permissions</a>, <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels security</a>, <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels authentication</a></li>
 </ul>
 
 

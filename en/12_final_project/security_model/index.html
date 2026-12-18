@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1109,10 +1109,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#access-pattern-through-selectors" class="md-nav__link">
+  <a href="#access-pattern-through-selectors-and-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Access pattern through selectors
+        Access pattern through selectors and views
       
     </span>
   </a>
@@ -1143,6 +1143,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Group sharing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-owner-groupownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group owner: GroupOwnership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1184,6 +1201,17 @@
     <span class="md-ellipsis">
       
         Passwords and SECRET_KEY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -1601,10 +1629,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#access-pattern-through-selectors" class="md-nav__link">
+  <a href="#access-pattern-through-selectors-and-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Access pattern through selectors
+        Access pattern through selectors and views
       
     </span>
   </a>
@@ -1635,6 +1663,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Group sharing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-owner-groupownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group owner: GroupOwnership
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1676,6 +1721,17 @@
     <span class="md-ellipsis">
       
         Passwords and SECRET_KEY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -1784,20 +1840,34 @@
 <hr />
 <h2 id="authorization-and-idor-protection">Authorization and IDOR protection<a class="headerlink" href="#authorization-and-idor-protection" title="Permanent link">&para;</a></h2>
 <p>All object queries use a scoped QuerySet, never a bare <code>Note.objects.get(pk=pk)</code>.</p>
-<h3 id="access-pattern-through-selectors">Access pattern through selectors<a class="headerlink" href="#access-pattern-through-selectors" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># selectors.py — read: owner or group member</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<h3 id="access-pattern-through-selectors-and-views">Access pattern through selectors and views<a class="headerlink" href="#access-pattern-through-selectors-and-views" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># notes_app/selectors.py — read: owner or group member</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_detail</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">note_id</span><span class="p">):</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">return</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">),</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># selectors.py — edit/delete: owner only</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_edit</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">return</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="s1">'notebook'</span><span class="p">,</span> <span class="s1">'user'</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="c1"># ... tags, upcoming reminders</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">note_id</span><span class="p">)</span>
 </code></pre></div>
-<p>If the result is <code>None</code> → <code>Http404</code> or <code>PermissionDenied</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># notes_app/views.py — edit/delete: find it among accessible notes, only the owner may change it</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nd">@login_required</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">note_edit</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+</code></pre></div>
+<p><code>get_note_detail</code> raises <code>Note.DoesNotExist</code> → the view turns it into <code>Http404</code>.
+For shopping lists the single read rule lives in <code>selectors.shopping_list_access_q(user)</code>
+(owner, <code>shared_with</code> or a group member); it is used by <code>get_shopping_list_detail</code> and <code>shop_item_toggle</code>.
+<code>OR</code> filters across an M2M (<code>shared_with</code>) always have <code>.distinct()</code>, otherwise <code>get()</code> fails with <code>MultipleObjectsReturned</code>.</p>
 <h3 id="what-it-protects-against">What it protects against<a class="headerlink" href="#what-it-protects-against" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1821,7 +1891,19 @@
 </tr>
 <tr>
 <td>Mass assignment of tags</td>
-<td><code>tag_ids</code> are filtered: <code>Tag.objects.filter(user=user, pk__in=tag_ids)</code></td>
+<td><code>tag_ids</code> are filtered: <code>Tag.objects.filter(id__in=tag_ids, user=user)</code></td>
+</tr>
+<tr>
+<td>A group member changes someone else's note through the API</td>
+<td><code>NoteViewSet.pin</code>: <code>note.user_id != request.user.id</code> → DRF <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
+<td>A group member removes others or deletes the group</td>
+<td><code>selectors.can_manage_group()</code> → <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
+<td>Open redirect via <code>?next=</code></td>
+<td><code>url_has_allowed_host_and_scheme()</code> in <code>tag_create</code></td>
 </tr>
 </tbody>
 </table>
@@ -1853,14 +1935,84 @@
 </tr>
 </tbody>
 </table>
+<h3 id="group-owner-groupownership">Group owner: <code>GroupOwnership</code><a class="headerlink" href="#group-owner-groupownership" title="Permanent link">&para;</a></h3>
+<p>The built-in <code>Group</code> has no "owner" field, so <code>notes_app/models.py</code> adds the <code>GroupOwnership</code> model
+(<code>group = OneToOneField(Group, CASCADE, related_name='ownership')</code>, <code>owner = FK(User, SET_NULL, null=True)</code>),
+migration <code>0005_groupownership</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Who may do it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>see the group, its notes, the chat</td>
+<td>any member</td>
+</tr>
+<tr>
+<td>add a member</td>
+<td>any member</td>
+</tr>
+<tr>
+<td>leave the group</td>
+<td>any member</td>
+</tr>
+<tr>
+<td>remove another member</td>
+<td>the owner or a superuser (<code>selectors.can_manage_group</code>)</td>
+</tr>
+<tr>
+<td>delete the group (and with it, through CASCADE, the chat history)</td>
+<td>the owner or a superuser</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>services.create_group()</code> makes the creator the owner in one transaction.</li>
+<li><code>services.remove_user_from_group()</code>: if the owner leaves, ownership passes to the member with the lowest <code>pk</code>; if no members are left, <code>owner = None</code>.</li>
+<li>Groups created before the migration have no owner: only a superuser can manage them (including assigning an owner in the admin, <code>GroupOwnershipAdmin</code>).</li>
+</ul>
 <hr />
 <h2 id="websocket-authorization">WebSocket authorization<a class="headerlink" href="#websocket-authorization" title="Permanent link">&para;</a></h2>
-<p><code>GroupChatConsumer.connect()</code> checks:</p>
+<p>The check happens on three levels:</p>
 <ol>
-<li><code>scope["user"].is_authenticated</code> — anonymous → <code>close(4003)</code>.</li>
-<li>Whether <code>scope["user"]</code> is a member of group <code>group_pk</code> → not a member → <code>close(4004)</code>.</li>
+<li><strong>Origin</strong>: <code>notes_project/asgi.py</code> wraps the WebSocket stack in <code>AllowedHostsOriginValidator</code>:
+   a handshake from a foreign domain's page (an <code>Origin</code> header not in <code>ALLOWED_HOSTS</code>) is rejected before the consumer.
+   This is the protection against Cross-Site WebSocket Hijacking.</li>
+<li><strong><code>GroupChatConsumer.connect()</code></strong>: <code>scope["user"].is_authenticated</code> and <code>check_membership(group_pk, user)</code> through
+   <code>database_sync_to_async</code> before <code>accept()</code>. Anonymous or non-member → <code>self.close()</code> without a code before <code>accept()</code>, the handshake is rejected.</li>
+<li><strong>Re-check on an open connection:</strong><ul>
+<li><code>receive()</code> calls <code>check_membership()</code> before saving each message → not a member → <code>close(code=4003)</code>;</li>
+<li><code>services.remove_user_from_group()</code> sends a <code>member.removed</code> event to the channel layer after commit
+  (<code>transaction.on_commit</code>) → <code>member_removed()</code> closes the socket of exactly that user with code <code>4003</code>;</li>
+<li><code>services.delete_group()</code> sends <code>group.deleted</code> → <code>group_deleted()</code> closes all sockets of the group with code <code>4004</code>.</li>
+</ul>
+</li>
 </ol>
-<p>The check runs through <code>database_sync_to_async</code> before <code>accept()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Close code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no code, before <code>accept()</code></td>
+<td>anonymous or non-member during <code>connect()</code></td>
+</tr>
+<tr>
+<td><code>4003</code></td>
+<td>access revoked (removed from or left the group)</td>
+</tr>
+<tr>
+<td><code>4004</code></td>
+<td>the group was deleted</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="csrf">CSRF<a class="headerlink" href="#csrf" title="Permanent link">&para;</a></h2>
 <p>Django's CSRF middleware is active by default (<code>CsrfViewMiddleware</code> in <code>MIDDLEWARE</code>).</p>
@@ -1868,17 +2020,78 @@
 <hr />
 <h2 id="debugexceptionmiddleware"><code>DebugExceptionMiddleware</code><a class="headerlink" href="#debugexceptionmiddleware" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
-<p class="admonition-title">Production security issue</p>
-<p><code>notes_project/middleware.py</code> implements <code>DebugExceptionMiddleware</code>, which returns the full traceback to the browser <strong>without checking <code>DEBUG</code></strong>.
-In production this exposes implementation details to clients.
-It is kept for teaching purposes; before deploying to production you must remove it or restrict it with an <code>if settings.DEBUG</code> condition.</p>
+<p class="admonition-title">Development only</p>
+<p><code>notes_project/middleware.py</code> implements <code>DebugExceptionMiddleware</code>, which returns the full traceback to the browser.
+In <code>notes_project/settings.py</code> it is added to <code>MIDDLEWARE</code> <strong>only inside <code>if DEBUG:</code></strong>, so with <code>DJANGO_DEBUG=0</code> it is not active.
+Never enable <code>DEBUG</code> in production: a traceback reveals paths, versions and variable values.
+Likewise, views must not catch <code>Exception</code> to return a traceback:
+with <code>DEBUG=False</code> Django itself returns the standard 500 page and logs the error.</p>
 </div>
 <hr />
 <h2 id="passwords-and-secret_key">Passwords and SECRET_KEY<a class="headerlink" href="#passwords-and-secret_key" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Passwords are hashed with Django's PBKDF2 by default.</li>
 <li><code>SECRET_KEY</code> is read from an environment variable (<code>.env</code> → <code>docker-compose.yml</code>).</li>
-<li><code>DEBUG=False</code> and <code>ALLOWED_HOSTS</code> are required before a production deployment.</li>
+<li><code>DEBUG</code> is read from <code>DJANGO_DEBUG</code> (<code>"1"</code> → <code>True</code>, <code>False</code> by default).</li>
+<li><code>ALLOWED_HOSTS</code> is read from <code>DJANGO_ALLOWED_HOSTS</code> (comma-separated); <code>WEB_HOST</code> and <code>NGROK_DOMAIN</code> are appended when set. <code>'*'</code> is not used.</li>
+<li>Secure cookies and HSTS are switched on with <code>DJANGO_SECURE=1</code> (<code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code>). Check: <code>python manage.py check --deploy</code>.</li>
+</ul>
+<p>Checked by the tests <code>GroupOwnershipViewTest</code>, <code>GroupShoppingListAccessTest</code>, <code>GroupChatAccessRevokedTest</code>, <code>WebSocketOriginTest</code>.</p>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Note.objects.get(pk=pk)</code> without a user filter</td>
+<td>IDOR: someone else's note by <code>pk</code></td>
+<td>a scoped QuerySet <code>Q(user=user) \| Q(group__in=user_groups)</code></td>
+</tr>
+<tr>
+<td>an <code>OR</code> filter across an M2M without <code>.distinct()</code></td>
+<td>duplicate rows, <code>get()</code> → <code>MultipleObjectsReturned</code></td>
+<td><code>.distinct()</code></td>
+</tr>
+<tr>
+<td><code>?next=</code> without a check</td>
+<td>open redirect to a foreign site</td>
+<td><code>url_has_allowed_host_and_scheme()</code></td>
+</tr>
+<tr>
+<td>an API action without an owner check</td>
+<td>a group member changes someone else's note</td>
+<td><code>note.user_id != request.user.id</code> → <code>PermissionDenied</code></td>
+</tr>
+<tr>
+<td>any member can manage a group</td>
+<td>the group is deleted with the whole chat history</td>
+<td><code>GroupOwnership</code> + <code>can_manage_group()</code></td>
+</tr>
+<tr>
+<td>membership is checked only in <code>connect()</code></td>
+<td>a removed member keeps writing to the chat</td>
+<td><code>check_membership()</code> in <code>receive()</code> + the <code>member.removed</code> event</td>
+</tr>
+<tr>
+<td>a view catches <code>Exception</code> and returns a traceback</td>
+<td>paths, versions and variables leak</td>
+<td>don't catch it; with <code>DEBUG=False</code> Django returns the 500 page</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/security/">Security in Django</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#debug"><code>DEBUG</code></a>, <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects">Q objects</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct"><code>distinct()</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/exceptions/#multipleobjectsreturned"><code>MultipleObjectsReturned</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield"><code>OneToOneField</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model"><code>Group</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/migrations/">Migrations</a>, <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit"><code>on_commit</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView"><code>LoginView</code> and <code>next</code></a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html">OWASP: Unvalidated Redirects</a></li>
+<li><a href="https://www.django-rest-framework.org/api-guide/permissions/">DRF permissions</a>, <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels security</a>, <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels authentication</a></li>
 </ul>
 
 

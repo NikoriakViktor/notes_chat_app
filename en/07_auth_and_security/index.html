@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4665,6 +4665,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4895,16 +4906,27 @@
 <td><code>group members (WS)</code></td>
 <td>—</td>
 </tr>
+<tr>
+<td>Group (remove a member, delete the group)</td>
+<td><code>group members</code></td>
+<td><code>owner</code> (<code>GroupOwnership</code>) or superuser</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Security settings in Notes Chat App:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># settings.py</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># JS cannot read the cookie</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s1">'Lax'</span>  <span class="c1"># CSRF protection via the cookie</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">CSRF_COOKIE_SECURE</span>      <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># CSRF cookie over HTTPS only</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">X_FRAME_OPTIONS</span>         <span class="o">=</span> <span class="s1">'DENY'</span>  <span class="c1"># clickjacking protection</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">SECURE_SSL_REDIRECT</span>     <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># HTTP → HTTPS redirect (prod)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">X_FRAME_OPTIONS</span>         <span class="o">=</span> <span class="s1">'DENY'</span>  <span class="c1"># clickjacking protection</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># HTTPS settings are switched on via env (DJANGO_SECURE=1 on a server with HTTPS):</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>   <span class="c1"># session cookie over HTTPS only</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">CSRF_COOKIE_SECURE</span>    <span class="o">=</span> <span class="n">_SECURE</span>   <span class="c1"># CSRF cookie over HTTPS only</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">SECURE_SSL_REDIRECT</span>   <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>  <span class="c1"># HTTP → HTTPS (if nginx doesn't do it)</span>
 </code></pre></div>
+<p>Via env, because locally the site runs over <code>http://</code>, and the browser does not send cookies with the <code>Secure</code> flag over HTTP.
+Documentation: <a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#session-cookie-secure"><code>SESSION_COOKIE_SECURE</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-cookie-secure"><code>CSRF_COOKIE_SECURE</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect"><code>SECURE_SSL_REDIRECT</code></a>.</p>
 <p><strong>WebSocket authentication:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># consumers.py</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -4939,7 +4961,11 @@
 </tr>
 <tr>
 <td><code>notes_app/consumers.py</code></td>
-<td><code>check_membership()</code> in <code>connect()</code></td>
+<td><code>check_membership()</code> in <code>connect()</code> and again in <code>receive()</code></td>
+</tr>
+<tr>
+<td><code>notes_project/asgi.py</code></td>
+<td><code>AllowedHostsOriginValidator</code>: the <code>Origin</code> check for WebSocket</td>
 </tr>
 <tr>
 <td><code>notes_project/settings.py</code></td>
@@ -4970,6 +4996,45 @@
 <li>What does Django check on every request via <code>CsrfViewMiddleware</code>?</li>
 <li>Why must <code>SecurityMiddleware</code> be first in <code>MIDDLEWARE</code>?</li>
 </ul>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>Django accepts any <code>Host</code>, poisoned links (e.g. in the password reset email)</td>
+<td>an explicit list in <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE = True</code> hard-coded</td>
+<td>you can't log in locally over <code>http://</code></td>
+<td><code>DJANGO_SECURE=1</code> only on a server with HTTPS</td>
+</tr>
+<tr>
+<td>any member can manage a group</td>
+<td>a member removes others or deletes the group along with the chat history</td>
+<td><code>GroupOwnership</code> + <code>selectors.can_manage_group()</code> → <code>PermissionDenied</code></td>
+</tr>
+<tr>
+<td>WebSocket without an <code>Origin</code> check</td>
+<td>a foreign site opens the chat on the user's behalf (CSWSH)</td>
+<td><code>AllowedHostsOriginValidator</code> in <code>asgi.py</code></td>
+</tr>
+<tr>
+<td>membership is checked only in <code>connect()</code></td>
+<td>a removed member keeps writing to the chat</td>
+<td><code>check_membership()</code> in <code>receive()</code> too</td>
+</tr>
+</tbody>
+</table>
+<p>Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Host header</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model"><code>Group</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied"><code>PermissionDenied</code></a>, <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels security</a>.</p>
 <hr />
 <p><strong>Next →</strong> <a href="../08_testing_and_quality/">Part VIII. Testing and Quality</a> — how to prove everything is correct.</p>
 

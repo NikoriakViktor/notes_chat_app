@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4486,33 +4486,37 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>OK
 </code></pre></div>
-<p>Worker і Beat разом — <code>celery -A notes_project worker -B -l info</code> з <code>REDIS_URL=redis://localhost:6379/0</code> (у <code>docker-compose.yml</code> це два окремі сервіси, <code>celery-worker</code> і <code>celery-beat</code>). Рядки з логу через хвилину після старту (у перевірці Redis слухав інший порт; тут показано стандартний 6379, <code>:**@</code> — так Celery маскує пароль у URL):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[... INFO/MainProcess] Connected to redis://:**@localhost:6379/1
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[... INFO/MainProcess] celery@&lt;host&gt; ready.
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[... INFO/Beat] Scheduler: Sending due task send-reminders-every-minute (notes_app.tasks.send_reminder_notifications)
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[... INFO/MainProcess] Task notes_app.tasks.send_reminder_notifications[32c009c5-...] received
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>[... INFO/ForkPoolWorker-15] Task notes_app.tasks.send_reminder_notifications[32c009c5-...] succeeded in 0.02193124301265925s: None
+<p>Зараз у <code>test_tasks</code> 21 тест: до наведених 18 додано <code>SendReminderIdempotencyTest</code> (3). Запуск у Docker разом із consumer-тестами кроку 7:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>notes_app.tests.test_consumers<span class="w"> </span>notes_app.tests.test_tasks<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
+<p>Worker і Beat разом — <code>celery -A notes_project worker -B -l info</code> з <code>REDIS_URL=redis://localhost:6379/0</code> (у <code>docker-compose.yml</code> це два окремі сервіси, <code>celery-worker</code> і <code>celery-beat</code>). Рядки з логу через хвилину після старту (у перевірці Redis слухав інший порт; тут показано стандартний 6379, <code>:**@</code> — так Celery маскує пароль у URL):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[... INFO/MainProcess] Connected to redis://:**@localhost:6379/1
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>[... INFO/MainProcess] celery@&lt;host&gt; ready.
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>[... INFO/Beat] Scheduler: Sending due task send-reminders-every-minute (notes_app.tasks.send_reminder_notifications)
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>[... INFO/MainProcess] Task notes_app.tasks.send_reminder_notifications[32c009c5-...] received
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>[... INFO/ForkPoolWorker-15] Task notes_app.tasks.send_reminder_notifications[32c009c5-...] succeeded in 0.02193124301265925s: None
+</code></pre></div>
+<p><code>send_reminder_notifications</code> повертає кількість надісланих листів, тож рядок <code>succeeded in ...s:</code> закінчується числом (<code>0</code>, якщо прострочених нагадувань немає), а не <code>None</code>, як у лозі вище.</p>
 <p>Celery підключився до Redis <strong>DB 1</strong> (<code>/1</code>), хоча <code>REDIS_URL</code> закінчується на <code>/0</code>: <code>settings.py</code> робить <code>_REDIS_URL.replace("/0", "/1")</code>, щоб черга Celery не змішувалась із channel layer Channels (DB 0).</p>
 <p>Ручний прогін задачі без Celery — створити прострочене нагадування і викликати функцію напряму:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ python manage.py shell -c "...Reminder.objects.create(note=n, remind_at=timezone.now() - timedelta(minutes=2), message='Ручний тест!')..."
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Created reminder id: 13
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>$ python manage.py shell -c "from notes_app.tasks import send_reminder_notifications; send_reminder_notifications()"
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Content-Type: text/plain; charset="utf-8"
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>...
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>Subject: =?utf-8?b?0J3QsNCz0LDQtNGD0LLQsNC90L3Rjzog...?=
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>From: noreply@notes.local
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>To: alice@demo.example.com
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>...
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>Ручний тест!
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>-------------------------------------------------------------------------------
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>$ python manage.py shell -c "from notes_app.models import Reminder; print('Sent:', Reminder.objects.filter(is_sent=True).count())"
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>Sent: 1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ python manage.py shell -c "...Reminder.objects.create(note=n, remind_at=timezone.now() - timedelta(minutes=2), message='Ручний тест!')..."
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Created reminder id: 13
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>$ python manage.py shell -c "from notes_app.tasks import send_reminder_notifications; send_reminder_notifications()"
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Content-Type: text/plain; charset="utf-8"
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>...
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Subject: =?utf-8?b?0J3QsNCz0LDQtNGD0LLQsNC90L3Rjzog...?=
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>From: noreply@notes.local
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>To: alice@demo.example.com
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>...
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>Ручний тест!
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>-------------------------------------------------------------------------------
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>$ python manage.py shell -c "from notes_app.models import Reminder; print('Sent:', Reminder.objects.filter(is_sent=True).count())"
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>Sent: 1
 </code></pre></div>
 <p><code>EMAIL_BACKEND</code> за замовчуванням — <code>console</code>, тож лист друкується в термінал (у Docker — <code>docker compose logs web</code> / <code>celery-worker</code>). <code>Subject</code> закодовано MIME: це <code>Нагадування: &lt;назва нотатки&gt;</code>. Перевірено на PostgreSQL 16 + Redis 7 з демо-даними <code>seed_demo_data --force</code>; <code>id</code> і кількість у твоїй базі будуть іншими.</p>
 <p>HTTP-ендпоінт для toast'ів (Django test client):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>anon  GET /reminders/check/   302 /accounts/login/?next=/reminders/check/
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alice GET /reminders/check/   200 application/json  ключі: ['reminders']
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>anon  GET /reminders/check/   302 /accounts/login/?next=/reminders/check/
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>alice GET /reminders/check/   200 application/json  ключі: ['reminders']
 </code></pre></div>
 <p>Browser toast у справжньому браузері тут перевірено Selenium-тестами <code>SeleniumReminderToastTest</code> (4 тести — <code>ok</code> у локальному прогоні з Remote Chrome, див. <a href="../../06_testing/checkpoint/#check">крок 6</a>).</p>
 <h2 id="checklist">Чекліст<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
@@ -4522,13 +4526,15 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>CELERY_BEAT_SCHEDULE</code> = <code>{'send-reminders-every-minute': {'task': 'notes_app.tasks.send_reminder_notifications', 'schedule': 60.0}}</code>; у лозі Beat — <code>Sending due task send-reminders-every-minute</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>celery-worker</code> і <code>celery-beat</code> — окремі сервіси в <code>docker-compose.yml</code>; <code>celery-beat</code> — рівно один екземпляр.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Задачі — <code>@shared_task</code> (не <code>@app.task</code>) у <code>notes_app/tasks.py</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>send_reminder_notifications</code> бере прострочені нагадування з <code>select_related('note__user')</code> і зберігає <code>save(update_fields=['is_sent'])</code>; ручний прогін робить <code>is_sent=True</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Повторення — <code>relativedelta(days=1 / weeks=1 / months=1)</code> у <code>_schedule_next</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>send_reminder_notifications</code> захоплює прострочені нагадування в <code>transaction.atomic()</code> через <code>select_for_update(skip_locked=True, of=('self',))</code> + <code>select_related('note__user')</code> і позначає пачку <code>update(is_sent=True)</code> <strong>до</strong> відправки; ручний прогін робить <code>is_sent=True</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Листи надсилаються <strong>після</strong> коміту, з <code>fail_silently=False</code>; при помилці — <code>logger.exception(...)</code> і <code>is_sent=False</code>; задача повертає кількість листів.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Повторення — <code>relativedelta(days=1 / weeks=1 / months=1)</code> у <code>_schedule_next</code>; <code>next_at</code> підганяється в майбутнє (<code>while next_at &lt;= now</code>), запис створюється через <code>get_or_create</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>GET /reminders/check/</code> для залогіненого → <code>200</code>, <code>application/json</code>, <code>{"reminders": [...]}</code>; для аноніма → <code>302</code> на логін (<code>@login_required</code>).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>reminders.js</code> опитує ендпоінт одразу і далі кожні <code>POLL_INTERVAL = 60_000</code> мс; текст іде через <code>escapeHtml()</code>; <code>sessionStorage</code> не показує той самий toast двічі за сесію; контейнер <code>#reminder-toast-container</code> у <code>base.html</code> має <code>aria-live="polite"</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_tasks</code> → <code>Ran 18 tests</code>, <code>OK</code>; тести використовують <code>@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')</code> і перевіряють <code>mail.outbox</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_tasks</code> → <code>Ran 21 tests</code>, <code>OK</code> (з <code>SendReminderIdempotencyTest</code>); тести використовують <code>@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')</code> і перевіряють <code>mail.outbox</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити, чому довга задача не може виконуватись усередині view.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити, що станеться, якщо запустити два <code>celery-beat</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити, чому другий воркер з <code>skip_locked=True</code> не надсилає ті самі листи і чому листи йдуть після коміту.</li>
 </ul>
 <h2 id="mistakes">Типові помилки<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
 <table>
@@ -4557,8 +4563,18 @@
 </tr>
 <tr>
 <td>Кожне нагадування приходить двічі</td>
-<td>запущено два <code>celery-beat</code></td>
-<td>один екземпляр Beat; для кількох — <code>django-celery-beat</code> з блокуванням у БД</td>
+<td>лист надсилається до позначки <code>is_sent</code>, без <code>select_for_update</code>, а прогони перекриваються (два <code>celery-beat</code>, довгий прогін, повторна доставка)</td>
+<td>«захопити, потім діяти»: <code>select_for_update(skip_locked=True)</code> + <code>is_sent=True</code> до листа (див. <a href="../implementation/#чому-задача-має-бути-ідемпотентною">Реалізація</a>); Beat — один екземпляр</td>
+</tr>
+<tr>
+<td>Після простою воркера приходить серія «щоденних» листів, по одному щохвилини</td>
+<td>наступне нагадування створюється в минулому (<code>remind_at + delta</code>)</td>
+<td><code>while next_at &lt;= now: next_at += delta</code></td>
+</tr>
+<tr>
+<td>Лист не прийшов, у лозі <code>Не вдалося надіслати нагадування &lt;id&gt;</code></td>
+<td>SMTP недоступний; <code>is_sent</code> повернуто у <code>False</code></td>
+<td>виправ <code>EMAIL_*</code>; наступний прогін Beat надішле лист сам</td>
 </tr>
 <tr>
 <td>Лист не приходить на пошту</td>
@@ -4580,48 +4596,66 @@
 <h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
 <h3 id="worked-example">Розібраний приклад: що робить <code>send_reminder_notifications</code> за один прохід<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
 <p>Ручний прогін з розділу «Перевір» — це рівно те, що робить Beat кожні 60 секунд:</p>
-<div class="highlight"><span class="filename">notes_app/tasks.py (фрагмент)</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">now</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">pending</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'note__user'</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">remind_at__lte</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">user</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">user</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="n">send_mail</span><span class="p">(</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>            <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>            <span class="o">...</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="p">)</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">reminder</span><span class="o">.</span><span class="n">is_sent</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">reminder</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s1">'is_sent'</span><span class="p">])</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="n">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">)</span>
+<div class="highlight"><span class="filename">notes_app/tasks.py (фрагмент)</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">now</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">batch</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="o">.</span><span class="n">select_for_update</span><span class="p">(</span><span class="n">skip_locked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">of</span><span class="o">=</span><span class="p">(</span><span class="s1">'self'</span><span class="p">,))</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'note__user'</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">remind_at__lte</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'remind_at'</span><span class="p">)[:</span><span class="n">batch_size</span><span class="p">]</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="k">return</span> <span class="mi">0</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">pk</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">])</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>        <span class="n">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">sent</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="n">user</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">user</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="k">continue</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        <span class="n">send_mail</span><span class="p">(</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>            <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>            <span class="o">...</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>            <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        <span class="p">)</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="n">sent</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Не вдалося надіслати нагадування </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>        <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="k">return</span> <span class="n">sent</span>
 </code></pre></div>
 <ol>
 <li><code>select_related('note__user')</code> — нотатка й власник приходять одним JOIN: без нього кожна ітерація робила б ще 2 запити.</li>
-<li><code>is_sent=False</code> у фільтрі + <code>is_sent = True</code> після відправки — наступний прохід Beat цього нагадування вже не візьме.</li>
-<li><code>update_fields=['is_sent']</code> — <code>UPDATE</code> одного стовпця, а не всього рядка.</li>
-<li><code>_schedule_next</code> для <code>daily</code> / <code>weekly</code> / <code>monthly</code> створює наступне нагадування.</li>
+<li><code>select_for_update(skip_locked=True, of=('self',))</code> у <code>transaction.atomic()</code> — рядки <code>Reminder</code> заблоковано до коміту; паралельний прогін їх пропускає. <code>of=('self',)</code> не блокує рядки нотаток і користувачів із JOIN.</li>
+<li><code>is_sent=False</code> у фільтрі + <code>update(is_sent=True)</code> <strong>до</strong> відправки — наступний прохід Beat цього нагадування вже не візьме. Один <code>UPDATE</code> для всієї пачки, і змінюється лише стовпець <code>is_sent</code>.</li>
+<li><code>_schedule_next</code> для <code>daily</code> / <code>weekly</code> / <code>monthly</code> створює наступне нагадування через <code>get_or_create</code> і ніколи в минулому.</li>
+<li>Листи — після коміту; помилка SMTP → лог + <code>is_sent=False</code> → повтор через хвилину.</li>
 </ol>
+<p>Діаграма двох прогонів, що перекриваються, — у <a href="../implementation/#чому-задача-має-бути-ідемпотентною">Реалізації</a>.</p>
 <p>Чому <code>relativedelta</code>, а не <code>timedelta</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&gt;&gt;&gt; datetime(2024, 1, 31) + relativedelta(months=1)
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2024-02-29 00:00:00
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>&gt;&gt;&gt; datetime(2024, 1, 31) + timedelta(days=30)
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>2024-03-01 00:00:00
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>&gt;&gt;&gt; datetime(2024, 1, 31) + relativedelta(months=1)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2024-02-29 00:00:00
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>&gt;&gt;&gt; datetime(2024, 1, 31) + timedelta(days=30)
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>2024-03-01 00:00:00
 </code></pre></div>
 <h3 id="modify">Зміни приклад<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Додай <code>repeat_pattern = 'yearly'</code> з <code>relativedelta(years=1)</code> — і в <code>REPEAT_CHOICES</code> моделі (потрібна міграція), і в <code>delta_map</code>.</li>
-<li>Поверни з задачі <code>{"sent": n}</code> замість <code>None</code> і подивись, як змінився рядок <code>succeeded in ...s: ...</code> у лозі worker'а.</li>
+<li>Задача вже повертає число листів. Поверни замість нього <code>{"claimed": len(batch), "sent": sent}</code> і подивись, як змінився рядок <code>succeeded in ...s: ...</code> у лозі worker'а. Не забудь про ранній <code>return 0</code> і про тести <code>SendReminderIdempotencyTest</code>, які порівнюють результат із числом.</li>
 </ol>
 <h3 id="try-yourself">Спробуй самостійно<a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Перевірка воркера:</strong> <code>docker compose up -d</code>, потім <code>docker compose logs -f celery-beat</code> — чекай <code>Sending due task send-reminders-every-minute</code>.</li>
 <li><strong>Browser toast:</strong> увійди у браузері, створи нагадування в минулому (як у розділі «Перевір»), відкрий <code>/notes/</code> — toast з'являється внизу праворуч після першого запиту до <code>/reminders/check/</code>. DevTools → Network → перевір JSON.</li>
-<li><strong>Масштабування (дослідницьке):</strong> що станеться з двома <code>celery-beat</code>? Як захиститися від дублювання? Підказка: <code>django-celery-beat</code>.</li>
+<li><strong>Масштабування (дослідницьке):</strong> що станеться з двома <code>celery-beat</code>? Чому листи не задублюються, але робота все одно подвоїться? Як запустити Beat у кількох екземплярах безпечно? Підказка: <code>django-celery-beat</code>.</li>
+<li><strong>Перекриття вручну:</strong> у двох <code>docker compose exec web python manage.py shell</code> відкрий <code>transaction.atomic()</code>, у першому виконай вибірку <code>select_for_update(skip_locked=True, of=('self',))</code> і не виходь з блоку; у другому повтори ту саму вибірку. Які нагадування побачить друга сесія?</li>
 </ol>
-<p><strong>Критерії перевірки:</strong> нове нагадування в минулому отримує <code>is_sent=True</code> протягом хвилини після старту стеку; лист видно в логах; toast показується один раз за сесію; 18 тестів <code>test_tasks</code> проходять.</p>
+<p><strong>Критерії перевірки:</strong> нове нагадування в минулому отримує <code>is_sent=True</code> протягом хвилини після старту стеку; лист видно в логах; toast показується один раз за сесію; 21 тест <code>test_tasks</code> проходить.</p>
 <h2 id="summary">Підсумок<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4656,8 +4690,20 @@
 <td>один JOIN замість запитів у циклі</td>
 </tr>
 <tr>
-<td><code>update_fields</code></td>
-<td>оновлення одного стовпця</td>
+<td><code>update_fields</code> / <code>QuerySet.update()</code></td>
+<td>оновлення одного стовпця; <code>update()</code> — для всієї пачки одним запитом</td>
+</tr>
+<tr>
+<td>Ідемпотентність</td>
+<td>задача може виконатися двічі (довгий прогін, повторна доставка) — результат має бути той самий</td>
+</tr>
+<tr>
+<td><code>select_for_update(skip_locked=True)</code></td>
+<td>«захопити, потім діяти»: паралельний прогін пропускає заблоковані рядки</td>
+</tr>
+<tr>
+<td>Побічні ефекти після коміту</td>
+<td><code>send_mail()</code> поза <code>transaction.atomic()</code>; помилка → <code>is_sent=False</code> + лог</td>
 </tr>
 <tr>
 <td><code>relativedelta</code></td>
@@ -4684,6 +4730,8 @@
 <li>Що станеться, якщо прибрати <code>is_sent=False</code> з фільтра?</li>
 <li>Чому для toast'ів — polling, а не WebSocket?</li>
 <li>Як тест перевіряє лист, не надсилаючи його?</li>
+<li>Два воркери одночасно виконують <code>send_reminder_notifications</code>. Чому кожне нагадування отримує рівно один лист?</li>
+<li>Чому <code>send_mail()</code> викликається після виходу з <code>transaction.atomic()</code>, а не всередині?</li>
 </ol>
 <details class="success">
 <summary>Відповіді</summary>
@@ -4693,6 +4741,8 @@
 <li>Кожен прохід Beat (щохвилини) знову брав би вже надіслані нагадування — лист приходив би щохвилини.</li>
 <li>Нагадування приходять рідко, точність «до хвилини» достатня, а HTTP-запит раз на хвилину простіший за постійне з'єднання, consumer і channel layer.</li>
 <li><code>locmem.EmailBackend</code> складає листи в <code>django.core.mail.outbox</code>; тест перевіряє <code>len(mail.outbox)</code>, <code>to</code>, <code>subject</code>.</li>
+<li>Перший воркер блокує свої рядки (<code>SELECT ... FOR UPDATE SKIP LOCKED</code>) і в тій самій транзакції ставить <code>is_sent=True</code>. Другий пропускає заблоковані рядки, а після коміту першого вже не бачить їх через фільтр <code>is_sent=False</code>.</li>
+<li>Транзакція тримає блокування рядків до коміту: повільний SMTP тримав би їх секундами. До того ж лист не можна «відкотити» — якщо надіслати його всередині транзакції, а вона потім відкотиться, лист піде, а позначки не буде.</li>
 </ol>
 </details>
 <h2 id="next">Що далі<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

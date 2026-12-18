@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4665,6 +4665,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4895,16 +4906,27 @@
 <td><code>group members (WS)</code></td>
 <td>—</td>
 </tr>
+<tr>
+<td>Group (виключити учасника, видалити групу)</td>
+<td><code>group members</code></td>
+<td><code>owner</code> (<code>GroupOwnership</code>) або superuser</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Security settings у Notes Chat App:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># settings.py</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># JS не може читати cookie</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s1">'Lax'</span>  <span class="c1"># захист від CSRF через cookie</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">CSRF_COOKIE_SECURE</span>      <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># CSRF cookie тільки по HTTPS</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">X_FRAME_OPTIONS</span>         <span class="o">=</span> <span class="s1">'DENY'</span>  <span class="c1"># clickjacking захист</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">SECURE_SSL_REDIRECT</span>     <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># HTTP → HTTPS redirect (prod)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">X_FRAME_OPTIONS</span>         <span class="o">=</span> <span class="s1">'DENY'</span>  <span class="c1"># clickjacking захист</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># HTTPS-налаштування вмикаються через env (DJANGO_SECURE=1 на сервері з HTTPS):</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>   <span class="c1"># session cookie тільки по HTTPS</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">CSRF_COOKIE_SECURE</span>    <span class="o">=</span> <span class="n">_SECURE</span>   <span class="c1"># CSRF cookie тільки по HTTPS</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">SECURE_SSL_REDIRECT</span>   <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>  <span class="c1"># HTTP → HTTPS (якщо не робить nginx)</span>
 </code></pre></div>
+<p>Через env, бо локально сайт працює по <code>http://</code>, а cookie з прапорцем <code>Secure</code> браузер по HTTP не надсилає.
+Документація: <a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#session-cookie-secure"><code>SESSION_COOKIE_SECURE</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-cookie-secure"><code>CSRF_COOKIE_SECURE</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect"><code>SECURE_SSL_REDIRECT</code></a>.</p>
 <p><strong>WebSocket аутентифікація:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># consumers.py</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -4939,7 +4961,11 @@
 </tr>
 <tr>
 <td><code>notes_app/consumers.py</code></td>
-<td><code>check_membership()</code> у <code>connect()</code></td>
+<td><code>check_membership()</code> у <code>connect()</code> і повторно в <code>receive()</code></td>
+</tr>
+<tr>
+<td><code>notes_project/asgi.py</code></td>
+<td><code>AllowedHostsOriginValidator</code> — перевірка <code>Origin</code> для WebSocket</td>
 </tr>
 <tr>
 <td><code>notes_project/settings.py</code></td>
@@ -4970,6 +4996,45 @@
 <li>Що Django перевіряє при кожному запиті через <code>CsrfViewMiddleware</code>?</li>
 <li>Чому <code>SecurityMiddleware</code> повинен бути першим у <code>MIDDLEWARE</code>?</li>
 </ul>
+<hr />
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>Django приймає будь-який <code>Host</code>, отруєні посилання (напр., у листі скидання пароля)</td>
+<td>явний список у <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE = True</code> прямо в коді</td>
+<td>локально по <code>http://</code> не вдається увійти</td>
+<td><code>DJANGO_SECURE=1</code> лише на сервері з HTTPS</td>
+</tr>
+<tr>
+<td>керувати групою може будь-який учасник</td>
+<td>учасник виключає інших або видаляє групу разом з історією чату</td>
+<td><code>GroupOwnership</code> + <code>selectors.can_manage_group()</code> → <code>PermissionDenied</code></td>
+</tr>
+<tr>
+<td>WebSocket без перевірки <code>Origin</code></td>
+<td>чужий сайт відкриває чат від імені користувача (CSWSH)</td>
+<td><code>AllowedHostsOriginValidator</code> в <code>asgi.py</code></td>
+</tr>
+<tr>
+<td>членство перевіряється лише в <code>connect()</code></td>
+<td>виключений учасник далі пише в чат</td>
+<td><code>check_membership()</code> і в <code>receive()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Документація: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Host header</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model"><code>Group</code></a>, <a href="https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied"><code>PermissionDenied</code></a>, <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels security</a>.</p>
 <hr />
 <p><strong>Далі →</strong> <a href="../08_testing_and_quality/">Частина VIII. Testing і Quality</a> — як довести що все правильно.</p>
 

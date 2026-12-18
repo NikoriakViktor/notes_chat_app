@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3146,6 +3146,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#чому-задача-має-бути-ідемпотентною" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чому задача має бути ідемпотентною
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#чому-shared_task-а-не-apptask" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4471,6 +4482,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#чому-задача-має-бути-ідемпотентною" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чому задача має бути ідемпотентною
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#чому-shared_task-а-не-apptask" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4821,86 +4843,232 @@
 <hr />
 <h2 id="крок-2--taskspy-фонова-задача">Крок 2 — <code>tasks.py</code>: фонова задача<a class="headerlink" href="#крок-2--taskspy-фонова-задача" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># notes_app/tasks.py</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">shared_task</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.mail</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_mail</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">timezone</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nd">@shared_task</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">send_reminder_notifications</span><span class="p">():</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="c1"># Імпорт всередині функції — запобігає циклічним імпортам.</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="c1"># tasks.py імпортується до того як Django повністю ініціалізований,</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="c1"># тому імпорт моделей на рівні модуля може викликати AppRegistryNotReady.</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="n">now</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="c1"># select_related('note__user') — вирішує N+1:</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="c1"># Замість 1 запит на нотатку + 1 запит на юзера для кожного reminder</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="c1"># → 1 SQL запит з JOIN: SELECT reminder.*, note.*, auth_user.*</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="n">pending</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>        <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'note__user'</span><span class="p">)</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">remind_at__lte</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    <span class="p">)</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>
-<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    <span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
-<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>        <span class="n">user</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">user</span>
-<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
-<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="c1"># Перевіряємо що у юзера є email</span>
-<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>        <span class="c1"># (User може бути створений без email через UserCreationForm за замовчуванням)</span>
-<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>        <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
-<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>            <span class="n">send_mail</span><span class="p">(</span>
-<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>                <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
-<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>                <span class="n">message</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">message</span> <span class="ow">or</span> <span class="sa">f</span><span class="s1">'Час нагадування для «</span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">».'</span><span class="p">,</span>
-<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>                <span class="n">from_email</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">DEFAULT_FROM_EMAIL</span><span class="p">,</span>
-<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>                <span class="n">recipient_list</span><span class="o">=</span><span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">],</span>
-<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>                <span class="c1"># fail_silently=True: якщо SMTP недоступний — не кидаємо виняток.</span>
-<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>                <span class="c1"># В production варто логувати помилку, але не переривати обробку</span>
-<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>                <span class="c1"># решти нагадувань через один SMTP збій.</span>
-<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>            <span class="p">)</span>
-<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>
-<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>        <span class="c1"># Позначаємо як надіслане</span>
-<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>        <span class="n">reminder</span><span class="o">.</span><span class="n">is_sent</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>
-<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>        <span class="c1"># update_fields=['is_sent'] — оновлює ТІЛЬКИ це поле:</span>
-<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>        <span class="c1"># SQL: UPDATE reminder SET is_sent = TRUE WHERE id = 42</span>
-<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>        <span class="c1"># Замість: UPDATE reminder SET remind_at=..., message=..., is_sent=TRUE, ... WHERE id = 42</span>
-<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>        <span class="c1"># Ефективніше і безпечніше: якщо інший процес змінив remind_at, ми не перезапишемо його</span>
-<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>        <span class="n">reminder</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s1">'is_sent'</span><span class="p">])</span>
-<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>
-<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>        <span class="c1"># Якщо нагадування повторюється — створюємо наступне</span>
-<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>        <span class="n">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">)</span>
-<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>
-<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>
-<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="k">def</span><span class="w"> </span><span class="nf">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">):</span>
-<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a><span class="w">    </span><span class="sd">"""Створює наступне нагадування для повторюваних нотаток."""</span>
-<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>    <span class="k">if</span> <span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
-<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>        <span class="k">return</span>  <span class="c1"># одноразове — нічого не робимо</span>
-<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>
-<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
-<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
-<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>
-<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>    <span class="c1"># relativedelta замість timedelta для місяців:</span>
-<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>    <span class="c1"># timedelta(days=30) для 31 січня дає 1 березня у 2024 (2 березня у невисокосному році) — пропускає лютий!</span>
-<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>    <span class="c1"># relativedelta(months=1) для 31 січня дає 28/29 лютого (коректно)</span>
-<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a>    <span class="n">delta_map</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>        <span class="s1">'daily'</span><span class="p">:</span>   <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a>        <span class="s1">'weekly'</span><span class="p">:</span>  <span class="n">relativedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a>        <span class="s1">'monthly'</span><span class="p">:</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a>    <span class="p">}</span>
-<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">delta_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">)</span>
-<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a>    <span class="k">if</span> <span class="n">delta</span><span class="p">:</span>
-<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>        <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-<a id="__codelineno-6-75" name="__codelineno-6-75" href="#__codelineno-6-75"></a>            <span class="n">note</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="p">,</span>
-<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a>            <span class="n">remind_at</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">remind_at</span> <span class="o">+</span> <span class="n">delta</span><span class="p">,</span>
-<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a>            <span class="n">message</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">message</span><span class="p">,</span>
-<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a>            <span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a>            <span class="n">repeat_pattern</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">,</span>
-<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a>        <span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">shared_task</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.mail</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_mail</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">timezone</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nd">@shared_task</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">send_reminder_notifications</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="c1"># Імпорт всередині функції — запобігає циклічним імпортам.</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="c1"># tasks.py імпортується до того як Django повністю ініціалізований,</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="c1"># тому імпорт моделей на рівні модуля може викликати AppRegistryNotReady.</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="n">now</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="c1"># 1. Атомарно "захоплюємо" пачку нагадувань.</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        <span class="n">batch</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>            <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>            <span class="c1"># FOR UPDATE SKIP LOCKED: блокуємо рядки; паралельний прогін задачі</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>            <span class="c1"># ПРОПУСКАЄ заблоковані рядки, а не чекає і не бере їх удруге.</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>            <span class="c1"># of=('self',): блокуємо лише рядки Reminder, а не note і auth_user з JOIN.</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>            <span class="o">.</span><span class="n">select_for_update</span><span class="p">(</span><span class="n">skip_locked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">of</span><span class="o">=</span><span class="p">(</span><span class="s1">'self'</span><span class="p">,))</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>            <span class="c1"># select_related('note__user') — вирішує N+1:</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>            <span class="c1"># 1 SQL запит з JOIN: SELECT reminder.*, note.*, auth_user.*</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>            <span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'note__user'</span><span class="p">)</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>            <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">remind_at__lte</span><span class="o">=</span><span class="n">now</span><span class="p">,</span> <span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'remind_at'</span><span class="p">)[:</span><span class="n">batch_size</span><span class="p">]</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>        <span class="p">)</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>            <span class="k">return</span> <span class="mi">0</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>        <span class="c1"># Позначаємо is_sent=True ДО відправки листів, ще під блокуванням:</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>        <span class="c1"># будь-який наступний прогін уже не побачить ці нагадування.</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>        <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">pk</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">])</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>        <span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>            <span class="n">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>    <span class="c1"># ← COMMIT: блокування знято, позначки й наступні повтори збережено.</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>
+<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>    <span class="c1"># 2. Надсилаємо листи вже поза транзакцією.</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>    <span class="c1">#    SMTP може відповідати секундами — блокування в БД весь цей час не тримаємо.</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>    <span class="n">sent</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>    <span class="k">for</span> <span class="n">reminder</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>        <span class="n">user</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">user</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>        <span class="c1"># (User може бути створений без email через UserCreationForm за замовчуванням)</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>            <span class="k">continue</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>            <span class="n">send_mail</span><span class="p">(</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>                <span class="n">subject</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Нагадування: </span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a>                <span class="n">message</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">message</span> <span class="ow">or</span> <span class="sa">f</span><span class="s1">'Час нагадування для «</span><span class="si">{</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">».'</span><span class="p">,</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>                <span class="n">from_email</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">DEFAULT_FROM_EMAIL</span><span class="p">,</span>
+<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a>                <span class="n">recipient_list</span><span class="o">=</span><span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">],</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a>                <span class="c1"># fail_silently=False: помилку SMTP треба ПОБАЧИТИ, щоб повернути is_sent.</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a>                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>            <span class="p">)</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a>            <span class="n">sent</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a>        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a>            <span class="c1"># Один збій SMTP не перериває обробку решти нагадувань:</span>
+<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>            <span class="c1"># логуємо і повертаємо is_sent=False → наступний прогін спробує ще раз.</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Не вдалося надіслати нагадування </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a>            <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_sent</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a>    <span class="k">return</span> <span class="n">sent</span>   <span class="c1"># Celery запише кількість листів у результат задачі</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a>
+<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a>
+<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a><span class="k">def</span><span class="w"> </span><span class="nf">_schedule_next</span><span class="p">(</span><span class="n">reminder</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a><span class="w">    </span><span class="sd">"""Створює наступне нагадування для повторюваних нотаток."""</span>
+<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a>    <span class="k">if</span> <span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
+<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>        <span class="k">return</span>  <span class="c1"># одноразове — нічого не робимо</span>
+<a id="__codelineno-6-75" name="__codelineno-6-75" href="#__codelineno-6-75"></a>
+<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reminder</span>
+<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">dateutil.relativedelta</span><span class="w"> </span><span class="kn">import</span> <span class="n">relativedelta</span>
+<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a>
+<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a>    <span class="c1"># relativedelta замість timedelta для місяців:</span>
+<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a>    <span class="c1"># timedelta(days=30) для 31 січня дає 1 березня у 2024 (2 березня у невисокосному році) — пропускає лютий!</span>
+<a id="__codelineno-6-81" name="__codelineno-6-81" href="#__codelineno-6-81"></a>    <span class="c1"># relativedelta(months=1) для 31 січня дає 28/29 лютого (коректно)</span>
+<a id="__codelineno-6-82" name="__codelineno-6-82" href="#__codelineno-6-82"></a>    <span class="n">delta_map</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-6-83" name="__codelineno-6-83" href="#__codelineno-6-83"></a>        <span class="s1">'daily'</span><span class="p">:</span>   <span class="n">relativedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-84" name="__codelineno-6-84" href="#__codelineno-6-84"></a>        <span class="s1">'weekly'</span><span class="p">:</span>  <span class="n">relativedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-85" name="__codelineno-6-85" href="#__codelineno-6-85"></a>        <span class="s1">'monthly'</span><span class="p">:</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-6-86" name="__codelineno-6-86" href="#__codelineno-6-86"></a>    <span class="p">}</span>
+<a id="__codelineno-6-87" name="__codelineno-6-87" href="#__codelineno-6-87"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">delta_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">)</span>
+<a id="__codelineno-6-88" name="__codelineno-6-88" href="#__codelineno-6-88"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">delta</span><span class="p">:</span>
+<a id="__codelineno-6-89" name="__codelineno-6-89" href="#__codelineno-6-89"></a>        <span class="k">return</span>
+<a id="__codelineno-6-90" name="__codelineno-6-90" href="#__codelineno-6-90"></a>
+<a id="__codelineno-6-91" name="__codelineno-6-91" href="#__codelineno-6-91"></a>    <span class="c1"># Наступний повтор — не в минулому: якщо воркер довго не працював,</span>
+<a id="__codelineno-6-92" name="__codelineno-6-92" href="#__codelineno-6-92"></a>    <span class="c1"># беремо найближчий МАЙБУТНІЙ момент, а не створюємо пропущені повтори пачкою.</span>
+<a id="__codelineno-6-93" name="__codelineno-6-93" href="#__codelineno-6-93"></a>    <span class="n">now</span> <span class="o">=</span> <span class="n">now</span> <span class="ow">or</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-6-94" name="__codelineno-6-94" href="#__codelineno-6-94"></a>    <span class="n">next_at</span> <span class="o">=</span> <span class="n">reminder</span><span class="o">.</span><span class="n">remind_at</span> <span class="o">+</span> <span class="n">delta</span>
+<a id="__codelineno-6-95" name="__codelineno-6-95" href="#__codelineno-6-95"></a>    <span class="k">while</span> <span class="n">next_at</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+<a id="__codelineno-6-96" name="__codelineno-6-96" href="#__codelineno-6-96"></a>        <span class="n">next_at</span> <span class="o">+=</span> <span class="n">delta</span>
+<a id="__codelineno-6-97" name="__codelineno-6-97" href="#__codelineno-6-97"></a>
+<a id="__codelineno-6-98" name="__codelineno-6-98" href="#__codelineno-6-98"></a>    <span class="c1"># get_or_create — ідемпотентний крок: повторний прогін (наприклад, після</span>
+<a id="__codelineno-6-99" name="__codelineno-6-99" href="#__codelineno-6-99"></a>    <span class="c1"># невдалого листа) знайде вже створене нагадування і не зробить дубль.</span>
+<a id="__codelineno-6-100" name="__codelineno-6-100" href="#__codelineno-6-100"></a>    <span class="n">Reminder</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span>
+<a id="__codelineno-6-101" name="__codelineno-6-101" href="#__codelineno-6-101"></a>        <span class="n">note</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">note</span><span class="p">,</span>
+<a id="__codelineno-6-102" name="__codelineno-6-102" href="#__codelineno-6-102"></a>        <span class="n">remind_at</span><span class="o">=</span><span class="n">next_at</span><span class="p">,</span>
+<a id="__codelineno-6-103" name="__codelineno-6-103" href="#__codelineno-6-103"></a>        <span class="n">repeat_pattern</span><span class="o">=</span><span class="n">reminder</span><span class="o">.</span><span class="n">repeat_pattern</span><span class="p">,</span>
+<a id="__codelineno-6-104" name="__codelineno-6-104" href="#__codelineno-6-104"></a>        <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s1">'message'</span><span class="p">:</span> <span class="n">reminder</span><span class="o">.</span><span class="n">message</span><span class="p">,</span> <span class="s1">'is_sent'</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+<a id="__codelineno-6-105" name="__codelineno-6-105" href="#__codelineno-6-105"></a>    <span class="p">)</span>
 </code></pre></div>
+<h3 id="чому-задача-має-бути-ідемпотентною">Чому задача має бути ідемпотентною<a class="headerlink" href="#чому-задача-має-бути-ідемпотентною" title="Permanent link">&para;</a></h3>
+<p><strong>Ідемпотентна</strong> задача дає той самий результат, скільки б разів її не запустили з тими самими даними. Для <code>send_reminder_notifications</code> це означає: один лист на одне нагадування і одне «наступне» нагадування для повтору, навіть якщо задача виконалась двічі.</p>
+<p>Двічі вона виконується частіше, ніж здається:</p>
+<table>
+<thead>
+<tr>
+<th>Ситуація</th>
+<th>Що відбувається</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прогін триває довше 60 секунд</td>
+<td>Beat ставить наступну задачу, поки попередня ще надсилає листи. Два воркери працюють одночасно</td>
+</tr>
+<tr>
+<td>Повторна доставка брокером</td>
+<td>з <code>acks_late=True</code> Celery підтверджує задачу <strong>після</strong> виконання, тож після падіння воркера її буде виконано знову («щонайменше один раз»). У <code>notes_project/settings.py</code> <code>acks_late</code> не ввімкнено, але ідемпотентна задача готова й до цього</td>
+</tr>
+<tr>
+<td>Два Beat (помилка деплою)</td>
+<td>Кожну хвилину дві однакові задачі (див. <a href="#чому-worker-і-beat--окремі-сервіси">Чому Worker і Beat — окремі сервіси</a>)</td>
+</tr>
+<tr>
+<td>Ручний запуск <code>send_reminder_notifications.delay()</code> під час прогону Beat</td>
+<td>Те саме перекриття</td>
+</tr>
+</tbody>
+</table>
+<p>Тому задача працює за схемою <strong>«захопити, потім діяти»</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Код</th>
+<th>Що гарантує</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Захоплення</td>
+<td><code>select_for_update(skip_locked=True, of=('self',))</code> у <code>transaction.atomic()</code></td>
+<td>паралельний прогін не бере ті самі рядки</td>
+</tr>
+<tr>
+<td>Позначка до дії</td>
+<td><code>.update(is_sent=True)</code> ще в транзакції, одним <code>UPDATE</code> на всю пачку</td>
+<td>після коміту рядок уже не підходить під <code>is_sent=False</code></td>
+</tr>
+<tr>
+<td>Наступний повтор</td>
+<td><code>_schedule_next()</code> з <code>get_or_create</code> у тій самій транзакції</td>
+<td>повторний виклик не створює дубля</td>
+</tr>
+<tr>
+<td>Побічні ефекти після коміту</td>
+<td><code>send_mail()</code> поза <code>atomic()</code></td>
+<td>SMTP не тримає блокування в БД</td>
+</tr>
+<tr>
+<td>Відкат позначки</td>
+<td><code>except</code> → <code>update(is_sent=False)</code> + <code>logger.exception</code></td>
+<td>лист не губиться: наступний прогін повторить</td>
+</tr>
+<tr>
+<td>Без «пачки» після простою</td>
+<td><code>while next_at &lt;= now: next_at += delta</code></td>
+<td>наступний повтор завжди в майбутньому</td>
+</tr>
+<tr>
+<td>Результат</td>
+<td><code>return sent</code></td>
+<td>у лозі Celery видно, скільки листів пішло</td>
+</tr>
+</tbody>
+</table>
+<p>Покроково — два прогони, що перекриваються. Для наочності <code>batch_size=2</code> (за замовчуванням 100). О 10:00 прострочені три нагадування: R11 (<code>none</code>, alice), R12 (<code>daily</code>, bob), R13 (<code>none</code>, carol).</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph S1["10:00:00 · worker 1: захоплення"]
+        direction LR
+        A1["BEGIN&lt;br&gt;FOR UPDATE SKIP LOCKED LIMIT 2"] --&gt; A2["R11 (none, alice)&lt;br&gt;R12 (daily, bob)"] --&gt; A3["R11, R12&lt;br&gt;заблоковано"]
+    end
+    subgraph S2["10:00:00 · worker 2: дубль задачі"]
+        direction LR
+        B1["та сама вибірка&lt;br&gt;is_sent=False"] --&gt; B2{"R11, R12&lt;br&gt;заблоковані?"} --&gt; B3["так: пропускає&lt;br&gt;бере лише R13"]
+    end
+    subgraph S3["worker 1: позначка до відправки"]
+        direction LR
+        C1["UPDATE is_sent=TRUE&lt;br&gt;R11, R12"] --&gt; C2["_schedule_next(R12)&lt;br&gt;R14 на завтра 10:00"] --&gt; C3["COMMIT&lt;br&gt;блокування знято"]
+    end
+    subgraph S4["worker 1: листи після коміту"]
+        direction LR
+        D1["send_mail(R11)&lt;br&gt;успіх"] --&gt; D2["send_mail(R12)&lt;br&gt;OSError: SMTP down"] --&gt; D3["R12: is_sent=False&lt;br&gt;logger.exception"]
+    end
+    subgraph S5["10:01:00 · наступний прогін Beat"]
+        direction LR
+        E1["захоплює R12&lt;br&gt;ще раз"] --&gt; E2["_schedule_next(R12)&lt;br&gt;get_or_create: R14 вже є"] --&gt; E3["send_mail(R12)&lt;br&gt;успіх, без дубля"]
+    end
+    S1 --&gt; S2 --&gt; S3 --&gt; S4 --&gt; S5
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class A1,B1,C2,E2 step
+    class A2,C1,E1 warning
+    class A3,B3,C3,D1,E3 success
+    class B2 decision
+    class D2 error
+    class D3 warning</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Обмеження</p>
+<ul>
+<li>Якщо воркер упаде <strong>після</strong> коміту, але <strong>до</strong> <code>send_mail()</code>, лист не піде: обрано «щонайбільше один лист» замість «щонайменше один».</li>
+<li>Кількість повторних спроб не обмежена: для назавжди непрацездатної адреси в production додають лічильник спроб або окремий статус.</li>
+<li><code>select_for_update(skip_locked=True)</code> підтримують PostgreSQL, MySQL 8+ і Oracle; на SQLite блокування рядків немає.</li>
+</ul>
+</div>
+<p>У книзі: <a href="../../../03_database_and_orm/transactions_concurrency_full/">Транзакції та конкурентність</a>, <a href="../../../06_application_architecture/django_tasks_full/">Django Tasks</a>.</p>
+<p><strong>Документація:</strong> <a href="https://docs.celeryq.dev/en/stable/userguide/tasks.html">Celery: Tasks</a> · <a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update">Django: <code>select_for_update()</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic">Django: <code>transaction.atomic()</code></a> · <a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get-or-create">Django: <code>get_or_create()</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/logging/">Django: Logging</a></p>
 <h3 id="чому-shared_task-а-не-apptask">Чому <code>@shared_task</code>, а не <code>@app.task</code><a class="headerlink" href="#чому-shared_task-а-не-apptask" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ❌ НЕ РОБИ ТАК — жорстке зв'язування з конкретним додатком</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">app</span>
@@ -5073,8 +5241,9 @@
 <p>Якщо запустити два Beat:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Beat 1 о 10:00:00: «ставлю задачу send_reminder_notifications»
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>Beat 2 о 10:00:00: «ставлю задачу send_reminder_notifications»
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>→ Worker виконує задачу ДВІЧІ → один юзер отримує два email!
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>→ Worker виконує задачу ДВІЧІ
 </code></pre></div>
+<p>Ідемпотентна задача не надішле другого листа (<code>skip_locked=True</code>, <code>is_sent=True</code>), але подвійна робота лишається. Ідемпотентність — страховка від перекриттів, яких не уникнути (довгий прогін, повторна доставка), а не дозвіл на два Beat.</p>
 <p>Worker можна масштабувати горизонтально (<code>--concurrency=4</code>, або кілька <code>celery-worker</code> сервісів). Beat — завжди один.</p>
 <h3 id="перевірка-після-старту">Перевірка після старту<a class="headerlink" href="#перевірка-після-старту" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
@@ -5122,6 +5291,42 @@
 <p>У тестах ми використовуємо варіант 3 — викликаємо функцію напряму, без Worker і Redis. Це дозволяє тестувати логіку без запущеного Celery.</p>
 <hr />
 <h2 id="типові-помилки-та-їх-причини">Типові помилки та їх причини<a class="headerlink" href="#типові-помилки-та-їх-причини" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>send_mail()</code> до позначки <code>is_sent=True</code>, без блокувань</td>
+<td>два прогони надсилають два листи</td>
+<td>захопити рядки <code>select_for_update(skip_locked=True)</code> і позначити в <code>atomic()</code>, листи — після коміту</td>
+</tr>
+<tr>
+<td><code>Reminder.objects.create()</code> для наступного повтору</td>
+<td>дублі повторів при повторному прогоні</td>
+<td><code>get_or_create(note, remind_at, repeat_pattern)</code></td>
+</tr>
+<tr>
+<td><code>remind_at + delta</code> без перевірки</td>
+<td>після простою — серія «минулих» нагадувань</td>
+<td><code>while next_at &lt;= now: next_at += delta</code></td>
+</tr>
+<tr>
+<td><code>fail_silently=True</code> і <code>is_sent=True</code> за будь-якого результату</td>
+<td>лист тихо втрачено</td>
+<td><code>fail_silently=False</code>, у <code>except</code> повернути <code>is_sent=False</code> і <code>logger.exception</code></td>
+</tr>
+<tr>
+<td><code>send_mail()</code> усередині <code>transaction.atomic()</code></td>
+<td>блокування тримаються, поки відповідає SMTP</td>
+<td>побічні ефекти — після коміту</td>
+</tr>
+</tbody>
+</table>
 <h3 id="modulenotfounderror-no-module-named-celery"><code>ModuleNotFoundError: No module named 'celery'</code><a class="headerlink" href="#modulenotfounderror-no-module-named-celery" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Рішення: додай celery до requirements.txt і перебудуй: docker compose up --build
 </code></pre></div>
@@ -5157,6 +5362,8 @@
 <li><a href="https://docs.celeryq.dev/en/stable/reference/celery.app.shared_tasks.html">Celery: @shared_task</a></li>
 <li><a href="https://docs.celeryq.dev/en/stable/userguide/calling.html">Celery: Calling Tasks (.delay vs .apply_async)</a></li>
 <li><a href="https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html#entries">Celery: Beat Schedule</a></li>
+<li><a href="https://docs.celeryq.dev/en/stable/userguide/tasks.html">Celery: Tasks</a> — ідемпотентність, повторна доставка</li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update">Django: <code>select_for_update()</code></a></li>
 <li><a href="https://docs.djangoproject.com/en/5.2/topics/email/#send-mail">Django: send_mail</a></li>
 <li><a href="https://docs.djangoproject.com/en/5.2/topics/email/#email-backends">Django: EMAIL_BACKEND</a></li>
 <li><a href="https://dateutil.readthedocs.io/en/stable/relativedelta.html">python-dateutil: relativedelta</a></li>

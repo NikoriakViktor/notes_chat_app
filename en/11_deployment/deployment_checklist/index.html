@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1281,6 +1281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1554,6 +1565,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1650,13 +1672,14 @@
 </ul>
 <h2 id="required-before-production">Required before production<a class="headerlink" href="#required-before-production" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>DEBUG=False</code>.</li>
-<li>Real <code>ALLOWED_HOSTS</code>.</li>
+<li><code>DEBUG=False</code>: in <code>.env</code>, <code>DJANGO_DEBUG=0</code>.</li>
+<li>Real <code>ALLOWED_HOSTS</code>: in <code>.env</code>, <code>DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com</code> (comma-separated, never <code>*</code>).</li>
 <li><code>SECRET_KEY</code> from the environment.</li>
 <li>PostgreSQL with a backup strategy.</li>
 <li>Redis for Channels.</li>
 <li><code>collectstatic</code> and static serving.</li>
-<li>HTTPS and secure cookies.</li>
+<li>HTTPS and secure cookies: in <code>.env</code>, <code>DJANGO_SECURE=1</code> (secure cookies + HSTS), <code>DJANGO_HSTS_SECONDS=3600</code> at first and <code>31536000</code> after checking; <code>DJANGO_SSL_REDIRECT=1</code> only if nginx doesn't redirect HTTP → HTTPS.</li>
+<li><code>python manage.py check --deploy</code> without warnings.</li>
 <li>Application server without <code>--reload</code>.</li>
 <li>Reverse proxy.</li>
 <li>Logging and monitoring.</li>
@@ -1678,10 +1701,15 @@
 </tr>
 <tr>
 <td><code>.env.example</code></td>
-<td>env template</td>
+<td>env template: <code>DJANGO_DEBUG</code>, <code>DJANGO_ALLOWED_HOSTS</code>, <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code></td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code></td>
+<td><code>x-app-environment</code>: default values of these variables for the containers</td>
 </tr>
 </tbody>
 </table>
+<p>Documentation: <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Deployment checklist</a>, <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a>, <a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS</a>.</p>
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <p>Make a list of the environment variables that settings.py is missing.</p>
 <h2 id="review-questions">Review questions<a class="headerlink" href="#review-questions" title="Permanent link">&para;</a></h2>
@@ -1690,6 +1718,13 @@
 <li>What result is expected?</li>
 <li>Where does an error most often occur?</li>
 <li>Which command or test helps verify the change?</li>
+</ul>
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ALLOWED_HOSTS = ['*']</code> → Django accepts a forged <code>Host</code>; the right way: explicit domains in <code>DJANGO_ALLOWED_HOSTS</code>.</li>
+<li><code>DEBUG=True</code> on the server → everyone sees the traceback; the right way: <code>DJANGO_DEBUG=0</code>.</li>
+<li><code>DJANGO_SECURE=1</code> without HTTPS → login doesn't work (<code>Secure</code> cookies are not sent); the right way: turn it on only after SSL is configured.</li>
+<li><code>check --deploy</code> skipped → dangerous settings go unnoticed; the right way: run it before every deployment.</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next: <a href="../../12_final_project/">Final project</a>.</p>

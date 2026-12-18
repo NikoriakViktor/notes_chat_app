@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2203,6 +2203,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-vs-modify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading ≠ modifying: one rule for HTML and the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shopping-list-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One access rule for the list, detail and actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4302,6 +4335,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-vs-modify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading ≠ modifying: one rule for HTML and the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shopping-list-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One access rule for the list, detail and actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4623,7 +4689,7 @@ Broken Access Control — a user gains access to someone else's data.</p>
 <tr>
 <td><code>note_list</code></td>
 <td><code>@login_required</code></td>
-<td>Selector <code>Q(user=user) \| Q(group__in=...)</code></td>
+<td>Selector <code>Q(user=user) &#124; Q(group__in=...)</code></td>
 </tr>
 <tr>
 <td><code>note_edit</code></td>
@@ -4651,9 +4717,142 @@ Broken Access Control — a user gains access to someone else's data.</p>
 <td><code>get_group_with_members(pk, user)</code> → None if not a member</td>
 </tr>
 <tr>
+<td><code>group_detail</code> → <code>remove</code></td>
+<td><code>@login_required</code> + membership + owner</td>
+<td><code>selectors.can_manage_group(group, user)</code> → otherwise <code>PermissionDenied</code> (403)</td>
+</tr>
+<tr>
 <td><code>group_delete</code></td>
-<td><code>@login_required</code> + membership</td>
-<td><code>group.user_set.filter(pk=user.pk).exists()</code></td>
+<td><code>@login_required</code> + owner</td>
+<td><code>selectors.can_manage_group(group, user)</code> → otherwise <code>PermissionDenied</code> (403); see <a href="../group_sharing/">Group Sharing, step 7</a></td>
+</tr>
+<tr>
+<td><code>shopping_list_detail</code>, <code>shop_item_add</code>, <code>shop_item_toggle</code></td>
+<td><code>@login_required</code> + owner / <code>shared_with</code> / group</td>
+<td><code>selectors.shopping_list_access_q(user)</code> + <code>.distinct()</code></td>
+</tr>
+<tr>
+<td>API <code>POST /api/notes/&lt;pk&gt;/pin/</code></td>
+<td><code>IsAuthenticated</code> + owner</td>
+<td><code>note.user_id != request.user.id</code> → DRF <code>PermissionDenied</code> (403)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="read-vs-modify">Reading ≠ modifying: one rule for HTML and the API<a class="headerlink" href="#read-vs-modify" title="Permanent link">&para;</a></h2>
+<p>A group note has <strong>two</strong> access roles:</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Read (<code>note_detail</code>, <code>GET /api/notes/&lt;pk&gt;/</code>)</th>
+<th>Modify (<code>note_edit</code>, <code>note_delete</code>, <code>POST /api/notes/&lt;pk&gt;/pin/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner (<code>note.user</code>)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Group member (<code>note.group in user.groups</code>)</td>
+<td>✅</td>
+<td>❌ 403</td>
+</tr>
+<tr>
+<td>Outsider</td>
+<td>❌ 404</td>
+<td>❌ 404</td>
+</tr>
+</tbody>
+</table>
+<p>The Q-filter <code>Q(user=...) | Q(group__in=...)</code> answers only the question <strong>"may they see it"</strong>. The right to <strong>modify</strong> is checked separately — in <strong>every</strong> place that modifies the note, including the API:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># notes_app/api.py</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span><span class="p">,</span> <span class="n">PermissionDenied</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"post"</span><span class="p">])</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">pin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">)</span>      <span class="c1"># reading filter: owner or group member</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user_id</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>     <span class="c1"># modifying — owner only, as in views.note_edit</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">"Змінювати нотатку може лише її власник."</span><span class="p">)</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div>
+<p>A group member <strong>sees</strong> the note, so they get a 403 (DRF turns <code>PermissionDenied</code> into a <code>403</code> with a <code>detail</code> field), and an outsider gets a 404 already in <code>_get_note()</code>.
+Checked by <code>test_group_member_cannot_pin_others_note</code> (<code>notes_app/tests/test_api.py</code>).</p>
+<div class="admonition tip">
+<p class="admonition-title">How not to forget such checks</p>
+<p>Every call that <strong>modifies</strong> an object (<code>services.update_*</code>, <code>toggle_*</code>, <code>delete_*</code>) must be preceded by an owner check.
+In DRF it can be moved into <code>has_object_permission()</code> of a custom permission class — then it is the same for all ViewSet actions.</p>
+</div>
+<hr />
+<h2 id="shopping-list-access">One access rule for the list, detail and actions<a class="headerlink" href="#shopping-list-access" title="Permanent link">&para;</a></h2>
+<p>A shopping list can be shared in <strong>three</strong> ways: owner, <code>shared_with</code> (specific people) and <code>group</code> (the whole group).
+So that a list shown in the overview always opens and can be worked with, the rule lives in <strong>one</strong> function:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># notes_app/selectors.py</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">shopping_list_access_q</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="sd">"""Owner, a user in shared_with, or a member of the list's group. Always with .distinct()."""</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">return</span> <span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">shared_with</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># notes_app/views.py</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nd">@login_required</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">shop_item_toggle</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">item</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="n">ShopItem</span><span class="p">,</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">shopping_list__in</span><span class="o">=</span><span class="n">ShoppingList</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">selectors</span><span class="o">.</span><span class="n">shopping_list_access_q</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)),</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="p">)</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">sl</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">shopping_list</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s1">'POST'</span><span class="p">:</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="n">services</span><span class="o">.</span><span class="n">toggle_shop_item_purchased</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:shopping_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">sl</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>The access check is part of the <strong>query</strong> (<code>shopping_list__in=...</code> → a subquery in SQL), not a separate <code>if</code> after it.</li>
+<li><code>shop_item_add</code> calls <code>get_shopping_list_detail()</code>, so group members can add items too.</li>
+<li>Only the owner can edit and delete <strong>the list itself</strong> (<code>shopping_list_edit</code>, <code>shopping_list_delete</code>; <code>sl.user != request.user</code>).</li>
+<li><code>.distinct()</code> is required: the JOIN with the M2M <code>shared_with</code> can return several rows of one list (<a href="../../../03_database_and_orm/django_orm_full/#q-m2m-duplicates">walkthrough</a>).</li>
+</ul>
+<p>Checked by <code>GroupShoppingListAccessTest</code> (<code>notes_app/tests/test_views.py</code>).</p>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li><a href="https://www.django-rest-framework.org/api-guide/permissions/">DRF: Permissions (<code>has_object_permission</code>)</a></li>
+<li><a href="https://www.django-rest-framework.org/api-guide/exceptions/#permissiondenied">DRF: <code>PermissionDenied</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied">Django: <code>PermissionDenied</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects">Complex lookups with <code>Q</code> objects</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct"><code>distinct()</code></a></li>
+</ul>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Using only the "reading" Q-filter to modify an object</td>
+<td>a group member modifies someone else's note (e.g. via the API <code>pin</code>)</td>
+<td>a separate <code>note.user_id != request.user.id</code> → <code>PermissionDenied</code></td>
+</tr>
+<tr>
+<td>Different access rules in the overview, detail and actions</td>
+<td>the list is in the overview but opens with a 404 — or one place lets in too many</td>
+<td>one function <code>shopping_list_access_q()</code> for all places</td>
+</tr>
+<tr>
+<td>Q with an M2M without <code>.distinct()</code></td>
+<td><code>MultipleObjectsReturned</code> → 500</td>
+<td><code>.filter(...).distinct()</code></td>
+</tr>
+<tr>
+<td>A 404 for someone who sees the object but may not modify it</td>
+<td>a confusing response</td>
+<td>403 (<code>PermissionDenied</code>); 404 only for outsiders</td>
 </tr>
 </tbody>
 </table>

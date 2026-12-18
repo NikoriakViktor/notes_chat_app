@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3571,6 +3571,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#безпека-websocket-що-змінюється-порівняно-з-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Безпека WebSocket: що змінюється порівняно з HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#де-це-знайти-у-фінальному-проєкті" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3597,6 +3608,17 @@
     <span class="md-ellipsis">
       
         Контрольні питання
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
       
     </span>
   </a>
@@ -4790,6 +4812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#безпека-websocket-що-змінюється-порівняно-з-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Безпека WebSocket: що змінюється порівняно з HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#де-це-знайти-у-фінальному-проєкті" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4816,6 +4849,17 @@
     <span class="md-ellipsis">
       
         Контрольні питання
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#помилки-та-проблеми" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Помилки та проблеми
       
     </span>
   </a>
@@ -4945,7 +4989,8 @@
 </ul>
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
-Browser-&gt;&gt;ASGI: WebSocket handshake
+Browser-&gt;&gt;ASGI: WebSocket handshake (Origin, Cookie)
+ASGI-&gt;&gt;ASGI: Origin у ALLOWED_HOSTS? AuthMiddlewareStack
 ASGI-&gt;&gt;Consumer: connect
 Consumer-&gt;&gt;ChannelLayer: group_add
 Browser-&gt;&gt;Consumer: message
@@ -4953,6 +4998,56 @@ Consumer-&gt;&gt;ChannelLayer: group_send
 ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 <h2 id="channel-layer">Channel layer<a class="headerlink" href="#channel-layer" title="Permanent link">&para;</a></h2>
 <p>Якщо <code>REDIS_URL</code> задано, використовується Redis. Якщо ні - <code>InMemoryChannelLayer</code>, придатний лише для одного процесу.</p>
+<h2 id="безпека-websocket-що-змінюється-порівняно-з-http">Безпека WebSocket: що змінюється порівняно з HTTP<a class="headerlink" href="#безпека-websocket-що-змінюється-порівняно-з-http" title="Permanent link">&para;</a></h2>
+<p>HTTP-захист Django спирається на дві речі, яких у WebSocket немає:</p>
+<table>
+<thead>
+<tr>
+<th>HTTP</th>
+<th>WebSocket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CsrfViewMiddleware</code> перевіряє CSRF-токен у кожному POST</td>
+<td>handshake — це <code>GET</code>, CSRF-токена немає; Same-Origin Policy і CORS його не обмежують</td>
+</tr>
+<tr>
+<td>права перевіряються <strong>на кожен запит</strong> (<code>@login_required</code>, selectors)</td>
+<td><code>connect()</code> перевіряє права <strong>один раз</strong> на з'єднання, яке живе годинами</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Правило 1. Перевіряйте <code>Origin</code> handshake.</strong> Браузер додає cookie сайту до будь-якого WebSocket-handshake, хоч би яка сторінка його відкрила, тож без перевірки <code>Origin</code> чужа сторінка відкриває чат від імені користувача (<strong>Cross-Site WebSocket Hijacking</strong>). <code>SameSite=Lax</code> не рятує: він порівнює сайт, а не origin. Тому в <code>notes_project/asgi.py</code> зовнішній шар — <code>AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))</code>: він пропускає лише <code>Origin</code> з <code>ALLOWED_HOSTS</code> (у <code>settings.py</code> — зі змінної <code>DJANGO_ALLOWED_HOSTS</code>, без <code>'*'</code>). Детальніше — <a href="../../tutorials/07_async_django/7b_asgi_stack/#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking">7B. ASGI стек</a>.</p>
+<p><strong>Правило 2. Авторизація в <code>connect()</code> — це знімок, а не гарантія.</strong> Користувача можуть виключити з групи або групу видалити, поки сокет відкритий. Тому доступ перевіряється ще двома механізмами:</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph L1["Лінія 1: перевірка при кожному повідомленні"]
+        direction LR
+        R1["receive()&lt;br&gt;валідний content"] --&gt; R2{"check_membership()"}
+        R2 --&gt;|ні| R3["close(4003)&lt;br&gt;без збереження"]
+        R2 --&gt;|так| R4["save_message()&lt;br&gt;group_send()"]
+    end
+    subgraph L2["Лінія 2: push-подія після зміни доступу"]
+        direction LR
+        S1["remove_user_from_group()&lt;br&gt;delete_group()"] --&gt; S2["transaction.on_commit()"]
+        S2 --&gt; S3["group_send&lt;br&gt;member.removed / group.deleted"]
+        S3 --&gt; S4["close(4003 / 4004)&lt;br&gt;одразу"]
+    end
+    L1 ~~~ L2
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class R1,S1 step
+    class R2 decision
+    class R3 error
+    class R4 success
+    class S2,S3 warning
+    class S4 success</code></pre>
+<p>Лінія 1 гарантує, що без членства повідомлення не потрапить у БД, навіть якщо подія загубилась; лінія 2 закриває сокет одразу, навіть якщо користувач мовчить. Події надсилає <code>_notify_group_chat()</code> у <code>notes_app/services.py</code> через <code>transaction.on_commit()</code> і <code>async_to_sync(channel_layer.group_send)</code>; помилку channel layer вона лише логує. Код — у <a href="../../tutorials/07_async_django/7b_consumer/#доступ-відкликаний-під-час-зєднання">7B. Consumer</a>; тести — <code>WebSocketOriginTest</code> і <code>GroupChatAccessRevokedTest</code>.</p>
+<p><strong>Документація:</strong> <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels: Security</a> · <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels: Authentication</a> · <a href="https://channels.readthedocs.io/en/stable/topics/channel_layers.html">Channels: Channel Layers</a> · <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit">Django: Performing actions after commit</a></p>
 <h2 id="де-це-знайти-у-фінальному-проєкті">Де це знайти у фінальному проєкті<a class="headerlink" href="#де-це-знайти-у-фінальному-проєкті" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4963,8 +5058,20 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </thead>
 <tbody>
 <tr>
+<td><code>notes_project/asgi.py</code></td>
+<td><code>AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(...)))</code></td>
+</tr>
+<tr>
 <td><code>notes_app/consumers.py</code></td>
-<td>connect, receive, disconnect</td>
+<td>connect, receive (повторна перевірка членства), <code>member_removed</code>, <code>group_deleted</code>, disconnect</td>
+</tr>
+<tr>
+<td><code>notes_app/services.py</code></td>
+<td><code>_notify_group_chat()</code>, <code>remove_user_from_group()</code>, <code>delete_group()</code></td>
+</tr>
+<tr>
+<td><code>notes_app/tests/test_consumers.py</code></td>
+<td><code>GroupChatAccessRevokedTest</code>, <code>WebSocketOriginTest</code></td>
 </tr>
 <tr>
 <td><code>notes_app/static/notes_app/js/group_chat.js</code></td>
@@ -4978,13 +5085,48 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 </table>
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <p>Створіть групу, відкрийте chat page у двох browser sessions і перевірте broadcast.</p>
+<p>Потім виключіть другого учасника зі сторінки групи, не закриваючи його вкладку чату. У DevTools → Network → WS цієї вкладки має з'явитися закриття з кодом <code>4003</code>, а нові повідомлення групи туди більше не доходять.</p>
 <h2 id="контрольні-питання">Контрольні питання<a class="headerlink" href="#контрольні-питання" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Що є входом у цей процес?</li>
 <li>Який результат очікується?</li>
 <li>Де найчастіше виникає помилка?</li>
 <li>Яка команда або test допомагає перевірити зміну?</li>
+<li>Чому WebSocket-handshake потребує перевірки <code>Origin</code>, хоча сесійний cookie має <code>SameSite=Lax</code>?</li>
+<li>Чому перевірки членства в <code>connect()</code> недостатньо і що робить consumer, коли користувача виключають з групи?</li>
 </ul>
+<h2 id="помилки-та-проблеми">Помилки та проблеми<a class="headerlink" href="#помилки-та-проблеми" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Наслідок</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"websocket": AuthMiddlewareStack(...)</code> без validator</td>
+<td>чужа сторінка читає й пише чат від імені користувача</td>
+<td><code>AllowedHostsOriginValidator(AuthMiddlewareStack(...))</code></td>
+</tr>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>validator пропускає будь-який <code>Origin</code></td>
+<td>явний список у <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td>права лише в <code>connect()</code></td>
+<td>виключений учасник далі читає й пише</td>
+<td><code>check_membership()</code> у <code>receive()</code> + події <code>member.removed</code> / <code>group.deleted</code></td>
+</tr>
+<tr>
+<td><code>group_send</code> до коміту транзакції</td>
+<td>сокет закривається за станом, який може відкотитися</td>
+<td><code>transaction.on_commit()</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Далі: <a href="../../10_linux_and_devops/">Linux and DevOps</a>.</p>
 

@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2261,6 +2261,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#security-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тести безпеки: власник групи, екранування, доступ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#idor-тест-вручну-в-браузері" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4304,6 +4315,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#security-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тести безпеки: власник групи, екранування, доступ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#idor-тест-вручну-в-браузері" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4548,23 +4570,36 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alice.password → pbkdf2_sha256$1000000$...
 </code></pre></div>
+<h3 id="security-tests">Тести безпеки: власник групи, екранування, доступ<a class="headerlink" href="#security-tests" title="Permanent link">&para;</a></h3>
+<p>Тести власника групи, екранування і правил доступу:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>notes_app.tests.test_views.GroupOwnershipViewTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>notes_app.tests.test_views.GroupNameEscapingTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>notes_app.tests.test_views.GroupShoppingListAccessTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>notes_app.tests.test_views.SharedWithManyUsersTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>notes_app.tests.test_views.TagCreateRedirectTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span>notes_app.tests.test_services.GroupServiceTest<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span>notes_app.tests.test_api<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span>-v<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+Пояснення — у <a href="../group_sharing/">Group Sharing</a> (власник групи, <code>escapejs</code>), <a href="../object_permissions/#read-vs-modify">Object Permissions</a> (читати ≠ змінювати, список покупок), <a href="../../../03_database_and_orm/django_orm_full/#q-m2m-duplicates">ORM: Q + M2M</a> і <a href="../../03_crud_and_architecture/views_fundamentals/#open-redirect">Views: open redirect</a>.</p>
 <h3 id="idor-тест-вручну-в-браузері">IDOR-тест вручну в браузері<a class="headerlink" href="#idor-тест-вручну-в-браузері" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1. Залогінься як alice (demo_alice / demo1234)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>2. Перейди на /notes/ і запам'ятай pk однієї зі своїх нотаток БЕЗ групи (наприклад pk=3)
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>3. Відкрий incognito-вікно і залогінься як bob (demo_bob / demo1234)
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>4. У вікні bob'а вручну введи URL:
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>   http://localhost/notes/3/edit/     ← pk нотатки alice!
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>   (через nginx — порт 80; напряму до web — http://localhost:8001/notes/3/edit/)
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>5. Очікуваний результат:
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>   ✓ 404 Not Found  — захист від IDOR працює
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>   ✗ Якщо показується форма редагування — IDOR вразливість!
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>6. Перевір також:
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>   http://localhost/notes/3/delete/   → теж 404
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Залогінься як alice (demo_alice / demo1234)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>2. Перейди на /notes/ і запам'ятай pk однієї зі своїх нотаток БЕЗ групи (наприклад pk=3)
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Відкрий incognito-вікно і залогінься як bob (demo_bob / demo1234)
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. У вікні bob'а вручну введи URL:
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← pk нотатки alice!
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>   (через nginx — порт 80; напряму до web — http://localhost:8001/notes/3/edit/)
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>5. Очікуваний результат:
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>   ✓ 404 Not Found  — захист від IDOR працює
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>   ✗ Якщо показується форма редагування — IDOR вразливість!
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>6. Перевір також:
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>   http://localhost/notes/3/delete/   → теж 404
 </code></pre></div>
 <h2 id="checklist">Чекліст<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
 <p><strong>AuthN і сесії</strong></p>
@@ -4588,10 +4623,19 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Спільні нотатки: Q-фільтр <code>Q(user=user) | Q(group__in=user_groups)</code> + перевірка <code>note.user != request.user</code> перед редагуванням; учасник групи читає (<code>200</code>), але не редагує (<code>302</code> на деталь).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Note.group</code> і <code>ShoppingList.group</code> — <code>on_delete=SET_NULL</code>: видалення групи робить нотатки особистими, а не видаляє їх.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>services.create_group(name=..., creator=...)</code> створює групу й одразу додає автора першим учасником; <code>selectors.get_user_groups</code> використовує <code>annotate(member_count=Count('user'))</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Є модель <code>GroupOwnership</code> (міграція <code>0005_groupownership</code>); <code>create_group</code> в одному <code>transaction.atomic()</code> створює групу, учасника і запис про власника.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Виключати учасників і видаляти групу може лише власник або суперкористувач (<code>selectors.can_manage_group</code>); звичайний учасник отримує <code>403</code>, кнопок керування не бачить; біля власника — бейдж «Власник».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Коли власник покидає групу, власність переходить до учасника з найменшим <code>pk</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Значення, вставлені в JS-рядок у <code>onclick="..."</code>, проходять через <code>|escapejs</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Кожен <code>Q(user=...) | Q(shared_with=...)</code> (M2M) має <code>.distinct()</code> перед <code>.get()</code> / <code>get_object_or_404</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Дії API, що змінюють нотатку (<code>pin</code>), перевіряють власника так само, як <code>note_edit</code>.</li>
 </ul>
 <p><strong>Security settings</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>X_FRAME_OPTIONS = "DENY"</code>, <code>SESSION_COOKIE_SAMESITE = "Lax"</code>; у production <code>DEBUG = False</code>, <code>ALLOWED_HOSTS</code> — лише реальні домени, HTTPS-налаштування готові до увімкнення.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ALLOWED_HOSTS</code> береться з <code>DJANGO_ALLOWED_HOSTS</code>, <code>'*'</code> ніде немає; <code>curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/</code> → <code>400</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> HTTPS вмикається змінними <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code>, а не редагуванням коду; можеш пояснити, чому HSTS починають з <code>3600</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> На сервері <code>SECRET_KEY</code> задано в <code>.env</code>; <code>check --deploy</code> не показує <code>security.W009</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити, чому для чужого об'єкта <code>404</code>, а не <code>403</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі <code>/notes/1/edit/</code> для <code>demo_bob</code>.</li>
 </ul>
@@ -4645,38 +4689,68 @@
 <td>домену немає в <code>CSRF_TRUSTED_ORIGINS</code></td>
 <td>змінна <code>NGROK_DOMAIN</code> (settings додає її в <code>CSRF_TRUSTED_ORIGINS</code>) або <code>CSRF_TRUSTED_ORIGINS=https://...</code></td>
 </tr>
+<tr>
+<td><code>400 Bad Request</code> на сервері після деплою, у логах <code>DisallowedHost</code></td>
+<td>домену немає в <code>DJANGO_ALLOWED_HOSTS</code></td>
+<td>додати домен у <code>.env</code>: <code>DJANGO_ALLOWED_HOSTS=example.com,www.example.com</code></td>
+</tr>
+<tr>
+<td>Локально після <code>DJANGO_SECURE=1</code> вхід «не тримається», <code>403 CSRF</code></td>
+<td><code>Secure</code>-cookie браузер не надсилає по <code>http://</code></td>
+<td>локально <code>DJANGO_SECURE=0</code>; <code>1</code> — лише за HTTPS</td>
+</tr>
+<tr>
+<td><code>MultipleObjectsReturned</code> (500) на списку, поділеному з кількома людьми</td>
+<td><code>Q(user=...) &#124; Q(shared_with=...)</code> дає дублікати рядків через JOIN з M2M</td>
+<td>додати <code>.distinct()</code> перед <code>.get()</code> / у queryset для <code>get_object_or_404</code></td>
+</tr>
+<tr>
+<td><code>RelatedObjectDoesNotExist: Group has no ownership.</code></td>
+<td>стара група без запису <code>GroupOwnership</code>, а код звертається до <code>group.ownership</code> напряму</td>
+<td><code>selectors.get_group_owner()</code> з <code>try/except GroupOwnership.DoesNotExist</code>; власника призначити в <code>/admin/</code></td>
+</tr>
+<tr>
+<td>Звичайний учасник видалив групу разом з історією чату</td>
+<td><code>group_delete</code> перевіряє лише членство</td>
+<td><code>if not selectors.can_manage_group(group, request.user): raise PermissionDenied</code></td>
+</tr>
+<tr>
+<td>Назва групи з <code>'</code> ламає кнопку або виконує JS</td>
+<td>у <code>onclick="confirm('{{ group.name }}')"</code> лише HTML-екранування</td>
+<td><code>{{ group.name&#124;escapejs }}</code></td>
+</tr>
 </tbody>
 </table>
 <details class="note">
 <summary>Приклади виправлень у коді</summary>
 <p><strong>IDOR для спільних об'єктів</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Порядок middleware</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="o">...</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s1">'django.contrib.sessions.middleware.SessionMiddleware'</span><span class="p">,</span>     <span class="c1"># ← спочатку Session</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="o">...</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s1">'django.contrib.auth.middleware.AuthenticationMiddleware'</span><span class="p">,</span>  <span class="c1"># ← потім Auth</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="o">...</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="o">...</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="s1">'django.contrib.sessions.middleware.SessionMiddleware'</span><span class="p">,</span>     <span class="c1"># ← спочатку Session</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="o">...</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="s1">'django.contrib.auth.middleware.AuthenticationMiddleware'</span><span class="p">,</span>  <span class="c1"># ← потім Auth</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="o">...</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">]</span>
 </code></pre></div>
 <p><strong>Група без каскадного видалення нотаток</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">group</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">Group</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">SET_NULL</span><span class="p">,</span>   <span class="c1"># ← SET_NULL, не CASCADE!</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">related_name</span><span class="o">=</span><span class="s1">'notes'</span><span class="p">,</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># Після цього — нова міграція: python manage.py makemigrations</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">group</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">Group</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">SET_NULL</span><span class="p">,</span>   <span class="c1"># ← SET_NULL, не CASCADE!</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">related_name</span><span class="o">=</span><span class="s1">'notes'</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># Після цього — нова міграція: python manage.py makemigrations</span>
 </code></pre></div>
 </details>
 <h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
@@ -4685,26 +4759,26 @@
 <ol>
 <li>
 <p><strong>Знайти чи 404.</strong> Queryset обмежено тим, що користувач має право бачити:</p>
-<div class="highlight"><span class="filename">notes_app/views.py (note_edit, фрагмент)</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
+<div class="highlight"><span class="filename">notes_app/views.py (note_edit, фрагмент)</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">user_groups</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">)),</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </code></pre></div>
 <p>Для особистої нотатки alice (<code>pk=3</code>) bob не проходить жодну з умов → <code>404</code>. Факт існування нотатки не розкрито.</p>
 </li>
 <li>
 <p><strong>Читати ≠ змінювати.</strong> Нотатку <code>pk=1</code> знайдено (bob у групі), але:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
 </code></pre></div>
 </li>
 <li>
 <p><strong>Результат</strong> (виміряно):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>bob GET /notes/3/edit/   404
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>bob GET /notes/1/        200
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>bob GET /notes/1/edit/   302 /notes/1/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bob GET /notes/3/edit/   404
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>bob GET /notes/1/        200
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>bob GET /notes/1/edit/   302 /notes/1/
 </code></pre></div>
 </li>
 </ol>
@@ -4775,7 +4849,7 @@
 </tr>
 <tr>
 <td>Q-фільтр</td>
-<td><code>selectors.py</code> — <code>Q(user=user) \| Q(group__in=user_groups)</code></td>
+<td><code>selectors.py</code> — <code>Q(user=user) &#124; Q(group__in=user_groups)</code></td>
 </tr>
 <tr>
 <td>N+1 захист</td>
@@ -4790,12 +4864,28 @@
 <td><code>views.py</code> <code>group_detail</code> — <code>action='add'/'remove'/'leave'</code></td>
 </tr>
 <tr>
+<td>Власник групи</td>
+<td><code>models.py</code> — <code>GroupOwnership</code>; <code>selectors.py</code> — <code>get_group_owner</code>, <code>can_manage_group</code>; міграція <code>0005_groupownership</code></td>
+</tr>
+<tr>
+<td>JS-екранування</td>
+<td><code>group_detail.html</code> — <code>onclick</code> з <code>&#124;escapejs</code></td>
+</tr>
+<tr>
+<td>Одне правило доступу до списку покупок</td>
+<td><code>selectors.py</code> — <code>shopping_list_access_q()</code></td>
+</tr>
+<tr>
 <td>SET_NULL при видаленні групи</td>
 <td><code>notes_app/templates/notes_app/group_confirm_delete.html</code> — пояснює, що нотатки стануть особистими</td>
 </tr>
 <tr>
 <td>Security settings</td>
 <td><code>settings.py</code> — <code>SESSION_COOKIE_HTTPONLY</code>, <code>SESSION_COOKIE_SAMESITE</code>, <code>X_FRAME_OPTIONS</code>, <code>DEBUG</code> зі змінної <code>DJANGO_DEBUG</code></td>
+</tr>
+<tr>
+<td>Хости і HTTPS</td>
+<td><code>settings.py</code> — <code>ALLOWED_HOSTS</code> з <code>DJANGO_ALLOWED_HOSTS</code>; <code>DJANGO_SECURE</code> / <code>DJANGO_HSTS_SECONDS</code> / <code>DJANGO_SSL_REDIRECT</code></td>
 </tr>
 <tr>
 <td>ngrok CSRF</td>
@@ -4814,6 +4904,9 @@
 <li>Чому <code>GET /accounts/logout/</code> повертає <code>405</code>?</li>
 <li>Що станеться з нотатками, позначеними групою, якщо групу видалити?</li>
 <li>Навіщо <code>HttpOnly</code> на <code>sessionid</code>?</li>
+<li>Чому учасник групи отримує <code>403</code> при спробі видалити групу, а сторонній користувач на сторінці групи — <code>404</code>?</li>
+<li>Чому <code>{{ group.name }}</code> всередині <code>onclick="confirm('...')"</code> небезпечний, хоча Django екранує HTML?</li>
+<li>Чим небезпечний <code>ALLOWED_HOSTS = ['*']</code> разом з <code>USE_X_FORWARDED_HOST = True</code>?</li>
 </ol>
 <details class="success">
 <summary>Відповіді</summary>
@@ -4823,6 +4916,9 @@
 <li>Вихід змінює стан, тому з Django 5.0 <code>LogoutView</code> приймає лише POST з CSRF-токеном. GET-вихід можна було викликати з чужої сторінки.</li>
 <li><code>on_delete=SET_NULL</code>: <code>group_id</code> стає <code>NULL</code>, нотатки лишаються у власників як особисті. Повідомлення чату групи (<code>ChatMessage.group</code>, <code>CASCADE</code>) видаляються.</li>
 <li>JavaScript на сторінці (зокрема впроваджений через XSS) не може прочитати cookie через <code>document.cookie</code>, тож не вкраде сесію.</li>
+<li>Учасник уже бачить групу, тож приховувати її немає сенсу: <code>403</code> чесно каже «дія не для тебе» (керувати може лише власник). Для стороннього <code>group_detail</code> повертає <code>404</code>, щоб не розкривати факт існування групи.</li>
+<li>Браузер HTML-декодує значення атрибута (<code>&amp;#x27;</code> → <code>'</code>) і лише потім виконує JS — лапка закриває рядок, і решта назви виконується як код. <code>|escapejs</code> перетворює символи на <code>\uXXXX</code>, які JS читає як текст усередині рядка.</li>
+<li>Атакувальник надсилає запит на скидання пароля жертви з <code>X-Forwarded-Host: evil.example</code>; Django будує посилання з цього хоста, і лист із токеном веде на сайт атакувальника. Зі списком доменів Django відповідає <code>400</code>.</li>
 </ol>
 </details>
 <h2 id="next">Що далі<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

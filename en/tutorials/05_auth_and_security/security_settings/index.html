@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2215,21 +2215,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allowed_hosts-and-secret_key" class="md-nav__link">
+  <a href="#allowed_hosts-debug-and-secret_key" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ALLOWED_HOSTS and SECRET_KEY
+        ALLOWED_HOSTS, DEBUG and SECRET_KEY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ALLOWED_HOSTS, DEBUG and SECRET_KEY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#allowed-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALLOWED_HOSTS — from the environment, without '*'
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#production-https-settings-uncomment-on-the-server" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#debug--only-via-django_debug" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Production HTTPS settings (uncomment on the server)
+        DEBUG — only via DJANGO_DEBUG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secret_key--only-from-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SECRET_KEY — only from the environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production-https-settings-enabled-via-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production HTTPS settings (enabled via environment variables)
       
     </span>
   </a>
@@ -2352,6 +2391,17 @@
     <span class="md-ellipsis">
       
         Official documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4358,21 +4408,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allowed_hosts-and-secret_key" class="md-nav__link">
+  <a href="#allowed_hosts-debug-and-secret_key" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ALLOWED_HOSTS and SECRET_KEY
+        ALLOWED_HOSTS, DEBUG and SECRET_KEY
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ALLOWED_HOSTS, DEBUG and SECRET_KEY">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#allowed-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALLOWED_HOSTS — from the environment, without '*'
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#production-https-settings-uncomment-on-the-server" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#debug--only-via-django_debug" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Production HTTPS settings (uncomment on the server)
+        DEBUG — only via DJANGO_DEBUG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secret_key--only-from-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SECRET_KEY — only from the environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production-https-settings-enabled-via-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production HTTPS settings (enabled via environment variables)
       
     </span>
   </a>
@@ -4495,6 +4584,17 @@
     <span class="md-ellipsis">
       
         Official documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mistakes-and-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mistakes and problems
       
     </span>
   </a>
@@ -4640,14 +4740,24 @@ so as not to break localhost development. In production you need to turn them on
 <td>XSS via forged files</td>
 </tr>
 <tr>
-<td><code>DEBUG = False</code></td>
+<td><code>DEBUG = False</code> (<code>DJANGO_DEBUG=0</code>)</td>
 <td>Hides stack traces</td>
 <td>Leaking SECRET_KEY and code</td>
 </tr>
 <tr>
-<td><code>ALLOWED_HOSTS = ['mysite.com']</code></td>
-<td>Only this domain</td>
-<td>HTTP Host header attacks</td>
+<td><code>ALLOWED_HOSTS</code> from <code>DJANGO_ALLOWED_HOSTS</code></td>
+<td>Only these domains, no <code>'*'</code></td>
+<td>Host header attacks, poisoned links in emails</td>
+</tr>
+<tr>
+<td><code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code> (<code>DJANGO_SECURE=1</code>)</td>
+<td>Cookies only over HTTPS</td>
+<td>Intercepting <code>sessionid</code> over HTTP</td>
+</tr>
+<tr>
+<td><code>SECURE_HSTS_SECONDS</code> (<code>DJANGO_HSTS_SECONDS</code>)</td>
+<td>The browser uses HTTPS only</td>
+<td>SSL stripping</td>
 </tr>
 <tr>
 <td><code>CSRF_TRUSTED_ORIGINS = [...]</code></td>
@@ -4666,169 +4776,305 @@ so as not to break localhost development. In production you need to turn them on
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  ✗ INSTALLED_APPS, DATABASES, MIDDLEWARE — the whole config is visible in the browser
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>DEBUG = False + ALLOWED_HOSTS = ['mysite.com'] are mandatory in production.
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>In Notes Chat App: DJANGO_DEBUG=0 and DJANGO_ALLOWED_HOSTS=mysite.com in .env on the server.
 </code></pre></div>
 <hr />
-<h2 id="allowed_hosts-and-secret_key">ALLOWED_HOSTS and SECRET_KEY<a class="headerlink" href="#allowed_hosts-and-secret_key" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># settings.py</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># ALLOWED_HOSTS — only these hosts can send requests:</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'localhost'</span><span class="p">,</span> <span class="s1">'127.0.0.1'</span><span class="p">]</span>   <span class="c1"># dev</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># PROD:</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'mysite.com'</span><span class="p">,</span> <span class="s1">'www.mysite.com'</span><span class="p">]</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Without ALLOWED_HOSTS with DEBUG=False → Django rejects all requests!</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># SuspiciousOperation: Invalid HTTP_HOST header</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># SECRET_KEY — the foundation of session, CSRF and signing security:</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">SECRET_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'SECRET_KEY'</span><span class="p">,</span> <span class="s1">'fallback-dev-key'</span><span class="p">)</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># NEVER commit the real SECRET_KEY to the repository!</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># If SECRET_KEY leaks → an attacker can forge sessionid cookies</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c1"># → log in as any user without a password</span>
+<h2 id="allowed_hosts-debug-and-secret_key">ALLOWED_HOSTS, DEBUG and SECRET_KEY<a class="headerlink" href="#allowed_hosts-debug-and-secret_key" title="Permanent link">&para;</a></h2>
+<h3 id="allowed-hosts"><code>ALLOWED_HOSTS</code> — from the environment, without <code>'*'</code><a class="headerlink" href="#allowed-hosts" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># notes_project/settings.py</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">host</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">for</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_ALLOWED_HOSTS"</span><span class="p">,</span> <span class="s2">"localhost,127.0.0.1,[::1]"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">if</span> <span class="n">host</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># WEB_HOST — ім'я контейнера, за яким Selenium звертається до live server у тестах.</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"WEB_HOST"</span><span class="p">):</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">ALLOWED_HOSTS</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"WEB_HOST"</span><span class="p">])</span>
 </code></pre></div>
+<p>The ngrok domain is added automatically next to <code>CSRF_TRUSTED_ORIGINS</code> (<code>ALLOWED_HOSTS.append(_ngrok_domain)</code>).
+In <code>.env.example</code>: <code>DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,[::1],nginx,web</code> — <code>nginx</code> and <code>web</code> are Docker Compose service names; requests between containers arrive with that <code>Host</code>. On the server add your domain: <code>DJANGO_ALLOWED_HOSTS=example.com,www.example.com</code>.</p>
+<p>Without <code>ALLOWED_HOSTS</code>, with <code>DEBUG=False</code> Django rejects every request (<code>Invalid HTTP_HOST header</code>).</p>
+<p><strong>Why a list and not <code>'*'</code>.</strong> <code>request.get_host()</code> returns the host only if it is in <code>ALLOWED_HOSTS</code>, and Django builds <strong>absolute</strong> links from it — for example in the <code>PasswordResetView</code> email.
+Because <code>USE_X_FORWARDED_HOST = True</code> is on behind nginx, the host comes from the <code>X-Forwarded-Host</code> header, which anyone can set. With <code>'*'</code> the password reset email would come from our server but carry a link and token to someone else's domain; with a list Django answers <code>400 Bad Request</code> (<code>DisallowedHost</code>).</p>
+<p>Check (stack running, Django on port <code>8001</code>): <code>curl -i -H "X-Forwarded-Host: evil.example" http://localhost:8001/accounts/login/</code> → <code>400</code>.</p>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts"><code>ALLOWED_HOSTS</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Host header validation (Security in Django)</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#use-x-forwarded-host"><code>USE_X_FORWARDED_HOST</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.PasswordResetView"><code>PasswordResetView</code></a></li>
+</ul>
+<h3 id="debug--only-via-django_debug"><code>DEBUG</code> — only via <code>DJANGO_DEBUG</code><a class="headerlink" href="#debug--only-via-django_debug" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># notes_project/settings.py</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">DEBUG</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_DEBUG"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+</code></pre></div>
+<p>By default <code>DEBUG</code> is <strong>off</strong>: the yellow traceback page appears only with an explicit <code>DJANGO_DEBUG=1</code>.
+Do not catch exceptions in a view to return the traceback in an <code>HttpResponse</code>: Django shows it only with <code>DEBUG=True</code>, and in production it returns a 500 page and logs the error.</p>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#debug"><code>DEBUG</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/howto/error-reporting/">Error reporting</a></li>
+</ul>
+<h3 id="secret_key--only-from-the-environment"><code>SECRET_KEY</code> — only from the environment<a class="headerlink" href="#secret_key--only-from-the-environment" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># notes_project/settings.py</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">SECRET_KEY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">"SECRET_KEY"</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"django-insecure-crispy-notes-dev-key-change-in-production"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># SECRET_KEY — основа безпеки сесій, CSRF і підписів.</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># НІКОЛИ не комітити реальний SECRET_KEY у репозиторій!</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># Якщо SECRET_KEY витік → хакер може підробляти sessionid cookies</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># → входити за будь-якого юзера без пароля</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># і підробляти токени скидання пароля.</span>
+</code></pre></div>
+<p>The fallback value is <strong>for local development only</strong>: it sits in a public repository. <code>check --deploy</code> flags the <code>django-insecure-</code> prefix (<code>security.W009</code>).
+On the server the key is set via <code>.env</code> (the file is not committed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># .env on the server:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">SECRET_KEY</span><span class="o">=</span>&lt;generated<span class="w"> </span>value&gt;
+</code></pre></div>
+<p>In your own production project <code>SECRET_KEY = os.environ["SECRET_KEY"]</code> is safer — without the variable the app does not start (<code>KeyError</code>).</p>
 <hr />
-<h2 id="production-https-settings-uncomment-on-the-server">Production HTTPS settings (uncomment on the server)<a class="headerlink" href="#production-https-settings-uncomment-on-the-server" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># settings.py — commented out in dev (so that localhost works over HTTP):</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># SESSION_COOKIE_SECURE = True</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># ↑ The cookie is sent ONLY over HTTPS</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Without it: a man-in-the-middle can intercept sessionid over HTTP</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># CSRF_COOKIE_SECURE = True</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># ↑ Same for the CSRF cookie</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># SECURE_SSL_REDIRECT = True</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># ↑ Any HTTP request → 301 Moved Permanently → HTTPS</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># SECURE_HSTS_SECONDS = 31536000  # 1 year</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1"># ↑ The browser remembers: HTTPS ONLY for 1 year</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="c1"># (HTTP Strict Transport Security header)</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="c1"># WARNING: once enabled, it's hard to roll back! The browser caches it and ignores HTTP.</span>
+<h2 id="production-https-settings-enabled-via-environment-variables">Production HTTPS settings (enabled via environment variables)<a class="headerlink" href="#production-https-settings-enabled-via-environment-variables" title="Permanent link">&para;</a></h2>
+<p>The HTTPS settings are driven by environment variables, so on the server <code>.env</code> turns them on, not editing the code:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># notes_project/settings.py</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>   <span class="c1"># session cookie тільки через HTTPS</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>      <span class="c1"># CSRF cookie тільки через HTTPS</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># HSTS: браузер запам'ятовує "лише HTTPS". Починайте з малого значення (3600),</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># переконайтеся, що все працює, і лише потім збільшуйте до року (31536000).</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">SECURE_HSTS_SECONDS</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_HSTS_SECONDS"</span><span class="p">,</span> <span class="s2">"3600"</span><span class="p">))</span> <span class="k">if</span> <span class="n">_SECURE</span> <span class="k">else</span> <span class="mi">0</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1"># HTTP → HTTPS зазвичай робить nginx. Вмикайте в Django лише якщо проксі цього не робить</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># (healthcheck контейнера ходить на http://127.0.0.1 і теж отримав би 301).</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">SECURE_SSL_REDIRECT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
 </code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Default</th>
+<th>What it enables</th>
+<th>Without it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DJANGO_SECURE=1</code></td>
+<td><code>0</code></td>
+<td><code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code>, HSTS</td>
+<td>a man-in-the-middle can intercept <code>sessionid</code> over HTTP</td>
+</tr>
+<tr>
+<td><code>DJANGO_HSTS_SECONDS</code></td>
+<td><code>3600</code></td>
+<td><code>SECURE_HSTS_SECONDS</code> (only if <code>DJANGO_SECURE=1</code>)</td>
+<td>the browser allows the first request over HTTP → SSL stripping is possible</td>
+</tr>
+<tr>
+<td><code>DJANGO_SSL_REDIRECT=1</code></td>
+<td><code>0</code></td>
+<td><code>SECURE_SSL_REDIRECT</code>: HTTP → 301 → HTTPS in Django</td>
+<td>nginx must do the redirect</td>
+</tr>
+</tbody>
+</table>
+<p><code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code>: nginx accepts HTTPS and passes HTTP to Django with the <code>X-Forwarded-Proto: https</code> header. Without it <code>request.is_secure()</code> is always <code>False</code>, and <code>SECURE_SSL_REDIRECT</code> would loop redirects.
+Locally keep <code>DJANGO_SECURE=0</code>: the browser does not send <code>Secure</code> cookies to <code>http://localhost</code>, and the login "does not stick".</p>
+<div class="admonition warning">
+<p class="admonition-title">HSTS is hard to roll back</p>
+<p>The browser caches <code>Strict-Transport-Security</code> for <code>max-age</code> seconds and all that time <strong>refuses</strong> to visit the site over HTTP. So the starting value is <code>3600</code>; raise it to <code>31536000</code> (a year) once HTTPS works reliably.</p>
+</div>
+<p>Example <code>.env</code> on a server with HTTPS:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">DJANGO_DEBUG</span><span class="o">=</span><span class="m">0</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nv">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span>example.com,www.example.com
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nv">DJANGO_SECURE</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nv">DJANGO_HSTS_SECONDS</span><span class="o">=</span><span class="m">3600</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nv">DJANGO_SSL_REDIRECT</span><span class="o">=</span><span class="m">0</span><span class="w">   </span><span class="c1"># nginx does the HTTP → HTTPS redirect</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nv">CSRF_TRUSTED_ORIGINS</span><span class="o">=</span>https://example.com,https://www.example.com
+</code></pre></div>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">SSL/HTTPS (Security in Django)</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#session-cookie-secure"><code>SESSION_COOKIE_SECURE</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-cookie-secure"><code>CSRF_COOKIE_SECURE</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds"><code>SECURE_HSTS_SECONDS</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/middleware/#http-strict-transport-security">HTTP Strict Transport Security (SecurityMiddleware)</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect"><code>SECURE_SSL_REDIRECT</code></a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header"><code>SECURE_PROXY_SSL_HEADER</code></a></li>
+</ul>
 <hr />
 <h2 id="full-security-block-in-settingspy">Full security block in settings.py<a class="headerlink" href="#full-security-block-in-settingspy" title="Permanent link">&para;</a></h2>
 <p><strong>For crispy_notes_project:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># hello_project/settings.py:</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># ── Auth redirects ─────────────────────────────────────────────────────────────</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">LOGIN_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/notes/'</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">LOGOUT_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># ── Web Security ──────────────────────────────────────────────────────────────</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>     <span class="c1"># JS cannot read sessionid (XSS protection)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">CSRF_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">False</span>       <span class="c1"># JS can read csrftoken (for fetch/axios)</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s2">"Lax"</span>   <span class="c1"># CSRF protection for cookies</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">X_FRAME_OPTIONS</span> <span class="o">=</span> <span class="s2">"DENY"</span>          <span class="c1"># Clickjacking protection</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">SECURE_CONTENT_TYPE_NOSNIFF</span> <span class="o">=</span> <span class="kc">True</span> <span class="c1"># MIME sniffing protection</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1"># Production HTTPS (uncomment on the server):</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># SESSION_COOKIE_SECURE = True</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="c1"># CSRF_COOKIE_SECURE = True</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="c1"># SECURE_SSL_REDIRECT = True</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># SECURE_HSTS_SECONDS = 31536000</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="c1"># ── Messages → Bootstrap alert variants ────────────────────────────────────────</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span> <span class="k">as</span> <span class="n">messages_constants</span>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="n">MESSAGE_TAGS</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span>   <span class="s1">'secondary'</span><span class="p">,</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">INFO</span><span class="p">:</span>    <span class="s1">'info'</span><span class="p">,</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">:</span> <span class="s1">'success'</span><span class="p">,</span>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">WARNING</span><span class="p">:</span> <span class="s1">'warning'</span><span class="p">,</span>
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>   <span class="s1">'danger'</span><span class="p">,</span>
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># hello_project/settings.py:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># ── Auth redirects ─────────────────────────────────────────────────────────────</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">LOGIN_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/notes/'</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">LOGOUT_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1"># ── Web Security ──────────────────────────────────────────────────────────────</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>     <span class="c1"># JS cannot read sessionid (XSS protection)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">CSRF_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">False</span>       <span class="c1"># JS can read csrftoken (for fetch/axios)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s2">"Lax"</span>   <span class="c1"># CSRF protection for cookies</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">X_FRAME_OPTIONS</span> <span class="o">=</span> <span class="s2">"DENY"</span>          <span class="c1"># Clickjacking protection</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">SECURE_CONTENT_TYPE_NOSNIFF</span> <span class="o">=</span> <span class="kc">True</span> <span class="c1"># MIME sniffing protection</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="c1"># Production HTTPS: in the learning project you can uncomment these on the server,</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="c1"># but it is better to control them via environment variables — as in notes_chat_app below.</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="c1"># SESSION_COOKIE_SECURE = True</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="c1"># CSRF_COOKIE_SECURE = True</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="c1"># SECURE_SSL_REDIRECT = True</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="c1"># SECURE_HSTS_SECONDS = 3600   # a small value first, then 31536000</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="c1"># ── Messages → Bootstrap alert variants ────────────────────────────────────────</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span> <span class="k">as</span> <span class="n">messages_constants</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="n">MESSAGE_TAGS</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span>   <span class="s1">'secondary'</span><span class="p">,</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">INFO</span><span class="p">:</span>    <span class="s1">'info'</span><span class="p">,</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">:</span> <span class="s1">'success'</span><span class="p">,</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">WARNING</span><span class="p">:</span> <span class="s1">'warning'</span><span class="p">,</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    <span class="n">messages_constants</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>   <span class="s1">'danger'</span><span class="p">,</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="p">}</span>
 </code></pre></div>
 <p><strong>For notes_chat_app (additional settings):</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># notes_project/settings.py:</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># ── ngrok CSRF ────────────────────────────────────────────────────────────────</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">if</span> <span class="n">_ngrok_domain</span> <span class="k">else</span> <span class="p">[]</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># ── Web Security ──────────────────────────────────────────────────────────────</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>      <span class="c1"># JS cannot read sessionid (XSS protection)</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">CSRF_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">False</span>        <span class="c1"># JS can read csrftoken (for fetch in the WebSocket chat)</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s2">"Lax"</span>    <span class="c1"># CSRF protection for cookies</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">X_FRAME_OPTIONS</span> <span class="o">=</span> <span class="s2">"DENY"</span>           <span class="c1"># Clickjacking protection</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">SECURE_CONTENT_TYPE_NOSNIFF</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># MIME sniffing protection</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># notes_project/settings.py:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># ── ngrok CSRF ────────────────────────────────────────────────────────────────</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">if</span> <span class="n">_ngrok_domain</span> <span class="k">else</span> <span class="p">[]</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># ── Web Security ──────────────────────────────────────────────────────────────</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">SESSION_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">True</span>      <span class="c1"># JS cannot read sessionid (XSS protection)</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">CSRF_COOKIE_HTTPONLY</span> <span class="o">=</span> <span class="kc">False</span>        <span class="c1"># JS can read csrftoken (for fetch in the WebSocket chat)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">SESSION_COOKIE_SAMESITE</span> <span class="o">=</span> <span class="s2">"Lax"</span>    <span class="c1"># CSRF protection for cookies</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">X_FRAME_OPTIONS</span> <span class="o">=</span> <span class="s2">"DENY"</span>           <span class="c1"># Clickjacking protection</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="n">SECURE_CONTENT_TYPE_NOSNIFF</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># MIME sniffing protection</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="c1"># ── Proxy (nginx) ─────────────────────────────────────────────────────────────</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="n">USE_X_FORWARDED_HOST</span> <span class="o">=</span> <span class="kc">True</span>                                  <span class="c1"># host from X-Forwarded-Host</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="n">SECURE_PROXY_SSL_HEADER</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"HTTP_X_FORWARDED_PROTO"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">)</span>  <span class="c1"># nginx decides HTTPS</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="c1"># ── Production HTTPS (via env, see above) ─────────────────────────────────────</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="n">_SECURE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SECURE"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="n">SESSION_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="n">_SECURE</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="n">SECURE_HSTS_SECONDS</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_HSTS_SECONDS"</span><span class="p">,</span> <span class="s2">"3600"</span><span class="p">))</span> <span class="k">if</span> <span class="n">_SECURE</span> <span class="k">else</span> <span class="mi">0</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="n">SECURE_SSL_REDIRECT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DJANGO_SSL_REDIRECT"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span>
 </code></pre></div>
+<p><code>USE_X_FORWARDED_HOST = True</code> may be enabled <strong>only</strong> together with an <code>ALLOWED_HOSTS</code> list without <code>'*'</code> — see <a href="#allowed-hosts">ALLOWED_HOSTS</a>.</p>
 <hr />
 <h2 id="ngrok-and-csrf_trusted_origins">ngrok and <code>CSRF_TRUSTED_ORIGINS</code><a class="headerlink" href="#ngrok-and-csrf_trusted_origins" title="Permanent link">&para;</a></h2>
 <p><code>notes_chat_app</code> uses ngrok for public access. Django checks the <code>Origin</code> header on POST over HTTPS:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># settings.py (already implemented):</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">if</span> <span class="n">_ngrok_domain</span> <span class="k">else</span> <span class="p">[]</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># = ['https://fawn-natural-mayfly.ngrok-free.app']</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># .env:</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># NGROK_DOMAIN=fawn-natural-mayfly.ngrok-free.app</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># Without CSRF_TRUSTED_ORIGINS:</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># POST /accounts/login/ via ngrok → 403 Forbidden: CSRF verification failed</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c1"># Origin: https://fawn-natural-mayfly.ngrok-free.app — not in trusted origins!</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># settings.py (already implemented):</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">_ngrok_domain</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NGROK_DOMAIN'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'https://</span><span class="si">{</span><span class="n">_ngrok_domain</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="k">if</span> <span class="n">_ngrok_domain</span> <span class="k">else</span> <span class="p">[]</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># = ['https://fawn-natural-mayfly.ngrok-free.app']</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c1"># .env:</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># NGROK_DOMAIN=fawn-natural-mayfly.ngrok-free.app</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Without CSRF_TRUSTED_ORIGINS:</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="c1"># POST /accounts/login/ via ngrok → 403 Forbidden: CSRF verification failed</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># Origin: https://fawn-natural-mayfly.ngrok-free.app — not in trusted origins!</span>
 </code></pre></div>
 <hr />
 <h2 id="attacks-these-settings-protect-against--concrete-scenarios">Attacks these settings protect against — concrete scenarios<a class="headerlink" href="#attacks-these-settings-protect-against--concrete-scenarios" title="Permanent link">&para;</a></h2>
 <h3 id="xss--session-hijacking-session_cookie_httponly">XSS → Session Hijacking (SESSION_COOKIE_HTTPONLY)<a class="headerlink" href="#xss--session-hijacking-session_cookie_httponly" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Attack:
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>1. The attacker finds an XSS vulnerability (for example, injects &lt;script&gt; into a comment)
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>2. JavaScript in Alice's browser runs: document.cookie
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>3. It returns: "sessionid=abc123; csrftoken=xyz..."
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>4. Sends the cookie to evil.com → the attacker logs in as Alice
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Protection SESSION_COOKIE_HTTPONLY = True:
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>document.cookie → "csrftoken=xyz..."  (sessionid is MISSING — HttpOnly is not readable by JS)
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>The attacker cannot steal sessionid even with XSS.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Attack:
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>1. The attacker finds an XSS vulnerability (for example, injects &lt;script&gt; into a comment)
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>2. JavaScript in Alice's browser runs: document.cookie
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>3. It returns: "sessionid=abc123; csrftoken=xyz..."
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>4. Sends the cookie to evil.com → the attacker logs in as Alice
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>Protection SESSION_COOKIE_HTTPONLY = True:
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>document.cookie → "csrftoken=xyz..."  (sessionid is MISSING — HttpOnly is not readable by JS)
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>The attacker cannot steal sessionid even with XSS.
 </code></pre></div>
 <h3 id="csrf-attack-session_cookie_samesite---csrf_token-">CSRF Attack (SESSION_COOKIE_SAMESITE + {% csrf_token %})<a class="headerlink" href="#csrf-attack-session_cookie_samesite---csrf_token-" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Attack (without protection):
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>1. Alice is logged in to mysite.com → the browser stores the sessionid cookie
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>2. Alice opens evil.com — it has a hidden form:
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>   &lt;form action="https://mysite.com/notes/delete/1/" method="post"&gt;
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>   &lt;input type="hidden" name="confirm" value="yes"&gt;
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>   JavaScript: form.submit()
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>3. The browser sends the request to mysite.com → automatically adds Alice's cookie!
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>4. The server sees a valid sessionid → performs the action as Alice
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>Protection SESSION_COOKIE_SAMESITE = "Lax":
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>  The cookie is not sent with cross-site POST requests
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>  evil.com → form.submit() → the cookie is NOT added → 403
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>Protection {% csrf_token %}:
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>  POST without csrfmiddlewaretoken → 403 Forbidden
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>  evil.com doesn't know Alice's current token → the attack is impossible
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Attack (without protection):
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>1. Alice is logged in to mysite.com → the browser stores the sessionid cookie
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>2. Alice opens evil.com — it has a hidden form:
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>   &lt;form action="https://mysite.com/notes/delete/1/" method="post"&gt;
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>   &lt;input type="hidden" name="confirm" value="yes"&gt;
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>   JavaScript: form.submit()
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>3. The browser sends the request to mysite.com → automatically adds Alice's cookie!
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>4. The server sees a valid sessionid → performs the action as Alice
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>Protection SESSION_COOKIE_SAMESITE = "Lax":
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>  The cookie is not sent with cross-site POST requests
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  evil.com → form.submit() → the cookie is NOT added → 403
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>Protection {% csrf_token %}:
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>  POST without csrfmiddlewaretoken → 403 Forbidden
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>  evil.com doesn't know Alice's current token → the attack is impossible
 </code></pre></div>
 <h3 id="clickjacking-x_frame_options">Clickjacking (X_FRAME_OPTIONS)<a class="headerlink" href="#clickjacking-x_frame_options" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Attack:
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>1. evil.com embeds mysite.com via an &lt;iframe&gt;
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>2. Places a transparent div over the "Delete account" button
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>3. Alice thinks she is clicking on evil.com, but she is actually clicking the hidden mysite.com
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>4. The action is performed on mysite.com under Alice's session
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>Protection X_FRAME_OPTIONS = "DENY":
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>The browser refuses to embed mysite.com in an &lt;iframe&gt;
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>Content-Security-Policy: frame-ancestors 'none'  (the modern CSP alternative, works over both HTTP and HTTPS)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Attack:
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>1. evil.com embeds mysite.com via an &lt;iframe&gt;
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>2. Places a transparent div over the "Delete account" button
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>3. Alice thinks she is clicking on evil.com, but she is actually clicking the hidden mysite.com
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>4. The action is performed on mysite.com under Alice's session
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>Protection X_FRAME_OPTIONS = "DENY":
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>The browser refuses to embed mysite.com in an &lt;iframe&gt;
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>Content-Security-Policy: frame-ancestors 'none'  (the modern CSP alternative, works over both HTTP and HTTPS)
 </code></pre></div>
 <hr />
 <h2 id="checking-security-headers-in-the-browser">Checking security headers in the browser<a class="headerlink" href="#checking-security-headers-in-the-browser" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>F12 → Network → any request → Response Headers:
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>X-Frame-Options: DENY                ← X_FRAME_OPTIONS = "DENY"
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>X-Content-Type-Options: nosniff      ← SECURE_CONTENT_TYPE_NOSNIFF = True
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>(Over HTTPS, with the _SECURE settings:)
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Strict-Transport-Security: max-age=31536000  ← SECURE_HSTS_SECONDS = 31536000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>F12 → Network → any request → Response Headers:
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>X-Frame-Options: DENY                ← X_FRAME_OPTIONS = "DENY"
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>X-Content-Type-Options: nosniff      ← SECURE_CONTENT_TYPE_NOSNIFF = True
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>(Over HTTPS, with DJANGO_SECURE=1 and DJANGO_HSTS_SECONDS=3600:)
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>Strict-Transport-Security: max-age=3600  ← SECURE_HSTS_SECONDS = 3600
 </code></pre></div>
 <h3 id="run-djangos-security-deployment-checklist">Run Django's security deployment checklist<a class="headerlink" href="#run-djangos-security-deployment-checklist" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
 </code></pre></div>
 <p>It shows warnings about security settings. In dev some warnings are expected (for example, HTTPS-specific ones). In production they should all be green.</p>
+<p>To check the <strong>production configuration</strong> specifically, pass the variables the way they will be set on the server:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">DJANGO_DEBUG</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span>example.com<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">DJANGO_SECURE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_urlsafe(50))'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
+</code></pre></div>
+<p>Warnings that may appear and what they mean:</p>
+<table>
+<thead>
+<tr>
+<th>Warning</th>
+<th>Why it may remain</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>security.W008</code> (<code>SECURE_SSL_REDIRECT</code>)</td>
+<td>nginx does the HTTP → HTTPS redirect</td>
+<td>nothing, if nginx really redirects; or <code>DJANGO_SSL_REDIRECT=1</code></td>
+</tr>
+<tr>
+<td><code>security.W009</code> (<code>SECRET_KEY</code>)</td>
+<td>the <code>django-insecure-...</code> fallback kicked in</td>
+<td>set <code>SECRET_KEY</code> in the server's <code>.env</code></td>
+</tr>
+<tr>
+<td><code>security.W005</code>, <code>security.W021</code> (HSTS subdomains / preload)</td>
+<td>deliberately off</td>
+<td>enable only when <strong>all</strong> subdomains are on HTTPS and HSTS works reliably</td>
+</tr>
+</tbody>
+</table>
 <p>Example output:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>SystemCheckError: System check identified some issues:
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>WARNINGS:
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting.
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>?: (security.W008) Your SECRET_KEY has less than 50 characters.
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>?: (security.W012) SESSION_COOKIE_SECURE is not set to True.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>SystemCheckError: System check identified some issues:
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>WARNINGS:
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting.
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>?: (security.W009) Your SECRET_KEY has less than 50 characters, ...
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>?: (security.W012) SESSION_COOKIE_SECURE is not set to True.
 </code></pre></div></p>
 <hr />
 <h2 id="in-the-book">In the book<a class="headerlink" href="#in-the-book" title="Permanent link">&para;</a></h2>
@@ -4843,9 +5089,64 @@ so as not to break localhost development. In production you need to turn them on
 <li><a href="https://docs.djangoproject.com/en/5.2/ref/csrf/">Django: CSRF protection</a> — how <code>{% csrf_token %}</code> works</li>
 <li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#security">Django: Security settings</a> — all security settings with descriptions</li>
 <li><a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/">Django: Deployment checklist</a> — <code>manage.py check --deploy</code></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> and <a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Host header validation</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https">Django: SSL/HTTPS</a> — <code>SECURE_*</code>, HSTS, proxy</li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#httponly">MDN: HttpOnly</a> — Cookie HttpOnly attribute</li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesite">MDN: SameSite</a> — SameSite Lax/Strict/None</li>
 </ul>
+<hr />
+<h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>The right way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code> together with <code>USE_X_FORWARDED_HOST = True</code></td>
+<td>a forged <code>X-Forwarded-Host</code> ends up in the password reset email link</td>
+<td>a list of domains from <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>DEBUG = True</code> in code or by default</td>
+<td>traceback and settings are visible in the browser</td>
+<td><code>DJANGO_DEBUG</code>, default <code>0</code></td>
+</tr>
+<tr>
+<td><code>except Exception</code> in a view that returns the traceback in an <code>HttpResponse</code></td>
+<td>the traceback is visible even with <code>DEBUG=False</code></td>
+<td>do not catch; Django returns a 500 and logs it</td>
+</tr>
+<tr>
+<td>The server starts with the fallback <code>SECRET_KEY</code> from the repository</td>
+<td>sessions and password reset tokens can be forged</td>
+<td><code>SECRET_KEY</code> in the server's <code>.env</code></td>
+</tr>
+<tr>
+<td>HTTPS settings commented out, "uncomment on the server"</td>
+<td>protection gets forgotten, <code>git pull</code> overwrites edits</td>
+<td><code>DJANGO_SECURE=1</code> in <code>.env</code></td>
+</tr>
+<tr>
+<td><code>DJANGO_SECURE=1</code> on <code>http://localhost</code></td>
+<td><code>Secure</code> cookies are not sent, login does not stick, CSRF 403</td>
+<td><code>DJANGO_SECURE=0</code> locally</td>
+</tr>
+<tr>
+<td><code>SECURE_HSTS_SECONDS = 31536000</code> right away</td>
+<td>a broken certificate = site unreachable for a year</td>
+<td>start with <code>3600</code></td>
+</tr>
+<tr>
+<td><code>SECURE_SSL_REDIRECT</code> without <code>SECURE_PROXY_SSL_HEADER</code> behind nginx</td>
+<td>endless redirects</td>
+<td><code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next chapter: <a href="../notes_chat_app_auth/">Notes Chat App Auth</a> — notes_chat_app specifics: running with Docker, <code>DATABASE_URL</code>, registration, URL configuration, checking in the browser.</p>

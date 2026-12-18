@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2926,6 +2926,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AllowedHostsOriginValidator: захист від Cross-Site WebSocket Hijacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#routingpy--websocket-url-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4409,6 +4420,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AllowedHostsOriginValidator: захист від Cross-Site WebSocket Hijacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#routingpy--websocket-url-patterns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4629,14 +4651,16 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>      │
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>      └── protocol == "websocket"
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>              ▼
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>          AuthMiddlewareStack
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>          AllowedHostsOriginValidator  (Origin ∈ ALLOWED_HOSTS?)
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>              ▼
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>          WebSocket URLRouter  (notes_project/routing.py)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>          AuthMiddlewareStack
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>              ▼
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>          GroupChatConsumer  (notes_app/consumers.py)
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>              │
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>              ├──► PostgreSQL (через database_sync_to_async)
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>              └──► InMemoryChannelLayer / RedisChannelLayer (pub/sub)
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>          WebSocket URLRouter  (notes_project/routing.py)
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>              ▼
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>          GroupChatConsumer  (notes_app/consumers.py)
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>              │
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>              ├──► PostgreSQL (через database_sync_to_async)
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>              └──► InMemoryChannelLayer / RedisChannelLayer (pub/sub)
 </code></pre></div>
 <table>
 <thead>
@@ -4651,6 +4675,11 @@
 <td><code>ProtocolTypeRouter</code></td>
 <td>Розрізняє HTTP і WS за protocol type</td>
 <td><code>ROOT_URLCONF</code></td>
+</tr>
+<tr>
+<td><code>AllowedHostsOriginValidator</code></td>
+<td>Відхиляє WS-handshake з чужого <code>Origin</code></td>
+<td><code>CsrfViewMiddleware</code> (перевірка походження запиту)</td>
 </tr>
 <tr>
 <td><code>AuthMiddlewareStack</code></td>
@@ -4692,20 +4721,24 @@
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># Тільки після get_asgi_application() — безпечно імпортувати з notes_app</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolTypeRouter</span><span class="p">,</span> <span class="n">URLRouter</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthMiddlewareStack</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="c1"># HTTP → звичайний Django (views.py, templates);</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="c1"># ASGIStaticFilesHandler віддає /static/ прямо з Django (зручно для розробки;</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="c1"># у Docker-стеку /static/ віддає nginx)</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="c1"># WebSocket → Auth middleware → URL router → Consumer</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    <span class="p">),</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="p">})</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="kn">from</span><span class="w"> </span><span class="nn">channels.security.websocket</span><span class="w"> </span><span class="kn">import</span> <span class="n">AllowedHostsOriginValidator</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">application</span> <span class="o">=</span> <span class="n">ProtocolTypeRouter</span><span class="p">({</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="c1"># HTTP → звичайний Django (views.py, templates);</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="c1"># ASGIStaticFilesHandler віддає /static/ прямо з Django (зручно для розробки;</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="c1"># у Docker-стеку /static/ віддає nginx)</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="s2">"http"</span><span class="p">:</span> <span class="n">ASGIStaticFilesHandler</span><span class="p">(</span><span class="n">django_asgi_app</span><span class="p">),</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="c1"># WebSocket → перевірка Origin → Auth middleware → URL router → Consumer</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    <span class="s2">"websocket"</span><span class="p">:</span> <span class="n">AllowedHostsOriginValidator</span><span class="p">(</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="n">AuthMiddlewareStack</span><span class="p">(</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>            <span class="n">URLRouter</span><span class="p">(</span><span class="n">websocket_urlpatterns</span><span class="p">)</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>        <span class="p">)</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    <span class="p">),</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="p">})</span>
 </code></pre></div>
+<p>Порядок обгорток важливий: <code>AllowedHostsOriginValidator</code> — <strong>зовнішній</strong> шар. Чужий handshake відхиляється ще до того, як <code>AuthMiddlewareStack</code> піде в БД за сесією. Навіщо він — у розділі <a href="#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking">AllowedHostsOriginValidator</a> нижче.</p>
 <h3 id="критичний-порядок-імпортів">Критичний порядок імпортів<a class="headerlink" href="#критичний-порядок-імпортів" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ❌ НЕПРАВИЛЬНО — AppRegistryNotReady:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">websocket_urlpatterns</span>   <span class="c1"># ← ДО get_asgi_application()</span>
@@ -4766,6 +4799,30 @@
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">group_pk</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scope</span><span class="p">[</span><span class="s1">'url_route'</span><span class="p">][</span><span class="s1">'kwargs'</span><span class="p">][</span><span class="s1">'group_pk'</span><span class="p">])</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="c1"># ↑ group_pk з URL /ws/groups/&lt;group_pk&gt;/chat/</span>
 </code></pre></div>
+<hr />
+<h2 id="allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking">AllowedHostsOriginValidator: захист від Cross-Site WebSocket Hijacking<a class="headerlink" href="#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking" title="Permanent link">&para;</a></h2>
+<p>Для HTTP-форм Django має CSRF-токен, а для WebSocket — ні: handshake — це звичайний <code>GET</code> з <code>Upgrade: websocket</code>, і браузер сам додає до нього cookie сайту, зокрема <code>sessionid</code>. Same-Origin Policy і CORS WebSocket не обмежують, тому сторінка з будь-якого сайту може виконати <code>new WebSocket("wss://ваш-сайт/ws/...")</code> від імені залогіненого користувача. <code>SameSite=Lax</code> (у проєкті <code>SESSION_COOKIE_SAMESITE = "Lax"</code>) тут не допомагає: він порівнює <em>сайт</em>, а не <em>origin</em>, тож cookie піде і з сусіднього піддомену.</p>
+<p><code>AllowedHostsOriginValidator</code> (пакет <code>channels.security.websocket</code>) читає заголовок <code>Origin</code> з handshake і порівнює його hostname з <code>settings.ALLOWED_HOSTS</code>. Якщо hostname не збігається або <code>Origin</code> немає, з'єднання відхиляє <code>WebsocketDenier</code> (браузер бачить <strong>403</strong>), і ні <code>AuthMiddlewareStack</code>, ні consumer не викликаються.</p>
+<pre class="mermaid"><code>flowchart TD
+    H["WS handshake&lt;br&gt;з заголовком Origin"] --&gt; Q{"Origin є?"}
+    Q --&gt;|ні| R1["403&lt;br&gt;WebsocketDenier"]
+    Q --&gt;|так| Q2{"hostname ∈&lt;br&gt;ALLOWED_HOSTS?"}
+    Q2 --&gt;|ні| R1
+    Q2 --&gt;|так| AUTH["AuthMiddlewareStack&lt;br&gt;scope['user']"]
+    AUTH --&gt; CONS["GroupChatConsumer.connect()&lt;br&gt;перевірка членства"]
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class H step
+    class Q,Q2 decision
+    class R1 error
+    class AUTH step
+    class CONS success</code></pre>
+<p>Validator не має власного списку — він бере <code>ALLOWED_HOSTS</code>. У <code>notes_project/settings.py</code> список задається змінною <code>DJANGO_ALLOWED_HOSTS</code> (через кому, типово <code>localhost,127.0.0.1,[::1]</code>). Значення <code>'*'</code> вимикає захист, а <code>.example.com</code> дозволяє всі піддомени. Конфігурацію перевіряє <code>WebSocketOriginTest</code> у <code>notes_app/tests/test_consumers.py</code>.</p>
+<p><strong>Документація:</strong> <a href="https://channels.readthedocs.io/en/stable/topics/security.html">Channels: Security</a> · <a href="https://channels.readthedocs.io/en/stable/topics/authentication.html">Channels: Authentication</a> · <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts">Django: <code>ALLOWED_HOSTS</code></a> · <a href="https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting">Django: Host header validation</a></p>
 <hr />
 <h2 id="routingpy--websocket-url-patterns">routing.py — WebSocket URL patterns<a class="headerlink" href="#routingpy--websocket-url-patterns" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># notes_project/routing.py</span>
@@ -4852,6 +4909,21 @@ WebSocket може бути відкритим годинами без траф�
 <td><code>scope['user']</code> — AnonymousUser</td>
 <td><code>AuthMiddlewareStack</code> відсутній або сесія прострочена</td>
 <td>Перевірити <code>is_authenticated</code> у <code>connect()</code></td>
+</tr>
+<tr>
+<td>WS 403 при робочому HTTP після деплою</td>
+<td><code>AllowedHostsOriginValidator</code> не знайшов домен в <code>ALLOWED_HOSTS</code></td>
+<td>Додати домен у <code>DJANGO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>"websocket"</code> без <code>AllowedHostsOriginValidator</code></td>
+<td>Чужа сторінка відкриває чат від імені користувача (CSWSH)</td>
+<td>Зовнішній шар <code>AllowedHostsOriginValidator(AuthMiddlewareStack(...))</code></td>
+</tr>
+<tr>
+<td><code>ALLOWED_HOSTS = ['*']</code></td>
+<td>Validator пропускає будь-який <code>Origin</code></td>
+<td>Явний список у <code>DJANGO_ALLOWED_HOSTS</code></td>
 </tr>
 </tbody>
 </table>
