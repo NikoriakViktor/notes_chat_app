@@ -10,7 +10,7 @@
 | Схема | Що показує | Розділ книги |
 |---|---|---|
 | [Потік даних у формі і view](django_form_data_flow.html){ target=_blank } | три сценарії: GET, POST успіх, POST помилка | [Django Forms](../04_forms_and_validation/django_forms_full.md) |
-| [Шлях HTTP-запиту](request_lifecycle.html){ target=_blank } | браузер → asgi.py → MIDDLEWARE → urls → @login_required → view → selector → шаблон; 200 / 302 / 404 / 404 | [Request lifecycle](../02_django_core/request_lifecycle.md) |
+| [Шлях HTTP-запиту](request_lifecycle.html){ target=_blank } | GET `/notes/?q=…&tag=…&notebook=…`: `request.GET` → валідація `int()` і пошук своїх Tag/Notebook → `get_user_notes` → SQL `WHERE` → `render()` з фільтрами → 200; POST `/todo/<id>/items/add/`: CSRF → `request.POST` → `TodoItemForm.is_valid()` → `add_todo_item` → `redirect()` 302 (PRG); невалідний POST, 403 без CSRF, 404 на чужому списку, 302 на вхід | [Request lifecycle](../02_django_core/request_lifecycle.md) |
 | [Вхід, сесія і CSRF](auth_login_flow.html){ target=_blank } | LoginView, AuthenticationForm, auth_login → django_session, безпечний next, CSRF 403, вихід лише POST | [Сесії, Login/Logout](../07_auth_and_security/sessions_flow_full.md) |
 | [QuerySet → SQL](orm_queryset_flow.html){ target=_blank } | get_user_notes: лінивий QuerySet, Q-фільтр, select_related/prefetch_related, 2 запити проти N+1 (11) | [Оптимізація QuerySet](../03_database_and_orm/query_optimization.md) |
 | [Спільний доступ через групи](group_sharing_flow.html){ target=_blank } | Note.group + Q-фільтр: учасник читає (200), редагування → 302, чужий → 404, GroupOwnership → 403 | [Дозволи та групи](../07_auth_and_security/permissions_full.md) |
