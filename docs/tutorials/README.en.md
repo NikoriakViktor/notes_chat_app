@@ -106,7 +106,7 @@ Browser → urls.py → view function → HttpResponse
 
 ## Step 2. The first model
 
-> **Tutorial:** [02: The first model](02_first_model.md) · **In detail:** [README_2](README_2.md)
+> **Tutorial:** [02: The first model](02_first_model_tutorial.md) · **In detail:** [README_2](README_2.md)
 
 **Problem:** data disappears after the server restarts.
 
@@ -262,7 +262,7 @@ def get_note_for_user(pk, user):
 
 ## Step 6. Testing
 
-> **Tutorial:** [06: Testing](06_testing.md) · **In detail:** [README_7](README_7.md)
+> **Tutorial:** [06: Testing](06_testing_tutorial.md) · **In detail:** [README_7](README_7.md)
 
 **Problem:** refactoring breaks things nobody notices.
 
@@ -405,7 +405,7 @@ celery-beat:
 
 ## Step 9. Deployment and CI
 
-> **Tutorial:** [09: Deployment](09_deployment.md) · **In detail:** [README_9](README_9.md)
+> **Tutorial:** [09: Deployment](09_deployment_tutorial.md) · **In detail:** [README_9](README_9.md)
 
 **Problem:** the application only works locally.
 

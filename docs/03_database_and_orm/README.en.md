@@ -13,7 +13,7 @@ Models are a Python description of the domain. The ORM turns Python calls into S
 |----------|-----------|
 | [Relational DBs](relational_db_foundations_full.md) | tables, keys, JOIN, ACID, SQL basics |
 | [Django Models](django_orm_full.md) | `models.Model`, fields, relationships, `Meta`, `__str__`, constraints |
-| [ORM in depth](django_orm_deep_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
+| [ORM in depth](django_orm_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
 | [Migrations](django_migrations_full.md) | `makemigrations`, `migrate`, squash, data migrations |
 | [PostgreSQL](postgresql_advanced_full.md) | data types, `jsonb`, full-text search, `EXPLAIN ANALYZE` |
 | [Indexes](indexing_deep_full.md) | B-tree, partial index, composite index, `db_index=True` |

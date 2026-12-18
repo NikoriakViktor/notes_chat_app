@@ -1923,12 +1923,12 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 | File | Topic |
 |------|------|
 | [`../05_authentication.md`](05_authentication.md) | AuthN vs AuthZ, sessions, IDOR, Django Groups |
-| [`../06_testing.md`](06_testing.md) | Unit/Integration/E2E tests, the AAA pattern |
+| [`../06_testing_tutorial.md`](06_testing_tutorial.md) | Unit/Integration/E2E tests, the AAA pattern |
 | [`../07_async.md`](07_async.md) | ASGI, Channels, Consumer, channel layer |
-| [`../08_deployment.md`](08_deployment.md) | Docker Compose, nginx, ngrok, production checklist |
+| [`../09_deployment_tutorial.md`](09_deployment_tutorial.md) | Docker Compose, nginx, ngrok, production checklist |
 | [`../README_6.md`](README_6.md) | Auth — a detailed tutorial with code |
 | [`../README_7.md`](README_7.md) | Testing — a detailed tutorial with CI/CD |
 | [`../README_8.md`](README_8.md) | Async — sync vs async comparison |
-| [`../../docs/09_async_and_realtime/README.md`](../../docs/09_async_and_realtime/README.md) | Async theory |
-| [`../../docs/11_deployment/README.md`](../../docs/11_deployment/README.md) | Deployment theory |
-| [`../../docs/12_final_project/README.md`](../../docs/12_final_project/README.md) | Final project overview |
+| [`../../docs/09_async_and_realtime/README.md`](../09_async_and_realtime/README.md) | Async theory |
+| [`../../docs/11_deployment/README.md`](../11_deployment/README.md) | Deployment theory |
+| [`../../docs/12_final_project/README.md`](../12_final_project/README.md) | Final project overview |

@@ -2075,9 +2075,9 @@ notes_chat_app/
 
 ## Далі
 
-Наступний крок: [06 — Testing](06_testing.md) — TestCase, AAA паттерн, service/view тести, Selenium E2E.
+Наступний крок: [06 — Testing](06_testing_tutorial.md) — TestCase, AAA паттерн, service/view тести, Selenium E2E.
 
 Модулі документації:
 - [README_6.md](README_6.md) — Auth & Security: детальний туторіал з повним кодом (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker+nginx+ngrok+Redis для notes_chat_app
-- [docs/07_auth_and_security/](../07_auth_and_security/) — теоретичні матеріали: OWASP, Zero Trust, SIEM
+- [docs/07_auth_and_security/](../07_auth_and_security/README.md) — теоретичні матеріали: OWASP, Zero Trust, SIEM

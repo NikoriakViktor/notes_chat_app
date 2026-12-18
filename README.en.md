@@ -104,7 +104,9 @@ flowchart TD
 
 ## Documentation
 
-The documentation is built with [MkDocs + Material](https://squidfunk.github.io/mkdocs-material/).
+The book is built with [Zensical](https://zensical.org/) (the successor of Material for MkDocs) from the same `mkdocs.yml`.
+Zensical doesn't run `mkdocs-static-i18n`, so `tools/build_site.py` builds both languages: Ukrainian into `site/`,
+English (`*.en.md`, menu labels from `nav_translations`) into `site/en/`.
 
 **Online:** https://nikoriakviktor.github.io/notes_chat_app/
 
@@ -113,22 +115,29 @@ The documentation is built with [MkDocs + Material](https://squidfunk.github.io/
 ```bash
 source .venv/bin/activate
 pip install -r requirements-docs.txt
-mkdocs serve
+python tools/build_site.py
+python -m http.server -d site 8000
 ```
 
-Open in your browser: **http://localhost:8000**
+Open in your browser: **http://localhost:8000** (English: **http://localhost:8000/en/**).
 
-`mkdocs serve` automatically reloads whenever any `.md` file changes.
+Fallback: MkDocs from the same `mkdocs.yml` (reloads whenever a `.md` file changes):
+
+```bash
+pip install -r requirements-mkdocs.txt
+mkdocs serve
+```
 
 ### Publishing to GitHub Pages
 
 ```bash
-git add mkdocs.yml requirements-docs.txt docs/ .github/workflows/docs.yml
+git add mkdocs.yml requirements-docs.txt requirements-mkdocs.txt tools/build_site.py docs/ .github/workflows/docs.yml
 git commit -m "docs: update documentation"
 git push
 ```
 
-GitHub Actions automatically builds the site and deploys it to the `gh-pages` branch.
+GitHub Actions automatically builds the site (Zensical) and deploys it to the `gh-pages` branch.
+If Zensical breaks: **Actions → Docs — Build & Deploy → Run workflow**, `builder` = `mkdocs`.
 Status: https://github.com/NikoriakViktor/notes_chat_app/actions
 
 > **First deploy:** go to **Settings → Pages**, choose Source = `gh-pages` / `/ (root)`, and click Save.

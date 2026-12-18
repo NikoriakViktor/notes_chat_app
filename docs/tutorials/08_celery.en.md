@@ -739,7 +739,7 @@ What happens if you run two instances of `celery-beat`? How can you protect agai
 
 ## Next
 
-Next step: [09 — Deployment](09_deployment.md) — Docker Compose production, nginx, GitHub Actions CI.
+Next step: [09 — Deployment](09_deployment_tutorial.md) — Docker Compose production, nginx, GitHub Actions CI.
 
 In-depth documentation:
 - [Background Tasks — book chapter](../12_final_project/background_tasks.md)

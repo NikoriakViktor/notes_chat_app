@@ -106,7 +106,7 @@ Browser → urls.py → view function → HttpResponse
 
 ## Крок 2. Перша модель
 
-> **Туторіал:** [02 — Перша модель](02_first_model.md) · **Детально:** [README_2](README_2.md)
+> **Туторіал:** [02 — Перша модель](02_first_model_tutorial.md) · **Детально:** [README_2](README_2.md)
 
 **Проблема:** дані зникають після перезавантаження сервера.
 
@@ -262,7 +262,7 @@ def get_note_for_user(pk, user):
 
 ## Крок 6. Тестування
 
-> **Туторіал:** [06 — Тестування](06_testing.md) · **Детально:** [README_7](README_7.md)
+> **Туторіал:** [06 — Тестування](06_testing_tutorial.md) · **Детально:** [README_7](README_7.md)
 
 **Проблема:** рефакторинг ламає речі, які ніхто не помітив.
 
@@ -405,7 +405,7 @@ celery-beat:
 
 ## Крок 9. Deployment та CI
 
-> **Туторіал:** [09 — Deployment](09_deployment.md) · **Детально:** [README_9](README_9.md)
+> **Туторіал:** [09 — Deployment](09_deployment_tutorial.md) · **Детально:** [README_9](README_9.md)
 
 **Проблема:** застосунок працює тільки локально.
 

@@ -1080,7 +1080,7 @@ Note.objects.exclude(title='секрет')            # exclude = NOT
 
 ## Далі
 
-Наступний крок: [02 — Bootstrap Notes](02_first_model.md) — Bootstrap 5, ModelForm, повноцінний CRUD з PRG-паттерном.
+Наступний крок: [02 — Bootstrap Notes](02_first_model_tutorial.md) — Bootstrap 5, ModelForm, повноцінний CRUD з PRG-паттерном.
 
 Модулі документації:
 - [Django Core](../02_django_core/README.md)

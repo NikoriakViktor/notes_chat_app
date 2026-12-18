@@ -4,7 +4,7 @@
 поля, foreign keys та many-to-many відносини.
 
 <iframe
-  src="../../interactive/django_orm_architecture_board.html"
+  src="/notes_chat_app/interactive/django_orm_architecture_board.html"
   width="100%"
   height="900px"
   style="border:none; border-radius:4px;"

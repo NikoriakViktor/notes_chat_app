@@ -63,7 +63,7 @@
 | Файл | Рівні | Що дає |
 |------|-------|--------|
 | [RELATIONAL_DB_FOUNDATIONS.md](../../03_database_and_orm/relational_db_foundations_full.md) | 1–3 | Фундамент реляційних БД: таблиці, ключі, нормалізація, SQL, Query Execution Flow, Predicate Pushdown, JOIN алгоритми, **SQL Injection + Trust Boundary Architecture** |
-| [DJANGO_ORM_DEEP.md](../../03_database_and_orm/django_orm_deep_full.md) | 4–7 | Django ORM: QuerySets, Lazy Evaluation, Migrations, Field System, N+1, select_related, prefetch_related, F(), atomic() |
+| [DJANGO_ORM_DEEP.md](../../03_database_and_orm/django_orm_full.md) | 4–7 | Django ORM: QuerySets, Lazy Evaluation, Migrations, Field System, N+1, select_related, prefetch_related, F(), atomic() |
 | [DJANGO_FORMS.md](../../04_forms_and_validation/django_forms_full.md) | 8 | Форми: Trust Boundary, Validation Pipeline, ModelForm, Widget/Bootstrap CSS injection, CSRF, PRG патерн, Crispy Forms |
 | [DJANGO_SERVICES_SELECTORS.md](../../06_application_architecture/services_selectors_full.md) | 9 | **Повна архітектура бізнес-шару:** View→InputSerializer→Service→Selector→ORM→OutputSerializer. Data flow, антипатерни, таблиця відповідальностей. Serializers як transport layer. |
 | [DJANGO_SELECTORS.md](../../06_application_architecture/django_selectors_full.md) | 9 | **Selector — шар читання:** CQRS-light (Reads vs Writes), централізація N+1, QuerySet vs evaluated list, selector + django-filter без витоку ORM, naming convention, шаблон |
@@ -79,8 +79,8 @@
 
 | Проєкт | Папка | Що всередині |
 |--------|-------|--------------|
-| [Notes Platform — FBV](../../../README.md) | `notes_chat_app/` | Платформа нотаток: 9 моделей (UserProfile, Notebook, Tag, Note, Reminder, TodoList, TodoItem, ShoppingList, ShopItem). Services/Selectors архітектура. Всі типи зв'язків. QuerySet API. SQLite→PostgreSQL міграція. |
-| [Notes Platform — CBV](../../../README.md) | `notes_chat_app/` | Та сама платформа, але `views.py` і `urls.py` переписані на Class-Based Views: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginRequiredMixin`, `UserQuerySetMixin`. |
+| [Notes Platform — FBV](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | `notes_chat_app/` | Платформа нотаток: 9 моделей (UserProfile, Notebook, Tag, Note, Reminder, TodoList, TodoItem, ShoppingList, ShopItem). Services/Selectors архітектура. Всі типи зв'язків. QuerySet API. SQLite→PostgreSQL міграція. |
+| [Notes Platform — CBV](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | `notes_chat_app/` | Та сама платформа, але `views.py` і `urls.py` переписані на Class-Based Views: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginRequiredMixin`, `UserQuerySetMixin`. |
 
 ### Рекомендований порядок проєктів
 
@@ -107,8 +107,8 @@ notes_chat_app/ ← потім: ті самі моделі/сервіси, ал�
 
 | Файл | Що змінилось |
 |------|--------------|
-| [`notes_app/views.py`](../../../notes_app/views.py) | ★ Переписано на CBV: `LoginRequiredMixin`, `UserQuerySetMixin`, `ListView`/`DetailView`/`CreateView`/`UpdateView`/`DeleteView` |
-| [`notes_app/urls.py`](../../../notes_app/urls.py) | ★ `.as_view()` у кожному `path()` замість функцій |
+| [`notes_app/views.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/views.py) | ★ Переписано на CBV: `LoginRequiredMixin`, `UserQuerySetMixin`, `ListView`/`DetailView`/`CreateView`/`UpdateView`/`DeleteView` |
+| [`notes_app/urls.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/urls.py) | ★ `.as_view()` у кожному `path()` замість функцій |
 | [`notes_app/views_fbv_backup.py`](../legacy_source/legacy_missing_reference.md) | FBV оригінал для порівняння (з CBV-еквівалентами у кожній функції) |
 | [`notes_app/forms_views_laboratory.ipynb`](../legacy_source/forms_views_laboratory_reference.md) | 🔬 **Інтерактивна лабораторія** — 45 клітинок: Trust Boundary, Validation Pipeline, user= queryset, instance= edit, Widget HTML, RequestFactory, django.test.Client, reverse(), CSRF |
 | Всі інші файли | Без змін — ті самі models, forms, selectors, services, templates |

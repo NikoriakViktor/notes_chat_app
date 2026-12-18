@@ -739,7 +739,7 @@ print(d + __import__('datetime').timedelta(days=30))  # 2024-03-01 (неправ
 
 ## Далі
 
-Наступний крок: [09 — Deployment](09_deployment.md) — Docker Compose production, nginx, GitHub Actions CI.
+Наступний крок: [09 — Deployment](09_deployment_tutorial.md) — Docker Compose production, nginx, GitHub Actions CI.
 
 Поглиблена документація:
 - [Background Tasks — розділ книги](../12_final_project/background_tasks.md)

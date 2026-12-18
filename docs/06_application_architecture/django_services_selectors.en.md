@@ -610,8 +610,8 @@ View → Service → Selector → ORM. No jumping across layers.
 
 | Topic | File |
 |------|------|
-| General Django architecture | [django_architecture.md](django_architecture.md) |
-| ORM, QuerySet, N+1, transactions | [Django_ORM.md](Django_ORM.md) |
-| Views: FBV, CBV, Generic | [Django_Views.md](Django_Views.md) |
-| Architecture diagrams (Mermaid) | [django_mermaid.md](django_mermaid.md) |
-| Project structure | [DJANGO_PROJECT_STRUCTURE.md](DJANGO_PROJECT_STRUCTURE.md) |
+| General Django architecture | [django_architecture_full.md](../02_django_core/django_architecture_full.md) |
+| ORM, QuerySet, N+1, transactions | [django_orm_full.md](../03_database_and_orm/django_orm_full.md) |
+| Views: FBV, CBV, Generic | [views_full.md](../02_django_core/views_full.md) |
+| Architecture diagrams (Mermaid) | [django_mermaid_full.md](../02_django_core/django_mermaid_full.md) |
+| Project structure | [project_structure_full.md](../02_django_core/project_structure_full.md) |
