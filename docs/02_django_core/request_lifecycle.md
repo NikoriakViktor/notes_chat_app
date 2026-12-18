@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Шлях HTTP-запиту: ASGI → middleware → URL → view → шаблон](../interactive/request_lifecycle.html){ target=_blank }
+
 ## Загальна схема
 
 ```mermaid

@@ -56,6 +56,9 @@ Celery Worker → виконує задачу → зберігає резуль�
 
 ## Архітектура Celery + Django
 
+!!! tip "Інтерактивна схема"
+    [Нагадування у фоні: Celery Beat, worker, повтор після збою SMTP](../interactive/celery_reminder_flow.html){ target=_blank }
+
 ```
 Django App
     │

@@ -71,6 +71,9 @@ class Employee(models.Model):
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [QuerySet → SQL: лінивість, select_related, prefetch_related, N+1](../../interactive/orm_queryset_flow.html){ target=_blank }
+
 ## N+1 Проблема
 
 > Найпоширеніший перформанс-баг у Django — Django робить 1 + N SQL запитів замість 1.

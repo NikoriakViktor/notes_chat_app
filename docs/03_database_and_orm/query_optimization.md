@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [QuerySet → SQL: лінивість, select_related, prefetch_related, N+1](../interactive/orm_queryset_flow.html){ target=_blank }
+
 ## QuerySet — ледачий за природою
 
 ```python

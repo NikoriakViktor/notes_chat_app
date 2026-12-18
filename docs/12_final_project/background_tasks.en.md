@@ -57,6 +57,9 @@ flowchart TD
 
 ## Celery Flow
 
+!!! tip "Interactive diagram"
+    [Background reminders: Celery Beat, worker, retry after an SMTP failure](../interactive/celery_reminder_flow.html){ target=_blank } (in Ukrainian)
+
 ### 1. Initialization
 
 ```python

@@ -31,6 +31,9 @@ ws.close()                                    // close the connection
 
 ### Close codes
 
+!!! tip "Interactive diagram"
+    [Group chat over WebSocket: connect, message, rejection, reconnect](../../interactive/websocket_chat_flow.html){ target=_blank } (in Ukrainian)
+
 | Code | Meaning |
 |-----|----------|
 | `1000` | Normal closure — do NOT reconnect |

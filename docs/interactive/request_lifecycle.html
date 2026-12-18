@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шлях HTTP-запиту через Notes Chat App</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "django-request-lifecycle",
+ "title": "Шлях <b>HTTP-запиту</b> через Notes Chat App",
+ "subtitle": "Від браузера через ASGI, middleware, URL, view і selector до шаблону та назад",
+ "board": {
+  "w": 1080,
+  "h": 1250
+ },
+ "scenes": [
+  {
+   "id": "ok",
+   "label": "① 200 — список нотаток",
+   "color": "#1aa05a",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "rooturls",
+    "appurls",
+    "login",
+    "view",
+    "selector",
+    "render",
+    "db",
+    "resp"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15"
+   ]
+  },
+  {
+   "id": "anon",
+   "label": "② Анонім → 302 на вхід",
+   "color": "#8a5cf0",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "rooturls",
+    "appurls",
+    "login",
+    "anon"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e8",
+    "e9"
+   ]
+  },
+  {
+   "id": "foreign",
+   "label": "③ Чужа нотатка → 404",
+   "color": "#e0533d",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "rooturls",
+    "appurls",
+    "login",
+    "detail",
+    "getdetail",
+    "d404"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e16",
+    "e17",
+    "e18",
+    "e19"
+   ]
+  },
+  {
+   "id": "nourl",
+   "label": "④ Невідомий URL → 404",
+   "color": "#c98e1c",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "rooturls",
+    "appurls",
+    "u404"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 540,
+   "y": 58,
+   "w": 380,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер",
+   "sub": "<code>GET /notes/</code> · <code>/notes/7/</code> · <code>/nope/</code>",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Аліса (<code>demo_alice</code>) натискає «Мої нотатки». Браузер надсилає <b>GET /notes/</b> і сам додає cookie <code>sessionid</code> — так сервер упізнає, хто прийшов. В інших сценаріях: анонім без cookie, Боб на <code>/notes/7/</code>, хтось на <code>/nope/</code>.",
+    "code": [
+     [
+      "GET /notes/ HTTP/1.1"
+     ],
+     [
+      "Host: localhost:8001"
+     ],
+     [
+      "Cookie: csrftoken=…; sessionid=…"
+     ]
+    ],
+    "note": "Сервер у Docker — <code>uvicorn notes_project.asgi:application</code> на порту 8001 (див. <code>entrypoint.sh</code>).",
+    "src": "entrypoint.sh · docker-compose.yml (web, порт 8001)"
+   }
+  },
+  {
+   "id": "asgi",
+   "x": 540,
+   "y": 180,
+   "w": 460,
+   "h": 76,
+   "cat": "mw",
+   "ic": "🔀",
+   "title": "asgi.py · ProtocolTypeRouter",
+   "sub": "<code>\"http\"</code> → Django · <code>\"websocket\"</code> → Channels",
+   "d": {
+    "tag": "Точка входу ASGI",
+    "lead": "Uvicorn передає зʼєднання обʼєкту <code>application</code>. <b>ProtocolTypeRouter</b> дивиться на тип: звичайний HTTP-запит іде в Django, WebSocket — у Channels.",
+    "code": [
+     [
+      "django_asgi_app = ",
+      [
+       "f",
+       "get_asgi_application"
+      ],
+      "()"
+     ],
+     [
+      "…"
+     ],
+     [
+      "application = ",
+      [
+       "f",
+       "ProtocolTypeRouter"
+      ],
+      "({"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"http\""
+      ],
+      ": ",
+      [
+       "f",
+       "ASGIStaticFilesHandler"
+      ],
+      "(django_asgi_app),"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"websocket\""
+      ],
+      ": ",
+      [
+       "f",
+       "AllowedHostsOriginValidator"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "AuthMiddlewareStack"
+      ],
+      "("
+     ],
+     [
+      "            ",
+      [
+       "f",
+       "URLRouter"
+      ],
+      "(websocket_urlpatterns)"
+     ],
+     [
+      "        )"
+     ],
+     [
+      "    ),"
+     ],
+     [
+      "})"
+     ]
+    ],
+    "note": "<code>get_asgi_application()</code> викликається <b>до</b> імпорту <code>notes_project.routing</code>, інакше — <code>AppRegistryNotReady</code>. <code>ASGIStaticFilesHandler</code> віддає <code>/static/</code> лише для розробки.",
+    "src": "notes_project/asgi.py · application"
+   }
+  },
+  {
+   "id": "mw",
+   "x": 540,
+   "y": 300,
+   "w": 520,
+   "h": 76,
+   "cat": "mw",
+   "ic": "🛡️",
+   "title": "MIDDLEWARE (шлях униз)",
+   "sub": "Security · Session · Common · Csrf · Auth · Messages · XFrame",
+   "d": {
+    "tag": "Middleware",
+    "lead": "Запит проходить middleware <b>згори вниз</b>. <code>SessionMiddleware</code> читає сесію з cookie, <code>AuthenticationMiddleware</code> кладе в запит <code>request.user</code>. <code>CsrfViewMiddleware</code> для GET нічого не перевіряє.",
+    "code": [
+     [
+      "MIDDLEWARE = ["
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.security.SecurityMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"debug_toolbar.middleware.DebugToolbarMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.sessions.middleware.SessionMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.common.CommonMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.csrf.CsrfViewMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.auth.middleware.AuthenticationMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.messages.middleware.MessageMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.clickjacking.XFrameOptionsMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "]"
+     ],
+     "",
+     [
+      [
+       "k",
+       "if"
+      ],
+      " DEBUG:"
+     ],
+     [
+      "    MIDDLEWARE.",
+      [
+       "f",
+       "insert"
+      ],
+      "("
+     ],
+     [
+      "        0, ",
+      [
+       "s",
+       "\"notes_project.middleware.DebugExceptionMiddleware\""
+      ],
+      ")"
+     ]
+    ],
+    "note": "Порядок важливий: <code>AuthenticationMiddleware</code> стоїть <b>після</b> <code>SessionMiddleware</code>, бо бере користувача із сесії.",
+    "src": "notes_project/settings.py · MIDDLEWARE"
+   }
+  },
+  {
+   "id": "rooturls",
+   "x": 540,
+   "y": 420,
+   "w": 400,
+   "h": 76,
+   "cat": "url",
+   "ic": "🗺️",
+   "title": "notes_project/urls.py",
+   "sub": "ROOT_URLCONF: admin/ · api/ · accounts/ · \"\"",
+   "d": {
+    "tag": "Головний URLconf",
+    "lead": "Django бере <code>ROOT_URLCONF</code> і перевіряє шаблони <b>по черзі</b>. <code>/notes/</code> не схожий на <code>admin/</code>, <code>api/</code> чи <code>accounts/</code> — тож спрацьовує порожній префікс і пошук іде в <code>notes_app.urls</code>.",
+    "code": [
+     [
+      "urlpatterns = ["
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "\"admin/\""
+      ],
+      ", admin.site.urls),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "\"api/\""
+      ],
+      ", ",
+      [
+       "f",
+       "include"
+      ],
+      "(router.urls)),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "\"accounts/\""
+      ],
+      ", ",
+      [
+       "f",
+       "include"
+      ],
+      "(",
+      [
+       "s",
+       "\"django.contrib.auth.urls\""
+      ],
+      ")),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "\"\""
+      ],
+      ", ",
+      [
+       "f",
+       "include"
+      ],
+      "(",
+      [
+       "s",
+       "\"notes_app.urls\""
+      ],
+      ", namespace=",
+      [
+       "s",
+       "\"notes_app\""
+      ],
+      ")),"
+     ],
+     [
+      "] + ",
+      [
+       "f",
+       "debug_toolbar_urls"
+      ],
+      "()"
+     ]
+    ],
+    "src": "notes_project/urls.py · urlpatterns"
+   }
+  },
+  {
+   "id": "appurls",
+   "x": 540,
+   "y": 540,
+   "w": 380,
+   "h": 76,
+   "cat": "url",
+   "ic": "🧭",
+   "title": "notes_app/urls.py",
+   "sub": "<code>notes/</code> → note_list · <code>notes/&lt;int:pk&gt;/</code> → note_detail",
+   "d": {
+    "tag": "URLconf застосунку",
+    "lead": "Тут шукається остаточний збіг. <code>notes/</code> → <b>views.note_list</b>, <code>notes/7/</code> → <b>views.note_detail</b> з <code>pk=7</code>. Конвертер <code>&lt;int:pk&gt;</code> пропускає лише цифри.",
+    "code": [
+     [
+      "app_name = ",
+      [
+       "s",
+       "\"notes_app\""
+      ]
+     ],
+     "",
+     [
+      "urlpatterns = ["
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "''"
+      ],
+      ", views.index, name=",
+      [
+       "s",
+       "'index'"
+      ],
+      "),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/'"
+      ],
+      ", views.note_list, name=",
+      [
+       "s",
+       "'note_list'"
+      ],
+      "),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/new/'"
+      ],
+      ", views.note_create, name=",
+      [
+       "s",
+       "'note_create'"
+      ],
+      "),"
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/'"
+      ],
+      ", views.note_detail,"
+     ],
+     [
+      "         name=",
+      [
+       "s",
+       "'note_detail'"
+      ],
+      "),"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "]"
+     ]
+    ],
+    "src": "notes_app/urls.py · urlpatterns"
+   }
+  },
+  {
+   "id": "u404",
+   "x": 905,
+   "y": 540,
+   "w": 240,
+   "h": 76,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "404 Not Found",
+   "sub": "жоден шаблон не підійшов",
+   "d": {
+    "tag": "Помилка маршрутизації",
+    "lead": "Для <code>/nope/</code> не знайшлося шаблону ні в головному, ні в <code>notes_app/urls.py</code>. Django повертає <b>404</b>, view навіть не викликається.",
+    "code": [
+     [
+      "<h1>Not Found</h1>"
+     ],
+     [
+      "<p>The requested resource was ",
+      [
+       "k",
+       "not"
+      ],
+      " found on this server.</p>"
+     ]
+    ],
+    "note": "У проєкті немає власного <code>404.html</code>, тому при <code>DJANGO_DEBUG=0</code> показується стандартна сторінка Django. При <code>DJANGO_DEBUG=1</code> — технічна сторінка зі списком усіх URL-шаблонів.",
+    "src": "стандартна відповідь Django (handler404)"
+   }
+  },
+  {
+   "id": "login",
+   "x": 540,
+   "y": 670,
+   "w": 250,
+   "h": 108,
+   "cat": "decision",
+   "ic": "🔐",
+   "title": "@login_required",
+   "shape": "diamond",
+   "d": {
+    "tag": "Перевірка входу",
+    "lead": "Декоратор обгортає <b>кожну</b> view нотаток. Він питає <code>request.user.is_authenticated</code>: так — викликає view, ні — відправляє на сторінку входу.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_list"
+      ],
+      "(request):"
+     ],
+     [
+      "    …"
+     ],
+     "",
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_detail"
+      ],
+      "(request, pk):"
+     ],
+     [
+      "    …"
+     ]
+    ],
+    "note": "На схемі один ромб для двох view — у коді декоратор стоїть над кожною функцією окремо.",
+    "src": "notes_app/views.py · note_list, note_detail"
+   }
+  },
+  {
+   "id": "anon",
+   "x": 185,
+   "y": 670,
+   "w": 260,
+   "h": 84,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → login",
+   "sub": "<code>/accounts/login/?next=/notes/</code>",
+   "d": {
+    "tag": "Анонімний користувач",
+    "lead": "Без сесії <code>request.user</code> — це <code>AnonymousUser</code>. Декоратор повертає <b>302</b> на <code>LOGIN_URL</code> і дописує <code>?next=/notes/</code>, щоб після входу повернути користувача назад.",
+    "code": [
+     [
+      [
+       "c",
+       "# notes_project/settings.py"
+      ]
+     ],
+     [
+      "LOGIN_URL = ",
+      [
+       "s",
+       "\"/accounts/login/\""
+      ]
+     ],
+     "",
+     [
+      [
+       "c",
+       "# django/contrib/auth/decorators.py"
+      ]
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect_to_login"
+      ],
+      "("
+     ],
+     [
+      "    path, resolved_login_url, redirect_field_name)"
+     ]
+    ],
+    "note": "Перевірено у тестах: <code>test_note_edit_redirects_anonymous</code>, <code>test_group_list_redirects_anonymous</code>.",
+    "src": "notes_project/settings.py · LOGIN_URL; Django 5.2 · login_required"
+   }
+  },
+  {
+   "id": "view",
+   "x": 540,
+   "y": 810,
+   "w": 360,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "note_list(request)",
+   "sub": "читає ?q, ?tag, ?notebook → кличе selector",
+   "d": {
+    "tag": "View",
+    "lead": "View — <b>тонка</b>: розбирає параметри запиту, бере дані з селектора і передає їх у шаблон. SQL вона не пише.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_list"
+      ],
+      "(request):"
+     ],
+     [
+      "    search = request.GET.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'q'"
+      ],
+      ", ",
+      [
+       "s",
+       "''"
+      ],
+      ").",
+      [
+       "f",
+       "strip"
+      ],
+      "()"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    notes = selectors.",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "("
+     ],
+     [
+      "        request.user,"
+     ],
+     [
+      "        search=search ",
+      [
+       "k",
+       "or"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ","
+     ],
+     [
+      "        tag=tag,"
+     ],
+     [
+      "        notebook=notebook,"
+     ],
+     [
+      "    )"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_list.html'"
+      ],
+      ", {"
+     ],
+     [
+      "        ",
+      [
+       "s",
+       "'notes'"
+      ],
+      ": notes,"
+     ],
+     [
+      "        …"
+     ],
+     [
+      "    })"
+     ]
+    ],
+    "src": "notes_app/views.py · note_list"
+   }
+  },
+  {
+   "id": "selector",
+   "x": 540,
+   "y": 930,
+   "w": 360,
+   "h": 76,
+   "cat": "get",
+   "ic": "🔎",
+   "title": "selectors.get_user_notes()",
+   "sub": "лінивий QuerySet: свої + нотатки груп",
+   "d": {
+    "tag": "Selector (читання)",
+    "lead": "Селектор будує QuerySet: <b>свої</b> нотатки або нотатки <b>груп</b>, де є Аліса. Запит до бази ще <b>не виконується</b> — QuerySet лінивий.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "(user, *, archived=",
+      [
+       "k",
+       "False"
+      ],
+      ", …):"
+     ],
+     [
+      "    user_groups = user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    qs = Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups),"
+     ],
+     [
+      "        is_archived=archived,"
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "select_related"
+      ],
+      "(",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ", ",
+      [
+       "s",
+       "'group'"
+      ],
+      ").",
+      [
+       "f",
+       "prefetch_related"
+      ],
+      "(",
+      [
+       "s",
+       "'tags'"
+      ],
+      ")"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " qs.",
+      [
+       "f",
+       "order_by"
+      ],
+      "(",
+      [
+       "s",
+       "'-is_pinned'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-priority'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-updated_at'"
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/selectors.py · get_user_notes"
+   }
+  },
+  {
+   "id": "render",
+   "x": 540,
+   "y": 1050,
+   "w": 380,
+   "h": 76,
+   "cat": "resp",
+   "ic": "🖼️",
+   "title": "render() + context processors",
+   "sub": "note_list.html · sidebar_context",
+   "d": {
+    "tag": "Шаблон",
+    "lead": "<code>render()</code> збирає контекст: дані з view <b>плюс</b> змінні з context processors. <code>sidebar_context</code> додає записники, теги й лічильники для бокового меню на <b>кожній</b> сторінці.",
+    "code": [
+     [
+      [
+       "s",
+       "\"context_processors\""
+      ],
+      ": ["
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.template.context_processors.debug\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.template.context_processors.request\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.auth.context_processors.auth\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.messages.context_processors.messages\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"notes_app.context_processors.sidebar_context\""
+      ],
+      ","
+     ],
+     [
+      "],"
+     ],
+     "",
+     [
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "for"
+      ],
+      " note ",
+      [
+       "k",
+       "in"
+      ],
+      " notes ",
+      [
+       "k",
+       "%}"
+      ],
+      "   {",
+      [
+       "c",
+       "# тут QuerySet нарешті виконується #}"
+      ]
+     ]
+    ],
+    "note": "Саме цикл у шаблоні запускає SQL для <code>notes</code>.",
+    "src": "notes_project/settings.py · TEMPLATES; notes_app/templates/notes_app/note_list.html"
+   }
+  },
+  {
+   "id": "db",
+   "x": 185,
+   "y": 1050,
+   "w": 260,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "PostgreSQL",
+   "sub": "9 запитів на сторінку",
+   "d": {
+    "tag": "База даних",
+    "lead": "Під час рендеру йдуть запити. На сторінці <code>/notes/</code> з 5 нотатками їх <b>9</b>: сесія, користувач, 2 лічильники й групи (sidebar), записники й теги (sidebar), нотатки з JOIN і теги через prefetch.",
+    "code": [
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"django_session\""
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_user\""
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " ",
+      [
+       "f",
+       "COUNT"
+      ],
+      "(*) ",
+      [
+       "k",
+       "FROM"
+      ],
+      " (… ",
+      [
+       "s",
+       "\"notes_app_todolist\""
+      ],
+      " …)"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " ",
+      [
+       "f",
+       "COUNT"
+      ],
+      "(*) ",
+      [
+       "k",
+       "FROM"
+      ],
+      " (… ",
+      [
+       "s",
+       "\"notes_app_shoppinglist\""
+      ],
+      " …)"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      " ",
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_user_groups\""
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      " … ",
+      [
+       "f",
+       "COUNT"
+      ],
+      "(…)"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      " ",
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_tag\""
+      ],
+      " ",
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      " …"
+     ]
+    ],
+    "note": "Змінні <code>notebooks</code> і <code>tags</code>, які view кладе в контекст, шаблон не читає — тож для них SQL <b>не виконується</b>.",
+    "src": "виміряно CaptureQueriesContext на тестовій БД"
+   }
+  },
+  {
+   "id": "resp",
+   "x": 540,
+   "y": 1180,
+   "w": 380,
+   "h": 84,
+   "cat": "resp",
+   "ic": "📦",
+   "title": "HttpResponse 200",
+   "sub": "назад крізь middleware — знизу вгору",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Відповідь іде middleware у <b>зворотному</b> порядку. Вони додають заголовки: <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>; <code>SessionMiddleware</code> зберігає сесію, якщо вона змінилась.",
+    "code": [
+     [
+      "X_FRAME_OPTIONS = ",
+      [
+       "s",
+       "\"DENY\""
+      ]
+     ],
+     [
+      "SECURE_CONTENT_TYPE_NOSNIFF = ",
+      [
+       "k",
+       "True"
+      ]
+     ],
+     [
+      "SESSION_COOKIE_HTTPONLY = ",
+      [
+       "k",
+       "True"
+      ]
+     ]
+    ],
+    "src": "notes_project/settings.py · Web Security"
+   }
+  },
+  {
+   "id": "detail",
+   "x": 895,
+   "y": 810,
+   "w": 260,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "note_detail(pk)",
+   "sub": "Боб відкриває <code>/notes/7/</code>",
+   "d": {
+    "tag": "View",
+    "lead": "Боб (<code>demo_bob</code>) увійшов, але нотатка 7 належить Алісі й не спільна з групою Боба. View просить селектор знайти її <b>серед доступних Бобу</b>.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_detail"
+      ],
+      "(request, pk):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "try"
+      ],
+      ":"
+     ],
+     [
+      "        note = selectors.",
+      [
+       "f",
+       "get_note_detail"
+      ],
+      "(request.user, pk)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "except"
+      ],
+      " Note.DoesNotExist:"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "raise"
+      ],
+      " ",
+      [
+       "f",
+       "Http404"
+      ],
+      "(",
+      [
+       "s",
+       "\"Нотатку не знайдено\""
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/views.py · note_detail"
+   }
+  },
+  {
+   "id": "getdetail",
+   "x": 895,
+   "y": 930,
+   "w": 260,
+   "h": 76,
+   "cat": "get",
+   "ic": "🔎",
+   "title": "get_note_detail()",
+   "sub": "фільтр доступу → <code>.get(id=7)</code>",
+   "d": {
+    "tag": "Selector",
+    "lead": "Фільтр доступу стоїть <b>у самому запиті</b>: чужа нотатка просто не потрапляє у вибірку, і <code>.get()</code> кидає <code>Note.DoesNotExist</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "get_note_detail"
+      ],
+      "(user, note_id):"
+     ],
+     [
+      "    user_groups = user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups)"
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "select_related"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ", ",
+      [
+       "s",
+       "'user'"
+      ]
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "prefetch_related"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "s",
+       "'tags'"
+      ],
+      ","
+     ],
+     [
+      "        …"
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "get"
+      ],
+      "(id=note_id)"
+     ]
+    ],
+    "src": "notes_app/selectors.py · get_note_detail"
+   }
+  },
+  {
+   "id": "d404",
+   "x": 895,
+   "y": 1050,
+   "w": 260,
+   "h": 76,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "Http404 → 404",
+   "sub": "«Нотатку не знайдено»",
+   "d": {
+    "tag": "Чужа нотатка",
+    "lead": "Боб отримує <b>404</b>, а не 403. Так він навіть не дізнається, що нотатка з таким id існує.",
+    "code": [
+     [
+      [
+       "k",
+       "except"
+      ],
+      " Note.DoesNotExist:"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "raise"
+      ],
+      " ",
+      [
+       "f",
+       "Http404"
+      ],
+      "(",
+      [
+       "s",
+       "\"Нотатку не знайдено\""
+      ],
+      ")"
+     ]
+    ],
+    "note": "Тест: <code>test_non_group_member_cannot_view_note</code>.",
+    "src": "notes_app/views.py · note_detail"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "browser",
+   "to": "asgi",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "asgi",
+   "to": "mw",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "mw",
+   "to": "rooturls",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "rooturls",
+   "to": "appurls",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e5",
+   "from": "appurls",
+   "to": "u404",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e6",
+   "from": "u404",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1046,
+   "chTop": 118,
+   "entry": 660
+  },
+  {
+   "id": "e7",
+   "from": "appurls",
+   "to": "login",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e8",
+   "from": "login",
+   "to": "anon",
+   "t": "error",
+   "kind": "hL"
+  },
+  {
+   "id": "e9",
+   "from": "anon",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 22,
+   "chTop": 118,
+   "entry": 400
+  },
+  {
+   "id": "e10",
+   "from": "login",
+   "to": "view",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e11",
+   "from": "view",
+   "to": "selector",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e12",
+   "from": "selector",
+   "to": "render",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e13",
+   "from": "render",
+   "to": "db",
+   "t": "success",
+   "kind": "hL"
+  },
+  {
+   "id": "e14",
+   "from": "db",
+   "to": "resp",
+   "t": "success",
+   "kind": "curve",
+   "f": [
+    185,
+    1088
+   ],
+   "c1": [
+    185,
+    1180
+   ],
+   "c2": [
+    260,
+    1180
+   ],
+   "t2": [
+    350,
+    1180
+   ]
+  },
+  {
+   "id": "e15",
+   "from": "resp",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 40,
+   "chTop": 132,
+   "entry": 440
+  },
+  {
+   "id": "e16",
+   "from": "login",
+   "to": "detail",
+   "t": "success",
+   "kind": "poly",
+   "pts": [
+    [
+     665,
+     670
+    ],
+    [
+     895,
+     670
+    ],
+    [
+     895,
+     770
+    ]
+   ]
+  },
+  {
+   "id": "e17",
+   "from": "detail",
+   "to": "getdetail",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e18",
+   "from": "getdetail",
+   "to": "d404",
+   "t": "error",
+   "kind": "v"
+  },
+  {
+   "id": "e19",
+   "from": "d404",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1066,
+   "chTop": 132,
+   "entry": 700
+  }
+ ],
+ "labels": [
+  {
+   "x": 738,
+   "y": 584,
+   "text": "немає збігу",
+   "t": "error",
+   "edges": [
+    "e5"
+   ]
+  },
+  {
+   "x": 330,
+   "y": 650,
+   "text": "анонім",
+   "t": "error",
+   "edges": [
+    "e8"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 744,
+   "text": "так · /notes/",
+   "t": "success",
+   "edges": [
+    "e10"
+   ]
+  },
+  {
+   "x": 720,
+   "y": 650,
+   "text": "так · /notes/7/",
+   "t": "success",
+   "edges": [
+    "e16"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 380,
+   "text": "302 → /accounts/login/",
+   "t": "resp",
+   "edges": [
+    "e9"
+   ],
+   "rot": true
+  },
+  {
+   "x": 40,
+   "y": 900,
+   "text": "200 HTML",
+   "t": "resp",
+   "edges": [
+    "e15"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1046,
+   "y": 380,
+   "text": "404",
+   "t": "resp",
+   "edges": [
+    "e6"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1066,
+   "y": 1000,
+   "text": "404",
+   "t": "resp",
+   "edges": [
+    "e19"
+   ],
+   "rot": true
+  },
+  {
+   "x": 330,
+   "y": 1030,
+   "text": "SQL",
+   "t": "success",
+   "edges": [
+    "e13"
+   ]
+  }
+ ],
+ "intro": {
+  "heading": "Що відбувається між кліком і готовою сторінкою?",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит іде <b>вглиб</b> застосунку"
+   },
+   {
+    "t": "success",
+    "text": "Перевірку пройдено · дані з бази"
+   },
+   {
+    "t": "error",
+    "text": "Відмова: 404 або редирект на вхід"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Відповідь <b>повертається</b> у браузер"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "Аліса (<code>demo_alice</code>) відкриває <code>/notes/</code> і бачить свої нотатки. Анонім на тому ж URL потрапляє на вхід, Боб на <code>/notes/7/</code> отримує 404, а <code>/nope/</code> не знаходить жодного маршруту."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

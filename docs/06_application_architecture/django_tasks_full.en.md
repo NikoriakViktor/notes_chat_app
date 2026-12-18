@@ -56,6 +56,9 @@ The client does not wait. The worker does not block HTTP requests.
 
 ## Celery + Django architecture
 
+!!! tip "Interactive diagram"
+    [Background reminders: Celery Beat, worker, retry after an SMTP failure](../interactive/celery_reminder_flow.html){ target=_blank } (in Ukrainian)
+
 ```
 Django App
     │

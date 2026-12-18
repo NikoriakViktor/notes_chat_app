@@ -2,6 +2,9 @@
 
 ## `NoteViewSet`: лише координація { #viewset }
 
+!!! tip "Інтерактивна схема"
+    [REST API нотаток: список, створення, 400, 403, 405](../../interactive/rest_api_flow.html){ target=_blank }
+
 ```python
 # notes_app/api.py
 from rest_framework import permissions, serializers, viewsets

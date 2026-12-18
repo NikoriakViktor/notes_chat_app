@@ -130,6 +130,9 @@ Django виконує SET_NULL автоматично в CASCADE delete:
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Спільний доступ через групи: 200, 302, 404 і 403](../../interactive/group_sharing_flow.html){ target=_blank }
+
 ## Q-filter: "мої або групові"
 
 ```python

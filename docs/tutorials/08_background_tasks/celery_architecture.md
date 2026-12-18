@@ -127,6 +127,9 @@ celery -A notes_project worker -l info --concurrency=2
 
 ## Архітектура системи нагадувань у notes_chat_app
 
+!!! tip "Інтерактивна схема"
+    [Нагадування у фоні: Celery Beat, worker, повтор після збою SMTP](../../interactive/celery_reminder_flow.html){ target=_blank }
+
 У проєкті два незалежних механізми нагадувань:
 
 ```

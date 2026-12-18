@@ -108,6 +108,9 @@ def note_list(request):
 
 ---
 
+!!! tip "Interactive diagram"
+    [Editing and deleting a note: update_note, PRG, CASCADE](../../interactive/crud_update_delete_flow.html){ target=_blank } (in Ukrainian)
+
 ## WRITE flow — tracing POST /notes/create/
 
 ```

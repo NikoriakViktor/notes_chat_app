@@ -114,6 +114,9 @@ graph TD
 
 ---
 
+!!! tip "Interactive diagram"
+    [Group sharing: 200, 302, 404 and 403](../interactive/group_sharing_flow.html){ target=_blank } (in Ukrainian)
+
 ## 4. Groups in our project — Shared access to notes
 
 In `crispy_notes_chat_app` we use Django's built-in `Group` model **not for permissions**, but for **shared access to notes and shopping lists**.

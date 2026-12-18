@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нагадування у фоні: Celery Beat і worker</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "celery-reminder-flow",
+ "title": "Нагадування у фоні: <b>Celery Beat</b> і <b>worker</b>",
+ "subtitle": "Хто кладе нагадування в БД, хто його знаходить і що буде, коли пошта не відповідає",
+ "board": {
+  "w": 1080,
+  "h": 1210
+ },
+ "scenes": [
+  {
+   "id": "create",
+   "label": "① Створити нагадування",
+   "color": "#2f6df0",
+   "seq": [
+    "browser",
+    "view",
+    "svc",
+    "db"
+   ],
+   "edges": [
+    "b1",
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "id": "run",
+   "label": "② Прогін Beat ✅",
+   "color": "#1aa05a",
+   "seq": [
+    "beat",
+    "broker",
+    "worker",
+    "task",
+    "claim",
+    "empty",
+    "mark",
+    "mail",
+    "done"
+   ],
+   "edges": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k6",
+    "k8",
+    "k9",
+    "k11"
+   ]
+  },
+  {
+   "id": "fail",
+   "label": "③ SMTP-збій ⚠️",
+   "color": "#e0533d",
+   "seq": [
+    "beat",
+    "broker",
+    "worker",
+    "task",
+    "claim",
+    "empty",
+    "mark",
+    "mail",
+    "fail"
+   ],
+   "edges": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k6",
+    "k8",
+    "k9",
+    "k10",
+    "k12"
+   ]
+  },
+  {
+   "id": "empty",
+   "label": "④ Нема що слати / паралельний прогін",
+   "color": "#8a5cf0",
+   "seq": [
+    "beat",
+    "broker",
+    "worker",
+    "task",
+    "claim",
+    "empty",
+    "zero"
+   ],
+   "edges": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k6",
+    "k7"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 200,
+   "y": 60,
+   "w": 320,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер demo_alice",
+   "sub": "POST /notes/&lt;pk&gt;/reminders/add/",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "На сторінці нотатки Аліса заповнює форму нагадування: коли, текст, повторення.",
+    "code": [
+     [
+      "",
+      "path('notes/<int:note_pk>/reminders/add/', views.reminder_create, name='reminder_create'),"
+     ],
+     [
+      "c",
+      "# ReminderForm:"
+     ],
+     [
+      "",
+      "fields = ['remind_at', 'message', 'repeat_pattern']"
+     ]
+    ],
+    "src": "notes_app/urls.py · notes_app/forms.py · ReminderForm"
+   }
+  },
+  {
+   "id": "view",
+   "x": 200,
+   "y": 200,
+   "w": 320,
+   "h": 76,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "reminder_create()",
+   "sub": "ReminderForm → service → 302",
+   "d": {
+    "tag": "View",
+    "lead": "Звичайна view: форма, сервіс, redirect. <b>Celery тут не викликається</b> — задачу ніхто не ставить у чергу в момент створення.",
+    "code": [
+     [
+      "",
+      "note = get_object_or_404(Note, pk=note_pk, user=request.user)"
+     ],
+     [
+      "",
+      "if request.method == 'POST':"
+     ],
+     [
+      "",
+      "    form = ReminderForm(request.POST)"
+     ],
+     [
+      "",
+      "    if form.is_valid():"
+     ],
+     [
+      "",
+      "        services.create_reminder("
+     ],
+     [
+      "",
+      "            note=note,"
+     ],
+     [
+      "",
+      "            remind_at=form.cleaned_data['remind_at'],"
+     ],
+     [
+      "",
+      "            …"
+     ],
+     [
+      "",
+      "        )"
+     ],
+     [
+      "",
+      "return redirect('notes_app:note_detail', pk=note_pk)"
+     ]
+    ],
+    "note": "Невалідна форма теж закінчується redirect — без повідомлення про помилку: помилки форми губляться.",
+    "src": "notes_app/views.py · reminder_create()"
+   }
+  },
+  {
+   "id": "svc",
+   "x": 200,
+   "y": 340,
+   "w": 320,
+   "h": 76,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "create_reminder()",
+   "sub": "рядок з is_sent=False",
+   "d": {
+    "tag": "Service",
+    "lead": "Сервіс просто створює рядок <code>Reminder</code>. Поле <code>is_sent</code> за замовчуванням <b>False</b> — це і є «черга» для Beat.",
+    "code": [
+     [
+      "",
+      "def create_reminder(*, note, remind_at, message='', repeat_pattern='none'):"
+     ],
+     [
+      "",
+      "    return Reminder.objects.create("
+     ],
+     [
+      "",
+      "        note=note,"
+     ],
+     [
+      "",
+      "        remind_at=remind_at,"
+     ],
+     [
+      "",
+      "        message=message,"
+     ],
+     [
+      "",
+      "        repeat_pattern=repeat_pattern,"
+     ],
+     [
+      "",
+      "    )"
+     ]
+    ],
+    "src": "notes_app/services.py · create_reminder()"
+   }
+  },
+  {
+   "id": "db",
+   "x": 190,
+   "y": 600,
+   "w": 280,
+   "h": 84,
+   "cat": "db",
+   "ic": "💾",
+   "title": "Reminder",
+   "sub": "PostgreSQL · remind_at, is_sent",
+   "d": {
+    "tag": "База даних",
+    "lead": "Нагадування чекає в таблиці. Беруть його ті рядки, де <code>remind_at</code> уже настав і <code>is_sent</code> ще False.",
+    "code": [
+     [
+      "",
+      "note = models.ForeignKey(Note, on_delete=models.CASCADE, related_name='reminders')"
+     ],
+     [
+      "",
+      "remind_at = models.DateTimeField()"
+     ],
+     [
+      "",
+      "message = models.CharField(max_length=500, blank=True)"
+     ],
+     [
+      "",
+      "is_sent = models.BooleanField(default=False)"
+     ],
+     [
+      "",
+      "repeat_pattern = models.CharField(max_length=20, choices=REPEAT_CHOICES, default='none')"
+     ]
+    ],
+    "src": "notes_app/models.py · Reminder"
+   }
+  },
+  {
+   "id": "beat",
+   "x": 640,
+   "y": 60,
+   "w": 380,
+   "h": 84,
+   "cat": "queue",
+   "ic": "⏰",
+   "title": "celery-beat",
+   "sub": "кожні 60.0 с → send_reminder_notifications",
+   "d": {
+    "tag": "Планувальник",
+    "lead": "Окремий контейнер <b>celery-beat</b> щохвилини кладе в брокер повідомлення «виконай задачу». Сам він нічого не виконує.",
+    "code": [
+     [
+      "",
+      "CELERY_BEAT_SCHEDULE = {"
+     ],
+     [
+      "",
+      "    \"send-reminders-every-minute\": {"
+     ],
+     [
+      "",
+      "        \"task\": \"notes_app.tasks.send_reminder_notifications\","
+     ],
+     [
+      "",
+      "        \"schedule\": 60.0,"
+     ],
+     [
+      "",
+      "    },"
+     ],
+     [
+      "",
+      "}"
+     ],
+     [
+      "c",
+      "# docker-compose.yml · celery-beat:"
+     ],
+     [
+      "",
+      "celery -A notes_project beat --loglevel=info --schedule=/app/celerybeat/celerybeat-schedule"
+     ]
+    ],
+    "note": "Beat має бути <b>один</b>: два Beat поставлять кожну задачу двічі.",
+    "src": "notes_project/settings.py · docker-compose.yml"
+   }
+  },
+  {
+   "id": "broker",
+   "x": 640,
+   "y": 190,
+   "w": 380,
+   "h": 76,
+   "cat": "queue",
+   "ic": "📮",
+   "title": "Redis DB 1 · broker",
+   "sub": "CELERY_BROKER_URL",
+   "d": {
+    "tag": "Брокер",
+    "lead": "Черга задач у Redis. DB 1 — щоб не змішуватись із channel layer у DB 0. Повідомлення — <b>JSON</b>.",
+    "code": [
+     [
+      "",
+      "_CELERY_REDIS = _REDIS_URL.replace(\"/0\", \"/1\") if _REDIS_URL else \"redis://localhost:6379/1\""
+     ],
+     [
+      "",
+      "CELERY_BROKER_URL = _CELERY_REDIS"
+     ],
+     [
+      "",
+      "CELERY_RESULT_BACKEND = _CELERY_REDIS"
+     ],
+     [
+      "",
+      "CELERY_TASK_SERIALIZER = \"json\""
+     ],
+     [
+      "",
+      "CELERY_ACCEPT_CONTENT = [\"json\"]"
+     ]
+    ],
+    "note": "<code>CELERY_TASK_ALWAYS_EAGER=1</code> виконує задачі одразу в тому ж процесі, без брокера (для тестів).",
+    "src": "notes_project/settings.py · Celery"
+   }
+  },
+  {
+   "id": "worker",
+   "x": 640,
+   "y": 320,
+   "w": 380,
+   "h": 76,
+   "cat": "queue",
+   "ic": "🛠️",
+   "title": "celery-worker",
+   "sub": "--concurrency=${CELERY_CONCURRENCY:-2}",
+   "d": {
+    "tag": "Воркер",
+    "lead": "Контейнер <b>celery-worker</b> забирає повідомлення з брокера й виконує функцію. Задачі він знаходить через <code>autodiscover_tasks()</code>.",
+    "code": [
+     [
+      "",
+      "app = Celery('notes_project')"
+     ],
+     [
+      "",
+      "app.config_from_object('django.conf:settings', namespace='CELERY')"
+     ],
+     [
+      "",
+      "app.autodiscover_tasks()"
+     ],
+     [
+      "c",
+      "# docker-compose.yml:"
+     ],
+     [
+      "",
+      "celery -A notes_project worker --loglevel=info --concurrency=${CELERY_CONCURRENCY:-2}"
+     ]
+    ],
+    "note": "Воркерів може бути кілька, а брокер може доставити задачу <b>повторно</b> — тому задача ідемпотентна.",
+    "src": "notes_project/celery.py · docker-compose.yml"
+   }
+  },
+  {
+   "id": "task",
+   "x": 640,
+   "y": 450,
+   "w": 380,
+   "h": 76,
+   "cat": "service",
+   "ic": "📋",
+   "title": "send_reminder_notifications()",
+   "sub": "batch_size=100",
+   "d": {
+    "tag": "Задача",
+    "lead": "Звичайна функція з <code>@shared_task</code>. Аргументів від Beat немає — задача сама шукає, що <b>настало</b>.",
+    "code": [
+     [
+      "",
+      "@shared_task"
+     ],
+     [
+      "",
+      "def send_reminder_notifications(batch_size=100):"
+     ],
+     [
+      "",
+      "    from .models import Reminder"
+     ],
+     [
+      "",
+      "    now = timezone.now()"
+     ]
+    ],
+    "note": "У цієї задачі <b>немає</b> <code>autoretry_for</code>: «повтор» — це наступний прогін Beat через 60 с. <code>send_email_message</code> з <code>autoretry_for</code> і <code>retry_backoff</code> у tasks.py є, але код застосунку її не викликає.",
+    "src": "notes_app/tasks.py · send_reminder_notifications()"
+   }
+  },
+  {
+   "id": "claim",
+   "x": 640,
+   "y": 600,
+   "w": 450,
+   "h": 84,
+   "cat": "orm",
+   "ic": "🔒",
+   "title": "select_for_update(skip_locked=True)",
+   "sub": "remind_at <= now, is_sent=False",
+   "d": {
+    "tag": "Захоплення пачки",
+    "lead": "У транзакції рядки <b>блокуються</b>. Паралельний прогін не чекає і не бере їх удруге — <code>skip_locked</code> просто пропускає заблоковані.",
+    "code": [
+     [
+      "",
+      "with transaction.atomic():"
+     ],
+     [
+      "",
+      "    batch = list("
+     ],
+     [
+      "",
+      "        Reminder.objects"
+     ],
+     [
+      "",
+      "        .select_for_update(skip_locked=True, of=('self',))"
+     ],
+     [
+      "",
+      "        .select_related('note__user')"
+     ],
+     [
+      "",
+      "        .filter(remind_at__lte=now, is_sent=False)"
+     ],
+     [
+      "",
+      "        .order_by('remind_at')[:batch_size]"
+     ],
+     [
+      "",
+      "    )"
+     ]
+    ],
+    "note": "<code>list()</code> виконує запит одразу, всередині транзакції, — інакше блокування не було б.",
+    "src": "notes_app/tasks.py · send_reminder_notifications()"
+   }
+  },
+  {
+   "id": "empty",
+   "x": 640,
+   "y": 740,
+   "w": 250,
+   "h": 110,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "batch порожній?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Перевірка",
+    "lead": "Нічого не настало — або все, що настало, саме зараз обробляє інший воркер.",
+    "code": [
+     [
+      "",
+      "if not batch:"
+     ],
+     [
+      "",
+      "    return 0"
+     ]
+    ],
+    "src": "notes_app/tasks.py"
+   }
+  },
+  {
+   "id": "zero",
+   "x": 930,
+   "y": 740,
+   "w": 200,
+   "h": 76,
+   "cat": "neutral",
+   "ic": "💤",
+   "title": "return 0",
+   "sub": "нічого не надіслано",
+   "d": {
+    "tag": "Порожній прогін",
+    "lead": "Задача завершується з результатом <b>0</b>. Через 60 с Beat поставить її знову.",
+    "code": [
+     [
+      "c",
+      "# test_second_run_sends_nothing_and_creates_no_duplicates"
+     ],
+     [
+      "",
+      "send_reminder_notifications()   # → 0 при повторному запуску"
+     ]
+    ],
+    "src": "notes_app/tests/test_tasks.py"
+   }
+  },
+  {
+   "id": "mark",
+   "x": 640,
+   "y": 880,
+   "w": 400,
+   "h": 84,
+   "cat": "orm",
+   "ic": "✅",
+   "title": "is_sent=True + _schedule_next()",
+   "sub": "та сама транзакція → COMMIT",
+   "d": {
+    "tag": "Позначити і запланувати",
+    "lead": "Ще в транзакції: пачку позначають надісланою і створюють <b>наступне</b> повторюване нагадування. <code>get_or_create</code> не дасть дубля при повторному прогоні.",
+    "code": [
+     [
+      "",
+      "Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)"
+     ],
+     [
+      "",
+      "for reminder in batch:"
+     ],
+     [
+      "",
+      "    _schedule_next(reminder, now)"
+     ],
+     [
+      "c",
+      "# _schedule_next:"
+     ],
+     [
+      "",
+      "Reminder.objects.get_or_create("
+     ],
+     [
+      "",
+      "    note=reminder.note,"
+     ],
+     [
+      "",
+      "    remind_at=next_at,"
+     ],
+     [
+      "",
+      "    repeat_pattern=reminder.repeat_pattern,"
+     ],
+     [
+      "",
+      "    defaults={'message': reminder.message, 'is_sent': False},"
+     ],
+     [
+      "",
+      ")"
+     ]
+    ],
+    "note": "<code>next_at</code> зсувається вперед, доки не стане в майбутньому: після простою воркера пропущені повтори «пачкою» не створюються.",
+    "src": "notes_app/tasks.py · _schedule_next()"
+   }
+  },
+  {
+   "id": "mail",
+   "x": 640,
+   "y": 1010,
+   "w": 340,
+   "h": 76,
+   "cat": "ext",
+   "ic": "✉️",
+   "title": "send_mail() після COMMIT",
+   "sub": "EMAIL_BACKEND: console у Docker",
+   "d": {
+    "tag": "Зовнішній сервіс",
+    "lead": "Листи йдуть <b>поза транзакцією</b>: повільний SMTP не тримає блокування в БД. У Docker за замовчуванням лист просто друкується в лог воркера.",
+    "code": [
+     [
+      "",
+      "for reminder in batch:"
+     ],
+     [
+      "",
+      "    user = reminder.note.user"
+     ],
+     [
+      "",
+      "    if not user.email:"
+     ],
+     [
+      "",
+      "        continue"
+     ],
+     [
+      "",
+      "    try:"
+     ],
+     [
+      "",
+      "        send_mail("
+     ],
+     [
+      "",
+      "            subject=f'Нагадування: {reminder.note.title}',"
+     ],
+     [
+      "",
+      "            …"
+     ],
+     [
+      "",
+      "            fail_silently=False,"
+     ],
+     [
+      "",
+      "        )"
+     ],
+     [
+      "",
+      "        sent += 1"
+     ]
+    ],
+    "note": "Користувач без email: лист не шлеться, але нагадування лишається <code>is_sent=True</code>.",
+    "src": "notes_app/tasks.py · send_reminder_notifications()"
+   }
+  },
+  {
+   "id": "fail",
+   "x": 950,
+   "y": 1010,
+   "w": 180,
+   "h": 84,
+   "cat": "err",
+   "ic": "⚠️",
+   "title": "SMTP-збій",
+   "sub": "is_sent=False",
+   "d": {
+    "tag": "Помилка відправки",
+    "lead": "Виняток з <code>send_mail()</code> логується, а нагадуванню повертають <code>is_sent=False</code>. Наступний прогін Beat візьме його знову.",
+    "code": [
+     [
+      "",
+      "except Exception:"
+     ],
+     [
+      "",
+      "    logger.exception('Не вдалося надіслати нагадування %s', reminder.pk)"
+     ],
+     [
+      "",
+      "    Reminder.objects.filter(pk=reminder.pk).update(is_sent=False)"
+     ]
+    ],
+    "note": "Ліміту спроб немає: поки SMTP лежить, нагадування пробують щохвилини. Тест — <code>test_failed_email_is_retried_later</code>.",
+    "danger": true,
+    "src": "notes_app/tasks.py · send_reminder_notifications()"
+   }
+  },
+  {
+   "id": "done",
+   "x": 640,
+   "y": 1140,
+   "w": 360,
+   "h": 76,
+   "cat": "resp",
+   "ic": "📊",
+   "title": "return sent",
+   "sub": "результат → Redis DB 1",
+   "d": {
+    "tag": "Результат",
+    "lead": "Задача повертає кількість надісланих листів; Celery кладе результат у <code>CELERY_RESULT_BACKEND</code>.",
+    "code": [
+     [
+      "",
+      "return sent"
+     ]
+    ],
+    "note": "Toast у браузері — окремий шлях: <code>reminders.js</code> щохвилини питає <code>/reminders/check/</code> (HTTP polling, без Celery).",
+    "src": "notes_app/tasks.py · notes_app/views.py · reminders_check()"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "b1",
+   "from": "browser",
+   "to": "view",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "b2",
+   "from": "view",
+   "to": "svc",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "b3",
+   "from": "svc",
+   "to": "db",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "k1",
+   "from": "beat",
+   "to": "broker",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "k2",
+   "from": "broker",
+   "to": "worker",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "k3",
+   "from": "worker",
+   "to": "task",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "k4",
+   "from": "task",
+   "to": "claim",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "k5",
+   "from": "claim",
+   "to": "db",
+   "t": "neutral",
+   "kind": "hL"
+  },
+  {
+   "id": "k6",
+   "from": "claim",
+   "to": "empty",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "k7",
+   "from": "empty",
+   "to": "zero",
+   "t": "neutral",
+   "kind": "hR"
+  },
+  {
+   "id": "k8",
+   "from": "empty",
+   "to": "mark",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "k9",
+   "from": "mark",
+   "to": "mail",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "k10",
+   "from": "mail",
+   "to": "fail",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "k11",
+   "from": "mail",
+   "to": "done",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "k12",
+   "from": "fail",
+   "to": "beat",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1062,
+   "chTop": 128,
+   "entry": 780
+  }
+ ],
+ "labels": [
+  {
+   "x": 372,
+   "y": 572,
+   "text": "FOR UPDATE",
+   "t": "neutral",
+   "edges": [
+    "k5"
+   ]
+  },
+  {
+   "x": 785,
+   "y": 722,
+   "text": "так",
+   "t": "neutral",
+   "edges": [
+    "k7"
+   ]
+  },
+  {
+   "x": 666,
+   "y": 816,
+   "text": "ні",
+   "t": "success",
+   "edges": [
+    "k8"
+   ]
+  },
+  {
+   "x": 835,
+   "y": 990,
+   "text": "виняток",
+   "t": "error",
+   "edges": [
+    "k10"
+   ]
+  },
+  {
+   "x": 1062,
+   "y": 560,
+   "text": "наступний прогін через 60 с",
+   "t": "resp",
+   "edges": [
+    "k12"
+   ],
+   "rot": true
+  }
+ ],
+ "intro": {
+  "heading": "Як нагадування стає листом?",
+  "hint": "Натисни на <b>будь-який блок</b>, щоб побачити код.<br><br>Зверни увагу: HTTP-запит і Celery <b>не звʼязані напряму</b> — їх єднає лише таблиця <code>Reminder</code>.",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит або повідомлення в черзі"
+   },
+   {
+    "t": "success",
+    "text": "Успішний крок"
+   },
+   {
+    "t": "error",
+    "text": "Помилка відправки"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Повтор у наступному прогоні"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "<code>demo_alice</code> ставить щоденне нагадування до нотатки. Коли <code>remind_at</code> настає, найближчий прогін Beat (раз на 60 с) знаходить його, позначає надісланим, створює нагадування на завтра і шле лист."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

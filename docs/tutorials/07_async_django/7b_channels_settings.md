@@ -57,6 +57,9 @@ ASGI_APPLICATION = 'notes_project.asgi.application'
 
 ## InMemoryChannelLayer vs RedisChannelLayer
 
+!!! tip "Інтерактивна схема"
+    [Channel layer: одне повідомлення, два процеси — InMemory чи Redis](../../interactive/channel_layer_flow.html){ target=_blank }
+
 ### InMemoryChannelLayer (dev / тести)
 
 ```python

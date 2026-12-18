@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Interactive diagram"
+    [HTTP request path: ASGI → middleware → URL → view → template](../interactive/request_lifecycle.html){ target=_blank } (in Ukrainian)
+
 ## Overview
 
 ```mermaid

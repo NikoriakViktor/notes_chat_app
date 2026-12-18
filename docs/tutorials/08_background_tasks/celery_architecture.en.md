@@ -127,6 +127,9 @@ celery -A notes_project worker -l info --concurrency=2
 
 ## The architecture of the reminder system in notes_chat_app
 
+!!! tip "Interactive diagram"
+    [Background reminders: Celery Beat, worker, retry after an SMTP failure](../../interactive/celery_reminder_flow.html){ target=_blank } (in Ukrainian)
+
 The project has two independent reminder mechanisms:
 
 ```

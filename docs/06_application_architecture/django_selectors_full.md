@@ -184,6 +184,9 @@ def flood_events_get_visible_for(*, user) -> QuerySet:
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [QuerySet → SQL: лінивість, select_related, prefetch_related, N+1](../interactive/orm_queryset_flow.html){ target=_blank }
+
 ## Централізація ORM-оптимізацій
 
 Головна технічна перевага Selector — **N+1 вирішується в одному місці**.

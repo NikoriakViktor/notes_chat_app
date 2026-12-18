@@ -2,6 +2,9 @@
 
 ## `NoteViewSet`: coordination only { #viewset }
 
+!!! tip "Interactive diagram"
+    [Notes REST API: list, create, 400, 403, 405](../../interactive/rest_api_flow.html){ target=_blank } (in Ukrainian)
+
 ```python
 # notes_app/api.py
 from rest_framework import permissions, serializers, viewsets

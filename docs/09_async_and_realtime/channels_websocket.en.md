@@ -16,6 +16,9 @@
 
 ## Flow
 
+!!! tip "Interactive diagram"
+    [Group chat over WebSocket: connect, message, rejection, reconnect](../interactive/websocket_chat_flow.html){ target=_blank } (in Ukrainian)
+
 ```mermaid
 sequenceDiagram
 Browser->>ASGI: WebSocket handshake (Origin, Cookie)
@@ -29,9 +32,15 @@ ChannelLayer->>Browser: broadcast via consumer
 
 ## Channel layer
 
+!!! tip "Interactive diagram"
+    [Channel layer: one message, two processes — InMemory or Redis](../interactive/channel_layer_flow.html){ target=_blank } (in Ukrainian)
+
 If `REDIS_URL` is set, Redis is used. If not, `InMemoryChannelLayer` is used, which is suitable for a single process only.
 
 ## WebSocket security: what changes compared with HTTP
+
+!!! tip "Interactive diagram"
+    [From an HTTP action to a chat event: removing a member, deleting a group, Redis failure](../interactive/group_events_flow.html){ target=_blank } (in Ukrainian)
 
 Django's HTTP protection relies on two things that WebSocket does not have:
 

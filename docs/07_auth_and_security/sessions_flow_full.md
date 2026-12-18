@@ -12,6 +12,9 @@ HTTP — **протокол без стану (stateless)**. Кожен запи
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Вхід, сесія і CSRF: невірний пароль, next, 403, вихід](../interactive/auth_login_flow.html){ target=_blank }
+
 ## 2. Як Django вирішує проблему: Cookies + Sessions
 
 **Крок 1: Вхід (Login)**

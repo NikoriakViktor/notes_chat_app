@@ -57,6 +57,9 @@ flowchart TD
 
 ## Celery Flow
 
+!!! tip "Інтерактивна схема"
+    [Нагадування у фоні: Celery Beat, worker, повтор після збою SMTP](../interactive/celery_reminder_flow.html){ target=_blank }
+
 ### 1. Ініціалізація
 
 ```python

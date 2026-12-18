@@ -9,6 +9,9 @@ A Consumer is the equivalent of a view, but:
 
 ## Consumer lifecycle
 
+!!! tip "Interactive diagram"
+    [Group chat over WebSocket: connect, message, rejection, reconnect](../../interactive/websocket_chat_flow.html){ target=_blank } (in Ukrainian)
+
 ```
 The browser opens the chat tab:
   ┌─────────────────────────────────────────────────┐
@@ -442,6 +445,9 @@ async def disconnect(self, close_code):
 ---
 
 ## Access revoked during a connection
+
+!!! tip "Interactive diagram"
+    [From an HTTP action to a chat event: removing a member, deleting a group, Redis failure](../../interactive/group_events_flow.html){ target=_blank } (in Ukrainian)
 
 An HTTP view checks permissions on every request, but a WebSocket connection lives for hours. So `connect()` is only the first of three checks:
 

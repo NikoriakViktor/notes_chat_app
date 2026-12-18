@@ -71,6 +71,9 @@ class Employee(models.Model):
 
 ---
 
+!!! tip "Interactive diagram"
+    [QuerySet → SQL: laziness, select_related, prefetch_related, N+1](../../interactive/orm_queryset_flow.html){ target=_blank } (in Ukrainian)
+
 ## The N+1 Problem
 
 > The most common performance bug in Django: Django makes 1 + N SQL queries instead of 1.

@@ -12,6 +12,9 @@ HTTP is a **stateless protocol**. Every request is like the first one. The serve
 
 ---
 
+!!! tip "Interactive diagram"
+    [Login, session and CSRF: wrong password, next, 403, logout](../interactive/auth_login_flow.html){ target=_blank } (in Ukrainian)
+
 ## 2. How Django solves the problem: Cookies + Sessions
 
 **Step 1: Login**
