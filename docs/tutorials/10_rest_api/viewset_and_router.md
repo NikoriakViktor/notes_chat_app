@@ -6,7 +6,7 @@
 # notes_app/api.py
 from rest_framework import permissions, serializers, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 
 from . import selectors, services
@@ -37,7 +37,12 @@ class NoteViewSet(viewsets.ViewSet):
 
     @action(detail=True, methods=["post"])
     def pin(self, request, pk=None):
-        note = services.toggle_pin_note(self._get_note(request, pk))
+        note = self._get_note(request, pk)
+        # Читати групову нотатку може кожен учасник групи, а змінювати — лише власник
+        # (так само, як у views.note_edit). Без цієї перевірки API обходило б правило HTML-частини.
+        if note.user_id != request.user.id:
+            raise PermissionDenied("Змінювати нотатку може лише її власник.")
+        note = services.toggle_pin_note(note)
         return Response(NoteOutputSerializer(note).data)
 ```
 
@@ -48,7 +53,7 @@ class NoteViewSet(viewsets.ViewSet):
 | `list` | `GET /api/notes/` | `selectors.get_user_notes(user, search=...)` — нотатки користувача і його груп, `select_related`/`prefetch_related` |
 | `retrieve` | `GET /api/notes/<id>/` | `selectors.get_note_detail(user, pk)` |
 | `create` | `POST /api/notes/` | `NoteInputSerializer` → `services.create_note(user=request.user, ...)` |
-| `pin` | `POST /api/notes/<id>/pin/` | `selectors.get_note_detail` → `services.toggle_pin_note(note)` |
+| `pin` | `POST /api/notes/<id>/pin/` | `selectors.get_note_detail` → перевірка власника (`PermissionDenied`, 403) → `services.toggle_pin_note(note)` |
 
 ### Чому `ViewSet`, а не `ModelViewSet`
 
@@ -57,6 +62,17 @@ class NoteViewSet(viewsets.ViewSet):
 ### Чому чужа нотатка — `404`, а не `403`
 
 `get_note_detail` шукає нотатку лише серед `Q(user=user) | Q(group__in=user_groups)`. Для Боба особиста нотатка Аліси **не існує** → `Note.DoesNotExist` → `NotFound`. Відповідь `403` сказала б «така нотатка є, але не твоя» — і дозволила б перебором id дізнатися, які нотатки існують.
+
+### `pin`: читати може учасник групи, змінювати — лише власник { #pin-owner }
+
+`_get_note()` повертає нотатку, яку користувач має право **бачити**: власну або групову. Для `retrieve` цього досить. А `pin` **змінює** нотатку, тому в ньому друге правило — те саме, що в HTML-частині (`views.note_edit`): `note.user_id != request.user.id` → `PermissionDenied`.
+
+Групову нотатку Боб **бачить** (`GET /api/notes/2/` → `200`), тож приховувати її існування нема сенсу: DRF перетворює `PermissionDenied` на `403` з полем `detail`. Перевіряє тест `test_group_member_cannot_pin_others_note` (див. [Тести API](testing.md)).
+
+**Документація:**
+
+- [DRF: Permissions](https://www.django-rest-framework.org/api-guide/permissions/) — `has_permission` / `has_object_permission`: таку перевірку можна винести в permission-клас
+- [DRF: `PermissionDenied`](https://www.django-rest-framework.org/api-guide/exceptions/#permissiondenied)
 
 ---
 
@@ -97,8 +113,8 @@ bob   GET  /api/notes/            200 [{"id": 2, "title": "Список поку
 bob   GET  /api/notes/1/          404 {"detail": "Нотатку не знайдено."}
 bob   POST /api/notes/            201 {"id": 3, "title": "Нотатка Боба", "content": "", "priority": 4, "priority_label": "🔴 Терміново", "is_pinned": false, "notebook": null}
 bob   POST /api/notes/            400 {"title": ["Це поле обов'язкове."], "priority": ["\"9\" не є коректним вибором."]}
-bob   POST /api/notes/2/pin/      200 {"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}
-bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": true, "notebook": null}]
+bob   POST /api/notes/2/pin/      403 {"detail": "Змінювати нотатку може лише її власник."}
+bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список покупок", "content": "", "priority": 1, "priority_label": "🟢 Низький", "is_pinned": false, "notebook": null}]
 ```
 
 Що тут видно:
@@ -106,7 +122,7 @@ bob   GET  /api/notes/?search=покуп 200 [{"id": 2, "title": "Список �
 - **Анонім — `403`, не `401`.** `SessionAuthentication` не задає заголовок `WWW-Authenticate`, тож DRF відповідає `403`. З JWT буде `401` (див. [Що далі: JWT і кеш](jwt_and_cache.md)).
 - **Боб бачить лише нотатку групи.** Особиста нотатка Аліси не в списку, а за прямим id — `404`.
 - **Власник нової нотатки — Боб**, хоча в тілі запиту про власника нічого немає.
-- **Боб може закріпити нотатку групи.** Доступ визначає selector: член групи має доступ до спільної нотатки.
+- **Боб не може закріпити нотатку групи** — `403`: бачити її може, а змінювати — лише власниця ([чому](#pin-owner)); `is_pinned` лишається `false`.
 - **`?search=`** доходить до `get_user_notes(search=...)`.
 
 ### Спробувати самому в браузері
@@ -116,6 +132,15 @@ docker compose up -d
 ```
 
 Увійди на `http://localhost:8001/accounts/login/` (демо-користувачі — з `seed_demo_data`, див. [Seed Data](../09_deployment/seed_data.md)) і відкрий `http://localhost:8001/api/notes/`. DRF покаже **Browsable API** — HTML-сторінку з тим самим JSON і формою для `POST`: сесія і CSRF-токен підставляються самі.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| Дія, що змінює об'єкт, перевіряє лише доступ на читання | учасник групи змінює чужу нотатку через API, хоча в HTML не може | перевірка власника → `PermissionDenied` (403) |
+| `403` для чужої особистої нотатки | перебором id можна дізнатися, які нотатки існують | `NotFound` (404) |
 
 ---
 

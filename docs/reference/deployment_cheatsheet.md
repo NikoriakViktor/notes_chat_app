@@ -24,9 +24,11 @@ open http://localhost:4040     # ngrok dashboard
 | Параметр | Вимога |
 |----------|--------|
 | `SECRET_KEY` | Унікальний, 50+ символів, не "django-insecure-..." |
-| `DEBUG` | `False` |
-| `ALLOWED_HOSTS` | Конкретні домени, не `['*']` |
-| `CSRF_TRUSTED_ORIGINS` | Включає ngrok домен |
+| `DEBUG` | `False` — `DJANGO_DEBUG=0` |
+| `ALLOWED_HOSTS` | Конкретні домени, не `['*']` — `DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com` |
+| HTTPS cookies + HSTS | `DJANGO_SECURE=1`, `DJANGO_HSTS_SECONDS=3600` (після перевірки — `31536000`) |
+| `SECURE_SSL_REDIRECT` | `DJANGO_SSL_REDIRECT=1` лише якщо HTTP → HTTPS не робить nginx |
+| `CSRF_TRUSTED_ORIGINS` | Включає ngrok домен (додається автоматично з `NGROK_DOMAIN`) |
 | `DATABASE_URL` | PostgreSQL з strong password |
 | `REDIS_URL` | Redis (не InMemoryChannelLayer) |
 | `.env` | У `.gitignore`, не в git |
@@ -46,8 +48,12 @@ docker compose exec web python manage.py check --deploy
 ```bash
 # .env — обов'язкові:
 SECRET_KEY=<50+ символів>
-DEBUG=False
-ALLOWED_HOSTS=localhost,your-domain.com
+DJANGO_DEBUG=0
+DJANGO_ALLOWED_HOSTS=localhost,your-domain.com
+# Лише на сервері з HTTPS (локально лишай 0):
+DJANGO_SECURE=1
+DJANGO_HSTS_SECONDS=3600
+DJANGO_SSL_REDIRECT=0
 DATABASE_URL=postgres://user:pass@db:5432/dbname
 REDIS_URL=redis://redis:6379/0
 NGROK_AUTHTOKEN=<з ngrok dashboard>
@@ -105,7 +111,10 @@ proxy_read_timeout 300s;
 
 | Симптом | Причина | Виправлення |
 |---------|---------|-------------|
-| `403 CSRF` через ngrok | `CSRF_TRUSTED_ORIGINS` не налаштовано | Додати домен у settings.py |
+| `403 CSRF` через ngrok | `CSRF_TRUSTED_ORIGINS` не налаштовано | Задати `NGROK_DOMAIN` у `.env` (додається в `CSRF_TRUSTED_ORIGINS` і `ALLOWED_HOSTS`) |
+| `400 Bad Request`, у логах `Invalid HTTP_HOST header` | домену немає в `ALLOWED_HOSTS` | Додати домен у `DJANGO_ALLOWED_HOSTS` (не `*`) |
+| Не вдається увійти по `http://` | `DJANGO_SECURE=1` без HTTPS: `Secure`-cookie не надсилаються | Локально `DJANGO_SECURE=0` |
+| Після проблем з SSL браузер не відкриває сайт по HTTP | одразу великий `SECURE_HSTS_SECONDS` | Старт з `DJANGO_HSTS_SECONDS=3600`, рік — лише після перевірки |
 | `ERR_NGROK_8012` | ngrok і nginx на різних мережах | Явна `app-net` network |
 | Static 404 | `collectstatic` не запущений | Перевірити entrypoint.sh |
 | WS 400 через nginx | Відсутні Upgrade headers | `proxy_http_version 1.1` у nginx.conf |
@@ -116,13 +125,25 @@ proxy_read_timeout 300s;
 
 ## HTTPS у production
 
-```python
-# settings.py — після налаштування SSL:
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
-SECURE_SSL_REDIRECT = True
-SECURE_HSTS_SECONDS = 31536000
+Код `settings.py` не редагується — HTTPS-налаштування вмикаються через env:
+
+```bash
+# .env на сервері після налаштування SSL:
+DJANGO_SECURE=1            # SESSION_COOKIE_SECURE і CSRF_COOKIE_SECURE = True, вмикає HSTS
+DJANGO_HSTS_SECONDS=3600   # почни з години; після перевірки — 31536000 (рік)
+DJANGO_SSL_REDIRECT=0      # 1 лише якщо redirect HTTP → HTTPS не робить nginx
 ```
+
+```python
+# notes_project/settings.py — як це читається:
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE
+CSRF_COOKIE_SECURE = _SECURE
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
+```
+
+Документація: [SSL/HTTPS](https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https), [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds), [HSTS middleware](https://docs.djangoproject.com/en/5.2/ref/middleware/#http-strict-transport-security), [Deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).
 
 ```nginx
 # nginx.conf — SSL termination:

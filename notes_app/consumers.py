@@ -177,6 +177,13 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         if not content or len(content) > 2000:
             return
 
+        # Повторна перевірка членства: connect() перевіряє доступ лише один раз,
+        # а з'єднання може жити годинами. Якщо користувача вже виключили з групи
+        # (або групу видалили) — не зберігаємо повідомлення і закриваємо сокет.
+        if not await self.check_membership(self.group_pk, self.user):
+            await self.close(code=4003)
+            return
+
         # Зберігаємо в БД (database_sync_to_async — ORM у worker thread)
         msg = await self.save_message(self.group_pk, self.user, content)
 
@@ -214,6 +221,20 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
             'content': event['content'],
             'timestamp': event['timestamp'],
         }))
+
+    async def member_removed(self, event):
+        """
+        Подія від services.remove_user_from_group() (type='member.removed').
+
+        Усі consumer'и групи отримують подію, але закривається лише той,
+        чий користувач щойно втратив доступ — він більше не бачить нових повідомлень.
+        """
+        if event['user_id'] == self.user.pk:
+            await self.close(code=4003)
+
+    async def group_deleted(self, event):
+        """Подія від services.delete_group() (type='group.deleted'): закриваємо всі з'єднання групи."""
+        await self.close(code=4004)
 
     # ── DB HELPERS ────────────────────────────────────────────────────────────
 

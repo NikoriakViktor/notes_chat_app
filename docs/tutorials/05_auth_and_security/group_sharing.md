@@ -171,6 +171,96 @@ SQL (спрощено):
 | **Коли підходить** | "Поділитись з конкретним Бобом" | "Поділитись з усією командою" |
 | **Видалення** | `ManyToMany` запис видаляється | `SET_NULL` → нотатка стає особистою |
 
+!!! warning "M2M у `Q(...)` — разом з `.distinct()`"
+    `Q(group__in=...)` фільтрує по ForeignKey — дублів немає. `Q(shared_with=user)` робить JOIN з проміжною таблицею, і список, яким поділились з кількома людьми, повертається кількома рядками.
+    Тому: `TodoList.objects.filter(Q(user=user) | Q(shared_with=user)).distinct()`.
+    Детально — [Q + ManyToMany: чому з'являються дублікати](../../03_database_and_orm/django_orm_full.md#q-m2m-duplicates).
+
+---
+
+## Крок 7 — Власник групи: модель `GroupOwnership`
+
+Членство відповідає на питання «хто **бачить** групу», а власник — «хто нею **керує**»: виключає учасників і видаляє групу (разом з нею через `CASCADE` зникає вся історія чату).
+
+Вбудована `django.contrib.auth.models.Group` має лише `name` і `permissions`, а міграції застосунку `auth` належать Django. Тому власника зберігаємо в **окремій моделі зі зв'язком 1:1** — так само, як `UserProfile` розширює `User`.
+
+| Поле | Тип | `on_delete` | Що відбувається |
+|---|---|---|---|
+| `group` | `OneToOneField(Group)` | `CASCADE` | група видалена → запис про власника теж зникає |
+| `owner` | `ForeignKey(User, null=True)` | `SET_NULL` | акаунт власника видалено → група лишається, але **без власника** |
+
+### 7.1 Модель
+
+**Файл:** `notes_app/models.py` — додай у кінець файлу:
+
+```python
+class GroupOwnership(models.Model):
+    """Власник групи — хто може виключати учасників і видаляти групу."""
+    group = models.OneToOneField(
+        Group,
+        on_delete=models.CASCADE,
+        related_name='ownership',
+        verbose_name='Група',
+    )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='owned_groups',
+        verbose_name='Власник',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        owner = self.owner.username if self.owner else '—'
+        return f"{self.group.name} (власник: {owner})"
+
+    class Meta:
+        verbose_name = 'Власник групи'
+        verbose_name_plural = 'Власники груп'
+```
+
+`related_name='ownership'` дає `group.ownership`, а `related_name='owned_groups'` — `user.owned_groups.all()`.
+
+### 7.2 Міграція
+
+```bash
+docker compose run --rm web python manage.py makemigrations notes_app
+docker compose run --rm web python manage.py migrate
+```
+
+Django створить `notes_app/migrations/0005_groupownership.py` з операцією `CreateModel`. Вона залежить від `auth` (посилання на `auth.group`) і від `0004_chatmessage`.
+Файл міграції комітять разом з моделлю — на сервері виконується лише `migrate`.
+
+!!! note "Старі групи не мають власника"
+    Міграція створює **порожню** таблицю. Для груп, створених до неї, `get_group_owner()` поверне `None`, і керувати ними зможе лише суперкористувач.
+    Власника не призначаємо автоматично («перший учасник»): у старих даних невідомо, хто насправді створив групу.
+
+### 7.3 Admin і демо-дані
+
+**Файл:** `notes_app/admin.py`
+
+```python
+@admin.register(GroupOwnership)
+class GroupOwnershipAdmin(admin.ModelAdmin):
+    list_display = ('group', 'owner', 'created_at')
+    list_select_related = ('group', 'owner')
+    search_fields = ('group__name', 'owner__username')
+```
+
+Суперкористувач відкриває `/admin/` → «Власники груп» → «Додати» → обирає групу і власника. `list_select_related` прибирає N+1 у списку admin.
+
+У `seed_demo_data` перший учасник групи стає власником через `GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})` — повторний запуск не створює другий запис. Власниця обох демо-груп — `demo_alice`.
+
+**Документація:**
+
+- [OneToOneField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield)
+- [Приклад зв'язку один-до-одного](https://docs.djangoproject.com/en/5.2/topics/db/examples/one_to_one/)
+- [Модель Group](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model)
+- [Розширення існуючої моделі User (той самий прийом 1:1)](https://docs.djangoproject.com/en/5.2/topics/auth/customizing/#extending-the-existing-user-model)
+- [Міграції](https://docs.djangoproject.com/en/5.2/topics/migrations/)
+
 ---
 
 ## Крок 8 — Selectors update для Group
@@ -240,6 +330,35 @@ def get_group_with_members(group_id, user):
         return None
 ```
 
+### 8.1 Хто власник і хто може керувати
+
+**Файл:** `notes_app/selectors.py` — додай імпорт `GroupOwnership` і дві функції:
+
+```python
+from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, Reminder, GroupOwnership
+
+
+def get_group_owner(group):
+    """Returns the owner User of the group, or None (legacy group / owner deleted)."""
+    try:
+        return group.ownership.owner
+    except GroupOwnership.DoesNotExist:
+        return None
+
+
+def can_manage_group(group, user):
+    """Only the owner (or a superuser) may remove members or delete the group."""
+    if user.is_superuser:
+        return True
+    owner = get_group_owner(group)
+    return owner is not None and owner.pk == user.pk
+```
+
+Зворотний доступ до `OneToOneField` (`group.ownership`) **не повертає `None`**, коли запису немає, — він кидає `GroupOwnership.DoesNotExist`, тому потрібен `try/except`.
+`None` означає: група створена до міграції `0005` або акаунт власника видалено (`SET_NULL`). Такою групою керує лише суперкористувач.
+
+Правило «керувати = власник або суперкористувач» живе **в одному місці** — `can_manage_group()`. Його використовують view (`group_detail`, `group_delete`) і шаблон (змінна `can_manage`).
+
 **Пояснення `select_related` vs `prefetch_related`:**
 
 ```python
@@ -272,14 +391,15 @@ from django.db import transaction
 
 def create_group(*, name, creator):
     """
-    Створює групу і автоматично додає creator як першого учасника.
+    Створює групу, додає creator як першого учасника і робить його власником.
 
     Без транзакції: якщо add() провалиться → Group існує без учасників.
-    З atomic(): обидві операції або обидві rollback.
+    З atomic(): усі три операції або всі три rollback.
     """
     with transaction.atomic():
         group = Group.objects.create(name=name)
         group.user_set.add(creator)   # M:N INSERT у auth_user_groups
+        GroupOwnership.objects.create(group=group, owner=creator)   # INSERT у notes_app_groupownership
     return group
 
 
@@ -304,8 +424,27 @@ def add_user_to_group(group, username):
 
 
 def remove_user_from_group(group, user):
-    """Видаляє юзера з групи. M:N DELETE з auth_user_groups."""
-    group.user_set.remove(user)
+    """
+    Видаляє юзера з групи. M:N DELETE з auth_user_groups.
+
+    Якщо групу покидає власник — власність переходить до учасника
+    з найменшим pk (найстаріший акаунт). Якщо учасників не лишилось —
+    група залишається без власника.
+    """
+    with transaction.atomic():
+        group.user_set.remove(user)
+        ownership = (
+            GroupOwnership.objects.select_for_update()
+            .filter(group=group, owner=user)
+            .first()
+        )
+        if ownership:
+            ownership.owner = group.user_set.order_by('pk').first()
+            ownership.save(update_fields=['owner'])
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
 
 
 def delete_group(group):
@@ -314,8 +453,37 @@ def delete_group(group):
     Django автоматично SET_NULL для Note.group і ShoppingList.group.
     Жодних нотаток не втрачається.
     """
-    group.delete()
+    group_pk = group.pk
+    with transaction.atomic():
+        group.delete()
+        transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))
 ```
+
+У `notes_app/services.py` додай `from django.db import transaction` і `GroupOwnership` в імпорт з `.models`.
+
+### 9.1 Як сервіси працюють з власником
+
+- `create_group` — `Group`, перший учасник і `GroupOwnership` створюються в одному `atomic()`: група без власника не з'явиться навіть при помилці посередині.
+- `remove_user_from_group` — якщо йде власник, власність переходить до учасника з найменшим `pk`; якщо учасників не лишилось, `owner = NULL` (керує суперкористувач).
+- `delete_group` — після коміту в чат іде подія `group.deleted`, щоб відкриті вкладки дізналися, що групи більше немає.
+
+**`select_for_update()`** блокує рядок `GroupOwnership` до кінця транзакції: якщо власник натиснув «Покинути групу» у двох вкладках, другий запит чекає на перший і бачить уже оновлений запис.
+**`transaction.on_commit()`** відкладає повідомлення в чат (`_notify_group_chat`) до моменту, коли транзакцію справді збережено; після відкату хибного «тебе виключили» не буде.
+
+### 9.2 Перевір себе
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_services.GroupServiceTest -v 2
+```
+
+Власника перевіряють `test_create_group_makes_creator_owner`, `test_owner_leaving_transfers_ownership`, `test_last_owner_leaving_leaves_group_without_owner`, `test_removing_regular_member_keeps_owner`.
+
+**Документація:**
+
+- [`transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic)
+- [Дії після коміту: `on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+- [`select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update)
 
 ---
 
@@ -380,6 +548,7 @@ def group_detail(request, pk):
         raise Http404('Групу не знайдено або у вас немає доступу.')
 
     error = None
+    can_manage = selectors.can_manage_group(group, request.user)   # власник або суперкористувач
 
     if request.method == 'POST':
         action = request.POST.get('action')
@@ -394,16 +563,19 @@ def group_detail(request, pk):
                 error = msg
 
         elif action == 'remove':
-            remove_pk = request.POST.get('user_pk')
-            try:
-                target = User.objects.get(pk=remove_pk)
-                if target == request.user:
-                    messages.error(request, 'Щоб покинути групу — використай кнопку "Покинути".')
-                else:
-                    services.remove_user_from_group(group, target)
-                    messages.success(request, f'«{target.username}» видалено з групи.')
-            except User.DoesNotExist:
-                pass
+            # Виключати інших може лише власник групи (або суперкористувач).
+            if not can_manage:
+                raise PermissionDenied
+            remove_pk = request.POST.get('user_pk', '')
+            # Нечисловий pk → ігноруємо, а не ValueError.
+            target = group.user_set.filter(pk=remove_pk).first() if remove_pk.isdigit() else None
+            if target is None:
+                messages.error(request, 'Такого учасника в групі немає.')
+            elif target == request.user:
+                messages.warning(request, 'Вийти з групи можна через кнопку «Покинути групу».')
+            else:
+                services.remove_user_from_group(group, target)
+                messages.success(request, f'Користувача «{target.username}» видалено з групи.')
             return redirect('notes_app:group_detail', pk=pk)
 
         elif action == 'leave':
@@ -413,9 +585,11 @@ def group_detail(request, pk):
             return redirect('notes_app:group_list')
 
     return render(request, 'notes_app/group_detail.html', {
-        'group':   group,
-        'members': group.user_set.all(),
-        'error':   error,
+        'group':      group,
+        'members':    group.user_set.all(),
+        'error':      error,
+        'can_manage': can_manage,                         # шаблон ховає кнопки керування
+        'owner':      selectors.get_group_owner(group),   # бейдж «Власник»
     })
 
 
@@ -423,11 +597,12 @@ def group_detail(request, pk):
 def group_delete(request, pk):
     """
     Видалення групи.
-    Видалити може тільки член групи; не член → 403 (ми знаємо що група існує).
+    Видалити може тільки власник (або суперкористувач); інші → 403.
     """
     group = get_object_or_404(Group, pk=pk)
-    if not group.user_set.filter(pk=request.user.pk).exists():
-        raise PermissionDenied   # 403: знаємо що існує, але не маємо доступу
+    # Видалити групу (і всю історію чату — CASCADE) може лише власник.
+    if not selectors.can_manage_group(group, request.user):
+        raise PermissionDenied   # 403: знаємо що існує, але не маємо права
     if request.method == 'POST':
         name = group.name
         services.delete_group(group)
@@ -452,6 +627,45 @@ POST /groups/5/   {action: 'leave'}                       → поточний �
   - Простіше для тестування (один тест класу TestCase)
   - Менше URL patterns
 ```
+
+### 10.1 Гілка `remove`
+
+- `can_manage` — виключати інших може лише власник (або суперкористувач);
+- `remove_pk.isdigit()` — нечисловий `user_pk` не доходить до запиту до БД;
+- `group.user_set.filter(pk=...)` — шукаємо лише серед учасників **цієї** групи, а не по всій таблиці `User`.
+
+**Чому `PermissionDenied` (403), а не `Http404`?** Учасник уже **бачить** групу, тож ховати її існування немає сенсу: 403 каже «група є, але ця дія не для тебе».
+Сторонній користувач (не учасник) отримує 404 — для нього група «не існує».
+
+### 10.2 Хто що може
+
+| Дія | Власник | Учасник | Не в групі | Суперкористувач (не учасник) |
+|---|---|---|---|---|
+| Бачити групу, учасників, чат | ✅ | ✅ | ❌ 404 | ❌ 404 у `group_detail` |
+| Додати учасника (`add`) | ✅ | ✅ | ❌ 404 | ❌ 404 |
+| Виключити учасника (`remove`) | ✅ | ❌ 403 | ❌ 404 | ❌ 404 (не учасник) |
+| Покинути групу (`leave`) | ✅ (власність переходить далі) | ✅ | ❌ 404 | — |
+| Видалити групу (`group_delete`) | ✅ | ❌ 403 | ❌ 403 | ✅ |
+
+`group_delete` використовує `get_object_or_404(Group, pk=pk)` без перевірки членства, тому там сторонній отримує 403, а суперкористувач може видалити будь-яку групу. Призначити власника старій групі — через `/admin/` (крок 7.3).
+
+### 10.3 Перевір себе
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_views.GroupOwnershipViewTest -v 2
+```
+
+Вручну з демо-даними (власниця обох груп — `demo_alice`):
+
+1. Увійди як `demo_bob` → «Групи» → «Команда розробки»: немає кнопок ✕ біля учасників і немає «Видалити групу»; біля `demo_alice` бейдж «Власник».
+2. Як `demo_bob` відкрий вручну `/groups/<pk>/delete/` → **403 Forbidden**.
+3. Увійди як `demo_alice` → кнопки є, виключення і видалення працюють.
+
+**Документація:**
+
+- [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied)
+- [Інструменти тестування Django](https://docs.djangoproject.com/en/5.2/topics/testing/tools/)
 
 ---
 
@@ -543,16 +757,19 @@ POST /groups/5/   {action: 'leave'}                       → поточний �
             {% if member == request.user %}
               <span class="badge bg-success rounded-pill ms-1">Ти</span>
             {% endif %}
+            {% if owner and member == owner %}
+              <span class="badge bg-warning text-dark ms-1 small">Власник</span>
+            {% endif %}
           </span>
-          <!-- Видалити учасника — action=remove -->
-          {% if member != request.user %}
+          <!-- Видалити учасника — action=remove: кнопку бачить лише власник -->
+          {% if can_manage and member != request.user %}
           <form method="post" class="d-inline">
             {% csrf_token %}
             <input type="hidden" name="action" value="remove">
             <input type="hidden" name="user_pk" value="{{ member.pk }}">
             <button type="submit"
                     class="btn btn-outline-danger btn-sm"
-                    onclick="return confirm('Видалити {{ member.username }} з групи?')">
+                    onclick="return confirm('Видалити {{ member.username|escapejs }} з групи?')">
               <i class="bi bi-x-lg"></i>
             </button>
           </form>
@@ -621,15 +838,17 @@ POST /groups/5/   {action: 'leave'}                       → поточний �
           <input type="hidden" name="action" value="leave">
           <button type="submit"
                   class="btn btn-outline-danger btn-sm me-2"
-                  onclick="return confirm('Покинути групу «{{ group.name }}»?')">
+                  onclick="return confirm('Покинути групу «{{ group.name|escapejs }}»?')">
             <i class="bi bi-door-open me-1"></i>Покинути групу
           </button>
         </form>
-        <!-- Видалити групу — окремий URL (GET → confirm page) -->
+        <!-- Видалити групу — окремий URL (GET → confirm page), лише для власника -->
+        {% if can_manage %}
         <a href="{% url 'notes_app:group_delete' group.pk %}"
            class="btn btn-danger btn-sm">
           <i class="bi bi-trash me-1"></i>Видалити групу
         </a>
+        {% endif %}
       </div>
     </div>
 
@@ -637,6 +856,32 @@ POST /groups/5/   {action: 'leave'}                       → поточний �
 </div>
 {% endblock %}
 ```
+
+!!! warning "Сховати кнопку ≠ захистити дію"
+    `{% if can_manage %}` лише прибирає кнопки з інтерфейсу. Захищає **view**: `raise PermissionDenied` у гілці `remove` і в `group_delete`, тому POST з DevTools або `curl` отримає 403.
+
+### Екранування в JavaScript-контексті: `|escapejs` { #escapejs }
+
+У `onclick="return confirm('...')"` назва групи потрапляє в **JS-рядок**. HTML-автоекранування тут не допомагає: браузер спочатку декодує атрибут (`&#x27;` → `'`), і лише потім виконує JavaScript, тож лапка з назви `x');alert(1);('` закрила б рядок.
+`|escapejs` замінює `'`, `"`, `;`, `<`, `>` на послідовності `\uXXXX` — для JS це ті самі символи, але **всередині рядка**.
+
+| Де вставляється значення | Що використати |
+|---|---|
+| HTML-текст, `<p>{{ x }}</p>`, атрибут `value="{{ x }}"` | автоекранування (нічого додавати не треба) |
+| JS-рядок усередині `onclick="..."` або `<script>` | <code>{{ x&#124;escapejs }}</code> |
+| Дані (словник, список) для JavaScript | <code>{{ data&#124;json_script:"id" }}</code> + `JSON.parse(...)` |
+
+!!! tip "Ще краще — без inline JS"
+    Поклади назву в `data-`-атрибут (`data-name="{{ group.name }}"` — HTML-контекст) і читай її зі скрипта через `element.dataset.name`.
+
+Перевіряє `GroupNameEscapingTest` (`notes_app/tests/test_views.py`).
+
+**Документація:**
+
+- [Фільтр `escapejs`](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#escapejs)
+- [Фільтр `json_script`](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#json-script)
+- [Django: захист від XSS](https://docs.djangoproject.com/en/5.2/topics/security/#cross-site-scripting-xss-protection)
+- [OWASP: XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
 ### `group_confirm_delete.html`
 
@@ -680,6 +925,20 @@ POST /groups/5/   {action: 'leave'}                       → поточний �
 ```
 
 > **Примітка щодо `ChatMessage`:** у `notes_chat_app` є ще `ChatMessage.group FK(Group, CASCADE)`. Тому при видаленні групи — чат і всі повідомлення видаляються (не `SET_NULL`). Нотатки і списки покупок захищені через `SET_NULL`.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| <code>Q(user=user) &#124; Q(shared_with=user)</code> без `.distinct()` | дублікати в списку, `.get()` → `MultipleObjectsReturned` → 500 | додати `.distinct()` |
+| Для `remove` / `group_delete` перевіряти лише членство | будь-який учасник видаляє групу разом з усім чатом (CASCADE) | `selectors.can_manage_group()` + `raise PermissionDenied` |
+| `if group.ownership:` для групи без власника | `GroupOwnership.DoesNotExist` → 500 | `try/except` у `get_group_owner()` |
+| `User.objects.get(pk=request.POST['user_pk'])` | `pk='abc'` → `ValueError` → 500; можна «виключити» людину не з цієї групи | `remove_pk.isdigit()` + `group.user_set.filter(pk=...)` |
+| `Group` і `GroupOwnership` створюються без транзакції | при помилці посередині — група без власника | обидва `create()` в одному `transaction.atomic()` |
+| Лише сховати кнопку `{% if can_manage %}` | POST з DevTools або `curl` проходить | перевірка права у view |
+| `{{ group.name }}` всередині `onclick="..."` | XSS: назва `x');alert(1);('` виконує JS | <code>{{ group.name&#124;escapejs }}</code> або `data-`-атрибут |
 
 ---
 

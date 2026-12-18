@@ -100,12 +100,15 @@ django_asgi_app = get_asgi_application()  # ← ПЕРЕД будь-яким not
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from channels.security.websocket import AllowedHostsOriginValidator
 from notes_project.routing import websocket_urlpatterns  # ← ПІСЛЯ (імпортує GroupChatConsumer)
 
 application = ProtocolTypeRouter({
     "http":      ASGIStaticFilesHandler(django_asgi_app),  # статика — тільки для розробки
-    "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)  # r"^ws/groups/(?P<group_pk>\d+)/chat/$"
+    "websocket": AllowedHostsOriginValidator(  # зовнішній шар: Origin ∈ ALLOWED_HOSTS
+        AuthMiddlewareStack(
+            URLRouter(websocket_urlpatterns)  # r"^ws/groups/(?P<group_pk>\d+)/chat/$"
+        )
     ),
 })
 ```
@@ -143,6 +146,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         if not content:
             return
         user = self.scope['user']
+        # членство ще раз: з'єднання живе годинами, доступ могли відкликати
+        group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
+        if not await database_sync_to_async(self.check_membership)(group_pk, user):
+            await self.close(code=4003); return
         await database_sync_to_async(self.save_message)(
             int(self.scope['url_route']['kwargs']['group_pk']), user, content
         )
@@ -153,6 +160,14 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
     async def chat_message(self, event):
         await self.send(text_data=json.dumps({'type': 'chat_message', **event}))
+
+    # події з services.remove_user_from_group() / delete_group() (через transaction.on_commit)
+    async def member_removed(self, event):
+        if event['user_id'] == self.scope['user'].pk:
+            await self.close(code=4003)
+
+    async def group_deleted(self, event):
+        await self.close(code=4004)
 ```
 
 **database_sync_to_async + матеріалізація:**
@@ -175,19 +190,25 @@ def load_history_bad(self, group_pk):
 **Redis channel layer:**
 
 ```python
-# settings.py
+# notes_project/settings.py: socket_timeout — у словнику з'єднання в hosts
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [REDIS_URL],
-            "socket_timeout": None,    # ← None = без таймауту для idle WS
+            "hosts": [{
+                "address": _REDIS_URL,
+                "socket_timeout": None,          # ← None = без таймауту для idle WS
+                "socket_connect_timeout": 5,
+                "health_check_interval": 30,
+            }],
         },
     }
 }
 ```
 
 `socket_timeout=None` критично: без нього Redis з'єднання закривається при idle → `TimeoutError` при наступному повідомленні.
+
+`socket_timeout` живе саме у словнику з `hosts`: ці ключі йдуть клієнту Redis як параметри з'єднання, а ключі `CONFIG` — аргументи конструктора `RedisChannelLayer`, серед яких `socket_timeout` немає (`TypeError`). Детальніше — [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) і [туторіал 7B](../tutorials/07_async_django/7b_channels_settings.md).
 
 **Polling vs WebSocket:**
 
@@ -209,12 +230,13 @@ WebSocket:
 
 | Файл | Що показує |
 |------|-----------|
-| `notes_project/asgi.py` | `ProtocolTypeRouter`, import order |
+| `notes_project/asgi.py` | `ProtocolTypeRouter`, import order, `AllowedHostsOriginValidator` |
 | `notes_project/routing.py` | `re_path(r"^ws/groups/.../chat/$", ...)` |
-| `notes_app/consumers.py` | `GroupChatConsumer` — connect, disconnect, receive, chat_message |
+| `notes_app/consumers.py` | `GroupChatConsumer` — connect, disconnect, receive (повторна перевірка членства), chat_message, member_removed, group_deleted |
+| `notes_app/services.py` | `_notify_group_chat()`: `transaction.on_commit()` + `async_to_sync(channel_layer.group_send)` |
 | `notes_app/static/.../group_chat.js` | JS-клієнт: `new WebSocket()`, `onmessage`, `send()` |
 | `notes_app/tests/test_consumers.py` | `WebsocketCommunicator`, `TransactionTestCase` |
-| `notes_project/settings.py` | `CHANNEL_LAYERS` з `socket_timeout: None` |
+| `notes_project/settings.py` | `CHANNEL_LAYERS` з `socket_timeout: None` у словнику `hosts`; `ALLOWED_HOSTS` з `DJANGO_ALLOWED_HOSTS` |
 
 ---
 
@@ -240,7 +262,10 @@ WebSocket:
 |----------|---------|---------|
 | `get_asgi_application()` після `from notes_app...` | `AppRegistryNotReady` | перенести `get_asgi_application()` ПЕРЕД будь-яким notes_app імпортом |
 | Lazy QuerySet у `database_sync_to_async` | `SynchronousOnlyOperation` | `list()` у sync helper перед поверненням |
-| `socket_timeout` не `None` | `TimeoutError` на idle WS | `"socket_timeout": None` у `CHANNEL_LAYERS CONFIG` |
+| `socket_timeout` не `None` | `TimeoutError` на idle WS | `"socket_timeout": None` у словнику з'єднання в `CONFIG["hosts"]` |
+| `socket_timeout` на рівні `CONFIG` | `TypeError` при створенні `RedisChannelLayer` | перенести в словник у `hosts` |
+| `websocket` без `AllowedHostsOriginValidator` | Cross-Site WebSocket Hijacking: чужа сторінка читає й пише чат від імені користувача | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` + `ALLOWED_HOSTS` без `'*'` (див. [Channels і WebSocket](channels_websocket.md)) |
+| Права лише в `connect()` | виключений учасник далі читає й пише чат | перевірка в `receive()` + події `member.removed` / `group.deleted` |
 | `TestCase` для consumer tests | setUp-об'єкти зникають | `TransactionTestCase` |
 
 ---
@@ -252,7 +277,9 @@ WebSocket:
 - Навіщо `database_sync_to_async`? Що трапиться без нього?
 - Чому `list()` всередині sync helper критичний при поверненні у async-контекст?
 - Що таке channel layer? Навіщо Redis якщо є in-memory layer?
-- Чому `socket_timeout=None` важливий для idle WebSocket з'єднань?
+- Чому `socket_timeout=None` важливий для idle WebSocket з'єднань? Чому він стоїть у словнику `hosts`, а не в `CONFIG`?
+- Що таке Cross-Site WebSocket Hijacking і як від нього захищає `AllowedHostsOriginValidator`?
+- Чому перевірки доступу в `connect()` недостатньо для довгоживучого з'єднання?
 - Коли варто використовувати async views, а коли sync views у Django?
 
 ---

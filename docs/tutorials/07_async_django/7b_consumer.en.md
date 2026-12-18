@@ -21,6 +21,7 @@ The browser opens the chat tab:
   │                                                   │
   │ 2. receive() ← the browser sent a message        │
   │    ├── validates content                          │
+  │    ├── check_membership() again → no: close(4003)│
   │    ├── save_message() → PostgreSQL               │
   │    └── group_send() → broadcast to everyone      │
   │                 │                                 │
@@ -28,6 +29,9 @@ The browser opens the chat tab:
   │    └── send() → sends to the browser             │
   │                                                   │
   │    (2 and 3 repeat N times)                      │
+  │                                                   │
+  │ 3a. member_removed() / group_deleted()           │
+  │    └── access revoked → close(4003 / 4004)       │
   │                                                   │
   │ 4. disconnect()                                   │
   │    └── group_discard() → unsubscribes            │
@@ -137,6 +141,13 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         if not content or len(content) > 2000:
             return
 
+        # Re-check the membership: connect() checks access only once,
+        # but the connection can live for hours. If the user has already been removed
+        # from the group (or the group was deleted), do not save the message and close the socket.
+        if not await self.check_membership(self.group_pk, self.user):
+            await self.close(code=4003)
+            return
+
         msg = await self.save_message(self.group_pk, self.user, content)
 
         await self.channel_layer.group_send(
@@ -158,6 +169,16 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
             'content': event['content'],
             'timestamp': event['timestamp'],
         }))
+
+    async def member_removed(self, event):
+        # Event from services.remove_user_from_group() (type='member.removed').
+        # Every consumer of the group receives it; only the removed user is closed.
+        if event['user_id'] == self.user.pk:
+            await self.close(code=4003)
+
+    async def group_deleted(self, event):
+        # Event from services.delete_group() (type='group.deleted'): close every connection of the group.
+        await self.close(code=4004)
 
     # ─── ORM helpers ─────────────────────────────────────────────────
 
@@ -194,7 +215,8 @@ Compared with an "ideal" consumer, the decisions here are deliberately simple:
 
 - a refusal (`not is_authenticated`, not a group member) is a plain `await self.close()` without a custom code. Because `accept()` has not been called yet, the server rejects the handshake (HTTP 403), and the browser sees `onclose` with code `1006`;
 - an empty or too long (> 2000 characters) message is just ignored; no error is sent to the client. The client-side limit is `maxlength="2000"` on the `<input>`;
-- every frame carries `message_id` (the `ChatMessage` record id), which the JS client stores in `data-message-id`.
+- every frame carries `message_id` (the `ChatMessage` record id), which the JS client stores in `data-message-id`;
+- when access is revoked **after** `accept()`, the consumer closes with a custom code: `4003` means the user is no longer a group member, `4004` means the group was deleted (see [Access revoked during a connection](#access-revoked-during-a-connection)).
 
 The full docstrings with explanations are in the file `notes_app/consumers.py` itself.
 
@@ -394,8 +416,14 @@ The full list of checks for a secure Consumer (as they are implemented in `notes
 | JSON validity | `except (json.JSONDecodeError, AttributeError)` in `receive()` | _(ignore)_ |
 | Empty content | `if not content` | _(ignore)_ |
 | Content length | `len(content) > 2000` | _(ignore)_ |
+| Membership **at the time of the message** | `check_membership()` again in `receive()` | `close(code=4003)`, the message is not saved |
+| Removal from the group | the `member_removed()` handler | `close(code=4003)` only for the removed user |
+| Group deletion | the `group_deleted()` handler | `close(code=4004)` for everyone |
 
-`close()` without an argument passes no custom code: the handshake is rejected, and the browser gets `onclose` with code `1006`. Custom codes (for example, `4001` for not authenticated, `4003` for no access) can be added as an improvement: `await self.close(code=4003)`. Then the client can tell a refused access from a network drop.
+`close()` in `connect()` without an argument passes no custom code: the handshake is rejected, and the browser gets `onclose` with code `1006`. After `accept()` the project already uses custom codes: `4003` means no access, `4004` means the group no longer exists. With them the client can tell a refused access from a network drop.
+
+!!! note "How the JS client reacts to `4003`/`4004`"
+    `notes_app/static/notes_app/js/group_chat.js` reconnects with exponential backoff on any code except `1000` and `1001`, so on `4003`/`4004` as well. The new connection is then rejected by `connect()`, because there is no membership. Checking `event.code === 4003 || event.code === 4004` and showing "chat access closed" without reconnecting is a good exercise.
 
 ### disconnect() cleanup
 
@@ -413,6 +441,67 @@ async def disconnect(self, close_code):
 
 ---
 
+## Access revoked during a connection
+
+An HTTP view checks permissions on every request, but a WebSocket connection lives for hours. So `connect()` is only the first of three checks:
+
+1. **`receive()`** calls `check_membership()` again before every save; no membership → `close(code=4003)`, no `ChatMessage` is created. This holds even when the event from item 2 did not arrive (for example, Redis is unavailable).
+2. **An event from the service** closes the socket right away, so a removed user who writes nothing does not keep *reading* the chat. After the commit, `services.remove_user_from_group()` and `services.delete_group()` send the `member.removed` and `group.deleted` events to the `chat_group_<pk>` channel group; Channels calls the `member_removed()` method (closes only the removed user's connection, `4003`) and `group_deleted()` (closes all of them, `4004`).
+
+```python
+# notes_app/services.py
+def _notify_group_chat(group_pk, event):
+    from asgiref.sync import async_to_sync
+    from channels.layers import get_channel_layer
+
+    channel_layer = get_channel_layer()
+    if channel_layer is None:
+        return
+    try:
+        async_to_sync(channel_layer.group_send)(f'chat_group_{group_pk}', event)
+    except Exception:
+        logger.exception('Не вдалося надіслати подію %s у чат групи %s', event.get('type'), group_pk)
+
+
+def remove_user_from_group(group, user):
+    with transaction.atomic():
+        group.user_set.remove(user)
+        # ... ownership transfer (GroupOwnership) if the owner left ...
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
+```
+
+* `transaction.on_commit()`: the event is sent only after the commit, so the consumer sees the saved state, and nothing is closed on a rollback;
+* `group_pk`, `user_pk` are saved before `on_commit`: after `group.delete()`, `group.pk` is already `None`;
+* `async_to_sync`: the services are synchronous, while `group_send` is a coroutine;
+* `try/except`: a Redis error does not break the HTTP request, and the check in `receive()` still prevents writing.
+
+```mermaid
+sequenceDiagram
+    participant S as services.remove_user_from_group
+    participant DB as PostgreSQL
+    participant L as Channel layer
+    participant CM as Mark's consumer
+    participant CO as Olya's consumer
+    S->>DB: user_set.remove(Mark)
+    DB-->>S: COMMIT
+    S->>L: on_commit → group_send("chat_group_7",<br>member.removed, user_id=Mark)
+    par to all subscribers
+        L->>CM: member_removed(event)
+        L->>CO: member_removed(event)
+    end
+    CM-->>CM: user_id matches → close(4003)
+    CO-->>CO: different user_id → nothing
+```
+
+`check_membership()` is wrapped in `@database_sync_to_async` and returns a `bool`, not a QuerySet. Both lines are checked by `GroupChatAccessRevokedTest` (`TransactionTestCase`, because `on_commit()` does not fire in a `TestCase`).
+
+**Documentation:** [Channels: Consumers](https://channels.readthedocs.io/en/stable/topics/consumers.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Channels: Testing](https://channels.readthedocs.io/en/stable/topics/testing.html) · [Django: `transaction.on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+
+---
+
 ## The full flow: from pressing Enter to the message appearing for everyone
 
 ```mermaid
@@ -425,6 +514,8 @@ sequenceDiagram
     participant DB as PostgreSQL
 
     Viktor_JS->>Viktor_WS: ws.send({content: "Hi!"})
+    Viktor_WS->>DB: check_membership(): still allowed?
+    DB-->>Viktor_WS: True
     Viktor_WS->>DB: save_message() via database_sync_to_async
     DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
     Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
@@ -438,6 +529,17 @@ sequenceDiagram
 ```
 
 This whole path happens **without a single HTTP request**. Only WebSocket frames.
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| Permissions checked only in `connect()` | A removed member keeps reading and writing the chat | `check_membership()` in `receive()` + the `member_removed()` / `group_deleted()` handlers |
+| `group_send` directly in the service, before the commit | The consumer closes on a state that can still roll back | `transaction.on_commit(lambda: _notify_group_chat(...))` |
+| ORM directly in `async def receive()` | `SynchronousOnlyOperation` | `@database_sync_to_async`, return a `bool` / `list` |
+| `TestCase` for tests with `on_commit()` | The event is not sent, the test fails for the wrong reason | `TransactionTestCase` |
 
 ---
 

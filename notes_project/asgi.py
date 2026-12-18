@@ -56,6 +56,7 @@ django_asgi_app = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from channels.security.websocket import AllowedHostsOriginValidator
 from notes_project.routing import websocket_urlpatterns
 
 # ── ProtocolTypeRouter ────────────────────────────────────────────────────────
@@ -79,7 +80,14 @@ application = ProtocolTypeRouter({
     # ASGIStaticFilesHandler: обслуговує /static/ файли при DEBUG=True.
     # Еквівалент runserver для статики — тільки для розробки.
     "http": ASGIStaticFilesHandler(django_asgi_app),
-    "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+    # AllowedHostsOriginValidator: відхиляє WS-handshake, якщо заголовок Origin
+    # не входить до ALLOWED_HOSTS. Захист від Cross-Site WebSocket Hijacking:
+    # браузер сам додає session cookie до WS-запиту з чужого сайту, і без цієї
+    # перевірки чужа сторінка могла б читати й писати чат від імені користувача.
+    # https://channels.readthedocs.io/en/stable/topics/security.html
+    "websocket": AllowedHostsOriginValidator(
+        AuthMiddlewareStack(
+            URLRouter(websocket_urlpatterns)
+        )
     ),
 })

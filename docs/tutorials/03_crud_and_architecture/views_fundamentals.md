@@ -588,6 +588,7 @@ print(form.cleaned_data)       # → {'title': 'Тест', 'priority': 2, ...}
 
 ```python
 # notes_app/views.py
+from django.utils.http import url_has_allowed_host_and_scheme
 
 @login_required
 def tag_list(request):
@@ -607,9 +608,15 @@ def tag_create(request):
             )
             messages.success(request, f'Тег "{tag.name}" створено.')
 
-            # Підтримка ?next= — якщо прийшли зі сторінки нотатки, повертаємось туди
+            # Підтримка ?next= — якщо прийшли зі сторінки нотатки, повертаємось туди.
+            # next приходить від користувача → дозволяємо лише URL нашого сайту
+            # (див. «?next= і open redirect» нижче).
             next_url = request.GET.get('next') or request.POST.get('next')
-            return redirect(next_url or 'notes_app:note_list')
+            if not next_url or not url_has_allowed_host_and_scheme(
+                next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+            ):
+                next_url = 'notes_app:note_list'
+            return redirect(next_url)
     else:
         # Підтримка ?name=python — попередньо заповнює поле
         initial = {}
@@ -652,6 +659,48 @@ def tag_delete(request, pk):
 </a>
 ```
 
+### `?next=` і open redirect: перевіряй, куди перенаправляєш { #open-redirect }
+
+`next` приходить від користувача — з URL або з прихованого поля форми, тож його може підставити **будь-хто**. `redirect()` перенаправить на будь-яку адресу, тому перед ним `next` перевіряють:
+
+```python
+# notes_app/views.py
+from django.utils.http import url_has_allowed_host_and_scheme
+
+
+@login_required
+def tag_create(request):
+    next_url = request.GET.get('next') or request.POST.get('next')
+    # Open redirect: дозволяємо лише відносні URL нашого сайту.
+    if not next_url or not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        next_url = 'notes_app:note_create'
+    ...
+            return redirect(next_url)
+```
+
+Що перевіряє `url_has_allowed_host_and_scheme(url, allowed_hosts, require_https)`:
+
+| `next` | Результат | Чому |
+|---|---|---|
+| `/notes/` | ✅ `True` | відносний шлях на нашому сайті |
+| `https://evil.example/phish` | ❌ `False` | хоста немає в `allowed_hosts` |
+| `//evil.example/phish` | ❌ `False` | «protocol-relative» URL: браузер підставить поточну схему і піде на `evil.example` |
+| `javascript:alert(1)` | ❌ `False` | дозволені лише схеми `http` / `https` |
+| `http://<наш хост>/notes/` при HTTPS-запиті | ❌ `False` | `require_https=request.is_secure()` не дозволяє «понизити» HTTPS до HTTP |
+
+`allowed_hosts={request.get_host()}` — хост поточного запиту, вже перевірений за `ALLOWED_HOSTS` (див. [Security Settings](../05_auth_and_security/security_settings.md#allowed-hosts)).
+Функція живе в `django/utils/http.py` і не має окремої сторінки в документації — це та сама перевірка, якою `LoginView` обробляє свій `next`.
+
+Перевіряє `TagCreateRedirectTest` (`notes_app/tests/test_views.py`). Вручну: `http://localhost:8001/tags/new/?next=https://example.com/` → збережи тег → маєш опинитися на `/notes/new/`, а не на `example.com`.
+
+**Документація:**
+
+- [`LoginView` (обробка `next`, `success_url_allowed_hosts`)](https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView)
+- [Security in Django](https://docs.djangoproject.com/en/5.2/topics/security/)
+- [OWASP: Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
+
 ---
 
 ## У книзі
@@ -670,3 +719,13 @@ def tag_delete(request, pk):
 - [Django: Messages framework](https://docs.djangoproject.com/en/5.2/ref/contrib/messages/) — success, error, warning, info
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), re_path(), reverse()
 - [MDN: HTTP redirects](https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections) — 301 vs 302 різниця
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `redirect(request.GET.get('next'))` без перевірки | open redirect: посилання з нашого домену веде на фішингову сторінку | `url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, ...)` |
+| Перевіряти лише `next_url.startswith('/')` | `//evil.example` проходить перевірку | `url_has_allowed_host_and_scheme()` |
+

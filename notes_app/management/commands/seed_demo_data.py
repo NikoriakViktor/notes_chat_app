@@ -22,6 +22,7 @@ from django.utils import timezone
 
 from notes_app.models import (
     ChatMessage,
+    GroupOwnership,
     Note,
     Notebook,
     Reminder,
@@ -392,6 +393,10 @@ class Command(BaseCommand):
             for username in member_usernames:
                 if username in users:
                     group.user_set.add(users[username])
+            # Перший учасник зі списку — власник групи.
+            owner = users.get(member_usernames[0])
+            if owner:
+                GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})
             groups[slug] = group
         return groups
 

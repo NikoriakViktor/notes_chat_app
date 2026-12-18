@@ -82,14 +82,19 @@ Worker стартує → notes_project/__init__.py → celery_app вже існ
 
 ```python
 # notes_app/tasks.py
+import logging
+
 from celery import shared_task
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task
-def send_reminder_notifications():
+def send_reminder_notifications(batch_size=100):
     # Імпорт всередині функції — запобігає циклічним імпортам.
     # tasks.py імпортується до того як Django повністю ініціалізований,
     # тому імпорт моделей на рівні модуля може викликати AppRegistryNotReady.
@@ -97,46 +102,56 @@ def send_reminder_notifications():
 
     now = timezone.now()
 
-    # select_related('note__user') — вирішує N+1:
-    # Замість 1 запит на нотатку + 1 запит на юзера для кожного reminder
-    # → 1 SQL запит з JOIN: SELECT reminder.*, note.*, auth_user.*
-    pending = (
-        Reminder.objects
-        .select_related('note__user')
-        .filter(remind_at__lte=now, is_sent=False)
-    )
+    # 1. Атомарно "захоплюємо" пачку нагадувань.
+    with transaction.atomic():
+        batch = list(
+            Reminder.objects
+            # FOR UPDATE SKIP LOCKED: блокуємо рядки; паралельний прогін задачі
+            # ПРОПУСКАЄ заблоковані рядки, а не чекає і не бере їх удруге.
+            # of=('self',): блокуємо лише рядки Reminder, а не note і auth_user з JOIN.
+            .select_for_update(skip_locked=True, of=('self',))
+            # select_related('note__user') — вирішує N+1:
+            # 1 SQL запит з JOIN: SELECT reminder.*, note.*, auth_user.*
+            .select_related('note__user')
+            .filter(remind_at__lte=now, is_sent=False)
+            .order_by('remind_at')[:batch_size]
+        )
+        if not batch:
+            return 0
+        # Позначаємо is_sent=True ДО відправки листів, ще під блокуванням:
+        # будь-який наступний прогін уже не побачить ці нагадування.
+        Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+        for reminder in batch:
+            _schedule_next(reminder, now)
+    # ← COMMIT: блокування знято, позначки й наступні повтори збережено.
 
-    for reminder in pending:
+    # 2. Надсилаємо листи вже поза транзакцією.
+    #    SMTP може відповідати секундами — блокування в БД весь цей час не тримаємо.
+    sent = 0
+    for reminder in batch:
         user = reminder.note.user
-
-        # Перевіряємо що у юзера є email
         # (User може бути створений без email через UserCreationForm за замовчуванням)
-        if user.email:
+        if not user.email:
+            continue
+        try:
             send_mail(
                 subject=f'Нагадування: {reminder.note.title}',
                 message=reminder.message or f'Час нагадування для «{reminder.note.title}».',
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[user.email],
-                # fail_silently=True: якщо SMTP недоступний — не кидаємо виняток.
-                # В production варто логувати помилку, але не переривати обробку
-                # решти нагадувань через один SMTP збій.
-                fail_silently=True,
+                # fail_silently=False: помилку SMTP треба ПОБАЧИТИ, щоб повернути is_sent.
+                fail_silently=False,
             )
-
-        # Позначаємо як надіслане
-        reminder.is_sent = True
-
-        # update_fields=['is_sent'] — оновлює ТІЛЬКИ це поле:
-        # SQL: UPDATE reminder SET is_sent = TRUE WHERE id = 42
-        # Замість: UPDATE reminder SET remind_at=..., message=..., is_sent=TRUE, ... WHERE id = 42
-        # Ефективніше і безпечніше: якщо інший процес змінив remind_at, ми не перезапишемо його
-        reminder.save(update_fields=['is_sent'])
-
-        # Якщо нагадування повторюється — створюємо наступне
-        _schedule_next(reminder)
+            sent += 1
+        except Exception:
+            # Один збій SMTP не перериває обробку решти нагадувань:
+            # логуємо і повертаємо is_sent=False → наступний прогін спробує ще раз.
+            logger.exception('Не вдалося надіслати нагадування %s', reminder.pk)
+            Reminder.objects.filter(pk=reminder.pk).update(is_sent=False)
+    return sent   # Celery запише кількість листів у результат задачі
 
 
-def _schedule_next(reminder):
+def _schedule_next(reminder, now=None):
     """Створює наступне нагадування для повторюваних нотаток."""
     if reminder.repeat_pattern == 'none':
         return  # одноразове — нічого не робимо
@@ -153,15 +168,98 @@ def _schedule_next(reminder):
         'monthly': relativedelta(months=1),
     }
     delta = delta_map.get(reminder.repeat_pattern)
-    if delta:
-        Reminder.objects.create(
-            note=reminder.note,
-            remind_at=reminder.remind_at + delta,
-            message=reminder.message,
-            is_sent=False,
-            repeat_pattern=reminder.repeat_pattern,
-        )
+    if not delta:
+        return
+
+    # Наступний повтор — не в минулому: якщо воркер довго не працював,
+    # беремо найближчий МАЙБУТНІЙ момент, а не створюємо пропущені повтори пачкою.
+    now = now or timezone.now()
+    next_at = reminder.remind_at + delta
+    while next_at <= now:
+        next_at += delta
+
+    # get_or_create — ідемпотентний крок: повторний прогін (наприклад, після
+    # невдалого листа) знайде вже створене нагадування і не зробить дубль.
+    Reminder.objects.get_or_create(
+        note=reminder.note,
+        remind_at=next_at,
+        repeat_pattern=reminder.repeat_pattern,
+        defaults={'message': reminder.message, 'is_sent': False},
+    )
 ```
+
+### Чому задача має бути ідемпотентною
+
+**Ідемпотентна** задача дає той самий результат, скільки б разів її не запустили з тими самими даними. Для `send_reminder_notifications` це означає: один лист на одне нагадування і одне «наступне» нагадування для повтору, навіть якщо задача виконалась двічі.
+
+Двічі вона виконується частіше, ніж здається:
+
+| Ситуація | Що відбувається |
+|---|---|
+| Прогін триває довше 60 секунд | Beat ставить наступну задачу, поки попередня ще надсилає листи. Два воркери працюють одночасно |
+| Повторна доставка брокером | з `acks_late=True` Celery підтверджує задачу **після** виконання, тож після падіння воркера її буде виконано знову («щонайменше один раз»). У `notes_project/settings.py` `acks_late` не ввімкнено, але ідемпотентна задача готова й до цього |
+| Два Beat (помилка деплою) | Кожну хвилину дві однакові задачі (див. [Чому Worker і Beat — окремі сервіси](#чому-worker-і-beat--окремі-сервіси)) |
+| Ручний запуск `send_reminder_notifications.delay()` під час прогону Beat | Те саме перекриття |
+
+Тому задача працює за схемою **«захопити, потім діяти»**:
+
+| Крок | Код | Що гарантує |
+|---|---|---|
+| Захоплення | `select_for_update(skip_locked=True, of=('self',))` у `transaction.atomic()` | паралельний прогін не бере ті самі рядки |
+| Позначка до дії | `.update(is_sent=True)` ще в транзакції, одним `UPDATE` на всю пачку | після коміту рядок уже не підходить під `is_sent=False` |
+| Наступний повтор | `_schedule_next()` з `get_or_create` у тій самій транзакції | повторний виклик не створює дубля |
+| Побічні ефекти після коміту | `send_mail()` поза `atomic()` | SMTP не тримає блокування в БД |
+| Відкат позначки | `except` → `update(is_sent=False)` + `logger.exception` | лист не губиться: наступний прогін повторить |
+| Без «пачки» після простою | `while next_at <= now: next_at += delta` | наступний повтор завжди в майбутньому |
+| Результат | `return sent` | у лозі Celery видно, скільки листів пішло |
+
+Покроково — два прогони, що перекриваються. Для наочності `batch_size=2` (за замовчуванням 100). О 10:00 прострочені три нагадування: R11 (`none`, alice), R12 (`daily`, bob), R13 (`none`, carol).
+
+```mermaid
+flowchart TD
+    subgraph S1["10:00:00 · worker 1: захоплення"]
+        direction LR
+        A1["BEGIN<br>FOR UPDATE SKIP LOCKED LIMIT 2"] --> A2["R11 (none, alice)<br>R12 (daily, bob)"] --> A3["R11, R12<br>заблоковано"]
+    end
+    subgraph S2["10:00:00 · worker 2: дубль задачі"]
+        direction LR
+        B1["та сама вибірка<br>is_sent=False"] --> B2{"R11, R12<br>заблоковані?"} --> B3["так: пропускає<br>бере лише R13"]
+    end
+    subgraph S3["worker 1: позначка до відправки"]
+        direction LR
+        C1["UPDATE is_sent=TRUE<br>R11, R12"] --> C2["_schedule_next(R12)<br>R14 на завтра 10:00"] --> C3["COMMIT<br>блокування знято"]
+    end
+    subgraph S4["worker 1: листи після коміту"]
+        direction LR
+        D1["send_mail(R11)<br>успіх"] --> D2["send_mail(R12)<br>OSError: SMTP down"] --> D3["R12: is_sent=False<br>logger.exception"]
+    end
+    subgraph S5["10:01:00 · наступний прогін Beat"]
+        direction LR
+        E1["захоплює R12<br>ще раз"] --> E2["_schedule_next(R12)<br>get_or_create: R14 вже є"] --> E3["send_mail(R12)<br>успіх, без дубля"]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class A1,B1,C2,E2 step
+    class A2,C1,E1 warning
+    class A3,B3,C3,D1,E3 success
+    class B2 decision
+    class D2 error
+    class D3 warning
+```
+
+!!! warning "Обмеження"
+    * Якщо воркер упаде **після** коміту, але **до** `send_mail()`, лист не піде: обрано «щонайбільше один лист» замість «щонайменше один».
+    * Кількість повторних спроб не обмежена: для назавжди непрацездатної адреси в production додають лічильник спроб або окремий статус.
+    * `select_for_update(skip_locked=True)` підтримують PostgreSQL, MySQL 8+ і Oracle; на SQLite блокування рядків немає.
+
+У книзі: [Транзакції та конкурентність](../../03_database_and_orm/transactions_concurrency_full.md), [Django Tasks](../../06_application_architecture/django_tasks_full.md).
+
+**Документація:** [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) · [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update) · [Django: `transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic) · [Django: `get_or_create()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get-or-create) · [Django: Logging](https://docs.djangoproject.com/en/5.2/topics/logging/)
 
 ### Чому `@shared_task`, а не `@app.task`
 
@@ -369,8 +467,10 @@ from celery.schedules import crontab
 ```
 Beat 1 о 10:00:00: «ставлю задачу send_reminder_notifications»
 Beat 2 о 10:00:00: «ставлю задачу send_reminder_notifications»
-→ Worker виконує задачу ДВІЧІ → один юзер отримує два email!
+→ Worker виконує задачу ДВІЧІ
 ```
+
+Ідемпотентна задача не надішле другого листа (`skip_locked=True`, `is_sent=True`), але подвійна робота лишається. Ідемпотентність — страховка від перекриттів, яких не уникнути (довгий прогін, повторна доставка), а не дозвіл на два Beat.
 
 Worker можна масштабувати горизонтально (`--concurrency=4`, або кілька `celery-worker` сервісів). Beat — завжди один.
 
@@ -437,6 +537,14 @@ send_reminder_notifications()
 
 ## Типові помилки та їх причини
 
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `send_mail()` до позначки `is_sent=True`, без блокувань | два прогони надсилають два листи | захопити рядки `select_for_update(skip_locked=True)` і позначити в `atomic()`, листи — після коміту |
+| `Reminder.objects.create()` для наступного повтору | дублі повторів при повторному прогоні | `get_or_create(note, remind_at, repeat_pattern)` |
+| `remind_at + delta` без перевірки | після простою — серія «минулих» нагадувань | `while next_at <= now: next_at += delta` |
+| `fail_silently=True` і `is_sent=True` за будь-якого результату | лист тихо втрачено | `fail_silently=False`, у `except` повернути `is_sent=False` і `logger.exception` |
+| `send_mail()` усередині `transaction.atomic()` | блокування тримаються, поки відповідає SMTP | побічні ефекти — після коміту |
+
 ### `ModuleNotFoundError: No module named 'celery'`
 
 ```
@@ -486,6 +594,8 @@ send_reminder_notifications()
 - [Celery: @shared_task](https://docs.celeryq.dev/en/stable/reference/celery.app.shared_tasks.html)
 - [Celery: Calling Tasks (.delay vs .apply_async)](https://docs.celeryq.dev/en/stable/userguide/calling.html)
 - [Celery: Beat Schedule](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html#entries)
+- [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) — ідемпотентність, повторна доставка
+- [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update)
 - [Django: send_mail](https://docs.djangoproject.com/en/5.2/topics/email/#send-mail)
 - [Django: EMAIL_BACKEND](https://docs.djangoproject.com/en/5.2/topics/email/#email-backends)
 - [python-dateutil: relativedelta](https://dateutil.readthedocs.io/en/stable/relativedelta.html)

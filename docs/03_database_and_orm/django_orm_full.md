@@ -178,6 +178,100 @@ field__year = 2024          # EXTRACT(YEAR FROM field) = 2024
 field__date = date(2024,1,1)# DATE(field) = '2024-01-01'
 ```
 
+### Q + ManyToMany: чому з'являються дублікати { #q-m2m-duplicates }
+
+Останній рядок прикладу вище — `filter(tags__name='python').distinct()` — не випадковий. Фільтр через **ManyToMany** (або зворотний ForeignKey) додає в SQL `JOIN`,
+а JOIN «розмножує» рядок основної таблиці: по одному на кожен збіг у пов'язаній таблиці.
+
+**Дані.** `alice` (id=1) створила список справ id=10 і поділилась ним з `bob` (id=2) і `carol` (id=3). Запит `Q(user=user) | Q(shared_with=user)` Django перетворює на:
+
+```sql
+SELECT "notes_app_todolist".* FROM "notes_app_todolist"
+LEFT OUTER JOIN "notes_app_todolist_shared_with"
+     ON ("notes_app_todolist"."id" = "notes_app_todolist_shared_with"."todolist_id")
+WHERE (("notes_app_todolist"."user_id" = 1
+        OR "notes_app_todolist_shared_with"."user_id" = 1)
+       AND "notes_app_todolist"."id" = 10)
+```
+
+Покроково для `alice`:
+
+```mermaid
+flowchart TD
+    subgraph P1["FROM todolist LEFT JOIN shared_with"]
+        direction LR
+        J1["рядок A: list 10, user_id=1<br>shared.user_id=2 (bob)"]:::step
+        J2["рядок B: list 10, user_id=1<br>shared.user_id=3 (carol)"]:::step
+    end
+    subgraph P2["WHERE user_id=1 OR shared.user_id=1"]
+        direction LR
+        W1{"рядок A: user_id=1<br>так"}:::warning
+        W2{"рядок B: user_id=1<br>так"}:::warning
+    end
+    subgraph P3["Результат без DISTINCT"]
+        direction LR
+        R1["2 рядки — той самий<br>список id=10"]:::error
+        R2[".get() → MultipleObjectsReturned<br>→ 500"]:::error
+        R1 --> R2
+    end
+    subgraph P4["З .distinct()"]
+        direction LR
+        D1["SELECT DISTINCT<br>A і B однакові → 1 рядок"]:::step
+        D2[".get() → TodoList id=10<br>200"]:::success
+        D1 --> D2
+    end
+    P1 --> P2 --> P3 --> P4
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+```
+
+Дублікати отримує саме **власниця**: для `bob` умова `shared.user_id=2` пропускає лише рядок A, а для `alice` умова `user_id=1` істинна для **кожного** рядка JOIN.
+Поки список поділено з однією людиною (або ні з ким), дублікатів немає — тому це легко пропустити в ручному тестуванні.
+Наслідки: `.get()` і `get_object_or_404()` → `MultipleObjectsReturned` (500, не 404), у переліку список показано двічі, `.count()` і `annotate(Count(...))` завищені.
+
+Правильний запит — з `.distinct()` (`notes_app/selectors.py`):
+
+```python
+def get_todo_list_detail(user, pk):
+    try:
+        return TodoList.objects.prefetch_related(
+            'items', 'shared_with'
+        ).filter(Q(user=user) | Q(shared_with=user), pk=pk).distinct().get()
+    except TodoList.DoesNotExist:
+        return None
+```
+
+Умови стоять у `.filter(...)`: `.distinct()` додає `SELECT DISTINCT`, а `.get()` без аргументів бере єдиний рядок. Для `get_object_or_404` `.distinct()` додають до queryset у першому аргументі.
+
+Альтернатива без JOIN — `Exists()`:
+
+```python
+from django.db.models import Exists, OuterRef, Q
+
+shared = TodoList.shared_with.through.objects.filter(todolist_id=OuterRef('pk'), user=user)
+TodoList.objects.filter(Q(user=user) | Exists(shared), pk=pk).get()
+```
+
+| Підхід | Коли брати |
+|---|---|
+| `.distinct()` | просте правило «власник або shared_with», невеликі таблиці |
+| `Exists(...)` | складні запити з `annotate`, великі таблиці, потрібен контроль над SQL |
+| `Q(group__in=...)` по ForeignKey | дублікатів не буде: FK дає один рядок на об'єкт |
+
+Перевіряє `SharedWithManyUsersTest` (`notes_app/tests/test_views.py`).
+
+**Документація:**
+
+- [Spanning multi-valued relationships](https://docs.djangoproject.com/en/5.2/topics/db/queries/#spanning-multi-valued-relationships) — чому фільтр через M2M поводиться саме так
+- [Complex lookups with `Q` objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects)
+- [`distinct()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct)
+- [`get()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get)
+- [`MultipleObjectsReturned`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#multipleobjectsreturned)
+
 ---
 
 ## 3. N+1 Problem та select_related / prefetch_related
@@ -560,6 +654,7 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 6. Яка різниця між `annotate()` і `aggregate()`?
 7. Коли використовувати `bulk_create()` і яка перевага?
 8. Чому ціна товару в замовленні має зберігатись окремо від `Product.price`?
+9. Чому `TodoList.objects.get(Q(user=u) | Q(shared_with=u), pk=pk)` падає з `MultipleObjectsReturned` лише у власника і лише коли список поділено з двома й більше людьми?
 
 ---
 
@@ -580,3 +675,12 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 - [Django: Aggregation](https://docs.djangoproject.com/en/5.2/topics/db/aggregation/) — annotate, aggregate
 - [Django: Transactions](https://docs.djangoproject.com/en/5.2/topics/db/transactions/) — atomic, on_commit
 - [PostgreSQL: MVCC](https://www.postgresql.org/docs/current/mvcc.html) — як PostgreSQL ізолює транзакції
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| <code>.get(Q(user=u) &#124; Q(shared_with=u), pk=pk)</code> через M2M | `MultipleObjectsReturned` (500) у власника, коли список поділено з 2+ людьми | `.filter(...).distinct().get()` або `Exists()` |
+| `get_object_or_404(queryset_з_M2M_Q, pk=pk)` без `.distinct()` | той самий 500, а не 404 | `.distinct()` на queryset |

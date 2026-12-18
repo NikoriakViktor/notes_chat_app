@@ -5,7 +5,7 @@ View не робить ORM-запитів сам: читання — selectors, 
 """
 from rest_framework import permissions, serializers, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 
 from . import selectors, services
@@ -53,5 +53,10 @@ class NoteViewSet(viewsets.ViewSet):
 
     @action(detail=True, methods=["post"])
     def pin(self, request, pk=None):
-        note = services.toggle_pin_note(self._get_note(request, pk))
+        note = self._get_note(request, pk)
+        # Читати групову нотатку може кожен учасник групи, а змінювати — лише власник
+        # (так само, як у views.note_edit). Без цієї перевірки API обходило б правило HTML-частини.
+        if note.user_id != request.user.id:
+            raise PermissionDenied("Змінювати нотатку може лише її власник.")
+        note = services.toggle_pin_note(note)
         return Response(NoteOutputSerializer(note).data)

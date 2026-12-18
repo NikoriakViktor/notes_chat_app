@@ -13,6 +13,12 @@ Ran 9 tests in 9.167s
 OK
 ```
 
+Зараз у `test_consumers` 12 тестів: до наведених 9 додано `GroupChatAccessRevokedTest` (2) і `WebSocketOriginTest` (1). Запуск у Docker разом із `test_tasks` (`docker-compose.yml` задає `REDIS_URL`, тобто працює `RedisChannelLayer`):
+
+```bash
+docker compose run --rm web python manage.py test notes_app.tests.test_consumers notes_app.tests.test_tasks -v 2
+```
+
 Ті самі тести з `REDIS_URL=redis://localhost:6379/0` (тоді `settings.py` вмикає `RedisChannelLayer`), разом з тестами Celery-задач:
 
 ```text
@@ -42,6 +48,9 @@ WS  /ws/groups/1/chat/  demo_bob (учасник)  HTTP/1.1 101 Switching Protoc
 WS  /ws/groups/2/chat/  demo_bob (не учасник) HTTP/1.1 403
 ```
 
+!!! note "`curl` і заголовок `Origin`"
+    `AllowedHostsOriginValidator` у `notes_project/asgi.py` відхиляє handshake без `Origin` або з `Origin`, якого немає в `ALLOWED_HOSTS` (`403` навіть для учасника групи). Тому в `curl` додавай `-H "Origin: http://localhost:8001"`; з `-H "Origin: https://evil.example"` очікуй `403`. Браузер додає `Origin` сам.
+
 Лог uvicorn для цих трьох handshake'ів: `"WebSocket /ws/groups/1/chat/" 403`, `[accepted]`, `403`. Перевірено на PostgreSQL 16 + Redis 7 (`redis:7-alpine`) з демо-даними `seed_demo_data --force`; `sessionid` для `demo_bob` створено через `SessionStore`, як у тестах. `403` — це відмова consumer'а (`close()` до `accept()`), браузер побачить закрите з'єднання з кодом `1006`.
 
 **7A — async views (`hello_app`).** Це окремий навчальний проєкт кроку: `async_views.py`, `async_selectors.py`, `async_services.py` і маршрути `/async/notes/` у цьому репозиторії не живуть, тож тут їх не перевірено. Перевір на своєму проєкті: `python manage.py check`, твої тести з `AsyncClient`, і що `runserver` (:8000) та `uvicorn` (:8001) віддають ту саму нотатку.
@@ -63,15 +72,19 @@ WS  /ws/groups/2/chat/  demo_bob (не учасник) HTTP/1.1 403
 - [ ] `daphne` — перший у `INSTALLED_APPS` (`['daphne', 'django.contrib.admin', ...]`), `channels` — теж у списку; `ASGI_APPLICATION = 'notes_project.asgi.application'`.
 - [ ] Без `REDIS_URL` → `channels.layers.InMemoryChannelLayer`; з `REDIS_URL` → `RedisChannelLayer` з `"socket_timeout": None` і `"health_check_interval": 30`.
 - [ ] `notes_project/asgi.py`: `django_asgi_app = get_asgi_application()` стоїть ПЕРЕД `from notes_project.routing import websocket_urlpatterns`.
+- [ ] `notes_project/asgi.py`: `"websocket": AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))`; `ALLOWED_HOSTS` не містить `'*'` (береться з `DJANGO_ALLOWED_HOSTS`).
 - [ ] `notes_project/routing.py`: `re_path(r'^ws/groups/(?P<group_pk>\d+)/chat/$', consumers.GroupChatConsumer.as_asgi())`.
 - [ ] `GroupChatConsumer(AsyncWebsocketConsumer)`: `check_membership`, `load_history`, `save_message` — `@database_sync_to_async`; `load_history` повертає `list(qs.values(...))`.
 - [ ] `disconnect()` викликає `group_discard()` під перевіркою `hasattr(self, 'room_group_name')`.
+- [ ] `receive()` ще раз викликає `check_membership()` перед `save_message()`; без членства — `close(code=4003)`, повідомлення не зберігається.
+- [ ] `member_removed()` закриває з'єднання (`4003`) лише для `event['user_id'] == self.user.pk`; `group_deleted()` — для всіх (`4004`). Події надсилають `services.remove_user_from_group()` і `services.delete_group()` через `transaction.on_commit()` + `async_to_sync(channel_layer.group_send)`.
 - [ ] Handshake: анонім → `403`, учасник групи → `101`, не учасник → `403`.
 - [ ] `notes_app/static/notes_app/js/group_chat.js` пропускає `author` і `content` через `escapeHtml()`.
 - [ ] `nginx/nginx.conf`: `proxy_http_version 1.1` + `Upgrade $http_upgrade` + `Connection $connection_upgrade`.
-- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 9 tests`, `OK` (і з `REDIS_URL`, і без).
+- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 12 tests`, `OK` (з `GroupChatAccessRevokedTest` і `WebSocketOriginTest`; і з `REDIS_URL`, і без).
 - [ ] Можеш пояснити, чому `load_history` повертає `list(...)`, а не QuerySet.
 - [ ] Можеш пояснити, чому учасник іншої групи не отримує повідомлень, хоча обидва підключені до того самого channel layer.
+- [ ] Можеш пояснити, чому перевірки в `connect()` недостатньо для з'єднання, що живе годинами, і як чужа сторінка могла б відкрити чат без перевірки `Origin`.
 
 ## Типові помилки { #mistakes }
 
@@ -85,7 +98,11 @@ WS  /ws/groups/2/chat/  demo_bob (не учасник) HTTP/1.1 403
 | Uvicorn: `No supported WebSocket library detected`, WS → `404` | не встановлено `wsproto` (або `websockets`) | `pip install -r requirements.txt` |
 | WS handshake `403` для залогіненого учасника | cookie `sessionid` не дійшов (інший домен/порт) або consumer не знайшов групу | відкривай чат з того самого origin, що й сайт; перевір `group_pk` |
 | `runserver` не обслуговує WebSocket | `daphne` не перший у `INSTALLED_APPS` | перемісти `daphne` на початок списку |
-| Consumer «не знаходиться», WS → `404` | `websocket_urlpatterns` не підключені в `asgi.py` | `AuthMiddlewareStack(URLRouter(websocket_urlpatterns))` |
+| Consumer «не знаходиться», WS → `404` | `websocket_urlpatterns` не підключені в `asgi.py` | `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))` |
+| Після деплою WS → `403` для всіх, HTTP працює | `AllowedHostsOriginValidator`: домену сайту немає в `ALLOWED_HOSTS` | додай домен у `DJANGO_ALLOWED_HOSTS` |
+| `curl`/скрипт отримує `403`, браузер — `101` | у handshake немає заголовка `Origin` | додай `-H "Origin: http://localhost:8001"` |
+| Виключений учасник далі бачить і пише повідомлення у відкритій вкладці | доступ перевірявся лише в `connect()` | перевірка в `receive()` + події `member.removed` / `group.deleted` (див. [7B. Consumer](7b_consumer.md)) |
+| `test_remove_service_closes_member_socket` чекає закриття і падає по timeout | тест на `TestCase`: транзакція не комітиться, `transaction.on_commit()` не спрацьовує | consumer-тести — на `TransactionTestCase` |
 
 ??? note "Приклади виправлень у коді"
 
@@ -383,21 +400,24 @@ async def test_message_broadcast_to_other_member(self):
 2. **Broadcast:** два браузери під `demo_alice` і `demo_bob` (пароль `demo1234`) у групі `demo_команда_розробки` — повідомлення з'являється в іншому вікні без перезавантаження.
 3. **Авторизація:** підключись до групи, членом якої не є (`demo_bob` → `demo_сімейний_чат`). Що показує DevTools і який `event.code` отримує `onclose`? (Handshake відхилено до `accept()` → `1006`.)
 4. **Розуміння коду:** що станеться, якщо в `load_history()` прибрати `list()`?
+5. **Відкликаний доступ:** відкрий чат `demo_команда_розробки` під `demo_bob`, а в іншому браузері власником групи виключи `demo_bob` зі сторінки групи. Який `event.code` отримує `onclose` у вкладці Боба? (`4003`.) Що робить далі `group_chat.js`?
+6. **Чужий Origin:** повтори `curl`-перевірку handshake з розділу «Перевір» для учасника групи двічі: з `-H "Origin: http://localhost:8001"` і з `-H "Origin: https://evil.example"`. Який статус у кожному випадку і що пише лог uvicorn?
 
-**Критерії перевірки:** у DevTools видно `101 Switching Protocols` для своєї групи і відмову для чужої; повідомлення зберігаються (`ChatMessage` у адмінці); 9 consumer-тестів проходять і з `REDIS_URL`, і без.
+**Критерії перевірки:** у DevTools видно `101 Switching Protocols` для своєї групи і відмову для чужої; повідомлення зберігаються (`ChatMessage` у адмінці); виключений учасник отримує закриття з кодом `4003`; 12 consumer-тестів проходять і з `REDIS_URL`, і без.
 
 ## Підсумок { #summary }
 
 | Поняття | Що запам'ятати |
 |---|---|
 | ASGI | один процес обслуговує HTTP і WebSocket; `uvicorn notes_project.asgi:application` |
-| `ProtocolTypeRouter` | `"http"` → Django, `"websocket"` → `AuthMiddlewareStack(URLRouter(...))` |
+| `ProtocolTypeRouter` | `"http"` → Django, `"websocket"` → `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(...)))` |
 | Порядок імпортів | `get_asgi_application()` до імпорту моделей / routing |
 | `AuthMiddlewareStack` | читає `sessionid` з handshake → `scope["user"]` |
 | `GroupChatConsumer` | `connect` (перевірка членства → `accept`/`close`), `receive`, `chat_message`, `disconnect` |
 | Channel layer | InMemory без `REDIS_URL` (один процес), Redis з ним (кілька процесів) |
 | `database_sync_to_async` | кожен ORM-виклик з async-коду; повертати вже обчислені дані |
-| Безпека | `403` на handshake для аноніма й не учасника; `escapeHtml()` у JS |
+| Безпека | `403` на handshake для аноніма, не учасника й чужого `Origin`; членство ще раз у `receive()`; `member.removed` / `group.deleted` закривають сокет (`4003` / `4004`); `escapeHtml()` у JS |
+| Події з сервісів | `transaction.on_commit()` + `async_to_sync(channel_layer.group_send)`; помилка лише логується |
 | nginx | `proxy_http_version 1.1` + `Upgrade` + `Connection` |
 | Тести | `TransactionTestCase` + `WebsocketCommunicator`, `scope` вручну |
 
@@ -408,6 +428,8 @@ async def test_message_broadcast_to_other_member(self):
 3. Навіщо Redis channel layer, якщо з InMemory тести теж зелені?
 4. Чому `load_history` повертає `list(qs.values(...))`?
 5. Що дає `daphne` першим у `INSTALLED_APPS`?
+6. Як сторінка на чужому сайті могла б читати чат від імені користувача без `AllowedHostsOriginValidator`? Чому `SameSite=Lax` цього не зупиняє?
+7. Навіщо і перевірка в `receive()`, і подія `member.removed` — хіба не достатньо однієї?
 
 ??? success "Відповіді"
 
@@ -416,6 +438,8 @@ async def test_message_broadcast_to_other_member(self):
     3. InMemory живе в пам'яті одного процесу. У Docker / production працює кілька процесів (воркери uvicorn, кілька контейнерів) — повідомлення з одного має дійти до клієнтів іншого. Це вміє лише спільний брокер.
     4. QuerySet лінивий: без `list()` SQL виконався б пізніше, вже в async-коді поза потоком `database_sync_to_async` → `SynchronousOnlyOperation`. `values()` до того ж дає прості словники замість моделей.
     5. Daphne підміняє команду `runserver` на ASGI-версію, яка обслуговує й WebSocket. Підміна працює, лише якщо `daphne` стоїть перед `django.contrib.staticfiles`, що теж перевизначає `runserver`.
+    6. Браузер сам додає cookie `sessionid` до WebSocket-handshake, а Same-Origin Policy і CORS на WebSocket не діють. `AuthMiddlewareStack` бачить справжню сесію, consumer — справжнього учасника. `SameSite=Lax` порівнює сайт (зареєстрований домен), тож handshake зі сторінки на іншому піддомені того самого домену несе cookie. Захищає лише перевірка `Origin` на сервері.
+    7. Подія закриває сокет одразу — інакше виключений користувач, який мовчить, і далі читав би чат. Але подія може загубитися (Redis недоступний, помилка лише логується), тож перевірка в `receive()` — гарантія, що записати повідомлення без членства неможливо.
 
 ## Що далі { #next }
 

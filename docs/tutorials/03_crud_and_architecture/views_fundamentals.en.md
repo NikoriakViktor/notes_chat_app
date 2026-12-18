@@ -588,6 +588,7 @@ Tags are a good example of a minimal view: no complex filters, no M:N relationsh
 
 ```python
 # notes_app/views.py
+from django.utils.http import url_has_allowed_host_and_scheme
 
 @login_required
 def tag_list(request):
@@ -607,9 +608,15 @@ def tag_create(request):
             )
             messages.success(request, f'Тег "{tag.name}" створено.')
 
-            # Support for ?next= — if we came from a note page, go back there
+            # Support for ?next= — if we came from a note page, go back there.
+            # next comes from the user → allow only URLs of our own site
+            # (see "?next= and open redirect" below).
             next_url = request.GET.get('next') or request.POST.get('next')
-            return redirect(next_url or 'notes_app:note_list')
+            if not next_url or not url_has_allowed_host_and_scheme(
+                next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+            ):
+                next_url = 'notes_app:note_list'
+            return redirect(next_url)
     else:
         # Support for ?name=python — pre-fills the field
         initial = {}
@@ -652,6 +659,48 @@ def tag_delete(request, pk):
 </a>
 ```
 
+### `?next=` and open redirect: check where you redirect to { #open-redirect }
+
+`next` comes from the user — from the URL or a hidden form field — so **anyone** can set it. `redirect()` will go to any address, so `next` is checked before it:
+
+```python
+# notes_app/views.py
+from django.utils.http import url_has_allowed_host_and_scheme
+
+
+@login_required
+def tag_create(request):
+    next_url = request.GET.get('next') or request.POST.get('next')
+    # Open redirect: дозволяємо лише відносні URL нашого сайту.
+    if not next_url or not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        next_url = 'notes_app:note_create'
+    ...
+            return redirect(next_url)
+```
+
+What `url_has_allowed_host_and_scheme(url, allowed_hosts, require_https)` checks:
+
+| `next` | Result | Why |
+|---|---|---|
+| `/notes/` | ✅ `True` | a relative path on our site |
+| `https://evil.example/phish` | ❌ `False` | the host is not in `allowed_hosts` |
+| `//evil.example/phish` | ❌ `False` | a "protocol-relative" URL: the browser fills in the current scheme and goes to `evil.example` |
+| `javascript:alert(1)` | ❌ `False` | only the `http` / `https` schemes are allowed |
+| `http://<our host>/notes/` on an HTTPS request | ❌ `False` | `require_https=request.is_secure()` does not allow "downgrading" HTTPS to HTTP |
+
+`allowed_hosts={request.get_host()}` is the host of the current request, already validated against `ALLOWED_HOSTS` (see [Security Settings](../05_auth_and_security/security_settings.md#allowed-hosts)).
+The function lives in `django/utils/http.py` and has no page of its own in the documentation — it is the same check `LoginView` uses for its `next`.
+
+Checked by `TagCreateRedirectTest` (`notes_app/tests/test_views.py`). By hand: `http://localhost:8001/tags/new/?next=https://example.com/` → save the tag → you must land on `/notes/new/`, not on `example.com`.
+
+**Documentation:**
+
+- [`LoginView` (handling `next`, `success_url_allowed_hosts`)](https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView)
+- [Security in Django](https://docs.djangoproject.com/en/5.2/topics/security/)
+- [OWASP: Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
+
 ---
 
 ## In the book
@@ -670,3 +719,13 @@ def tag_delete(request, pk):
 - [Django: Messages framework](https://docs.djangoproject.com/en/5.2/ref/contrib/messages/) — success, error, warning, info
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), re_path(), reverse()
 - [MDN: HTTP redirects](https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections) — the difference between 301 and 302
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `redirect(request.GET.get('next'))` without a check | open redirect: a link on our domain leads to a phishing page | `url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, ...)` |
+| Checking only `next_url.startswith('/')` | `//evil.example` passes the check | `url_has_allowed_host_and_scheme()` |
+

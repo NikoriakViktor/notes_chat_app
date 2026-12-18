@@ -278,3 +278,45 @@ class ChatMessage(models.Model):
         indexes = [
             models.Index(fields=['group', 'timestamp'], name='chat_group_ts_idx'),
         ]
+
+
+class GroupOwnership(models.Model):
+    """
+    Власник групи — хто може виключати учасників і видаляти групу.
+
+    Вбудована django.contrib.auth.models.Group має лише name і permissions,
+    тому власника зберігаємо в окремій моделі 1:1 (не змінюючи Group).
+
+    Без власника будь-який учасник міг би видалити групу, а разом з нею
+    (CASCADE) — всю історію чату.
+
+    Зв'язки:
+      - group: OneToOne → група видалена → запис про власника теж видаляється
+      - owner: SET_NULL → user видалений → група лишається без власника
+        (керувати нею може лише суперкористувач, напр. через admin)
+
+    Групи, створені до появи цієї моделі, не мають запису GroupOwnership.
+    """
+    group = models.OneToOneField(
+        Group,
+        on_delete=models.CASCADE,
+        related_name='ownership',
+        verbose_name='Група',
+    )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='owned_groups',
+        verbose_name='Власник',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        owner = self.owner.username if self.owner else '—'
+        return f"{self.group.name} (власник: {owner})"
+
+    class Meta:
+        verbose_name = 'Власник групи'
+        verbose_name_plural = 'Власники груп'

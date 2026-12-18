@@ -346,6 +346,66 @@ def send_welcome_email_task(user_id: int) -> None:
     User.objects.filter(id=user_id).update(welcome_email_sent=True)
 ```
 
+### Why "check, then act" is not enough yet
+
+The example above protects against a **sequential** repeat (a retry after an error). But two copies of the task can run **at the same time**: both read `welcome_email_sent=False` and both send the email. There is no lock between the check and the action: the "check-then-act" race. The right way is **claim-then-act**: first atomically "claim" the row with a conditional `UPDATE`, then act:
+
+```python
+claimed = User.objects.filter(id=user_id, welcome_email_sent=False).update(welcome_email_sent=True)
+if not claimed:          # 0 rows: another copy has already claimed it
+    return
+send_mail(...)
+```
+
+`UPDATE ... WHERE welcome_email_sent = FALSE` is executed atomically by the database: only one copy gets `1`, the other gets `0`.
+
+### Where repeats come from
+
+| Source | When |
+|---|---|
+| **At-least-once delivery** | with `CELERY_TASK_ACKS_LATE = True` (see [`settings.py`](#settingspy) below) a task is acknowledged after it runs: if the worker crashed in the middle, the broker hands it to another worker, and part of the work runs a second time |
+| **Retry** | `autoretry_for` / `self.retry()` restart the task after an exception, possibly after some of the side effects already happened |
+| **Overlapping periodic runs** | Celery Beat queues the task on schedule without waiting for the previous run to finish. A run longer than the interval → two copies at the same time |
+| **Manual run** | `task.delay()` from the shell or the admin during a scheduled run |
+
+### A real example: `send_reminder_notifications` in Notes Chat App
+
+Every minute (Celery Beat) `notes_app/tasks.py` processes a **batch** of overdue `Reminder` rows, so two copies can read the same selection. The task follows the **"claim → mark → commit → act"** scheme:
+
+| Principle | How it is implemented | Why |
+|---|---|---|
+| Claim | `select_for_update(skip_locked=True, of=('self',))` inside `transaction.atomic()` | a parallel copy skips the busy rows instead of waiting or taking them a second time |
+| Mark before act | `update(is_sent=True)` before sending, in the same transaction | after the commit the row no longer matches the filter of any copy |
+| Idempotent creation | `_schedule_next()` → `get_or_create(note, remind_at, repeat_pattern)` | a repeated call finds the next repeat instead of duplicating it |
+| Side effects after commit | `send_mail()` outside `atomic()` | SMTP does not hold locks; an email cannot be "rolled back" with the transaction |
+| Compensation | `except` → `update(is_sent=False)` + `logger.exception` | the error is visible, the next run retries the email |
+| No catch-up burst | `while next_at <= now: next_at += delta` | after downtime, one repeat in the future instead of a series of past ones |
+
+Trade-off: if the worker crashes **between** the commit and `send_mail()`, the email is not sent: "at most one email" instead of "at least one". For reminders a duplicate is worse than a rare loss; payments need an idempotency key on the receiving side. The full code and a step-by-step diagram are in the [tutorial, step 8](../tutorials/08_background_tasks/implementation.md#why-the-task-must-be-idempotent), the mechanics of `select_for_update` are in [Transactions and concurrency](../03_database_and_orm/transactions_concurrency_full.md); the tests are `SendReminderIdempotencyTest`.
+
+### How to choose an idempotency mechanism
+
+```mermaid
+flowchart TD
+    Q1{"Does the task create<br>a new record?"} -->|yes| A1["unique constraint<br>or get_or_create"]
+    Q1 -->|no| Q2{"Does it process one<br>known row?"}
+    Q2 -->|yes| A2["conditional UPDATE<br>filter(..., flag=False).update()"]
+    Q2 -->|no| Q3{"Does it take a batch<br>of rows on schedule?"}
+    Q3 -->|yes| A3["select_for_update<br>(skip_locked=True)"]
+    Q3 -->|no| A4["idempotency key<br>in the external service"]
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class Q1,Q2,Q3 decision
+    class A1,A2,A3 success
+    class A4 warning
+```
+
+**Documentation:** [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) · [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update) · [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit) · [Django: `get_or_create()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get-or-create)
+
 ---
 
 ## Common patterns
@@ -556,6 +616,10 @@ process_task.delay(event_id=42)
 return Response({'status': 'queued'}, status=202)
 ```
 
+### Check-then-act without a lock
+
+- Check a flag, then act (`if not user.welcome_email_sent: send_mail(...)`) → two parallel copies both send the email. The right way: a conditional `filter(..., flag=False).update(flag=True)` or `select_for_update(skip_locked=True)`, with side effects after the commit.
+
 ---
 
 ## Table: what a task should and should not do
@@ -569,7 +633,8 @@ return Response({'status': 'queued'}, status=202)
 | Be idempotent | ✅ |
 | Contain business logic | ❌ |
 | Receive ORM objects as arguments | ❌ |
-| Open `@transaction.atomic` | ❌ (that is the service's role) |
+| Open `@transaction.atomic` for business operations | ❌ (that is the service's role) |
+| A short `atomic()` block only to claim rows (`select_for_update(skip_locked=True)`) | ✅ an exception for idempotency — see `send_reminder_notifications` above; emails and other side effects stay outside it |
 | Return a `Response` | ❌ |
 | Know about HTTP | ❌ |
 

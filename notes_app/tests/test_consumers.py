@@ -28,6 +28,8 @@ test_consumers.py — unit тести WebSocket Consumer (GroupChatConsumer)
   Ціна: повне очищення БД між тестами (повільніше), але коректно.
 """
 
+from urllib.parse import urlparse
+
 from django.contrib.auth.models import User, Group as DjangoGroup
 from django.test import TransactionTestCase
 
@@ -288,3 +290,64 @@ class GroupChatMultipleGroupsTest(TransactionTestCase):
 
         await comm_alice.disconnect()
         await comm_carol.disconnect()
+
+
+class GroupChatAccessRevokedTest(TransactionTestCase):
+    """
+    Доступ перевіряється не лише в connect(): виключений учасник або учасник
+    видаленої групи втрачає відкрите з'єднання.
+    """
+
+    def setUp(self):
+        from notes_app import services
+        self.owner = User.objects.create_user(username='owner', password='pass')
+        self.member = User.objects.create_user(username='member', password='pass')
+        self.group = services.create_group(name='Revoked', creator=self.owner)
+        self.group.user_set.add(self.member)
+
+    async def test_removed_member_cannot_send(self):
+        from channels.db import database_sync_to_async
+        communicator = _make_communicator(self.group.pk, self.member)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+
+        # Прибираємо з групи напряму (без сервісу), щоб перевірити саме повторну перевірку в receive().
+        await database_sync_to_async(self.group.user_set.remove)(self.member)
+        await communicator.send_json_to({'content': 'після виключення'})
+
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output.get('code'), 4003)
+        count = await database_sync_to_async(ChatMessage.objects.filter(group=self.group).count)()
+        self.assertEqual(count, 0)
+
+    async def test_remove_service_closes_member_socket(self):
+        from channels.db import database_sync_to_async
+        from notes_app import services
+        communicator = _make_communicator(self.group.pk, self.member)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+
+        await database_sync_to_async(services.remove_user_from_group)(self.group, self.member)
+
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output.get('code'), 4003)
+
+
+class WebSocketOriginTest(TransactionTestCase):
+    """
+    notes_project.asgi обгортає WebSocket-маршрути в AllowedHostsOriginValidator.
+
+    Перевіряємо саме нашу конфігурацію: зовнішній шар "websocket" — це OriginValidator,
+    і він пропускає лише Origin з ALLOWED_HOSTS.
+    """
+
+    def test_websocket_stack_is_wrapped_in_origin_validator(self):
+        from channels.security.websocket import OriginValidator
+        from notes_project.asgi import application
+        validator = application.application_mapping['websocket']
+        self.assertIsInstance(validator, OriginValidator)
+        self.assertTrue(validator.valid_origin(urlparse('http://localhost:8001')))
+        self.assertFalse(validator.valid_origin(urlparse('https://evil.example')))
+        self.assertFalse(validator.valid_origin(None))

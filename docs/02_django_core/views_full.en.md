@@ -6,6 +6,15 @@
 > A view is the point where an HTTP request meets your business logic.
 > Django receives a request and returns a response. Everything else is implementation detail.
 
+## Where the pain comes from
+
+You open `views.py` six months later and find a 200-line function.
+It does search, tag filtering, permission checks, statistics,
+two `try/except` blocks and rendering. You change one condition — a page breaks at the other end of the project.
+
+Nobody wrote it like that on purpose. Every line was once "quick, just here".
+This chapter is about keeping a view short even as the project grows.
+
 ---
 
 ## Navigation
@@ -65,6 +74,64 @@ graph LR
 
     class A,B,C step;
     class D,E success;
+```
+
+### A view is a waiter, not a cook
+
+The contract is simple — the discipline is harder. A waiter takes the order, checks
+that the guest sits at their own table, passes the order to the kitchen and brings the dish.
+A waiter does not cook.
+
+In Notes Chat App the "kitchen" is two modules: `selectors.py` (reading) and `services.py` (create, update, delete).
+The real note-creation view does exactly three things:
+
+```python
+# notes_app/views.py
+@login_required
+def note_create(request):
+    if request.method == 'POST':
+        form = NoteForm(request.POST, user=request.user)          # 1. accept and validate
+        if form.is_valid():
+            tags = form.cleaned_data.get('tags')
+            note = services.create_note(                           # 2. hand off to the kitchen
+                user=request.user,
+                title=form.cleaned_data['title'],
+                content=form.cleaned_data.get('content', ''),
+                priority=form.cleaned_data.get('priority', 1),
+                notebook=form.cleaned_data.get('notebook'),
+                group=form.cleaned_data.get('group'),
+                tag_ids=[t.id for t in tags] if tags else None,
+            )
+            messages.success(request, f'✅ Нотатку "{note.title}" створено!')
+            return redirect('notes_app:note_detail', pk=note.pk)  # 3. respond
+    else:
+        form = NoteForm(user=request.user)
+    return render(request, 'notes_app/note_form.html', {
+        'form': form, 'title': 'Нова нотатка', 'action': 'Створити',
+    })
+```
+
+No `Note.objects` in the view, no "if priority > 3 then…" rules. After a successful POST —
+`redirect`, not `render`: otherwise F5 submits the form again (the Post/Redirect/Get pattern, section 3.2).
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant V as note_create
+    participant F as NoteForm
+    participant S as services.create_note
+    participant DB as PostgreSQL
+
+    B->>V: POST /notes/new/
+    V->>F: is_valid()
+    F-->>V: yes
+    V->>S: create_note(user, title, ...)
+    S->>DB: INSERT in transaction.atomic()
+    DB-->>S: note
+    S-->>V: note
+    V-->>B: 302 → /notes/42/
+    B->>V: GET /notes/42/
+    Note over B,V: F5 repeats only the GET — no duplicate
 ```
 
 ---
@@ -355,12 +422,12 @@ def note_list(request):
 
 # FBV for Detail — almost the same:
 def note_detail(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, user=request.user)
     return render(request, 'note_detail.html', {'note': note})
 
 # FBV for Delete — the same structure again...
 def note_delete(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, user=request.user)
     if request.method == 'POST':
         note.delete()
         return redirect('note_list')
@@ -1058,6 +1125,35 @@ flowchart TD
 | API endpoint (JSON) | FBV or DRF APIView |
 | Learning / readability | FBV |
 
+### Why Notes Chat App uses FBVs
+
+The author's position, without "it depends".
+
+**All 38 HTML views in `notes_app/views.py` are functions. Not a single class.** This is a decision, not "we didn't get round to it".
+
+Generic CBVs are convenient when the view talks to the model itself: `get_queryset()` → `Model.objects…`,
+`form_valid()` → `form.save()`. In our project selectors and services sit between the view and the model.
+As soon as you plug them into a CBV, you override `get_queryset()` for the selector
+and `form_valid()` for the service in every class. The automation disappears, the cost stays:
+logic is smeared across methods, the `super()` chain and the MRO.
+
+An FBV with a service layer reads top to bottom in 30 seconds — the right choice for a teaching project.
+
+**Where a class is fine.** The REST API in `notes_app/api.py` is the class `NoteViewSet(viewsets.ViewSet)`:
+the DRF router builds the URLs for `list` / `retrieve` / `create` and the `pin` action itself. But even there the methods
+only call selectors and services — "the waiter does not cook" applies to functions and classes alike.
+
+**When the verdict changes.** No service layer, and the app is plain CRUD
+(lookup tables, an internal admin)? Then Generic CBVs win: less code, pagination out of the box,
+`LoginRequiredMixin` for permissions.
+
+| Project | Choice |
+|---|---|
+| Has selectors / services | FBV |
+| Standard CRUD without a service layer | Generic CBV |
+| Shared behaviour for many views (not CRUD) | CBV + Mixin |
+| REST API | DRF `ViewSet` / `APIView` |
+
 ---
 
 ## 10. Anti-patterns
@@ -1072,6 +1168,14 @@ flowchart TD
 | DELETE via GET | `GET /notes/delete/?pk=5` | Only POST for destructive operations |
 | `print()` in production | `print(request.POST)` | Django logging + Debug Toolbar |
 | `request.POST[key]` in the ORM | Directly in `Note.objects.create(title=request.POST['title'])` | Through a form → `cleaned_data` |
+| `render()` after a successful POST | F5 creates a duplicate | `redirect()` after POST (PRG) |
+| `get_object_or_404(Note, pk=pk)` without `user=` | anyone opens someone else's note by `pk` (IDOR) | filter by owner or a selector with the access rule |
+| `redirect(request.GET.get('next'))` | open redirect to the attacker's site | `url_has_allowed_host_and_scheme()` |
+| `try/except` with a traceback in the response | paths and code visible in production | catch nothing in the view; `DEBUG=False` + a `500.html` template + `LOGGING` |
+| Generic CBV on top of a service layer | overrides in every class, the automation doesn't work | FBV, or CBV only where there are no services |
+
+**Documentation:**
+[Writing views](https://docs.djangoproject.com/en/5.2/topics/http/views/) · [`redirect`](https://docs.djangoproject.com/en/5.2/topics/http/shortcuts/#redirect) · [`get_object_or_404`](https://docs.djangoproject.com/en/5.2/topics/http/shortcuts/#get-object-or-404) · [Class-based views](https://docs.djangoproject.com/en/5.2/topics/class-based-views/intro/) · [Generic editing views](https://docs.djangoproject.com/en/5.2/topics/class-based-views/generic-editing/) · [DRF ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/)
 
 ---
 

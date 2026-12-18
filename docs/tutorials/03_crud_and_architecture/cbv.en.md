@@ -802,18 +802,33 @@ class NoteDeleteView(..., DeleteView):
 ### Option 2: `get_success_url()` — a dynamic URL
 
 ```python
-# In TagCreateView: we support the ?next= parameter
-def get_success_url(self):
-    return self._get_next_url()
+# TagCreateView: we support ?next=, but only to our own site
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 
-def _get_next_url(self):
-    return (
-        self.request.GET.get('next')     # ?next= in GET
-        or self.request.POST.get('next') # next in the POST form
-        or 'hello_app:note_create'       # default if there is none
-    )
+
+class TagCreateView(LoginRequiredMixin, CreateView):
+    ...
+
+    def get_success_url(self):
+        return self._get_next_url()
+
+    def _get_next_url(self):
+        next_url = self.request.GET.get('next') or self.request.POST.get('next')
+        # Allow only URLs of our site: a foreign host, //evil.example, javascript: → default.
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={self.request.get_host()},
+            require_https=self.request.is_secure(),
+        ):
+            return next_url
+        return reverse('hello_app:note_create')   # a ready path, not a URL name
 ```
 
+- `next` is set by the user, so without a check it is an **open redirect** — see [Views: `?next=` and open redirect](views_fundamentals.md#open-redirect).
+- `CreateView.form_valid()` does `HttpResponseRedirect(self.get_success_url())`, which does **not** resolve a URL name (unlike the `redirect()` shortcut), so we return `reverse(...)`.
+
+The same logic is in the function-based `tag_create` of the Notes Chat App project; checked by `TagCreateRedirectTest`.
 ### Comparison
 
 | | `success_url` | `get_success_url()` |
@@ -1143,6 +1158,15 @@ class NoteDeleteView(LoginRequiredMixin, UserQuerySetMixin, DeleteView):
 - [Django: Generic editing views](https://docs.djangoproject.com/en/5.2/ref/class-based-views/generic-editing/) — CreateView, UpdateView, DeleteView
 - [Django: Mixins](https://docs.djangoproject.com/en/5.2/topics/class-based-views/mixins/) — LoginRequiredMixin, UserPassesTestMixin
 - [Django: Method Resolution Order](https://docs.djangoproject.com/en/5.2/topics/class-based-views/mixins/#mixin-classes-and-python-s-method-resolution-order) — MRO and the order of Mixins
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `get_success_url()` returns `next` without a check | open redirect to a foreign domain | `url_has_allowed_host_and_scheme()` |
+| `get_success_url()` returns a URL name (`'hello_app:note_create'`) | a redirect to a non-existent path | `reverse(...)` / `reverse_lazy(...)` |
 
 ---
 

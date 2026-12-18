@@ -1,8 +1,13 @@
+import logging
+
 from celery import shared_task
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
 from datetime import timedelta
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task(
@@ -41,43 +46,71 @@ def send_email_message(self, *, subject, message, recipient_list, from_email=Non
 
 
 @shared_task
-def send_reminder_notifications():
+def send_reminder_notifications(batch_size=100):
     """
-    Знаходить усі прострочені нагадування і:
-      1. Надсилає email (у dev — виводить у консоль).
-      2. Позначає is_sent=True.
-      3. Якщо repeat_pattern ≠ none — створює наступне нагадування.
+    Знаходить прострочені нагадування і надсилає email (у dev — у консоль).
 
-    Викликається Celery Beat кожну хвилину.
+    Викликається Celery Beat щохвилини, воркерів може бути кілька, а брокер
+    може доставити задачу повторно. Тому задача ІДЕМПОТЕНТНА:
+
+      1. "Захоплення" в одній транзакції:
+         select_for_update(skip_locked=True) блокує рядки; паралельний прогін
+         пропускає заблоковані рядки замість того, щоб чекати або взяти їх удруге.
+         Одразу ставимо is_sent=True і створюємо наступне повторюване нагадування.
+      2. Листи надсилаємо ПІСЛЯ коміту: SMTP не тримає блокування в БД.
+         Якщо лист не пішов — повертаємо is_sent=False, і наступний прогін
+         спробує ще раз (наступне нагадування створюється ідемпотентно).
+
+    Повертає кількість надісланих листів.
     """
     from .models import Reminder
 
     now = timezone.now()
-    pending = (
-        Reminder.objects
-        .select_related('note__user')
-        .filter(remind_at__lte=now, is_sent=False)
-    )
 
-    for reminder in pending:
+    # 1. Атомарно "захоплюємо" пачку нагадувань.
+    with transaction.atomic():
+        batch = list(
+            Reminder.objects
+            .select_for_update(skip_locked=True, of=('self',))
+            .select_related('note__user')
+            .filter(remind_at__lte=now, is_sent=False)
+            .order_by('remind_at')[:batch_size]
+        )
+        if not batch:
+            return 0
+        Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+        for reminder in batch:
+            _schedule_next(reminder, now)
+
+    # 2. Надсилаємо листи вже поза транзакцією.
+    sent = 0
+    for reminder in batch:
         user = reminder.note.user
-
-        if user.email:
+        if not user.email:
+            continue
+        try:
             send_mail(
                 subject=f'Нагадування: {reminder.note.title}',
                 message=reminder.message or f'Час нагадування для «{reminder.note.title}».',
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[user.email],
-                fail_silently=True,
+                fail_silently=False,
             )
+            sent += 1
+        except Exception:
+            logger.exception('Не вдалося надіслати нагадування %s', reminder.pk)
+            Reminder.objects.filter(pk=reminder.pk).update(is_sent=False)
+    return sent
 
-        reminder.is_sent = True
-        reminder.save(update_fields=['is_sent'])
 
-        _schedule_next(reminder)
+def _schedule_next(reminder, now=None):
+    """
+    Створює наступне повторюване нагадування.
 
-
-def _schedule_next(reminder):
+    - next_at не в минулому: якщо воркер довго не працював, пропущені
+      повтори не створюються "пачкою" — беремо найближчий майбутній.
+    - get_or_create робить крок ідемпотентним: повторний прогін не створить дубль.
+    """
     if reminder.repeat_pattern == 'none':
         return
 
@@ -90,11 +123,17 @@ def _schedule_next(reminder):
         'monthly': relativedelta(months=1),
     }
     delta = delta_map.get(reminder.repeat_pattern)
-    if delta:
-        Reminder.objects.create(
-            note=reminder.note,
-            remind_at=reminder.remind_at + delta,
-            message=reminder.message,
-            is_sent=False,
-            repeat_pattern=reminder.repeat_pattern,
-        )
+    if not delta:
+        return
+
+    now = now or timezone.now()
+    next_at = reminder.remind_at + delta
+    while next_at <= now:
+        next_at += delta
+
+    Reminder.objects.get_or_create(
+        note=reminder.note,
+        remind_at=next_at,
+        repeat_pattern=reminder.repeat_pattern,
+        defaults={'message': reminder.message, 'is_sent': False},
+    )

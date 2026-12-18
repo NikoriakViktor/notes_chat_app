@@ -242,13 +242,105 @@ note = get_object_or_404(
 
 | View | Захист | Як реалізовано |
 |------|--------|----------------|
-| `note_list` | `@login_required` | Selector `Q(user=user) \| Q(group__in=...)` |
+| `note_list` | `@login_required` | Selector <code>Q(user=user) &#124; Q(group__in=...)</code> |
 | `note_edit` | `@login_required` + owner | Q-filter для доступу, потім `note.user != request.user` для редагування |
 | `note_delete` | `@login_required` + owner | Те саме |
 | `notebook_edit` | `@login_required` + owner | `get_object_or_404(Notebook, pk=pk, user=request.user)` |
 | `notebook_delete` | `@login_required` + owner | Те саме |
 | `group_detail` | `@login_required` + membership | `get_group_with_members(pk, user)` → None якщо не член |
-| `group_delete` | `@login_required` + membership | `group.user_set.filter(pk=user.pk).exists()` |
+| `group_detail` → `remove` | `@login_required` + membership + owner | `selectors.can_manage_group(group, user)` → інакше `PermissionDenied` (403) |
+| `group_delete` | `@login_required` + owner | `selectors.can_manage_group(group, user)` → інакше `PermissionDenied` (403); див. [Group Sharing, крок 7](group_sharing.md) |
+| `shopping_list_detail`, `shop_item_add`, `shop_item_toggle` | `@login_required` + власник / `shared_with` / група | `selectors.shopping_list_access_q(user)` + `.distinct()` |
+| API `POST /api/notes/<pk>/pin/` | `IsAuthenticated` + owner | `note.user_id != request.user.id` → DRF `PermissionDenied` (403) |
+
+---
+
+## Читати ≠ змінювати: одне правило для HTML і API { #read-vs-modify }
+
+Групова нотатка має **дві** ролі доступу:
+
+| Хто | Читати (`note_detail`, `GET /api/notes/<pk>/`) | Змінювати (`note_edit`, `note_delete`, `POST /api/notes/<pk>/pin/`) |
+|---|---|---|
+| Власник (`note.user`) | ✅ | ✅ |
+| Учасник групи (`note.group in user.groups`) | ✅ | ❌ 403 |
+| Сторонній | ❌ 404 | ❌ 404 |
+
+Q-фільтр `Q(user=...) | Q(group__in=...)` відповідає лише на питання **«чи можна бачити»**. Право **змінювати** перевіряється окремо — у **кожному** місці, що змінює нотатку, зокрема в API:
+
+```python
+# notes_app/api.py
+from rest_framework.exceptions import NotFound, PermissionDenied
+
+@action(detail=True, methods=["post"])
+def pin(self, request, pk=None):
+    note = self._get_note(request, pk)      # читацький фільтр: власник або учасник групи
+    if note.user_id != request.user.id:     # змінювати — лише власник, як у views.note_edit
+        raise PermissionDenied("Змінювати нотатку може лише її власник.")
+    note = services.toggle_pin_note(note)
+    return Response(NoteOutputSerializer(note).data)
+```
+
+Учасник групи **бачить** нотатку, тому отримує 403 (DRF перетворює `PermissionDenied` на `403` з полем `detail`), а сторонній — 404 уже на `_get_note()`.
+Перевіряє `test_group_member_cannot_pin_others_note` (`notes_app/tests/test_api.py`).
+
+!!! tip "Як не забувати такі перевірки"
+    Перед кожним викликом, що **змінює** об'єкт (`services.update_*`, `toggle_*`, `delete_*`), має стояти перевірка власника.
+    У DRF її можна винести в `has_object_permission()` власного permission-класу — тоді вона однакова для всіх дій ViewSet.
+
+---
+
+## Одне правило доступу для переліку, detail і дій { #shopping-list-access }
+
+Список покупок може бути спільним **трьома** способами: власник, `shared_with` (конкретні люди) і `group` (уся група).
+Щоб список, який є в переліку, завжди відкривався і з ним можна було працювати, правило живе в **одній** функції:
+
+```python
+# notes_app/selectors.py
+def shopping_list_access_q(user):
+    """Власник, користувач у shared_with або учасник групи списку. Завжди разом з .distinct()."""
+    return Q(user=user) | Q(shared_with=user) | Q(group__in=user.groups.all())
+```
+
+```python
+# notes_app/views.py
+@login_required
+def shop_item_toggle(request, pk):
+    item = get_object_or_404(
+        ShopItem,
+        pk=pk,
+        shopping_list__in=ShoppingList.objects.filter(selectors.shopping_list_access_q(request.user)),
+    )
+    sl = item.shopping_list
+    if request.method == 'POST':
+        services.toggle_shop_item_purchased(item)
+    return redirect('notes_app:shopping_detail', pk=sl.pk)
+```
+
+- Перевірка доступу — частина **запиту** (`shopping_list__in=...` → підзапит у SQL), а не окремий `if` після нього.
+- `shop_item_add` викликає `get_shopping_list_detail()`, тож учасники групи можуть і додавати товари.
+- Редагувати й видаляти **сам список** (`shopping_list_edit`, `shopping_list_delete`) може лише власник (`sl.user != request.user`).
+- `.distinct()` обов'язковий: JOIN з M2M `shared_with` може дати кілька рядків одного списку ([розбір](../../03_database_and_orm/django_orm_full.md#q-m2m-duplicates)).
+
+Перевіряє `GroupShoppingListAccessTest` (`notes_app/tests/test_views.py`).
+
+**Документація:**
+
+- [DRF: Permissions (`has_object_permission`)](https://www.django-rest-framework.org/api-guide/permissions/)
+- [DRF: `PermissionDenied`](https://www.django-rest-framework.org/api-guide/exceptions/#permissiondenied)
+- [Django: `PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied)
+- [Складні запити з `Q`-об'єктами](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects)
+- [`distinct()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct)
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| Для зміни об'єкта використати лише «читацький» Q-фільтр | учасник групи змінює чужу нотатку (наприклад, через API `pin`) | окремо `note.user_id != request.user.id` → `PermissionDenied` |
+| Різні правила доступу в переліку, detail і діях | список є в переліку, але відкривається з 404 — або одне місце пускає зайвих | одна функція `shopping_list_access_q()` для всіх місць |
+| Q з M2M без `.distinct()` | `MultipleObjectsReturned` → 500 | `.filter(...).distinct()` |
+| 404 для того, хто об'єкт бачить, але не може змінити | незрозуміла відповідь | 403 (`PermissionDenied`); 404 — лише стороннім |
 
 ---
 

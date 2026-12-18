@@ -82,64 +82,79 @@ Worker starts → notes_project/__init__.py → celery_app already exists → @s
 
 ```python
 # notes_app/tasks.py
+import logging
+
 from celery import shared_task
 from django.core.mail import send_mail
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task
-def send_reminder_notifications():
-    # Import inside the function to prevent circular imports.
+def send_reminder_notifications(batch_size=100):
+    # Import inside the function prevents circular imports.
     # tasks.py is imported before Django is fully initialized,
-    # so importing models at module level may cause AppRegistryNotReady.
+    # so importing models at module level can raise AppRegistryNotReady.
     from .models import Reminder
 
     now = timezone.now()
 
-    # select_related('note__user') solves N+1:
-    # Instead of 1 query for the note + 1 query for the user for every reminder
-    # → 1 SQL query with a JOIN: SELECT reminder.*, note.*, auth_user.*
-    pending = (
-        Reminder.objects
-        .select_related('note__user')
-        .filter(remind_at__lte=now, is_sent=False)
-    )
+    # 1. Atomically "claim" a batch of reminders.
+    with transaction.atomic():
+        batch = list(
+            Reminder.objects
+            # FOR UPDATE SKIP LOCKED: lock the rows; a parallel run of the task
+            # SKIPS the locked rows instead of waiting or taking them a second time.
+            # of=('self',): lock only the Reminder rows, not note and auth_user from the JOIN.
+            .select_for_update(skip_locked=True, of=('self',))
+            # select_related('note__user') solves N+1:
+            # 1 SQL query with a JOIN: SELECT reminder.*, note.*, auth_user.*
+            .select_related('note__user')
+            .filter(remind_at__lte=now, is_sent=False)
+            .order_by('remind_at')[:batch_size]
+        )
+        if not batch:
+            return 0
+        # Mark is_sent=True BEFORE sending the emails, still under the lock:
+        # no later run will see these reminders.
+        Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+        for reminder in batch:
+            _schedule_next(reminder, now)
+    # ← COMMIT: the locks are released, the marks and the next repeats are saved.
 
-    for reminder in pending:
+    # 2. Send the emails outside the transaction.
+    #    SMTP can take seconds to answer; we do not hold database locks all that time.
+    sent = 0
+    for reminder in batch:
         user = reminder.note.user
-
-        # Check that the user has an email
-        # (by default a User can be created without an email through UserCreationForm)
-        if user.email:
+        # (a User can be created without an email by the default UserCreationForm)
+        if not user.email:
+            continue
+        try:
             send_mail(
                 subject=f'Нагадування: {reminder.note.title}',
                 message=reminder.message or f'Час нагадування для «{reminder.note.title}».',
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[user.email],
-                # fail_silently=True: if SMTP is unavailable, don't raise an exception.
-                # In production you should log the error, but not stop processing
-                # the remaining reminders because of a single SMTP failure.
-                fail_silently=True,
+                # fail_silently=False: we must SEE an SMTP error to reset is_sent.
+                fail_silently=False,
             )
-
-        # Mark as sent
-        reminder.is_sent = True
-
-        # update_fields=['is_sent'] updates ONLY this field:
-        # SQL: UPDATE reminder SET is_sent = TRUE WHERE id = 42
-        # Instead of: UPDATE reminder SET remind_at=..., message=..., is_sent=TRUE, ... WHERE id = 42
-        # More efficient and safer: if another process changed remind_at, we won't overwrite it
-        reminder.save(update_fields=['is_sent'])
-
-        # If the reminder repeats, create the next one
-        _schedule_next(reminder)
+            sent += 1
+        except Exception:
+            # One SMTP failure does not stop the processing of the other reminders:
+            # log it and reset is_sent=False → the next run will try again.
+            logger.exception('Не вдалося надіслати нагадування %s', reminder.pk)
+            Reminder.objects.filter(pk=reminder.pk).update(is_sent=False)
+    return sent   # Celery stores the number of emails as the task result
 
 
-def _schedule_next(reminder):
+def _schedule_next(reminder, now=None):
     """Creates the next reminder for repeating notes."""
     if reminder.repeat_pattern == 'none':
-        return  # one-time: do nothing
+        return  # one-off: nothing to do
 
     from .models import Reminder
     from dateutil.relativedelta import relativedelta
@@ -153,15 +168,98 @@ def _schedule_next(reminder):
         'monthly': relativedelta(months=1),
     }
     delta = delta_map.get(reminder.repeat_pattern)
-    if delta:
-        Reminder.objects.create(
-            note=reminder.note,
-            remind_at=reminder.remind_at + delta,
-            message=reminder.message,
-            is_sent=False,
-            repeat_pattern=reminder.repeat_pattern,
-        )
+    if not delta:
+        return
+
+    # The next repeat is never in the past: if the worker was down for a long time,
+    # take the nearest FUTURE moment instead of creating the missed repeats in a batch.
+    now = now or timezone.now()
+    next_at = reminder.remind_at + delta
+    while next_at <= now:
+        next_at += delta
+
+    # get_or_create is an idempotent step: a repeated run (for example, after
+    # a failed email) finds the already created reminder and makes no duplicate.
+    Reminder.objects.get_or_create(
+        note=reminder.note,
+        remind_at=next_at,
+        repeat_pattern=reminder.repeat_pattern,
+        defaults={'message': reminder.message, 'is_sent': False},
+    )
 ```
+
+### Why the task must be idempotent
+
+An **idempotent** task gives the same result no matter how many times it runs with the same data. For `send_reminder_notifications` this means one email per reminder and one "next" reminder per repeat, even if the task ran twice.
+
+It runs twice more often than it seems:
+
+| Situation | What happens |
+|---|---|
+| A run takes longer than 60 seconds | Beat queues the next task while the previous one is still sending emails. Two workers run at the same time |
+| Redelivery by the broker | with `acks_late=True` Celery acknowledges a task **after** it runs, so after a worker crash it is executed again ("at least once"). `notes_project/settings.py` does not enable `acks_late`, but an idempotent task is ready for it too |
+| Two Beats (a deployment mistake) | Two identical tasks every minute (see [Why Worker and Beat are separate services](#why-worker-and-beat-are-separate-services)) |
+| A manual `send_reminder_notifications.delay()` during a Beat run | The same overlap |
+
+So the task follows the **"claim, then act"** scheme:
+
+| Step | Code | What it guarantees |
+|---|---|---|
+| Claim | `select_for_update(skip_locked=True, of=('self',))` inside `transaction.atomic()` | a parallel run does not take the same rows |
+| Mark before acting | `.update(is_sent=True)` still inside the transaction, one `UPDATE` for the whole batch | after the commit the row no longer matches `is_sent=False` |
+| Next repeat | `_schedule_next()` with `get_or_create` in the same transaction | a repeated call does not create a duplicate |
+| Side effects after the commit | `send_mail()` outside `atomic()` | SMTP does not hold locks in the database |
+| Rolling back the mark | `except` → `update(is_sent=False)` + `logger.exception` | the email is not lost: the next run retries |
+| No "burst" after downtime | `while next_at <= now: next_at += delta` | the next repeat is always in the future |
+| Result | `return sent` | the Celery log shows how many emails went out |
+
+Step by step: two overlapping runs. For clarity `batch_size=2` (100 by default). At 10:00 three reminders are overdue: R11 (`none`, alice), R12 (`daily`, bob), R13 (`none`, carol).
+
+```mermaid
+flowchart TD
+    subgraph S1["10:00:00 · worker 1: claim"]
+        direction LR
+        A1["BEGIN<br>FOR UPDATE SKIP LOCKED LIMIT 2"] --> A2["R11 (none, alice)<br>R12 (daily, bob)"] --> A3["R11, R12<br>locked"]
+    end
+    subgraph S2["10:00:00 · worker 2: duplicate task"]
+        direction LR
+        B1["the same query<br>is_sent=False"] --> B2{"R11, R12<br>locked?"} --> B3["yes: skips them<br>takes only R13"]
+    end
+    subgraph S3["worker 1: mark before sending"]
+        direction LR
+        C1["UPDATE is_sent=TRUE<br>R11, R12"] --> C2["_schedule_next(R12)<br>R14 for tomorrow 10:00"] --> C3["COMMIT<br>locks released"]
+    end
+    subgraph S4["worker 1: emails after the commit"]
+        direction LR
+        D1["send_mail(R11)<br>success"] --> D2["send_mail(R12)<br>OSError: SMTP down"] --> D3["R12: is_sent=False<br>logger.exception"]
+    end
+    subgraph S5["10:01:00 · next Beat run"]
+        direction LR
+        E1["claims R12<br>again"] --> E2["_schedule_next(R12)<br>get_or_create: R14 exists"] --> E3["send_mail(R12)<br>success, no duplicate"]
+    end
+    S1 --> S2 --> S3 --> S4 --> S5
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class A1,B1,C2,E2 step
+    class A2,C1,E1 warning
+    class A3,B3,C3,D1,E3 success
+    class B2 decision
+    class D2 error
+    class D3 warning
+```
+
+!!! warning "Limitations"
+    * If the worker crashes **after** the commit but **before** `send_mail()`, the email is not sent: "at most one email" was chosen over "at least one".
+    * The number of retries is not limited: for a permanently broken address, production adds an attempt counter or a separate status.
+    * `select_for_update(skip_locked=True)` is supported by PostgreSQL, MySQL 8+ and Oracle; SQLite has no row locking.
+
+In the book: [Transactions and concurrency](../../03_database_and_orm/transactions_concurrency_full.md), [Django Tasks](../../06_application_architecture/django_tasks_full.md).
+
+**Documentation:** [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) · [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update) · [Django: `transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic) · [Django: `get_or_create()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get-or-create) · [Django: Logging](https://docs.djangoproject.com/en/5.2/topics/logging/)
 
 ### Why `@shared_task` and not `@app.task`
 
@@ -369,8 +467,10 @@ If you run two Beats:
 ```
 Beat 1 at 10:00:00: "queueing the send_reminder_notifications task"
 Beat 2 at 10:00:00: "queueing the send_reminder_notifications task"
-→ The Worker runs the task TWICE → one user receives two emails!
+→ The Worker runs the task TWICE
 ```
+
+An idempotent task will not send a second email (`skip_locked=True`, `is_sent=True`), but the double work remains. Idempotency is insurance against overlaps you cannot avoid (a long run, redelivery), not a licence to run two Beats.
 
 The Worker can be scaled horizontally (`--concurrency=4`, or several `celery-worker` services). Beat is always one.
 
@@ -437,6 +537,14 @@ In tests we use option 3: we call the function directly, without the Worker and 
 
 ## Common errors and their causes
 
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `send_mail()` before marking `is_sent=True`, with no locks | two runs send two emails | claim the rows with `select_for_update(skip_locked=True)` and mark them in `atomic()`, emails after the commit |
+| `Reminder.objects.create()` for the next repeat | duplicate repeats on a repeated run | `get_or_create(note, remind_at, repeat_pattern)` |
+| `remind_at + delta` without a check | after downtime, a series of "past" reminders | `while next_at <= now: next_at += delta` |
+| `fail_silently=True` and `is_sent=True` whatever the result | the email is silently lost | `fail_silently=False`, in `except` set `is_sent=False` back and `logger.exception` |
+| `send_mail()` inside `transaction.atomic()` | locks are held while SMTP answers | side effects after the commit |
+
 ### `ModuleNotFoundError: No module named 'celery'`
 
 ```
@@ -486,6 +594,8 @@ Check settings.py and the celery-worker logs:
 - [Celery: @shared_task](https://docs.celeryq.dev/en/stable/reference/celery.app.shared_tasks.html)
 - [Celery: Calling Tasks (.delay vs .apply_async)](https://docs.celeryq.dev/en/stable/userguide/calling.html)
 - [Celery: Beat Schedule](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html#entries)
+- [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html): idempotency, redelivery
+- [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update)
 - [Django: send_mail](https://docs.djangoproject.com/en/5.2/topics/email/#send-mail)
 - [Django: EMAIL_BACKEND](https://docs.djangoproject.com/en/5.2/topics/email/#email-backends)
 - [python-dateutil: relativedelta](https://dateutil.readthedocs.io/en/stable/relativedelta.html)

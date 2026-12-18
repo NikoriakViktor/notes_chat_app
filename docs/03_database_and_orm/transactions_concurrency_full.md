@@ -212,7 +212,9 @@ Django                  PostgreSQL
 >
 > **🌐 Варіанти:** `nowait=True` — кидає помилку замість очікування. `skip_locked=True` — пропускає заблоковані рядки (для task queue). `of=('table',)` — блокувати тільки конкретну таблицю при JOIN.
 >
-> **❌ Типова помилка:** `select_for_update()` БЕЗ `transaction.atomic()`. Lock знімається тільки при COMMIT або ROLLBACK. Без atomic Django в autocommit режимі — кожен запит = свій COMMIT → lock знімається одразу після SELECT. Сенс від lock зникає.
+> **❌ Типова помилка:** `select_for_update()` БЕЗ `transaction.atomic()`. Lock знімається тільки при COMMIT або ROLLBACK, а без `atomic()` Django працює в autocommit-режимі — кожен запит = свій COMMIT, і lock був би безглуздим. Тому Django такого не дозволяє: коли QuerySet з `select_for_update()` **обчислюється** в autocommit-режимі, він кидає `TransactionManagementError: select_for_update cannot be used outside of a transaction.` (на базах з підтримкою транзакцій, як-от PostgreSQL). Побудувати такий QuerySet поза `atomic()` можна — помилка виникає саме під час виконання SQL.
+>
+> **⚠️ Підступ у тестах:** `django.test.TestCase` загортає кожен тест у транзакцію, тож `select_for_update()` без `atomic()` у коді **пройде** тест і впаде лише в production. Перевіряйте такий код у `TransactionTestCase` або просто завжди пишіть `with transaction.atomic():` поруч із `select_for_update()`.
 ---
 
 ```python
@@ -273,6 +275,64 @@ def process_pending_tasks():
         
         return list(tasks)
 ```
+
+### Реальний приклад: черга нагадувань у Notes Chat App
+
+Патерн `skip_locked=True` у проєкті використовує Celery-задача `send_reminder_notifications` (`notes_app/tasks.py`). Celery Beat ставить її щохвилини, і два запуски можуть перекритися (прогін довший за хвилину, ручний `.delay()`, повторна доставка). Таблиця `notes_app_reminder` тут працює як **черга задач**, а `select_for_update(skip_locked=True)` — як механізм «захоплення» елемента черги:
+
+```python
+# notes_app/tasks.py
+with transaction.atomic():
+    batch = list(
+        Reminder.objects
+        .select_for_update(skip_locked=True, of=('self',))
+        .select_related('note__user')
+        .filter(remind_at__lte=now, is_sent=False)
+        .order_by('remind_at')[:batch_size]
+    )
+    if not batch:
+        return 0
+    Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+    for reminder in batch:
+        _schedule_next(reminder, now)
+# ← COMMIT: блокування знято, is_sent=TRUE збережено
+
+# листи — вже ПІСЛЯ коміту (див. розділ 8)
+```
+
+Розбір кожної частини:
+
+| Фрагмент | SQL (PostgreSQL) | Навіщо |
+|---|---|---|
+| `select_for_update(skip_locked=True)` | `... FOR UPDATE SKIP LOCKED` | рядки, які вже тримає інший воркер, **пропускаються** — без очікування і без повторної обробки |
+| `of=('self',)` | `FOR UPDATE OF "notes_app_reminder"` | `select_related('note__user')` робить JOIN; без `of` PostgreSQL заблокував би ще й рядки нотаток і **користувачів** — і будь-яке оновлення цих рядків (наприклад, `last_login` при вході) чекало б до кінця транзакції |
+| `.order_by('remind_at')[:batch_size]` | `ORDER BY remind_at LIMIT 100` | старіші нагадування — першими; пачка обмежена, транзакція коротка |
+| `list(...)` всередині `atomic()` | — | QuerySet лінивий: SQL з `FOR UPDATE` має виконатися **в** транзакції, інакше — `TransactionManagementError` |
+| `update(is_sent=True)` до коміту | `UPDATE ... SET is_sent = TRUE WHERE id IN (...)` | після коміту рядки вже не підходять під `is_sent=False`, навіть для запиту без `SKIP LOCKED` |
+
+Як це виглядає в часі, коли два воркери стартують одночасно (для наочності `batch_size=2`, прострочені R11, R12, R13):
+
+```mermaid
+sequenceDiagram
+    participant W1 as Worker 1
+    participant DB as PostgreSQL
+    participant W2 as Worker 2
+    W1->>DB: BEGIN, SELECT ... FOR UPDATE OF reminder<br>SKIP LOCKED LIMIT 2
+    DB-->>W1: R11, R12 (тепер заблоковані)
+    W2->>DB: BEGIN, той самий SELECT
+    Note over DB: R11, R12 зайняті<br>SKIP LOCKED → пропустити
+    DB-->>W2: R13
+    W1->>DB: UPDATE is_sent=TRUE (R11, R12), COMMIT
+    W2->>DB: UPDATE is_sent=TRUE (R13), COMMIT
+    Note over W1,W2: кожне нагадування оброблено рівно один раз
+```
+
+!!! note "Підтримка БД"
+    `skip_locked`, `nowait` і `of` підтримують PostgreSQL, Oracle і MySQL 8.0.1+. На SQLite `select_for_update()` нічого не блокує. Notes Chat App працює на PostgreSQL.
+
+Повний покроковий розбір задачі (з невдалим листом і повтором) — у [туторіалі, крок 8](../tutorials/08_background_tasks/implementation.md#чому-задача-має-бути-ідемпотентною); ідемпотентність Celery-задач загалом — у [Django Tasks](../06_application_architecture/django_tasks_full.md).
+
+**Документація:** [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update), [Django: `transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic), [Celery: Periodic Tasks](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html).
 
 ---
 
@@ -486,6 +546,42 @@ def create_note_with_notification(user, title, content):
     return note
 ```
 
+### Реальні приклади в Notes Chat App
+
+**1. Подія в WebSocket-чат після зміни членства.** `notes_app/services.py` виключає користувача з групи або видаляє групу, а відкриті WebSocket-з'єднання мають про це дізнатися. Подію надсилають лише після коміту:
+
+```python
+# notes_app/services.py
+def remove_user_from_group(group, user):
+    with transaction.atomic():
+        group.user_set.remove(user)
+        # ... передача GroupOwnership, якщо пішов власник ...
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
+
+
+def delete_group(group):
+    group_pk = group.pk
+    with transaction.atomic():
+        group.delete()
+        transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))
+```
+
+Що тут варто помітити:
+
+* **Значення фіксуються до `on_commit`.** Після `group.delete()` у `group.pk` вже `None`, тому лямбда використовує збережений `group_pk`, а не `group.pk`.
+* **Порядок важливий для отримувача.** Consumer, отримавши `member.removed`, може одразу перевірити членство в БД — і побачить уже закомічений стан. Якби подія пішла до коміту, перевірка могла б ще бачити старе членство.
+* **Помилка в callback не ламає запит.** `_notify_group_chat()` ловить виняток channel layer і пише його в лог (`logger.exception`): дані вже збережені, а consumer і так перевіряє членство перед кожним повідомленням. (Django також має `transaction.on_commit(func, robust=True)`, який логує виняток callback'а сам; у проєкті обрано явний `try/except` всередині функції.)
+
+**2. Побічні ефекти задачі — після власної транзакції.** `send_reminder_notifications` (розділ 4) сама відкриває `atomic()` для захоплення рядків, тож `on_commit` не потрібен: листи надсилаються просто **після** блоку `with`. Лист не можна «відкотити», тому при помилці SMTP замість відкату — **компенсуюча дія**: окремий `UPDATE` повертає `is_sent=False` (+ `logger.exception`), і наступний прогін повторить лист.
+
+!!! warning "`on_commit()` у тестах"
+    У `django.test.TestCase` транзакція тесту ніколи не комітиться, тож `on_commit`-callbacks не виконуються. Тест `GroupChatAccessRevokedTest.test_remove_service_closes_member_socket` (`notes_app/tests/test_consumers.py`) тому побудовано на `TransactionTestCase`. Інший варіант — `self.captureOnCommitCallbacks(execute=True)` у `TestCase`.
+
+**Документація:** [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit), [Django: Testing tools](https://docs.djangoproject.com/en/5.2/topics/testing/tools/), [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html).
+
 ---
 
 ## 9. Isolation Levels та рішення для кожного сценарію
@@ -548,6 +644,8 @@ def book_last_seat(event_id, user_id):
 | Double submit | Idempotency key | `UNIQUE` + catch `IntegrityError` |
 | Deadlock | Стабільний порядок lock-ів | `order_by('id')` перед lock |
 | Email після save | Після commit | `on_commit(lambda: task.delay(...))` |
+| Кілька воркерів обробляють одну «чергу» в таблиці | Захопити рядки, пропускаючи зайняті | `select_for_update(skip_locked=True, of=('self',))` у `atomic()` |
+| Зовнішня дія впала після коміту | Компенсуюча дія + лог | `filter(pk=...).update(flag=False)` + `logger.exception` |
 | Consistent snapshot | REPEATABLE READ | `SET TRANSACTION ISOLATION LEVEL` |
 
 ---
@@ -602,3 +700,18 @@ with transaction.atomic():
 8. Що таке idempotency key і для яких сценаріїв він потрібен?
 9. Чому `select_for_update()` ЗАВЖДИ має бути в `transaction.atomic()`?
 10. PostgreSQL виявив deadlock і вбив одну транзакцію. Яку? Що отримає вбита транзакція?
+11. Що станеться, якщо обчислити QuerySet з `select_for_update()` поза `transaction.atomic()`? Чому `TestCase` цього не помітить?
+12. Навіщо `of=('self',)` у задачі `send_reminder_notifications`, де є `select_related('note__user')`?
+13. Чому `delete_group()` передає в `on_commit` збережений `group_pk`, а не `group.pk`?
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `select_for_update()` поза `transaction.atomic()` | `TransactionManagementError` у production; `TestCase` цього не ловить | `with transaction.atomic():` поруч із `select_for_update()` |
+| `select_for_update()` без `of=('self',)` при `select_related()` | блокуються й рядки пов'язаних таблиць (нотатки, користувачі) | `of=('self',)` |
+| Кілька воркерів беруть чергу без `skip_locked=True` | воркери чекають один на одного або обробляють рядок двічі | `select_for_update(skip_locked=True)` + позначка в тій самій транзакції |
+| Лист / подія до коміту | зовнішній світ бачить зміни, яких може не бути після відкату | `transaction.on_commit()` або дія після блоку `atomic()` |
+| `group.pk` всередині `on_commit`-лямбди після `delete()` | `None` замість id | зберегти `group_pk` до `on_commit` |

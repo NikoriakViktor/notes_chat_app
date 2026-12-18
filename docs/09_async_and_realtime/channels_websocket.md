@@ -18,7 +18,8 @@
 
 ```mermaid
 sequenceDiagram
-Browser->>ASGI: WebSocket handshake
+Browser->>ASGI: WebSocket handshake (Origin, Cookie)
+ASGI->>ASGI: Origin у ALLOWED_HOSTS? AuthMiddlewareStack
 ASGI->>Consumer: connect
 Consumer->>ChannelLayer: group_add
 Browser->>Consumer: message
@@ -30,11 +31,60 @@ ChannelLayer->>Browser: broadcast via consumer
 
 Якщо `REDIS_URL` задано, використовується Redis. Якщо ні - `InMemoryChannelLayer`, придатний лише для одного процесу.
 
+## Безпека WebSocket: що змінюється порівняно з HTTP
+
+HTTP-захист Django спирається на дві речі, яких у WebSocket немає:
+
+| HTTP | WebSocket |
+|---|---|
+| `CsrfViewMiddleware` перевіряє CSRF-токен у кожному POST | handshake — це `GET`, CSRF-токена немає; Same-Origin Policy і CORS його не обмежують |
+| права перевіряються **на кожен запит** (`@login_required`, selectors) | `connect()` перевіряє права **один раз** на з'єднання, яке живе годинами |
+
+**Правило 1. Перевіряйте `Origin` handshake.** Браузер додає cookie сайту до будь-якого WebSocket-handshake, хоч би яка сторінка його відкрила, тож без перевірки `Origin` чужа сторінка відкриває чат від імені користувача (**Cross-Site WebSocket Hijacking**). `SameSite=Lax` не рятує: він порівнює сайт, а не origin. Тому в `notes_project/asgi.py` зовнішній шар — `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))`: він пропускає лише `Origin` з `ALLOWED_HOSTS` (у `settings.py` — зі змінної `DJANGO_ALLOWED_HOSTS`, без `'*'`). Детальніше — [7B. ASGI стек](../tutorials/07_async_django/7b_asgi_stack.md#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking).
+
+**Правило 2. Авторизація в `connect()` — це знімок, а не гарантія.** Користувача можуть виключити з групи або групу видалити, поки сокет відкритий. Тому доступ перевіряється ще двома механізмами:
+
+```mermaid
+flowchart TD
+    subgraph L1["Лінія 1: перевірка при кожному повідомленні"]
+        direction LR
+        R1["receive()<br>валідний content"] --> R2{"check_membership()"}
+        R2 -->|ні| R3["close(4003)<br>без збереження"]
+        R2 -->|так| R4["save_message()<br>group_send()"]
+    end
+    subgraph L2["Лінія 2: push-подія після зміни доступу"]
+        direction LR
+        S1["remove_user_from_group()<br>delete_group()"] --> S2["transaction.on_commit()"]
+        S2 --> S3["group_send<br>member.removed / group.deleted"]
+        S3 --> S4["close(4003 / 4004)<br>одразу"]
+    end
+    L1 ~~~ L2
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class R1,S1 step
+    class R2 decision
+    class R3 error
+    class R4 success
+    class S2,S3 warning
+    class S4 success
+```
+
+Лінія 1 гарантує, що без членства повідомлення не потрапить у БД, навіть якщо подія загубилась; лінія 2 закриває сокет одразу, навіть якщо користувач мовчить. Події надсилає `_notify_group_chat()` у `notes_app/services.py` через `transaction.on_commit()` і `async_to_sync(channel_layer.group_send)`; помилку channel layer вона лише логує. Код — у [7B. Consumer](../tutorials/07_async_django/7b_consumer.md#доступ-відкликаний-під-час-зєднання); тести — `WebSocketOriginTest` і `GroupChatAccessRevokedTest`.
+
+**Документація:** [Channels: Security](https://channels.readthedocs.io/en/stable/topics/security.html) · [Channels: Authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Django: `ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) · [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+
 ## Де це знайти у фінальному проєкті
 
 | Файл | Що подивитися |
 | --- | --- |
-| `notes_app/consumers.py` | connect, receive, disconnect |
+| `notes_project/asgi.py` | `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(...)))` |
+| `notes_app/consumers.py` | connect, receive (повторна перевірка членства), `member_removed`, `group_deleted`, disconnect |
+| `notes_app/services.py` | `_notify_group_chat()`, `remove_user_from_group()`, `delete_group()` |
+| `notes_app/tests/test_consumers.py` | `GroupChatAccessRevokedTest`, `WebSocketOriginTest` |
 | `notes_app/static/notes_app/js/group_chat.js` | browser WebSocket client |
 | `notes_app/models.py` | ChatMessage |
 
@@ -42,12 +92,25 @@ ChannelLayer->>Browser: broadcast via consumer
 
 Створіть групу, відкрийте chat page у двох browser sessions і перевірте broadcast.
 
+Потім виключіть другого учасника зі сторінки групи, не закриваючи його вкладку чату. У DevTools → Network → WS цієї вкладки має з'явитися закриття з кодом `4003`, а нові повідомлення групи туди більше не доходять.
+
 ## Контрольні питання
 
 - Що є входом у цей процес?
 - Який результат очікується?
 - Де найчастіше виникає помилка?
 - Яка команда або test допомагає перевірити зміну?
+- Чому WebSocket-handshake потребує перевірки `Origin`, хоча сесійний cookie має `SameSite=Lax`?
+- Чому перевірки членства в `connect()` недостатньо і що робить consumer, коли користувача виключають з групи?
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `"websocket": AuthMiddlewareStack(...)` без validator | чужа сторінка читає й пише чат від імені користувача | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` |
+| `ALLOWED_HOSTS = ['*']` | validator пропускає будь-який `Origin` | явний список у `DJANGO_ALLOWED_HOSTS` |
+| права лише в `connect()` | виключений учасник далі читає й пише | `check_membership()` у `receive()` + події `member.removed` / `group.deleted` |
+| `group_send` до коміту транзакції | сокет закривається за станом, який може відкотитися | `transaction.on_commit()` |
 
 ## Далі
 

@@ -88,6 +88,7 @@ GET /notes/ (Cookie: sessionid=abc123)
 | TodoList | `owner OR shared_with` | `owner` |
 | ShoppingList | `owner OR shared_with OR group` | `owner` |
 | ChatMessage | `group members (WS)` | — |
+| Group (виключити учасника, видалити групу) | `group members` | `owner` (`GroupOwnership`) або superuser |
 
 **Security settings у Notes Chat App:**
 
@@ -95,10 +96,17 @@ GET /notes/ (Cookie: sessionid=abc123)
 # settings.py
 SESSION_COOKIE_HTTPONLY = True    # JS не може читати cookie
 SESSION_COOKIE_SAMESITE = 'Lax'  # захист від CSRF через cookie
-CSRF_COOKIE_SECURE      = True    # CSRF cookie тільки по HTTPS
 X_FRAME_OPTIONS         = 'DENY'  # clickjacking захист
-SECURE_SSL_REDIRECT     = True    # HTTP → HTTPS redirect (prod)
+
+# HTTPS-налаштування вмикаються через env (DJANGO_SECURE=1 на сервері з HTTPS):
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE   # session cookie тільки по HTTPS
+CSRF_COOKIE_SECURE    = _SECURE   # CSRF cookie тільки по HTTPS
+SECURE_SSL_REDIRECT   = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"  # HTTP → HTTPS (якщо не робить nginx)
 ```
+
+Через env, бо локально сайт працює по `http://`, а cookie з прапорцем `Secure` браузер по HTTP не надсилає.
+Документація: [SSL/HTTPS](https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https), [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/5.2/ref/settings/#session-cookie-secure), [`CSRF_COOKIE_SECURE`](https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-cookie-secure), [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect).
 
 **WebSocket аутентифікація:**
 
@@ -125,7 +133,8 @@ async def connect(self):
 |------|-----------|
 | `notes_app/views.py` | `@login_required` на всіх view, `Http404` при None з selector |
 | `notes_app/selectors.py` | `Q(user=user) \| Q(group__in=...)` — core IDOR захист |
-| `notes_app/consumers.py` | `check_membership()` у `connect()` |
+| `notes_app/consumers.py` | `check_membership()` у `connect()` і повторно в `receive()` |
+| `notes_project/asgi.py` | `AllowedHostsOriginValidator` — перевірка `Origin` для WebSocket |
 | `notes_project/settings.py` | `SESSION_COOKIE_HTTPONLY`, `X_FRAME_OPTIONS`, `SECURE_SSL_REDIRECT` |
 | `notes_app/tests/test_views.py` | IDOR-тести: alice не може читати bob's note |
 
@@ -154,6 +163,20 @@ async def connect(self):
 - Що таке `HttpOnly` у cookie? Від якої атаки захищає?
 - Що Django перевіряє при кожному запиті через `CsrfViewMiddleware`?
 - Чому `SecurityMiddleware` повинен бути першим у `MIDDLEWARE`?
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `ALLOWED_HOSTS = ['*']` | Django приймає будь-який `Host`, отруєні посилання (напр., у листі скидання пароля) | явний список у `DJANGO_ALLOWED_HOSTS` |
+| `SESSION_COOKIE_SECURE = True` прямо в коді | локально по `http://` не вдається увійти | `DJANGO_SECURE=1` лише на сервері з HTTPS |
+| керувати групою може будь-який учасник | учасник виключає інших або видаляє групу разом з історією чату | `GroupOwnership` + `selectors.can_manage_group()` → `PermissionDenied` |
+| WebSocket без перевірки `Origin` | чужий сайт відкриває чат від імені користувача (CSWSH) | `AllowedHostsOriginValidator` в `asgi.py` |
+| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_membership()` і в `receive()` |
+
+Документація: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [Host header](https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html).
 
 ---
 

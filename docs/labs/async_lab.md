@@ -192,7 +192,9 @@ CHANNEL_LAYERS = {
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [REDIS_URL], "socket_timeout": None},
+        # socket_timeout — у словнику з'єднання в hosts, як у notes_project/settings.py
+        # (на рівні CONFIG RedisChannelLayer його не приймає → TypeError)
+        "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": None}]},
     }
 }
 ```

@@ -346,6 +346,66 @@ def send_welcome_email_task(user_id: int) -> None:
     User.objects.filter(id=user_id).update(welcome_email_sent=True)
 ```
 
+### Чому «перевір, потім дій» ще не достатньо
+
+Приклад вище захищає від **послідовного** повтору (retry після помилки). Але дві копії задачі можуть працювати **одночасно**: обидві прочитають `welcome_email_sent=False` і обидві надішлють лист. Між перевіркою і дією немає блокування — це гонка «check-then-act». Правильно — **claim-then-act**: спершу атомарно «захопити» рядок умовним `UPDATE`, потім діяти:
+
+```python
+claimed = User.objects.filter(id=user_id, welcome_email_sent=False).update(welcome_email_sent=True)
+if not claimed:          # 0 рядків — інша копія вже захопила
+    return
+send_mail(...)
+```
+
+`UPDATE ... WHERE welcome_email_sent = FALSE` виконується базою атомарно: лише одна копія отримає `1`, інша — `0`.
+
+### Звідки беруться повтори
+
+| Джерело | Коли |
+|---|---|
+| **At-least-once доставка** | з `CELERY_TASK_ACKS_LATE = True` (див. [`settings.py`](#settingspy) нижче) задача підтверджується після виконання: якщо воркер упав посередині, брокер віддасть її іншому воркеру — частина роботи виконається вдруге |
+| **Retry** | `autoretry_for` / `self.retry()` перезапускають задачу після винятку, можливо, вже після частини побічних ефектів |
+| **Перекриття періодичних запусків** | Celery Beat ставить задачу за розкладом, не чекаючи, поки попередній запуск закінчиться. Прогін довший за інтервал → дві копії одночасно |
+| **Ручний запуск** | `task.delay()` з shell або адмінки під час планового прогону |
+
+### Реальний приклад: `send_reminder_notifications` у Notes Chat App
+
+`notes_app/tasks.py` щохвилини (Celery Beat) обробляє **пачку** прострочених `Reminder`, тож дві копії можуть прочитати ту саму вибірку. Задача побудована за схемою **«захопити → позначити → закомітити → діяти»**:
+
+| Принцип | Як реалізовано | Навіщо |
+|---|---|---|
+| Claim (захопити) | `select_for_update(skip_locked=True, of=('self',))` у `transaction.atomic()` | паралельна копія пропускає зайняті рядки, а не чекає і не бере їх удруге |
+| Mark before act | `update(is_sent=True)` до відправки, у тій самій транзакції | після коміту рядок уже не підходить під фільтр жодної копії |
+| Ідемпотентне створення | `_schedule_next()` → `get_or_create(note, remind_at, repeat_pattern)` | повторний виклик знаходить, а не дублює наступний повтор |
+| Side effects after commit | `send_mail()` поза `atomic()` | SMTP не тримає блокувань; лист не можна «відкотити» разом з транзакцією |
+| Компенсація | `except` → `update(is_sent=False)` + `logger.exception` | помилка видима, наступний прогін повторить лист |
+| Без catch-up burst | `while next_at <= now: next_at += delta` | після простою — один повтор у майбутньому, а не серія минулих |
+
+Компроміс: якщо воркер упаде **між** комітом і `send_mail()`, лист не піде — «щонайбільше один лист» замість «щонайменше один». Для нагадувань дубль гірший за рідкісну втрату; для платежів потрібен ключ ідемпотентності на стороні отримувача. Повний код і покрокова діаграма — у [туторіалі, крок 8](../tutorials/08_background_tasks/implementation.md#чому-задача-має-бути-ідемпотентною), механіка `select_for_update` — у [Транзакціях і конкурентності](../03_database_and_orm/transactions_concurrency_full.md); тести — `SendReminderIdempotencyTest`.
+
+### Як обрати механізм ідемпотентності
+
+```mermaid
+flowchart TD
+    Q1{"Задача створює<br>новий запис?"} -->|так| A1["unique constraint<br>або get_or_create"]
+    Q1 -->|ні| Q2{"Обробляє один<br>відомий рядок?"}
+    Q2 -->|так| A2["умовний UPDATE<br>filter(..., flag=False).update()"]
+    Q2 -->|ні| Q3{"Бере пачку рядків<br>за розкладом?"}
+    Q3 -->|так| A3["select_for_update<br>(skip_locked=True)"]
+    Q3 -->|ні| A4["ключ ідемпотентності<br>у зовнішньому сервісі"]
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class Q1,Q2,Q3 decision
+    class A1,A2,A3 success
+    class A4 warning
+```
+
+**Документація:** [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) · [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update) · [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit) · [Django: `get_or_create()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get-or-create)
+
 ---
 
 ## Типові патерни
@@ -556,6 +616,10 @@ process_task.delay(event_id=42)
 return Response({'status': 'queued'}, status=202)
 ```
 
+### Check-then-act без блокування
+
+- Перевірка прапорця, потім дія (`if not user.welcome_email_sent: send_mail(...)`) → дві паралельні копії обидві надсилають лист. Правильно: умовний `filter(..., flag=False).update(flag=True)` або `select_for_update(skip_locked=True)`, а побічні ефекти — після коміту.
+
 ---
 
 ## Таблиця: що task повинен і не повинен
@@ -569,7 +633,8 @@ return Response({'status': 'queued'}, status=202)
 | Бути ідемпотентним | ✅ |
 | Містити бізнес-логіку | ❌ |
 | Отримувати ORM-об'єкти як аргументи | ❌ |
-| Відкривати `@transaction.atomic` | ❌ (це роль service) |
+| Відкривати `@transaction.atomic` для бізнес-операцій | ❌ (це роль service) |
+| Короткий `atomic()`-блок лише для «захоплення» рядків (`select_for_update(skip_locked=True)`) | ✅ виняток заради ідемпотентності — див. `send_reminder_notifications` вище; листи й інші побічні ефекти — вже поза ним |
 | Повертати `Response` | ❌ |
 | Знати про HTTP | ❌ |
 

@@ -21,23 +21,39 @@ Django built-in auth: `django.contrib.auth`.
 
 Всі об'єктні запити використовують scoped QuerySet — ніколи просто `Note.objects.get(pk=pk)`.
 
-### Патерн доступу через selectors
+### Патерн доступу через selectors і views
 
 ```python
-# selectors.py — read: owner або group member
-def get_note_for_user(user, pk):
+# notes_app/selectors.py — read: owner або group member
+def get_note_detail(user, note_id):
     user_groups = user.groups.all()
     return Note.objects.filter(
-        Q(user=user) | Q(group__in=user_groups),
-        pk=pk
-    ).first()
-
-# selectors.py — edit/delete: тільки owner
-def get_note_for_edit(user, pk):
-    return Note.objects.filter(user=user, pk=pk).first()
+        Q(user=user) | Q(group__in=user_groups)
+    ).select_related(
+        'notebook', 'user'
+    ).prefetch_related(
+        # ... tags, upcoming reminders
+    ).get(id=note_id)
 ```
 
-Якщо `None` → `Http404` або `PermissionDenied`.
+```python
+# notes_app/views.py — edit/delete: знаходимо серед доступних, змінювати може тільки owner
+@login_required
+def note_edit(request, pk):
+    user_groups = request.user.groups.all()
+    note = get_object_or_404(
+        Note.objects.filter(Q(user=request.user) | Q(group__in=user_groups)),
+        pk=pk,
+    )
+    if note.user != request.user:
+        messages.error(request, 'Ти не можеш редагувати нотатку іншого користувача.')
+        return redirect('notes_app:note_detail', pk=pk)
+```
+
+`get_note_detail` піднімає `Note.DoesNotExist` → view перетворює його на `Http404`.
+Для списків покупок одне правило читання винесено в `selectors.shopping_list_access_q(user)`
+(owner, `shared_with` або учасник групи); його використовують `get_shopping_list_detail` і `shop_item_toggle`.
+Фільтри з `OR` через M2M (`shared_with`) завжди мають `.distinct()` — інакше `get()` падає з `MultipleObjectsReturned`.
 
 ### Що захищає
 
@@ -46,7 +62,10 @@ def get_note_for_edit(user, pk):
 | IDOR (чужа нотатка за pk) | scoped queryset по `user=user` |
 | Читання чужих group notes | queryset включає `group__in=user_groups` |
 | Редагування чужого об'єкту | тільки `Q(user=user)` для mutable ops |
-| Масове призначення тегів | `tag_ids` фільтруються: `Tag.objects.filter(user=user, pk__in=tag_ids)` |
+| Масове призначення тегів | `tag_ids` фільтруються: `Tag.objects.filter(id__in=tag_ids, user=user)` |
+| Учасник групи змінює чужу нотатку через API | `NoteViewSet.pin`: `note.user_id != request.user.id` → DRF `PermissionDenied` (403) |
+| Учасник групи виключає інших або видаляє групу | `selectors.can_manage_group()` → `PermissionDenied` (403) |
+| Open redirect через `?next=` | `url_has_allowed_host_and_scheme()` у `tag_create` |
 
 ---
 
@@ -59,16 +78,46 @@ def get_note_for_edit(user, pk):
 | `TodoList` | `shared_with = M2M(User)` — пряме ділення з користувачами |
 | `ChatMessage` | через Group — тільки члени групи підключаються до чату |
 
+### Власник групи: `GroupOwnership`
+
+Вбудований `Group` не має поля «власник», тому `notes_app/models.py` додає модель `GroupOwnership`
+(`group = OneToOneField(Group, CASCADE, related_name='ownership')`, `owner = FK(User, SET_NULL, null=True)`),
+міграція `0005_groupownership`.
+
+| Дія | Хто може |
+|-----|----------|
+| бачити групу, нотатки, чат | будь-який учасник |
+| додати учасника | будь-який учасник |
+| покинути групу | будь-який учасник |
+| виключити іншого учасника | власник або superuser (`selectors.can_manage_group`) |
+| видалити групу (і з нею, через CASCADE, історію чату) | власник або superuser |
+
+- `services.create_group()` робить творця власником в одній транзакції.
+- `services.remove_user_from_group()`: якщо виходить власник — власність переходить учаснику з найменшим `pk`; якщо учасників немає — `owner = None`.
+- Групи, створені до міграції, власника не мають: керувати ними може лише superuser (у т. ч. призначити власника в admin, `GroupOwnershipAdmin`).
+
 ---
 
 ## WebSocket авторизація
 
-`GroupChatConsumer.connect()` перевіряє:
+Перевірка відбувається на трьох рівнях:
 
-1. `scope["user"].is_authenticated` — анонімний → `close(4003)`.
-2. Чи є `scope["user"]` членом групи `group_pk` → не член → `close(4004)`.
+1. **Origin** — `notes_project/asgi.py` обгортає WebSocket-стек в `AllowedHostsOriginValidator`:
+   handshake зі сторінки чужого домену (заголовок `Origin` не з `ALLOWED_HOSTS`) відхиляється ще до consumer'а.
+   Це захист від Cross-Site WebSocket Hijacking.
+2. **`GroupChatConsumer.connect()`** — `scope["user"].is_authenticated` і `check_membership(group_pk, user)` через
+   `database_sync_to_async` до `accept()`. Анонім або не учасник → `self.close()` без коду до `accept()`, handshake відхиляється.
+3. **Повторна перевірка на відкритому з'єднанні:**
+    - `receive()` викликає `check_membership()` перед збереженням кожного повідомлення → не учасник → `close(code=4003)`;
+    - `services.remove_user_from_group()` після коміту (`transaction.on_commit`) надсилає в channel layer подію
+      `member.removed` → `member_removed()` закриває сокет саме цього користувача з кодом `4003`;
+    - `services.delete_group()` надсилає `group.deleted` → `group_deleted()` закриває всі сокети групи з кодом `4004`.
 
-Перевірка відбувається через `database_sync_to_async` до `accept()`.
+| Код закриття | Коли |
+|--------------|------|
+| без коду, до `accept()` | анонім або не учасник під час `connect()` |
+| `4003` | доступ відкликано (виключили або вийшов з групи) |
+| `4004` | групу видалено |
 
 ---
 
@@ -82,10 +131,12 @@ WebSocket з'єднання не підлягають CSRF (окремий пр�
 
 ## `DebugExceptionMiddleware`
 
-!!! warning "Production security issue"
-    `notes_project/middleware.py` реалізує `DebugExceptionMiddleware`, який повертає повний traceback у браузер **без перевірки `DEBUG`**.
-    У production це розкриває деталі реалізації клієнтам.
-    Залишається у навчальних цілях — перед деплоєм у production необхідно видалити або обмежити умовою `if settings.DEBUG`.
+!!! warning "Лише для розробки"
+    `notes_project/middleware.py` реалізує `DebugExceptionMiddleware`, який повертає повний traceback у браузер.
+    У `notes_project/settings.py` він додається в `MIDDLEWARE` **лише всередині `if DEBUG:`**, тому з `DJANGO_DEBUG=0` не активний.
+    Ніколи не вмикай `DEBUG` у production: traceback розкриває шляхи, версії і значення змінних.
+    Так само view не повинні перехоплювати `Exception`, щоб повернути traceback:
+    при `DEBUG=False` Django сам віддає стандартну сторінку 500 і пише помилку в лог.
 
 ---
 
@@ -93,4 +144,30 @@ WebSocket з'єднання не підлягають CSRF (окремий пр�
 
 - Паролі хешуються Django PBKDF2 за замовчуванням.
 - `SECRET_KEY` читається з environment variable (`.env` → `docker-compose.yml`).
-- `DEBUG=False` і `ALLOWED_HOSTS` потрібні перед production деплоєм.
+- `DEBUG` читається з `DJANGO_DEBUG` (`"1"` → `True`, за замовчуванням `False`).
+- `ALLOWED_HOSTS` читається з `DJANGO_ALLOWED_HOSTS` (через кому); до нього додаються `WEB_HOST` і `NGROK_DOMAIN`, якщо задані. `'*'` не використовується.
+- Secure cookies і HSTS вмикаються `DJANGO_SECURE=1` (`DJANGO_HSTS_SECONDS`, `DJANGO_SSL_REDIRECT`). Перевірка: `python manage.py check --deploy`.
+
+Перевіряють тести `GroupOwnershipViewTest`, `GroupShoppingListAccessTest`, `GroupChatAccessRevokedTest`, `WebSocketOriginTest`.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `Note.objects.get(pk=pk)` без фільтра за користувачем | IDOR: чужа нотатка за `pk` | scoped QuerySet `Q(user=user) \| Q(group__in=user_groups)` |
+| `OR`-фільтр через M2M без `.distinct()` | дублікати рядків, `get()` → `MultipleObjectsReturned` | `.distinct()` |
+| `?next=` без перевірки | open redirect на чужий сайт | `url_has_allowed_host_and_scheme()` |
+| API-дія без перевірки власника | учасник групи змінює чужу нотатку | `note.user_id != request.user.id` → `PermissionDenied` |
+| керувати групою може будь-який учасник | видалення групи з усією історією чату | `GroupOwnership` + `can_manage_group()` |
+| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_membership()` у `receive()` + подія `member.removed` |
+| view перехоплює `Exception` і віддає traceback | витік шляхів, версій, змінних | не перехоплювати; при `DEBUG=False` Django віддає сторінку 500 |
+
+**Документація:**
+
+- [Безпека в Django](https://docs.djangoproject.com/en/5.2/topics/security/), [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [`DEBUG`](https://docs.djangoproject.com/en/5.2/ref/settings/#debug), [Deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
+- [Q-об'єкти](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects), [`distinct()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct), [`MultipleObjectsReturned`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#multipleobjectsreturned)
+- [`OneToOneField`](https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [Міграції](https://docs.djangoproject.com/en/5.2/topics/migrations/), [`on_commit`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+- [`LoginView` і `next`](https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView), [OWASP: Unvalidated Redirects](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
+- [DRF permissions](https://www.django-rest-framework.org/api-guide/permissions/), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html), [Channels authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html)

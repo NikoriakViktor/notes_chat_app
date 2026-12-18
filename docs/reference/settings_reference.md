@@ -9,8 +9,10 @@
 | Змінна | Default (dev) | Production | Де встановлюється |
 |--------|--------------|-----------|------------------|
 | `SECRET_KEY` | `django-insecure-...` | Унікальний 50+ символів | `.env` → `os.environ` |
-| `DEBUG` | `True` | `False` | `.env` → `os.environ` |
-| `ALLOWED_HOSTS` | `['*']` або `['localhost']` | Конкретні домени | `.env` → `os.environ` |
+| `DEBUG` | `False` (`DJANGO_DEBUG=0`); `True` лише з `DJANGO_DEBUG=1` | `False` | `DJANGO_DEBUG` у `.env` → `os.environ` |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` (+ `nginx,web` у Docker) | Конкретні домени, ніколи `'*'` | `DJANGO_ALLOWED_HOSTS` у `.env` → `os.environ` (+ `WEB_HOST`, `NGROK_DOMAIN`) |
+| `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`, `SECURE_HSTS_SECONDS` | вимкнено (`DJANGO_SECURE=0`) | `DJANGO_SECURE=1` | `DJANGO_SECURE`, `DJANGO_HSTS_SECONDS` у `.env` |
+| `SECURE_SSL_REDIRECT` | `False` | `True` лише якщо redirect не робить nginx | `DJANGO_SSL_REDIRECT` у `.env` |
 | `DATABASE_URL` | PostgreSQL URL (обов'язково, з `docker-compose.yml`) | PostgreSQL URL | `.env` → `os.environ` |
 | `REDIS_URL` | Не встановлено | `redis://redis:6379/0` | `.env` → `os.environ` |
 
@@ -154,16 +156,45 @@ STATICFILES_DIRS = []
 ## CSRF і security
 
 ```python
-# Для ngrok (HTTPS):
-_ngrok_domain = os.environ.get('NGROK_DOMAIN', '')
-CSRF_TRUSTED_ORIGINS = [f'https://{_ngrok_domain}'] if _ngrok_domain else []
+# ALLOWED_HOSTS — лише явно дозволені домени (не '*'):
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
+# WEB_HOST — ім'я контейнера, за яким Selenium звертається до live server у тестах.
+if os.environ.get("WEB_HOST"):
+    ALLOWED_HOSTS.append(os.environ["WEB_HOST"])
 
-# Production HTTPS (розкоментувати після отримання SSL сертифіката):
-# SESSION_COOKIE_SECURE = True
-# CSRF_COOKIE_SECURE = True
-# SECURE_SSL_REDIRECT = True
-# SECURE_HSTS_SECONDS = 31536000
+# Для ngrok (HTTPS): домен додається і в CSRF_TRUSTED_ORIGINS, і в ALLOWED_HOSTS
+_ngrok_domain = os.environ.get('NGROK_DOMAIN', '')
+_extra_csrf_origins = [
+    origin.strip()
+    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+CSRF_TRUSTED_ORIGINS = _extra_csrf_origins
+if _ngrok_domain:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{_ngrok_domain}')
+    ALLOWED_HOSTS.append(_ngrok_domain)
+
+# Production HTTPS — вмикається через env (DJANGO_SECURE=1 на сервері з SSL):
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE
+CSRF_COOKIE_SECURE = _SECURE
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
 ```
+
+| Env | Значення за замовчуванням | Що робить |
+|-----|---------------------------|-----------|
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` (у `docker-compose.yml`: `localhost,127.0.0.1,[::1],nginx,web`) | список хостів через кому → `ALLOWED_HOSTS`; чужий `Host` → 400 |
+| `DJANGO_SECURE` | `0` | `1` → `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`, HSTS |
+| `DJANGO_HSTS_SECONDS` | `3600` | `SECURE_HSTS_SECONDS`, лише при `DJANGO_SECURE=1`; після перевірки — `31536000` |
+| `DJANGO_SSL_REDIRECT` | `0` | `1` → `SECURE_SSL_REDIRECT`; не потрібно, якщо HTTP → HTTPS робить nginx |
+
+Локально `DJANGO_SECURE=0`: cookie з прапорцем `Secure` не надсилаються по `http://localhost`.
+Документація: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds), [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect), [`SECURE_PROXY_SSL_HEADER`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header), [Deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).
 
 ---
 
@@ -245,13 +276,28 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ```
 .env файл:
-  SECRET_KEY, DEBUG, ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
+  SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
+  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT, CSRF_TRUSTED_ORIGINS,
   NGROK_DOMAIN, NGROK_AUTHTOKEN, SEED_DEMO_DATA
 
 settings.py (читає з os.environ):
   всі вищезазначені + INSTALLED_APPS, MIDDLEWARE, CHANNEL_LAYERS, CELERY_*, STATIC_ROOT, ...
 
 docker-compose.yml (передає у контейнер):
-  DATABASE_URL, REDIS_URL, SECRET_KEY, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST,
+  DATABASE_URL, REDIS_URL, SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS,
+  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT,
+  CSRF_TRUSTED_ORIGINS, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST (лише сервіс selenium-tests),
   DJANGO_SETTINGS_MODULE (для celery-worker і celery-beat)
 ```
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `ALLOWED_HOSTS = ['*']` | будь-який `Host` приймається, підроблені абсолютні посилання | `DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com` |
+| `DEBUG=True` у production | traceback з налаштуваннями й змінними видно всім | `DJANGO_DEBUG=0` (значення за замовчуванням) |
+| `SESSION_COOKIE_SECURE = True` прямо в `settings.py` | локально по `http://` не вдається увійти | `DJANGO_SECURE=1` лише на сервері з HTTPS |
+| одразу `SECURE_HSTS_SECONDS = 31536000` | якщо HTTPS зламається, браузери рік не відкриють сайт по HTTP | старт з `DJANGO_HSTS_SECONDS=3600` |
+| `DJANGO_SSL_REDIRECT=1`, коли redirect уже робить nginx | зайвий шар redirect; за проксі без `SECURE_PROXY_SSL_HEADER` — нескінченний цикл | redirect в одному місці |
