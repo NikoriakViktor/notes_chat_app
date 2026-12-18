@@ -325,13 +325,13 @@ add_user_to_group(group, username)
 
 ```python
 class GroupChatConsumer(AsyncWebsocketConsumer):
-    async def connect(self)          # auth + membership check → accept or close
+    async def connect(self)          # auth + membership check → accept, or accept + close(4001/4003/4004)
     async def disconnect(self, code) # group_discard
     async def receive(self, text_data) # JSON parse → save_message → group_send
     async def chat_message(self, event) # broadcast from the channel layer → send to the client
 
     # sync helpers (called via database_sync_to_async)
-    def check_membership(self, group_pk, user)  → bool
+    def check_access(self, group_pk, user)      → 'ok' | 'not_member' | 'not_found'
     def load_history(self, group_pk)            → list[dict]  # the latest 50
     def save_message(self, group_pk, user, content) → ChatMessage
 ```
@@ -394,8 +394,9 @@ If the result is `None`, the view returns `Http404`.
 ### WebSocket authentication
 
 `AuthMiddlewareStack` reads the session cookie during the WS handshake → `scope["user"]`.
-The consumer checks `user.is_authenticated` and `check_membership()` in `connect()`.
-An unauthenticated user or a non-member → `await self.close()`.
+The consumer checks `user.is_authenticated` and `check_access()` in `connect()`.
+An unauthenticated user → `accept()` + `close(code=4001)`, a non-member → `4003`, no such group → `4004`:
+the browser sees the reason in `event.code`, and `group_chat.js` does not reconnect.
 
 ---
 
@@ -493,7 +494,7 @@ Browser JS                 Nginx      Uvicorn   GroupChatConsumer    Redis
     |  (Cookie: sessionid=...)            |              |               |
     |                        |-- upgrade ->             |               |
     |                        |           |-- connect() ->               |
-    |                        |           |   check_membership()         |
+    |                        |           |   check_access()             |
     |                        |           |   group_add(channel_name) -->|
     |                        |           |   accept() + load_history()  |
     |<-- history JSON --------|-----------|<- send() ----|               |

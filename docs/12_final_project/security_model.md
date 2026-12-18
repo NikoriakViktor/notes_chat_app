@@ -105,19 +105,20 @@ def note_edit(request, pk):
 1. **Origin** — `notes_project/asgi.py` обгортає WebSocket-стек в `AllowedHostsOriginValidator`:
    handshake зі сторінки чужого домену (заголовок `Origin` не з `ALLOWED_HOSTS`) відхиляється ще до consumer'а.
    Це захист від Cross-Site WebSocket Hijacking.
-2. **`GroupChatConsumer.connect()`** — `scope["user"].is_authenticated` і `check_membership(group_pk, user)` через
-   `database_sync_to_async` до `accept()`. Анонім або не учасник → `self.close()` без коду до `accept()`, handshake відхиляється.
+2. **`GroupChatConsumer.connect()`** — `scope["user"].is_authenticated` і `check_access(group_pk, user)` через
+   `database_sync_to_async`. Відмова — `reject(code)`: `accept()`, потім `close(code=4001/4003/4004)`, без `group_add()` і без history.
+   Так браузер отримує причину в `event.code`, а `group_chat.js` не перепідключається.
 3. **Повторна перевірка на відкритому з'єднанні:**
-    - `receive()` викликає `check_membership()` перед збереженням кожного повідомлення → не учасник → `close(code=4003)`;
+    - `receive()` викликає `check_access()` перед збереженням кожного повідомлення → не учасник → `close(code=4003)`, групи немає → `close(code=4004)`;
     - `services.remove_user_from_group()` після коміту (`transaction.on_commit`) надсилає в channel layer подію
       `member.removed` → `member_removed()` закриває сокет саме цього користувача з кодом `4003`;
     - `services.delete_group()` надсилає `group.deleted` → `group_deleted()` закриває всі сокети групи з кодом `4004`.
 
 | Код закриття | Коли |
 |--------------|------|
-| без коду, до `accept()` | анонім або не учасник під час `connect()` |
-| `4003` | доступ відкликано (виключили або вийшов з групи) |
-| `4004` | групу видалено |
+| `4001` | анонім під час `connect()` |
+| `4003` | не учасник під час `connect()` або доступ відкликано (виключили, вийшов з групи) |
+| `4004` | групи немає під час `connect()` або її видалено |
 
 ---
 
@@ -161,7 +162,8 @@ WebSocket з'єднання не підлягають CSRF (окремий пр�
 | `?next=` без перевірки | open redirect на чужий сайт | `url_has_allowed_host_and_scheme()` |
 | API-дія без перевірки власника | учасник групи змінює чужу нотатку | `note.user_id != request.user.id` → `PermissionDenied` |
 | керувати групою може будь-який учасник | видалення групи з усією історією чату | `GroupOwnership` + `can_manage_group()` |
-| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_membership()` у `receive()` + подія `member.removed` |
+| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_access()` у `receive()` + подія `member.removed` |
+| відмова через `close()` до `accept()` | браузер бачить `1006`, клієнт перепідключається без кінця | `accept()` + `close(code=4001/4003/4004)` |
 | view перехоплює `Exception` і віддає traceback | витік шляхів, версій, змінних | не перехоплювати; при `DEBUG=False` Django віддає сторінку 500 |
 
 **Документація:**

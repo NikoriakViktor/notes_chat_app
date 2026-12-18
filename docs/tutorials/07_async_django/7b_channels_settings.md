@@ -317,8 +317,9 @@ F12 → вкладка Network → фільтр "WS"
    ─ З'явився → кліки на нього → Status → Messages
 
 2. Status 101 Switching Protocols → WS встановлений ✓
-3. Status 403 → consumer викликав close() до accept() (не залогінений
-                або не член групи) або AllowedHostsOriginValidator відхилив Origin
+   Одразу закрито з кодом 4001 / 4003 / 4004 → consumer відмовив
+                (не залогінений / не член групи / групи немає)
+3. Status 403 → AllowedHostsOriginValidator відхилив Origin
                 (домену немає в ALLOWED_HOSTS)
 4. Status 404 → URL не знайдений → перевір routing.py
 5. Status 500 → помилка в Consumer або asgi.py → перевір логи

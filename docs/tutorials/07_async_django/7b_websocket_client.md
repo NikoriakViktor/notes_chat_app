@@ -38,11 +38,12 @@ ws.close()                                        // закрити з'єдна�
 |-----|----------|
 | `1000` | Нормальне закриття — НЕ перепідключатись |
 | `1001` | Сторінка закривається — НЕ перепідключатись |
-| `1006` | Аварійне (інтернет обірвався) — перепідключитись |
-| `4001` | Custom (приклад): не авторизований — у notes_chat_app не використовується |
-| `4003` | Custom (приклад): не є членом групи — у notes_chat_app не використовується |
+| `1006` | Аварійне (інтернет обірвався, сервер впав, handshake відхилено) — перепідключитись |
+| `4001` | Не авторизований (сесія завершилась) — НЕ перепідключатись |
+| `4003` | Не є членом групи / виключений — НЕ перепідключатись |
+| `4004` | Групу видалено — НЕ перепідключатись |
 
-Коди `4000–4999` застосунок може обрати сам. `GroupChatConsumer` у цьому проєкті відхиляє з'єднання звичайним `close()` до `accept()`, тому браузер бачить `1006`.
+Коди `4000–4999` застосунок обирає сам. `GroupChatConsumer` відмовляє через `accept()` + `close(code=...)`, тому браузер отримує саме `4001`/`4003`/`4004` (див. [7B. Consumer](7b_consumer.md#що-перевіряти-у-connect)).
 
 ---
 
@@ -75,14 +76,22 @@ ws.close()                                        // закрити з'єдна�
     const WS_URL   = `${protocol}://${window.location.host}/ws/groups/${GROUP_PK}/chat/`;
 
     let socket = null;
+    // Відмова в доступі від сервера: перепідключення не допоможе
+    const FATAL_CLOSE_CODES = {
+        4001: 'Сесія завершилась. Увійдіть знову, щоб продовжити чат.',
+        4003: 'Ви більше не є учасником цієї групи.',
+        4004: 'Цю групу видалено.',
+    };
     // Exponential backoff: 1с → 2с → 4с ... → максимум 30с
     let reconnectDelay = 1000;
 
     function connect() {
         setStatus('connecting');
         socket = new WebSocket(WS_URL);
+        let opened = false;
 
         socket.onopen = function () {
+            opened = true;
             setStatus('connected');
             reconnectDelay = 1000; // скидаємо backoff після успішного підключення
             inputEl.disabled = false;
@@ -101,6 +110,11 @@ ws.close()                                        // закрити з'єдна�
             }
             // history — з load_history() при connect(); message — real-time з chat_message()
             if (data.type === 'history' || data.type === 'message') {
+                // Після перепідключення history приходить знову: показані message_id пропускаємо
+                if (data.message_id &&
+                    messagesEl.querySelector(`[data-message-id="${data.message_id}"]`)) {
+                    return;
+                }
                 appendMessage(data);
             }
         };
@@ -111,16 +125,24 @@ ws.close()                                        // закрити з'єдна�
         };
 
         socket.onclose = function (event) {
-            setStatus('disconnected');
             inputEl.disabled = true;
             sendBtnEl.disabled = true;
 
-            // Не перепідключаємось при 1000/1001 (навмисне закриття); інакше backoff + jitter 0–1с
-            if (event.code !== 1000 && event.code !== 1001) {
-                const jitter = Math.random() * 1000;
-                setTimeout(connect, reconnectDelay + jitter);
-                reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+            // 4001/4003/4004: сервер відмовив — показуємо причину, не перепідключаємось
+            if (event.code in FATAL_CLOSE_CODES) {
+                showFatal(FATAL_CLOSE_CODES[event.code]);
+                return;
             }
+            // 1000/1001: навмисне закриття
+            if (event.code === 1000 || event.code === 1001) {
+                setStatus('closed');
+                return;
+            }
+            // 1006 тощо: обрив мережі → backoff + jitter 0–1с
+            setStatus(opened ? 'disconnected' : 'unreachable');
+            const jitter = Math.random() * 1000;
+            setTimeout(connect, reconnectDelay + jitter);
+            reconnectDelay = Math.min(reconnectDelay * 2, 30000);
         };
     }
 
@@ -178,13 +200,28 @@ ws.close()                                        // закрити з'єдна�
         connecting:   { color: '#ffc107', text: 'Підключення...' },
         connected:    { color: '#198754', text: 'Підключено' },
         disconnected: { color: '#6c757d', text: 'Відключено. Перепідключення...' },
+        unreachable:  { color: '#6c757d', text: 'Сервер недоступний. Повторна спроба...' },
+        closed:       { color: '#6c757d', text: 'З\'єднання закрито' },
+        denied:       { color: '#dc3545', text: 'Доступ до чату закрито' },
         error:        { color: '#dc3545', text: 'Помилка з\'єднання' },
     };
 
-    function setStatus(key) {
+    function setStatus(key, text) {
         const cfg = STATUS_CONFIG[key] || STATUS_CONFIG.error;
         statusDotEl.style.background = cfg.color;
-        statusTextEl.textContent = cfg.text;
+        statusTextEl.textContent = text || cfg.text;
+    }
+
+    // Відмова сервера (4001/4003/4004): статус + повідомлення у стрічці (textContent — без XSS)
+    function showFatal(text) {
+        setStatus('denied', text);
+        placeholderEl.style.display = 'none';
+        const notice = document.createElement('div');
+        notice.className = 'alert alert-warning text-center my-2';
+        notice.setAttribute('role', 'alert');
+        notice.textContent = text;
+        messagesEl.appendChild(notice);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     // ── XSS PREVENTION ──
@@ -210,7 +247,9 @@ ws.close()                                        // закрити з'єдна�
 - код загорнуто в **IIFE** `(function () { ... }())` — скрипт підключається в кінці сторінки, тому `DOMContentLoaded` не потрібен;
 - `GROUP_PK` і `USERNAME` читаються з прихованого `div#chat-config`; `USERNAME` потрібен, щоб показувати свої повідомлення праворуч;
 - статус з'єднання показують два елементи: кольорова крапка `#status-dot` і текст `#status-text`;
-- перепідключення: при будь-якому коді, крім `1000`/`1001`, затримка подвоюється від 1 с до максимуму 30 с, плюс випадковий jitter 0–1 с; ліміту спроб немає;
+- відмова сервера (`4001`/`4003`/`4004`) — кінцевий стан: `showFatal()` пише причину в статус і в стрічку чату, нового підключення немає;
+- перепідключення — лише після обриву (`1006` тощо): затримка подвоюється від 1 с до максимуму 30 с, плюс випадковий jitter 0–1 с; ліміту спроб немає;
+- після перепідключення сервер знову надсилає 50 останніх повідомлень; повідомлення з `message_id`, який уже є в `data-message-id`, пропускається — дублів немає, а пропущені під час обриву (новіші) додаються в кінець;
 - фрейми з `type: 'error'` клієнт не обробляє — consumer їх і не надсилає.
 
 ---
@@ -297,12 +336,14 @@ const GROUP_PK = config.dataset.groupPk;
 
 ```
 connecting → connected → (якщо аварія) disconnected → (авторепідключення) connecting → ...
+connecting → connected → (сервер відмовив) denied   ← кінцевий стан
 
 Логіка авторепідключення (socket.onclose):
-  1000 = нормальне закриття    → НЕ перепідключатись
-  1001 = сторінка закривається → НЕ перепідключатись
+  4001 / 4003 / 4004 = сервер відмовив  → НЕ перепідключатись, показати причину
+  1000 = нормальне закриття            → НЕ перепідключатись
+  1001 = сторінка закривається         → НЕ перепідключатись
   будь-який інший код (зокрема 1006: інтернет, сервер впав,
-  або сервер відхилив handshake) → перепідключитись
+  або handshake відхилено, напр. чужий Origin) → перепідключитись
 
 Exponential backoff з jitter:
   Спроба 1: через ~1000ms (+ 0–1000ms jitter)
@@ -311,8 +352,8 @@ Exponential backoff з jitter:
   ...
   Максимум: 30000ms (Math.min(reconnectDelay * 2, 30000))
   Ліміту спроб немає; після успішного onopen затримка скидається до 1000ms.
-  Відмова в доступі (не член групи) теж приходить як 1006,
-  тому клієнт продовжує спроби з backoff до 30 с.
+  1006 ще до onopen (сервер недоступний або відхилив handshake) у браузері
+  не розрізнити — статус «Сервер недоступний», спроби тривають.
 ```
 
 ### Два типи повідомлень від сервера
@@ -438,6 +479,16 @@ DevTools → Network → WS вкладка:
 > **Щоб побачити різницю:** спробуй уявити той самий чат через polling (GET кожні 2 сек).
 > При WebSocket — один рядок (WS-з'єднання).
 > При polling — новий рядок кожні 2 секунди, навіть коли ніхто нічого не пише.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| Перепідключення на будь-який код, крім `1000`/`1001` | Виключений учасник або видалена група — нескінченні спроби кожні 30 с | `4001`/`4003`/`4004` — кінцевий стан із повідомленням, backoff лише після обриву |
+| `appendMessage()` для кожного history-фрейму | Після перепідключення ті самі 50 повідомлень з'являються вдруге | Пропускати `message_id`, який уже показаний |
+| Користувацький текст через `innerHTML` без `escapeHtml()` | XSS | `escapeHtml()` або `textContent` |
 
 ---
 

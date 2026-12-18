@@ -64,7 +64,7 @@ window.FLOW = {
   },
   {
    "id": "deny",
-   "label": "③ Не увійшов / не учасник ⛔",
+   "label": "③ Не увійшов / не учасник / групи немає ⛔",
    "color": "#e0533d",
    "seq": [
     "browser",
@@ -74,7 +74,7 @@ window.FLOW = {
     "urlrouter",
     "connect",
     "reject",
-    "reconnect"
+    "fatal"
    ],
    "edges": [
     "e1",
@@ -173,10 +173,10 @@ window.FLOW = {
    "cat": "client",
    "ic": "🔁",
    "title": "onclose → backoff",
-   "sub": "1 с → 2 с → 4 с … ≤ 30 с + jitter",
+   "sub": "1006: 1 с → 2 с … ≤ 30 с",
    "d": {
     "tag": "Клієнт · перепідключення",
-    "lead": "Будь-яке закриття з кодом, <b>відмінним від 1000 і 1001</b>, запускає нову спробу <code>connect()</code>. Затримка подвоюється до 30 с, <code>onopen</code> скидає її до 1 с. На сервері в цей час <code>disconnect()</code> робить <code>group_discard</code>.",
+    "lead": "Обрив мережі чи перезапуск сервера (<b>1006</b>) запускає нову спробу <code>connect()</code>. Затримка подвоюється до 30 с, <code>onopen</code> скидає її до 1 с. Коди відмови <b>4001 / 4003 / 4004</b> сюди не потрапляють — це кінцевий стан.",
     "code": [
      [
       "",
@@ -184,27 +184,19 @@ window.FLOW = {
      ],
      [
       "",
-      "    setStatus('disconnected');"
-     ],
-     [
-      "",
       "    …"
      ],
      [
       "",
-      "    if (event.code !== 1000 && event.code !== 1001) {"
+      "    if (event.code in FATAL_CLOSE_CODES) {"
      ],
      [
       "",
-      "        const jitter = Math.random() * 1000;"
+      "        showFatal(FATAL_CLOSE_CODES[event.code]);"
      ],
      [
       "",
-      "        setTimeout(connect, reconnectDelay + jitter);"
-     ],
-     [
-      "",
-      "        reconnectDelay = Math.min(reconnectDelay * 2, 30000);"
+      "        return;"
      ],
      [
       "",
@@ -212,11 +204,42 @@ window.FLOW = {
      ],
      [
       "",
+      "    if (event.code === 1000 || event.code === 1001) {"
+     ],
+     [
+      "",
+      "        setStatus('closed');"
+     ],
+     [
+      "",
+      "        return;"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
+      "    setStatus(opened ? 'disconnected' : 'unreachable');"
+     ],
+     [
+      "",
+      "    const jitter = Math.random() * 1000;"
+     ],
+     [
+      "",
+      "    setTimeout(connect, reconnectDelay + jitter);"
+     ],
+     [
+      "",
+      "    reconnectDelay = Math.min(reconnectDelay * 2, 30000);"
+     ],
+     [
+      "",
       "};"
      ]
     ],
-    "note": "Коди <b>1006</b> (відхилений handshake, обрив), <b>4003</b> і <b>4004</b> теж не 1000, тому клієнт перепідключається <b>без кінця</b> (раз на ≤ 30 с), навіть якщо доступу вже немає. Після вдалого перепідключення історія приходить знову, а <code>appendMessage()</code> не очищає список — повідомлення в DOM дублюються.",
-    "danger": true,
+    "note": "1006 ще до <code>onopen</code> (сервер недоступний або <code>Origin</code> відхилено, HTTP 403) браузер не відрізняє від обриву — статус «Сервер недоступний», спроби тривають.",
     "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose"
    }
   },
@@ -421,7 +444,7 @@ window.FLOW = {
      ],
      [
       "",
-      "    await self.close()"
+      "    await self.reject(4001)"
      ],
      [
       "",
@@ -433,23 +456,23 @@ window.FLOW = {
      ],
      [
       "",
-      "is_member = await self.check_membership(self.group_pk, self.user)"
+      "access = await self.check_access(self.group_pk, self.user)"
      ],
      [
       "",
-      "if not is_member:"
+      "if access != 'ok':"
      ],
      [
       "",
-      "    await self.close()"
+      "    await self.reject(4004 if access == 'not_found' else 4003)"
      ],
      [
       "",
       "    return"
      ]
     ],
-    "note": "<code>check_membership</code> повертає <code>False</code> і для неіснуючої групи (<code>Group.DoesNotExist</code>).",
-    "src": "notes_app/consumers.py · connect() · check_membership()"
+    "note": "<code>check_access</code> розрізняє «групи немає» (<code>'not_found'</code> → 4004) і «не учасник» (<code>'not_member'</code> → 4003).",
+    "src": "notes_app/consumers.py · connect() · check_access()"
    }
   },
   {
@@ -460,27 +483,98 @@ window.FLOW = {
    "h": 84,
    "cat": "err",
    "ic": "⛔",
-   "title": "close() до accept()",
-   "sub": "handshake відхилено → HTTP 403",
+   "title": "accept() + close(code)",
+   "sub": "101 → close 4001 / 4003 / 4004",
    "d": {
-    "tag": "Відмова",
-    "lead": "<code>close()</code> <b>до</b> <code>accept()</code> означає: з'єднання не відкрилось. Сервер відповідає на handshake 403 замість 101, а браузер отримує <code>onerror</code> і <code>onclose</code> з кодом <b>1006</b>.",
+    "tag": "Відмова з кодом",
+    "lead": "<code>reject()</code> спершу приймає з'єднання, а потім закриває його <b>з кодом причини</b>. До групи consumer не підписаний і history не надсилав — нічого не витікає.",
     "code": [
+     [
+      "",
+      "async def reject(self, code):"
+     ],
+     [
+      "",
+      "    await self.accept()"
+     ],
+     [
+      "",
+      "    await self.close(code=code)"
+     ],
      [
       "c",
       "# notes_app/tests/test_consumers.py"
      ],
      [
       "",
-      "connected, _ = await communicator.connect()"
+      "self.assertEqual(output['type'], 'websocket.close')"
      ],
      [
       "",
-      "self.assertFalse(connected)   # anonymous / non-member"
+      "self.assertEqual(output.get('code'), 4003)"
      ]
     ],
-    "note": "Сюди потрапляють: сесія закінчилась або користувач вийшов (AnonymousUser), не учасник, група видалена. Власного коду закриття (4003) браузер тут <b>не побачить</b> — лише 1006.",
-    "src": "notes_app/consumers.py · connect()"
+    "note": "<code>close()</code> <b>до</b> <code>accept()</code> Channels перетворює на HTTP 403, і браузер бачить лише 1006 — так само, як обрив мережі. Тому спершу <code>accept()</code>.",
+    "src": "notes_app/consumers.py · reject()"
+   }
+  },
+  {
+   "id": "fatal",
+   "x": 185,
+   "y": 820,
+   "w": 290,
+   "h": 84,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "showFatal(причина)",
+   "sub": "без перепідключення",
+   "d": {
+    "tag": "Клієнт · відмова",
+    "lead": "<code>onclose</code> отримує <b>4001</b> (сесія завершилась), <b>4003</b> (не учасник) або <b>4004</b> (групу видалено): статус і повідомлення в стрічці чату, нових спроб немає.",
+    "code": [
+     [
+      "",
+      "const FATAL_CLOSE_CODES = {"
+     ],
+     [
+      "",
+      "    4001: 'Сесія завершилась. Увійдіть знову, щоб продовжити чат.',"
+     ],
+     [
+      "",
+      "    4003: 'Ви більше не є учасником цієї групи.',"
+     ],
+     [
+      "",
+      "    4004: 'Цю групу видалено.',"
+     ],
+     [
+      "",
+      "};"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "if (event.code in FATAL_CLOSE_CODES) {"
+     ],
+     [
+      "",
+      "    showFatal(FATAL_CLOSE_CODES[event.code]);"
+     ],
+     [
+      "",
+      "    return;"
+     ],
+     [
+      "",
+      "}"
+     ]
+    ],
+    "note": "<code>showFatal()</code> пише текст через <code>textContent</code>, тож HTML у ньому не виконується.",
+    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose · showFatal()"
    }
   },
   {
@@ -577,7 +671,7 @@ window.FLOW = {
       "return messages"
      ]
     ],
-    "note": "Повертаємо <b>list</b>, а не QuerySet: лінивий QuerySet в async-коді дав би <code>SynchronousOnlyOperation</code>.",
+    "note": "Повертаємо <b>list</b>, а не QuerySet: лінивий QuerySet в async-коді дав би <code>SynchronousOnlyOperation</code>. Після перепідключення ці 50 кадрів приходять знову — клієнт пропускає вже показані <code>message_id</code>.",
     "src": "notes_app/consumers.py · load_history()"
    }
   },
@@ -679,7 +773,7 @@ window.FLOW = {
    "h": 76,
    "cat": "orm",
    "ic": "💾",
-   "title": "check_membership + save_message",
+   "title": "check_access + save_message",
    "sub": "@database_sync_to_async → INSERT ChatMessage",
    "d": {
     "tag": "Перевірка і запис у БД",
@@ -687,11 +781,15 @@ window.FLOW = {
     "code": [
      [
       "",
-      "if not await self.check_membership(self.group_pk, self.user):"
+      "access = await self.check_access(self.group_pk, self.user)"
      ],
      [
       "",
-      "    await self.close(code=4003)"
+      "if access != 'ok':"
+     ],
+     [
+      "",
+      "    await self.close(code=4004 if access == 'not_found' else 4003)"
      ],
      [
       "",
@@ -734,7 +832,7 @@ window.FLOW = {
       "    )"
      ]
     ],
-    "note": "Тут <code>close(code=4003)</code> іде <b>після</b> <code>accept()</code>, тож браузер справді бачить 4003. Без <code>database_sync_to_async</code> — <code>SynchronousOnlyOperation</code>.",
+    "note": "Сокет уже прийнятий, тож браузер отримує 4003 / 4004 і показує причину без перепідключення. Без <code>database_sync_to_async</code> — <code>SynchronousOnlyOperation</code>.",
     "src": "notes_app/consumers.py · receive() · save_message()"
    }
   },
@@ -849,6 +947,22 @@ window.FLOW = {
      ],
      [
       "",
+      "    if (data.message_id &&"
+     ],
+     [
+      "",
+      "        messagesEl.querySelector(`[data-message-id=\"${data.message_id}\"]`)) {"
+     ],
+     [
+      "",
+      "        return;   // уже показане (history після перепідключення)"
+     ],
+     [
+      "",
+      "    }"
+     ],
+     [
+      "",
       "    appendMessage(data);"
      ],
      [
@@ -907,9 +1021,9 @@ window.FLOW = {
   {
    "id": "e7",
    "from": "reject",
-   "to": "reconnect",
+   "to": "fatal",
    "t": "resp",
-   "kind": "vUp"
+   "kind": "v"
   },
   {
    "id": "e8",
@@ -1047,14 +1161,13 @@ window.FLOW = {
    ]
   },
   {
-   "x": 185,
-   "y": 450,
-   "text": "403 → onclose 1006",
+   "x": 262,
+   "y": 752,
+   "text": "close 4001/4003/4004",
    "t": "resp",
    "edges": [
     "e7"
-   ],
-   "rot": true
+   ]
   },
   {
    "x": 22,

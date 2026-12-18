@@ -193,10 +193,22 @@ window.FLOW = {
      ],
      [
       "",
+      "        messages.success(request, '✅ Нагадування додано!')"
+     ],
+     [
+      "",
+      "    else:"
+     ],
+     [
+      "",
+      "        messages.error(request, f'Нагадування не додано. {_form_errors_text(form)}')"
+     ],
+     [
+      "",
       "return redirect('notes_app:note_detail', pk=note_pk)"
      ]
     ],
-    "note": "Невалідна форма теж закінчується redirect — без повідомлення про помилку: помилки форми губляться.",
+    "note": "Форма вбудована в сторінку нотатки, тож після POST завжди redirect. Помилки полів не губляться: <code>messages.error()</code> показує їх на <code>note_detail</code>.",
     "src": "notes_app/views.py · reminder_create()"
    }
   },
@@ -638,6 +650,10 @@ window.FLOW = {
      ],
      [
       "",
+      "        logger.warning('Нагадування %s не надіслано: у користувача %s немає email', …)"
+     ],
+     [
+      "",
       "        continue"
      ],
      [
@@ -669,7 +685,7 @@ window.FLOW = {
       "        sent += 1"
      ]
     ],
-    "note": "Користувач без email: лист не шлеться, але нагадування лишається <code>is_sent=True</code>.",
+    "note": "Користувач без email: лист не шлеться, нагадування лишається <code>is_sent=True</code> (інакше Beat брав би його щохвилини), а в лог воркера йде <code>warning</code>.",
     "src": "notes_app/tasks.py · send_reminder_notifications()"
    }
   },

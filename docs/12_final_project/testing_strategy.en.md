@@ -76,7 +76,7 @@ docker compose run --rm web python manage.py test \
 | IDOR: no access to someone else's note | `test_views.py`, `test_services.py` |
 | Mass assignment: tag filtering by user | `test_services.py` |
 | Form queryset scoping (Tag, Notebook) | `test_forms.py` |
-| WebSocket auth (anonymous → close 4003) | `test_consumers.py` |
+| WebSocket auth (anonymous → close 4001, non-member → 4003, no such group → 4004) | `test_consumers.py` |
 | WebSocket group membership check | `test_consumers.py` |
 | E2E: login, create note, chat | `test_selenium.py` |
 

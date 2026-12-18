@@ -16,15 +16,15 @@ A Consumer is the equivalent of a view, but:
 The browser opens the chat tab:
   ┌─────────────────────────────────────────────────┐
   │ 1. connect()                                     │
-  │    ├── checks authentication (is_authenticated)  │
-  │    ├── checks membership                         │
+  │    ├── is_authenticated? no → reject(4001)       │
+  │    ├── check_access() → reject(4003 / 4004)      │
   │    ├── group_add() → subscribes to the channel   │
   │    ├── accept() → confirms the WS connection     │
   │    └── send() history × N messages               │
   │                                                   │
   │ 2. receive() ← the browser sent a message        │
   │    ├── validates content                          │
-  │    ├── check_membership() again → no: close(4003)│
+  │    ├── check_access() again → close(4003/4004)  │
   │    ├── save_message() → PostgreSQL               │
   │    └── group_send() → broadcast to everyone      │
   │                 │                                 │
@@ -88,18 +88,18 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         self.user = self.scope['user']
 
-        # 1. Authentication: not logged in → close() before accept() → handshake rejected
+        # 1. Authentication: not logged in → code 4001
         if not self.user.is_authenticated:
-            await self.close()
+            await self.reject(4001)
             return
 
         # 2. group_pk from the URL kwargs (the \d+ regex in routing.py guarantees digits)
         self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
 
-        # 3. Membership check (ORM in a worker thread)
-        is_member = await self.check_membership(self.group_pk, self.user)
-        if not is_member:
-            await self.close()
+        # 3. The group exists and the user is a member (ORM in a worker thread)
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.reject(4004 if access == 'not_found' else 4003)
             return
 
         # 4. Channel group name
@@ -125,6 +125,12 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
                 'timestamp': msg['timestamp'].isoformat(),
             }))
 
+    async def reject(self, code):
+        # accept() first, then close(code): the browser receives our code.
+        # Not subscribed to the group, no history sent: nothing leaks.
+        await self.accept()
+        await self.close(code=code)
+
     async def disconnect(self, close_code):
         # hasattr check: in case connect() finished before group_add
         if hasattr(self, 'room_group_name'):
@@ -134,6 +140,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
             )
 
     async def receive(self, text_data):
+        # A connection rejected in connect() accepts no messages
+        if not hasattr(self, 'room_group_name'):
+            return
+
         try:
             data = json.loads(text_data)
             content = data.get('content', '').strip()
@@ -147,8 +157,9 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         # Re-check the membership: connect() checks access only once,
         # but the connection can live for hours. If the user has already been removed
         # from the group (or the group was deleted), do not save the message and close the socket.
-        if not await self.check_membership(self.group_pk, self.user):
-            await self.close(code=4003)
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.close(code=4004 if access == 'not_found' else 4003)
             return
 
         msg = await self.save_message(self.group_pk, self.user, content)
@@ -186,12 +197,13 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
     # ─── ORM helpers ─────────────────────────────────────────────────
 
     @database_sync_to_async
-    def check_membership(self, group_pk, user):
-        try:
-            group = Group.objects.get(pk=group_pk)
-            return group.user_set.filter(pk=user.pk).exists()
-        except Group.DoesNotExist:
-            return False
+    def check_access(self, group_pk, user):
+        group = Group.objects.filter(pk=group_pk).first()
+        if group is None:
+            return 'not_found'
+        if not group.user_set.filter(pk=user.pk).exists():
+            return 'not_member'
+        return 'ok'
 
     @database_sync_to_async
     def load_history(self, group_pk):
@@ -216,7 +228,7 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
 Compared with an "ideal" consumer, the decisions here are deliberately simple:
 
-- a refusal (`not is_authenticated`, not a group member) is a plain `await self.close()` without a custom code. Because `accept()` has not been called yet, the server rejects the handshake (HTTP 403), and the browser sees `onclose` with code `1006`;
+- a refusal in `connect()` is `reject(code)`: `accept()` first, then `close(code=...)`. This way the browser gets `onclose` with code `4001` (not logged in), `4003` (not a member) or `4004` (no such group). The consumer is not subscribed to the channel group yet and has sent no history;
 - an empty or too long (> 2000 characters) message is just ignored; no error is sent to the client. The client-side limit is `maxlength="2000"` on the `<input>`;
 - every frame carries `message_id` (the `ChatMessage` record id), which the JS client stores in `data-message-id`;
 - when access is revoked **after** `accept()`, the consumer closes with a custom code: `4003` means the user is no longer a group member, `4004` means the group was deleted (see [Access revoked during a connection](#access-revoked-during-a-connection)).
@@ -239,18 +251,19 @@ async def connect(self):
 
 # ✅ CORRECT — @database_sync_to_async:
 @database_sync_to_async
-def check_membership(self, group_pk, user):
+def check_access(self, group_pk, user):
     # A regular sync def
     # @database_sync_to_async runs it in the Django thread pool
     # The event loop is free while the thread executes the SQL
-    try:
-        group = Group.objects.get(pk=group_pk)
-        return group.user_set.filter(pk=user.pk).exists()
-    except Group.DoesNotExist:
-        return False
+    group = Group.objects.filter(pk=group_pk).first()
+    if group is None:
+        return 'not_found'
+    if not group.user_set.filter(pk=user.pk).exists():
+        return 'not_member'
+    return 'ok'
 
 async def connect(self):
-    is_member = await self.check_membership(self.group_pk, self.user)
+    access = await self.check_access(self.group_pk, self.user)
     # await = "run it in the thread pool and wait for the result without blocking the event loop"
 ```
 
@@ -260,7 +273,7 @@ async def connect(self):
 Event loop (one thread):
   coroutine connect() is running...
   
-  → encounters: await self.check_membership(...)
+  → encounters: await self.check_access(...)
   → @database_sync_to_async: submit to the thread pool executor
   → Event loop: keeps serving OTHER connections
   
@@ -317,7 +330,7 @@ async def receive(self, text_data):
 
 | Wrapper | When to use | In this project |
 |---------|---------------------|-----------------|
-| `database_sync_to_async` | Django ORM (optimized for Django DB connections) | `check_membership`, `load_history`, `save_message` |
+| `database_sync_to_async` | Django ORM (optimized for Django DB connections) | `check_access`, `load_history`, `save_message` |
 | `sync_to_async` | Any sync code without the DB | _(in async_services.py for `create_note`)_ |
 
 ---
@@ -412,21 +425,27 @@ The full list of checks for a secure Consumer (as they are implemented in `notes
 
 | Check | Code | Reaction in the project |
 |-----------|-----|-----------|
-| Authentication | `if not self.user.is_authenticated` | `close()` before `accept()` |
-| Group membership | `check_membership(group_pk, user)` | `close()` before `accept()` |
+| Authentication | `if not self.user.is_authenticated` | `reject(4001)` |
+| Group membership | `check_access(group_pk, user)` → `'not_member'` | `reject(4003)` |
 | Valid group_pk | the `(?P<group_pk>\d+)` regex in `routing.py` | a non-numeric URL matches no route |
-| Group exists | `except Group.DoesNotExist` in `check_membership` | `close()` before `accept()` |
+| Group exists | `check_access(group_pk, user)` → `'not_found'` | `reject(4004)` |
 | JSON validity | `except (json.JSONDecodeError, AttributeError)` in `receive()` | _(ignore)_ |
 | Empty content | `if not content` | _(ignore)_ |
 | Content length | `len(content) > 2000` | _(ignore)_ |
-| Membership **at the time of the message** | `check_membership()` again in `receive()` | `close(code=4003)`, the message is not saved |
+| Membership **at the time of the message** | `check_access()` again in `receive()` | `close(code=4003)` / `close(code=4004)`, the message is not saved |
 | Removal from the group | the `member_removed()` handler | `close(code=4003)` only for the removed user |
 | Group deletion | the `group_deleted()` handler | `close(code=4004)` for everyone |
 
-`close()` in `connect()` without an argument passes no custom code: the handshake is rejected, and the browser gets `onclose` with code `1006`. After `accept()` the project already uses custom codes: `4003` means no access, `4004` means the group no longer exists. With them the client can tell a refused access from a network drop.
+Why `reject()` calls `accept()` first: Channels turns `close()` before `accept()` into a refused handshake (HTTP 403), and the browser sees only `onclose` with code `1006`, the same as a network drop. After `accept()` the browser receives a close frame with our code:
 
-!!! note "How the JS client reacts to `4003`/`4004`"
-    `notes_app/static/notes_app/js/group_chat.js` reconnects with exponential backoff on any code except `1000` and `1001`, so on `4003`/`4004` as well. The new connection is then rejected by `connect()`, because there is no membership. Checking `event.code === 4003 || event.code === 4004` and showing "chat access closed" without reconnecting is a good exercise.
+| Code | Reason | Where it closes |
+|---|---|---|
+| `4001` | not logged in (for example, the session expired) | `connect()` |
+| `4003` | not a group member / removed | `connect()`, `receive()`, `member_removed()` |
+| `4004` | the group does not exist / was deleted | `connect()`, `receive()`, `group_deleted()` |
+
+!!! note "How the JS client reacts to the codes"
+    `notes_app/static/notes_app/js/group_chat.js` does not reconnect on `4001`/`4003`/`4004`: it shows the reason in the status bar and in the chat feed. On `1006` (network drop, server restart) it reconnects with exponential backoff. See [7B. WebSocket JS client](7b_websocket_client.md).
 
 ### disconnect() cleanup
 
@@ -451,7 +470,7 @@ async def disconnect(self, close_code):
 
 An HTTP view checks permissions on every request, but a WebSocket connection lives for hours. So `connect()` is only the first of three checks:
 
-1. **`receive()`** calls `check_membership()` again before every save; no membership → `close(code=4003)`, no `ChatMessage` is created. This holds even when the event from item 2 did not arrive (for example, Redis is unavailable).
+1. **`receive()`** calls `check_access()` again before every save; no membership → `close(code=4003)`, no group → `close(code=4004)`, no `ChatMessage` is created. This holds even when the event from item 2 did not arrive (for example, Redis is unavailable).
 2. **An event from the service** closes the socket right away, so a removed user who writes nothing does not keep *reading* the chat. After the commit, `services.remove_user_from_group()` and `services.delete_group()` send the `member.removed` and `group.deleted` events to the `chat_group_<pk>` channel group; Channels calls the `member_removed()` method (closes only the removed user's connection, `4003`) and `group_deleted()` (closes all of them, `4004`).
 
 ```python
@@ -502,7 +521,7 @@ sequenceDiagram
     CO-->>CO: different user_id → nothing
 ```
 
-`check_membership()` is wrapped in `@database_sync_to_async` and returns a `bool`, not a QuerySet. Both lines are checked by `GroupChatAccessRevokedTest` (`TransactionTestCase`, because `on_commit()` does not fire in a `TestCase`).
+`check_access()` is wrapped in `@database_sync_to_async` and returns a string (`'ok'` / `'not_member'` / `'not_found'`), not a QuerySet. Both lines are checked by `GroupChatAccessRevokedTest` (`TransactionTestCase`, because `on_commit()` does not fire in a `TestCase`).
 
 **Documentation:** [Channels: Consumers](https://channels.readthedocs.io/en/stable/topics/consumers.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Channels: Testing](https://channels.readthedocs.io/en/stable/topics/testing.html) · [Django: `transaction.on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
 
@@ -520,8 +539,8 @@ sequenceDiagram
     participant DB as PostgreSQL
 
     Viktor_JS->>Viktor_WS: ws.send({content: "Hi!"})
-    Viktor_WS->>DB: check_membership(): still allowed?
-    DB-->>Viktor_WS: True
+    Viktor_WS->>DB: check_access(): still allowed?
+    DB-->>Viktor_WS: 'ok'
     Viktor_WS->>DB: save_message() via database_sync_to_async
     DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
     Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
@@ -542,7 +561,8 @@ This whole path happens **without a single HTTP request**. Only WebSocket frames
 
 | Mistake | Consequence | The right way |
 |---|---|---|
-| Permissions checked only in `connect()` | A removed member keeps reading and writing the chat | `check_membership()` in `receive()` + the `member_removed()` / `group_deleted()` handlers |
+| Permissions checked only in `connect()` | A removed member keeps reading and writing the chat | `check_access()` in `receive()` + the `member_removed()` / `group_deleted()` handlers |
+| `close()` before `accept()` in `connect()` | The browser sees only `1006`, the client cannot tell a refusal from a network drop | `reject(code)`: `accept()`, then `close(code=4001/4003/4004)` |
 | `group_send` directly in the service, before the commit | The consumer closes on a state that can still roll back | `transaction.on_commit(lambda: _notify_group_chat(...))` |
 | ORM directly in `async def receive()` | `SynchronousOnlyOperation` | `@database_sync_to_async`, return a `bool` / `list` |
 | `TestCase` for tests with `on_commit()` | The event is not sent, the test fails for the wrong reason | `TransactionTestCase` |

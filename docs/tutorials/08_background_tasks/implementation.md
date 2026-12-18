@@ -132,6 +132,12 @@ def send_reminder_notifications(batch_size=100):
         user = reminder.note.user
         # (User може бути створений без email через UserCreationForm за замовчуванням)
         if not user.email:
+            # Листа надіслати нікуди: нагадування лишається is_sent=True,
+            # інакше кожен прогін Beat брав би його знову. Але не мовчки — у лог.
+            logger.warning(
+                'Нагадування %s не надіслано: у користувача %s немає email',
+                reminder.pk, user.pk,
+            )
             continue
         try:
             send_mail(
@@ -211,7 +217,10 @@ def _schedule_next(reminder, now=None):
 | Побічні ефекти після коміту | `send_mail()` поза `atomic()` | SMTP не тримає блокування в БД |
 | Відкат позначки | `except` → `update(is_sent=False)` + `logger.exception` | лист не губиться: наступний прогін повторить |
 | Без «пачки» після простою | `while next_at <= now: next_at += delta` | наступний повтор завжди в майбутньому |
+| Користувач без email | `logger.warning(...)`, `is_sent` лишається `True` | нагадування не крутиться щохвилини, а пропуск видно в лозі воркера |
 | Результат | `return sent` | у лозі Celery видно, скільки листів пішло |
+
+**Як насправді працюють повтори.** У `send_reminder_notifications` немає `autoretry_for` чи `self.retry()`: задача не падає через збій SMTP, а сама повертає `is_sent=False`. Повтор — це наступний прогін Beat (`CELERY_BEAT_SCHEDULE`, кожні 60 с), і ліміту спроб немає: поки SMTP недоступний, нагадування пробують щохвилини. `autoretry_for=(Exception,)`, `retry_backoff=True` і `max_retries=3` має інша задача — `send_email_message`.
 
 Покроково — два прогони, що перекриваються. Для наочності `batch_size=2` (за замовчуванням 100). О 10:00 прострочені три нагадування: R11 (`none`, alice), R12 (`daily`, bob), R13 (`none`, carol).
 
@@ -544,6 +553,7 @@ send_reminder_notifications()
 | `remind_at + delta` без перевірки | після простою — серія «минулих» нагадувань | `while next_at <= now: next_at += delta` |
 | `fail_silently=True` і `is_sent=True` за будь-якого результату | лист тихо втрачено | `fail_silently=False`, у `except` повернути `is_sent=False` і `logger.exception` |
 | `send_mail()` усередині `transaction.atomic()` | блокування тримаються, поки відповідає SMTP | побічні ефекти — після коміту |
+| `if not user.email: continue` без логу | нагадування мовчки стає «надісланим» | `logger.warning(...)` перед `continue` |
 
 ### `ModuleNotFoundError: No module named 'celery'`
 

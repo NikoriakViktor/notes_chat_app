@@ -38,11 +38,12 @@ ws.close()                                    // close the connection
 |-----|----------|
 | `1000` | Normal closure — do NOT reconnect |
 | `1001` | The page is closing — do NOT reconnect |
-| `1006` | Abnormal (the internet connection dropped) — reconnect |
-| `4001` | Custom (example): not authenticated — not used in notes_chat_app |
-| `4003` | Custom (example): not a member of the group — not used in notes_chat_app |
+| `1006` | Abnormal (the internet connection dropped, the server crashed, the handshake was refused) — reconnect |
+| `4001` | Not authenticated (the session expired) — do NOT reconnect |
+| `4003` | Not a member of the group / removed — do NOT reconnect |
+| `4004` | The group was deleted — do NOT reconnect |
 
-An application may choose codes `4000–4999` itself. `GroupChatConsumer` in this project rejects a connection with a plain `close()` before `accept()`, so the browser sees `1006`.
+An application chooses codes `4000–4999` itself. `GroupChatConsumer` refuses with `accept()` + `close(code=...)`, so the browser receives exactly `4001`/`4003`/`4004` (see [7B. Consumer](7b_consumer.md#what-to-check-in-connect)).
 
 ---
 
@@ -75,14 +76,22 @@ An application may choose codes `4000–4999` itself. `GroupChatConsumer` in thi
     const WS_URL   = `${protocol}://${window.location.host}/ws/groups/${GROUP_PK}/chat/`;
 
     let socket = null;
+    // Access refused by the server: reconnecting will not help
+    const FATAL_CLOSE_CODES = {
+        4001: 'Сесія завершилась. Увійдіть знову, щоб продовжити чат.',
+        4003: 'Ви більше не є учасником цієї групи.',
+        4004: 'Цю групу видалено.',
+    };
     // Exponential backoff: 1s → 2s → 4s ... → at most 30s
     let reconnectDelay = 1000;
 
     function connect() {
         setStatus('connecting');
         socket = new WebSocket(WS_URL);
+        let opened = false;
 
         socket.onopen = function () {
+            opened = true;
             setStatus('connected');
             reconnectDelay = 1000; // reset the backoff after a successful connection
             inputEl.disabled = false;
@@ -101,6 +110,11 @@ An application may choose codes `4000–4999` itself. `GroupChatConsumer` in thi
             }
             // history comes from load_history() on connect(); message is real-time from chat_message()
             if (data.type === 'history' || data.type === 'message') {
+                // After a reconnect the history arrives again: skip message_ids already shown
+                if (data.message_id &&
+                    messagesEl.querySelector(`[data-message-id="${data.message_id}"]`)) {
+                    return;
+                }
                 appendMessage(data);
             }
         };
@@ -111,16 +125,24 @@ An application may choose codes `4000–4999` itself. `GroupChatConsumer` in thi
         };
 
         socket.onclose = function (event) {
-            setStatus('disconnected');
             inputEl.disabled = true;
             sendBtnEl.disabled = true;
 
-            // Do not reconnect on 1000/1001 (intentional closure); otherwise backoff + 0–1s jitter
-            if (event.code !== 1000 && event.code !== 1001) {
-                const jitter = Math.random() * 1000;
-                setTimeout(connect, reconnectDelay + jitter);
-                reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+            // 4001/4003/4004: the server refused; show the reason, do not reconnect
+            if (event.code in FATAL_CLOSE_CODES) {
+                showFatal(FATAL_CLOSE_CODES[event.code]);
+                return;
             }
+            // 1000/1001: intentional closure
+            if (event.code === 1000 || event.code === 1001) {
+                setStatus('closed');
+                return;
+            }
+            // 1006 and others: a network drop → backoff + 0–1s jitter
+            setStatus(opened ? 'disconnected' : 'unreachable');
+            const jitter = Math.random() * 1000;
+            setTimeout(connect, reconnectDelay + jitter);
+            reconnectDelay = Math.min(reconnectDelay * 2, 30000);
         };
     }
 
@@ -178,13 +200,28 @@ An application may choose codes `4000–4999` itself. `GroupChatConsumer` in thi
         connecting:   { color: '#ffc107', text: 'Підключення...' },
         connected:    { color: '#198754', text: 'Підключено' },
         disconnected: { color: '#6c757d', text: 'Відключено. Перепідключення...' },
+        unreachable:  { color: '#6c757d', text: 'Сервер недоступний. Повторна спроба...' },
+        closed:       { color: '#6c757d', text: 'З\'єднання закрито' },
+        denied:       { color: '#dc3545', text: 'Доступ до чату закрито' },
         error:        { color: '#dc3545', text: 'Помилка з\'єднання' },
     };
 
-    function setStatus(key) {
+    function setStatus(key, text) {
         const cfg = STATUS_CONFIG[key] || STATUS_CONFIG.error;
         statusDotEl.style.background = cfg.color;
-        statusTextEl.textContent = cfg.text;
+        statusTextEl.textContent = text || cfg.text;
+    }
+
+    // A refusal from the server (4001/4003/4004): status + a notice in the feed (textContent: no XSS)
+    function showFatal(text) {
+        setStatus('denied', text);
+        placeholderEl.style.display = 'none';
+        const notice = document.createElement('div');
+        notice.className = 'alert alert-warning text-center my-2';
+        notice.setAttribute('role', 'alert');
+        notice.textContent = text;
+        messagesEl.appendChild(notice);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     // ── XSS PREVENTION ──
@@ -210,7 +247,9 @@ Key details of the real client:
 - the code is wrapped in an **IIFE** `(function () { ... }())`; the script is loaded at the end of the page, so `DOMContentLoaded` is not needed;
 - `GROUP_PK` and `USERNAME` are read from the hidden `div#chat-config`; `USERNAME` is needed to show your own messages on the right;
 - the connection status is shown by two elements: the colored dot `#status-dot` and the text `#status-text`;
-- reconnecting: on any code except `1000`/`1001`, the delay doubles from 1 s up to a maximum of 30 s, plus a random 0–1 s jitter; there is no attempt limit;
+- a refusal from the server (`4001`/`4003`/`4004`) is a final state: `showFatal()` writes the reason into the status bar and the chat feed, no new connection is made;
+- reconnecting happens only after a drop (`1006` and others): the delay doubles from 1 s up to a maximum of 30 s, plus a random 0–1 s jitter; there is no attempt limit;
+- after a reconnect the server sends the last 50 messages again; a message whose `message_id` is already in a `data-message-id` is skipped, so there are no duplicates, and the ones missed during the drop (newer) are added at the end;
 - the client does not handle frames with `type: 'error'`; the consumer does not send them either.
 
 The UI strings stay in Ukrainian, as in the real file: `Підключення...` (Connecting...), `Підключено` (Connected), `Відключено. Перепідключення...` (Disconnected. Reconnecting...), `Помилка з'єднання` (Connection error).
@@ -299,12 +338,14 @@ const GROUP_PK = config.dataset.groupPk;
 
 ```
 connecting → connected → (on failure) disconnected → (auto-reconnect) connecting → ...
+connecting → connected → (the server refused) denied   ← final state
 
 Auto-reconnect logic (socket.onclose):
-  1000 = normal closure        → do NOT reconnect
-  1001 = the page is closing   → do NOT reconnect
+  4001 / 4003 / 4004 = the server refused → do NOT reconnect, show the reason
+  1000 = normal closure                   → do NOT reconnect
+  1001 = the page is closing              → do NOT reconnect
   any other code (including 1006: internet, the server crashed,
-  or the server rejected the handshake) → reconnect
+  or the handshake was refused, e.g. a foreign Origin) → reconnect
 
 Exponential backoff with jitter:
   Attempt 1: after ~1000ms (+ 0–1000ms jitter)
@@ -313,8 +354,8 @@ Exponential backoff with jitter:
   ...
   Maximum: 30000ms (Math.min(reconnectDelay * 2, 30000))
   There is no attempt limit; after a successful onopen the delay resets to 1000ms.
-  A refused access (not a group member) also arrives as 1006,
-  so the client keeps retrying with a backoff of up to 30 s.
+  A 1006 before onopen (the server is down or refused the handshake) cannot
+  be told apart in the browser: status "server unreachable", retries go on.
 ```
 
 ### Two types of messages from the server
@@ -440,6 +481,16 @@ DevTools → Network → WS tab:
 > **To see the difference:** try to imagine the same chat built with polling (a GET every 2 sec).
 > With WebSocket — a single row (the WS connection).
 > With polling — a new row every 2 seconds, even when nobody is writing anything.
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | Correct approach |
+|---|---|---|
+| Reconnecting on any code except `1000`/`1001` | A removed member or a deleted group gets endless attempts every 30 s | `4001`/`4003`/`4004` are a final state with a message, backoff only after a drop |
+| `appendMessage()` for every history frame | After a reconnect the same 50 messages appear a second time | Skip a `message_id` that is already shown |
+| User text through `innerHTML` without `escapeHtml()` | XSS | `escapeHtml()` or `textContent` |
 
 ---
 

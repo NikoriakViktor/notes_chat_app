@@ -515,18 +515,22 @@ window.FLOW = {
    "cat": "ws",
    "ic": "🔁",
    "title": "receive() знову",
-   "sub": "check_membership()",
+   "sub": "check_access()",
    "d": {
     "tag": "Страховка",
-    "lead": "Якщо подія не дійшла, спрацює перевірка в <code>receive()</code>: щойно <code>demo_carol</code> щось напише, членства вже немає → <code>close(code=4003)</code>, <code>ChatMessage</code> не створюється.",
+    "lead": "Якщо подія не дійшла, спрацює перевірка в <code>receive()</code>: щойно <code>demo_carol</code> щось напише, членства вже немає → <code>close(code=4003)</code> (групи немає → 4004), <code>ChatMessage</code> не створюється.",
     "code": [
      [
       "",
-      "if not await self.check_membership(self.group_pk, self.user):"
+      "access = await self.check_access(self.group_pk, self.user)"
      ],
      [
       "",
-      "    await self.close(code=4003)"
+      "if access != 'ok':"
+     ],
+     [
+      "",
+      "    await self.close(code=4004 if access == 'not_found' else 4003)"
      ],
      [
       "",
@@ -584,35 +588,54 @@ window.FLOW = {
    "cat": "client",
    "ic": "👩",
    "title": "Браузер demo_carol",
-   "sub": "onclose: 4003 ≠ 1000 → перепідключення",
+   "sub": "onclose: 4003 / 4004 → showFatal()",
    "d": {
     "tag": "Клієнт",
-    "lead": "Статус «Відключено. Перепідключення...», поле вводу вимкнене. Оскільки 4003/4004 — не 1000 і не 1001, <code>group_chat.js</code> пробує <code>connect()</code> знову.",
+    "lead": "Коди 4003/4004 — відмова сервера, а не обрив: <code>group_chat.js</code> <b>не перепідключається</b>. Статус і повідомлення в стрічці: «Ви більше не є учасником цієї групи.» або «Цю групу видалено.»",
     "code": [
      [
       "",
-      "if (event.code !== 1000 && event.code !== 1001) {"
+      "const FATAL_CLOSE_CODES = {"
      ],
      [
       "",
-      "    const jitter = Math.random() * 1000;"
+      "    …"
      ],
      [
       "",
-      "    setTimeout(connect, reconnectDelay + jitter);"
+      "    4003: 'Ви більше не є учасником цієї групи.',"
      ],
      [
       "",
-      "    reconnectDelay = Math.min(reconnectDelay * 2, 30000);"
+      "    4004: 'Цю групу видалено.',"
+     ],
+     [
+      "",
+      "};"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "if (event.code in FATAL_CLOSE_CODES) {"
+     ],
+     [
+      "",
+      "    showFatal(FATAL_CLOSE_CODES[event.code]);"
+     ],
+     [
+      "",
+      "    return;"
      ],
      [
       "",
       "}"
      ]
     ],
-    "note": "Кожна нова спроба відхиляється в <code>connect()</code> (не учасниця / групи немає) → 1006 → нова спроба. Клієнт не розрізняє коди 4003/4004 і стукає раз на ≤ 30 с, доки вкладка відкрита.",
-    "danger": true,
-    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose"
+    "note": "Поле вводу лишається вимкненим. Backoff-перепідключення — лише для обриву мережі (1006).",
+    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose · showFatal()"
    }
   }
  ],

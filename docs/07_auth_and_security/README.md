@@ -115,14 +115,20 @@ SECURE_SSL_REDIRECT   = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"  # HTT
 async def connect(self):
     user = self.scope['user']
     if not user.is_authenticated:
-        await self.close()      # ← anonymous → відмова
+        await self.reject(4001)  # ← anonymous → відмова з кодом
         return
-    group_pk = self.scope['url_route']['kwargs']['group_pk']
-    is_member = await database_sync_to_async(self.check_membership)(group_pk, user)
-    if not is_member:
-        await self.close()      # ← не член групи → відмова
+    self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
+    access = await self.check_access(self.group_pk, user)
+    if access != 'ok':          # ← групи немає (4004) / не член групи (4003)
+        await self.reject(4004 if access == 'not_found' else 4003)
         return
+    ...
     await self.accept()
+
+async def reject(self, code):
+    # accept() + close(code): браузер бачить код причини, а не 1006
+    await self.accept()
+    await self.close(code=code)
 ```
 
 ---
@@ -133,7 +139,7 @@ async def connect(self):
 |------|-----------|
 | `notes_app/views.py` | `@login_required` на всіх view, `Http404` при None з selector |
 | `notes_app/selectors.py` | `Q(user=user) \| Q(group__in=...)` — core IDOR захист |
-| `notes_app/consumers.py` | `check_membership()` у `connect()` і повторно в `receive()` |
+| `notes_app/consumers.py` | `check_access()` у `connect()` і повторно в `receive()`; відмова — `close(code=4001/4003/4004)` |
 | `notes_project/asgi.py` | `AllowedHostsOriginValidator` — перевірка `Origin` для WebSocket |
 | `notes_project/settings.py` | `SESSION_COOKIE_HTTPONLY`, `X_FRAME_OPTIONS`, `SECURE_SSL_REDIRECT` |
 | `notes_app/tests/test_views.py` | IDOR-тести: alice не може читати bob's note |
@@ -145,7 +151,7 @@ async def connect(self):
 ```text
 Частина VII: @login_required + Q-scoped selector
   → Частина VIII: IDOR test (alice GET /notes/bob_pk/ → 404)
-  → Частина IX: WebSocket connect() → check_membership()
+  → Частина IX: WebSocket connect() → check_access()
 ```
 
 **Zero to Hero:** Крок 5 — додавання auth до notes_chat_app, перший IDOR-тест.
@@ -174,7 +180,7 @@ async def connect(self):
 | `SESSION_COOKIE_SECURE = True` прямо в коді | локально по `http://` не вдається увійти | `DJANGO_SECURE=1` лише на сервері з HTTPS |
 | керувати групою може будь-який учасник | учасник виключає інших або видаляє групу разом з історією чату | `GroupOwnership` + `selectors.can_manage_group()` → `PermissionDenied` |
 | WebSocket без перевірки `Origin` | чужий сайт відкриває чат від імені користувача (CSWSH) | `AllowedHostsOriginValidator` в `asgi.py` |
-| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_membership()` і в `receive()` |
+| членство перевіряється лише в `connect()` | виключений учасник далі пише в чат | `check_access()` і в `receive()` |
 
 Документація: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [Host header](https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html).
 

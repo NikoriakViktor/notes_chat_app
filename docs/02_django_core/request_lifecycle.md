@@ -194,6 +194,8 @@ Response ← XFrameOptions ← Messages ← Auth ← Csrf ← Common ← Session
 | `redirect loop /login/ → /login/` | `@login_required` + `LOGIN_URL` вказує на саму себе |
 | View повертає дані не того юзера | Selector не фільтрує по `user` |
 | `500 SynchronousOnlyOperation` | ORM у async view без `sync_to_async` |
+| Невалідний POST вбудованої форми (`todo_item_add`, `reminder_create`) — redirect і жодного повідомлення | view, що завжди робить redirect, має передати помилки: `messages.error(request, _form_errors_text(form))` |
+| Клік по тегу або «×» на бейджі скидає пошук і записник | посилання без інших параметрів; у `note_list` їх будує `{% filter_query tag=tag.pk %}` (`notes_app/templatetags/note_filters.py`) |
 
 ---
 

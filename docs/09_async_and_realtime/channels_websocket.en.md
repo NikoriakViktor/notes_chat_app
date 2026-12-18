@@ -57,8 +57,8 @@ Django's HTTP protection relies on two things that WebSocket does not have:
 flowchart TD
     subgraph L1["Line 1: a check on every message"]
         direction LR
-        R1["receive()<br>valid content"] --> R2{"check_membership()"}
-        R2 -->|no| R3["close(4003)<br>nothing saved"]
+        R1["receive()<br>valid content"] --> R2{"check_access()"}
+        R2 -->|no| R3["close(4003 / 4004)<br>nothing saved"]
         R2 -->|yes| R4["save_message()<br>group_send()"]
     end
     subgraph L2["Line 2: a push event after an access change"]
@@ -101,7 +101,7 @@ Line 1 guarantees that without membership a message never reaches the database, 
 
 Create a group, open the chat page in two browser sessions and check the broadcast.
 
-Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code `4003` should appear, and new group messages no longer reach it.
+Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code `4003` should appear, and new group messages no longer reach it. The chat status shows «Ви більше не є учасником цієї групи.», and there are no new connection attempts.
 
 ## Review questions
 
@@ -118,7 +118,9 @@ Then remove the second member from the group page without closing their chat tab
 |---|---|---|
 | `"websocket": AuthMiddlewareStack(...)` without the validator | a foreign page reads and writes the chat on behalf of the user | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` |
 | `ALLOWED_HOSTS = ['*']` | the validator lets any `Origin` through | an explicit list in `DJANGO_ALLOWED_HOSTS` |
-| permissions only in `connect()` | a removed member keeps reading and writing | `check_membership()` in `receive()` + the `member.removed` / `group.deleted` events |
+| permissions only in `connect()` | a removed member keeps reading and writing | `check_access()` in `receive()` + the `member.removed` / `group.deleted` events |
+| a refusal in `connect()` through `close()` before `accept()` | the browser sees only `1006` and does not know the reason | `accept()` + `close(code=4001/4003/4004)` |
+| the client reconnects on any code except `1000`/`1001` | endless attempts after `4003`/`4004` | `4001`/`4003`/`4004` are a final state with a message in the chat |
 | `group_send` before the transaction commits | the socket closes on a state that can roll back | `transaction.on_commit()` |
 
 ## Next

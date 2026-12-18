@@ -104,16 +104,19 @@ def create_note(*, user, title, content='', notebook=None, priority=1, group=Non
     return note
 
 def update_note(note, *, title=None, content=None, priority=None,
-                notebook=None, is_pinned=None, group=..., tag_ids=None):
+                notebook=..., is_pinned=None, group=..., tag_ids=None):
     changed = []
     if title is not None:
         note.title = title; changed.append('title')
+    if notebook is not ...: # Ellipsis = "не передано"; None = "прибрати записник"
+        note.notebook = notebook; changed.append('notebook')
     if group is not ...:    # Ellipsis = "не передано"; None = "прибрати групу"
         note.group = group; changed.append('group')
-    if changed:
-        note.save(update_fields=changed)
-    if tag_ids is not None:
-        note.tags.set(Tag.objects.filter(user=note.user, pk__in=tag_ids))
+    with transaction.atomic():  # UPDATE і tags.set() — разом або нічого
+        if changed:
+            note.save(update_fields=[*changed, 'updated_at'])
+        if tag_ids is not None:
+            note.tags.set(Tag.objects.filter(user=note.user, pk__in=tag_ids))
     return note
 ```
 
@@ -157,9 +160,18 @@ def update_note(note, *, title=None, content=None, priority=None,
 - Що таке "fat view"? Назви 3 ознаки fat view.
 - Яка різниця між selector і service? Що з них може мутувати стан?
 - Чому selector повинен повертати матеріалізовані дані (наприклад `list()`) якщо викликається з async-коду?
-- Що означає `group=...` (Ellipsis) у `update_note`? Навіщо потрібен sentinel замість `None`?
+- Що означає `notebook=...` / `group=...` (Ellipsis) у `update_note`? Навіщо потрібен sentinel замість `None`?
 - Як протестувати service без HTTP-запиту?
 - Чому `tag_ids` фільтруються через `Tag.objects.filter(user=note.user, ...)` а не просто `tag_ids`?
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| `if notebook is not None:` в `update_note` | вибір «── Без записника ──» не зберігається: старий записник лишається | sentinel `notebook=...`: `...` — не змінювати, `None` — очистити |
+| `UPDATE` і `tags.set()` без транзакції | помилка на тегах лишає нотатку наполовину оновленою | `with transaction.atomic():` навколо обох кроків |
 
 ---
 

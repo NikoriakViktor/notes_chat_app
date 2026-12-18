@@ -219,8 +219,8 @@ window.FLOW = {
       "csrfmiddlewaretoken=…&text=Купити+лампочки&due_date=2026-12-20"
      ]
     ],
-    "note": "Інтерфейс сам будує ці URL: форма пошуку у <code>templates/layouts/dashboard.html</code> має <code>method=\"get\"</code> і поле <code>name=\"q\"</code>, бокове меню — посилання <code>?notebook=…</code> і <code>?tag=…</code>. Кожне з них несе <b>один</b> параметр; усі три разом view теж приймає (адреса з закладки чи вручну). id <code>1</code>, <code>2</code> — з бази, щойно заповненої <code>seed_demo_data</code>.",
-    "src": "templates/layouts/dashboard.html · notes_app/templates/notes_app/todo_detail.html"
+    "note": "Інтерфейс сам будує цю адресу: фільтри <b>комбінуються</b>. Посилання на записник і тег (бокове меню, теги на картках) додають свій параметр до вже активних — тег <code>{% filter_query %}</code>; форма пошуку (<code>name=\"q\"</code>) несе активні <code>tag</code>/<code>notebook</code> прихованими полями. id <code>1</code>, <code>2</code> — з бази, щойно заповненої <code>seed_demo_data</code>.",
+    "src": "templates/layouts/dashboard.html · notes_app/templatetags/note_filters.py · notes_app/templates/notes_app/todo_detail.html"
    }
   },
   {
@@ -1729,13 +1729,6 @@ window.FLOW = {
       " …>"
      ],
      [
-      "{",
-      [
-       "c",
-       "# note_list.html #}"
-      ]
-     ],
-     [
       [
        "k",
        "{%"
@@ -1748,31 +1741,111 @@ window.FLOW = {
       " active_tag ",
       [
        "k",
-       "or"
+       "%}"
+      ],
+      "<input type=",
+      [
+       "s",
+       "\"hidden\""
+      ],
+      " name=",
+      [
+       "s",
+       "\"tag\""
+      ],
+      " value=",
+      [
+       "s",
+       "\"{{ active_tag.pk }}\""
+      ],
+      ">",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "endif"
+      ],
+      " ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "if"
       ],
       " active_notebook ",
       [
        "k",
-       "or"
+       "%}"
       ],
-      " search ",
+      "<input type=",
+      [
+       "s",
+       "\"hidden\""
+      ],
+      " name=",
+      [
+       "s",
+       "\"notebook\""
+      ],
+      " value=",
+      [
+       "s",
+       "\"{{ active_notebook.pk }}\""
+      ],
+      ">",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "endif"
+      ],
+      " ",
       [
        "k",
        "%}"
-      ],
-      " … Фільтри: …"
+      ]
+     ],
+     [
+      "{",
+      [
+       "c",
+       "# note_list.html #}"
+      ]
      ],
      [
       "<a href=",
       [
        "s",
-       "\"{% url 'notes_app:note_list' %}?tag={{ tag.pk }}\""
+       "\"{% url 'notes_app:note_list' %}{% filter_query tag=tag.pk %}\""
       ],
       " …>"
+     ],
+     [
+      "<a href=",
+      [
+       "s",
+       "\"{% url 'notes_app:note_list' %}{% filter_query tag=None %}\""
+      ],
+      " …>×</a>"
      ]
     ],
-    "note": "Посилання <code>?tag=…</code> на картках і хрестик «×» на бейджах ведуть на <code>note_list</code> <b>без інших параметрів</b> — клік скидає <b>всі</b> фільтри, а не один. Форма пошуку теж не несе <code>tag</code>/<code>notebook</code>.",
-    "src": "notes_app/views.py · note_list; notes_app/templates/notes_app/note_list.html"
+    "note": "<code>filter_query</code> бере активні фільтри з контексту (<code>search</code>, <code>active_tag</code>, <code>active_notebook</code>) і змінює лише один параметр. «×» на бейджі тегу дає <code>/notes/?q=selectors&amp;notebook=1</code> — решта фільтрів лишається. Неіснуючий <code>?tag=999</code> у посилання не потрапить: його вже відкинула валідація.",
+    "src": "notes_app/views.py · note_list; notes_app/templatetags/note_filters.py · filter_query; notes_app/templates/notes_app/note_list.html"
    }
   },
   {
@@ -1899,7 +1972,59 @@ window.FLOW = {
       "(request.POST)"
      ],
      [
-      "        …"
+      "        ",
+      [
+       "k",
+       "if"
+      ],
+      " form.",
+      [
+       "f",
+       "is_valid"
+      ],
+      "():"
+     ],
+     [
+      "            services.",
+      [
+       "f",
+       "add_todo_item"
+      ],
+      "(…)"
+     ],
+     [
+      "            messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'✅ Завдання додано.'"
+      ],
+      ")"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "else"
+      ],
+      ":"
+     ],
+     [
+      "            messages.",
+      [
+       "f",
+       "error"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'Завдання не додано. {_form_errors_text(form)}'"
+      ],
+      ")"
      ],
      [
       "    ",
@@ -2376,8 +2501,41 @@ window.FLOW = {
    "sub": "302 · <code>Location: /todo/2/</code> · PRG",
    "d": {
     "tag": "Формування відповіді",
-    "lead": "Після POST view <b>не рендерить</b> HTML, а повертає <b>302</b> на сторінку списку. Браузер робить новий <code>GET /todo/2/</code> (200) — це Post/Redirect/Get: F5 не відправить форму вдруге.",
+    "lead": "Після POST view <b>не рендерить</b> HTML, а повертає <b>302</b> на сторінку списку. Браузер робить новий <code>GET /todo/2/</code> (200) — це Post/Redirect/Get: F5 не відправить форму вдруге. Результат POST показує flash-повідомлення з <code>messages</code>.",
     "code": [
+     [
+      "    messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'✅ Завдання додано.'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "else"
+      ],
+      ":"
+     ],
+     [
+      "    messages.",
+      [
+       "f",
+       "error"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'Завдання не додано. {_form_errors_text(form)}'"
+      ],
+      ")"
+     ],
      [
       [
        "k",
@@ -2398,20 +2556,124 @@ window.FLOW = {
      "",
      [
       [
-       "c",
-       "# виміряно"
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "_form_errors_text"
+      ],
+      "(form):"
+     ],
+     [
+      "    parts = []"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "for"
+      ],
+      " name, errors ",
+      [
+       "k",
+       "in"
+      ],
+      " form.errors.",
+      [
+       "f",
+       "items"
+      ],
+      "():"
+     ],
+     [
+      "        field = form.fields.",
+      [
+       "f",
+       "get"
+      ],
+      "(name)"
+     ],
+     [
+      "        label = field.label ",
+      [
+       "k",
+       "if"
+      ],
+      " field ",
+      [
+       "k",
+       "and"
+      ],
+      " field.label ",
+      [
+       "k",
+       "else"
+      ],
+      " ",
+      [
+       "k",
+       "None"
       ]
      ],
      [
-      "POST /todo/2/items/add/  →  302  Location: /todo/2/"
+      "        ",
+      [
+       "k",
+       "for"
+      ],
+      " error ",
+      [
+       "k",
+       "in"
+      ],
+      " errors:"
      ],
      [
-      "GET  /todo/2/            →  200"
+      "            parts.",
+      [
+       "f",
+       "append"
+      ],
+      "(f",
+      [
+       "s",
+       "'{label}: {error}'"
+      ],
+      " ",
+      [
+       "k",
+       "if"
+      ],
+      " label ",
+      [
+       "k",
+       "else"
+      ],
+      " error)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "s",
+       "' '"
+      ],
+      ".",
+      [
+       "f",
+       "join"
+      ],
+      "(parts)"
      ]
     ],
-    "note": "<code>redirect</code> стоїть <b>поза</b> <code>if form.is_valid()</code>, тож невалідна форма дає той самий 302: нічого не збережено, а помилки форми <b>губляться</b> — ні <code>messages</code>, ні повторного рендеру. Успіх теж без повідомлення.",
-    "danger": true,
-    "src": "notes_app/views.py · todo_item_add"
+    "note": "Форма вбудована в сторінку списку, тож і невалідний POST закінчується тим самим 302. Помилки не губляться: на <code>/todo/2/</code> зʼявляється «Завдання не додано. Завдання: Це поле обов&#39;язкове.» — тест <code>test_add_todo_item_invalid_shows_errors</code>.",
+    "src": "notes_app/views.py · todo_item_add · _form_errors_text"
    }
   }
  ],
@@ -2688,7 +2950,7 @@ window.FLOW = {
   {
    "x": 935,
    "y": 1100,
-   "text": "ні · нічого не збережено",
+   "text": "ні · messages.error()",
    "t": "error",
    "edges": [
     "e23"

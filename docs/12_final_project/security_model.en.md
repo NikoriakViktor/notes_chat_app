@@ -105,19 +105,20 @@ The check happens on three levels:
 1. **Origin**: `notes_project/asgi.py` wraps the WebSocket stack in `AllowedHostsOriginValidator`:
    a handshake from a foreign domain's page (an `Origin` header not in `ALLOWED_HOSTS`) is rejected before the consumer.
    This is the protection against Cross-Site WebSocket Hijacking.
-2. **`GroupChatConsumer.connect()`**: `scope["user"].is_authenticated` and `check_membership(group_pk, user)` through
-   `database_sync_to_async` before `accept()`. Anonymous or non-member → `self.close()` without a code before `accept()`, the handshake is rejected.
+2. **`GroupChatConsumer.connect()`**: `scope["user"].is_authenticated` and `check_access(group_pk, user)` through
+   `database_sync_to_async`. A refusal is `reject(code)`: `accept()`, then `close(code=4001/4003/4004)`, with no `group_add()` and no history.
+   This way the browser gets the reason in `event.code`, and `group_chat.js` does not reconnect.
 3. **Re-check on an open connection:**
-    - `receive()` calls `check_membership()` before saving each message → not a member → `close(code=4003)`;
+    - `receive()` calls `check_access()` before saving each message → not a member → `close(code=4003)`, no group → `close(code=4004)`;
     - `services.remove_user_from_group()` sends a `member.removed` event to the channel layer after commit
       (`transaction.on_commit`) → `member_removed()` closes the socket of exactly that user with code `4003`;
     - `services.delete_group()` sends `group.deleted` → `group_deleted()` closes all sockets of the group with code `4004`.
 
 | Close code | When |
 |--------------|------|
-| no code, before `accept()` | anonymous or non-member during `connect()` |
-| `4003` | access revoked (removed from or left the group) |
-| `4004` | the group was deleted |
+| `4001` | anonymous during `connect()` |
+| `4003` | non-member during `connect()`, or access revoked (removed from or left the group) |
+| `4004` | no such group during `connect()`, or it was deleted |
 
 ---
 
@@ -161,7 +162,8 @@ Checked by the tests `GroupOwnershipViewTest`, `GroupShoppingListAccessTest`, `G
 | `?next=` without a check | open redirect to a foreign site | `url_has_allowed_host_and_scheme()` |
 | an API action without an owner check | a group member changes someone else's note | `note.user_id != request.user.id` → `PermissionDenied` |
 | any member can manage a group | the group is deleted with the whole chat history | `GroupOwnership` + `can_manage_group()` |
-| membership is checked only in `connect()` | a removed member keeps writing to the chat | `check_membership()` in `receive()` + the `member.removed` event |
+| membership is checked only in `connect()` | a removed member keeps writing to the chat | `check_access()` in `receive()` + the `member.removed` event |
+| a refusal through `close()` before `accept()` | the browser sees `1006`, the client reconnects endlessly | `accept()` + `close(code=4001/4003/4004)` |
 | a view catches `Exception` and returns a traceback | paths, versions and variables leak | don't catch it; with `DEBUG=False` Django returns the 500 page |
 
 **Documentation:**

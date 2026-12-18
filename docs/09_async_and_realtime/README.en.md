@@ -121,12 +121,14 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         user     = self.scope['user']
         group_pk = self.scope['url_route']['kwargs']['group_pk']
 
+        # refusal: accept() + close(code) → the browser sees 4001/4003/4004, not 1006
         if not user.is_authenticated:
-            await self.close(); return
+            await self.accept(); await self.close(code=4001); return
 
-        is_member = await database_sync_to_async(self.check_membership)(group_pk, user)
-        if not is_member:
-            await self.close(); return
+        access = await database_sync_to_async(self.check_access)(group_pk, user)
+        if access != 'ok':
+            await self.accept()
+            await self.close(code=4004 if access == 'not_found' else 4003); return
 
         self.room_group_name = f"chat_group_{group_pk}"
         await self.channel_layer.group_add(self.room_group_name, self.channel_name)
@@ -148,8 +150,9 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         user = self.scope['user']
         # membership again: the connection lives for hours, access may have been revoked
         group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
-        if not await database_sync_to_async(self.check_membership)(group_pk, user):
-            await self.close(code=4003); return
+        access = await database_sync_to_async(self.check_access)(group_pk, user)
+        if access != 'ok':
+            await self.close(code=4004 if access == 'not_found' else 4003); return
         await database_sync_to_async(self.save_message)(
             int(self.scope['url_route']['kwargs']['group_pk']), user, content
         )
@@ -246,7 +249,7 @@ WebSocket:
 Part IX: ASGI / Channels
   ← Part II: WSGI vs ASGI (async entrypoint)
   ← Part III: ORM (database_sync_to_async wrapping)
-  ← Part VII: Auth (scope['user'], check_membership)
+  ← Part VII: Auth (scope['user'], check_access)
   ← Part VIII: TransactionTestCase (consumer tests)
 ```
 

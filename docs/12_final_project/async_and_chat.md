@@ -44,9 +44,10 @@ ProtocolTypeRouter
 
 ### connect()
 
-1. Перевіряє `scope["user"].is_authenticated` → `close()` якщо ні.
+1. Перевіряє `scope["user"].is_authenticated` → якщо ні, `reject(4001)`.
 2. Читає `group_pk` з `scope["url_route"]["kwargs"]`.
-3. Перевіряє існування групи і членство через `database_sync_to_async` (`check_membership`) — `close()` якщо не member.
+3. Перевіряє існування групи і членство через `database_sync_to_async` (`check_access`) → групи немає: `reject(4004)`, не учасник: `reject(4003)`.
+   `reject(code)` — це `accept()` і одразу `close(code=...)`: браузер отримує код причини, а не `1006`.
 4. Додає канал до room group: `channel_layer.group_add(room_group_name, self.channel_name)`.
 5. `accept()` — рукостискання WebSocket.
 6. Завантажує останні 50 повідомлень (`load_history`) і відправляє клієнту кадрами з `"type": "history"`.
@@ -55,9 +56,10 @@ ProtocolTypeRouter
 
 1. Парсить JSON: `{"content": "..."}`.
 2. Перевіряє `content` — якщо порожній або довший за 2000 символів, ігнорує.
-3. Зберігає `ChatMessage` через `database_sync_to_async`.
-4. Публікує подію у channel group: `channel_layer.group_send(room_group_name, {...})`.
-5. Кожен consumer у групі отримує подію через `chat_message()` і відправляє JSON клієнту.
+3. Ще раз перевіряє доступ (`check_access`) → `close(code=4003)` / `close(code=4004)` без збереження.
+4. Зберігає `ChatMessage` через `database_sync_to_async`.
+5. Публікує подію у channel group: `channel_layer.group_send(room_group_name, {...})`.
+6. Кожен consumer у групі отримує подію через `chat_message()` і відправляє JSON клієнту.
 
 ### disconnect()
 

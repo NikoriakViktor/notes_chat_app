@@ -44,9 +44,10 @@ ProtocolTypeRouter
 
 ### connect()
 
-1. Checks `scope["user"].is_authenticated` → `close()` if not.
+1. Checks `scope["user"].is_authenticated` → if not, `reject(4001)`.
 2. Reads `group_pk` from `scope["url_route"]["kwargs"]`.
-3. Checks that the group exists and the user is a member via `database_sync_to_async` (`check_membership`) — `close()` if not a member.
+3. Checks that the group exists and the user is a member via `database_sync_to_async` (`check_access`) → no group: `reject(4004)`, not a member: `reject(4003)`.
+   `reject(code)` is `accept()` followed right away by `close(code=...)`: the browser gets the reason code, not `1006`.
 4. Adds the channel to the room group: `channel_layer.group_add(room_group_name, self.channel_name)`.
 5. `accept()` — the WebSocket handshake.
 6. Loads the last 50 messages (`load_history`) and sends them to the client as frames with `"type": "history"`.
@@ -55,9 +56,10 @@ ProtocolTypeRouter
 
 1. Parses JSON: `{"content": "..."}`.
 2. Checks `content` — if it is empty or longer than 2000 characters, ignores it.
-3. Saves the `ChatMessage` via `database_sync_to_async`.
-4. Publishes an event to the channel group: `channel_layer.group_send(room_group_name, {...})`.
-5. Every consumer in the group receives the event through `chat_message()` and sends JSON to its client.
+3. Checks the access again (`check_access`) → `close(code=4003)` / `close(code=4004)` without saving.
+4. Saves the `ChatMessage` via `database_sync_to_async`.
+5. Publishes an event to the channel group: `channel_layer.group_send(room_group_name, {...})`.
+6. Every consumer in the group receives the event through `chat_message()` and sends JSON to its client.
 
 ### disconnect()
 

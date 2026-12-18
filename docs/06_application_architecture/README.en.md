@@ -103,16 +103,19 @@ def create_note(*, user, title, content='', notebook=None, priority=1, group=Non
     return note
 
 def update_note(note, *, title=None, content=None, priority=None,
-                notebook=None, is_pinned=None, group=..., tag_ids=None):
+                notebook=..., is_pinned=None, group=..., tag_ids=None):
     changed = []
     if title is not None:
         note.title = title; changed.append('title')
+    if notebook is not ...: # Ellipsis = "not passed"; None = "remove the notebook"
+        note.notebook = notebook; changed.append('notebook')
     if group is not ...:    # Ellipsis = "not passed"; None = "remove the group"
         note.group = group; changed.append('group')
-    if changed:
-        note.save(update_fields=changed)
-    if tag_ids is not None:
-        note.tags.set(Tag.objects.filter(user=note.user, pk__in=tag_ids))
+    with transaction.atomic():  # UPDATE and tags.set(): both or nothing
+        if changed:
+            note.save(update_fields=[*changed, 'updated_at'])
+        if tag_ids is not None:
+            note.tags.set(Tag.objects.filter(user=note.user, pk__in=tag_ids))
     return note
 ```
 
@@ -156,9 +159,18 @@ Part VI: Selectors/Services
 - What is a "fat view"? Name 3 signs of a fat view.
 - What is the difference between a selector and a service? Which of them can mutate state?
 - Why should a selector return materialized data (for example `list()`) if it is called from async code?
-- What does `group=...` (Ellipsis) mean in `update_note`? Why is a sentinel needed instead of `None`?
+- What does `notebook=...` / `group=...` (Ellipsis) mean in `update_note`? Why is a sentinel needed instead of `None`?
 - How do you test a service without an HTTP request?
 - Why are `tag_ids` filtered through `Tag.objects.filter(user=note.user, ...)` rather than just using `tag_ids`?
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | Correct approach |
+|---|---|---|
+| `if notebook is not None:` in `update_note` | choosing «── Без записника ──» is not saved: the old notebook stays | the `notebook=...` sentinel: `...` means do not change, `None` means clear |
+| `UPDATE` and `tags.set()` without a transaction | an error on the tags leaves the note half-updated | `with transaction.atomic():` around both steps |
 
 ---
 

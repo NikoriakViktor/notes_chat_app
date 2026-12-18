@@ -194,6 +194,8 @@ Response ← XFrameOptions ← Messages ← Auth ← Csrf ← Common ← Session
 | `redirect loop /login/ → /login/` | `@login_required` + `LOGIN_URL` points to itself |
 | The view returns another user's data | The selector does not filter by `user` |
 | `500 SynchronousOnlyOperation` | ORM in an async view without `sync_to_async` |
+| An invalid POST of an embedded form (`todo_item_add`, `reminder_create`): a redirect and no message at all | a view that always redirects must pass the errors on: `messages.error(request, _form_errors_text(form))` |
+| Clicking a tag or the "×" on a badge resets the search and the notebook | links without the other parameters; in `note_list` they are built by `{% filter_query tag=tag.pk %}` (`notes_app/templatetags/note_filters.py`) |
 
 ---
 

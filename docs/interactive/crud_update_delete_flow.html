@@ -646,7 +646,15 @@ window.FLOW = {
        "f",
        "update_note"
       ],
-      "(note, *, …, group=..., tag_ids=",
+      "(note, *, …, notebook=..., is_pinned=",
+      [
+       "k",
+       "None"
+      ],
+      ","
+     ],
+     [
+      "                group=..., tag_ids=",
       [
        "k",
        "None"
@@ -714,12 +722,7 @@ window.FLOW = {
        "k",
        "not"
       ],
-      " ",
-      [
-       "k",
-       "None"
-      ],
-      ":"
+      " ...:"
      ],
      [
       "        note.notebook = notebook"
@@ -744,26 +747,39 @@ window.FLOW = {
       "    ",
       [
        "k",
+       "with"
+      ],
+      " transaction.",
+      [
+       "f",
+       "atomic"
+      ],
+      "():"
+     ],
+     [
+      "        ",
+      [
+       "k",
        "if"
       ],
       " changed_fields:"
      ],
      [
-      "        ",
+      "            ",
       [
        "c",
        "# auto_now записує updated_at лише тоді,"
       ]
      ],
      [
-      "        ",
+      "            ",
       [
        "c",
        "# коли поле є в update_fields"
       ]
      ],
      [
-      "        note.",
+      "            note.",
       [
        "f",
        "save"
@@ -776,7 +792,7 @@ window.FLOW = {
       "])"
      ],
      [
-      "    ",
+      "        ",
       [
        "k",
        "if"
@@ -799,7 +815,7 @@ window.FLOW = {
       ":"
      ],
      [
-      "        valid_tags = Tag.objects.",
+      "            valid_tags = Tag.objects.",
       [
        "f",
        "filter"
@@ -807,10 +823,10 @@ window.FLOW = {
       "(id__in=tag_ids,"
      ],
      [
-      "                                        user=note.user)"
+      "                                            user=note.user)"
      ],
      [
-      "        note.tags.",
+      "            note.tags.",
       [
        "f",
        "set"
@@ -818,8 +834,7 @@ window.FLOW = {
       "(valid_tags)"
      ]
     ],
-    "note": "Через <code>if notebook is not None</code> вибір «── Без записника ──» <b>не зберігається</b>: <code>notebook=None</code> не потрапляє в <code>update_fields</code>, і в базі лишається старий записник.",
-    "danger": true,
+    "note": "<code>notebook=...</code> і <code>group=...</code> — sentinel «не передано». <code>None</code> означає «очистити»: вибір «── Без записника ──» зберігається як <code>notebook_id = NULL</code> (тест <code>test_edit_can_clear_notebook</code>).",
     "src": "notes_app/services.py · update_note"
    }
   },
@@ -971,7 +986,7 @@ window.FLOW = {
       " (…))"
      ]
     ],
-    "note": "На відміну від <code>create_note</code>, <code>update_note</code> не загорнутий у <code>transaction.atomic()</code>: UPDATE і зміна тегів — два окремі кроки.",
+    "note": "UPDATE і зміна тегів ідуть в одному <code>transaction.atomic()</code>, як і в <code>create_note</code>: помилка на тегах відкочує й UPDATE (тест <code>test_update_note_is_atomic_when_tags_fail</code>).",
     "src": "SQL з тестової БД (CaptureQueriesContext)"
    }
   },

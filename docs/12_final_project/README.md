@@ -325,13 +325,13 @@ add_user_to_group(group, username)
 
 ```python
 class GroupChatConsumer(AsyncWebsocketConsumer):
-    async def connect(self)          # перевірка auth + membership → accept або close
+    async def connect(self)          # перевірка auth + membership → accept або accept + close(4001/4003/4004)
     async def disconnect(self, code) # group_discard
     async def receive(self, text_data) # JSON parse → save_message → group_send
     async def chat_message(self, event) # broadcast від channel layer → send до клієнта
 
     # sync helpers (викликаються через database_sync_to_async)
-    def check_membership(self, group_pk, user)  → bool
+    def check_access(self, group_pk, user)      → 'ok' | 'not_member' | 'not_found'
     def load_history(self, group_pk)            → list[dict]  # 50 останніх
     def save_message(self, group_pk, user, content) → ChatMessage
 ```
@@ -394,8 +394,9 @@ def get_note_detail(user, note_id):
 ### WebSocket аутентифікація
 
 `AuthMiddlewareStack` читає session cookie при WS handshake → `scope["user"]`.
-Consumer перевіряє `user.is_authenticated` і `check_membership()` у `connect()`.
-Неавторизований або не-член → `await self.close()`.
+Consumer перевіряє `user.is_authenticated` і `check_access()` у `connect()`.
+Неавторизований → `accept()` + `close(code=4001)`, не-член → `4003`, групи немає → `4004`:
+браузер бачить причину в `event.code`, і `group_chat.js` не перепідключається.
 
 ---
 
@@ -493,7 +494,7 @@ Browser JS                 Nginx      Uvicorn   GroupChatConsumer    Redis
     |  (Cookie: sessionid=...)            |              |               |
     |                        |-- upgrade ->             |               |
     |                        |           |-- connect() ->               |
-    |                        |           |   check_membership()         |
+    |                        |           |   check_access()             |
     |                        |           |   group_add(channel_name) -->|
     |                        |           |   accept() + load_history()  |
     |<-- history JSON --------|-----------|<- send() ----|               |
