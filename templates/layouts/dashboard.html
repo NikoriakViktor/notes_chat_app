@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static note_filters %}
 
 {#
   layouts/dashboard.html — SaaS Dashboard Layout
@@ -118,7 +118,7 @@
     <ul class="nav nav-pills flex-column mb-3">
       {% for nb in sidebar_notebooks %}
       <li>
-        <a href="{% url 'notes_app:note_list' %}?notebook={{ nb.pk }}"
+        <a href="{% url 'notes_app:note_list' %}{% filter_query notebook=nb.pk %}"
            class="nav-link py-1 d-flex align-items-center justify-content-between">
           <span>
             <span class="me-1" style="color: {{ nb.color }};">●</span>
@@ -136,7 +136,7 @@
     {% if sidebar_tags %}
     <div class="px-2 mb-2 d-flex flex-wrap gap-1">
       {% for tag in sidebar_tags %}
-      <a href="{% url 'notes_app:note_list' %}?tag={{ tag.pk }}"
+      <a href="{% url 'notes_app:note_list' %}{% filter_query tag=tag.pk %}"
          class="badge text-decoration-none"
          style="background-color: {{ tag.color }}; color: white;">
         #{{ tag.name }}
@@ -172,6 +172,9 @@
         <div class="input-group input-group-sm">
           <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
                  class="form-control" placeholder="Пошук нотаток...">
+          {# На сторінці нотаток пошук не скидає активні тег і записник #}
+          {% if active_tag %}<input type="hidden" name="tag" value="{{ active_tag.pk }}">{% endif %}
+          {% if active_notebook %}<input type="hidden" name="notebook" value="{{ active_notebook.pk }}">{% endif %}
           <button class="btn btn-outline-secondary" type="submit">
             <i class="bi bi-search"></i>
           </button>

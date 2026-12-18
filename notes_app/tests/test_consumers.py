@@ -71,8 +71,9 @@ class GroupChatConsumerConnectTest(TransactionTestCase):
 
     Перевіряємо:
       - Авторизований член групи → connected = True
-      - Не-авторизований (AnonymousUser) → відхилено (close)
-      - Авторизований але НЕ член групи → відхилено (close)
+      - Не-авторизований (AnonymousUser) → accept + close(4001)
+      - Авторизований але НЕ член групи → accept + close(4003)
+      - Групи не існує → accept + close(4004)
       - Правильна відписка від channel group при disconnect
     """
 
@@ -92,29 +93,63 @@ class GroupChatConsumerConnectTest(TransactionTestCase):
         self.assertTrue(connected)
         await communicator.disconnect()
 
+    async def _assert_rejected_with(self, communicator, code):
+        """
+        Відмова = accept() + close(code): браузер отримує наш код, а не 1006.
+        Після accept() не має прийти жодного history-фрейму — лише close.
+        """
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output.get('code'), code)
+        self.assertTrue(await communicator.receive_nothing())
+
     async def test_anonymous_user_rejected(self):
         """
-        Незалогінений юзер (AnonymousUser) → close(), не accept().
-        Consumer викликає self.close() при is_authenticated = False.
+        Незалогінений юзер (AnonymousUser) → close(code=4001).
         """
         from django.contrib.auth.models import AnonymousUser
         communicator = _make_communicator(self.group.pk, AnonymousUser())
-        connected, _ = await communicator.connect()
-
-        self.assertFalse(connected)
+        await self._assert_rejected_with(communicator, 4001)
 
     async def test_non_member_rejected(self):
         """
-        Авторизований юзер що НЕ є членом групи → відхилено.
-        check_membership() повертає False → consumer закриває з'єднання.
+        Авторизований юзер що НЕ є членом групи → close(code=4003).
+        History не надсилається (у групі є повідомлення, але outsider їх не бачить).
         """
+        await ChatMessage.objects.acreate(
+            group_id=self.group.pk, author=self.user, content='секрет'
+        )
         outsider = await User.objects.acreate_user(
             username='outsider', password='pass'
         )
         communicator = _make_communicator(self.group.pk, outsider)
-        connected, _ = await communicator.connect()
+        await self._assert_rejected_with(communicator, 4003)
 
-        self.assertFalse(connected)
+    async def test_missing_group_rejected_with_4004(self):
+        """Групи не існує → close(code=4004)."""
+        communicator = _make_communicator(999999, self.user)
+        await self._assert_rejected_with(communicator, 4004)
+
+    async def test_rejected_connection_not_added_to_channel_group(self):
+        """
+        Відхилене з'єднання не підписане на chat_group_<pk>:
+        повідомлення учасника не доходить до outsider.
+        """
+        outsider = await User.objects.acreate_user(
+            username='outsider2', password='pass'
+        )
+        rejected = _make_communicator(self.group.pk, outsider)
+        await self._assert_rejected_with(rejected, 4003)
+
+        member = _make_communicator(self.group.pk, self.user)
+        connected, _ = await member.connect()
+        self.assertTrue(connected)
+        await member.send_json_to({'content': 'лише для своїх'})
+        await member.receive_json_from(timeout=2)
+        self.assertTrue(await rejected.receive_nothing())
+        await member.disconnect()
 
 
 class GroupChatConsumerMessagesTest(TransactionTestCase):
@@ -320,6 +355,20 @@ class GroupChatAccessRevokedTest(TransactionTestCase):
         self.assertEqual(output.get('code'), 4003)
         count = await database_sync_to_async(ChatMessage.objects.filter(group=self.group).count)()
         self.assertEqual(count, 0)
+
+    async def test_send_after_group_deleted_closes_with_4004(self):
+        from channels.db import database_sync_to_async
+        communicator = _make_communicator(self.group.pk, self.member)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+
+        # Видаляємо групу напряму (без сервісу) — спрацьовує перевірка в receive().
+        await database_sync_to_async(DjangoGroup.objects.filter(pk=self.group.pk).delete)()
+        await communicator.send_json_to({'content': 'група вже видалена'})
+
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output.get('code'), 4004)
 
     async def test_remove_service_closes_member_socket(self):
         from channels.db import database_sync_to_async

@@ -25,6 +25,22 @@ from .forms import (
 from . import selectors, services
 
 
+def _form_errors_text(form):
+    """
+    Помилки форми одним рядком для messages.error().
+
+    Потрібно у view, які після POST завжди роблять redirect (форма вбудована
+    в іншу сторінку): без цього помилки валідації губляться разом із формою.
+    """
+    parts = []
+    for name, errors in form.errors.items():
+        field = form.fields.get(name)
+        label = field.label if field and field.label else None
+        for error in errors:
+            parts.append(f'{label}: {error}' if label else error)
+    return ' '.join(parts)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # PUBLIC VIEWS
 # ─────────────────────────────────────────────────────────────────────────────
@@ -414,6 +430,9 @@ def todo_item_add(request, list_pk):
                 text=form.cleaned_data['text'],
                 due_date=form.cleaned_data.get('due_date'),
             )
+            messages.success(request, '✅ Завдання додано.')
+        else:
+            messages.error(request, f'Завдання не додано. {_form_errors_text(form)}')
     return redirect('notes_app:todo_detail', pk=list_pk)
 
 
@@ -574,6 +593,9 @@ def shop_item_add(request, list_pk):
                 unit=form.cleaned_data.get('unit', 'шт'),
                 estimated_price=form.cleaned_data.get('estimated_price'),
             )
+            messages.success(request, '✅ Товар додано.')
+        else:
+            messages.error(request, f'Товар не додано. {_form_errors_text(form)}')
     return redirect('notes_app:shopping_detail', pk=list_pk)
 
 
@@ -641,6 +663,8 @@ def reminder_create(request, note_pk):
                 repeat_pattern=form.cleaned_data.get('repeat_pattern', 'none'),
             )
             messages.success(request, '✅ Нагадування додано!')
+        else:
+            messages.error(request, f'Нагадування не додано. {_form_errors_text(form)}')
     return redirect('notes_app:note_detail', pk=note_pk)
 
 

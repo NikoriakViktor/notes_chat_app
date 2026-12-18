@@ -424,6 +424,18 @@ class NoteEditViewTest(BaseViewTest):
         self.alice_note.refresh_from_db()
         self.assertEqual(self.alice_note.title, 'Updated Title')
 
+    def test_edit_can_clear_notebook(self):
+        """Вибір «── Без записника ──» (порожнє значення) прибирає записник."""
+        self.alice_note.notebook = self.alice_notebook
+        self.alice_note.save()
+        self.client.force_login(self.alice)
+        self.client.post(
+            reverse('notes_app:note_edit', args=[self.alice_note.pk]),
+            data={'title': 'Alice Note', 'content': '', 'priority': 1, 'notebook': ''},
+        )
+        self.alice_note.refresh_from_db()
+        self.assertIsNone(self.alice_note.notebook)
+
     def test_invalid_edit_shows_form_errors(self):
         """POST порожнього title → 200 + form errors, нотатка НЕ оновлена."""
         self.client.force_login(self.alice)
@@ -777,6 +789,57 @@ class NoteListFilterViewTest(BaseViewTest):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Alice Note')
 
+    def test_tag_link_keeps_search_and_notebook(self):
+        self.alice_note.notebook = self.alice_notebook
+        self.alice_note.save()
+        self.client.force_login(self.alice)
+        response = self.client.get(
+            reverse('notes_app:note_list'),
+            {'q': 'Alice', 'notebook': self.alice_notebook.pk},
+        )
+        self.assertContains(
+            response,
+            f'href="/notes/?q=Alice&amp;notebook={self.alice_notebook.pk}&amp;tag={self.tag.pk}"',
+        )
+
+    def test_badge_close_removes_only_its_filter(self):
+        self.alice_note.notebook = self.alice_notebook
+        self.alice_note.save()
+        self.client.force_login(self.alice)
+        response = self.client.get(
+            reverse('notes_app:note_list'),
+            {'q': 'Alice', 'tag': self.tag.pk, 'notebook': self.alice_notebook.pk},
+        )
+        nb, tag = self.alice_notebook.pk, self.tag.pk
+        # × на записнику, тегу і пошуку
+        self.assertContains(response, f'href="/notes/?q=Alice&amp;tag={tag}" class="text-white ms-1"')
+        self.assertContains(response, f'href="/notes/?q=Alice&amp;notebook={nb}" class="text-white ms-1"')
+        self.assertContains(response, f'href="/notes/?tag={tag}&amp;notebook={nb}" class="text-white ms-1"')
+
+    def test_search_form_keeps_tag_and_notebook(self):
+        self.client.force_login(self.alice)
+        response = self.client.get(
+            reverse('notes_app:note_list'),
+            {'tag': self.tag.pk, 'notebook': self.alice_notebook.pk},
+        )
+        self.assertContains(response, f'<input type="hidden" name="tag" value="{self.tag.pk}">', html=True)
+        self.assertContains(
+            response,
+            f'<input type="hidden" name="notebook" value="{self.alice_notebook.pk}">', html=True,
+        )
+
+    def test_combined_filters_narrow_results(self):
+        other = Note.objects.create(user=self.alice, title='Other Note')
+        other.tags.add(self.tag)
+        self.alice_note.notebook = self.alice_notebook
+        self.alice_note.save()
+        self.client.force_login(self.alice)
+        response = self.client.get(
+            reverse('notes_app:note_list'),
+            {'tag': self.tag.pk, 'notebook': self.alice_notebook.pk},
+        )
+        self.assertEqual(list(response.context['notes']), [self.alice_note])
+
     def test_invalid_tag_id_does_not_crash(self):
         self.client.force_login(self.alice)
         response = self.client.get(reverse('notes_app:note_list') + '?tag=99999')
@@ -932,6 +995,28 @@ class TodoItemViewTest(BaseViewTest):
         )
         self.assertEqual(self.todo.items.count(), 2)
 
+    def test_add_todo_item_shows_success_message(self):
+        self.client.force_login(self.alice)
+        response = self.client.post(
+            reverse('notes_app:todo_item_add', args=[self.todo.pk]),
+            {'text': 'New task'}, follow=True,
+        )
+        self.assertContains(response, 'Завдання додано')
+
+    def test_add_todo_item_invalid_shows_errors(self):
+        """Порожній текст: елемент не створено, помилка поля видна після redirect."""
+        self.client.force_login(self.alice)
+        response = self.client.post(
+            reverse('notes_app:todo_item_add', args=[self.todo.pk]),
+            {'text': ''}, follow=True,
+        )
+        self.assertRedirects(response, reverse('notes_app:todo_detail', args=[self.todo.pk]))
+        self.assertEqual(self.todo.items.count(), 1)
+        messages = [str(m) for m in response.context['messages']]
+        self.assertEqual(len(messages), 1)
+        self.assertIn('Завдання не додано', messages[0])
+        self.assertIn('Завдання:', messages[0])
+
     def test_toggle_todo_item_marks_done(self):
         self.client.force_login(self.alice)
         self.client.post(reverse('notes_app:todo_item_toggle', args=[self.item.pk]))
@@ -1037,6 +1122,15 @@ class ShopItemViewTest(BaseViewTest):
             {'name': 'Bread', 'quantity': 2, 'unit': 'шт'},
         )
         self.assertEqual(self.sl.items.count(), 2)
+
+    def test_add_shop_item_invalid_shows_errors(self):
+        self.client.force_login(self.alice)
+        response = self.client.post(
+            reverse('notes_app:shop_item_add', args=[self.sl.pk]),
+            {'name': '', 'quantity': 1, 'unit': 'шт'}, follow=True,
+        )
+        self.assertEqual(self.sl.items.count(), 1)
+        self.assertContains(response, 'Товар не додано')
 
     def test_toggle_shop_item_marks_purchased(self):
         self.client.force_login(self.alice)
@@ -1271,3 +1365,33 @@ class HostHeaderTest(BaseViewTest):
     def test_allowed_host_works(self):
         response = self.client.get(reverse('password_reset'), HTTP_HOST='localhost')
         self.assertEqual(response.status_code, 200)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REMINDER CREATE — помилки форми не губляться після redirect
+# ─────────────────────────────────────────────────────────────────────────────
+
+class ReminderCreateViewTest(BaseViewTest):
+    def test_valid_reminder_created_with_success_message(self):
+        self.client.force_login(self.alice)
+        response = self.client.post(
+            reverse('notes_app:reminder_create', args=[self.alice_note.pk]),
+            {'remind_at': '2030-01-01T09:00', 'message': 'Час', 'repeat_pattern': 'none'},
+            follow=True,
+        )
+        self.assertEqual(self.alice_note.reminders.count(), 1)
+        self.assertContains(response, 'Нагадування додано')
+
+    def test_invalid_reminder_shows_errors(self):
+        self.client.force_login(self.alice)
+        response = self.client.post(
+            reverse('notes_app:reminder_create', args=[self.alice_note.pk]),
+            {'remind_at': 'не дата', 'repeat_pattern': 'none'},
+            follow=True,
+        )
+        self.assertRedirects(response, reverse('notes_app:note_detail', args=[self.alice_note.pk]))
+        self.assertEqual(self.alice_note.reminders.count(), 0)
+        messages = [str(m) for m in response.context['messages']]
+        self.assertEqual(len(messages), 1)
+        self.assertIn('Нагадування не додано', messages[0])
+        self.assertIn('Дата і час:', messages[0])

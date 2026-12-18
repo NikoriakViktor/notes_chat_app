@@ -905,6 +905,32 @@ class NoteUpdateServiceTest(BaseServiceTest):
         self.assertNotIn(tag1, tags)
         self.assertIn(tag2, tags)
 
+    def test_update_note_none_clears_notebook(self):
+        nb = Notebook.objects.create(user=self.alice, title='Робота')
+        self.note.notebook = nb
+        self.note.save()
+        services.update_note(self.note, notebook=None)
+        self.note.refresh_from_db()
+        self.assertIsNone(self.note.notebook)
+
+    def test_update_note_without_notebook_keeps_it(self):
+        nb = Notebook.objects.create(user=self.alice, title='Робота')
+        self.note.notebook = nb
+        self.note.save()
+        services.update_note(self.note, title='Changed')
+        self.note.refresh_from_db()
+        self.assertEqual(self.note.notebook, nb)
+
+    def test_update_note_is_atomic_when_tags_fail(self):
+        from unittest import mock
+        with mock.patch.object(
+            type(self.note.tags), 'set', side_effect=RuntimeError('db down'),
+        ):
+            with self.assertRaises(RuntimeError):
+                services.update_note(self.note, title='Changed', tag_ids=[])
+        self.note.refresh_from_db()
+        self.assertEqual(self.note.title, 'Original')
+
     def test_archive_note_sets_is_archived_true(self):
         services.archive_note(self.note)
         self.note.refresh_from_db()

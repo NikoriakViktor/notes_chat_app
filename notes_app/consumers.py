@@ -91,10 +91,9 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         #    Не потрібно request.auser() — тут немає request, є scope.
         self.user = self.scope['user']
 
-        # 2. Відхиляємо незалогінених.
-        #    await self.close() надсилає WebSocket close frame браузеру.
+        # 2. Відхиляємо незалогінених кодом 4001.
         if not self.user.is_authenticated:
-            await self.close()
+            await self.reject(4001)
             return
 
         # 3. Читаємо group_pk з URL (аналог pk з kwargs у view).
@@ -103,9 +102,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
         # 4. Перевіряємо що група існує І user є її членом.
         #    database_sync_to_async — ORM в окремому потоці (не блокує event loop).
-        is_member = await self.check_membership(self.group_pk, self.user)
-        if not is_member:
-            await self.close()
+        #    Групи немає → 4004, не член групи → 4003.
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.reject(4004 if access == 'not_found' else 4003)
             return
 
         # 5. Ім'я "broadcasting group" у channel layer.
@@ -122,7 +122,6 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         )
 
         # 7. Приймаємо WebSocket-з'єднання.
-        #    Без accept() браузер отримає HTTP 403 і з'єднання не відкриється.
         await self.accept()
 
         # 8. Завантажуємо і надсилаємо останні 50 повідомлень.
@@ -138,6 +137,19 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
                 'timestamp': msg['timestamp'].isoformat(),
             }))
 
+    async def reject(self, code):
+        """
+        Відмова з кодом, який побачить браузер.
+
+        close() ДО accept() Channels перетворює на HTTP 403 під час handshake:
+        браузер отримує лише event.code = 1006 і не знає причини.
+        Тому спершу accept(), потім close(code=...): у браузер приходить
+        close frame з нашим кодом (4001/4003/4004).
+        Ми ще не підписались на групу і не надіслали history — нічого не витікає.
+        """
+        await self.accept()
+        await self.close(code=code)
+
     # ── DISCONNECT ────────────────────────────────────────────────────────────
 
     async def disconnect(self, close_code):
@@ -147,6 +159,7 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         close_code — код закриття:
           1000 — нормальне закриття (браузер закрив вкладку)
           1006 — аварійне (інтернет обірвався)
+          4001 — не авторизований, 4003 — не член групи, 4004 — групи немає
 
         ВАЖЛИВО: обов'язково відписатись від group.
         Якщо не відписатись — channel layer спробує доставити наступне
@@ -167,6 +180,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         text_data — рядок (зазвичай JSON) від JS клієнта.
         JS надсилає: socket.send(JSON.stringify({content: "Привіт!"}))
         """
+        # З'єднання, відхилене в connect() (reject), не приймає повідомлень.
+        if not hasattr(self, 'room_group_name'):
+            return
+
         try:
             data = json.loads(text_data)
             content = data.get('content', '').strip()
@@ -180,8 +197,9 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         # Повторна перевірка членства: connect() перевіряє доступ лише один раз,
         # а з'єднання може жити годинами. Якщо користувача вже виключили з групи
         # (або групу видалили) — не зберігаємо повідомлення і закриваємо сокет.
-        if not await self.check_membership(self.group_pk, self.user):
-            await self.close(code=4003)
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.close(code=4004 if access == 'not_found' else 4003)
             return
 
         # Зберігаємо в БД (database_sync_to_async — ORM у worker thread)
@@ -239,20 +257,22 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
     # ── DB HELPERS ────────────────────────────────────────────────────────────
 
     @database_sync_to_async
-    def check_membership(self, group_pk, user):
+    def check_access(self, group_pk, user):
         """
-        Перевіряє існування групи і членство user.
+        Перевіряє існування групи і членство user: 'ok' | 'not_member' | 'not_found'.
 
         @database_sync_to_async запускає цю функцію у Django thread pool.
         Без цього: SynchronousOnlyOperation — sync ORM у async event loop!
 
-        Повертає False якщо група не існує або user не є членом.
+        Окремі значення потрібні, щоб закрити з'єднання різними кодами
+        (4003 — не член групи, 4004 — групи не існує).
         """
-        try:
-            group = Group.objects.get(pk=group_pk)
-            return group.user_set.filter(pk=user.pk).exists()
-        except Group.DoesNotExist:
-            return False
+        group = Group.objects.filter(pk=group_pk).first()
+        if group is None:
+            return 'not_found'
+        if not group.user_set.filter(pk=user.pk).exists():
+            return 'not_member'
+        return 'ok'
 
     @database_sync_to_async
     def load_history(self, group_pk):

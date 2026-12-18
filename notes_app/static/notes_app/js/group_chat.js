@@ -68,6 +68,13 @@
     const WS_URL   = `${protocol}://${window.location.host}/ws/groups/${GROUP_PK}/chat/`;
 
     let socket = null;
+    // Коди закриття, після яких перепідключення не має сенсу:
+    // сервер (GroupChatConsumer) відмовив у доступі. Показуємо причину і зупиняємось.
+    const FATAL_CLOSE_CODES = {
+        4001: 'Сесія завершилась. Увійдіть знову, щоб продовжити чат.',
+        4003: 'Ви більше не є учасником цієї групи.',
+        4004: 'Цю групу видалено.',
+    };
     // Exponential backoff: починаємо з 1с, подвоюємо до 30с при кожному невдалому
     // перепідключенні. Скидається до 1с після успішного з'єднання.
     let reconnectDelay = 1000;
@@ -85,8 +92,10 @@
         //
         // Django Channels обробляє крок 2-3 автоматично через AuthMiddlewareStack.
         socket = new WebSocket(WS_URL);
+        let opened = false;
 
         socket.onopen = function () {
+            opened = true;
             // З'єднання встановлено. Тепер можна надсилати/отримувати повідомлення.
             setStatus('connected');
             reconnectDelay = 1000; // скидаємо backoff після успішного підключення
@@ -112,6 +121,13 @@
             // type='history' — повідомлення з БД при connect() (load_history у consumer)
             // type='message' — нове повідомлення в real-time (chat_message у consumer)
             if (data.type === 'history' || data.type === 'message') {
+                // Після перепідключення сервер знову надсилає 50 останніх повідомлень.
+                // Вже показані (той самий message_id) пропускаємо — без дублів;
+                // пропущені під час обриву — новіші за показані, тож додаються в кінець.
+                if (data.message_id &&
+                    messagesEl.querySelector(`[data-message-id="${data.message_id}"]`)) {
+                    return;
+                }
                 appendMessage(data);
             }
         };
@@ -123,26 +139,37 @@
 
         socket.onclose = function (event) {
             // event.code:
-            //   1000 — нормальне закриття (браузер закрив вкладку або сервер відхилив)
+            //   1000 — нормальне закриття
             //   1001 — сторінка закривається
             //   1006 — аварійне (інтернет обірвався, сервер впав)
-            setStatus('disconnected');
+            //          або сервер відхилив handshake (HTTP 403, напр. чужий Origin)
+            //   4001 / 4003 / 4004 — consumer відмовив у доступі (див. FATAL_CLOSE_CODES)
             inputEl.disabled = true;
             sendBtnEl.disabled = true;
 
-            // Exponential Backoff з Jitter при аварійному закритті.
-            // Не перепідключаємось при 1000/1001 (навмисне закриття).
+            // Відмова в доступі: перепідключення не допоможе.
+            if (event.code in FATAL_CLOSE_CODES) {
+                showFatal(FATAL_CLOSE_CODES[event.code]);
+                return;
+            }
+            if (event.code === 1000 || event.code === 1001) {
+                setStatus('closed');
+                return;
+            }
+            // 1006 до onopen: сервер недоступний або відхилив handshake —
+            // з боку браузера це не розрізнити, тож пробуємо ще раз із backoff.
+            setStatus(opened ? 'disconnected' : 'unreachable');
+
+            // Exponential Backoff з Jitter при аварійному закритті (обрив мережі).
             //
             // ЧОМУ backoff + jitter?
             // При перезапуску сервера всі клієнти отримують onclose одночасно.
             // Flat setTimeout(connect, 3000) → синхронний шторм з'єднань через 3с.
             // Backoff подвоює затримку між спробами (1s → 2s → 4s → ... → 30s).
             // Jitter додає випадковий зсув (0–1с) щоб клієнти не синхронізувались.
-            if (event.code !== 1000 && event.code !== 1001) {
-                const jitter = Math.random() * 1000;
-                setTimeout(connect, reconnectDelay + jitter);
-                reconnectDelay = Math.min(reconnectDelay * 2, 30000);
-            }
+            const jitter = Math.random() * 1000;
+            setTimeout(connect, reconnectDelay + jitter);
+            reconnectDelay = Math.min(reconnectDelay * 2, 30000);
         };
     }
 
@@ -216,13 +243,29 @@
         connecting:   { color: '#ffc107', text: 'Підключення...' },
         connected:    { color: '#198754', text: 'Підключено' },
         disconnected: { color: '#6c757d', text: 'Відключено. Перепідключення...' },
+        unreachable:  { color: '#6c757d', text: 'Сервер недоступний. Повторна спроба...' },
+        closed:       { color: '#6c757d', text: 'З\'єднання закрито' },
+        denied:       { color: '#dc3545', text: 'Доступ до чату закрито' },
         error:        { color: '#dc3545', text: 'Помилка з\'єднання' },
     };
 
-    function setStatus(key) {
+    function setStatus(key, text) {
         const cfg = STATUS_CONFIG[key] || STATUS_CONFIG.error;
         statusDotEl.style.background = cfg.color;
-        statusTextEl.textContent = cfg.text;
+        statusTextEl.textContent = text || cfg.text;
+    }
+
+    // Сервер відмовив у доступі (4001/4003/4004): статус + повідомлення в стрічці чату.
+    // textContent — без HTML, тож XSS тут неможливий.
+    function showFatal(text) {
+        setStatus('denied', text);
+        placeholderEl.style.display = 'none';
+        const notice = document.createElement('div');
+        notice.className = 'alert alert-warning text-center my-2';
+        notice.setAttribute('role', 'alert');
+        notice.textContent = text;
+        messagesEl.appendChild(notice);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     // ── XSS PREVENTION ───────────────────────────────────────────────────────
