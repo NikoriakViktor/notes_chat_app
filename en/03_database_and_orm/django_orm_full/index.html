@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://nikoriakviktor.github.io/notes_chat_app/en/03_database_and_orm/django_orm_full/">
       
       
+      
+      
         <link rel="prev" href="../relational_db_foundations_full/">
       
       
@@ -22,14 +26,14 @@
       
       
         
-          <link rel="alternate" href="../../../03_database_and_orm/django_orm_full/" hreflang="uk">
+          <link rel="alternate" href="../../../" hreflang="uk">
         
-          <link rel="alternate" href="./" hreflang="en">
+          <link rel="alternate" href="../../" hreflang="en">
         
       
       
-      <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -37,10 +41,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -54,14 +64,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -82,14 +92,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#django-orm--from-the-basics-to-the-deep-mechanics" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -100,15 +107,16 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — Django book · Viktor Nikoriak" class="md-header__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -133,7 +141,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -147,7 +155,7 @@
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
     </button>
     <div class="md-select__inner">
       <ul class="md-select__list">
@@ -174,57 +182,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/NikoriakViktor/notes_chat_app" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/notes_chat_app
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -245,11 +225,8 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../" class="md-tabs__link">
+      <a href="../.." class="md-tabs__link">
         
-  
-  
-    
   
   Home
 
@@ -264,13 +241,27 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../00_getting_started/" class="md-tabs__link">
           
-  
-  
-    
   
   Getting Started
 
@@ -288,6 +279,31 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       
   
@@ -297,13 +313,31 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../01_web_foundations/" class="md-tabs__link">
           
-  
-  
-    
   
   Django Book
 
@@ -322,13 +356,41 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../tutorials/" class="md-tabs__link">
           
-  
-  
-    
   
   Zero to Hero
 
@@ -344,13 +406,45 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../12_final_project/" class="md-tabs__link">
           
-  
-  
-    
   
   Notes Chat App
 
@@ -366,13 +460,27 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../labs/" class="md-tabs__link">
           
-  
-  
-    
   
   Practice
 
@@ -388,13 +496,41 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../reference/" class="md-tabs__link">
           
-  
-  
-    
   
   Reference
 
@@ -410,13 +546,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../TEACHING_GUIDE/" class="md-tabs__link">
           
-  
-  
-    
   
   For Teachers
 
@@ -448,10 +590,10 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../" title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
+    <a href="../.." title="Notes Chat App — Django book · Viktor Nikoriak" class="md-nav__button md-logo" aria-label="Notes Chat App — Django book · Viktor Nikoriak" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     Notes Chat App — Django book · Viktor Nikoriak
@@ -461,7 +603,7 @@
       <a href="https://github.com/NikoriakViktor/notes_chat_app" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     NikoriakViktor/notes_chat_app
@@ -478,15 +620,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../" class="md-nav__link">
+      <a href="../.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -539,6 +680,7 @@
   
   
   
+  
     <a href="../../00_getting_started/" class="md-nav__link">
       
   
@@ -546,8 +688,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -624,8 +765,7 @@
   <span class="md-ellipsis">
     
   
-    Django Book
-  
+  Django Book
 
     
   </span>
@@ -635,19 +775,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Django Book
-  
+  Django Book
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -700,8 +840,7 @@
   <span class="md-ellipsis">
     
   
-    Part I. Web Foundations
-  
+  Part I. Web Foundations
 
     
   </span>
@@ -717,21 +856,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part I. Web Foundations
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part I. Web Foundations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -744,8 +883,7 @@
   <span class="md-ellipsis">
     
   
-    Network Foundations
-  
+  Network Foundations
 
     
   </span>
@@ -756,10 +894,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -772,8 +910,7 @@
   <span class="md-ellipsis">
     
   
-    HTTP and HTTPS
-  
+  HTTP and HTTPS
 
     
   </span>
@@ -784,10 +921,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -800,8 +937,7 @@
   <span class="md-ellipsis">
     
   
-    HTTP Requests: Architecture
-  
+  HTTP Requests: Architecture
 
     
   </span>
@@ -812,10 +948,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -828,8 +964,7 @@
   <span class="md-ellipsis">
     
   
-    Browser ↔ Server
-  
+  Browser ↔ Server
 
     
   </span>
@@ -840,10 +975,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -856,8 +991,7 @@
   <span class="md-ellipsis">
     
   
-    Web Servers and the Kernel
-  
+  Web Servers and the Kernel
 
     
   </span>
@@ -868,10 +1002,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -884,8 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    Network Diagrams
-  
+  Network Diagrams
 
     
   </span>
@@ -896,18 +1029,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -964,8 +1098,7 @@
   <span class="md-ellipsis">
     
   
-    Part II. Django Core
-  
+  Part II. Django Core
 
     
   </span>
@@ -981,21 +1114,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part II. Django Core
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part II. Django Core
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1008,8 +1141,7 @@
   <span class="md-ellipsis">
     
   
-    Django Architecture
-  
+  Django Architecture
 
     
   </span>
@@ -1020,10 +1152,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1036,8 +1168,7 @@
   <span class="md-ellipsis">
     
   
-    URL Routing
-  
+  URL Routing
 
     
   </span>
@@ -1048,10 +1179,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1064,8 +1195,7 @@
   <span class="md-ellipsis">
     
   
-    Views
-  
+  Views
 
     
   </span>
@@ -1076,10 +1206,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1092,8 +1222,7 @@
   <span class="md-ellipsis">
     
   
-    Request Lifecycle
-  
+  Request Lifecycle
 
     
   </span>
@@ -1104,10 +1233,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1120,8 +1249,7 @@
   <span class="md-ellipsis">
     
   
-    WSGI vs ASGI
-  
+  WSGI vs ASGI
 
     
   </span>
@@ -1132,10 +1260,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1148,8 +1276,7 @@
   <span class="md-ellipsis">
     
   
-    Project Structure
-  
+  Project Structure
 
     
   </span>
@@ -1160,10 +1287,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1176,8 +1303,7 @@
   <span class="md-ellipsis">
     
   
-    Management Commands
-  
+  Management Commands
 
     
   </span>
@@ -1188,10 +1314,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1204,8 +1330,7 @@
   <span class="md-ellipsis">
     
   
-    Diagrams
-  
+  Diagrams
 
     
   </span>
@@ -1216,18 +1341,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1284,8 +1410,7 @@
   <span class="md-ellipsis">
     
   
-    Part III. Models, Database and ORM
-  
+  Part III. Models, Database and ORM
 
     
   </span>
@@ -1301,21 +1426,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part III. Models, Database and ORM
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part III. Models, Database and ORM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1328,8 +1453,7 @@
   <span class="md-ellipsis">
     
   
-    Relational Databases
-  
+  Relational Databases
 
     
   </span>
@@ -1340,10 +1464,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1352,7 +1476,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1365,8 +1489,7 @@
   <span class="md-ellipsis">
     
   
-    Django ORM
-  
+  Django ORM
 
     
   </span>
@@ -1376,15 +1499,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Django ORM
-  
+  Django ORM
 
     
   </span>
@@ -1395,7 +1517,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1404,16 +1527,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#why-the-orm-and-not-raw-sql" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why the ORM and Not Raw SQL
-      
+      </span>
     </span>
   </a>
   
@@ -1422,9 +1545,9 @@
         <li class="md-nav__item">
   <a href="#mental-model-a-queryset-is-a-recipe-not-a-dish" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mental Model: A QuerySet Is a Recipe, Not a Dish
-      
+      </span>
     </span>
   </a>
   
@@ -1433,9 +1556,9 @@
         <li class="md-nav__item">
   <a href="#1-models-and-managers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Models and Managers
-      
+      </span>
     </span>
   </a>
   
@@ -1444,9 +1567,9 @@
         <li class="md-nav__item">
   <a href="#2-queryset--a-chain-of-methods" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. QuerySet — A Chain of Methods
-      
+      </span>
     </span>
   </a>
   
@@ -1456,9 +1579,9 @@
           <li class="md-nav__item">
   <a href="#field-lookups-table-__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Field Lookups Table (__)
-      
+      </span>
     </span>
   </a>
   
@@ -1467,9 +1590,9 @@
           <li class="md-nav__item">
   <a href="#q-m2m-duplicates" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Q + ManyToMany: why duplicates appear
-      
+      </span>
     </span>
   </a>
   
@@ -1483,21 +1606,21 @@
         <li class="md-nav__item">
   <a href="#3-the-n1-problem-and-select_related--prefetch_related" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. The N+1 Problem and select_related / prefetch_related
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. The N+1 Problem and select_related / prefetch_related">
+    <nav class="md-nav" aria-label="3. The N+1 Problem and select_related &#x2f; prefetch_related">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#when-to-use-which" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         When to Use Which
-      
+      </span>
     </span>
   </a>
   
@@ -1506,9 +1629,9 @@
           <li class="md-nav__item">
   <a href="#prefetch-with-a-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prefetch with a Filter
-      
+      </span>
     </span>
   </a>
   
@@ -1522,9 +1645,9 @@
         <li class="md-nav__item">
   <a href="#4-f-expressions--atomic-operations" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. F() Expressions — Atomic Operations
-      
+      </span>
     </span>
   </a>
   
@@ -1533,9 +1656,9 @@
         <li class="md-nav__item">
   <a href="#5-annotate-and-aggregate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. annotate() and aggregate()
-      
+      </span>
     </span>
   </a>
   
@@ -1544,9 +1667,9 @@
         <li class="md-nav__item">
   <a href="#6-transactionatomic" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. transaction.atomic()
-      
+      </span>
     </span>
   </a>
   
@@ -1556,9 +1679,9 @@
           <li class="md-nav__item">
   <a href="#nested-atomic--savepoints" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Nested atomic → Savepoints
-      
+      </span>
     </span>
   </a>
   
@@ -1572,9 +1695,9 @@
         <li class="md-nav__item">
   <a href="#7-useful-patterns" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Useful Patterns
-      
+      </span>
     </span>
   </a>
   
@@ -1583,9 +1706,9 @@
         <li class="md-nav__item">
   <a href="#8-an-architecture-question-why-the-price-is-fixed-in-the-order" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. An Architecture Question: Why the Price Is Fixed in the Order
-      
+      </span>
     </span>
   </a>
   
@@ -1594,9 +1717,9 @@
         <li class="md-nav__item">
   <a href="#9-mvcc--how-postgresql-provides-concurrency" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. MVCC — How PostgreSQL Provides Concurrency
-      
+      </span>
     </span>
   </a>
   
@@ -1605,9 +1728,9 @@
         <li class="md-nav__item">
   <a href="#10-debugging-queries" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Debugging Queries
-      
+      </span>
     </span>
   </a>
   
@@ -1616,9 +1739,9 @@
         <li class="md-nav__item">
   <a href="#prediction-exercises" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prediction Exercises
-      
+      </span>
     </span>
   </a>
   
@@ -1628,9 +1751,9 @@
           <li class="md-nav__item">
   <a href="#exercise-1-lazy-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 1: Lazy Evaluation
-      
+      </span>
     </span>
   </a>
   
@@ -1639,9 +1762,9 @@
           <li class="md-nav__item">
   <a href="#exercise-2-n1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 2: N+1
-      
+      </span>
     </span>
   </a>
   
@@ -1650,9 +1773,9 @@
           <li class="md-nav__item">
   <a href="#exercise-3-f-vs-python" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 3: F() vs Python
-      
+      </span>
     </span>
   </a>
   
@@ -1666,9 +1789,9 @@
         <li class="md-nav__item">
   <a href="#self-check-questions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Self-Check Questions
-      
+      </span>
     </span>
   </a>
   
@@ -1677,9 +1800,9 @@
         <li class="md-nav__item">
   <a href="#in-the-book" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         In the Book
-      
+      </span>
     </span>
   </a>
   
@@ -1688,9 +1811,9 @@
         <li class="md-nav__item">
   <a href="#official-documentation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Official Documentation
-      
+      </span>
     </span>
   </a>
   
@@ -1699,9 +1822,9 @@
         <li class="md-nav__item">
   <a href="#mistakes-and-problems" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mistakes and problems
-      
+      </span>
     </span>
   </a>
   
@@ -1714,10 +1837,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1730,8 +1853,7 @@
   <span class="md-ellipsis">
     
   
-    Migrations
-  
+  Migrations
 
     
   </span>
@@ -1742,10 +1864,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1758,8 +1880,7 @@
   <span class="md-ellipsis">
     
   
-    PostgreSQL
-  
+  PostgreSQL
 
     
   </span>
@@ -1770,10 +1891,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1786,8 +1907,7 @@
   <span class="md-ellipsis">
     
   
-    Indexes
-  
+  Indexes
 
     
   </span>
@@ -1798,10 +1918,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1814,8 +1934,7 @@
   <span class="md-ellipsis">
     
   
-    Transactions
-  
+  Transactions
 
     
   </span>
@@ -1826,10 +1945,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1842,8 +1961,7 @@
   <span class="md-ellipsis">
     
   
-    ORM Diagrams
-  
+  ORM Diagrams
 
     
   </span>
@@ -1854,18 +1972,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1910,8 +2029,7 @@
   <span class="md-ellipsis">
     
   
-    Part IV. Forms and Validation
-  
+  Part IV. Forms and Validation
 
     
   </span>
@@ -1927,21 +2045,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part IV. Forms and Validation
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part IV. Forms and Validation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1954,8 +2072,7 @@
   <span class="md-ellipsis">
     
   
-    Django Forms
-  
+  Django Forms
 
     
   </span>
@@ -1966,10 +2083,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1982,8 +2099,7 @@
   <span class="md-ellipsis">
     
   
-    Crispy Forms
-  
+  Crispy Forms
 
     
   </span>
@@ -1994,18 +2110,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2066,8 +2183,7 @@
   <span class="md-ellipsis">
     
   
-    Part V. Templates and Frontend
-  
+  Part V. Templates and Frontend
 
     
   </span>
@@ -2083,21 +2199,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part V. Templates and Frontend
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part V. Templates and Frontend
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2110,8 +2226,7 @@
   <span class="md-ellipsis">
     
   
-    HTML Basics
-  
+  HTML Basics
 
     
   </span>
@@ -2122,10 +2237,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2138,8 +2253,7 @@
   <span class="md-ellipsis">
     
   
-    CSS Basics
-  
+  CSS Basics
 
     
   </span>
@@ -2150,10 +2264,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2166,8 +2280,7 @@
   <span class="md-ellipsis">
     
   
-    Django Templates
-  
+  Django Templates
 
     
   </span>
@@ -2178,10 +2291,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2194,8 +2307,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced Templates
-  
+  Advanced Templates
 
     
   </span>
@@ -2206,10 +2318,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2222,8 +2334,7 @@
   <span class="md-ellipsis">
     
   
-    Bootstrap 5
-  
+  Bootstrap 5
 
     
   </span>
@@ -2234,10 +2345,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2250,8 +2361,7 @@
   <span class="md-ellipsis">
     
   
-    Django Admin
-  
+  Django Admin
 
     
   </span>
@@ -2262,10 +2372,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2278,8 +2388,7 @@
   <span class="md-ellipsis">
     
   
-    Django Admin Unfold
-  
+  Django Admin Unfold
 
     
   </span>
@@ -2290,10 +2399,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2306,8 +2415,7 @@
   <span class="md-ellipsis">
     
   
-    Design Foundations
-  
+  Design Foundations
 
     
   </span>
@@ -2318,10 +2426,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2334,8 +2442,7 @@
   <span class="md-ellipsis">
     
   
-    From mockup to template: Figma and UI kits
-  
+  From mockup to template: Figma and UI kits
 
     
   </span>
@@ -2346,10 +2453,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2362,8 +2469,7 @@
   <span class="md-ellipsis">
     
   
-    Claude Design → Django
-  
+  Claude Design → Django
 
     
   </span>
@@ -2374,18 +2480,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2442,8 +2549,7 @@
   <span class="md-ellipsis">
     
   
-    Part VI. Application Architecture
-  
+  Part VI. Application Architecture
 
     
   </span>
@@ -2459,21 +2565,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part VI. Application Architecture
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part VI. Application Architecture
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2486,8 +2592,7 @@
   <span class="md-ellipsis">
     
   
-    Services and Selectors
-  
+  Services and Selectors
 
     
   </span>
@@ -2498,10 +2603,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2514,8 +2619,7 @@
   <span class="md-ellipsis">
     
   
-    Services (In Depth)
-  
+  Services (In Depth)
 
     
   </span>
@@ -2526,10 +2630,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2542,8 +2646,7 @@
   <span class="md-ellipsis">
     
   
-    Selectors (In Depth)
-  
+  Selectors (In Depth)
 
     
   </span>
@@ -2554,10 +2657,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2570,8 +2673,7 @@
   <span class="md-ellipsis">
     
   
-    REST API: Django REST Framework
-  
+  REST API: Django REST Framework
 
     
   </span>
@@ -2582,10 +2684,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2598,8 +2700,7 @@
   <span class="md-ellipsis">
     
   
-    Serializers
-  
+  Serializers
 
     
   </span>
@@ -2610,10 +2711,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2626,8 +2727,7 @@
   <span class="md-ellipsis">
     
   
-    Celery Tasks
-  
+  Celery Tasks
 
     
   </span>
@@ -2638,10 +2738,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2654,8 +2754,7 @@
   <span class="md-ellipsis">
     
   
-    Caching
-  
+  Caching
 
     
   </span>
@@ -2666,10 +2765,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2682,8 +2781,7 @@
   <span class="md-ellipsis">
     
   
-    Django Ninja
-  
+  Django Ninja
 
     
   </span>
@@ -2694,18 +2792,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2766,8 +2865,7 @@
   <span class="md-ellipsis">
     
   
-    Part VII. Authentication and Security
-  
+  Part VII. Authentication and Security
 
     
   </span>
@@ -2783,21 +2881,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part VII. Authentication and Security
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part VII. Authentication and Security
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2810,8 +2908,7 @@
   <span class="md-ellipsis">
     
   
-    Authentication
-  
+  Authentication
 
     
   </span>
@@ -2822,10 +2919,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2838,8 +2935,7 @@
   <span class="md-ellipsis">
     
   
-    Sessions
-  
+  Sessions
 
     
   </span>
@@ -2850,10 +2946,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2866,8 +2962,7 @@
   <span class="md-ellipsis">
     
   
-    Permissions
-  
+  Permissions
 
     
   </span>
@@ -2878,10 +2973,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2894,8 +2989,7 @@
   <span class="md-ellipsis">
     
   
-    JWT and API Tokens
-  
+  JWT and API Tokens
 
     
   </span>
@@ -2906,10 +3000,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2922,8 +3016,7 @@
   <span class="md-ellipsis">
     
   
-    Security Architecture
-  
+  Security Architecture
 
     
   </span>
@@ -2934,10 +3027,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2950,8 +3043,7 @@
   <span class="md-ellipsis">
     
   
-    Security Foundations
-  
+  Security Foundations
 
     
   </span>
@@ -2962,10 +3054,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2978,8 +3070,7 @@
   <span class="md-ellipsis">
     
   
-    Common Misconceptions
-  
+  Common Misconceptions
 
     
   </span>
@@ -2990,10 +3081,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3006,8 +3097,7 @@
   <span class="md-ellipsis">
     
   
-    OWASP Top 10
-  
+  OWASP Top 10
 
     
   </span>
@@ -3018,10 +3108,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3034,8 +3124,7 @@
   <span class="md-ellipsis">
     
   
-    Zero Trust
-  
+  Zero Trust
 
     
   </span>
@@ -3046,10 +3135,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3062,8 +3151,7 @@
   <span class="md-ellipsis">
     
   
-    SIEM
-  
+  SIEM
 
     
   </span>
@@ -3074,18 +3162,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3144,8 +3233,7 @@
   <span class="md-ellipsis">
     
   
-    Part VIII. Testing and Quality
-  
+  Part VIII. Testing and Quality
 
     
   </span>
@@ -3161,21 +3249,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part VIII. Testing and Quality
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part VIII. Testing and Quality
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3188,8 +3276,7 @@
   <span class="md-ellipsis">
     
   
-    Testing Foundations
-  
+  Testing Foundations
 
     
   </span>
@@ -3200,10 +3287,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3216,8 +3303,7 @@
   <span class="md-ellipsis">
     
   
-    unittest
-  
+  unittest
 
     
   </span>
@@ -3228,10 +3314,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3244,8 +3330,7 @@
   <span class="md-ellipsis">
     
   
-    pytest
-  
+  pytest
 
     
   </span>
@@ -3256,10 +3341,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3272,8 +3357,7 @@
   <span class="md-ellipsis">
     
   
-    Django Testing
-  
+  Django Testing
 
     
   </span>
@@ -3284,10 +3368,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3300,8 +3384,7 @@
   <span class="md-ellipsis">
     
   
-    Mocking
-  
+  Mocking
 
     
   </span>
@@ -3312,10 +3395,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3328,8 +3411,7 @@
   <span class="md-ellipsis">
     
   
-    Test Data
-  
+  Test Data
 
     
   </span>
@@ -3340,10 +3422,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3356,8 +3438,7 @@
   <span class="md-ellipsis">
     
   
-    Selenium
-  
+  Selenium
 
     
   </span>
@@ -3368,10 +3449,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3384,8 +3465,7 @@
   <span class="md-ellipsis">
     
   
-    CI/CD
-  
+  CI/CD
 
     
   </span>
@@ -3396,10 +3476,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3412,8 +3492,7 @@
   <span class="md-ellipsis">
     
   
-    Testing in Practice
-  
+  Testing in Practice
 
     
   </span>
@@ -3424,18 +3503,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3498,8 +3578,7 @@
   <span class="md-ellipsis">
     
   
-    Part IX. Async and Real-Time
-  
+  Part IX. Async and Real-Time
 
     
   </span>
@@ -3515,21 +3594,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part IX. Async and Real-Time
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_9">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part IX. Async and Real-Time
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3542,8 +3621,7 @@
   <span class="md-ellipsis">
     
   
-    Sync vs Async
-  
+  Sync vs Async
 
     
   </span>
@@ -3554,10 +3632,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3570,8 +3648,7 @@
   <span class="md-ellipsis">
     
   
-    asyncio
-  
+  asyncio
 
     
   </span>
@@ -3582,10 +3659,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3598,8 +3675,7 @@
   <span class="md-ellipsis">
     
   
-    asyncio: Event Loop
-  
+  asyncio: Event Loop
 
     
   </span>
@@ -3610,10 +3686,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3626,8 +3702,7 @@
   <span class="md-ellipsis">
     
   
-    ASGI
-  
+  ASGI
 
     
   </span>
@@ -3638,10 +3713,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3654,8 +3729,7 @@
   <span class="md-ellipsis">
     
   
-    Django Async Views
-  
+  Django Async Views
 
     
   </span>
@@ -3666,10 +3740,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3682,8 +3756,7 @@
   <span class="md-ellipsis">
     
   
-    Async ORM
-  
+  Async ORM
 
     
   </span>
@@ -3694,10 +3767,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3710,8 +3783,7 @@
   <span class="md-ellipsis">
     
   
-    sync_to_async
-  
+  sync_to_async
 
     
   </span>
@@ -3722,10 +3794,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3738,8 +3810,7 @@
   <span class="md-ellipsis">
     
   
-    Async HTTP Clients
-  
+  Async HTTP Clients
 
     
   </span>
@@ -3750,10 +3821,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3766,8 +3837,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmarking
-  
+  Benchmarking
 
     
   </span>
@@ -3778,10 +3848,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3794,8 +3864,7 @@
   <span class="md-ellipsis">
     
   
-    Async Use Cases
-  
+  Async Use Cases
 
     
   </span>
@@ -3806,10 +3875,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3822,8 +3891,7 @@
   <span class="md-ellipsis">
     
   
-    WebSocket and Channels
-  
+  WebSocket and Channels
 
     
   </span>
@@ -3834,18 +3902,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3928,8 +3997,7 @@
   <span class="md-ellipsis">
     
   
-    Part X. Linux, DevOps and Deployment
-  
+  Part X. Linux, DevOps and Deployment
 
     
   </span>
@@ -3945,21 +4013,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part X. Linux, DevOps and Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_10">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Part X. Linux, DevOps and Deployment
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3972,8 +4040,7 @@
   <span class="md-ellipsis">
     
   
-    Linux Mental Model
-  
+  Linux Mental Model
 
     
   </span>
@@ -3984,10 +4051,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4000,8 +4067,7 @@
   <span class="md-ellipsis">
     
   
-    Terminal and Shell
-  
+  Terminal and Shell
 
     
   </span>
@@ -4012,10 +4078,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4028,8 +4094,7 @@
   <span class="md-ellipsis">
     
   
-    Filesystem
-  
+  Filesystem
 
     
   </span>
@@ -4040,10 +4105,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4056,8 +4121,7 @@
   <span class="md-ellipsis">
     
   
-    Files and Permissions
-  
+  Files and Permissions
 
     
   </span>
@@ -4068,10 +4132,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4084,8 +4148,7 @@
   <span class="md-ellipsis">
     
   
-    Processes and Ports
-  
+  Processes and Ports
 
     
   </span>
@@ -4096,10 +4159,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4112,8 +4175,7 @@
   <span class="md-ellipsis">
     
   
-    Package Managers
-  
+  Package Managers
 
     
   </span>
@@ -4124,10 +4186,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4140,8 +4202,7 @@
   <span class="md-ellipsis">
     
   
-    SSH and Servers
-  
+  SSH and Servers
 
     
   </span>
@@ -4152,10 +4213,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4168,8 +4229,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables
-  
+  Environment Variables
 
     
   </span>
@@ -4180,10 +4240,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4196,8 +4256,7 @@
   <span class="md-ellipsis">
     
   
-    Bash Scripts
-  
+  Bash Scripts
 
     
   </span>
@@ -4208,10 +4267,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4224,8 +4283,7 @@
   <span class="md-ellipsis">
     
   
-    Makefile
-  
+  Makefile
 
     
   </span>
@@ -4236,10 +4294,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4252,8 +4310,7 @@
   <span class="md-ellipsis">
     
   
-    Docker and Runtime
-  
+  Docker and Runtime
 
     
   </span>
@@ -4264,10 +4321,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4280,8 +4337,7 @@
   <span class="md-ellipsis">
     
   
-    Docker: Complete Guide
-  
+  Docker: Complete Guide
 
     
   </span>
@@ -4292,10 +4348,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4308,8 +4364,7 @@
   <span class="md-ellipsis">
     
   
-    Deployment Overview
-  
+  Deployment Overview
 
     
   </span>
@@ -4320,10 +4375,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4336,8 +4391,7 @@
   <span class="md-ellipsis">
     
   
-    Django on Linux
-  
+  Django on Linux
 
     
   </span>
@@ -4348,10 +4402,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4364,8 +4418,7 @@
   <span class="md-ellipsis">
     
   
-    Nginx + Gunicorn/Uvicorn
-  
+  Nginx + Gunicorn/Uvicorn
 
     
   </span>
@@ -4376,10 +4429,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4392,8 +4445,7 @@
   <span class="md-ellipsis">
     
   
-    Logs and Monitoring
-  
+  Logs and Monitoring
 
     
   </span>
@@ -4404,10 +4456,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4420,8 +4472,7 @@
   <span class="md-ellipsis">
     
   
-    Docker Basics
-  
+  Docker Basics
 
     
   </span>
@@ -4432,10 +4483,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4448,8 +4499,7 @@
   <span class="md-ellipsis">
     
   
-    Docker Compose
-  
+  Docker Compose
 
     
   </span>
@@ -4460,10 +4510,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4476,8 +4526,7 @@
   <span class="md-ellipsis">
     
   
-    DevOps workflow
-  
+  DevOps workflow
 
     
   </span>
@@ -4488,10 +4537,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4504,8 +4553,7 @@
   <span class="md-ellipsis">
     
   
-    Kubernetes Overview
-  
+  Kubernetes Overview
 
     
   </span>
@@ -4516,10 +4564,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4532,8 +4580,7 @@
   <span class="md-ellipsis">
     
   
-    Roadmap
-  
+  Roadmap
 
     
   </span>
@@ -4544,18 +4591,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -4613,6 +4662,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4623,8 +4673,7 @@
   <span class="md-ellipsis">
     
   
-    Zero to Hero
-  
+  Zero to Hero
 
     
   </span>
@@ -4698,6 +4747,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4708,8 +4758,7 @@
   <span class="md-ellipsis">
     
   
-    Notes Chat App
-  
+  Notes Chat App
 
     
   </span>
@@ -4765,6 +4814,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4775,8 +4825,7 @@
   <span class="md-ellipsis">
     
   
-    Practice
-  
+  Practice
 
     
   </span>
@@ -4849,6 +4898,7 @@
   
   
   
+  
     <a href="../../reference/" class="md-nav__link">
       
   
@@ -4856,8 +4906,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -4908,6 +4957,7 @@
   
   
   
+  
     <a href="../../TEACHING_GUIDE/" class="md-nav__link">
       
   
@@ -4915,8 +4965,7 @@
   <span class="md-ellipsis">
     
   
-    For Teachers
-  
+  For Teachers
 
     
   </span>
@@ -4944,10 +4993,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -4956,16 +5019,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#why-the-orm-and-not-raw-sql" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why the ORM and Not Raw SQL
-      
+      </span>
     </span>
   </a>
   
@@ -4974,9 +5037,9 @@
         <li class="md-nav__item">
   <a href="#mental-model-a-queryset-is-a-recipe-not-a-dish" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mental Model: A QuerySet Is a Recipe, Not a Dish
-      
+      </span>
     </span>
   </a>
   
@@ -4985,9 +5048,9 @@
         <li class="md-nav__item">
   <a href="#1-models-and-managers" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Models and Managers
-      
+      </span>
     </span>
   </a>
   
@@ -4996,9 +5059,9 @@
         <li class="md-nav__item">
   <a href="#2-queryset--a-chain-of-methods" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. QuerySet — A Chain of Methods
-      
+      </span>
     </span>
   </a>
   
@@ -5008,9 +5071,9 @@
           <li class="md-nav__item">
   <a href="#field-lookups-table-__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Field Lookups Table (__)
-      
+      </span>
     </span>
   </a>
   
@@ -5019,9 +5082,9 @@
           <li class="md-nav__item">
   <a href="#q-m2m-duplicates" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Q + ManyToMany: why duplicates appear
-      
+      </span>
     </span>
   </a>
   
@@ -5035,21 +5098,21 @@
         <li class="md-nav__item">
   <a href="#3-the-n1-problem-and-select_related--prefetch_related" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. The N+1 Problem and select_related / prefetch_related
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. The N+1 Problem and select_related / prefetch_related">
+    <nav class="md-nav" aria-label="3. The N+1 Problem and select_related &#x2f; prefetch_related">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#when-to-use-which" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         When to Use Which
-      
+      </span>
     </span>
   </a>
   
@@ -5058,9 +5121,9 @@
           <li class="md-nav__item">
   <a href="#prefetch-with-a-filter" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prefetch with a Filter
-      
+      </span>
     </span>
   </a>
   
@@ -5074,9 +5137,9 @@
         <li class="md-nav__item">
   <a href="#4-f-expressions--atomic-operations" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         4. F() Expressions — Atomic Operations
-      
+      </span>
     </span>
   </a>
   
@@ -5085,9 +5148,9 @@
         <li class="md-nav__item">
   <a href="#5-annotate-and-aggregate" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. annotate() and aggregate()
-      
+      </span>
     </span>
   </a>
   
@@ -5096,9 +5159,9 @@
         <li class="md-nav__item">
   <a href="#6-transactionatomic" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. transaction.atomic()
-      
+      </span>
     </span>
   </a>
   
@@ -5108,9 +5171,9 @@
           <li class="md-nav__item">
   <a href="#nested-atomic--savepoints" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Nested atomic → Savepoints
-      
+      </span>
     </span>
   </a>
   
@@ -5124,9 +5187,9 @@
         <li class="md-nav__item">
   <a href="#7-useful-patterns" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         7. Useful Patterns
-      
+      </span>
     </span>
   </a>
   
@@ -5135,9 +5198,9 @@
         <li class="md-nav__item">
   <a href="#8-an-architecture-question-why-the-price-is-fixed-in-the-order" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         8. An Architecture Question: Why the Price Is Fixed in the Order
-      
+      </span>
     </span>
   </a>
   
@@ -5146,9 +5209,9 @@
         <li class="md-nav__item">
   <a href="#9-mvcc--how-postgresql-provides-concurrency" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         9. MVCC — How PostgreSQL Provides Concurrency
-      
+      </span>
     </span>
   </a>
   
@@ -5157,9 +5220,9 @@
         <li class="md-nav__item">
   <a href="#10-debugging-queries" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         10. Debugging Queries
-      
+      </span>
     </span>
   </a>
   
@@ -5168,9 +5231,9 @@
         <li class="md-nav__item">
   <a href="#prediction-exercises" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prediction Exercises
-      
+      </span>
     </span>
   </a>
   
@@ -5180,9 +5243,9 @@
           <li class="md-nav__item">
   <a href="#exercise-1-lazy-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 1: Lazy Evaluation
-      
+      </span>
     </span>
   </a>
   
@@ -5191,9 +5254,9 @@
           <li class="md-nav__item">
   <a href="#exercise-2-n1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 2: N+1
-      
+      </span>
     </span>
   </a>
   
@@ -5202,9 +5265,9 @@
           <li class="md-nav__item">
   <a href="#exercise-3-f-vs-python" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Exercise 3: F() vs Python
-      
+      </span>
     </span>
   </a>
   
@@ -5218,9 +5281,9 @@
         <li class="md-nav__item">
   <a href="#self-check-questions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Self-Check Questions
-      
+      </span>
     </span>
   </a>
   
@@ -5229,9 +5292,9 @@
         <li class="md-nav__item">
   <a href="#in-the-book" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         In the Book
-      
+      </span>
     </span>
   </a>
   
@@ -5240,9 +5303,9 @@
         <li class="md-nav__item">
   <a href="#official-documentation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Official Documentation
-      
+      </span>
     </span>
   </a>
   
@@ -5251,9 +5314,9 @@
         <li class="md-nav__item">
   <a href="#mistakes-and-problems" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Mistakes and problems
-      
+      </span>
     </span>
   </a>
   
@@ -5284,8 +5347,9 @@
   
   
     <li class="md-path__item">
-      <a href="../../" class="md-path__link">
+      <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -5302,13 +5366,60 @@
     
     
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-path__item">
         <a href="../../01_web_foundations/" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Django Book
   </span>
@@ -5327,9 +5438,33 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Part III. Models, Database and ORM
   </span>
@@ -5345,9 +5480,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -5362,7 +5497,7 @@ But the ORM is <strong>smart</strong>: it runs SQL only when needed, caches resu
 <hr />
 <div class="admonition tip">
 <p class="admonition-title">Interactive diagram</p>
-<p><a href="../../../interactive/django_orm_architecture_board.html" target="_blank">Django ORM — Architecture Board: tables, relations, QuerySet, N+1</a> (in Ukrainian)</p>
+<p><a href="../../interactive/django_orm_architecture_board.html" target="_blank">Django ORM — Architecture Board: tables, relations, QuerySet, N+1</a> (in Ukrainian)</p>
 </div>
 <h2 id="why-the-orm-and-not-raw-sql">Why the ORM and Not Raw SQL<a class="headerlink" href="#why-the-orm-and-not-raw-sql" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Without the ORM — dangerous and hard:</span>
@@ -5995,6 +6130,8 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
 
 
 
+
+
                 
               </article>
             </div>
@@ -6015,7 +6152,7 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
           <a href="../relational_db_foundations_full/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Relational Databases">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -6040,7 +6177,7 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -6057,8 +6194,8 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -6068,7 +6205,7 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -6076,18 +6213,23 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.prune", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.path","navigation.prune","navigation.footer","toc.follow","search.highlight","search.suggest","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
-        <script src="../../../javascripts/mermaid_labels.js"></script>
       
-        <script src="../../../javascripts/sidebars.js"></script>
+        <script src="../../javascripts/mermaid_labels.js"></script>
       
-        <script src="../../../javascripts/bs_grid_lab.js"></script>
+        <script src="../../javascripts/sidebars.js"></script>
       
-        <script src="../../../javascripts/ui_lab.js"></script>
+        <script src="../../javascripts/bs_grid_lab.js"></script>
+      
+        <script src="../../javascripts/ui_lab.js"></script>
       
     
   </body>

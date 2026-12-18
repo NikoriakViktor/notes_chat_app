@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спільний доступ через групи: хто що бачить</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "django-group-sharing-flow",
+ "title": "<b>Спільний доступ</b> через групи: хто що бачить",
+ "subtitle": "Note.group + Q-фільтр · автор змінює, учасник читає, чужий отримує 404 · GroupOwnership і 403",
+ "board": {
+  "w": 1080,
+  "h": 1070
+ },
+ "scenes": [
+  {
+   "id": "share",
+   "label": "① Аліса ділиться нотаткою",
+   "color": "#1aa05a",
+   "seq": [
+    "browser",
+    "urls",
+    "access",
+    "found",
+    "owner",
+    "form",
+    "service",
+    "db",
+    "ok302"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e8",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15"
+   ]
+  },
+  {
+   "id": "read",
+   "label": "② Кароль читає → 200",
+   "color": "#2f6df0",
+   "seq": [
+    "browser",
+    "urls",
+    "access",
+    "found",
+    "detail"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e6",
+    "e7"
+   ]
+  },
+  {
+   "id": "edit",
+   "label": "③ Кароль редагує → 302",
+   "color": "#8a5cf0",
+   "seq": [
+    "browser",
+    "urls",
+    "access",
+    "found",
+    "owner",
+    "deny"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e8",
+    "e9",
+    "e10"
+   ]
+  },
+  {
+   "id": "stranger",
+   "label": "④ Боб → 404",
+   "color": "#e0533d",
+   "seq": [
+    "browser",
+    "urls",
+    "access",
+    "found",
+    "n404"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ]
+  },
+  {
+   "id": "group",
+   "label": "⑤ Кароль видаляє групу → 403",
+   "color": "#b83a7d",
+   "seq": [
+    "browser",
+    "urls",
+    "gdel",
+    "gown",
+    "g403"
+   ],
+   "edges": [
+    "e1",
+    "e16",
+    "e17",
+    "e18",
+    "e19"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 540,
+   "y": 58,
+   "w": 380,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер",
+   "sub": "Аліса · Кароль · Боб",
+   "d": {
+    "tag": "Хто що робить",
+    "lead": "Група <code>demo_сімейний_чат</code>: власниця <b>Аліса</b>, учасниця <b>Кароль</b>. <b>Боб</b> у цю групу не входить. Аліса ділиться нотаткою 7 з групою — і кожен із трьох пробує щось із нею зробити.",
+    "code": [
+     [
+      "GROUP_DATA = ["
+     ],
+     [
+      "    (",
+      [
+       "s",
+       "\"demo_команда_розробки\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"Команда розробки\""
+      ],
+      ","
+     ],
+     [
+      "     [",
+      [
+       "s",
+       "\"demo_alice\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"demo_bob\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"demo_carol\""
+      ],
+      "]),"
+     ],
+     [
+      "    (",
+      [
+       "s",
+       "\"demo_сімейний_чат\""
+      ],
+      ",    ",
+      [
+       "s",
+       "\"Сімейний чат\""
+      ],
+      ","
+     ],
+     [
+      "     [",
+      [
+       "s",
+       "\"demo_alice\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"demo_carol\""
+      ],
+      "]),"
+     ],
+     [
+      "]"
+     ]
+    ],
+    "note": "Власник групи в демо-даних — перший учасник списку: <code>owner = users.get(member_usernames[0])</code>.",
+    "src": "notes_app/management/commands/seed_demo_data.py · GROUP_DATA"
+   }
+  },
+  {
+   "id": "urls",
+   "x": 540,
+   "y": 180,
+   "w": 400,
+   "h": 76,
+   "cat": "url",
+   "ic": "🗺️",
+   "title": "notes_app/urls.py",
+   "sub": "<code>notes/7/</code> · <code>notes/7/edit/</code> · <code>groups/2/delete/</code>",
+   "d": {
+    "tag": "URL",
+    "lead": "Нотатки й групи мають окремі маршрути. Для нотаток доступ вирішує <b>фільтр запиту</b>, для керування групою — <b>власник</b> з <code>GroupOwnership</code>.",
+    "code": [
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/'"
+      ],
+      ", views.note_detail, name=",
+      [
+       "s",
+       "'note_detail'"
+      ],
+      "),"
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/edit/'"
+      ],
+      ", views.note_edit, name=",
+      [
+       "s",
+       "'note_edit'"
+      ],
+      "),"
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/<int:pk>/delete/'"
+      ],
+      ", views.note_delete, …),"
+     ],
+     [
+      "…"
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'groups/<int:pk>/delete/'"
+      ],
+      ", views.group_delete, …),"
+     ]
+    ],
+    "src": "notes_app/urls.py · urlpatterns"
+   }
+  },
+  {
+   "id": "access",
+   "x": 540,
+   "y": 320,
+   "w": 380,
+   "h": 76,
+   "cat": "get",
+   "ic": "🔎",
+   "title": "Q(user=…) | Q(group__in=…)",
+   "sub": "нотатка моя АБО моєї групи",
+   "d": {
+    "tag": "Фільтр доступу",
+    "lead": "І <code>note_detail</code> (через селектор), і <code>note_edit</code>/<code>note_delete</code> шукають нотатку <b>лише серед доступних</b>: свої або тих груп, де є користувач.",
+    "code": [
+     [
+      [
+       "c",
+       "# notes_app/views.py · note_edit (так само note_delete)"
+      ]
+     ],
+     [
+      "user_groups = request.user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "note = ",
+      [
+       "f",
+       "get_object_or_404"
+      ],
+      "("
+     ],
+     [
+      "    Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=request.user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups)),"
+     ],
+     [
+      "    pk=pk,"
+     ],
+     [
+      ")"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# notes_app/selectors.py · get_note_detail"
+      ]
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "    ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups)"
+     ],
+     [
+      ")….",
+      [
+       "f",
+       "get"
+      ],
+      "(id=note_id)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit; notes_app/selectors.py · get_note_detail"
+   }
+  },
+  {
+   "id": "found",
+   "x": 540,
+   "y": 460,
+   "w": 250,
+   "h": 108,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "знайдено?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Рішення",
+    "lead": "Якщо нотатки немає серед доступних — для цього користувача її <b>не існує</b>. Інакше: перегляд одразу віддає сторінку, а зміна йде на перевірку автора.",
+    "code": [
+     [
+      [
+       "c",
+       "# get_object_or_404 → Http404"
+      ]
+     ],
+     [
+      [
+       "c",
+       "# get_note_detail → Note.DoesNotExist"
+      ]
+     ],
+     [
+      [
+       "c",
+       "#   → raise Http404(\"Нотатку не знайдено\")"
+      ]
+     ]
+    ],
+    "src": "notes_app/views.py · note_detail, note_edit"
+   }
+  },
+  {
+   "id": "n404",
+   "x": 905,
+   "y": 460,
+   "w": 240,
+   "h": 84,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "404",
+   "sub": "Боб: «Нотатку не знайдено»",
+   "d": {
+    "tag": "Чужа нотатка",
+    "lead": "Боб не в групі <code>demo_сімейний_чат</code>. На перегляд, редагування й видалення він отримує <b>404, а не 403</b>: так він не дізнається, що нотатка 7 існує.",
+    "code": [
+     [
+      [
+       "k",
+       "except"
+      ],
+      " Note.DoesNotExist:"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "raise"
+      ],
+      " ",
+      [
+       "f",
+       "Http404"
+      ],
+      "(",
+      [
+       "s",
+       "\"Нотатку не знайдено\""
+      ],
+      ")"
+     ]
+    ],
+    "note": "Тести: <code>test_non_group_member_cannot_view_note</code>, <code>test_non_owner_cannot_edit_gets_404</code>, <code>test_non_owner_cannot_delete_gets_404</code>.",
+    "src": "notes_app/views.py · note_detail"
+   }
+  },
+  {
+   "id": "detail",
+   "x": 905,
+   "y": 600,
+   "w": 240,
+   "h": 84,
+   "cat": "resp",
+   "ic": "👀",
+   "title": "note_detail → 200",
+   "sub": "Кароль читає нотатку",
+   "d": {
+    "tag": "Учасник групи: читання",
+    "lead": "Кароль у групі, тож <code>Q(group__in=user_groups)</code> пропускає нотатку. Перегляд <b>не перевіряє автора</b> — читати можуть усі учасники.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_detail.html'"
+      ],
+      ", {"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'note'"
+      ],
+      ": note,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'reminder_form'"
+      ],
+      ": reminder_form,"
+     ],
+     [
+      "})"
+     ]
+    ],
+    "note": "Нотатка зʼявляється і в списку Кароль: <code>get_user_notes()</code> використовує той самий фільтр. Тест: <code>test_group_member_can_view_note</code>.",
+    "src": "notes_app/views.py · note_detail"
+   }
+  },
+  {
+   "id": "owner",
+   "x": 540,
+   "y": 600,
+   "w": 250,
+   "h": 108,
+   "cat": "decision",
+   "ic": "✍️",
+   "title": "автор я?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Перевірка автора",
+    "lead": "Змінювати й видаляти нотатку може лише її <b>автор</b> — <code>note.user</code>. Учасникам групи доступне тільки читання.",
+    "code": [
+     [
+      [
+       "k",
+       "if"
+      ],
+      " note.user != request.user:"
+     ],
+     [
+      "    messages.",
+      [
+       "f",
+       "error"
+      ],
+      "("
+     ],
+     [
+      "        request, ",
+      [
+       "s",
+       "'Ти не можеш редагувати нотатку іншого користувача.'"
+      ],
+      ")"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_detail'"
+      ],
+      ", pk=pk)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "deny",
+   "x": 185,
+   "y": 760,
+   "w": 250,
+   "h": 84,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → /notes/7/",
+   "sub": "<code>messages.error</code> для Кароль",
+   "d": {
+    "tag": "Учасник групи: зміна",
+    "lead": "Кароль бачить нотатку, тому 404 тут був би неправдою. Код повертає <b>302</b> на сторінку нотатки з повідомленням про помилку — не 403.",
+    "code": [
+     [
+      "messages.",
+      [
+       "f",
+       "error"
+      ],
+      "("
+     ],
+     [
+      "    request, ",
+      [
+       "s",
+       "'Ти не можеш редагувати нотатку іншого користувача.'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_detail'"
+      ],
+      ", pk=pk)"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# note_delete:"
+      ]
+     ],
+     [
+      "messages.",
+      [
+       "f",
+       "error"
+      ],
+      "("
+     ],
+     [
+      "    request, ",
+      [
+       "s",
+       "'Ти не можеш видалити нотатку іншого користувача.'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_list'"
+      ],
+      ")"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit, note_delete"
+   }
+  },
+  {
+   "id": "form",
+   "x": 540,
+   "y": 740,
+   "w": 360,
+   "h": 80,
+   "cat": "form",
+   "ic": "📋",
+   "title": "NoteForm · поле group",
+   "sub": "<code>queryset = user.groups.all()</code>",
+   "d": {
+    "tag": "Вибір групи",
+    "lead": "Аліса відкриває редагування і в полі «Група (спільний доступ)» обирає <code>demo_сімейний_чат</code>. Варіанти обмежені <b>її</b> групами.",
+    "code": [
+     [
+      "self.fields[",
+      [
+       "s",
+       "'group'"
+      ],
+      "].queryset = user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "…"
+     ],
+     [
+      "self.fields[",
+      [
+       "s",
+       "'group'"
+      ],
+      "].empty_label = ",
+      [
+       "s",
+       "'── Особиста нотатка ──'"
+      ]
+     ],
+     [
+      "self.fields[",
+      [
+       "s",
+       "'group'"
+      ],
+      "].required = ",
+      [
+       "k",
+       "False"
+      ]
+     ]
+    ],
+    "note": "Підробити id чужої групи в POST не вийде: значення поза <code>queryset</code> форма відхиляє як невалідний вибір.",
+    "src": "notes_app/forms.py · NoteForm.__init__"
+   }
+  },
+  {
+   "id": "service",
+   "x": 540,
+   "y": 870,
+   "w": 360,
+   "h": 80,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "update_note(group=…)",
+   "sub": "<code>group=None</code> — знову особиста",
+   "d": {
+    "tag": "Service",
+    "lead": "View передає групу з форми. У сервісі значення за замовчуванням — <code>...</code>, тому навіть <code>None</code> записується: так нотатку можна <b>зробити знову особистою</b>.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "update_note"
+      ],
+      "(note, *, …, group=..., tag_ids=",
+      [
+       "k",
+       "None"
+      ],
+      "):"
+     ],
+     [
+      "    …"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " group ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ...:"
+     ],
+     [
+      "        note.group = group"
+     ],
+     [
+      "        changed_fields.",
+      [
+       "f",
+       "append"
+      ],
+      "(",
+      [
+       "s",
+       "'group'"
+      ],
+      ")"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "with"
+      ],
+      " transaction.",
+      [
+       "f",
+       "atomic"
+      ],
+      "():"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "if"
+      ],
+      " changed_fields:"
+     ],
+     [
+      "            note.",
+      [
+       "f",
+       "save"
+      ],
+      "(update_fields=[*changed_fields, ",
+      [
+       "s",
+       "'updated_at'"
+      ],
+      "])"
+     ],
+     [
+      "        …"
+     ]
+    ],
+    "src": "notes_app/services.py · update_note"
+   }
+  },
+  {
+   "id": "db",
+   "x": 540,
+   "y": 1000,
+   "w": 360,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "UPDATE notes_app_note",
+   "sub": "<code>group_id</code> = id групи",
+   "d": {
+    "tag": "База даних",
+    "lead": "Спільний доступ — це просто <b>одне поле</b> <code>group_id</code> у рядку нотатки. Окремої таблиці дозволів немає.",
+    "code": [
+     [
+      [
+       "k",
+       "UPDATE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ]
+     ],
+     [
+      [
+       "k",
+       "SET"
+      ],
+      " ",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      " = 1, ",
+      [
+       "s",
+       "\"notebook_id\""
+      ],
+      " = 1, ",
+      [
+       "s",
+       "\"title\""
+      ],
+      " = …,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"content\""
+      ],
+      " = …, ",
+      [
+       "s",
+       "\"priority\""
+      ],
+      " = 2, ",
+      [
+       "s",
+       "\"is_pinned\""
+      ],
+      " = false,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"updated_at\""
+      ],
+      " = …"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"id\""
+      ],
+      " = 7"
+     ]
+    ],
+    "note": "<code>Note.group</code> має <code>on_delete=models.SET_NULL</code>: якщо групу видалять, нотатка лишиться, але стане особистою.",
+    "src": "notes_app/models.py · Note.group; SQL з тестової БД"
+   }
+  },
+  {
+   "id": "ok302",
+   "x": 905,
+   "y": 1000,
+   "w": 240,
+   "h": 80,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → /notes/7/",
+   "sub": "«Нотатку … оновлено!»",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Після збереження — редирект на сторінку нотатки (PRG). Тепер її бачить і Кароль.",
+    "code": [
+     [
+      "messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'✅ Нотатку \"{note.title}\" оновлено!'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:note_detail'"
+      ],
+      ", pk=note.pk)"
+     ]
+    ],
+    "src": "notes_app/views.py · note_edit"
+   }
+  },
+  {
+   "id": "gdel",
+   "x": 185,
+   "y": 320,
+   "w": 250,
+   "h": 80,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "group_delete(pk)",
+   "sub": "Кароль хоче видалити групу",
+   "d": {
+    "tag": "Керування групою",
+    "lead": "<code>get_object_or_404(Group, pk=pk)</code> перевіряє лише, що група <b>існує</b>, — членство тут не важливе. Право видаляти вирішує наступний крок.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "group_delete"
+      ],
+      "(request, pk):"
+     ],
+     [
+      "    group = ",
+      [
+       "f",
+       "get_object_or_404"
+      ],
+      "(Group, pk=pk)"
+     ],
+     [
+      "    ",
+      [
+       "c",
+       "# Видалити групу (і всю історію чату — CASCADE)"
+      ]
+     ],
+     [
+      "    ",
+      [
+       "c",
+       "# може лише власник."
+      ]
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " selectors.",
+      [
+       "f",
+       "can_manage_group"
+      ],
+      "(group, request.user):"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "raise"
+      ],
+      " PermissionDenied"
+     ]
+    ],
+    "src": "notes_app/views.py · group_delete"
+   }
+  },
+  {
+   "id": "gown",
+   "x": 185,
+   "y": 460,
+   "w": 250,
+   "h": 80,
+   "cat": "get",
+   "ic": "👑",
+   "title": "can_manage_group()",
+   "sub": "<code>GroupOwnership.owner</code>",
+   "d": {
+    "tag": "Власник групи",
+    "lead": "Вбудована <code>Group</code> не знає власника, тому проєкт зберігає його в окремій моделі <b>GroupOwnership</b> (1:1 з групою). Власниця — Аліса, а не Кароль.",
+    "code": [
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "can_manage_group"
+      ],
+      "(group, user):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " user.is_superuser:"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "k",
+       "True"
+      ]
+     ],
+     [
+      "    owner = ",
+      [
+       "f",
+       "get_group_owner"
+      ],
+      "(group)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " owner ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      " ",
+      [
+       "k",
+       "and"
+      ],
+      " owner.pk == user.pk"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# models.py · GroupOwnership"
+      ]
+     ],
+     [
+      "group = models.",
+      [
+       "f",
+       "OneToOneField"
+      ],
+      "("
+     ],
+     [
+      "    Group, on_delete=models.CASCADE, related_name=",
+      [
+       "s",
+       "'ownership'"
+      ],
+      ", …)"
+     ],
+     [
+      "owner = models.",
+      [
+       "f",
+       "ForeignKey"
+      ],
+      "("
+     ],
+     [
+      "    User, on_delete=models.SET_NULL, null=",
+      [
+       "k",
+       "True"
+      ],
+      ", blank=",
+      [
+       "k",
+       "True"
+      ],
+      ", …)"
+     ]
+    ],
+    "note": "Власника записує <code>services.create_group()</code>. Групи без запису <code>GroupOwnership</code> може видалити лише суперкористувач.",
+    "src": "notes_app/selectors.py · can_manage_group; notes_app/models.py · GroupOwnership"
+   }
+  },
+  {
+   "id": "g403",
+   "x": 185,
+   "y": 600,
+   "w": 250,
+   "h": 80,
+   "cat": "err",
+   "ic": "⛔",
+   "title": "403 Forbidden",
+   "sub": "<code>PermissionDenied</code>: не власник",
+   "d": {
+    "tag": "403",
+    "lead": "Тут 403 доречний: Кароль бачить групу, але <b>не має права</b> нею керувати. Так само 403 отримає й Боб, і будь-хто, хто не власник.",
+    "code": [
+     [
+      [
+       "k",
+       "if"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " selectors.",
+      [
+       "f",
+       "can_manage_group"
+      ],
+      "(group, request.user):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "raise"
+      ],
+      " PermissionDenied"
+     ]
+    ],
+    "note": "Тести: <code>test_member_cannot_delete_group</code>, <code>test_non_member_delete_returns_403</code>. Власного <code>403.html</code> у проєкті немає — показується стандартна сторінка.",
+    "danger": true,
+    "src": "notes_app/views.py · group_delete"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "browser",
+   "to": "urls",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "urls",
+   "to": "access",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "access",
+   "to": "found",
+   "t": "neutral",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "found",
+   "to": "n404",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e5",
+   "from": "n404",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1040,
+   "chTop": 118,
+   "entry": 640
+  },
+  {
+   "id": "e6",
+   "from": "found",
+   "to": "detail",
+   "t": "success",
+   "kind": "curve",
+   "f": [
+    603,
+    487
+   ],
+   "c1": [
+    700,
+    545
+   ],
+   "c2": [
+    905,
+    520
+   ],
+   "t2": [
+    905,
+    558
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "detail",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1054,
+   "chTop": 130,
+   "entry": 680
+  },
+  {
+   "id": "e8",
+   "from": "found",
+   "to": "owner",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e9",
+   "from": "owner",
+   "to": "deny",
+   "t": "error",
+   "kind": "poly",
+   "pts": [
+    [
+     415,
+     600
+    ],
+    [
+     338,
+     600
+    ],
+    [
+     338,
+     760
+    ],
+    [
+     310,
+     760
+    ]
+   ]
+  },
+  {
+   "id": "e10",
+   "from": "deny",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 36,
+   "chTop": 130,
+   "entry": 430
+  },
+  {
+   "id": "e11",
+   "from": "owner",
+   "to": "form",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e12",
+   "from": "form",
+   "to": "service",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e13",
+   "from": "service",
+   "to": "db",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e14",
+   "from": "db",
+   "to": "ok302",
+   "t": "resp",
+   "kind": "hR"
+  },
+  {
+   "id": "e15",
+   "from": "ok302",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1068,
+   "chTop": 142,
+   "entry": 720
+  },
+  {
+   "id": "e16",
+   "from": "urls",
+   "to": "gdel",
+   "t": "req",
+   "kind": "curve",
+   "f": [
+    340,
+    180
+   ],
+   "c1": [
+    185,
+    180
+   ],
+   "c2": [
+    185,
+    230
+   ],
+   "t2": [
+    185,
+    278
+   ]
+  },
+  {
+   "id": "e17",
+   "from": "gdel",
+   "to": "gown",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e18",
+   "from": "gown",
+   "to": "g403",
+   "t": "error",
+   "kind": "v"
+  },
+  {
+   "id": "e19",
+   "from": "g403",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 20,
+   "chTop": 118,
+   "entry": 400
+  }
+ ],
+ "labels": [
+  {
+   "x": 208,
+   "y": 196,
+   "text": "groups/2/delete/",
+   "t": "req",
+   "edges": [
+    "e16"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 232,
+   "text": "notes/7/…",
+   "t": "req",
+   "edges": [
+    "e2"
+   ]
+  },
+  {
+   "x": 690,
+   "y": 436,
+   "text": "ні · Боб",
+   "t": "error",
+   "edges": [
+    "e4"
+   ]
+  },
+  {
+   "x": 716,
+   "y": 532,
+   "text": "так · перегляд",
+   "t": "success",
+   "edges": [
+    "e6"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 662,
+   "text": "так · Аліса",
+   "t": "success",
+   "edges": [
+    "e11"
+   ]
+  },
+  {
+   "x": 350,
+   "y": 680,
+   "text": "ні · Кароль",
+   "t": "error",
+   "edges": [
+    "e9"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 260,
+   "text": "403",
+   "t": "resp",
+   "edges": [
+    "e19"
+   ],
+   "rot": true
+  },
+  {
+   "x": 36,
+   "y": 520,
+   "text": "302",
+   "t": "resp",
+   "edges": [
+    "e10"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1040,
+   "y": 300,
+   "text": "404",
+   "t": "resp",
+   "edges": [
+    "e5"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1068,
+   "y": 820,
+   "text": "302",
+   "t": "resp",
+   "edges": [
+    "e15"
+   ],
+   "rot": true
+  }
+ ],
+ "intro": {
+  "heading": "Чому тут 404, там 302, а ще десь 403?",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит іде <b>вглиб</b>"
+   },
+   {
+    "t": "success",
+    "text": "Доступ дозволено"
+   },
+   {
+    "t": "error",
+    "text": "Доступ обмежено"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Відповідь <b>повертається</b> у браузер"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "Аліса (<code>demo_alice</code>) ділиться нотаткою 7 з групою <code>demo_сімейний_чат</code>. Кароль (<code>demo_carol</code>) у цій групі, Боб (<code>demo_bob</code>) — ні. Подивимося, що кожен отримає від сервера."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>
