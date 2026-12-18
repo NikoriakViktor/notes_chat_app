@@ -1110,7 +1110,7 @@ def update_note(note, *, title=None, content=None, priority=None,
         changed_fields.append('is_pinned')
 
     if changed_fields:
-        note.save(update_fields=changed_fields)
+        note.save(update_fields=[*changed_fields, 'updated_at'])
 
     if tag_ids is not None:
         valid_tags = Tag.objects.filter(id__in=tag_ids, user=note.user)
@@ -1890,8 +1890,9 @@ if title is not None:
 # ... for each field ...
 
 if changed_fields:
-    note.save(update_fields=changed_fields)
-    # update_fields=['title'] → SQL: UPDATE note SET title=? WHERE id=?
+    note.save(update_fields=[*changed_fields, 'updated_at'])
+    # updated_at has auto_now, but it is written only when listed in update_fields
+    # update_fields=['title', 'updated_at'] → SQL: UPDATE note SET title=?, updated_at=? WHERE id=?
     # Without update_fields:      → SQL: UPDATE note SET title=?, content=?,
     #                                priority=?, is_pinned=?, ... (ALL fields!)
     # With update_fields: only the changed ones! Safer for concurrent writes.

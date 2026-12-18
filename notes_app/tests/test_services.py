@@ -890,6 +890,12 @@ class NoteUpdateServiceTest(BaseServiceTest):
         self.note.refresh_from_db()
         self.assertEqual(self.note.title, 'Changed')
 
+    def test_update_note_refreshes_updated_at(self):
+        before = self.note.updated_at
+        services.update_note(self.note, title='Changed')
+        self.note.refresh_from_db()
+        self.assertGreater(self.note.updated_at, before)
+
     def test_update_note_replaces_tags(self):
         tag1 = Tag.objects.create(user=self.alice, name='old')
         tag2 = Tag.objects.create(user=self.alice, name='new')
