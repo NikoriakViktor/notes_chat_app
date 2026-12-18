@@ -6,6 +6,15 @@
 > View — це точка де HTTP-запит зустрічається з твоєю бізнес-логікою.
 > Django отримує request і повертає response. Все інше — деталі реалізації.
 
+## Звідки береться біль
+
+Ти відкриваєш `views.py` через пів року і бачиш функцію на 200 рядків.
+У ній пошук, фільтр за тегами, перевірка прав, підрахунок статистики,
+два `try/except` і рендер. Правиш одну умову — ламається сторінка в іншому кінці проєкту.
+
+Ніхто не писав її такою навмисно. Кожен рядок колись був «швидко, тільки тут».
+Ця глава — про те, як view лишається короткою, навіть коли проєкт росте.
+
 ---
 
 ## Навігація
@@ -65,6 +74,64 @@ graph LR
 
     class A,B,C step;
     class D,E success;
+```
+
+### View — офіціант, а не кухар
+
+Контракт простий — дисципліна важча. Офіціант приймає замовлення, перевіряє,
+чи гість сидить за своїм столиком, передає замовлення на кухню і приносить страву.
+Він не готує.
+
+У Notes Chat App «кухня» — це два модулі: `selectors.py` (читання) і `services.py` (створення, зміна, видалення).
+Реальна view створення нотатки робить рівно три речі:
+
+```python
+# notes_app/views.py
+@login_required
+def note_create(request):
+    if request.method == 'POST':
+        form = NoteForm(request.POST, user=request.user)          # 1. прийняти й перевірити
+        if form.is_valid():
+            tags = form.cleaned_data.get('tags')
+            note = services.create_note(                           # 2. віддати на кухню
+                user=request.user,
+                title=form.cleaned_data['title'],
+                content=form.cleaned_data.get('content', ''),
+                priority=form.cleaned_data.get('priority', 1),
+                notebook=form.cleaned_data.get('notebook'),
+                group=form.cleaned_data.get('group'),
+                tag_ids=[t.id for t in tags] if tags else None,
+            )
+            messages.success(request, f'✅ Нотатку "{note.title}" створено!')
+            return redirect('notes_app:note_detail', pk=note.pk)  # 3. відповісти
+    else:
+        form = NoteForm(user=request.user)
+    return render(request, 'notes_app/note_form.html', {
+        'form': form, 'title': 'Нова нотатка', 'action': 'Створити',
+    })
+```
+
+Ні `Note.objects` у view, ні правил «якщо пріоритет > 3, то…». Після успішного POST —
+`redirect`, а не `render`: інакше F5 відправить форму вдруге (патерн Post/Redirect/Get, розділ 3.2).
+
+```mermaid
+sequenceDiagram
+    participant B as Браузер
+    participant V as note_create
+    participant F as NoteForm
+    participant S as services.create_note
+    participant DB as PostgreSQL
+
+    B->>V: POST /notes/new/
+    V->>F: is_valid()
+    F-->>V: так
+    V->>S: create_note(user, title, ...)
+    S->>DB: INSERT у transaction.atomic()
+    DB-->>S: note
+    S-->>V: note
+    V-->>B: 302 → /notes/42/
+    B->>V: GET /notes/42/
+    Note over B,V: F5 повторить лише GET — дубля не буде
 ```
 
 ---
@@ -355,12 +422,12 @@ def note_list(request):
 
 # FBV для Detail — майже однаково:
 def note_detail(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, user=request.user)
     return render(request, 'note_detail.html', {'note': note})
 
 # FBV для Delete — знову та сама структура...
 def note_delete(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, user=request.user)
     if request.method == 'POST':
         note.delete()
         return redirect('note_list')
@@ -1058,6 +1125,35 @@ flowchart TD
 | API endpoint (JSON) | FBV або DRF APIView |
 | Навчання / читабельність | FBV |
 
+### Чому Notes Chat App — на FBV
+
+Позиція автора, без «залежить від ситуації».
+
+**Усі 38 HTML-views у `notes_app/views.py` — функції. Жодного класу.** Це рішення, а не «не встигли».
+
+Generic CBV зручні, коли view сама ходить у модель: `get_queryset()` → `Model.objects…`,
+`form_valid()` → `form.save()`. У нас між view і моделлю стоять selectors і services.
+Щойно ти підключаєш їх до CBV, доводиться перевизначати `get_queryset()` під selector
+і `form_valid()` під service у кожному класі. Автоматика зникає, а ціна лишається:
+логіка розмазана по методах, `super()`-ланцюжку і MRO.
+
+FBV із сервісним шаром читається зверху вниз за 30 секунд — для навчального проєкту це правильний вибір.
+
+**Де клас — нормально.** REST API в `notes_app/api.py` — клас `NoteViewSet(viewsets.ViewSet)`:
+роутер DRF сам будує URL для `list` / `retrieve` / `create` і дії `pin`. Але й там методи
+лише викликають selectors і services — правило «офіціант не готує» однакове для функцій і класів.
+
+**Коли вердикт змінюється.** Немає сервісного шару, і застосунок — чесний CRUD
+(довідники, внутрішня адмінка)? Тоді Generic CBV виграють: менше коду, пагінація з коробки,
+`LoginRequiredMixin` для прав.
+
+| Проєкт | Вибір |
+|---|---|
+| Є selectors / services | FBV |
+| Стандартний CRUD без сервісного шару | Generic CBV |
+| Спільна поведінка для багатьох views (не CRUD) | CBV + Mixin |
+| REST API | DRF `ViewSet` / `APIView` |
+
 ---
 
 ## 10. Антипатерни
@@ -1072,6 +1168,14 @@ flowchart TD
 | DELETE через GET | `GET /notes/delete/?pk=5` | Тільки POST для деструктивних операцій |
 | `print()` в production | `print(request.POST)` | Django logging + Debug Toolbar |
 | `request.POST[key]` в ORM | Прямо в `Note.objects.create(title=request.POST['title'])` | Через форму → `cleaned_data` |
+| `render()` після успішного POST | F5 створює дубль | `redirect()` після POST (PRG) |
+| `get_object_or_404(Note, pk=pk)` без `user=` | будь-хто відкриє чужу нотатку за `pk` (IDOR) | фільтр за власником або selector з правилом доступу |
+| `redirect(request.GET.get('next'))` | open redirect на сайт атакувальника | `url_has_allowed_host_and_scheme()` |
+| `try/except` з traceback у відповіді | у production видно шляхи й код | нічого не ловити у view; `DEBUG=False` + шаблон `500.html` + `LOGGING` |
+| Generic CBV поверх сервісного шару | перевизначення в кожному класі, автоматика не працює | FBV або CBV лише там, де немає services |
+
+**Документація:**
+[Writing views](https://docs.djangoproject.com/en/5.2/topics/http/views/) · [`redirect`](https://docs.djangoproject.com/en/5.2/topics/http/shortcuts/#redirect) · [`get_object_or_404`](https://docs.djangoproject.com/en/5.2/topics/http/shortcuts/#get-object-or-404) · [Class-based views](https://docs.djangoproject.com/en/5.2/topics/class-based-views/intro/) · [Generic editing views](https://docs.djangoproject.com/en/5.2/topics/class-based-views/generic-editing/) · [DRF ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/)
 
 ---
 
