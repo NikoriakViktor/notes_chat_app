@@ -6,6 +6,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Потік даних у формі і view: GET, POST успіх, POST помилка](../../interactive/django_form_data_flow.html){ target=_blank }
+
 ## Навіщо вчити три рівні
 
 Django форми вирішують **дві незалежні задачі**:

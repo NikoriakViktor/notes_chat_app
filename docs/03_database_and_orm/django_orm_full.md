@@ -6,6 +6,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Django ORM — Architecture Board: таблиці, зв'язки, QuerySet, N+1](../interactive/django_orm_architecture_board.html){ target=_blank }
+
 ## Чому ORM, а не сирий SQL
 
 ```python

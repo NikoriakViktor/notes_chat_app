@@ -6,6 +6,9 @@
 
 ---
 
+!!! tip "Interactive diagram"
+    [Django ORM — Architecture Board: tables, relations, QuerySet, N+1](../interactive/django_orm_architecture_board.html){ target=_blank } (in Ukrainian)
+
 ## Why the ORM and Not Raw SQL
 
 ```python
