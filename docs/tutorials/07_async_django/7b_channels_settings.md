@@ -216,7 +216,8 @@ channels_redis використовує Redis BRPOP з timeout=5
 
 !!! note "Redis timeout fix у notes_chat_app"
     Цей фікс застосовано у `notes_project/settings.py` — див. коментар біля `CHANNEL_LAYERS`.
-    `socket_timeout=None` у `RedisChannelLayer CONFIG` вирішує `TimeoutError` при idle WebSocket з'єднаннях.
+    `socket_timeout=None` у словнику з'єднання всередині `CONFIG["hosts"]` вирішує `TimeoutError` при idle WebSocket з'єднаннях.
+    Саме там, а не на рівні `CONFIG`: `RedisChannelLayer` передає ключі словника з `hosts` у клієнт Redis, а невідомий ключ на рівні `CONFIG` не приймає.
 
 ---
 
@@ -268,15 +269,18 @@ django_asgi_app = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from channels.security.websocket import AllowedHostsOriginValidator
 from notes_project.routing import websocket_urlpatterns
 
 application = ProtocolTypeRouter({
     # HTTP → стандартний Django ASGI handler (+ /static/ через ASGIStaticFilesHandler)
     "http": ASGIStaticFilesHandler(django_asgi_app),
 
-    # WebSocket → AuthMiddlewareStack → URLRouter → Consumer
-    "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+    # WebSocket → AllowedHostsOriginValidator → AuthMiddlewareStack → URLRouter → Consumer
+    "websocket": AllowedHostsOriginValidator(
+        AuthMiddlewareStack(
+            URLRouter(websocket_urlpatterns)
+        )
     ),
 })
 ```
@@ -285,11 +289,13 @@ application = ProtocolTypeRouter({
 
 | Middleware | Роль |
 |-----------|------|
-| `AllowedHostsOriginValidator` | Відхиляє WS з Origin що не в `ALLOWED_HOSTS` (у проєкті **не** використовується — див. нижче) |
+| `AllowedHostsOriginValidator` | Зовнішній шар: відхиляє WS-handshake, якщо `Origin` не входить до `ALLOWED_HOSTS` |
 | `AuthMiddlewareStack` | Читає session cookie → заповнює `scope["user"]` |
 | `URLRouter` | Маршрутизує URL `/ws/groups/7/chat/` до `GroupChatConsumer` |
 
-У реальному `asgi.py` немає `AllowedHostsOriginValidator`. Для production його варто додати як захист від Cross-Site WebSocket Hijacking: `"websocket": AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))` (імпорт з `channels.security.websocket`).
+!!! note "Захист від Cross-Site WebSocket Hijacking"
+    Браузер сам додає session cookie до WS-handshake з будь-якої сторінки, тому зовнішній шар `"websocket"` — `AllowedHostsOriginValidator`. Він пропускає лише `Origin` з `ALLOWED_HOSTS` (у `notes_project/settings.py` — зі змінної `DJANGO_ALLOWED_HOSTS`, без `'*'`).
+    Детальніше — [7B. ASGI стек](7b_asgi_stack.md#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking), [Channels: Security](https://channels.readthedocs.io/en/stable/topics/security.html), [Django: `ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts).
 
 ---
 
@@ -309,7 +315,8 @@ F12 → вкладка Network → фільтр "WS"
 
 2. Status 101 Switching Protocols → WS встановлений ✓
 3. Status 403 → consumer викликав close() до accept() (не залогінений
-                або не член групи); з AllowedHostsOriginValidator — ще й чужий Origin
+                або не член групи) або AllowedHostsOriginValidator відхилив Origin
+                (домену немає в ALLOWED_HOSTS)
 4. Status 404 → URL не знайдений → перевір routing.py
 5. Status 500 → помилка в Consumer або asgi.py → перевір логи
 ```
@@ -426,7 +433,7 @@ nginx лог: 400 Bad Request (WS Upgrade rejected)
 | Симптом | Причина | Рішення |
 |---------|---------|---------|
 | WS з'єднання 404 | routing.py не підключений або неправильний URL pattern | Перевір `websocket_urlpatterns` і URL у JS |
-| WS з'єднання 403 | Consumer відхилив handshake (не залогінений або не член групи); або `AllowedHostsOriginValidator` відхиляє Origin, якщо його додано | Залогінитись / перевірити членство; для validator — додати hostname до `ALLOWED_HOSTS` |
+| WS з'єднання 403 | Consumer відхилив handshake (не залогінений або не член групи); або `AllowedHostsOriginValidator` відхилив `Origin` | Залогінитись / перевірити членство; для validator — додати hostname у `DJANGO_ALLOWED_HOSTS` (потрапляє в `ALLOWED_HOSTS`) |
 | `AppRegistryNotReady` в asgi.py | Імпорт consumers перед `get_asgi_application()` | Перенести імпорти після `django_asgi_app = get_asgi_application()` |
 | WebSocket не працює (HTTP OK) | `daphne` не перший у `INSTALLED_APPS` | Перемістити `'daphne'` першим |
 | `TimeoutError` після простою | `socket_timeout=5` у RedisChannelLayer | Встановити `socket_timeout=None` |
@@ -449,6 +456,8 @@ nginx лог: 400 Bad Request (WS Upgrade rejected)
 - [Django Channels: Channel Layers](https://channels.readthedocs.io/en/latest/topics/channel_layers.html) — InMemory vs Redis, конфігурація
 - [channels_redis: docs](https://github.com/django/channels_redis) — CONFIG параметри, socket_timeout
 - [Django: ASGI deployment](https://docs.djangoproject.com/en/5.2/howto/deployment/asgi/) — asgi.py, ProtocolTypeRouter
+- [Django Channels: Security](https://channels.readthedocs.io/en/stable/topics/security.html) — `AllowedHostsOriginValidator`, перевірка `Origin`
+- [Django: `ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) — список, яким користується validator
 - [nginx: WebSocket proxying](https://nginx.org/en/docs/http/websocket.html) — proxy_http_version, Upgrade headers
 
 ---

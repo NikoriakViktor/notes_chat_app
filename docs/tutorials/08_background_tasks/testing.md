@@ -70,6 +70,50 @@ class SendReminderTaskTest(TestCase):
 
 ---
 
+## Тести ідемпотентності: `SendReminderIdempotencyTest`
+
+[Ідемпотентність задачі](implementation.md#чому-задача-має-бути-ідемпотентною) перевіряють **повторним** прогоном. У класі три тести: `test_second_run_sends_nothing_and_creates_no_duplicates` (другий прогін повертає `0`, лист один), `test_next_repeat_is_in_future_after_downtime` (після 10 днів простою — одне нагадування, у майбутньому) і тест невдалого листа:
+
+```python
+# notes_app/tests/test_tasks.py (фрагмент)
+from unittest import mock
+
+
+class SendReminderIdempotencyTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('alice', email='alice@test.com', password='pass123')
+        self.note = Note.objects.create(user=self.user, title='Idem', content='')
+
+    def test_failed_email_is_retried_later(self):
+        reminder = Reminder.objects.create(
+            note=self.note, remind_at=timezone.now() - timedelta(minutes=5), repeat_pattern='daily'
+        )
+        with mock.patch('notes_app.tasks.send_mail', side_effect=OSError('SMTP down')), \
+                self.assertLogs('notes_app.tasks', level='ERROR'):
+            self.assertEqual(send_reminder_notifications(), 0)
+        reminder.refresh_from_db()
+        self.assertFalse(reminder.is_sent)
+        # Повторний прогін не створює другого "наступного" нагадування.
+        with mock.patch('notes_app.tasks.send_mail', return_value=1):
+            self.assertEqual(send_reminder_notifications(), 1)
+        self.assertEqual(Reminder.objects.filter(note=self.note, is_sent=False).count(), 1)
+```
+
+* **Повернене значення** задачі — кількість листів, тож `assertEqual(..., 0)` найкоротше перевіряє «нічого не надіслано».
+* **`mock.patch('notes_app.tasks.send_mail', side_effect=OSError(...))`** підміняє `send_mail` там, де його імпортовано, і імітує недоступний SMTP.
+* **`assertLogs('notes_app.tasks', level='ERROR')`** доводить, що помилку записано в лог, а не проковтнуто.
+
+Ці тести запускають задачу послідовно в одній транзакції `TestCase`; справжнє перекриття двох воркерів (`SKIP LOCKED` між двома з'єднаннями) потребує `TransactionTestCase` і двох потоків.
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_tasks.SendReminderIdempotencyTest -v 2
+```
+
+Документація: [Django: Testing tools](https://docs.djangoproject.com/en/5.2/topics/testing/tools/), [Django: Logging](https://docs.djangoproject.com/en/5.2/topics/logging/), [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html).
+
+---
+
 ## Тести JSON view
 
 ```python

@@ -212,7 +212,9 @@ Django                  PostgreSQL
 >
 > **🌐 Options:** `nowait=True` — raises an error instead of waiting. `skip_locked=True` — skips locked rows (for a task queue). `of=('table',)` — lock only a specific table in a JOIN.
 >
-> **❌ Common mistake:** `select_for_update()` WITHOUT `transaction.atomic()`. The lock is released only on COMMIT or ROLLBACK. Without atomic, Django is in autocommit mode — every query = its own COMMIT → the lock is released right after the SELECT. The point of the lock is lost.
+> **❌ Common mistake:** `select_for_update()` WITHOUT `transaction.atomic()`. The lock is released only on COMMIT or ROLLBACK, and without `atomic()` Django runs in autocommit mode — every query = its own COMMIT, so the lock would be pointless. That is why Django does not allow it: when a QuerySet with `select_for_update()` is **evaluated** in autocommit mode, it raises `TransactionManagementError: select_for_update cannot be used outside of a transaction.` (on databases that support transactions, such as PostgreSQL). You can build such a QuerySet outside `atomic()`; the error happens when the SQL actually runs.
+>
+> **⚠️ A trap in tests:** `django.test.TestCase` wraps every test in a transaction, so `select_for_update()` without `atomic()` in the code **passes** the test and fails only in production. Check such code in a `TransactionTestCase`, or simply always write `with transaction.atomic():` next to `select_for_update()`.
 ---
 
 ```python
@@ -273,6 +275,64 @@ def process_pending_tasks():
         
         return list(tasks)
 ```
+
+### A real example: the reminder queue in Notes Chat App
+
+In the project the `skip_locked=True` pattern is used by the Celery task `send_reminder_notifications` (`notes_app/tasks.py`). Celery Beat queues it every minute, and two runs can overlap (a run longer than a minute, a manual `.delay()`, redelivery). The `notes_app_reminder` table works here as a **task queue**, and `select_for_update(skip_locked=True)` as the mechanism that "claims" a queue item:
+
+```python
+# notes_app/tasks.py
+with transaction.atomic():
+    batch = list(
+        Reminder.objects
+        .select_for_update(skip_locked=True, of=('self',))
+        .select_related('note__user')
+        .filter(remind_at__lte=now, is_sent=False)
+        .order_by('remind_at')[:batch_size]
+    )
+    if not batch:
+        return 0
+    Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+    for reminder in batch:
+        _schedule_next(reminder, now)
+# ← COMMIT: the locks are released, is_sent=TRUE is saved
+
+# the emails go out AFTER the commit (see section 8)
+```
+
+Each part explained:
+
+| Fragment | SQL (PostgreSQL) | Why |
+|---|---|---|
+| `select_for_update(skip_locked=True)` | `... FOR UPDATE SKIP LOCKED` | rows already held by another worker are **skipped**, with no waiting and no double processing |
+| `of=('self',)` | `FOR UPDATE OF "notes_app_reminder"` | `select_related('note__user')` makes a JOIN; without `of` PostgreSQL would also lock the note and **user** rows, and any update of those rows (for example `last_login` on login) would wait until the end of the transaction |
+| `.order_by('remind_at')[:batch_size]` | `ORDER BY remind_at LIMIT 100` | older reminders first; the batch is bounded, and the transaction stays short |
+| `list(...)` inside `atomic()` | — | the QuerySet is lazy: the SQL with `FOR UPDATE` must run **inside** the transaction, otherwise `TransactionManagementError` |
+| `update(is_sent=True)` before the commit | `UPDATE ... SET is_sent = TRUE WHERE id IN (...)` | after the commit the rows no longer match `is_sent=False`, even for a query without `SKIP LOCKED` |
+
+What it looks like over time when two workers start at once (for clarity `batch_size=2`, with R11, R12, R13 overdue):
+
+```mermaid
+sequenceDiagram
+    participant W1 as Worker 1
+    participant DB as PostgreSQL
+    participant W2 as Worker 2
+    W1->>DB: BEGIN, SELECT ... FOR UPDATE OF reminder<br>SKIP LOCKED LIMIT 2
+    DB-->>W1: R11, R12 (now locked)
+    W2->>DB: BEGIN, the same SELECT
+    Note over DB: R11, R12 are busy<br>SKIP LOCKED → skip
+    DB-->>W2: R13
+    W1->>DB: UPDATE is_sent=TRUE (R11, R12), COMMIT
+    W2->>DB: UPDATE is_sent=TRUE (R13), COMMIT
+    Note over W1,W2: every reminder is processed exactly once
+```
+
+!!! note "Database support"
+    `skip_locked`, `nowait` and `of` are supported by PostgreSQL, Oracle and MySQL 8.0.1+. On SQLite `select_for_update()` locks nothing. Notes Chat App runs on PostgreSQL.
+
+The full step-by-step walkthrough of the task (with a failed email and a retry) is in the [tutorial, step 8](../tutorials/08_background_tasks/implementation.md#why-the-task-must-be-idempotent); the idempotency of Celery tasks in general is in [Django Tasks](../06_application_architecture/django_tasks_full.md).
+
+**Documentation:** [Django: `select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update), [Django: `transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic), [Celery: Periodic Tasks](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html).
 
 ---
 
@@ -486,6 +546,42 @@ def create_note_with_notification(user, title, content):
     return note
 ```
 
+### Real examples in Notes Chat App
+
+**1. An event to the WebSocket chat after a membership change.** `notes_app/services.py` removes a user from a group or deletes a group, and the open WebSocket connections must learn about it. The event is sent only after the commit:
+
+```python
+# notes_app/services.py
+def remove_user_from_group(group, user):
+    with transaction.atomic():
+        group.user_set.remove(user)
+        # ... GroupOwnership handover if the owner left ...
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
+
+
+def delete_group(group):
+    group_pk = group.pk
+    with transaction.atomic():
+        group.delete()
+        transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))
+```
+
+What to notice here:
+
+* **The values are captured before `on_commit`.** After `group.delete()`, `group.pk` is already `None`, so the lambda uses the saved `group_pk`, not `group.pk`.
+* **The order matters to the receiver.** A consumer that gets `member.removed` can check the membership in the database right away and sees the already committed state. If the event went out before the commit, the check could still see the old membership.
+* **An error in the callback does not break the request.** `_notify_group_chat()` catches the channel layer exception and logs it (`logger.exception`): the data is already saved, and the consumer checks the membership before every message anyway. (Django also has `transaction.on_commit(func, robust=True)`, which logs a callback's exception by itself; the project chose an explicit `try/except` inside the function.)
+
+**2. A task's side effects come after its own transaction.** `send_reminder_notifications` (section 4) opens `atomic()` itself to claim the rows, so `on_commit` is not needed: the emails are simply sent **after** the `with` block. An email cannot be "rolled back", so on an SMTP error there is a **compensating action** instead of a rollback: a separate `UPDATE` resets `is_sent=False` (+ `logger.exception`), and the next run retries the email.
+
+!!! warning "`on_commit()` in tests"
+    In `django.test.TestCase` the test transaction is never committed, so `on_commit` callbacks do not run. That is why the test `GroupChatAccessRevokedTest.test_remove_service_closes_member_socket` (`notes_app/tests/test_consumers.py`) is built on `TransactionTestCase`. Another option is `self.captureOnCommitCallbacks(execute=True)` in a `TestCase`.
+
+**Documentation:** [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit), [Django: Testing tools](https://docs.djangoproject.com/en/5.2/topics/testing/tools/), [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html).
+
 ---
 
 ## 9. Isolation Levels and a solution for each scenario
@@ -548,6 +644,8 @@ def book_last_seat(event_id, user_id):
 | Double submit | Idempotency key | `UNIQUE` + catch `IntegrityError` |
 | Deadlock | Stable lock order | `order_by('id')` before locking |
 | Email after save | After commit | `on_commit(lambda: task.delay(...))` |
+| Several workers process one "queue" in a table | Claim rows, skipping the busy ones | `select_for_update(skip_locked=True, of=('self',))` inside `atomic()` |
+| An external action failed after the commit | A compensating action + a log entry | `filter(pk=...).update(flag=False)` + `logger.exception` |
 | Consistent snapshot | REPEATABLE READ | `SET TRANSACTION ISOLATION LEVEL` |
 
 ---
@@ -602,3 +700,18 @@ with transaction.atomic():
 8. What is an idempotency key and in which scenarios is it needed?
 9. Why must `select_for_update()` ALWAYS be inside `transaction.atomic()`?
 10. PostgreSQL detected a deadlock and killed one transaction. Which one? What will the killed transaction receive?
+11. What happens if you evaluate a QuerySet with `select_for_update()` outside `transaction.atomic()`? Why does `TestCase` not notice it?
+12. Why does `send_reminder_notifications` use `of=('self',)` when there is `select_related('note__user')`?
+13. Why does `delete_group()` pass the saved `group_pk` to `on_commit`, and not `group.pk`?
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `select_for_update()` outside `transaction.atomic()` | `TransactionManagementError` in production; `TestCase` does not catch it | `with transaction.atomic():` next to `select_for_update()` |
+| `select_for_update()` without `of=('self',)` with `select_related()` | rows of the related tables (notes, users) are locked too | `of=('self',)` |
+| Several workers take the queue without `skip_locked=True` | the workers wait for each other or process a row twice | `select_for_update(skip_locked=True)` + the mark in the same transaction |
+| An email / event before the commit | the outside world sees changes that may not exist after a rollback | `transaction.on_commit()` or the action after the `atomic()` block |
+| `group.pk` inside an `on_commit` lambda after `delete()` | `None` instead of the id | save `group_pk` before `on_commit` |

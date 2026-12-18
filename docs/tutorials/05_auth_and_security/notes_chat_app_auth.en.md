@@ -60,10 +60,19 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Read from the environment (Docker passes it via .env / docker-compose.yml):
-SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-insecure-key-change-in-production')
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-insecure-crispy-notes-dev-key-change-in-production",   # ← dev only!
+)
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"   # OFF by default
+
+# Only explicitly allowed domains, never '*':
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
 
 # DATABASE_URL — PostgreSQL in Docker:
 # postgresql://notes_user:notes_pass@db:5432/notes_db
@@ -78,6 +87,15 @@ DATABASES = {
 # REDIS_URL for the Channel Layer (WebSocket):
 REDIS_URL = os.environ.get('REDIS_URL', '')
 ```
+
+| Variable in `.env` | Locally | On the server | Why |
+|---|---|---|---|
+| `SECRET_KEY` | may be left unset (`django-insecure-...` kicks in) | **mandatory**, your own random key | the fallback sits in a public repository |
+| `DJANGO_DEBUG` | `1` if you need a traceback | `0` | the traceback reveals code and settings |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1],nginx,web` | your domain | `'*'` + `USE_X_FORWARDED_HOST` = poisoned password reset links |
+| `DJANGO_SECURE` | `0` | `1` (behind HTTPS) | Secure cookies + HSTS |
+
+Why exactly this and how to check it — [Security Settings: ALLOWED_HOSTS, DEBUG and SECRET_KEY](security_settings.md#allowed-hosts).
 
 ---
 
@@ -283,10 +301,22 @@ notes_chat_app/
 | Token expired | `/accounts/reset/...` (old URL) | `validlink=False` → "invalid link" message |
 | IDOR test | `/notes/2/edit/` (someone else's note) | 404 (not 403!) |
 | Password Change | `/accounts/password_change/` | `old_password` is checked |
-| Group | `/groups/new/` → `/groups/<pk>/` | Creator is a member |
+| Group | `/groups/new/` → `/groups/<pk>/` | Creator is a member and has the "Власник" badge |
+| Group permissions | `/groups/<pk>/` as a regular member | No ✕ buttons and no "Видалити групу"; `/groups/<pk>/delete/` → 403 |
 | Group notes | Assign a note to a group | Another member sees it at `/notes/` |
 | Group chat | `/groups/<pk>/chat/` | WebSocket connection |
-| DELETE group | `/groups/<pk>/delete/` → POST | Notes become personal (`group=NULL`) |
+| DELETE group | `/groups/<pk>/delete/` → POST (as the owner) | Notes become personal (`group=NULL`) |
+| Host header | `curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/` | `400 Bad Request` |
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `SECRET_KEY` not set on the server | the `django-insecure-...` fallback from the public repository is used | your own key in `.env` |
+| `ALLOWED_HOSTS = ['*']` | a forged host ends up in email links | `DJANGO_ALLOWED_HOSTS` with a list of domains |
+| The domain is missing from `DJANGO_ALLOWED_HOSTS` | `400 Bad Request`, `DisallowedHost` in the logs | add the domain to `.env` |
 
 ---
 

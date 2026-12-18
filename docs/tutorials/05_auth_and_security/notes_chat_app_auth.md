@@ -60,10 +60,19 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Зчитуємо з environment (Docker передає через .env / docker-compose.yml):
-SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-insecure-key-change-in-production')
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-insecure-crispy-notes-dev-key-change-in-production",   # ← лише для dev!
+)
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"   # за замовчуванням ВИМКНЕНО
+
+# Лише явно дозволені домени, ніколи не '*':
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
 
 # DATABASE_URL — PostgreSQL у Docker:
 # postgresql://notes_user:notes_pass@db:5432/notes_db
@@ -78,6 +87,15 @@ DATABASES = {
 # REDIS_URL для Channel Layer (WebSocket):
 REDIS_URL = os.environ.get('REDIS_URL', '')
 ```
+
+| Змінна в `.env` | Локально | На сервері | Чому |
+|---|---|---|---|
+| `SECRET_KEY` | можна не задавати (спрацює `django-insecure-...`) | **обов'язково** власний випадковий ключ | fallback лежить у публічному репозиторії |
+| `DJANGO_DEBUG` | `1`, якщо потрібен traceback | `0` | traceback розкриває код і налаштування |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1],nginx,web` | твій домен | `'*'` + `USE_X_FORWARDED_HOST` = отруєні посилання скидання пароля |
+| `DJANGO_SECURE` | `0` | `1` (за HTTPS) | Secure cookie + HSTS |
+
+Чому саме так і як перевірити — [Security Settings: ALLOWED_HOSTS, DEBUG і SECRET_KEY](security_settings.md#allowed-hosts).
 
 ---
 
@@ -283,10 +301,22 @@ notes_chat_app/
 | Токен expired | `/accounts/reset/...` (стара URL) | `validlink=False` → "Посилання недійсне" |
 | IDOR тест | `/notes/2/edit/` (чужа нотатка) | 404 (не 403!) |
 | Password Change | `/accounts/password_change/` | `old_password` перевіряється |
-| Група | `/groups/new/` → `/groups/<pk>/` | Creator є учасником |
+| Група | `/groups/new/` → `/groups/<pk>/` | Creator є учасником і має бейдж «Власник» |
+| Права в групі | `/groups/<pk>/` як звичайний учасник | Немає кнопок ✕ і «Видалити групу»; `/groups/<pk>/delete/` → 403 |
 | Групові нотатки | Позначити нотатку групою | Інший член бачить у `/notes/` |
 | Group chat | `/groups/<pk>/chat/` | WebSocket підключення |
-| DELETE group | `/groups/<pk>/delete/` → POST | Нотатки стають особистими (`group=NULL`) |
+| DELETE group | `/groups/<pk>/delete/` → POST (як власник) | Нотатки стають особистими (`group=NULL`) |
+| Host header | `curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/` | `400 Bad Request` |
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| На сервері не задано `SECRET_KEY` | працює fallback `django-insecure-...` з публічного репозиторію | власний ключ у `.env` |
+| `ALLOWED_HOSTS = ['*']` | підроблений хост потрапляє в посилання листів | `DJANGO_ALLOWED_HOSTS` зі списком доменів |
+| Домену немає в `DJANGO_ALLOWED_HOSTS` | `400 Bad Request`, у логах `DisallowedHost` | додати домен у `.env` |
 
 ---
 

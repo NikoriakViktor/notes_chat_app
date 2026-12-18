@@ -171,6 +171,96 @@ SQL (simplified):
 | **When it fits** | "Share with Bob specifically" | "Share with the whole team" |
 | **Deletion** | The `ManyToMany` record is deleted | `SET_NULL` → the note becomes personal |
 
+!!! warning "M2M in `Q(...)` — together with `.distinct()`"
+    `Q(group__in=...)` filters by a ForeignKey — no duplicates. `Q(shared_with=user)` makes a JOIN with the intermediate table, and a list shared with several people comes back as several rows.
+    So: `TodoList.objects.filter(Q(user=user) | Q(shared_with=user)).distinct()`.
+    In detail — [Q + ManyToMany: why duplicates appear](../../03_database_and_orm/django_orm_full.md#q-m2m-duplicates).
+
+---
+
+## Step 7 — Group owner: the `GroupOwnership` model
+
+Membership answers "who **sees** the group", the owner answers "who **manages** it": removes members and deletes the group (with it, `CASCADE` removes the whole chat history).
+
+The built-in `django.contrib.auth.models.Group` has only `name` and `permissions`, and the migrations of the `auth` app belong to Django. So the owner is stored in a **separate model with a 1:1 relation** — the same way `UserProfile` extends `User`.
+
+| Field | Type | `on_delete` | What happens |
+|---|---|---|---|
+| `group` | `OneToOneField(Group)` | `CASCADE` | group deleted → the owner record disappears too |
+| `owner` | `ForeignKey(User, null=True)` | `SET_NULL` | owner's account deleted → the group stays, but **without an owner** |
+
+### 7.1 The model
+
+**File:** `notes_app/models.py` — add at the end of the file:
+
+```python
+class GroupOwnership(models.Model):
+    """Group owner — who may remove members and delete the group."""
+    group = models.OneToOneField(
+        Group,
+        on_delete=models.CASCADE,
+        related_name='ownership',
+        verbose_name='Група',
+    )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='owned_groups',
+        verbose_name='Власник',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        owner = self.owner.username if self.owner else '—'
+        return f"{self.group.name} (власник: {owner})"
+
+    class Meta:
+        verbose_name = 'Власник групи'
+        verbose_name_plural = 'Власники груп'
+```
+
+`related_name='ownership'` gives `group.ownership`, and `related_name='owned_groups'` gives `user.owned_groups.all()`.
+
+### 7.2 The migration
+
+```bash
+docker compose run --rm web python manage.py makemigrations notes_app
+docker compose run --rm web python manage.py migrate
+```
+
+Django creates `notes_app/migrations/0005_groupownership.py` with a `CreateModel` operation. It depends on `auth` (the reference to `auth.group`) and on `0004_chatmessage`.
+The migration file is committed together with the model — on the server only `migrate` runs.
+
+!!! note "Old groups have no owner"
+    The migration creates an **empty** table. For groups created before it, `get_group_owner()` returns `None`, and only a superuser can manage them.
+    The owner is not assigned automatically ("first member"): in old data it is unknown who really created the group.
+
+### 7.3 Admin and demo data
+
+**File:** `notes_app/admin.py`
+
+```python
+@admin.register(GroupOwnership)
+class GroupOwnershipAdmin(admin.ModelAdmin):
+    list_display = ('group', 'owner', 'created_at')
+    list_select_related = ('group', 'owner')
+    search_fields = ('group__name', 'owner__username')
+```
+
+A superuser opens `/admin/` → "Власники груп" → "Додати" → picks a group and an owner. `list_select_related` removes the N+1 in the admin list.
+
+In `seed_demo_data` the first member of a group becomes its owner via `GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})` — a repeated run does not create a second record. The owner of both demo groups is `demo_alice`.
+
+**Documentation:**
+
+- [OneToOneField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield)
+- [One-to-one relationship example](https://docs.djangoproject.com/en/5.2/topics/db/examples/one_to_one/)
+- [The Group model](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model)
+- [Extending the existing User model (the same 1:1 technique)](https://docs.djangoproject.com/en/5.2/topics/auth/customizing/#extending-the-existing-user-model)
+- [Migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/)
+
 ---
 
 ## Step 8 — Selectors update for Group
@@ -240,6 +330,35 @@ def get_group_with_members(group_id, user):
         return None
 ```
 
+### 8.1 Who is the owner and who can manage
+
+**File:** `notes_app/selectors.py` — add the `GroupOwnership` import and two functions:
+
+```python
+from .models import Note, Notebook, Tag, TodoList, TodoItem, ShoppingList, Reminder, GroupOwnership
+
+
+def get_group_owner(group):
+    """Returns the owner User of the group, or None (legacy group / owner deleted)."""
+    try:
+        return group.ownership.owner
+    except GroupOwnership.DoesNotExist:
+        return None
+
+
+def can_manage_group(group, user):
+    """Only the owner (or a superuser) may remove members or delete the group."""
+    if user.is_superuser:
+        return True
+    owner = get_group_owner(group)
+    return owner is not None and owner.pk == user.pk
+```
+
+The reverse accessor of a `OneToOneField` (`group.ownership`) **does not return `None`** when there is no record — it raises `GroupOwnership.DoesNotExist`, so a `try/except` is needed.
+`None` means: the group was created before migration `0005`, or the owner's account was deleted (`SET_NULL`). Only a superuser manages such a group.
+
+The rule "manage = owner or superuser" lives **in one place** — `can_manage_group()`. The views (`group_detail`, `group_delete`) and the template (the `can_manage` variable) use it.
+
 **Explanation of `select_related` vs `prefetch_related`:**
 
 ```python
@@ -272,14 +391,15 @@ from django.db import transaction
 
 def create_group(*, name, creator):
     """
-    Creates a group and automatically adds creator as the first member.
+    Creates a group, adds creator as the first member and makes them the owner.
 
     Without a transaction: if add() fails → the Group exists with no members.
-    With atomic(): both operations succeed, or both are rolled back.
+    With atomic(): all three operations succeed, or all three are rolled back.
     """
     with transaction.atomic():
         group = Group.objects.create(name=name)
         group.user_set.add(creator)   # M:N INSERT into auth_user_groups
+        GroupOwnership.objects.create(group=group, owner=creator)   # INSERT into notes_app_groupownership
     return group
 
 
@@ -304,8 +424,27 @@ def add_user_to_group(group, username):
 
 
 def remove_user_from_group(group, user):
-    """Removes a user from the group. M:N DELETE from auth_user_groups."""
-    group.user_set.remove(user)
+    """
+    Removes a user from the group. M:N DELETE from auth_user_groups.
+
+    If the owner leaves the group, ownership passes to the member
+    with the lowest pk (the oldest account). If no members are left,
+    the group stays without an owner.
+    """
+    with transaction.atomic():
+        group.user_set.remove(user)
+        ownership = (
+            GroupOwnership.objects.select_for_update()
+            .filter(group=group, owner=user)
+            .first()
+        )
+        if ownership:
+            ownership.owner = group.user_set.order_by('pk').first()
+            ownership.save(update_fields=['owner'])
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
 
 
 def delete_group(group):
@@ -314,8 +453,37 @@ def delete_group(group):
     Django automatically applies SET_NULL to Note.group and ShoppingList.group.
     No notes are lost.
     """
-    group.delete()
+    group_pk = group.pk
+    with transaction.atomic():
+        group.delete()
+        transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))
 ```
+
+In `notes_app/services.py` add `from django.db import transaction` and `GroupOwnership` to the import from `.models`.
+
+### 9.1 How the services handle the owner
+
+- `create_group` — the `Group`, the first member and the `GroupOwnership` are created in one `atomic()`: a group without an owner cannot appear even if an error happens halfway.
+- `remove_user_from_group` — if the owner leaves, ownership passes to the member with the smallest `pk`; if no members are left, `owner = NULL` (a superuser manages it).
+- `delete_group` — after the commit a `group.deleted` event goes to the chat, so open tabs learn that the group is gone.
+
+**`select_for_update()`** locks the `GroupOwnership` row until the end of the transaction: if the owner clicks "Leave group" in two tabs, the second request waits for the first and sees the already updated record.
+**`transaction.on_commit()`** postpones the chat message (`_notify_group_chat`) until the transaction is really saved; after a rollback there is no false "you were removed".
+
+### 9.2 Check yourself
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_services.GroupServiceTest -v 2
+```
+
+The owner is covered by `test_create_group_makes_creator_owner`, `test_owner_leaving_transfers_ownership`, `test_last_owner_leaving_leaves_group_without_owner`, `test_removing_regular_member_keeps_owner`.
+
+**Documentation:**
+
+- [`transaction.atomic()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#django.db.transaction.atomic)
+- [Actions after commit: `on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+- [`select_for_update()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update)
 
 ---
 
@@ -380,6 +548,7 @@ def group_detail(request, pk):
         raise Http404('Групу не знайдено або у вас немає доступу.')
 
     error = None
+    can_manage = selectors.can_manage_group(group, request.user)   # owner or superuser
 
     if request.method == 'POST':
         action = request.POST.get('action')
@@ -394,16 +563,19 @@ def group_detail(request, pk):
                 error = msg
 
         elif action == 'remove':
-            remove_pk = request.POST.get('user_pk')
-            try:
-                target = User.objects.get(pk=remove_pk)
-                if target == request.user:
-                    messages.error(request, 'Щоб покинути групу — використай кнопку "Покинути".')
-                else:
-                    services.remove_user_from_group(group, target)
-                    messages.success(request, f'«{target.username}» видалено з групи.')
-            except User.DoesNotExist:
-                pass
+            # Only the group owner (or a superuser) may remove others.
+            if not can_manage:
+                raise PermissionDenied
+            remove_pk = request.POST.get('user_pk', '')
+            # A non-numeric pk → ignored, not a ValueError.
+            target = group.user_set.filter(pk=remove_pk).first() if remove_pk.isdigit() else None
+            if target is None:
+                messages.error(request, 'Такого учасника в групі немає.')
+            elif target == request.user:
+                messages.warning(request, 'Вийти з групи можна через кнопку «Покинути групу».')
+            else:
+                services.remove_user_from_group(group, target)
+                messages.success(request, f'Користувача «{target.username}» видалено з групи.')
             return redirect('notes_app:group_detail', pk=pk)
 
         elif action == 'leave':
@@ -413,9 +585,11 @@ def group_detail(request, pk):
             return redirect('notes_app:group_list')
 
     return render(request, 'notes_app/group_detail.html', {
-        'group':   group,
-        'members': group.user_set.all(),
-        'error':   error,
+        'group':      group,
+        'members':    group.user_set.all(),
+        'error':      error,
+        'can_manage': can_manage,                         # the template hides management buttons
+        'owner':      selectors.get_group_owner(group),   # the "Власник" badge
     })
 
 
@@ -423,11 +597,12 @@ def group_detail(request, pk):
 def group_delete(request, pk):
     """
     Deleting a group.
-    Only a group member may delete it; a non-member → 403 (we know the group exists).
+    Only the owner (or a superuser) may delete it; everyone else → 403.
     """
     group = get_object_or_404(Group, pk=pk)
-    if not group.user_set.filter(pk=request.user.pk).exists():
-        raise PermissionDenied   # 403: we know it exists, but we have no access
+    # Only the owner may delete the group (and the whole chat history — CASCADE).
+    if not selectors.can_manage_group(group, request.user):
+        raise PermissionDenied   # 403: we know it exists, but we have no right
     if request.method == 'POST':
         name = group.name
         services.delete_group(group)
@@ -452,6 +627,45 @@ Why one view rather than three URLs?
   - Easier to test (one TestCase test class)
   - Fewer URL patterns
 ```
+
+### 10.1 The `remove` branch
+
+- `can_manage` — only the owner (or a superuser) may remove others;
+- `remove_pk.isdigit()` — a non-numeric `user_pk` never reaches the database query;
+- `group.user_set.filter(pk=...)` — we search only among members of **this** group, not the whole `User` table.
+
+**Why `PermissionDenied` (403) and not `Http404`?** A member already **sees** the group, so hiding its existence makes no sense: 403 says "the group exists, but this action is not for you".
+An outsider (not a member) gets a 404 — for them the group "does not exist".
+
+### 10.2 Who can do what
+
+| Action | Owner | Member | Not in the group | Superuser (not a member) |
+|---|---|---|---|---|
+| See the group, members, chat | ✅ | ✅ | ❌ 404 | ❌ 404 in `group_detail` |
+| Add a member (`add`) | ✅ | ✅ | ❌ 404 | ❌ 404 |
+| Remove a member (`remove`) | ✅ | ❌ 403 | ❌ 404 | ❌ 404 (not a member) |
+| Leave the group (`leave`) | ✅ (ownership passes on) | ✅ | ❌ 404 | — |
+| Delete the group (`group_delete`) | ✅ | ❌ 403 | ❌ 403 | ✅ |
+
+`group_delete` uses `get_object_or_404(Group, pk=pk)` without a membership check, so an outsider gets a 403 there, and a superuser can delete any group. To assign an owner to an old group, use `/admin/` (step 7.3).
+
+### 10.3 Check yourself
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_views.GroupOwnershipViewTest -v 2
+```
+
+By hand with demo data (the owner of both groups is `demo_alice`):
+
+1. Log in as `demo_bob` → "Групи" → "Команда розробки": there are no ✕ buttons next to members and no "Видалити групу"; `demo_alice` has the "Власник" badge.
+2. As `demo_bob`, open `/groups/<pk>/delete/` by hand → **403 Forbidden**.
+3. Log in as `demo_alice` → the buttons are there, removing and deleting work.
+
+**Documentation:**
+
+- [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied)
+- [Django testing tools](https://docs.djangoproject.com/en/5.2/topics/testing/tools/)
 
 ---
 
@@ -543,16 +757,19 @@ Why one view rather than three URLs?
             {% if member == request.user %}
               <span class="badge bg-success rounded-pill ms-1">Ти</span>
             {% endif %}
+            {% if owner and member == owner %}
+              <span class="badge bg-warning text-dark ms-1 small">Власник</span>
+            {% endif %}
           </span>
-          <!-- Remove a member — action=remove -->
-          {% if member != request.user %}
+          <!-- Remove a member — action=remove: only the owner sees the button -->
+          {% if can_manage and member != request.user %}
           <form method="post" class="d-inline">
             {% csrf_token %}
             <input type="hidden" name="action" value="remove">
             <input type="hidden" name="user_pk" value="{{ member.pk }}">
             <button type="submit"
                     class="btn btn-outline-danger btn-sm"
-                    onclick="return confirm('Видалити {{ member.username }} з групи?')">
+                    onclick="return confirm('Видалити {{ member.username|escapejs }} з групи?')">
               <i class="bi bi-x-lg"></i>
             </button>
           </form>
@@ -621,15 +838,17 @@ Why one view rather than three URLs?
           <input type="hidden" name="action" value="leave">
           <button type="submit"
                   class="btn btn-outline-danger btn-sm me-2"
-                  onclick="return confirm('Покинути групу «{{ group.name }}»?')">
+                  onclick="return confirm('Покинути групу «{{ group.name|escapejs }}»?')">
             <i class="bi bi-door-open me-1"></i>Покинути групу
           </button>
         </form>
-        <!-- Delete the group — a separate URL (GET → confirm page) -->
+        <!-- Delete the group — a separate URL (GET → confirm page), owner only -->
+        {% if can_manage %}
         <a href="{% url 'notes_app:group_delete' group.pk %}"
            class="btn btn-danger btn-sm">
           <i class="bi bi-trash me-1"></i>Видалити групу
         </a>
+        {% endif %}
       </div>
     </div>
 
@@ -637,6 +856,32 @@ Why one view rather than three URLs?
 </div>
 {% endblock %}
 ```
+
+!!! warning "Hiding a button ≠ protecting the action"
+    `{% if can_manage %}` only removes the buttons from the interface. The **view** is what protects: `raise PermissionDenied` in the `remove` branch and in `group_delete`, so a POST from DevTools or `curl` gets a 403.
+
+### Escaping in a JavaScript context: `|escapejs` { #escapejs }
+
+In `onclick="return confirm('...')"` the group name ends up inside a **JS string**. HTML autoescaping does not help here: the browser first decodes the attribute (`&#x27;` → `'`) and only then runs the JavaScript, so a quote from the name `x');alert(1);('` would close the string.
+`|escapejs` replaces `'`, `"`, `;`, `<`, `>` with `\uXXXX` sequences — for JS they are the same characters, but **inside the string**.
+
+| Where the value is inserted | What to use |
+|---|---|
+| HTML text, `<p>{{ x }}</p>`, attribute `value="{{ x }}"` | autoescaping (nothing to add) |
+| A JS string inside `onclick="..."` or `<script>` | <code>{{ x&#124;escapejs }}</code> |
+| Data (dict, list) for JavaScript | <code>{{ data&#124;json_script:"id" }}</code> + `JSON.parse(...)` |
+
+!!! tip "Even better — no inline JS"
+    Put the name in a `data-` attribute (`data-name="{{ group.name }}"` is an HTML context) and read it from a script via `element.dataset.name`.
+
+Checked by `GroupNameEscapingTest` (`notes_app/tests/test_views.py`).
+
+**Documentation:**
+
+- [The `escapejs` filter](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#escapejs)
+- [The `json_script` filter](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#json-script)
+- [Django: XSS protection](https://docs.djangoproject.com/en/5.2/topics/security/#cross-site-scripting-xss-protection)
+- [OWASP: XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
 ### `group_confirm_delete.html`
 
@@ -680,6 +925,20 @@ Why one view rather than three URLs?
 ```
 
 > **Note on `ChatMessage`:** `notes_chat_app` also has `ChatMessage.group FK(Group, CASCADE)`. So when a group is deleted, the chat and all its messages are deleted (not `SET_NULL`). Notes and shopping lists are protected via `SET_NULL`.
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| <code>Q(user=user) &#124; Q(shared_with=user)</code> without `.distinct()` | duplicates in the list, `.get()` → `MultipleObjectsReturned` → 500 | add `.distinct()` |
+| Checking only membership for `remove` / `group_delete` | any member deletes the group together with the whole chat (CASCADE) | `selectors.can_manage_group()` + `raise PermissionDenied` |
+| `if group.ownership:` for a group without an owner | `GroupOwnership.DoesNotExist` → 500 | `try/except` in `get_group_owner()` |
+| `User.objects.get(pk=request.POST['user_pk'])` | `pk='abc'` → `ValueError` → 500; a person from outside this group can be "removed" | `remove_pk.isdigit()` + `group.user_set.filter(pk=...)` |
+| `Group` and `GroupOwnership` created without a transaction | an error halfway leaves a group without an owner | both `create()` calls in one `transaction.atomic()` |
+| Only hiding the button with `{% if can_manage %}` | a POST from DevTools or `curl` goes through | permission check in the view |
+| `{{ group.name }}` inside `onclick="..."` | XSS: the name `x');alert(1);('` runs JS | <code>{{ group.name&#124;escapejs }}</code> or a `data-` attribute |
 
 ---
 

@@ -178,6 +178,100 @@ field__year = 2024          # EXTRACT(YEAR FROM field) = 2024
 field__date = date(2024,1,1)# DATE(field) = '2024-01-01'
 ```
 
+### Q + ManyToMany: why duplicates appear { #q-m2m-duplicates }
+
+The last line of the example above — `filter(tags__name='python').distinct()` — is not accidental. A filter across a **ManyToMany** (or a reverse ForeignKey) adds a `JOIN` to the SQL,
+and the JOIN "multiplies" the main table's row: one per match in the related table.
+
+**Data.** `alice` (id=1) created to-do list id=10 and shared it with `bob` (id=2) and `carol` (id=3). Django turns the query `Q(user=user) | Q(shared_with=user)` into:
+
+```sql
+SELECT "notes_app_todolist".* FROM "notes_app_todolist"
+LEFT OUTER JOIN "notes_app_todolist_shared_with"
+     ON ("notes_app_todolist"."id" = "notes_app_todolist_shared_with"."todolist_id")
+WHERE (("notes_app_todolist"."user_id" = 1
+        OR "notes_app_todolist_shared_with"."user_id" = 1)
+       AND "notes_app_todolist"."id" = 10)
+```
+
+Step by step for `alice`:
+
+```mermaid
+flowchart TD
+    subgraph P1["FROM todolist LEFT JOIN shared_with"]
+        direction LR
+        J1["row A: list 10, user_id=1<br>shared.user_id=2 (bob)"]:::step
+        J2["row B: list 10, user_id=1<br>shared.user_id=3 (carol)"]:::step
+    end
+    subgraph P2["WHERE user_id=1 OR shared.user_id=1"]
+        direction LR
+        W1{"row A: user_id=1<br>yes"}:::warning
+        W2{"row B: user_id=1<br>yes"}:::warning
+    end
+    subgraph P3["Result without DISTINCT"]
+        direction LR
+        R1["2 rows — the same<br>list id=10"]:::error
+        R2[".get() → MultipleObjectsReturned<br>→ 500"]:::error
+        R1 --> R2
+    end
+    subgraph P4["With .distinct()"]
+        direction LR
+        D1["SELECT DISTINCT<br>A and B are equal → 1 row"]:::step
+        D2[".get() → TodoList id=10<br>200"]:::success
+        D1 --> D2
+    end
+    P1 --> P2 --> P3 --> P4
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+```
+
+It is the **owner** who gets the duplicates: for `bob` the condition `shared.user_id=2` lets only row A through, while for `alice` the condition `user_id=1` is true for **every** JOIN row.
+While the list is shared with one person (or nobody), there are no duplicates — that is why it is easy to miss in manual testing.
+Consequences: `.get()` and `get_object_or_404()` → `MultipleObjectsReturned` (500, not 404), the list is shown twice in a list view, `.count()` and `annotate(Count(...))` are inflated.
+
+The right query uses `.distinct()` (`notes_app/selectors.py`):
+
+```python
+def get_todo_list_detail(user, pk):
+    try:
+        return TodoList.objects.prefetch_related(
+            'items', 'shared_with'
+        ).filter(Q(user=user) | Q(shared_with=user), pk=pk).distinct().get()
+    except TodoList.DoesNotExist:
+        return None
+```
+
+The conditions are in `.filter(...)`: `.distinct()` adds `SELECT DISTINCT`, and `.get()` without arguments takes the single remaining row. For `get_object_or_404`, `.distinct()` is added to the queryset in the first argument.
+
+An alternative without a JOIN — `Exists()`:
+
+```python
+from django.db.models import Exists, OuterRef, Q
+
+shared = TodoList.shared_with.through.objects.filter(todolist_id=OuterRef('pk'), user=user)
+TodoList.objects.filter(Q(user=user) | Exists(shared), pk=pk).get()
+```
+
+| Approach | When to use it |
+|---|---|
+| `.distinct()` | a simple "owner or shared_with" rule, small tables |
+| `Exists(...)` | complex queries with `annotate`, large tables, you need control over the SQL |
+| `Q(group__in=...)` across a ForeignKey | no duplicates: an FK gives one row per object |
+
+Checked by `SharedWithManyUsersTest` (`notes_app/tests/test_views.py`).
+
+**Documentation:**
+
+- [Spanning multi-valued relationships](https://docs.djangoproject.com/en/5.2/topics/db/queries/#spanning-multi-valued-relationships) — why a filter across an M2M behaves this way
+- [Complex lookups with `Q` objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects)
+- [`distinct()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#distinct)
+- [`get()`](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#get)
+- [`MultipleObjectsReturned`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#multipleobjectsreturned)
+
 ---
 
 ## 3. The N+1 Problem and select_related / prefetch_related
@@ -560,6 +654,7 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 6. What is the difference between `annotate()` and `aggregate()`?
 7. When should you use `bulk_create()`, and what is its advantage?
 8. Why should the product price in an order be stored separately from `Product.price`?
+9. Why does `TodoList.objects.get(Q(user=u) | Q(shared_with=u), pk=pk)` fail with `MultipleObjectsReturned` only for the owner and only when the list is shared with two or more people?
 
 ---
 
@@ -580,3 +675,12 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 - [Django: Aggregation](https://docs.djangoproject.com/en/5.2/topics/db/aggregation/) — annotate, aggregate
 - [Django: Transactions](https://docs.djangoproject.com/en/5.2/topics/db/transactions/) — atomic, on_commit
 - [PostgreSQL: MVCC](https://www.postgresql.org/docs/current/mvcc.html) — how PostgreSQL isolates transactions
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| <code>.get(Q(user=u) &#124; Q(shared_with=u), pk=pk)</code> across an M2M | `MultipleObjectsReturned` (500) for the owner when the list is shared with 2+ people | `.filter(...).distinct().get()` or `Exists()` |
+| `get_object_or_404(queryset_with_M2M_Q, pk=pk)` without `.distinct()` | the same 500, not a 404 | `.distinct()` on the queryset |

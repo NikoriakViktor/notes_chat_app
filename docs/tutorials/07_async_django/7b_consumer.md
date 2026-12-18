@@ -21,6 +21,7 @@ Consumer — аналог view, але:
   │                                                   │
   │ 2. receive() ← браузер надіслав повідомлення     │
   │    ├── валідує content                            │
+  │    ├── check_membership() ще раз → ні: close(4003)│
   │    ├── save_message() → PostgreSQL               │
   │    └── group_send() → broadcast до всіх          │
   │                 │                                 │
@@ -28,6 +29,9 @@ Consumer — аналог view, але:
   │    └── send() → надсилає до браузера             │
   │                                                   │
   │    (2 і 3 повторюються N разів)                  │
+  │                                                   │
+  │ 3a. member_removed() / group_deleted()           │
+  │    └── доступ відкликано → close(4003 / 4004)    │
   │                                                   │
   │ 4. disconnect()                                   │
   │    └── group_discard() → відписується            │
@@ -137,6 +141,13 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         if not content or len(content) > 2000:
             return
 
+        # Повторна перевірка членства: connect() перевіряє доступ лише один раз,
+        # а з'єднання може жити годинами. Якщо користувача вже виключили з групи
+        # (або групу видалили) — не зберігаємо повідомлення і закриваємо сокет.
+        if not await self.check_membership(self.group_pk, self.user):
+            await self.close(code=4003)
+            return
+
         msg = await self.save_message(self.group_pk, self.user, content)
 
         await self.channel_layer.group_send(
@@ -158,6 +169,16 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
             'content': event['content'],
             'timestamp': event['timestamp'],
         }))
+
+    async def member_removed(self, event):
+        # Подія від services.remove_user_from_group() (type='member.removed').
+        # Отримують усі consumer'и групи, закривається лише виключений користувач.
+        if event['user_id'] == self.user.pk:
+            await self.close(code=4003)
+
+    async def group_deleted(self, event):
+        # Подія від services.delete_group() (type='group.deleted'): закриваємо всі з'єднання групи.
+        await self.close(code=4004)
 
     # ─── ORM helpers ─────────────────────────────────────────────────
 
@@ -194,7 +215,8 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
 - відмова (`not is_authenticated`, не член групи) — звичайний `await self.close()` без власного коду. Оскільки `accept()` ще не викликано, сервер відхиляє handshake (HTTP 403), а браузер бачить `onclose` з кодом `1006`;
 - порожнє або задовге (> 2000 символів) повідомлення просто ігнорується — помилка клієнту не надсилається; обмеження на клієнті дає `maxlength="2000"` у `<input>`;
-- кожен frame містить `message_id` (id запису `ChatMessage`), який JS-клієнт записує у `data-message-id`.
+- кожен frame містить `message_id` (id запису `ChatMessage`), який JS-клієнт записує у `data-message-id`;
+- коли доступ відкликають **після** `accept()`, consumer закривається з власним кодом: `4003` — користувач більше не учасник групи, `4004` — групу видалено (див. [Доступ, відкликаний під час з'єднання](#доступ-відкликаний-під-час-зєднання)).
 
 Повні docstrings з поясненнями — у самому файлі `notes_app/consumers.py`.
 
@@ -394,8 +416,14 @@ group_send(room, {'type': 'typing.indicator', ...}) → Consumer.typing_indicato
 | JSON валідність | `except (json.JSONDecodeError, AttributeError)` у `receive()` | _(ігнорувати)_ |
 | Порожній контент | `if not content` | _(ігнорувати)_ |
 | Довжина контенту | `len(content) > 2000` | _(ігнорувати)_ |
+| Членство **на момент повідомлення** | `check_membership()` ще раз у `receive()` | `close(code=4003)`, повідомлення не зберігається |
+| Виключення з групи | обробник `member_removed()` | `close(code=4003)` лише для виключеного |
+| Видалення групи | обробник `group_deleted()` | `close(code=4004)` для всіх |
 
-`close()` без аргументу не передає власного коду: handshake відхиляється, і браузер отримує `onclose` з кодом `1006`. Власні коди (наприклад, `4001` — не авторизований, `4003` — немає доступу) можна додати як покращення: `await self.close(code=4003)`. Тоді клієнт зможе відрізнити відмову в доступі від обриву мережі.
+`close()` у `connect()` без аргументу не передає власного коду: handshake відхиляється, і браузер отримує `onclose` з кодом `1006`. Після `accept()` проєкт уже використовує власні коди: `4003` — немає доступу, `4004` — групи більше немає. За ними клієнт може відрізнити відмову в доступі від обриву мережі.
+
+!!! note "Як JS-клієнт реагує на `4003`/`4004`"
+    `notes_app/static/notes_app/js/group_chat.js` перепідключається з експоненційною затримкою на будь-який код, крім `1000` і `1001`, тож і на `4003`/`4004` теж. Нове підключення відхиляє вже `connect()`, бо членства немає. Перевірка `event.code === 4003 || event.code === 4004` з повідомленням «доступ до чату закрито» без перепідключення — гарна вправа.
 
 ### disconnect() cleanup
 
@@ -413,6 +441,67 @@ async def disconnect(self, close_code):
 
 ---
 
+## Доступ, відкликаний під час з'єднання
+
+HTTP-view перевіряє права на кожен запит, а WebSocket-з'єднання живе годинами. Тому `connect()` — лише перша з трьох перевірок:
+
+1. **`receive()`** перед кожним збереженням ще раз викликає `check_membership()`; немає членства → `close(code=4003)`, `ChatMessage` не створюється. Це гарантія навіть тоді, коли подія з пункту 2 не дійшла (наприклад, Redis недоступний).
+2. **Подія від сервісу** закриває сокет одразу, щоб виключений користувач, який нічого не пише, не *читав* чат далі. `services.remove_user_from_group()` і `services.delete_group()` після коміту надсилають у channel-групу `chat_group_<pk>` події `member.removed` і `group.deleted`; Channels викликає методи `member_removed()` (закриває лише з'єднання виключеного користувача, `4003`) і `group_deleted()` (закриває всі, `4004`).
+
+```python
+# notes_app/services.py
+def _notify_group_chat(group_pk, event):
+    from asgiref.sync import async_to_sync
+    from channels.layers import get_channel_layer
+
+    channel_layer = get_channel_layer()
+    if channel_layer is None:
+        return
+    try:
+        async_to_sync(channel_layer.group_send)(f'chat_group_{group_pk}', event)
+    except Exception:
+        logger.exception('Не вдалося надіслати подію %s у чат групи %s', event.get('type'), group_pk)
+
+
+def remove_user_from_group(group, user):
+    with transaction.atomic():
+        group.user_set.remove(user)
+        # ... передача власності (GroupOwnership), якщо пішов власник ...
+        group_pk, user_pk = group.pk, user.pk
+        transaction.on_commit(
+            lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})
+        )
+```
+
+* `transaction.on_commit()` — подія йде лише після коміту, тож consumer бачить уже збережений стан, а при відкаті нічого не закривається;
+* `group_pk`, `user_pk` збережено до `on_commit`: після `group.delete()` у `group.pk` вже `None`;
+* `async_to_sync` — сервіси синхронні, а `group_send` — корутина;
+* `try/except` — помилка Redis не ламає HTTP-запит, а перевірка в `receive()` однаково не дасть писати.
+
+```mermaid
+sequenceDiagram
+    participant S as services.remove_user_from_group
+    participant DB as PostgreSQL
+    participant L as Channel layer
+    participant CM as Consumer Марка
+    participant CO as Consumer Олі
+    S->>DB: user_set.remove(Марко)
+    DB-->>S: COMMIT
+    S->>L: on_commit → group_send("chat_group_7",<br>member.removed, user_id=Марко)
+    par усім підписникам
+        L->>CM: member_removed(event)
+        L->>CO: member_removed(event)
+    end
+    CM-->>CM: user_id збігається → close(4003)
+    CO-->>CO: user_id інший → нічого
+```
+
+`check_membership()` обгорнутий `@database_sync_to_async` і повертає `bool`, а не QuerySet. Обидві лінії перевіряє `GroupChatAccessRevokedTest` (`TransactionTestCase`, бо в `TestCase` `on_commit()` не спрацьовує).
+
+**Документація:** [Channels: Consumers](https://channels.readthedocs.io/en/stable/topics/consumers.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Channels: Testing](https://channels.readthedocs.io/en/stable/topics/testing.html) · [Django: `transaction.on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+
+---
+
 ## Повний flow: від натискання Enter до появи повідомлення у всіх
 
 ```mermaid
@@ -425,6 +514,8 @@ sequenceDiagram
     participant DB as PostgreSQL
 
     Viktor_JS->>Viktor_WS: ws.send({content: "Привіт!"})
+    Viktor_WS->>DB: check_membership() — доступ ще є?
+    DB-->>Viktor_WS: True
     Viktor_WS->>DB: save_message() через database_sync_to_async
     DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
     Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
@@ -438,6 +529,17 @@ sequenceDiagram
 ```
 
 Весь цей шлях — **без жодного HTTP запиту**. Тільки WebSocket frames.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| Права перевіряються лише в `connect()` | Виключений учасник далі читає й пише чат | `check_membership()` у `receive()` + обробники `member_removed()` / `group_deleted()` |
+| `group_send` прямо в сервісі, до коміту | Consumer закривається за станом, який ще може відкотитися | `transaction.on_commit(lambda: _notify_group_chat(...))` |
+| ORM прямо в `async def receive()` | `SynchronousOnlyOperation` | `@database_sync_to_async`, повертати `bool` / `list` |
+| `TestCase` для тестів з `on_commit()` | Подія не надсилається, тест хибно падає | `TransactionTestCase` |
 
 ---
 

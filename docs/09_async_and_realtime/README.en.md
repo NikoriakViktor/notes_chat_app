@@ -100,12 +100,15 @@ django_asgi_app = get_asgi_application()  # ← BEFORE any notes_app import
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from channels.security.websocket import AllowedHostsOriginValidator
 from notes_project.routing import websocket_urlpatterns  # ← AFTER (it imports GroupChatConsumer)
 
 application = ProtocolTypeRouter({
     "http":      ASGIStaticFilesHandler(django_asgi_app),  # static files — development only
-    "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)  # r"^ws/groups/(?P<group_pk>\d+)/chat/$"
+    "websocket": AllowedHostsOriginValidator(  # outer layer: Origin ∈ ALLOWED_HOSTS
+        AuthMiddlewareStack(
+            URLRouter(websocket_urlpatterns)  # r"^ws/groups/(?P<group_pk>\d+)/chat/$"
+        )
     ),
 })
 ```
@@ -143,6 +146,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         if not content:
             return
         user = self.scope['user']
+        # membership again: the connection lives for hours, access may have been revoked
+        group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
+        if not await database_sync_to_async(self.check_membership)(group_pk, user):
+            await self.close(code=4003); return
         await database_sync_to_async(self.save_message)(
             int(self.scope['url_route']['kwargs']['group_pk']), user, content
         )
@@ -153,6 +160,14 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
     async def chat_message(self, event):
         await self.send(text_data=json.dumps({'type': 'chat_message', **event}))
+
+    # events from services.remove_user_from_group() / delete_group() (via transaction.on_commit)
+    async def member_removed(self, event):
+        if event['user_id'] == self.scope['user'].pk:
+            await self.close(code=4003)
+
+    async def group_deleted(self, event):
+        await self.close(code=4004)
 ```
 
 **database_sync_to_async + materialization:**
@@ -175,19 +190,25 @@ def load_history_bad(self, group_pk):
 **Redis channel layer:**
 
 ```python
-# settings.py
+# notes_project/settings.py: socket_timeout goes in the connection dict inside hosts
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [REDIS_URL],
-            "socket_timeout": None,    # ← None = no timeout for idle WS
+            "hosts": [{
+                "address": _REDIS_URL,
+                "socket_timeout": None,          # ← None = no timeout for idle WS
+                "socket_connect_timeout": 5,
+                "health_check_interval": 30,
+            }],
         },
     }
 }
 ```
 
 `socket_timeout=None` is critical: without it, the Redis connection is closed when idle → `TimeoutError` on the next message.
+
+`socket_timeout` belongs in the dict inside `hosts`: those keys go to the Redis client as connection parameters, while the `CONFIG` keys are the arguments of the `RedisChannelLayer` constructor, and `socket_timeout` is not one of them (`TypeError`). More: [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) and [tutorial 7B](../tutorials/07_async_django/7b_channels_settings.md).
 
 **Polling vs WebSocket:**
 
@@ -209,12 +230,13 @@ WebSocket:
 
 | File | What it shows |
 |------|-----------|
-| `notes_project/asgi.py` | `ProtocolTypeRouter`, import order |
+| `notes_project/asgi.py` | `ProtocolTypeRouter`, import order, `AllowedHostsOriginValidator` |
 | `notes_project/routing.py` | `re_path(r"^ws/groups/.../chat/$", ...)` |
-| `notes_app/consumers.py` | `GroupChatConsumer` — connect, disconnect, receive, chat_message |
+| `notes_app/consumers.py` | `GroupChatConsumer` — connect, disconnect, receive (membership re-check), chat_message, member_removed, group_deleted |
+| `notes_app/services.py` | `_notify_group_chat()`: `transaction.on_commit()` + `async_to_sync(channel_layer.group_send)` |
 | `notes_app/static/.../group_chat.js` | JS client: `new WebSocket()`, `onmessage`, `send()` |
 | `notes_app/tests/test_consumers.py` | `WebsocketCommunicator`, `TransactionTestCase` |
-| `notes_project/settings.py` | `CHANNEL_LAYERS` with `socket_timeout: None` |
+| `notes_project/settings.py` | `CHANNEL_LAYERS` with `socket_timeout: None` in the `hosts` dict; `ALLOWED_HOSTS` from `DJANGO_ALLOWED_HOSTS` |
 
 ---
 
@@ -240,7 +262,10 @@ Part IX: ASGI / Channels
 |----------|---------|---------|
 | `get_asgi_application()` after `from notes_app...` | `AppRegistryNotReady` | move `get_asgi_application()` BEFORE any notes_app import |
 | Lazy QuerySet in `database_sync_to_async` | `SynchronousOnlyOperation` | `list()` in the sync helper before returning |
-| `socket_timeout` is not `None` | `TimeoutError` on idle WS | `"socket_timeout": None` in `CHANNEL_LAYERS CONFIG` |
+| `socket_timeout` is not `None` | `TimeoutError` on idle WS | `"socket_timeout": None` in the connection dict in `CONFIG["hosts"]` |
+| `socket_timeout` at the `CONFIG` level | `TypeError` when `RedisChannelLayer` is created | move it into the dict in `hosts` |
+| `websocket` without `AllowedHostsOriginValidator` | Cross-Site WebSocket Hijacking: a foreign page reads and writes the chat on behalf of the user | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` + `ALLOWED_HOSTS` without `'*'` (see [Channels and WebSocket](channels_websocket.md)) |
+| Permissions only in `connect()` | a removed member keeps reading and writing the chat | a check in `receive()` + the `member.removed` / `group.deleted` events |
 | `TestCase` for consumer tests | setUp objects disappear | `TransactionTestCase` |
 
 ---
@@ -252,7 +277,9 @@ Part IX: ASGI / Channels
 - Why do we need `database_sync_to_async`? What happens without it?
 - Why is `list()` inside a sync helper critical when returning into an async context?
 - What is a channel layer? Why use Redis if there is an in-memory layer?
-- Why is `socket_timeout=None` important for idle WebSocket connections?
+- Why is `socket_timeout=None` important for idle WebSocket connections? Why does it sit in the `hosts` dict and not in `CONFIG`?
+- What is Cross-Site WebSocket Hijacking, and how does `AllowedHostsOriginValidator` protect against it?
+- Why is an access check in `connect()` not enough for a long-lived connection?
 - When should you use async views, and when sync views, in Django?
 
 ---

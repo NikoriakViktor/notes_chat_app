@@ -24,9 +24,11 @@ open http://localhost:4040     # ngrok dashboard
 | Parameter | Requirement |
 |----------|--------|
 | `SECRET_KEY` | Unique, 50+ characters, not "django-insecure-..." |
-| `DEBUG` | `False` |
-| `ALLOWED_HOSTS` | Specific domains, not `['*']` |
-| `CSRF_TRUSTED_ORIGINS` | Includes the ngrok domain |
+| `DEBUG` | `False` — `DJANGO_DEBUG=0` |
+| `ALLOWED_HOSTS` | Specific domains, not `['*']` — `DJANGO_ALLOWED_HOSTS=your-domain.com,www.your-domain.com` |
+| HTTPS cookies + HSTS | `DJANGO_SECURE=1`, `DJANGO_HSTS_SECONDS=3600` (after checking, `31536000`) |
+| `SECURE_SSL_REDIRECT` | `DJANGO_SSL_REDIRECT=1` only if nginx doesn't do HTTP → HTTPS |
+| `CSRF_TRUSTED_ORIGINS` | Includes the ngrok domain (added automatically from `NGROK_DOMAIN`) |
 | `DATABASE_URL` | PostgreSQL with a strong password |
 | `REDIS_URL` | Redis (not InMemoryChannelLayer) |
 | `.env` | In `.gitignore`, not in git |
@@ -46,8 +48,12 @@ docker compose exec web python manage.py check --deploy
 ```bash
 # .env — required:
 SECRET_KEY=<50+ characters>
-DEBUG=False
-ALLOWED_HOSTS=localhost,your-domain.com
+DJANGO_DEBUG=0
+DJANGO_ALLOWED_HOSTS=localhost,your-domain.com
+# Only on a server with HTTPS (keep 0 locally):
+DJANGO_SECURE=1
+DJANGO_HSTS_SECONDS=3600
+DJANGO_SSL_REDIRECT=0
 DATABASE_URL=postgres://user:pass@db:5432/dbname
 REDIS_URL=redis://redis:6379/0
 NGROK_AUTHTOKEN=<from the ngrok dashboard>
@@ -105,7 +111,10 @@ Without these lines, the WebSocket will not open.
 
 | Symptom | Cause | Fix |
 |---------|---------|-------------|
-| `403 CSRF` via ngrok | `CSRF_TRUSTED_ORIGINS` is not configured | Add the domain in settings.py |
+| `403 CSRF` via ngrok | `CSRF_TRUSTED_ORIGINS` is not configured | Set `NGROK_DOMAIN` in `.env` (added to `CSRF_TRUSTED_ORIGINS` and `ALLOWED_HOSTS`) |
+| `400 Bad Request`, `Invalid HTTP_HOST header` in the logs | the domain is not in `ALLOWED_HOSTS` | Add the domain to `DJANGO_ALLOWED_HOSTS` (not `*`) |
+| Can't log in over `http://` | `DJANGO_SECURE=1` without HTTPS: `Secure` cookies are not sent | Locally `DJANGO_SECURE=0` |
+| After SSL problems the browser won't open the site over HTTP | a large `SECURE_HSTS_SECONDS` from day one | Start with `DJANGO_HSTS_SECONDS=3600`, a year only after checking |
 | `ERR_NGROK_8012` | ngrok and nginx are on different networks | Explicit `app-net` network |
 | Static 404 | `collectstatic` was not run | Check entrypoint.sh |
 | WS 400 via nginx | Missing Upgrade headers | `proxy_http_version 1.1` in nginx.conf |
@@ -116,13 +125,25 @@ Without these lines, the WebSocket will not open.
 
 ## HTTPS in production
 
-```python
-# settings.py — after configuring SSL:
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
-SECURE_SSL_REDIRECT = True
-SECURE_HSTS_SECONDS = 31536000
+`settings.py` is not edited: the HTTPS settings are switched on via env:
+
+```bash
+# .env on the server after configuring SSL:
+DJANGO_SECURE=1            # SESSION_COOKIE_SECURE and CSRF_COOKIE_SECURE = True, enables HSTS
+DJANGO_HSTS_SECONDS=3600   # start with an hour; after checking, 31536000 (a year)
+DJANGO_SSL_REDIRECT=0      # 1 only if nginx doesn't redirect HTTP → HTTPS
 ```
+
+```python
+# notes_project/settings.py — how it is read:
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE
+CSRF_COOKIE_SECURE = _SECURE
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
+```
+
+Documentation: [SSL/HTTPS](https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https), [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-seconds), [HSTS middleware](https://docs.djangoproject.com/en/5.2/ref/middleware/#http-strict-transport-security), [Deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).
 
 ```nginx
 # nginx.conf — SSL termination:

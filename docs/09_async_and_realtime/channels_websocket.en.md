@@ -18,7 +18,8 @@
 
 ```mermaid
 sequenceDiagram
-Browser->>ASGI: WebSocket handshake
+Browser->>ASGI: WebSocket handshake (Origin, Cookie)
+ASGI->>ASGI: Origin in ALLOWED_HOSTS? AuthMiddlewareStack
 ASGI->>Consumer: connect
 Consumer->>ChannelLayer: group_add
 Browser->>Consumer: message
@@ -30,11 +31,60 @@ ChannelLayer->>Browser: broadcast via consumer
 
 If `REDIS_URL` is set, Redis is used. If not, `InMemoryChannelLayer` is used, which is suitable for a single process only.
 
+## WebSocket security: what changes compared with HTTP
+
+Django's HTTP protection relies on two things that WebSocket does not have:
+
+| HTTP | WebSocket |
+|---|---|
+| `CsrfViewMiddleware` checks the CSRF token in every POST | the handshake is a `GET`, there is no CSRF token; the Same-Origin Policy and CORS do not restrict it |
+| permissions are checked **on every request** (`@login_required`, selectors) | `connect()` checks permissions **once** per connection, which lives for hours |
+
+**Rule 1. Check the handshake `Origin`.** The browser attaches the site's cookies to any WebSocket handshake, whichever page opened it, so without an `Origin` check a foreign page opens the chat on behalf of the user (**Cross-Site WebSocket Hijacking**). `SameSite=Lax` does not help: it compares the site, not the origin. That is why the outer layer in `notes_project/asgi.py` is `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns)))`: it lets through only an `Origin` from `ALLOWED_HOSTS` (in `settings.py` it comes from the `DJANGO_ALLOWED_HOSTS` variable, without `'*'`). More in [7B. The ASGI stack](../tutorials/07_async_django/7b_asgi_stack.md#allowedhostsoriginvalidator-protection-against-cross-site-websocket-hijacking).
+
+**Rule 2. Authorization in `connect()` is a snapshot, not a guarantee.** A user can be removed from the group, or the group deleted, while the socket is open. So access is checked by two more mechanisms:
+
+```mermaid
+flowchart TD
+    subgraph L1["Line 1: a check on every message"]
+        direction LR
+        R1["receive()<br>valid content"] --> R2{"check_membership()"}
+        R2 -->|no| R3["close(4003)<br>nothing saved"]
+        R2 -->|yes| R4["save_message()<br>group_send()"]
+    end
+    subgraph L2["Line 2: a push event after an access change"]
+        direction LR
+        S1["remove_user_from_group()<br>delete_group()"] --> S2["transaction.on_commit()"]
+        S2 --> S3["group_send<br>member.removed / group.deleted"]
+        S3 --> S4["close(4003 / 4004)<br>right away"]
+    end
+    L1 ~~~ L2
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class R1,S1 step
+    class R2 decision
+    class R3 error
+    class R4 success
+    class S2,S3 warning
+    class S4 success
+```
+
+Line 1 guarantees that without membership a message never reaches the database, even if the event was lost; line 2 closes the socket right away, even if the user is silent. The events are sent by `_notify_group_chat()` in `notes_app/services.py` through `transaction.on_commit()` and `async_to_sync(channel_layer.group_send)`; it only logs a channel layer error. The code is in [7B. Consumer](../tutorials/07_async_django/7b_consumer.md#access-revoked-during-a-connection); the tests are `WebSocketOriginTest` and `GroupChatAccessRevokedTest`.
+
+**Documentation:** [Channels: Security](https://channels.readthedocs.io/en/stable/topics/security.html) · [Channels: Authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Django: `ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) · [Django: Performing actions after commit](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
+
 ## Where to find it in the final project
 
 | File | What to look at |
 | --- | --- |
-| `notes_app/consumers.py` | connect, receive, disconnect |
+| `notes_project/asgi.py` | `AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(...)))` |
+| `notes_app/consumers.py` | connect, receive (membership re-check), `member_removed`, `group_deleted`, disconnect |
+| `notes_app/services.py` | `_notify_group_chat()`, `remove_user_from_group()`, `delete_group()` |
+| `notes_app/tests/test_consumers.py` | `GroupChatAccessRevokedTest`, `WebSocketOriginTest` |
 | `notes_app/static/notes_app/js/group_chat.js` | browser WebSocket client |
 | `notes_app/models.py` | ChatMessage |
 
@@ -42,12 +92,25 @@ If `REDIS_URL` is set, Redis is used. If not, `InMemoryChannelLayer` is used, wh
 
 Create a group, open the chat page in two browser sessions and check the broadcast.
 
+Then remove the second member from the group page without closing their chat tab. In DevTools → Network → WS of that tab a close with code `4003` should appear, and new group messages no longer reach it.
+
 ## Review questions
 
 - What is the input to this process?
 - What result is expected?
 - Where does an error most often occur?
 - Which command or test helps verify the change?
+- Why does a WebSocket handshake need an `Origin` check, even though the session cookie has `SameSite=Lax`?
+- Why is a membership check in `connect()` not enough, and what does the consumer do when a user is removed from the group?
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `"websocket": AuthMiddlewareStack(...)` without the validator | a foreign page reads and writes the chat on behalf of the user | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` |
+| `ALLOWED_HOSTS = ['*']` | the validator lets any `Origin` through | an explicit list in `DJANGO_ALLOWED_HOSTS` |
+| permissions only in `connect()` | a removed member keeps reading and writing | `check_membership()` in `receive()` + the `member.removed` / `group.deleted` events |
+| `group_send` before the transaction commits | the socket closes on a state that can roll back | `transaction.on_commit()` |
 
 ## Next
 

@@ -239,6 +239,18 @@ if tag:
 notes = Note.objects.filter(query, user=alice)
 ```
 
+### `Q | Q` across a ManyToMany + `.get()` → only with `.distinct()`
+
+```python
+# An M2M in Q makes a JOIN → duplicate rows are possible → .distinct()
+TodoList.objects.filter(Q(user=user) | Q(shared_with=user), pk=pk).distinct().get()
+
+# for get_object_or_404 — distinct() on the queryset
+get_object_or_404(TodoList.objects.filter(Q(user=u) | Q(shared_with=u)).distinct(), pk=pk)
+```
+
+Why: [Django ORM — Q + ManyToMany](../03_database_and_orm/django_orm_full.md#q-m2m-duplicates).
+
 ---
 
 ## F objects
@@ -725,3 +737,11 @@ with transaction.atomic(): ...                  # ROLLBACK on an exception
 - [Tutorial 03 — Domain Design and the ORM](../tutorials/03_crud.md)
 - [Django ORM Documentation](https://docs.djangoproject.com/en/5.2/topics/db/queries/)
 - [QuerySet API Reference](https://docs.djangoproject.com/en/5.2/ref/models/querysets/)
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `Q` across an M2M (`shared_with`) + `.get()` without `.distinct()` | `MultipleObjectsReturned` (500) when the object is shared with 2+ people | `.filter(...).distinct().get()` |

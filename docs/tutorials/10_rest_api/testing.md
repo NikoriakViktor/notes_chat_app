@@ -27,7 +27,7 @@ class NoteApiTests(APITestCase):
 
 ---
 
-## Чотири тести — чотири правила { #tests }
+## П'ять тестів — п'ять правил { #tests }
 
 ```python
     def test_login_required(self):
@@ -51,6 +51,14 @@ class NoteApiTests(APITestCase):
         first = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         second = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         self.assertEqual((first, second), (True, False))
+
+    def test_group_member_cannot_pin_others_note(self):
+        """Учасник групи бачить групову нотатку, але змінювати її може лише власник."""
+        self.client.force_authenticate(self.bob)
+        response = self.client.post(f"/api/notes/{self.shared.pk}/pin/")
+        self.assertEqual(response.status_code, 403)
+        self.shared.refresh_from_db()
+        self.assertFalse(self.shared.is_pinned)
 ```
 
 | Тест | Яке правило захищає | Що зламається, якщо тест упаде |
@@ -59,11 +67,14 @@ class NoteApiTests(APITestCase):
 | `test_bob_sees_only_group_notes` | **IDOR**: список і пряма адреса обмежені selector-ом | Боб читає особисті нотатки Аліси |
 | `test_create_sets_owner_from_request` | власник — з `request.user`, не з тіла | нотатки «від імені» інших |
 | `test_pin_toggles` | `pin` перемикає туди й назад | дія ламає стан нотатки |
+| `test_group_member_cannot_pin_others_note` | **читати ≠ змінювати**: учасник групи бачить нотатку, але `pin` для нього — `403` | API обходить правило `note_edit`: Боб змінює нотатку Аліси ([чому](viewset_and_router.md#pin-owner)) |
 
 `force_authenticate(user)` пропускає вхід: тест перевіряє API, а не форму логіну. Як працює сам вхід, перевіряють тести views з [Кроку 6](../06_testing/test_views.md).
 
 !!! tip "Переконайся, що IDOR-тест справді ловить помилку"
     Тимчасово заміни в `NoteViewSet.list` виклик selector-а на `Note.objects.all()` і запусти тести: `test_bob_sees_only_group_notes` має впасти. Поверни selector — тест знову зелений. Тест, який ніколи не падав, нічого не доводить.
+
+    Те саме з `test_group_member_cannot_pin_others_note`: прибери в `pin` рядки з `PermissionDenied` — тест упаде з `200 != 403`.
 
 ---
 
@@ -77,17 +88,28 @@ $ docker compose run --rm web python manage.py test notes_app.tests.test_api -v 
 System check identified no issues (0 silenced).
 test_bob_sees_only_group_notes (notes_app.tests.test_api.NoteApiTests.test_bob_sees_only_group_notes) ... ok
 test_create_sets_owner_from_request (notes_app.tests.test_api.NoteApiTests.test_create_sets_owner_from_request) ... ok
+test_group_member_cannot_pin_others_note (notes_app.tests.test_api.NoteApiTests.test_group_member_cannot_pin_others_note)
+Учасник групи бачить групову нотатку, але змінювати її може лише власник. ... ok
 test_login_required (notes_app.tests.test_api.NoteApiTests.test_login_required) ... ok
 test_pin_toggles (notes_app.tests.test_api.NoteApiTests.test_pin_toggles) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.959s
+Ran 5 tests in 1.292s
 
 OK
 Destroying test database for alias 'default' ('test_notes_db')...
 ```
 
 У CI (`.github/workflows/django-tests.yml`) `notes_app.tests.test_api` входить і в основний прогін тестів, і в звіт покриття — нічого додавати не треба.
+
+---
+
+## Помилки та проблеми
+
+| Помилка | Наслідок | Як правильно |
+|---|---|---|
+| Тестувати лише «читання» групової нотатки | дія, що змінює її (`pin`), може пропускати не-власника непомітно | окремий тест на `403` для учасника групи |
+| Тест, який ніколи не падав | нічого не доводить | тимчасово зламати перевірку й переконатися, що тест червоний |
 
 ---
 

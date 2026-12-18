@@ -88,6 +88,7 @@ GET /notes/ (Cookie: sessionid=abc123)
 | TodoList | `owner OR shared_with` | `owner` |
 | ShoppingList | `owner OR shared_with OR group` | `owner` |
 | ChatMessage | `group members (WS)` | — |
+| Group (remove a member, delete the group) | `group members` | `owner` (`GroupOwnership`) or superuser |
 
 **Security settings in Notes Chat App:**
 
@@ -95,10 +96,17 @@ GET /notes/ (Cookie: sessionid=abc123)
 # settings.py
 SESSION_COOKIE_HTTPONLY = True    # JS cannot read the cookie
 SESSION_COOKIE_SAMESITE = 'Lax'  # CSRF protection via the cookie
-CSRF_COOKIE_SECURE      = True    # CSRF cookie over HTTPS only
 X_FRAME_OPTIONS         = 'DENY'  # clickjacking protection
-SECURE_SSL_REDIRECT     = True    # HTTP → HTTPS redirect (prod)
+
+# HTTPS settings are switched on via env (DJANGO_SECURE=1 on a server with HTTPS):
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE   # session cookie over HTTPS only
+CSRF_COOKIE_SECURE    = _SECURE   # CSRF cookie over HTTPS only
+SECURE_SSL_REDIRECT   = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"  # HTTP → HTTPS (if nginx doesn't do it)
 ```
+
+Via env, because locally the site runs over `http://`, and the browser does not send cookies with the `Secure` flag over HTTP.
+Documentation: [SSL/HTTPS](https://docs.djangoproject.com/en/5.2/topics/security/#ssl-https), [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/5.2/ref/settings/#session-cookie-secure), [`CSRF_COOKIE_SECURE`](https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-cookie-secure), [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-ssl-redirect).
 
 **WebSocket authentication:**
 
@@ -125,7 +133,8 @@ async def connect(self):
 |------|-----------|
 | `notes_app/views.py` | `@login_required` on every view, `Http404` when the selector returns None |
 | `notes_app/selectors.py` | `Q(user=user) \| Q(group__in=...)` — the core IDOR protection |
-| `notes_app/consumers.py` | `check_membership()` in `connect()` |
+| `notes_app/consumers.py` | `check_membership()` in `connect()` and again in `receive()` |
+| `notes_project/asgi.py` | `AllowedHostsOriginValidator`: the `Origin` check for WebSocket |
 | `notes_project/settings.py` | `SESSION_COOKIE_HTTPONLY`, `X_FRAME_OPTIONS`, `SECURE_SSL_REDIRECT` |
 | `notes_app/tests/test_views.py` | IDOR tests: alice cannot read bob's note |
 
@@ -154,6 +163,20 @@ Part VII: @login_required + Q-scoped selector
 - What is `HttpOnly` on a cookie? Which attack does it protect against?
 - What does Django check on every request via `CsrfViewMiddleware`?
 - Why must `SecurityMiddleware` be first in `MIDDLEWARE`?
+
+---
+
+## Mistakes and problems
+
+| Mistake | Consequence | The right way |
+|---|---|---|
+| `ALLOWED_HOSTS = ['*']` | Django accepts any `Host`, poisoned links (e.g. in the password reset email) | an explicit list in `DJANGO_ALLOWED_HOSTS` |
+| `SESSION_COOKIE_SECURE = True` hard-coded | you can't log in locally over `http://` | `DJANGO_SECURE=1` only on a server with HTTPS |
+| any member can manage a group | a member removes others or deletes the group along with the chat history | `GroupOwnership` + `selectors.can_manage_group()` → `PermissionDenied` |
+| WebSocket without an `Origin` check | a foreign site opens the chat on the user's behalf (CSWSH) | `AllowedHostsOriginValidator` in `asgi.py` |
+| membership is checked only in `connect()` | a removed member keeps writing to the chat | `check_membership()` in `receive()` too |
+
+Documentation: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [Host header](https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html).
 
 ---
 

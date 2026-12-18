@@ -35,6 +35,8 @@
       │
       └── protocol == "websocket"
               ▼
+          AllowedHostsOriginValidator  (Origin ∈ ALLOWED_HOSTS?)
+              ▼
           AuthMiddlewareStack
               ▼
           WebSocket URLRouter  (notes_project/routing.py)
@@ -48,6 +50,7 @@
 | Компонент | Роль | Аналог в HTTP Django |
 |-----------|------|---------------------|
 | `ProtocolTypeRouter` | Розрізняє HTTP і WS за protocol type | `ROOT_URLCONF` |
+| `AllowedHostsOriginValidator` | Відхиляє WS-handshake з чужого `Origin` | `CsrfViewMiddleware` (перевірка походження запиту) |
 | `AuthMiddlewareStack` | Читає session cookie → `scope['user']` | `@login_required` decorator |
 | `WebSocket URLRouter` | Маршрутизує WS URL до Consumer | `urls.py` |
 | `GroupChatConsumer` | Обробляє WS-з'єднання весь час | `view` (але живе довше) |
@@ -74,6 +77,7 @@ django_asgi_app = get_asgi_application()
 # Тільки після get_asgi_application() — безпечно імпортувати з notes_app
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from channels.security.websocket import AllowedHostsOriginValidator
 from notes_project.routing import websocket_urlpatterns
 
 application = ProtocolTypeRouter({
@@ -82,12 +86,16 @@ application = ProtocolTypeRouter({
     # у Docker-стеку /static/ віддає nginx)
     "http": ASGIStaticFilesHandler(django_asgi_app),
 
-    # WebSocket → Auth middleware → URL router → Consumer
-    "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+    # WebSocket → перевірка Origin → Auth middleware → URL router → Consumer
+    "websocket": AllowedHostsOriginValidator(
+        AuthMiddlewareStack(
+            URLRouter(websocket_urlpatterns)
+        )
     ),
 })
 ```
+
+Порядок обгорток важливий: `AllowedHostsOriginValidator` — **зовнішній** шар. Чужий handshake відхиляється ще до того, як `AuthMiddlewareStack` піде в БД за сесією. Навіщо він — у розділі [AllowedHostsOriginValidator](#allowedhostsoriginvalidator-захист-від-cross-site-websocket-hijacking) нижче.
 
 ### Критичний порядок імпортів
 
@@ -165,6 +173,39 @@ async def connect(self):
     self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
     # ↑ group_pk з URL /ws/groups/<group_pk>/chat/
 ```
+
+---
+
+## AllowedHostsOriginValidator: захист від Cross-Site WebSocket Hijacking
+
+Для HTTP-форм Django має CSRF-токен, а для WebSocket — ні: handshake — це звичайний `GET` з `Upgrade: websocket`, і браузер сам додає до нього cookie сайту, зокрема `sessionid`. Same-Origin Policy і CORS WebSocket не обмежують, тому сторінка з будь-якого сайту може виконати `new WebSocket("wss://ваш-сайт/ws/...")` від імені залогіненого користувача. `SameSite=Lax` (у проєкті `SESSION_COOKIE_SAMESITE = "Lax"`) тут не допомагає: він порівнює *сайт*, а не *origin*, тож cookie піде і з сусіднього піддомену.
+
+`AllowedHostsOriginValidator` (пакет `channels.security.websocket`) читає заголовок `Origin` з handshake і порівнює його hostname з `settings.ALLOWED_HOSTS`. Якщо hostname не збігається або `Origin` немає, з'єднання відхиляє `WebsocketDenier` (браузер бачить **403**), і ні `AuthMiddlewareStack`, ні consumer не викликаються.
+
+```mermaid
+flowchart TD
+    H["WS handshake<br>з заголовком Origin"] --> Q{"Origin є?"}
+    Q -->|ні| R1["403<br>WebsocketDenier"]
+    Q -->|так| Q2{"hostname ∈<br>ALLOWED_HOSTS?"}
+    Q2 -->|ні| R1
+    Q2 -->|так| AUTH["AuthMiddlewareStack<br>scope['user']"]
+    AUTH --> CONS["GroupChatConsumer.connect()<br>перевірка членства"]
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    class H step
+    class Q,Q2 decision
+    class R1 error
+    class AUTH step
+    class CONS success
+```
+
+Validator не має власного списку — він бере `ALLOWED_HOSTS`. У `notes_project/settings.py` список задається змінною `DJANGO_ALLOWED_HOSTS` (через кому, типово `localhost,127.0.0.1,[::1]`). Значення `'*'` вимикає захист, а `.example.com` дозволяє всі піддомени. Конфігурацію перевіряє `WebSocketOriginTest` у `notes_app/tests/test_consumers.py`.
+
+**Документація:** [Channels: Security](https://channels.readthedocs.io/en/stable/topics/security.html) · [Channels: Authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html) · [Django: `ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) · [Django: Host header validation](https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting)
 
 ---
 
@@ -249,6 +290,9 @@ WebSocket може бути відкритим годинами без траф�
 | WS 400 через nginx | Відсутні Upgrade заголовки | `proxy_http_version 1.1` + Upgrade headers |
 | Consumer не знаходиться | Відсутній `routing.py` у `asgi.py` | Підключити `websocket_urlpatterns` |
 | `scope['user']` — AnonymousUser | `AuthMiddlewareStack` відсутній або сесія прострочена | Перевірити `is_authenticated` у `connect()` |
+| WS 403 при робочому HTTP після деплою | `AllowedHostsOriginValidator` не знайшов домен в `ALLOWED_HOSTS` | Додати домен у `DJANGO_ALLOWED_HOSTS` |
+| `"websocket"` без `AllowedHostsOriginValidator` | Чужа сторінка відкриває чат від імені користувача (CSWSH) | Зовнішній шар `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` |
+| `ALLOWED_HOSTS = ['*']` | Validator пропускає будь-який `Origin` | Явний список у `DJANGO_ALLOWED_HOSTS` |
 
 ---
 

@@ -52,6 +52,23 @@ SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE La
 alice.password → pbkdf2_sha256$1000000$...
 ```
 
+### Тести безпеки: власник групи, екранування, доступ { #security-tests }
+
+Тести власника групи, екранування і правил доступу:
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_views.GroupOwnershipViewTest \
+  notes_app.tests.test_views.GroupNameEscapingTest \
+  notes_app.tests.test_views.GroupShoppingListAccessTest \
+  notes_app.tests.test_views.SharedWithManyUsersTest \
+  notes_app.tests.test_views.TagCreateRedirectTest \
+  notes_app.tests.test_services.GroupServiceTest \
+  notes_app.tests.test_api \
+  -v 2
+```
+Пояснення — у [Group Sharing](group_sharing.md) (власник групи, `escapejs`), [Object Permissions](object_permissions.md#read-vs-modify) (читати ≠ змінювати, список покупок), [ORM: Q + M2M](../../03_database_and_orm/django_orm_full.md#q-m2m-duplicates) і [Views: open redirect](../03_crud_and_architecture/views_fundamentals.md#open-redirect).
+
 ### IDOR-тест вручну в браузері
 
 ```
@@ -96,10 +113,19 @@ alice.password → pbkdf2_sha256$1000000$...
 - [ ] Спільні нотатки: Q-фільтр `Q(user=user) | Q(group__in=user_groups)` + перевірка `note.user != request.user` перед редагуванням; учасник групи читає (`200`), але не редагує (`302` на деталь).
 - [ ] `Note.group` і `ShoppingList.group` — `on_delete=SET_NULL`: видалення групи робить нотатки особистими, а не видаляє їх.
 - [ ] `services.create_group(name=..., creator=...)` створює групу й одразу додає автора першим учасником; `selectors.get_user_groups` використовує `annotate(member_count=Count('user'))`.
+- [ ] Є модель `GroupOwnership` (міграція `0005_groupownership`); `create_group` в одному `transaction.atomic()` створює групу, учасника і запис про власника.
+- [ ] Виключати учасників і видаляти групу може лише власник або суперкористувач (`selectors.can_manage_group`); звичайний учасник отримує `403`, кнопок керування не бачить; біля власника — бейдж «Власник».
+- [ ] Коли власник покидає групу, власність переходить до учасника з найменшим `pk`.
+- [ ] Значення, вставлені в JS-рядок у `onclick="..."`, проходять через `|escapejs`.
+- [ ] Кожен `Q(user=...) | Q(shared_with=...)` (M2M) має `.distinct()` перед `.get()` / `get_object_or_404`.
+- [ ] Дії API, що змінюють нотатку (`pin`), перевіряють власника так само, як `note_edit`.
 
 **Security settings**
 
 - [ ] `X_FRAME_OPTIONS = "DENY"`, `SESSION_COOKIE_SAMESITE = "Lax"`; у production `DEBUG = False`, `ALLOWED_HOSTS` — лише реальні домени, HTTPS-налаштування готові до увімкнення.
+- [ ] `ALLOWED_HOSTS` береться з `DJANGO_ALLOWED_HOSTS`, `'*'` ніде немає; `curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/` → `400`.
+- [ ] HTTPS вмикається змінними `DJANGO_SECURE`, `DJANGO_HSTS_SECONDS`, `DJANGO_SSL_REDIRECT`, а не редагуванням коду; можеш пояснити, чому HSTS починають з `3600`.
+- [ ] На сервері `SECRET_KEY` задано в `.env`; `check --deploy` не показує `security.W009`.
 - [ ] Можеш пояснити, чому для чужого об'єкта `404`, а не `403`.
 - [ ] Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі `/notes/1/edit/` для `demo_bob`.
 
@@ -115,6 +141,12 @@ alice.password → pbkdf2_sha256$1000000$...
 | Після видалення групи зникли нотатки учасників | `Note.group = ForeignKey(Group, on_delete=CASCADE)` | `on_delete=models.SET_NULL, null=True, blank=True` + нова міграція |
 | `seed_demo_data` → `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.` | сидер захищає production-базу | `DJANGO_DEBUG=1` або `--force` (лише на dev-базі) |
 | `403 CSRF verification failed` при вході через ngrok-домен | домену немає в `CSRF_TRUSTED_ORIGINS` | змінна `NGROK_DOMAIN` (settings додає її в `CSRF_TRUSTED_ORIGINS`) або `CSRF_TRUSTED_ORIGINS=https://...` |
+| `400 Bad Request` на сервері після деплою, у логах `DisallowedHost` | домену немає в `DJANGO_ALLOWED_HOSTS` | додати домен у `.env`: `DJANGO_ALLOWED_HOSTS=example.com,www.example.com` |
+| Локально після `DJANGO_SECURE=1` вхід «не тримається», `403 CSRF` | `Secure`-cookie браузер не надсилає по `http://` | локально `DJANGO_SECURE=0`; `1` — лише за HTTPS |
+| `MultipleObjectsReturned` (500) на списку, поділеному з кількома людьми | <code>Q(user=...) &#124; Q(shared_with=...)</code> дає дублікати рядків через JOIN з M2M | додати `.distinct()` перед `.get()` / у queryset для `get_object_or_404` |
+| `RelatedObjectDoesNotExist: Group has no ownership.` | стара група без запису `GroupOwnership`, а код звертається до `group.ownership` напряму | `selectors.get_group_owner()` з `try/except GroupOwnership.DoesNotExist`; власника призначити в `/admin/` |
+| Звичайний учасник видалив групу разом з історією чату | `group_delete` перевіряє лише членство | `if not selectors.can_manage_group(group, request.user): raise PermissionDenied` |
+| Назва групи з `'` ламає кнопку або виконує JS | у `onclick="confirm('{{ group.name }}')"` лише HTML-екранування | <code>{{ group.name&#124;escapejs }}</code> |
 
 ??? note "Приклади виправлень у коді"
 
@@ -218,12 +250,16 @@ alice.password → pbkdf2_sha256$1000000$...
 | IDOR захист | особисті об'єкти: `get_object_or_404(Model, pk=pk, user=...)`; спільні: Q-фільтр + перевірка власника |
 | 404, не 403 | не розкривати факт існування чужого об'єкта |
 | Group FK SET_NULL | `models.py` — `Note.group`, `ShoppingList.group` |
-| Q-фільтр | `selectors.py` — `Q(user=user) \| Q(group__in=user_groups)` |
+| Q-фільтр | `selectors.py` — <code>Q(user=user) &#124; Q(group__in=user_groups)</code> |
 | N+1 захист | `selectors.py` — `select_related('notebook', 'group')`, `prefetch_related('tags')` |
 | Group CRUD | `services.py` — `create_group`, `add_user_to_group`, `remove_user_from_group`, `delete_group` |
 | 3-action POST | `views.py` `group_detail` — `action='add'/'remove'/'leave'` |
+| Власник групи | `models.py` — `GroupOwnership`; `selectors.py` — `get_group_owner`, `can_manage_group`; міграція `0005_groupownership` |
+| JS-екранування | `group_detail.html` — `onclick` з <code>&#124;escapejs</code> |
+| Одне правило доступу до списку покупок | `selectors.py` — `shopping_list_access_q()` |
 | SET_NULL при видаленні групи | `notes_app/templates/notes_app/group_confirm_delete.html` — пояснює, що нотатки стануть особистими |
 | Security settings | `settings.py` — `SESSION_COOKIE_HTTPONLY`, `SESSION_COOKIE_SAMESITE`, `X_FRAME_OPTIONS`, `DEBUG` зі змінної `DJANGO_DEBUG` |
+| Хости і HTTPS | `settings.py` — `ALLOWED_HOSTS` з `DJANGO_ALLOWED_HOSTS`; `DJANGO_SECURE` / `DJANGO_HSTS_SECONDS` / `DJANGO_SSL_REDIRECT` |
 | ngrok CSRF | `settings.py` — `CSRF_TRUSTED_ORIGINS` з `NGROK_DOMAIN` |
 | PBKDF2 паролі | `auth_user.password` — `pbkdf2_sha256$1000000$salt$hash` |
 
@@ -234,6 +270,9 @@ alice.password → pbkdf2_sha256$1000000$...
 3. Чому `GET /accounts/logout/` повертає `405`?
 4. Що станеться з нотатками, позначеними групою, якщо групу видалити?
 5. Навіщо `HttpOnly` на `sessionid`?
+6. Чому учасник групи отримує `403` при спробі видалити групу, а сторонній користувач на сторінці групи — `404`?
+7. Чому `{{ group.name }}` всередині `onclick="confirm('...')"` небезпечний, хоча Django екранує HTML?
+8. Чим небезпечний `ALLOWED_HOSTS = ['*']` разом з `USE_X_FORWARDED_HOST = True`?
 
 ??? success "Відповіді"
 
@@ -242,6 +281,9 @@ alice.password → pbkdf2_sha256$1000000$...
     3. Вихід змінює стан, тому з Django 5.0 `LogoutView` приймає лише POST з CSRF-токеном. GET-вихід можна було викликати з чужої сторінки.
     4. `on_delete=SET_NULL`: `group_id` стає `NULL`, нотатки лишаються у власників як особисті. Повідомлення чату групи (`ChatMessage.group`, `CASCADE`) видаляються.
     5. JavaScript на сторінці (зокрема впроваджений через XSS) не може прочитати cookie через `document.cookie`, тож не вкраде сесію.
+    6. Учасник уже бачить групу, тож приховувати її немає сенсу: `403` чесно каже «дія не для тебе» (керувати може лише власник). Для стороннього `group_detail` повертає `404`, щоб не розкривати факт існування групи.
+    7. Браузер HTML-декодує значення атрибута (`&#x27;` → `'`) і лише потім виконує JS — лапка закриває рядок, і решта назви виконується як код. `|escapejs` перетворює символи на `\uXXXX`, які JS читає як текст усередині рядка.
+    8. Атакувальник надсилає запит на скидання пароля жертви з `X-Forwarded-Host: evil.example`; Django будує посилання з цього хоста, і лист із токеном веде на сайт атакувальника. Зі списком доменів Django відповідає `400`.
 
 ## Що далі { #next }
 

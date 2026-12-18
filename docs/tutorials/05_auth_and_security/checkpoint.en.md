@@ -52,6 +52,23 @@ SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE La
 alice.password → pbkdf2_sha256$1000000$...
 ```
 
+### Security tests: group owner, escaping, access { #security-tests }
+
+Tests for the group owner, escaping and access rules:
+
+```bash
+docker compose run --rm web python manage.py test \
+  notes_app.tests.test_views.GroupOwnershipViewTest \
+  notes_app.tests.test_views.GroupNameEscapingTest \
+  notes_app.tests.test_views.GroupShoppingListAccessTest \
+  notes_app.tests.test_views.SharedWithManyUsersTest \
+  notes_app.tests.test_views.TagCreateRedirectTest \
+  notes_app.tests.test_services.GroupServiceTest \
+  notes_app.tests.test_api \
+  -v 2
+```
+Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`), [Object Permissions](object_permissions.md#read-vs-modify) (reading ≠ modifying, shopping list), [ORM: Q + M2M](../../03_database_and_orm/django_orm_full.md#q-m2m-duplicates) and [Views: open redirect](../03_crud_and_architecture/views_fundamentals.md#open-redirect).
+
 ### Manual IDOR test in the browser
 
 ```
@@ -96,10 +113,19 @@ alice.password → pbkdf2_sha256$1000000$...
 - [ ] Shared notes: the Q filter `Q(user=user) | Q(group__in=user_groups)` + a `note.user != request.user` check before editing; a group member can read (`200`) but not edit (`302` to the detail page).
 - [ ] `Note.group` and `ShoppingList.group` use `on_delete=SET_NULL`: deleting a group turns its notes into personal ones instead of deleting them.
 - [ ] `services.create_group(name=..., creator=...)` creates the group and immediately adds the author as the first member; `selectors.get_user_groups` uses `annotate(member_count=Count('user'))`.
+- [ ] There is a `GroupOwnership` model (migration `0005_groupownership`); `create_group` creates the group, the member and the ownership record in one `transaction.atomic()`.
+- [ ] Only the owner or a superuser may remove members and delete the group (`selectors.can_manage_group`); a regular member gets `403` and does not see the management buttons; the owner has the "Власник" badge.
+- [ ] When the owner leaves the group, ownership passes to the member with the lowest `pk`.
+- [ ] Values inserted into a JS string in `onclick="..."` go through `|escapejs`.
+- [ ] Every `Q(user=...) | Q(shared_with=...)` (M2M) has `.distinct()` before `.get()` / `get_object_or_404`.
+- [ ] API actions that modify a note (`pin`) check the owner the same way `note_edit` does.
 
 **Security settings**
 
 - [ ] `X_FRAME_OPTIONS = "DENY"`, `SESSION_COOKIE_SAMESITE = "Lax"`; in production `DEBUG = False`, `ALLOWED_HOSTS` lists only real domains, the HTTPS settings are ready to be switched on.
+- [ ] `ALLOWED_HOSTS` comes from `DJANGO_ALLOWED_HOSTS`, there is no `'*'` anywhere; `curl -i -H "Host: evil.example" http://localhost:8001/accounts/login/` → `400`.
+- [ ] HTTPS is switched on with the `DJANGO_SECURE`, `DJANGO_HSTS_SECONDS`, `DJANGO_SSL_REDIRECT` variables, not by editing code; you can explain why HSTS starts at `3600`.
+- [ ] On the server `SECRET_KEY` is set in `.env`; `check --deploy` does not show `security.W009`.
 - [ ] You can explain why someone else's object gives `404` and not `403`.
 - [ ] You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using `/notes/1/edit/` for `demo_bob` as the example.
 
@@ -115,6 +141,12 @@ alice.password → pbkdf2_sha256$1000000$...
 | Members' notes disappeared after the group was deleted | `Note.group = ForeignKey(Group, on_delete=CASCADE)` | `on_delete=models.SET_NULL, null=True, blank=True` + a new migration |
 | `seed_demo_data` → `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.` | the seeder protects the production database | `DJANGO_DEBUG=1` or `--force` (on a dev database only) |
 | `403 CSRF verification failed` when logging in through an ngrok domain | the domain is not in `CSRF_TRUSTED_ORIGINS` | the `NGROK_DOMAIN` variable (settings adds it to `CSRF_TRUSTED_ORIGINS`) or `CSRF_TRUSTED_ORIGINS=https://...` |
+| `400 Bad Request` on the server after deploying, `DisallowedHost` in the logs | the domain is not in `DJANGO_ALLOWED_HOSTS` | add the domain to `.env`: `DJANGO_ALLOWED_HOSTS=example.com,www.example.com` |
+| Locally after `DJANGO_SECURE=1` the login "does not stick", `403 CSRF` | the browser does not send a `Secure` cookie over `http://` | locally `DJANGO_SECURE=0`; `1` only behind HTTPS |
+| `MultipleObjectsReturned` (500) on a list shared with several people | <code>Q(user=...) &#124; Q(shared_with=...)</code> produces duplicate rows through the M2M JOIN | add `.distinct()` before `.get()` / in the queryset for `get_object_or_404` |
+| `RelatedObjectDoesNotExist: Group has no ownership.` | an old group without a `GroupOwnership` record, and the code accesses `group.ownership` directly | `selectors.get_group_owner()` with `try/except GroupOwnership.DoesNotExist`; assign the owner in `/admin/` |
+| A regular member deleted the group together with the chat history | `group_delete` checks only membership | `if not selectors.can_manage_group(group, request.user): raise PermissionDenied` |
+| A group name with `'` breaks the button or runs JS | `onclick="confirm('{{ group.name }}')"` has only HTML escaping | <code>{{ group.name&#124;escapejs }}</code> |
 
 ??? note "Fix examples in code"
 
@@ -218,12 +250,16 @@ alice.password → pbkdf2_sha256$1000000$...
 | IDOR protection | personal objects: `get_object_or_404(Model, pk=pk, user=...)`; shared: Q filter + owner check |
 | 404, not 403 | do not reveal that someone else's object exists |
 | Group FK SET_NULL | `models.py`: `Note.group`, `ShoppingList.group` |
-| Q filter | `selectors.py`: `Q(user=user) \| Q(group__in=user_groups)` |
+| Q filter | `selectors.py`: <code>Q(user=user) &#124; Q(group__in=user_groups)</code> |
 | N+1 protection | `selectors.py`: `select_related('notebook', 'group')`, `prefetch_related('tags')` |
 | Group CRUD | `services.py`: `create_group`, `add_user_to_group`, `remove_user_from_group`, `delete_group` |
 | 3-action POST | `views.py` `group_detail`: `action='add'/'remove'/'leave'` |
+| Group owner | `models.py`: `GroupOwnership`; `selectors.py`: `get_group_owner`, `can_manage_group`; migration `0005_groupownership` |
+| JS escaping | `group_detail.html`: `onclick` with <code>&#124;escapejs</code> |
+| One shopping-list access rule | `selectors.py`: `shopping_list_access_q()` |
 | SET_NULL on group deletion | `notes_app/templates/notes_app/group_confirm_delete.html`: explains that the notes will become personal |
 | Security settings | `settings.py`: `SESSION_COOKIE_HTTPONLY`, `SESSION_COOKIE_SAMESITE`, `X_FRAME_OPTIONS`, `DEBUG` from the `DJANGO_DEBUG` variable |
+| Hosts and HTTPS | `settings.py`: `ALLOWED_HOSTS` from `DJANGO_ALLOWED_HOSTS`; `DJANGO_SECURE` / `DJANGO_HSTS_SECONDS` / `DJANGO_SSL_REDIRECT` |
 | ngrok CSRF | `settings.py`: `CSRF_TRUSTED_ORIGINS` from `NGROK_DOMAIN` |
 | PBKDF2 passwords | `auth_user.password`: `pbkdf2_sha256$1000000$salt$hash` |
 
@@ -234,6 +270,9 @@ alice.password → pbkdf2_sha256$1000000$...
 3. Why does `GET /accounts/logout/` return `405`?
 4. What happens to notes tagged with a group if the group is deleted?
 5. Why does `sessionid` need `HttpOnly`?
+6. Why does a group member get `403` when trying to delete the group, while an outsider gets `404` on the group page?
+7. Why is `{{ group.name }}` inside `onclick="confirm('...')"` dangerous even though Django escapes HTML?
+8. What is dangerous about `ALLOWED_HOSTS = ['*']` together with `USE_X_FORWARDED_HOST = True`?
 
 ??? success "Answers"
 
@@ -242,6 +281,9 @@ alice.password → pbkdf2_sha256$1000000$...
     3. Logging out changes state, so since Django 5.0 `LogoutView` accepts only POST with a CSRF token. A GET logout could be triggered from someone else's page.
     4. `on_delete=SET_NULL`: `group_id` becomes `NULL`, and the notes stay with their owners as personal notes. The group's chat messages (`ChatMessage.group`, `CASCADE`) are deleted.
     5. JavaScript on the page (including code injected through XSS) cannot read the cookie via `document.cookie`, so it cannot steal the session.
+    6. The member already sees the group, so there is no point hiding it: `403` honestly says "this action is not for you" (only the owner manages). For an outsider `group_detail` returns `404` so as not to reveal that the group exists.
+    7. The browser HTML-decodes the attribute value (`&#x27;` → `'`) and only then runs the JS — the quote closes the string and the rest of the name runs as code. `|escapejs` turns characters into `\uXXXX`, which JS reads as text inside the string.
+    8. An attacker sends a password reset request for the victim with `X-Forwarded-Host: evil.example`; Django builds the link from that host, and the email with the token points to the attacker's site. With a list of domains Django answers `400`.
 
 ## What's next { #next }
 
