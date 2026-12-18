@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Шлях HTTP-запиту: ASGI → middleware → URL → view → шаблон](../../interactive/request_lifecycle.html){ target=_blank }
+
 ## Навіщо views — HTTP Request/Response цикл
 
 ```
@@ -197,6 +200,9 @@ note = get_object_or_404(Note, pk=pk, user=request.user)
 ```
 
 ---
+
+!!! tip "Інтерактивна схема"
+    [Редагування і видалення нотатки: update_note, PRG, CASCADE](../../interactive/crud_update_delete_flow.html){ target=_blank }
 
 ## PRG Pattern — Post/Redirect/Get
 

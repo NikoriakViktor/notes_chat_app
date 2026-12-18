@@ -96,7 +96,8 @@ ws.onclose = (event) => {
     //   1000 — normal closure
     //   1001 — the page is closing
     //   1006 — abnormal (the internet connection dropped)
-    //   4003 — custom code (an example; our consumer does not send it)
+    //   4001 / 4003 / 4004 — GroupChatConsumer's own codes:
+    //          not logged in / not a group member / no such group
     console.log(`Connection closed: ${event.code}`)
 }
 

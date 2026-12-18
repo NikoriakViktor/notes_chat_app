@@ -31,6 +31,9 @@
 
 ---
 
+!!! tip "Інтерактивна схема"
+    [Вхід, сесія і CSRF: невірний пароль, next, 403, вихід](../../interactive/auth_login_flow.html){ target=_blank }
+
 ## Компоненти Django Auth
 
 ```python

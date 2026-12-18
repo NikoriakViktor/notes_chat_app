@@ -76,7 +76,7 @@ docker compose run --rm web python manage.py test \
 | IDOR: неможливість доступу до чужої нотатки | `test_views.py`, `test_services.py` |
 | Mass assignment: tag filtering по user | `test_services.py` |
 | Form queryset scoping (Tag, Notebook) | `test_forms.py` |
-| WebSocket auth (анонімний → close 4003) | `test_consumers.py` |
+| WebSocket auth (анонімний → close 4001, не учасник → 4003, групи немає → 4004) | `test_consumers.py` |
 | WebSocket group membership check | `test_consumers.py` |
 | E2E: login, create note, chat | `test_selenium.py` |
 

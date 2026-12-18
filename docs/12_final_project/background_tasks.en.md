@@ -57,6 +57,9 @@ flowchart TD
 
 ## Celery Flow
 
+!!! tip "Interactive diagram"
+    [Background reminders: Celery Beat, worker, retry after an SMTP failure](../interactive/celery_reminder_flow.html){ target=_blank } (in Ukrainian)
+
 ### 1. Initialization
 
 ```python
@@ -81,29 +84,48 @@ __all__ = ('celery_app',)
 ```python
 # notes_app/tasks.py
 @shared_task
-def send_reminder_notifications():
+def send_reminder_notifications(batch_size=100):
     from .models import Reminder
     now = timezone.now()
-    pending = (
-        Reminder.objects
-        .select_related('note__user')
-        .filter(remind_at__lte=now, is_sent=False)
-    )
-    for reminder in pending:
+    # 1. Claim the batch and mark is_sent=True in one transaction
+    with transaction.atomic():
+        batch = list(
+            Reminder.objects
+            .select_for_update(skip_locked=True, of=('self',))
+            .select_related('note__user')
+            .filter(remind_at__lte=now, is_sent=False)
+            .order_by('remind_at')[:batch_size]
+        )
+        if not batch:
+            return 0
+        Reminder.objects.filter(pk__in=[r.pk for r in batch]).update(is_sent=True)
+        for reminder in batch:
+            _schedule_next(reminder, now)
+    # 2. Emails after the commit
+    sent = 0
+    for reminder in batch:
         user = reminder.note.user
-        if user.email:
+        if not user.email:
+            logger.warning('Нагадування %s не надіслано: у користувача %s немає email', reminder.pk, user.pk)
+            continue
+        try:
             send_mail(...)
-        reminder.is_sent = True
-        reminder.save(update_fields=['is_sent'])
-        _schedule_next(reminder)
+            sent += 1
+        except Exception:
+            logger.exception('Не вдалося надіслати нагадування %s', reminder.pk)
+            Reminder.objects.filter(pk=reminder.pk).update(is_sent=False)
+    return sent
 ```
+
+A retry after an SMTP failure is not a Celery retry but the next Beat run 60 s later (`is_sent=False`), with no attempt limit. A user without an email: the reminder stays `is_sent=True`, and a `warning` goes to the worker log. Details: [Implementation](../tutorials/08_background_tasks/implementation.md#why-the-task-must-be-idempotent).
 
 ### 3. Repeating reminders
 
 ```python
-def _schedule_next(reminder):
+def _schedule_next(reminder, now=None):
     if reminder.repeat_pattern == 'none':
         return
+    from .models import Reminder
     from dateutil.relativedelta import relativedelta
     delta_map = {
         'daily':   relativedelta(days=1),
@@ -111,14 +133,18 @@ def _schedule_next(reminder):
         'monthly': relativedelta(months=1),  # preserves the correct month length
     }
     delta = delta_map.get(reminder.repeat_pattern)
-    if delta:
-        Reminder.objects.create(
-            note=reminder.note,
-            remind_at=reminder.remind_at + delta,
-            message=reminder.message,
-            is_sent=False,
-            repeat_pattern=reminder.repeat_pattern,
-        )
+    if not delta:
+        return
+    now = now or timezone.now()
+    next_at = reminder.remind_at + delta
+    while next_at <= now:                    # not in the past: after downtime, the nearest future repeat
+        next_at += delta
+    Reminder.objects.get_or_create(          # a repeated run does not create a duplicate
+        note=reminder.note,
+        remind_at=next_at,
+        repeat_pattern=reminder.repeat_pattern,
+        defaults={'message': reminder.message, 'is_sent': False},
+    )
 ```
 
 `relativedelta` (from `python-dateutil`) correctly handles different month lengths, unlike `timedelta(days=30)`.

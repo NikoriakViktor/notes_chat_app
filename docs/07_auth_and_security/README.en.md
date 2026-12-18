@@ -115,14 +115,20 @@ Documentation: [SSL/HTTPS](https://docs.djangoproject.com/en/5.2/topics/security
 async def connect(self):
     user = self.scope['user']
     if not user.is_authenticated:
-        await self.close()      # ← anonymous → rejected
+        await self.reject(4001)  # ← anonymous → refused with a code
         return
-    group_pk = self.scope['url_route']['kwargs']['group_pk']
-    is_member = await database_sync_to_async(self.check_membership)(group_pk, user)
-    if not is_member:
-        await self.close()      # ← not a group member → rejected
+    self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
+    access = await self.check_access(self.group_pk, user)
+    if access != 'ok':          # ← no such group (4004) / not a group member (4003)
+        await self.reject(4004 if access == 'not_found' else 4003)
         return
+    ...
     await self.accept()
+
+async def reject(self, code):
+    # accept() + close(code): the browser sees the reason code, not 1006
+    await self.accept()
+    await self.close(code=code)
 ```
 
 ---
@@ -133,7 +139,7 @@ async def connect(self):
 |------|-----------|
 | `notes_app/views.py` | `@login_required` on every view, `Http404` when the selector returns None |
 | `notes_app/selectors.py` | `Q(user=user) \| Q(group__in=...)` — the core IDOR protection |
-| `notes_app/consumers.py` | `check_membership()` in `connect()` and again in `receive()` |
+| `notes_app/consumers.py` | `check_access()` in `connect()` and again in `receive()`; a refusal is `close(code=4001/4003/4004)` |
 | `notes_project/asgi.py` | `AllowedHostsOriginValidator`: the `Origin` check for WebSocket |
 | `notes_project/settings.py` | `SESSION_COOKIE_HTTPONLY`, `X_FRAME_OPTIONS`, `SECURE_SSL_REDIRECT` |
 | `notes_app/tests/test_views.py` | IDOR tests: alice cannot read bob's note |
@@ -145,7 +151,7 @@ async def connect(self):
 ```text
 Part VII: @login_required + Q-scoped selector
   → Part VIII: IDOR test (alice GET /notes/bob_pk/ → 404)
-  → Part IX: WebSocket connect() → check_membership()
+  → Part IX: WebSocket connect() → check_access()
 ```
 
 **Zero to Hero:** Step 5 — adding auth to notes_chat_app, the first IDOR test.
@@ -174,7 +180,7 @@ Part VII: @login_required + Q-scoped selector
 | `SESSION_COOKIE_SECURE = True` hard-coded | you can't log in locally over `http://` | `DJANGO_SECURE=1` only on a server with HTTPS |
 | any member can manage a group | a member removes others or deletes the group along with the chat history | `GroupOwnership` + `selectors.can_manage_group()` → `PermissionDenied` |
 | WebSocket without an `Origin` check | a foreign site opens the chat on the user's behalf (CSWSH) | `AllowedHostsOriginValidator` in `asgi.py` |
-| membership is checked only in `connect()` | a removed member keeps writing to the chat | `check_membership()` in `receive()` too |
+| membership is checked only in `connect()` | a removed member keeps writing to the chat | `check_access()` in `receive()` too |
 
 Documentation: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts), [Host header](https://docs.djangoproject.com/en/5.2/topics/security/#host-headers-virtual-hosting), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [`PermissionDenied`](https://docs.djangoproject.com/en/5.2/ref/exceptions/#permissiondenied), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html).
 

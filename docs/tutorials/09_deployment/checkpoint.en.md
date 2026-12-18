@@ -164,7 +164,7 @@ Prepare a production `.env` and the settings so that `python manage.py check --d
 | CSRF + ngrok | `settings.py`: `CSRF_TRUSTED_ORIGINS` from `NGROK_DOMAIN` |
 | `entrypoint.sh` chain | migrate → collectstatic → (superuser) → (seed) → uvicorn |
 | Consumer lifecycle | `notes_app/consumers.py`: `connect` / `receive` / `chat_message` / `disconnect` |
-| `database_sync_to_async` | `consumers.py`: `check_membership`, `load_history`, `save_message` |
+| `database_sync_to_async` | `consumers.py`: `check_access`, `load_history`, `save_message` |
 | XSS protection in JS | `notes_app/static/notes_app/js/group_chat.js`: `escapeHtml()` |
 | IDOR protection | `notes_app/views.py`: personal objects use `get_object_or_404(Model, pk=pk, user=request.user)`, notes use a Q filter + an owner check |
 | Group Q filter | `notes_app/selectors.py`: `Q(user=user) \| Q(group__in=user_groups)` |

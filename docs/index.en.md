@@ -1,4 +1,6 @@
-# Notes Chat App — Django Course
+# Notes Chat App — Django book
+
+**Author:** Viktor Nikoriak · text — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code — MIT
 
 An educational project: from HTTP to a production-ready Django application with a WebSocket chat.
 
@@ -60,3 +62,11 @@ Notes Chat App is a full-featured Django application with:
 | [Practice](tutorials/README.md) | Tutorials and labs with hands-on exercises |
 | [Reference](reference/README.md) | Cheatsheets, glossary, troubleshooting |
 | [For teachers](TEACHING_GUIDE.md) | Teaching paths, learning path |
+
+## Licence and citation
+
+The text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse it with attribution to Viktor Nikoriak and a link to the book. The code is MIT.
+
+```text
+Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriakviktor.github.io/notes_chat_app/
+```

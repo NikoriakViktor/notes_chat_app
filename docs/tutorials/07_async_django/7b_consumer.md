@@ -9,19 +9,22 @@ Consumer — аналог view, але:
 
 ## Consumer lifecycle
 
+!!! tip "Інтерактивна схема"
+    [Груповий чат через WebSocket: підключення, повідомлення, відмова, перепідключення](../../interactive/websocket_chat_flow.html){ target=_blank }
+
 ```
 Браузер відкриває вкладку чату:
   ┌─────────────────────────────────────────────────┐
   │ 1. connect()                                     │
-  │    ├── перевіряє авторизацію (is_authenticated) │
-  │    ├── перевіряє membership                      │
+  │    ├── is_authenticated? ні → reject(4001)       │
+  │    ├── check_access() → reject(4003 / 4004)      │
   │    ├── group_add() → підписується на channel     │
   │    ├── accept() → підтверджує WS з'єднання       │
   │    └── send() history × N повідомлень            │
   │                                                   │
   │ 2. receive() ← браузер надіслав повідомлення     │
   │    ├── валідує content                            │
-  │    ├── check_membership() ще раз → ні: close(4003)│
+  │    ├── check_access() ще раз → close(4003/4004) │
   │    ├── save_message() → PostgreSQL               │
   │    └── group_send() → broadcast до всіх          │
   │                 │                                 │
@@ -85,18 +88,18 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         self.user = self.scope['user']
 
-        # 1. Авторизація: незалогінений → close() до accept() → handshake відхилено
+        # 1. Авторизація: незалогінений → код 4001
         if not self.user.is_authenticated:
-            await self.close()
+            await self.reject(4001)
             return
 
         # 2. group_pk з URL kwargs (regex \d+ у routing.py гарантує цифри)
         self.group_pk = int(self.scope['url_route']['kwargs']['group_pk'])
 
-        # 3. Membership check (ORM у worker thread)
-        is_member = await self.check_membership(self.group_pk, self.user)
-        if not is_member:
-            await self.close()
+        # 3. Група існує і user — її учасник (ORM у worker thread)
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.reject(4004 if access == 'not_found' else 4003)
             return
 
         # 4. Channel group name
@@ -122,6 +125,12 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
                 'timestamp': msg['timestamp'].isoformat(),
             }))
 
+    async def reject(self, code):
+        # Спершу accept(), потім close(code): браузер отримує наш код.
+        # До групи не підписані, history не надіслано — нічого не витікає.
+        await self.accept()
+        await self.close(code=code)
+
     async def disconnect(self, close_code):
         # hasattr check: якщо connect() завершився до group_add
         if hasattr(self, 'room_group_name'):
@@ -131,6 +140,10 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
             )
 
     async def receive(self, text_data):
+        # Відхилене в connect() з'єднання повідомлень не приймає
+        if not hasattr(self, 'room_group_name'):
+            return
+
         try:
             data = json.loads(text_data)
             content = data.get('content', '').strip()
@@ -144,8 +157,9 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
         # Повторна перевірка членства: connect() перевіряє доступ лише один раз,
         # а з'єднання може жити годинами. Якщо користувача вже виключили з групи
         # (або групу видалили) — не зберігаємо повідомлення і закриваємо сокет.
-        if not await self.check_membership(self.group_pk, self.user):
-            await self.close(code=4003)
+        access = await self.check_access(self.group_pk, self.user)
+        if access != 'ok':
+            await self.close(code=4004 if access == 'not_found' else 4003)
             return
 
         msg = await self.save_message(self.group_pk, self.user, content)
@@ -183,12 +197,13 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
     # ─── ORM helpers ─────────────────────────────────────────────────
 
     @database_sync_to_async
-    def check_membership(self, group_pk, user):
-        try:
-            group = Group.objects.get(pk=group_pk)
-            return group.user_set.filter(pk=user.pk).exists()
-        except Group.DoesNotExist:
-            return False
+    def check_access(self, group_pk, user):
+        group = Group.objects.filter(pk=group_pk).first()
+        if group is None:
+            return 'not_found'
+        if not group.user_set.filter(pk=user.pk).exists():
+            return 'not_member'
+        return 'ok'
 
     @database_sync_to_async
     def load_history(self, group_pk):
@@ -213,7 +228,7 @@ class GroupChatConsumer(AsyncWebsocketConsumer):
 
 Порівняно з «ідеальним» consumer тут свідомо прості рішення:
 
-- відмова (`not is_authenticated`, не член групи) — звичайний `await self.close()` без власного коду. Оскільки `accept()` ще не викликано, сервер відхиляє handshake (HTTP 403), а браузер бачить `onclose` з кодом `1006`;
+- відмова в `connect()` — `reject(code)`: спершу `accept()`, потім `close(code=...)`. Так браузер отримує `onclose` з кодом `4001` (не залогінений), `4003` (не учасник) або `4004` (групи немає). До channel-групи consumer ще не підписаний і history не надіслав;
 - порожнє або задовге (> 2000 символів) повідомлення просто ігнорується — помилка клієнту не надсилається; обмеження на клієнті дає `maxlength="2000"` у `<input>`;
 - кожен frame містить `message_id` (id запису `ChatMessage`), який JS-клієнт записує у `data-message-id`;
 - коли доступ відкликають **після** `accept()`, consumer закривається з власним кодом: `4003` — користувач більше не учасник групи, `4004` — групу видалено (див. [Доступ, відкликаний під час з'єднання](#доступ-відкликаний-під-час-зєднання)).
@@ -236,18 +251,19 @@ async def connect(self):
 
 # ✅ ПРАВИЛЬНО — @database_sync_to_async:
 @database_sync_to_async
-def check_membership(self, group_pk, user):
+def check_access(self, group_pk, user):
     # Звичайна sync def
     # @database_sync_to_async запускає її у Django thread pool
     # Event loop вільний поки thread виконує SQL
-    try:
-        group = Group.objects.get(pk=group_pk)
-        return group.user_set.filter(pk=user.pk).exists()
-    except Group.DoesNotExist:
-        return False
+    group = Group.objects.filter(pk=group_pk).first()
+    if group is None:
+        return 'not_found'
+    if not group.user_set.filter(pk=user.pk).exists():
+        return 'not_member'
+    return 'ok'
 
 async def connect(self):
-    is_member = await self.check_membership(self.group_pk, self.user)
+    access = await self.check_access(self.group_pk, self.user)
     # await = "запусти у thread pool і чекай результат без блокування event loop"
 ```
 
@@ -257,7 +273,7 @@ async def connect(self):
 Event loop (один потік):
   coroutine connect() виконується...
   
-  → зустрічає: await self.check_membership(...)
+  → зустрічає: await self.check_access(...)
   → @database_sync_to_async: Submit до thread pool executor
   → Event loop: продовжує обслуговувати ІНШІ з'єднання
   
@@ -314,7 +330,7 @@ async def receive(self, text_data):
 
 | Wrapper | Коли використовувати | В цьому проєкті |
 |---------|---------------------|-----------------|
-| `database_sync_to_async` | Django ORM (оптимізований для Django DB connections) | `check_membership`, `load_history`, `save_message` |
+| `database_sync_to_async` | Django ORM (оптимізований для Django DB connections) | `check_access`, `load_history`, `save_message` |
 | `sync_to_async` | Будь-який sync код без DB | _(у async_services.py для `create_note`)_ |
 
 ---
@@ -409,21 +425,27 @@ group_send(room, {'type': 'typing.indicator', ...}) → Consumer.typing_indicato
 
 | Перевірка | Код | Реакція у проєкті |
 |-----------|-----|-----------|
-| Авторизація | `if not self.user.is_authenticated` | `close()` до `accept()` |
-| Членство в групі | `check_membership(group_pk, user)` | `close()` до `accept()` |
+| Авторизація | `if not self.user.is_authenticated` | `reject(4001)` |
+| Членство в групі | `check_access(group_pk, user)` → `'not_member'` | `reject(4003)` |
 | Валідний group_pk | regex `(?P<group_pk>\d+)` у `routing.py` | нецифровий URL не знаходить маршрут |
-| Група існує | `except Group.DoesNotExist` у `check_membership` | `close()` до `accept()` |
+| Група існує | `check_access(group_pk, user)` → `'not_found'` | `reject(4004)` |
 | JSON валідність | `except (json.JSONDecodeError, AttributeError)` у `receive()` | _(ігнорувати)_ |
 | Порожній контент | `if not content` | _(ігнорувати)_ |
 | Довжина контенту | `len(content) > 2000` | _(ігнорувати)_ |
-| Членство **на момент повідомлення** | `check_membership()` ще раз у `receive()` | `close(code=4003)`, повідомлення не зберігається |
+| Членство **на момент повідомлення** | `check_access()` ще раз у `receive()` | `close(code=4003)` / `close(code=4004)`, повідомлення не зберігається |
 | Виключення з групи | обробник `member_removed()` | `close(code=4003)` лише для виключеного |
 | Видалення групи | обробник `group_deleted()` | `close(code=4004)` для всіх |
 
-`close()` у `connect()` без аргументу не передає власного коду: handshake відхиляється, і браузер отримує `onclose` з кодом `1006`. Після `accept()` проєкт уже використовує власні коди: `4003` — немає доступу, `4004` — групи більше немає. За ними клієнт може відрізнити відмову в доступі від обриву мережі.
+Чому `reject()` спершу викликає `accept()`: `close()` до `accept()` Channels перетворює на відмову в handshake (HTTP 403), і браузер бачить лише `onclose` з кодом `1006` — так само, як при обриві мережі. Після `accept()` у браузер приходить close frame з нашим кодом:
 
-!!! note "Як JS-клієнт реагує на `4003`/`4004`"
-    `notes_app/static/notes_app/js/group_chat.js` перепідключається з експоненційною затримкою на будь-який код, крім `1000` і `1001`, тож і на `4003`/`4004` теж. Нове підключення відхиляє вже `connect()`, бо членства немає. Перевірка `event.code === 4003 || event.code === 4004` з повідомленням «доступ до чату закрито» без перепідключення — гарна вправа.
+| Код | Причина | Де закривається |
+|---|---|---|
+| `4001` | не залогінений (наприклад, сесія завершилась) | `connect()` |
+| `4003` | не учасник групи / виключений | `connect()`, `receive()`, `member_removed()` |
+| `4004` | групи не існує / видалена | `connect()`, `receive()`, `group_deleted()` |
+
+!!! note "Як JS-клієнт реагує на коди"
+    `notes_app/static/notes_app/js/group_chat.js` на `4001`/`4003`/`4004` не перепідключається: показує причину в статусі й у стрічці чату. На `1006` (обрив мережі, перезапуск сервера) — перепідключення з експоненційною затримкою. Див. [7B. WebSocket JS клієнт](7b_websocket_client.md).
 
 ### disconnect() cleanup
 
@@ -443,9 +465,12 @@ async def disconnect(self, close_code):
 
 ## Доступ, відкликаний під час з'єднання
 
+!!! tip "Інтерактивна схема"
+    [Від HTTP-дії до події в чаті: виключення учасника, видалення групи, збій Redis](../../interactive/group_events_flow.html){ target=_blank }
+
 HTTP-view перевіряє права на кожен запит, а WebSocket-з'єднання живе годинами. Тому `connect()` — лише перша з трьох перевірок:
 
-1. **`receive()`** перед кожним збереженням ще раз викликає `check_membership()`; немає членства → `close(code=4003)`, `ChatMessage` не створюється. Це гарантія навіть тоді, коли подія з пункту 2 не дійшла (наприклад, Redis недоступний).
+1. **`receive()`** перед кожним збереженням ще раз викликає `check_access()`; немає членства → `close(code=4003)`, групи немає → `close(code=4004)`, `ChatMessage` не створюється. Це гарантія навіть тоді, коли подія з пункту 2 не дійшла (наприклад, Redis недоступний).
 2. **Подія від сервісу** закриває сокет одразу, щоб виключений користувач, який нічого не пише, не *читав* чат далі. `services.remove_user_from_group()` і `services.delete_group()` після коміту надсилають у channel-групу `chat_group_<pk>` події `member.removed` і `group.deleted`; Channels викликає методи `member_removed()` (закриває лише з'єднання виключеного користувача, `4003`) і `group_deleted()` (закриває всі, `4004`).
 
 ```python
@@ -496,7 +521,7 @@ sequenceDiagram
     CO-->>CO: user_id інший → нічого
 ```
 
-`check_membership()` обгорнутий `@database_sync_to_async` і повертає `bool`, а не QuerySet. Обидві лінії перевіряє `GroupChatAccessRevokedTest` (`TransactionTestCase`, бо в `TestCase` `on_commit()` не спрацьовує).
+`check_access()` обгорнутий `@database_sync_to_async` і повертає рядок (`'ok'` / `'not_member'` / `'not_found'`), а не QuerySet. Обидві лінії перевіряє `GroupChatAccessRevokedTest` (`TransactionTestCase`, бо в `TestCase` `on_commit()` не спрацьовує).
 
 **Документація:** [Channels: Consumers](https://channels.readthedocs.io/en/stable/topics/consumers.html) · [Channels: Channel Layers](https://channels.readthedocs.io/en/stable/topics/channel_layers.html) · [Channels: Testing](https://channels.readthedocs.io/en/stable/topics/testing.html) · [Django: `transaction.on_commit()`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
 
@@ -514,8 +539,8 @@ sequenceDiagram
     participant DB as PostgreSQL
 
     Viktor_JS->>Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS->>DB: check_membership() — доступ ще є?
-    DB-->>Viktor_WS: True
+    Viktor_WS->>DB: check_access() — доступ ще є?
+    DB-->>Viktor_WS: 'ok'
     Viktor_WS->>DB: save_message() через database_sync_to_async
     DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
     Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
@@ -536,7 +561,8 @@ sequenceDiagram
 
 | Помилка | Наслідок | Як правильно |
 |---|---|---|
-| Права перевіряються лише в `connect()` | Виключений учасник далі читає й пише чат | `check_membership()` у `receive()` + обробники `member_removed()` / `group_deleted()` |
+| Права перевіряються лише в `connect()` | Виключений учасник далі читає й пише чат | `check_access()` у `receive()` + обробники `member_removed()` / `group_deleted()` |
+| `close()` до `accept()` у `connect()` | Браузер бачить лише `1006`, клієнт не відрізняє відмову від обриву мережі | `reject(code)`: `accept()`, потім `close(code=4001/4003/4004)` |
 | `group_send` прямо в сервісі, до коміту | Consumer закривається за станом, який ще може відкотитися | `transaction.on_commit(lambda: _notify_group_chat(...))` |
 | ORM прямо в `async def receive()` | `SynchronousOnlyOperation` | `@database_sync_to_async`, повертати `bool` / `list` |
 | `TestCase` для тестів з `on_commit()` | Подія не надсилається, тест хибно падає | `TransactionTestCase` |

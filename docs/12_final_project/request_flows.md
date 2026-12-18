@@ -94,12 +94,14 @@ sequenceDiagram
     C->>C: scope["user"] ← AuthMiddlewareStack (session cookie)
     C->>DB: перевірка group membership (database_sync_to_async)
     alt authenticated + member
-        C->>DB: SELECT останні 50 ChatMessage
-        C-->>B: history JSON
         C->>RL: group_add(room_group_name, channel_name)
         C-->>B: WebSocket accepted
-    else anonymous або не member
-        C-->>B: close(4003 або 4004)
+        C->>DB: SELECT останні 50 ChatMessage
+        C-->>B: history JSON
+    else anonymous / не member / групи немає
+        C-->>B: WebSocket accepted
+        C-->>B: close(4001 / 4003 / 4004)
+        Note over B: group_chat.js показує причину,<br>без перепідключення
     end
 ```
 

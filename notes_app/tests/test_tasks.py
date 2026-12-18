@@ -71,9 +71,14 @@ class SendReminderTaskTest(TestCase):
     def test_no_email_when_user_has_no_email(self):
         self.user.email = ''
         self.user.save()
-        self._reminder(offset_minutes=-5)
-        send_reminder_notifications()
+        r = self._reminder(offset_minutes=-5)
+        with self.assertLogs('notes_app.tasks', level='WARNING') as logs:
+            send_reminder_notifications()
         self.assertEqual(len(mail.outbox), 0)
+        # Позначено як оброблене (щоб Beat не брав його щохвилини), але не мовчки.
+        r.refresh_from_db()
+        self.assertTrue(r.is_sent)
+        self.assertIn('немає email', logs.output[0])
 
     @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
     def test_daily_repeat_creates_next_reminder(self):

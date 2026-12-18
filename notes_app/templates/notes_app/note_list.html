@@ -1,5 +1,5 @@
 {% extends 'layouts/dashboard.html' %}
-{% load static %}
+{% load static note_filters %}
 
 {% block topbar_title %}
   {% if active_notebook %}{{ active_notebook.title }}
@@ -38,19 +38,19 @@
   {% if active_notebook %}
   <span class="badge bg-primary">
     <i class="bi bi-collection me-1"></i>{{ active_notebook.title }}
-    <a href="{% url 'notes_app:note_list' %}" class="text-white ms-1">×</a>
+    <a href="{% url 'notes_app:note_list' %}{% filter_query notebook=None %}" class="text-white ms-1">×</a>
   </span>
   {% endif %}
   {% if active_tag %}
   <span class="badge" style="background-color: {{ active_tag.color }};">
     #{{ active_tag.name }}
-    <a href="{% url 'notes_app:note_list' %}" class="text-white ms-1">×</a>
+    <a href="{% url 'notes_app:note_list' %}{% filter_query tag=None %}" class="text-white ms-1">×</a>
   </span>
   {% endif %}
   {% if search %}
   <span class="badge bg-secondary">
     <i class="bi bi-search me-1"></i>"{{ search }}"
-    <a href="{% url 'notes_app:note_list' %}" class="text-white ms-1">×</a>
+    <a href="{% url 'notes_app:note_list' %}{% filter_query q=None %}" class="text-white ms-1">×</a>
   </span>
   {% endif %}
 </div>
@@ -88,7 +88,7 @@
         {% if note.tags.all %}
         <div class="d-flex flex-wrap gap-1 mb-1">
           {% for tag in note.tags.all %}
-          <a href="{% url 'notes_app:note_list' %}?tag={{ tag.pk }}"
+          <a href="{% url 'notes_app:note_list' %}{% filter_query tag=tag.pk %}"
              class="badge text-decoration-none"
              style="background-color: {{ tag.color }}; color: white;">#{{ tag.name }}</a>
           {% endfor %}
@@ -136,7 +136,7 @@
   </p>
   {# §1 Один .btn-primary як заклик до дії у пустому стані #}
   {% if search %}
-  <a href="{% url 'notes_app:note_list' %}" class="btn btn-outline-secondary btn-sm mt-2">
+  <a href="{% url 'notes_app:note_list' %}{% filter_query q=None %}" class="btn btn-outline-secondary btn-sm mt-2">
     <i class="bi bi-x me-1"></i>Очистити пошук
   </a>
   {% else %}

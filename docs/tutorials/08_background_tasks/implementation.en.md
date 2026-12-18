@@ -132,6 +132,12 @@ def send_reminder_notifications(batch_size=100):
         user = reminder.note.user
         # (a User can be created without an email by the default UserCreationForm)
         if not user.email:
+            # There is nowhere to send the email: the reminder stays is_sent=True,
+            # otherwise every Beat run would take it again. But not silently: log it.
+            logger.warning(
+                'Нагадування %s не надіслано: у користувача %s немає email',
+                reminder.pk, user.pk,
+            )
             continue
         try:
             send_mail(
@@ -211,7 +217,10 @@ So the task follows the **"claim, then act"** scheme:
 | Side effects after the commit | `send_mail()` outside `atomic()` | SMTP does not hold locks in the database |
 | Rolling back the mark | `except` → `update(is_sent=False)` + `logger.exception` | the email is not lost: the next run retries |
 | No "burst" after downtime | `while next_at <= now: next_at += delta` | the next repeat is always in the future |
+| A user without an email | `logger.warning(...)`, `is_sent` stays `True` | the reminder does not loop every minute, and the skip is visible in the worker log |
 | Result | `return sent` | the Celery log shows how many emails went out |
+
+**How retries really work.** `send_reminder_notifications` has no `autoretry_for` or `self.retry()`: the task does not fail on an SMTP error, it sets `is_sent=False` itself. The retry is the next Beat run (`CELERY_BEAT_SCHEDULE`, every 60 s), and there is no attempt limit: while SMTP is down, the reminder is tried every minute. `autoretry_for=(Exception,)`, `retry_backoff=True` and `max_retries=3` belong to another task, `send_email_message`.
 
 Step by step: two overlapping runs. For clarity `batch_size=2` (100 by default). At 10:00 three reminders are overdue: R11 (`none`, alice), R12 (`daily`, bob), R13 (`none`, carol).
 
@@ -544,6 +553,7 @@ In tests we use option 3: we call the function directly, without the Worker and 
 | `remind_at + delta` without a check | after downtime, a series of "past" reminders | `while next_at <= now: next_at += delta` |
 | `fail_silently=True` and `is_sent=True` whatever the result | the email is silently lost | `fail_silently=False`, in `except` set `is_sent=False` back and `logger.exception` |
 | `send_mail()` inside `transaction.atomic()` | locks are held while SMTP answers | side effects after the commit |
+| `if not user.email: continue` with no log | the reminder silently becomes "sent" | `logger.warning(...)` before `continue` |
 
 ### `ModuleNotFoundError: No module named 'celery'`
 

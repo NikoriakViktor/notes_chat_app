@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Interactive diagram"
+    [QuerySet → SQL: laziness, select_related, prefetch_related, N+1](../interactive/orm_queryset_flow.html){ target=_blank } (in Ukrainian)
+
 ## QuerySet — lazy by nature
 
 ```python

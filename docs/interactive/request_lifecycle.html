@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шлях HTTP-запиту: GET з фільтрами і POST з параметрами</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "django-request-lifecycle",
+ "title": "Шлях <b>HTTP-запиту</b>: GET з фільтрами і POST з параметрами",
+ "subtitle": "Рядок запиту і тіло POST: ASGI → middleware → URL → CSRF → view → валідація → selector / service → відповідь",
+ "board": {
+  "w": 1080,
+  "h": 1540
+ },
+ "scenes": [
+  {
+   "id": "get",
+   "label": "① GET ?q &amp; фільтри",
+   "color": "#1aa05a",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "login",
+    "gview",
+    "gvalid",
+    "selector",
+    "gdb",
+    "render",
+    "g200"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15",
+    "e16"
+   ]
+  },
+  {
+   "id": "post",
+   "label": "② POST → 302",
+   "color": "#2f6df0",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "login",
+    "pview",
+    "pform",
+    "pservice",
+    "p302"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e17",
+    "e20",
+    "e21",
+    "e22",
+    "e24"
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "③ POST невалідний",
+   "color": "#c98e1c",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "login",
+    "pview",
+    "pform",
+    "p302"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e17",
+    "e20",
+    "e23",
+    "e24"
+   ]
+  },
+  {
+   "id": "nocsrf",
+   "label": "④ без CSRF → 403",
+   "color": "#e0533d",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "c403"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+   ]
+  },
+  {
+   "id": "foreign",
+   "label": "⑤ чужий → 404",
+   "color": "#b83a7d",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "login",
+    "pview",
+    "p404"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e17",
+    "e18",
+    "e19"
+   ]
+  },
+  {
+   "id": "anon",
+   "label": "⑥ анонім → вхід",
+   "color": "#8a5cf0",
+   "seq": [
+    "browser",
+    "asgi",
+    "mw",
+    "urls",
+    "csrf",
+    "login",
+    "anon"
+   ],
+   "edges": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e8",
+    "e9"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 540,
+   "y": 60,
+   "w": 480,
+   "h": 96,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер demo_alice",
+   "sub": "<code>GET /notes/?q=selectors&amp;tag=1&amp;notebook=1</code><br><code>POST /todo/2/items/add/</code> · тіло форми",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Аліса надсилає два різні запити. <b>GET</b> несе параметри у <b>рядку запиту</b> після <code>?</code> — їх видно в адресі. <b>POST</b> несе дані у <b>тілі</b> запиту — адреса чиста, поля форми йдуть окремо разом із <code>csrfmiddlewaretoken</code>. Cookie <code>sessionid</code> браузер додає сам.",
+    "code": [
+     [
+      "GET /notes/?q=selectors&tag=1&notebook=1 HTTP/1.1"
+     ],
+     [
+      "Host: localhost:8001"
+     ],
+     [
+      "Cookie: csrftoken=…; sessionid=…"
+     ],
+     "",
+     [
+      "POST /todo/2/items/add/ HTTP/1.1"
+     ],
+     [
+      "Host: localhost:8001"
+     ],
+     [
+      "Content-Type: application/x-www-form-urlencoded"
+     ],
+     [
+      "Cookie: csrftoken=…; sessionid=…"
+     ],
+     "",
+     [
+      "csrfmiddlewaretoken=…&text=Купити+лампочки&due_date=2026-12-20"
+     ]
+    ],
+    "note": "Інтерфейс сам будує цю адресу: фільтри <b>комбінуються</b>. Посилання на записник і тег (бокове меню, теги на картках) додають свій параметр до вже активних — тег <code>{% filter_query %}</code>; форма пошуку (<code>name=\"q\"</code>) несе активні <code>tag</code>/<code>notebook</code> прихованими полями. id <code>1</code>, <code>2</code> — з бази, щойно заповненої <code>seed_demo_data</code>.",
+    "src": "templates/layouts/dashboard.html · notes_app/templatetags/note_filters.py · notes_app/templates/notes_app/todo_detail.html"
+   }
+  },
+  {
+   "id": "asgi",
+   "x": 540,
+   "y": 190,
+   "w": 460,
+   "h": 72,
+   "cat": "mw",
+   "ic": "🔀",
+   "title": "asgi.py · ProtocolTypeRouter",
+   "sub": "<code>\"http\"</code> → Django · <code>\"websocket\"</code> → Channels",
+   "d": {
+    "tag": "Точка входу ASGI",
+    "lead": "Uvicorn передає зʼєднання обʼєкту <code>application</code>. <b>ProtocolTypeRouter</b> дивиться на тип: обидва наші запити — HTTP, тож ідуть у Django.",
+    "code": [
+     [
+      "django_asgi_app = ",
+      [
+       "f",
+       "get_asgi_application"
+      ],
+      "()"
+     ],
+     [
+      "…"
+     ],
+     [
+      "application = ",
+      [
+       "f",
+       "ProtocolTypeRouter"
+      ],
+      "({"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"http\""
+      ],
+      ": ",
+      [
+       "f",
+       "ASGIStaticFilesHandler"
+      ],
+      "(django_asgi_app),"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"websocket\""
+      ],
+      ": ",
+      [
+       "f",
+       "AllowedHostsOriginValidator"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "AuthMiddlewareStack"
+      ],
+      "("
+     ],
+     [
+      "            ",
+      [
+       "f",
+       "URLRouter"
+      ],
+      "(websocket_urlpatterns)"
+     ],
+     [
+      "        )"
+     ],
+     [
+      "    ),"
+     ],
+     [
+      "})"
+     ]
+    ],
+    "note": "<code>get_asgi_application()</code> викликається <b>до</b> імпорту <code>notes_project.routing</code>, інакше — <code>AppRegistryNotReady</code>. <code>ASGIStaticFilesHandler</code> віддає <code>/static/</code> лише для розробки.",
+    "src": "notes_project/asgi.py · application"
+   }
+  },
+  {
+   "id": "mw",
+   "x": 540,
+   "y": 300,
+   "w": 520,
+   "h": 76,
+   "cat": "mw",
+   "ic": "🛡️",
+   "title": "MIDDLEWARE (шлях униз)",
+   "sub": "Security · Session · Common · Csrf · Auth · Messages · XFrame",
+   "d": {
+    "tag": "Middleware",
+    "lead": "Запит проходить middleware <b>згори вниз</b>. <code>SessionMiddleware</code> готує сесію з cookie, <code>AuthenticationMiddleware</code> додає <code>request.user</code> — <b>лінивий</b>: SQL до сесії й користувача піде лише тоді, коли хтось їх прочитає.",
+    "code": [
+     [
+      "MIDDLEWARE = ["
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.security.SecurityMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"debug_toolbar.middleware.DebugToolbarMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.sessions.middleware.SessionMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.common.CommonMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.csrf.CsrfViewMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.auth.middleware.AuthenticationMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.contrib.messages.middleware.MessageMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "\"django.middleware.clickjacking.XFrameOptionsMiddleware\""
+      ],
+      ","
+     ],
+     [
+      "]"
+     ],
+     "",
+     [
+      [
+       "k",
+       "if"
+      ],
+      " DEBUG:"
+     ],
+     [
+      "    MIDDLEWARE.",
+      [
+       "f",
+       "insert"
+      ],
+      "("
+     ],
+     [
+      "        0, ",
+      [
+       "s",
+       "\"notes_project.middleware.DebugExceptionMiddleware\""
+      ],
+      ")"
+     ]
+    ],
+    "note": "<code>CsrfViewMiddleware</code> перевіряє токен не тут, а пізніше — у <code>process_view</code>, коли вже відомо, яка view відповідатиме (наступні два вузли).",
+    "src": "notes_project/settings.py · MIDDLEWARE"
+   }
+  },
+  {
+   "id": "urls",
+   "x": 540,
+   "y": 415,
+   "w": 480,
+   "h": 84,
+   "cat": "url",
+   "ic": "🧭",
+   "title": "ROOT_URLCONF → notes_app/urls.py",
+   "sub": "<code>notes/</code> → note_list<br><code>todo/&lt;int:list_pk&gt;/items/add/</code> → todo_item_add",
+   "d": {
+    "tag": "Маршрутизація",
+    "lead": "Django звіряє <b>лише шлях</b> — без рядка запиту. <code>/notes/?q=…</code> і <code>/notes/</code> ведуть в одну view. Для POST конвертер <code>&lt;int:list_pk&gt;</code> перетворює <code>\"2\"</code> на <code>list_pk=2</code>.",
+    "code": [
+     [
+      [
+       "c",
+       "# notes_project/urls.py"
+      ]
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "\"\""
+      ],
+      ", ",
+      [
+       "f",
+       "include"
+      ],
+      "(",
+      [
+       "s",
+       "\"notes_app.urls\""
+      ],
+      ", namespace=",
+      [
+       "s",
+       "\"notes_app\""
+      ],
+      ")),"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# notes_app/urls.py"
+      ]
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'notes/'"
+      ],
+      ", views.note_list, name=",
+      [
+       "s",
+       "'note_list'"
+      ],
+      "),"
+     ],
+     [
+      "…"
+     ],
+     [
+      [
+       "f",
+       "path"
+      ],
+      "(",
+      [
+       "s",
+       "'todo/<int:list_pk>/items/add/'"
+      ],
+      ", views.todo_item_add,"
+     ],
+     [
+      "     name=",
+      [
+       "s",
+       "'todo_item_add'"
+      ],
+      "),"
+     ]
+    ],
+    "note": "Шлях без збігу (наприклад <code>/nope/</code>) дає <b>404</b> ще до view — виміряно. Власного <code>404.html</code> у проєкті немає, тож показується стандартна сторінка Django.",
+    "src": "notes_project/urls.py · notes_app/urls.py"
+   }
+  },
+  {
+   "id": "csrf",
+   "x": 540,
+   "y": 550,
+   "w": 270,
+   "h": 116,
+   "cat": "decision",
+   "ic": "🔑",
+   "title": "CsrfViewMiddleware",
+   "sub": "process_view",
+   "shape": "diamond",
+   "d": {
+    "tag": "CSRF-перевірка",
+    "lead": "GET — «безпечний» метод, його пропускають <b>без перевірки</b>. Для POST middleware бере <code>csrfmiddlewaretoken</code> з тіла і звіряє з cookie <code>csrftoken</code>.",
+    "code": [
+     [
+      [
+       "c",
+       "# django/middleware/csrf.py · process_view"
+      ]
+     ],
+     [
+      [
+       "k",
+       "if"
+      ],
+      " ",
+      [
+       "f",
+       "getattr"
+      ],
+      "(callback, ",
+      [
+       "s",
+       "\"csrf_exempt\""
+      ],
+      ", ",
+      [
+       "k",
+       "False"
+      ],
+      "):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ]
+     ],
+     "",
+     [
+      [
+       "k",
+       "if"
+      ],
+      " request.method ",
+      [
+       "k",
+       "in"
+      ],
+      " (",
+      [
+       "s",
+       "\"GET\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"HEAD\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"OPTIONS\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"TRACE\""
+      ],
+      "):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " self.",
+      [
+       "f",
+       "_accept"
+      ],
+      "(request)"
+     ],
+     [
+      "…"
+     ],
+     [
+      [
+       "k",
+       "try"
+      ],
+      ":"
+     ],
+     [
+      "    self.",
+      [
+       "f",
+       "_check_token"
+      ],
+      "(request)"
+     ],
+     [
+      [
+       "k",
+       "except"
+      ],
+      " RejectRequest ",
+      [
+       "k",
+       "as"
+      ],
+      " exc:"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " self.",
+      [
+       "f",
+       "_reject"
+      ],
+      "(request, exc.reason)"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# _check_token"
+      ]
+     ],
+     [
+      "request_csrf_token = request.POST.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "\"csrfmiddlewaretoken\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"\""
+      ],
+      ")"
+     ]
+    ],
+    "note": "Токен у форму додає <code>{% csrf_token %}</code> у <code>todo_detail.html</code>. Для <code>fetch</code> — заголовок <code>X-CSRFToken</code>.",
+    "src": "Django 5.2 · django/middleware/csrf.py"
+   }
+  },
+  {
+   "id": "c403",
+   "x": 925,
+   "y": 550,
+   "w": 200,
+   "h": 80,
+   "cat": "err",
+   "ic": "⛔",
+   "title": "403",
+   "sub": "CSRF verification failed",
+   "d": {
+    "tag": "Без токена",
+    "lead": "POST без токена зупиняється <b>до view</b>. Виміряно: <b>0 SQL-запитів</b> — ні сесію, ні користувача навіть не читали, нічого не збережено.",
+    "code": [
+     [
+      "<h1>Forbidden <span>(403)</span></h1>"
+     ],
+     [
+      "<p>CSRF verification failed. Request aborted.</p>"
+     ],
+     "",
+     [
+      [
+       "c",
+       "# причина, напр."
+      ]
+     ],
+     [
+      "REASON_NO_CSRF_COOKIE = ",
+      [
+       "s",
+       "\"CSRF cookie not set.\""
+      ]
+     ],
+     [
+      "REASON_CSRF_TOKEN_MISSING = ",
+      [
+       "s",
+       "\"CSRF token missing.\""
+      ]
+     ]
+    ],
+    "note": "<code>CSRF_FAILURE_VIEW</code> не змінено — це стандартна <code>django.views.csrf.csrf_failure</code>.",
+    "danger": true,
+    "src": "Django 5.2 · django/views/csrf.py · csrf_failure"
+   }
+  },
+  {
+   "id": "login",
+   "x": 540,
+   "y": 700,
+   "w": 250,
+   "h": 110,
+   "cat": "decision",
+   "ic": "🔐",
+   "title": "@login_required",
+   "shape": "diamond",
+   "d": {
+    "tag": "Перевірка входу",
+    "lead": "Декоратор над кожною з view питає <code>request.user.is_authenticated</code>. Саме тут уперше читається сесія: <b>2 SQL</b> — <code>django_session</code> і <code>auth_user</code>.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_list"
+      ],
+      "(request):"
+     ],
+     [
+      "    …"
+     ],
+     "",
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "todo_item_add"
+      ],
+      "(request, list_pk):"
+     ],
+     [
+      "    …"
+     ]
+    ],
+    "note": "На схемі один ромб для двох view — у коді декоратор стоїть над кожною функцією окремо.",
+    "src": "notes_app/views.py · note_list, todo_item_add"
+   }
+  },
+  {
+   "id": "anon",
+   "x": 180,
+   "y": 700,
+   "w": 250,
+   "h": 84,
+   "cat": "resp",
+   "ic": "↩️",
+   "title": "302 → login",
+   "sub": "<code>?next=/notes/%3Fq%3Dselectors</code>",
+   "d": {
+    "tag": "Анонім",
+    "lead": "Без сесії <code>request.user</code> — <code>AnonymousUser</code>. Декоратор повертає <b>302</b> на <code>LOGIN_URL</code> і кладе в <code>next</code> <b>повний шлях разом із рядком запиту</b> — після входу фільтр не загубиться.",
+    "code": [
+     [
+      [
+       "c",
+       "# notes_project/settings.py"
+      ]
+     ],
+     [
+      "LOGIN_URL = ",
+      [
+       "s",
+       "\"/accounts/login/\""
+      ]
+     ],
+     "",
+     [
+      [
+       "c",
+       "# виміряно"
+      ]
+     ],
+     [
+      "GET /notes/?q=selectors"
+     ],
+     [
+      "→ 302 Location: /accounts/login/?next=/notes/%3Fq%3Dselectors"
+     ]
+    ],
+    "note": "POST анонімa (з валідним токеном) теж отримує 302 на вхід: <code>?next=/todo/2/items/add/</code>. Дані форми при цьому губляться.",
+    "src": "Django 5.2 · login_required → redirect_to_login"
+   }
+  },
+  {
+   "id": "gview",
+   "x": 270,
+   "y": 850,
+   "w": 340,
+   "h": 84,
+   "cat": "view",
+   "ic": "🔗",
+   "title": "request.GET · рядок запиту",
+   "sub": "<code>q=\"selectors\"</code> · <code>tag=\"1\"</code> · <code>notebook=\"1\"</code>",
+   "d": {
+    "tag": "View · note_list",
+    "lead": "Django розбирає все після <code>?</code> у <code>request.GET</code> — словник <b>рядків</b>. View читає три ключі через <code>.get()</code>: відсутній ключ дає <code>None</code> (або <code>''</code> для <code>q</code>), а не помилку.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "note_list"
+      ],
+      "(request):"
+     ],
+     [
+      "    search = request.GET.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'q'"
+      ],
+      ", ",
+      [
+       "s",
+       "''"
+      ],
+      ").",
+      [
+       "f",
+       "strip"
+      ],
+      "()"
+     ],
+     [
+      "    tag_id = request.GET.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'tag'"
+      ],
+      ")"
+     ],
+     [
+      "    notebook_id = request.GET.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ")"
+     ]
+    ],
+    "note": "Інші ключі view не читає: <code>?archived=1</code> нічого не змінює — виміряно, ті самі 16 нотаток.",
+    "src": "notes_app/views.py · note_list"
+   }
+  },
+  {
+   "id": "gvalid",
+   "x": 270,
+   "y": 975,
+   "w": 340,
+   "h": 84,
+   "cat": "safe",
+   "ic": "🧪",
+   "title": "валідація вхідних даних",
+   "sub": "<code>int()</code> + пошук серед <b>своїх</b> Tag / Notebook",
+   "d": {
+    "tag": "Валідація query string",
+    "lead": "Форми тут немає — перевірка ручна. Рядок стає числом через <code>int()</code>, а обʼєкт шукається <b>з <code>user=request.user</code></b>. Якщо щось не так — фільтр <b>мовчки</b> скидається в <code>None</code>.",
+    "code": [
+     [
+      "tag = ",
+      [
+       "k",
+       "None"
+      ]
+     ],
+     [
+      [
+       "k",
+       "if"
+      ],
+      " tag_id:"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "try"
+      ],
+      ":"
+     ],
+     [
+      "        tag = Tag.objects.",
+      [
+       "f",
+       "get"
+      ],
+      "(id=",
+      [
+       "f",
+       "int"
+      ],
+      "(tag_id), user=request.user)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "except"
+      ],
+      " (Tag.DoesNotExist, ValueError):"
+     ],
+     [
+      "        pass"
+     ],
+     "",
+     [
+      "notebook = ",
+      [
+       "k",
+       "None"
+      ]
+     ],
+     [
+      [
+       "k",
+       "if"
+      ],
+      " notebook_id:"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "try"
+      ],
+      ":"
+     ],
+     [
+      "        notebook = Notebook.objects.",
+      [
+       "f",
+       "get"
+      ],
+      "(id=",
+      [
+       "f",
+       "int"
+      ],
+      "(notebook_id), user=request.user)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "except"
+      ],
+      " (Notebook.DoesNotExist, ValueError):"
+     ],
+     [
+      "        pass"
+     ]
+    ],
+    "note": "Виміряно: <code>?tag=abc</code> і <code>?tag=1.5</code> → <code>ValueError</code>, без SQL; <code>?tag=7</code> (тег Боба) і <code>?notebook=999999</code> → <code>DoesNotExist</code>, +1 SQL. В усіх випадках <b>200</b> і <b>всі 16 нотаток</b> без жодного повідомлення. <code>?q=%20%20</code> після <code>.strip()</code> — порожній пошук.",
+    "src": "notes_app/views.py · note_list"
+   }
+  },
+  {
+   "id": "selector",
+   "x": 270,
+   "y": 1100,
+   "w": 340,
+   "h": 80,
+   "cat": "get",
+   "ic": "🔎",
+   "title": "selectors.get_user_notes()",
+   "sub": "фільтри додаються лише якщо не <code>None</code>",
+   "d": {
+    "tag": "Selector (читання)",
+    "lead": "View передає вже перевірені значення. Селектор починає з правила доступу (свої + нотатки груп) і <b>дописує</b> <code>.filter()</code> для кожного фільтра. Запит ще не виконано — QuerySet лінивий.",
+    "code": [
+     [
+      "notes = selectors.",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "("
+     ],
+     [
+      "    request.user, search=search ",
+      [
+       "k",
+       "or"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ", tag=tag, notebook=notebook,"
+     ],
+     [
+      ")"
+     ],
+     "",
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "get_user_notes"
+      ],
+      "(user, *, archived=",
+      [
+       "k",
+       "False"
+      ],
+      ", notebook=",
+      [
+       "k",
+       "None"
+      ],
+      ", tag=",
+      [
+       "k",
+       "None"
+      ],
+      ", search=",
+      [
+       "k",
+       "None"
+      ],
+      "):"
+     ],
+     [
+      "    user_groups = user.groups.",
+      [
+       "f",
+       "all"
+      ],
+      "()"
+     ],
+     [
+      "    qs = Note.objects.",
+      [
+       "f",
+       "filter"
+      ],
+      "("
+     ],
+     [
+      "        ",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(group__in=user_groups), is_archived=archived"
+     ],
+     [
+      "    ).",
+      [
+       "f",
+       "select_related"
+      ],
+      "(",
+      [
+       "s",
+       "'notebook'"
+      ],
+      ", ",
+      [
+       "s",
+       "'group'"
+      ],
+      ").",
+      [
+       "f",
+       "prefetch_related"
+      ],
+      "(",
+      [
+       "s",
+       "'tags'"
+      ],
+      ")"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " notebook ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "        qs = qs.",
+      [
+       "f",
+       "filter"
+      ],
+      "(notebook=notebook)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " tag ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "not"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "        qs = qs.",
+      [
+       "f",
+       "filter"
+      ],
+      "(tags=tag)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " search:"
+     ],
+     [
+      "        qs = qs.",
+      [
+       "f",
+       "filter"
+      ],
+      "(",
+      [
+       "f",
+       "Q"
+      ],
+      "(title__icontains=search) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(content__icontains=search))"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " qs.",
+      [
+       "f",
+       "order_by"
+      ],
+      "(",
+      [
+       "s",
+       "'-is_pinned'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-priority'"
+      ],
+      ", ",
+      [
+       "s",
+       "'-updated_at'"
+      ],
+      ")"
+     ]
+    ],
+    "note": "Фільтр <code>tags=tag</code> — це тег <b>Аліси</b>. Нотатки Боба й Кароль із групи мають власні теги «робота», тож під <code>?tag=1</code> вони не потрапляють: 5 нотаток, усі Алісині.",
+    "src": "notes_app/views.py · note_list → notes_app/selectors.py · get_user_notes"
+   }
+  },
+  {
+   "id": "gdb",
+   "x": 270,
+   "y": 1225,
+   "w": 340,
+   "h": 80,
+   "cat": "db",
+   "ic": "💾",
+   "title": "PostgreSQL · WHERE",
+   "sub": "11 запитів · знайдено 2 нотатки",
+   "d": {
+    "tag": "SQL",
+    "lead": "Кожен фільтр став умовою в <code>WHERE</code>: <code>notebook_id</code>, <code>tag_id</code> через JOIN, і <code>icontains</code> як <code>UPPER(…) LIKE UPPER('%selectors%')</code>. Знайдено <b>2</b> нотатки: «Рефакторинг selectors.py» (у назві) та «Ідея: фільтрація нотаток за датою» (у тексті «Selectors:»).",
+    "code": [
+     [
+      [
+       "k",
+       "SELECT"
+      ],
+      " … ",
+      [
+       "k",
+       "FROM"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "LEFT"
+      ],
+      " ",
+      [
+       "k",
+       "OUTER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"auth_group\""
+      ],
+      " …"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_notebook\""
+      ],
+      " …"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "INNER"
+      ],
+      " ",
+      [
+       "k",
+       "JOIN"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      " …"
+     ],
+     [
+      [
+       "k",
+       "WHERE"
+      ],
+      " ((",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"user_id\""
+      ],
+      " = 1"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "OR"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"group_id\""
+      ],
+      " ",
+      [
+       "k",
+       "IN"
+      ],
+      " (",
+      [
+       "k",
+       "SELECT"
+      ],
+      " U0.",
+      [
+       "s",
+       "\"id\""
+      ],
+      " …))"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "k",
+       "NOT"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"is_archived\""
+      ]
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"notebook_id\""
+      ],
+      " = 1"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note_tags\""
+      ],
+      ".",
+      [
+       "s",
+       "\"tag_id\""
+      ],
+      " = 1"
+     ],
+     [
+      "  ",
+      [
+       "k",
+       "AND"
+      ],
+      " (",
+      [
+       "f",
+       "UPPER"
+      ],
+      "(",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"title\""
+      ],
+      "::text) LIKE ",
+      [
+       "f",
+       "UPPER"
+      ],
+      "(",
+      [
+       "s",
+       "'%selectors%'"
+      ],
+      ")"
+     ],
+     [
+      "       ",
+      [
+       "k",
+       "OR"
+      ],
+      " ",
+      [
+       "f",
+       "UPPER"
+      ],
+      "(",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"content\""
+      ],
+      "::text) LIKE ",
+      [
+       "f",
+       "UPPER"
+      ],
+      "(",
+      [
+       "s",
+       "'%selectors%'"
+      ],
+      ")))"
+     ],
+     [
+      [
+       "k",
+       "ORDER"
+      ],
+      " ",
+      [
+       "k",
+       "BY"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"is_pinned\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ],
+      ","
+     ],
+     [
+      "         ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"priority\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ],
+      ","
+     ],
+     [
+      "         ",
+      [
+       "s",
+       "\"notes_app_note\""
+      ],
+      ".",
+      [
+       "s",
+       "\"updated_at\""
+      ],
+      " ",
+      [
+       "k",
+       "DESC"
+      ]
+     ]
+    ],
+    "note": "Виміряно: <code>/notes/</code> без параметрів — <b>9</b> запитів; з трьома фільтрами — <b>11</b> (+1 <code>Tag</code>, +1 <code>Notebook</code> з валідації). Решта — сесія, користувач, лічильники й групи, записники й теги для бокового меню, теги нотаток (prefetch).",
+    "src": "виміряно CaptureQueriesContext на тестовій БД з seed_demo_data"
+   }
+  },
+  {
+   "id": "render",
+   "x": 270,
+   "y": 1350,
+   "w": 340,
+   "h": 84,
+   "cat": "resp",
+   "ic": "🖼️",
+   "title": "відповідь: render()",
+   "sub": "контекст: нотатки + самі фільтри",
+   "d": {
+    "tag": "Формування відповіді",
+    "lead": "View кладе в контекст не лише нотатки, а й <b>самі фільтри</b>: <code>search</code>, <code>active_tag</code>, <code>active_notebook</code>. Шаблон показує їх як бейджі «Фільтри:», а поле пошуку знову містить <code>selectors</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "render"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'notes_app/note_list.html'"
+      ],
+      ", {"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'notes'"
+      ],
+      ": notes,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'notebooks'"
+      ],
+      ": notebooks,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'tags'"
+      ],
+      ": tags,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'search'"
+      ],
+      ": search,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'active_tag'"
+      ],
+      ": tag,"
+     ],
+     [
+      "    ",
+      [
+       "s",
+       "'active_notebook'"
+      ],
+      ": notebook,"
+     ],
+     [
+      "})"
+     ],
+     "",
+     [
+      "{",
+      [
+       "c",
+       "# templates/layouts/dashboard.html #}"
+      ]
+     ],
+     [
+      "<input type=",
+      [
+       "s",
+       "\"search\""
+      ],
+      " name=",
+      [
+       "s",
+       "\"q\""
+      ],
+      " value=",
+      [
+       "s",
+       "\"{{ request.GET.q|default:'' }}\""
+      ],
+      " …>"
+     ],
+     [
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "if"
+      ],
+      " active_tag ",
+      [
+       "k",
+       "%}"
+      ],
+      "<input type=",
+      [
+       "s",
+       "\"hidden\""
+      ],
+      " name=",
+      [
+       "s",
+       "\"tag\""
+      ],
+      " value=",
+      [
+       "s",
+       "\"{{ active_tag.pk }}\""
+      ],
+      ">",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "endif"
+      ],
+      " ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "if"
+      ],
+      " active_notebook ",
+      [
+       "k",
+       "%}"
+      ],
+      "<input type=",
+      [
+       "s",
+       "\"hidden\""
+      ],
+      " name=",
+      [
+       "s",
+       "\"notebook\""
+      ],
+      " value=",
+      [
+       "s",
+       "\"{{ active_notebook.pk }}\""
+      ],
+      ">",
+      [
+       "k",
+       "{%"
+      ],
+      " ",
+      [
+       "k",
+       "endif"
+      ],
+      " ",
+      [
+       "k",
+       "%}"
+      ]
+     ],
+     [
+      "{",
+      [
+       "c",
+       "# note_list.html #}"
+      ]
+     ],
+     [
+      "<a href=",
+      [
+       "s",
+       "\"{% url 'notes_app:note_list' %}{% filter_query tag=tag.pk %}\""
+      ],
+      " …>"
+     ],
+     [
+      "<a href=",
+      [
+       "s",
+       "\"{% url 'notes_app:note_list' %}{% filter_query tag=None %}\""
+      ],
+      " …>×</a>"
+     ]
+    ],
+    "note": "<code>filter_query</code> бере активні фільтри з контексту (<code>search</code>, <code>active_tag</code>, <code>active_notebook</code>) і змінює лише один параметр. «×» на бейджі тегу дає <code>/notes/?q=selectors&amp;notebook=1</code> — решта фільтрів лишається. Неіснуючий <code>?tag=999</code> у посилання не потрапить: його вже відкинула валідація.",
+    "src": "notes_app/views.py · note_list; notes_app/templatetags/note_filters.py · filter_query; notes_app/templates/notes_app/note_list.html"
+   }
+  },
+  {
+   "id": "g200",
+   "x": 270,
+   "y": 1475,
+   "w": 340,
+   "h": 80,
+   "cat": "resp",
+   "ic": "📦",
+   "title": "HttpResponse 200",
+   "sub": "назад крізь middleware — знизу вгору",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "HTML іде middleware у <b>зворотному</b> порядку, вони додають заголовки безпеки. Браузер показує 2 нотатки й бейджі трьох фільтрів.",
+    "code": [
+     [
+      "X_FRAME_OPTIONS = ",
+      [
+       "s",
+       "\"DENY\""
+      ]
+     ],
+     [
+      "SECURE_CONTENT_TYPE_NOSNIFF = ",
+      [
+       "k",
+       "True"
+      ]
+     ],
+     [
+      "SESSION_COOKIE_HTTPONLY = ",
+      [
+       "k",
+       "True"
+      ]
+     ]
+    ],
+    "src": "notes_project/settings.py · Web Security"
+   }
+  },
+  {
+   "id": "pview",
+   "x": 700,
+   "y": 850,
+   "w": 280,
+   "h": 84,
+   "cat": "view",
+   "ic": "📨",
+   "title": "request.POST · тіло",
+   "sub": "<code>text</code> · <code>due_date</code> · <code>list_pk=2</code> з URL",
+   "d": {
+    "tag": "View · todo_item_add",
+    "lead": "<code>list_pk</code> прийшов із <b>шляху</b>, а <code>text</code> і <code>due_date</code> — з <b>тіла</b> у <code>request.POST</code>. Спершу view шукає список <b>серед доступних Алісі</b>: власні або ті, що їй розшарили.",
+    "code": [
+     [
+      "@login_required"
+     ],
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "todo_item_add"
+      ],
+      "(request, list_pk):"
+     ],
+     [
+      "    todo = selectors.",
+      [
+       "f",
+       "get_todo_list_detail"
+      ],
+      "(request.user, list_pk)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " todo ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "raise"
+      ],
+      " Http404"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "if"
+      ],
+      " request.method == ",
+      [
+       "s",
+       "'POST'"
+      ],
+      ":"
+     ],
+     [
+      "        form = ",
+      [
+       "f",
+       "TodoItemForm"
+      ],
+      "(request.POST)"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "if"
+      ],
+      " form.",
+      [
+       "f",
+       "is_valid"
+      ],
+      "():"
+     ],
+     [
+      "            services.",
+      [
+       "f",
+       "add_todo_item"
+      ],
+      "(…)"
+     ],
+     [
+      "            messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'✅ Завдання додано.'"
+      ],
+      ")"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "else"
+      ],
+      ":"
+     ],
+     [
+      "            messages.",
+      [
+       "f",
+       "error"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'Завдання не додано. {_form_errors_text(form)}'"
+      ],
+      ")"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:todo_detail'"
+      ],
+      ", pk=list_pk)"
+     ],
+     "",
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "get_todo_list_detail"
+      ],
+      "(user, pk):"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "try"
+      ],
+      ":"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "return"
+      ],
+      " TodoList.objects.",
+      [
+       "f",
+       "prefetch_related"
+      ],
+      "("
+     ],
+     [
+      "            ",
+      [
+       "s",
+       "'items'"
+      ],
+      ", ",
+      [
+       "s",
+       "'shared_with'"
+      ]
+     ],
+     [
+      "        ).",
+      [
+       "f",
+       "filter"
+      ],
+      "(",
+      [
+       "f",
+       "Q"
+      ],
+      "(user=user) | ",
+      [
+       "f",
+       "Q"
+      ],
+      "(shared_with=user), pk=pk).",
+      [
+       "f",
+       "distinct"
+      ],
+      "().",
+      [
+       "f",
+       "get"
+      ],
+      "()"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "except"
+      ],
+      " TodoList.DoesNotExist:"
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ]
+     ]
+    ],
+    "note": "GET на цю адресу нічого не робить і теж дає 302 на список — виміряно. Велику форму нотатки з повним циклом валідації показує окрема схема: <a href=\"django_form_data_flow.html\" target=\"_blank\">Як працюють Forms і Views</a>.",
+    "src": "notes_app/views.py · todo_item_add; notes_app/selectors.py · get_todo_list_detail"
+   }
+  },
+  {
+   "id": "p404",
+   "x": 950,
+   "y": 850,
+   "w": 160,
+   "h": 80,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "404",
+   "sub": "чужий список",
+   "d": {
+    "tag": "Немає доступу",
+    "lead": "Боб (<code>demo_bob</code>) шле POST на «Домашні справи» Аліси. Список йому не розшарено — селектор повертає <code>None</code>, view кидає <b>Http404</b>. Виміряно: 3 SQL, нічого не збережено.",
+    "code": [
+     [
+      "todo = selectors.",
+      [
+       "f",
+       "get_todo_list_detail"
+      ],
+      "(request.user, list_pk)"
+     ],
+     [
+      [
+       "k",
+       "if"
+      ],
+      " todo ",
+      [
+       "k",
+       "is"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ],
+      ":"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "raise"
+      ],
+      " Http404"
+     ]
+    ],
+    "note": "На «Задачі спринту» Аліси (там <code>shared_with</code> містить <code>demo_bob</code>) той самий POST Боба проходить: 302.",
+    "src": "notes_app/views.py · todo_item_add"
+   }
+  },
+  {
+   "id": "pform",
+   "x": 700,
+   "y": 985,
+   "w": 340,
+   "h": 84,
+   "cat": "decision",
+   "ic": "🧪",
+   "title": "валідація вхідних даних",
+   "sub": "<code>TodoItemForm(request.POST).is_valid()</code>",
+   "d": {
+    "tag": "Валідація request.POST",
+    "lead": "Сирі рядки з тіла перевіряє <b>форма</b>. <code>text</code> обовʼязковий, до 500 символів; <code>due_date</code> необовʼязкова, але має бути датою. Після <code>is_valid()</code> у <code>cleaned_data</code> лежать уже Python-типи: <code>str</code> і <code>datetime.date(2026, 12, 20)</code>.",
+    "code": [
+     [
+      [
+       "k",
+       "class"
+      ],
+      " ",
+      [
+       "f",
+       "TodoItemForm"
+      ],
+      "(forms.Form):"
+     ],
+     [
+      "    text = forms.",
+      [
+       "f",
+       "CharField"
+      ],
+      "("
+     ],
+     [
+      "        max_length=500,"
+     ],
+     [
+      "        label=",
+      [
+       "s",
+       "'Завдання'"
+      ],
+      ","
+     ],
+     [
+      "        …"
+     ],
+     [
+      "    )"
+     ],
+     [
+      "    due_date = forms.",
+      [
+       "f",
+       "DateField"
+      ],
+      "("
+     ],
+     [
+      "        required=",
+      [
+       "k",
+       "False"
+      ],
+      ","
+     ],
+     [
+      "        label=",
+      [
+       "s",
+       "'Термін'"
+      ],
+      ","
+     ],
+     [
+      "        …"
+     ],
+     [
+      "    )"
+     ],
+     "",
+     [
+      "form = ",
+      [
+       "f",
+       "TodoItemForm"
+      ],
+      "(request.POST)"
+     ],
+     [
+      [
+       "k",
+       "if"
+      ],
+      " form.",
+      [
+       "f",
+       "is_valid"
+      ],
+      "():"
+     ],
+     [
+      "    …"
+     ]
+    ],
+    "note": "Виміряно для <code>text=\"\"</code> і <code>due_date=\"завтра\"</code>: <code>{'text': [\"Це поле обов'язкове.\"], 'due_date': ['Введіть коректну дату.']}</code>.",
+    "src": "notes_app/forms.py · TodoItemForm"
+   }
+  },
+  {
+   "id": "pservice",
+   "x": 700,
+   "y": 1120,
+   "w": 280,
+   "h": 80,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "services.add_todo_item()",
+   "sub": "MAX(order_position) → INSERT",
+   "d": {
+    "tag": "Service (запис)",
+    "lead": "Сервіс отримує лише <b>очищені</b> дані з <code>cleaned_data</code>. Він рахує наступну позицію і створює рядок. Виміряно: <b>7 SQL</b> на весь запит, нове завдання має <code>order_position=4</code>.",
+    "code": [
+     [
+      "services.",
+      [
+       "f",
+       "add_todo_item"
+      ],
+      "("
+     ],
+     [
+      "    todo,"
+     ],
+     [
+      "    text=form.cleaned_data[",
+      [
+       "s",
+       "'text'"
+      ],
+      "],"
+     ],
+     [
+      "    due_date=form.cleaned_data.",
+      [
+       "f",
+       "get"
+      ],
+      "(",
+      [
+       "s",
+       "'due_date'"
+      ],
+      "),"
+     ],
+     [
+      ")"
+     ],
+     "",
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "add_todo_item"
+      ],
+      "(todo_list, *, text, due_date=",
+      [
+       "k",
+       "None"
+      ],
+      "):"
+     ],
+     [
+      "    max_pos = todo_list.items.",
+      [
+       "f",
+       "aggregate"
+      ],
+      "(m=",
+      [
+       "f",
+       "Max"
+      ],
+      "(",
+      [
+       "s",
+       "'order_position'"
+      ],
+      "))[",
+      [
+       "s",
+       "'m'"
+      ],
+      "] ",
+      [
+       "k",
+       "or"
+      ],
+      " 0"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " TodoItem.objects.",
+      [
+       "f",
+       "create"
+      ],
+      "("
+     ],
+     [
+      "        todo_list=todo_list, text=text, due_date=due_date,"
+     ],
+     [
+      "        order_position=max_pos + 1,"
+     ],
+     [
+      "    )"
+     ],
+     "",
+     [
+      [
+       "k",
+       "INSERT"
+      ],
+      " ",
+      [
+       "k",
+       "INTO"
+      ],
+      " ",
+      [
+       "s",
+       "\"notes_app_todoitem\""
+      ],
+      " (",
+      [
+       "s",
+       "\"todo_list_id\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"text\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"is_done\""
+      ],
+      ","
+     ],
+     [
+      "  ",
+      [
+       "s",
+       "\"order_position\""
+      ],
+      ", ",
+      [
+       "s",
+       "\"due_date\""
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "VALUES"
+      ],
+      " (2, ",
+      [
+       "s",
+       "'Купити лампочки'"
+      ],
+      ", false, 4, ",
+      [
+       "s",
+       "'2026-12-20'"
+      ],
+      "::date)"
+     ]
+    ],
+    "src": "notes_app/views.py · todo_item_add → notes_app/services.py · add_todo_item"
+   }
+  },
+  {
+   "id": "p302",
+   "x": 700,
+   "y": 1260,
+   "w": 280,
+   "h": 80,
+   "cat": "resp",
+   "ic": "↪️",
+   "title": "відповідь: redirect()",
+   "sub": "302 · <code>Location: /todo/2/</code> · PRG",
+   "d": {
+    "tag": "Формування відповіді",
+    "lead": "Після POST view <b>не рендерить</b> HTML, а повертає <b>302</b> на сторінку списку. Браузер робить новий <code>GET /todo/2/</code> (200) — це Post/Redirect/Get: F5 не відправить форму вдруге. Результат POST показує flash-повідомлення з <code>messages</code>.",
+    "code": [
+     [
+      "    messages.",
+      [
+       "f",
+       "success"
+      ],
+      "(request, ",
+      [
+       "s",
+       "'✅ Завдання додано.'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "else"
+      ],
+      ":"
+     ],
+     [
+      "    messages.",
+      [
+       "f",
+       "error"
+      ],
+      "(request, f",
+      [
+       "s",
+       "'Завдання не додано. {_form_errors_text(form)}'"
+      ],
+      ")"
+     ],
+     [
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "f",
+       "redirect"
+      ],
+      "(",
+      [
+       "s",
+       "'notes_app:todo_detail'"
+      ],
+      ", pk=list_pk)"
+     ],
+     "",
+     [
+      [
+       "k",
+       "def"
+      ],
+      " ",
+      [
+       "f",
+       "_form_errors_text"
+      ],
+      "(form):"
+     ],
+     [
+      "    parts = []"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "for"
+      ],
+      " name, errors ",
+      [
+       "k",
+       "in"
+      ],
+      " form.errors.",
+      [
+       "f",
+       "items"
+      ],
+      "():"
+     ],
+     [
+      "        field = form.fields.",
+      [
+       "f",
+       "get"
+      ],
+      "(name)"
+     ],
+     [
+      "        label = field.label ",
+      [
+       "k",
+       "if"
+      ],
+      " field ",
+      [
+       "k",
+       "and"
+      ],
+      " field.label ",
+      [
+       "k",
+       "else"
+      ],
+      " ",
+      [
+       "k",
+       "None"
+      ]
+     ],
+     [
+      "        ",
+      [
+       "k",
+       "for"
+      ],
+      " error ",
+      [
+       "k",
+       "in"
+      ],
+      " errors:"
+     ],
+     [
+      "            parts.",
+      [
+       "f",
+       "append"
+      ],
+      "(f",
+      [
+       "s",
+       "'{label}: {error}'"
+      ],
+      " ",
+      [
+       "k",
+       "if"
+      ],
+      " label ",
+      [
+       "k",
+       "else"
+      ],
+      " error)"
+     ],
+     [
+      "    ",
+      [
+       "k",
+       "return"
+      ],
+      " ",
+      [
+       "s",
+       "' '"
+      ],
+      ".",
+      [
+       "f",
+       "join"
+      ],
+      "(parts)"
+     ]
+    ],
+    "note": "Форма вбудована в сторінку списку, тож і невалідний POST закінчується тим самим 302. Помилки не губляться: на <code>/todo/2/</code> зʼявляється «Завдання не додано. Завдання: Це поле обов&#39;язкове.» — тест <code>test_add_todo_item_invalid_shows_errors</code>.",
+    "src": "notes_app/views.py · todo_item_add · _form_errors_text"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "browser",
+   "to": "asgi",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e2",
+   "from": "asgi",
+   "to": "mw",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e3",
+   "from": "mw",
+   "to": "urls",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e4",
+   "from": "urls",
+   "to": "csrf",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e5",
+   "from": "csrf",
+   "to": "c403",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e6",
+   "from": "c403",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1040,
+   "chTop": 146,
+   "entry": 680
+  },
+  {
+   "id": "e7",
+   "from": "csrf",
+   "to": "login",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e8",
+   "from": "login",
+   "to": "anon",
+   "t": "error",
+   "kind": "hL"
+  },
+  {
+   "id": "e9",
+   "from": "anon",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 40,
+   "chTop": 136,
+   "entry": 380
+  },
+  {
+   "id": "e10",
+   "from": "login",
+   "to": "gview",
+   "t": "success",
+   "kind": "v",
+   "fx": 525
+  },
+  {
+   "id": "e11",
+   "from": "gview",
+   "to": "gvalid",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e12",
+   "from": "gvalid",
+   "to": "selector",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e13",
+   "from": "selector",
+   "to": "gdb",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e14",
+   "from": "gdb",
+   "to": "render",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e15",
+   "from": "render",
+   "to": "g200",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e16",
+   "from": "g200",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 22,
+   "chTop": 124,
+   "entry": 340
+  },
+  {
+   "id": "e17",
+   "from": "login",
+   "to": "pview",
+   "t": "success",
+   "kind": "v",
+   "fx": 555
+  },
+  {
+   "id": "e18",
+   "from": "pview",
+   "to": "p404",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "e19",
+   "from": "p404",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1054,
+   "chTop": 134,
+   "entry": 720
+  },
+  {
+   "id": "e20",
+   "from": "pview",
+   "to": "pform",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "e21",
+   "from": "pform",
+   "to": "pservice",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e22",
+   "from": "pservice",
+   "to": "p302",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "e23",
+   "from": "pform",
+   "to": "p302",
+   "t": "error",
+   "kind": "poly",
+   "pts": [
+    [
+     870,
+     985
+    ],
+    [
+     915,
+     985
+    ],
+    [
+     915,
+     1245
+    ],
+    [
+     842,
+     1245
+    ]
+   ]
+  },
+  {
+   "id": "e24",
+   "from": "p302",
+   "to": "browser",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1068,
+   "chTop": 124,
+   "entry": 760,
+   "fy": 1278
+  }
+ ],
+ "labels": [
+  {
+   "x": 760,
+   "y": 528,
+   "text": "немає токена",
+   "t": "error",
+   "edges": [
+    "e5"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 636,
+   "text": "GET · або POST з токеном",
+   "t": "success",
+   "edges": [
+    "e7"
+   ]
+  },
+  {
+   "x": 370,
+   "y": 680,
+   "text": "анонім",
+   "t": "error",
+   "edges": [
+    "e8"
+   ]
+  },
+  {
+   "x": 360,
+   "y": 770,
+   "text": "GET",
+   "t": "success",
+   "edges": [
+    "e10"
+   ]
+  },
+  {
+   "x": 640,
+   "y": 770,
+   "text": "POST",
+   "t": "success",
+   "edges": [
+    "e17"
+   ]
+  },
+  {
+   "x": 865,
+   "y": 815,
+   "text": "None",
+   "t": "error",
+   "edges": [
+    "e18"
+   ]
+  },
+  {
+   "x": 726,
+   "y": 1046,
+   "text": "так",
+   "t": "success",
+   "edges": [
+    "e21"
+   ]
+  },
+  {
+   "x": 935,
+   "y": 1100,
+   "text": "ні · messages.error()",
+   "t": "error",
+   "edges": [
+    "e23"
+   ],
+   "rot": true
+  },
+  {
+   "x": 22,
+   "y": 800,
+   "text": "200 HTML",
+   "t": "resp",
+   "edges": [
+    "e16"
+   ],
+   "rot": true
+  },
+  {
+   "x": 40,
+   "y": 420,
+   "text": "302 → /accounts/login/",
+   "t": "resp",
+   "edges": [
+    "e9"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1040,
+   "y": 360,
+   "text": "403",
+   "t": "resp",
+   "edges": [
+    "e6"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1054,
+   "y": 600,
+   "text": "404",
+   "t": "resp",
+   "edges": [
+    "e19"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1068,
+   "y": 1000,
+   "text": "302 → /todo/2/",
+   "t": "resp",
+   "edges": [
+    "e24"
+   ],
+   "rot": true
+  }
+ ],
+ "intro": {
+  "heading": "Куди потрапляють параметри запиту і де їх перевіряють?",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит іде <b>вглиб</b> застосунку"
+   },
+   {
+    "t": "success",
+    "text": "Перевірку пройдено · дані з бази"
+   },
+   {
+    "t": "error",
+    "text": "Відмова або невалідні дані"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Відповідь <b>повертається</b> у браузер"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "Аліса (<code>demo_alice</code>) шукає «selectors» у записнику «Робочі нотатки» з тегом «робота»: <code>GET /notes/?q=selectors&amp;tag=1&amp;notebook=1</code>. Потім додає завдання «Купити лампочки» до списку «Домашні справи»: <code>POST /todo/2/items/add/</code> з полями <code>text</code> і <code>due_date</code>. Інші сценарії: порожнє завдання, POST без CSRF-токена, Боб (<code>demo_bob</code>) на чужому списку й анонім."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

@@ -141,6 +141,9 @@ flowchart TD
 
 ## Повний lifecycle
 
+!!! tip "Інтерактивна схема"
+    [REST API нотаток: список, створення, 400, 403, 405](../interactive/rest_api_flow.html){ target=_blank }
+
 Запит `POST /api/notes/` від користувача, що увійшов:
 
 ```mermaid

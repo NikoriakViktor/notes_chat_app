@@ -26,7 +26,13 @@ def create_note(*, user, title, content='', notebook=None, priority=1, group=Non
 
 
 def update_note(note, *, title=None, content=None, priority=None,
-                notebook=None, is_pinned=None, group=..., tag_ids=None):
+                notebook=..., is_pinned=None, group=..., tag_ids=None):
+    """
+    Оновлює лише передані поля.
+
+    notebook і group: ``...`` (за замовчуванням) — не змінювати,
+    ``None`` — очистити (нотатка без записника / особиста нотатка).
+    """
     changed_fields = []
     if title is not None:
         note.title = title
@@ -40,17 +46,19 @@ def update_note(note, *, title=None, content=None, priority=None,
     if is_pinned is not None:
         note.is_pinned = is_pinned
         changed_fields.append('is_pinned')
-    if notebook is not None:
+    if notebook is not ...:
         note.notebook = notebook
         changed_fields.append('notebook')
     if group is not ...:
         note.group = group
         changed_fields.append('group')
-    if changed_fields:
-        note.save(update_fields=changed_fields)
-    if tag_ids is not None:
-        valid_tags = Tag.objects.filter(id__in=tag_ids, user=note.user)
-        note.tags.set(valid_tags)
+    with transaction.atomic():
+        if changed_fields:
+            # auto_now записує updated_at лише тоді, коли поле є в update_fields
+            note.save(update_fields=[*changed_fields, 'updated_at'])
+        if tag_ids is not None:
+            valid_tags = Tag.objects.filter(id__in=tag_ids, user=note.user)
+            note.tags.set(valid_tags)
     return note
 
 

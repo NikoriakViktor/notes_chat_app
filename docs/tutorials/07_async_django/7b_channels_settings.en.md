@@ -57,6 +57,9 @@ ASGI_APPLICATION = 'notes_project.asgi.application'
 
 ## InMemoryChannelLayer vs RedisChannelLayer
 
+!!! tip "Interactive diagram"
+    [Channel layer: one message, two processes — InMemory or Redis](../../interactive/channel_layer_flow.html){ target=_blank } (in Ukrainian)
+
 ### InMemoryChannelLayer (dev / tests)
 
 ```python
@@ -314,8 +317,9 @@ What to look for:
    ─ It appeared → click on it → Status → Messages
 
 2. Status 101 Switching Protocols → WS established ✓
-3. Status 403 → the consumer called close() before accept() (not logged in
-                or not a group member) or AllowedHostsOriginValidator rejected the Origin
+   Closed right away with code 4001 / 4003 / 4004 → the consumer refused
+                (not logged in / not a group member / no such group)
+3. Status 403 → AllowedHostsOriginValidator rejected the Origin
                 (the domain is not in ALLOWED_HOSTS)
 4. Status 404 → URL not found → check routing.py
 5. Status 500 → error in the Consumer or asgi.py → check the logs

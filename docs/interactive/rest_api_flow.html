@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API нотаток: DRF від запиту до JSON</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "rest-api-flow",
+ "title": "REST API нотаток: <b>DRF</b> від запиту до JSON",
+ "subtitle": "Роутер → NoteViewSet → автентифікація і права → серіалізатор → service → JSON-відповідь",
+ "board": {
+  "w": 1080,
+  "h": 1210
+ },
+ "scenes": [
+  {
+   "id": "list",
+   "label": "① GET — список",
+   "color": "#2f6df0",
+   "seq": [
+    "client",
+    "router",
+    "auth",
+    "perm",
+    "method",
+    "list",
+    "out200"
+   ],
+   "edges": [
+    "r1",
+    "r2",
+    "r3",
+    "r6",
+    "r9",
+    "r10",
+    "r11"
+   ]
+  },
+  {
+   "id": "create",
+   "label": "② POST — 201 ✅",
+   "color": "#1aa05a",
+   "seq": [
+    "client",
+    "router",
+    "auth",
+    "perm",
+    "method",
+    "valid",
+    "service",
+    "db",
+    "created"
+   ],
+   "edges": [
+    "r1",
+    "r2",
+    "r3",
+    "r6",
+    "r12",
+    "r15",
+    "r16",
+    "r17",
+    "r18"
+   ]
+  },
+  {
+   "id": "bad",
+   "label": "③ POST — 400 ❌",
+   "color": "#c98e1c",
+   "seq": [
+    "client",
+    "router",
+    "auth",
+    "perm",
+    "method",
+    "valid",
+    "bad400"
+   ],
+   "edges": [
+    "r1",
+    "r2",
+    "r3",
+    "r6",
+    "r12",
+    "r13",
+    "r14"
+   ]
+  },
+  {
+   "id": "anon",
+   "label": "④ Анонім — 403",
+   "color": "#e0533d",
+   "seq": [
+    "client",
+    "router",
+    "auth",
+    "perm",
+    "forbidden"
+   ],
+   "edges": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5"
+   ]
+  },
+  {
+   "id": "put",
+   "label": "⑤ PUT — 405",
+   "color": "#8a5cf0",
+   "seq": [
+    "client",
+    "router",
+    "auth",
+    "perm",
+    "method",
+    "notallowed"
+   ],
+   "edges": [
+    "r1",
+    "r2",
+    "r3",
+    "r6",
+    "r7",
+    "r8"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "client",
+   "x": 540,
+   "y": 60,
+   "w": 440,
+   "h": 84,
+   "cat": "client",
+   "ic": "📱",
+   "title": "Клієнт API",
+   "sub": "GET | POST /api/notes/ · cookie sessionid",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Програма, а не людина: JS на сторінці, мобільний застосунок, тест. Вона шле HTTP-запит і чекає <b>JSON</b>, а не HTML.",
+    "code": [
+     [
+      "",
+      "GET  /api/notes/"
+     ],
+     [
+      "",
+      "POST /api/notes/   {\"title\": \"Нотатка Боба\", \"priority\": 4}"
+     ],
+     [
+      "",
+      "PUT  /api/notes/5/"
+     ],
+     [
+      "c",
+      "# браузерний JS додає до POST заголовок X-CSRFToken"
+     ]
+    ],
+    "note": "Вхід той самий, що й у HTML-частині (<code>/accounts/login/</code>): сесійна cookie <code>sessionid</code>.",
+    "src": "notes_app/tests/test_api.py · notes_project/settings.py"
+   }
+  },
+  {
+   "id": "router",
+   "x": 540,
+   "y": 190,
+   "w": 440,
+   "h": 76,
+   "cat": "url",
+   "ic": "🗺️",
+   "title": "DefaultRouter · basename \"api-note\"",
+   "sub": "/api/notes/ → list | create",
+   "d": {
+    "tag": "Роутер",
+    "lead": "Один рядок <code>register()</code> створює адреси для всього ViewSet. Роутер звʼязує HTTP-метод з <b>методом класу</b>, але лише з тими, що в класі є.",
+    "code": [
+     [
+      "",
+      "router = DefaultRouter()"
+     ],
+     [
+      "",
+      "router.register(\"notes\", NoteViewSet, basename=\"api-note\")"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "path(\"api/\", include(router.urls)),"
+     ],
+     [
+      "c",
+      "# /api/notes/           GET → list,  POST → create"
+     ],
+     [
+      "c",
+      "# /api/notes/<pk>/      GET → retrieve"
+     ],
+     [
+      "c",
+      "# /api/notes/<pk>/pin/  POST → pin"
+     ]
+    ],
+    "note": "Імена маршрутів: <code>api-note-list</code>, <code>api-note-detail</code>, <code>api-note-pin</code>.",
+    "src": "notes_project/urls.py"
+   }
+  },
+  {
+   "id": "auth",
+   "x": 540,
+   "y": 320,
+   "w": 440,
+   "h": 76,
+   "cat": "mw",
+   "ic": "🍪",
+   "title": "SessionAuthentication",
+   "sub": "сесія → request.user · CSRF для POST",
+   "d": {
+    "tag": "Автентифікація",
+    "lead": "DRF читає сесію і заповнює <code>request.user</code>. Для <b>небезпечних методів</b> (POST, PUT, PATCH, DELETE) залогіненого користувача він ще й перевіряє <b>CSRF-токен</b>.",
+    "code": [
+     [
+      "",
+      "REST_FRAMEWORK = {"
+     ],
+     [
+      "",
+      "    \"DEFAULT_AUTHENTICATION_CLASSES\": ["
+     ],
+     [
+      "",
+      "        \"rest_framework.authentication.SessionAuthentication\","
+     ],
+     [
+      "",
+      "    ],"
+     ],
+     [
+      "",
+      "    \"DEFAULT_PERMISSION_CLASSES\": [\"rest_framework.permissions.IsAuthenticated\"],"
+     ],
+     [
+      "",
+      "}"
+     ]
+    ],
+    "note": "POST без заголовка <code>X-CSRFToken</code> → <b>403</b> «CSRF Failed». У тестах <code>force_authenticate()</code> цю перевірку не проходить, тож у браузері вона може «вистрілити» несподівано.",
+    "danger": true,
+    "src": "notes_project/settings.py · REST_FRAMEWORK"
+   }
+  },
+  {
+   "id": "perm",
+   "x": 540,
+   "y": 460,
+   "w": 270,
+   "h": 116,
+   "cat": "decision",
+   "ic": "❓",
+   "title": "IsAuthenticated?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Permission",
+    "lead": "Перевірка прав іде в <code>initial()</code> — <b>до</b> виклику методу ViewSet. Анонім далі не проходить.",
+    "code": [
+     [
+      "",
+      "class NoteViewSet(viewsets.ViewSet):"
+     ],
+     [
+      "",
+      "    permission_classes = [permissions.IsAuthenticated]"
+     ]
+    ],
+    "note": "Права на <b>конкретну</b> нотатку тут не перевіряються: це робить selector (чужа → 404) і код <code>pin</code> (не власник → 403).",
+    "src": "notes_app/api.py · NoteViewSet"
+   }
+  },
+  {
+   "id": "forbidden",
+   "x": 190,
+   "y": 460,
+   "w": 260,
+   "h": 84,
+   "cat": "err",
+   "ic": "⛔",
+   "title": "403 Forbidden",
+   "sub": "{\"detail\": \"…\"}",
+   "d": {
+    "tag": "Анонім",
+    "lead": "Анонімний запит → <code>NotAuthenticated</code>. У <code>SessionAuthentication</code> немає заголовка <code>WWW-Authenticate</code>, тому DRF віддає <b>403</b>, а не 401.",
+    "code": [
+     [
+      "",
+      "def test_login_required(self):"
+     ],
+     [
+      "",
+      "    self.assertEqual(self.client.get(\"/api/notes/\").status_code, 403)"
+     ]
+    ],
+    "note": "Той самий код 403 приходить і при помилці CSRF — дивись текст у <code>detail</code>.",
+    "src": "notes_app/tests/test_api.py · test_login_required"
+   }
+  },
+  {
+   "id": "method",
+   "x": 540,
+   "y": 610,
+   "w": 270,
+   "h": 116,
+   "cat": "decision",
+   "ic": "🔀",
+   "title": "Є така дія?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Метод → дія",
+    "lead": "ViewSet визначає лише <b>чотири</b> дії. Для <code>/api/notes/</code>: GET → <code>list()</code>, POST → <code>create()</code>. Інших методів немає.",
+    "code": [
+     [
+      "",
+      "class NoteViewSet(viewsets.ViewSet):"
+     ],
+     [
+      "",
+      "    def list(self, request): …"
+     ],
+     [
+      "",
+      "    def retrieve(self, request, pk=None): …"
+     ],
+     [
+      "",
+      "    def create(self, request): …"
+     ],
+     [
+      "",
+      "    @action(detail=True, methods=[\"post\"])"
+     ],
+     [
+      "",
+      "    def pin(self, request, pk=None): …"
+     ]
+    ],
+    "note": "Метод перевіряється <b>після</b> прав: анонімний PUT отримає 403, а не 405.",
+    "src": "notes_app/api.py · NoteViewSet"
+   }
+  },
+  {
+   "id": "notallowed",
+   "x": 895,
+   "y": 610,
+   "w": 280,
+   "h": 84,
+   "cat": "err",
+   "ic": "🚫",
+   "title": "405",
+   "sub": "Method Not Allowed · PUT /api/notes/5/",
+   "d": {
+    "tag": "Непідтримуваний метод",
+    "lead": "<code>update()</code>, <code>partial_update()</code> і <code>destroy()</code> не написані, тому роутер їх не підключив. PUT, PATCH і DELETE → <b>405</b>.",
+    "code": [
+     [
+      "c",
+      "# ViewSet, а не ModelViewSet:"
+     ],
+     [
+      "",
+      "class NoteViewSet(viewsets.ViewSet):"
+     ],
+     [
+      "c",
+      "    # немає update / partial_update / destroy"
+     ]
+    ],
+    "note": "Це свідоме рішення: API не дає змінювати чи видаляти нотатки, крім <code>pin</code>.",
+    "src": "notes_app/api.py · NoteViewSet"
+   }
+  },
+  {
+   "id": "list",
+   "x": 240,
+   "y": 760,
+   "w": 300,
+   "h": 76,
+   "cat": "get",
+   "ic": "📋",
+   "title": "list()",
+   "sub": "selectors.get_user_notes()",
+   "d": {
+    "tag": "Читання",
+    "lead": "Читання — через <b>selector</b>: свої нотатки й нотатки груп користувача. Пошук — з <code>?search=</code>.",
+    "code": [
+     [
+      "",
+      "def list(self, request):"
+     ],
+     [
+      "",
+      "    notes = selectors.get_user_notes(request.user, search=request.query_params.get(\"search\"))"
+     ],
+     [
+      "",
+      "    return Response(NoteOutputSerializer(notes, many=True).data)"
+     ],
+     [
+      "c",
+      "# selectors.get_user_notes:"
+     ],
+     [
+      "",
+      "Q(user=user) | Q(group__in=user_groups), is_archived=archived"
+     ]
+    ],
+    "note": "Чужу нотатку не видно взагалі: <code>retrieve</code> для неї дає <b>404</b>, а не 403.",
+    "src": "notes_app/api.py · list() · notes_app/selectors.py"
+   }
+  },
+  {
+   "id": "out200",
+   "x": 240,
+   "y": 890,
+   "w": 300,
+   "h": 76,
+   "cat": "resp",
+   "ic": "📤",
+   "title": "200 OK · JSON",
+   "sub": "NoteOutputSerializer(many=True)",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Output-серіалізатор віддає <b>явний список полів</b> — без <code>user</code> і <code>group</code>.",
+    "code": [
+     [
+      "",
+      "fields = [\"id\", \"title\", \"content\", \"priority\", \"priority_label\", \"is_pinned\", \"notebook\"]"
+     ],
+     [
+      "c",
+      "# test_bob_sees_only_group_notes:"
+     ],
+     [
+      "",
+      "titles == [\"Список покупок\"]"
+     ]
+    ],
+    "src": "notes_app/api.py · NoteOutputSerializer"
+   }
+  },
+  {
+   "id": "valid",
+   "x": 640,
+   "y": 760,
+   "w": 240,
+   "h": 110,
+   "cat": "decision",
+   "ic": "🛃",
+   "title": "is_valid()?",
+   "shape": "diamond",
+   "d": {
+    "tag": "Input-серіалізатор",
+    "lead": "Що клієнт <b>може</b> надіслати: лише <code>title</code>, <code>content</code>, <code>priority</code>. Власника задає сервер.",
+    "code": [
+     [
+      "",
+      "class NoteInputSerializer(serializers.Serializer):"
+     ],
+     [
+      "",
+      "    title = serializers.CharField(max_length=200)"
+     ],
+     [
+      "",
+      "    content = serializers.CharField(required=False, allow_blank=True, default=\"\")"
+     ],
+     [
+      "",
+      "    priority = serializers.ChoiceField(choices=Note.PRIORITY_CHOICES, default=Note.PRIORITY_LOW)"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "data = NoteInputSerializer(data=request.data)"
+     ],
+     [
+      "",
+      "data.is_valid(raise_exception=True)"
+     ]
+    ],
+    "note": "Поле <code>user</code> у запиті просто ігнорується — його немає в серіалізаторі.",
+    "src": "notes_app/api.py · create()"
+   }
+  },
+  {
+   "id": "bad400",
+   "x": 915,
+   "y": 760,
+   "w": 240,
+   "h": 84,
+   "cat": "err",
+   "ic": "❌",
+   "title": "400 Bad Request",
+   "sub": "{\"title\": [\"…\"]}",
+   "d": {
+    "tag": "Невалідні дані",
+    "lead": "<code>raise_exception=True</code> перетворює помилки на <b>400</b> з помилками по полях. Сервіс не викликається, у БД нічого не пишеться.",
+    "code": [
+     [
+      "",
+      "POST /api/notes/   {\"priority\": 9}"
+     ],
+     [
+      "c",
+      "# → 400"
+     ],
+     [
+      "c",
+      "# {\"title\": [\"…\"], \"priority\": [\"…\"]}"
+     ]
+    ],
+    "note": "Тексти помилок — від DRF, мовою з <code>LANGUAGE_CODE = \"uk\"</code>.",
+    "src": "notes_app/api.py · create()"
+   }
+  },
+  {
+   "id": "service",
+   "x": 650,
+   "y": 900,
+   "w": 360,
+   "h": 76,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "services.create_note()",
+   "sub": "user=request.user",
+   "d": {
+    "tag": "Service",
+    "lead": "Той самий сервіс, що й у HTML-формі. <code>validated_data</code> розпаковується в аргументи, <b>власник — з <code>request.user</code></b>.",
+    "code": [
+     [
+      "",
+      "note = services.create_note(user=request.user, **data.validated_data)"
+     ],
+     [
+      "c",
+      "# services.py"
+     ],
+     [
+      "",
+      "def create_note(*, user, title, content='', notebook=None, priority=1, group=None, tag_ids=None):"
+     ],
+     [
+      "",
+      "    with transaction.atomic():"
+     ],
+     [
+      "",
+      "        note = Note.objects.create("
+     ],
+     [
+      "",
+      "            user=user, title=title, content=content, notebook=notebook, priority=priority, group=group"
+     ],
+     [
+      "",
+      "        )"
+     ]
+    ],
+    "src": "notes_app/api.py · create() · notes_app/services.py"
+   }
+  },
+  {
+   "id": "db",
+   "x": 650,
+   "y": 1020,
+   "w": 320,
+   "h": 76,
+   "cat": "db",
+   "ic": "💾",
+   "title": "PostgreSQL",
+   "sub": "INSERT нової нотатки",
+   "d": {
+    "tag": "База даних",
+    "lead": "ORM робить <b>INSERT</b>; новий рядок отримує <code>id</code>, який повернеться клієнту.",
+    "code": [
+     [
+      "",
+      "Note.objects.create(user=user, title=title, …)"
+     ],
+     [
+      "c",
+      "#  ↓"
+     ],
+     [
+      "",
+      "INSERT INTO … VALUES (…)"
+     ]
+    ],
+    "src": "notes_app/services.py · create_note()"
+   }
+  },
+  {
+   "id": "created",
+   "x": 650,
+   "y": 1140,
+   "w": 360,
+   "h": 76,
+   "cat": "resp",
+   "ic": "📤",
+   "title": "201 Created · JSON",
+   "sub": "NoteOutputSerializer(note)",
+   "d": {
+    "tag": "Відповідь",
+    "lead": "Створену нотатку віддає <b>output</b>-серіалізатор: з <code>id</code> і людським <code>priority_label</code>.",
+    "code": [
+     [
+      "",
+      "return Response(NoteOutputSerializer(note).data, status=201)"
+     ],
+     [
+      "c",
+      "# test_create_sets_owner_from_request:"
+     ],
+     [
+      "",
+      "response.data[\"priority_label\"] == \"🔴 Терміново\""
+     ],
+     [
+      "",
+      "Note.objects.get(pk=response.data[\"id\"]).user == self.bob"
+     ]
+    ],
+    "src": "notes_app/api.py · create() · notes_app/tests/test_api.py"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "r1",
+   "from": "client",
+   "to": "router",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "r2",
+   "from": "router",
+   "to": "auth",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "r3",
+   "from": "auth",
+   "to": "perm",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "r4",
+   "from": "perm",
+   "to": "forbidden",
+   "t": "error",
+   "kind": "hL"
+  },
+  {
+   "id": "r5",
+   "from": "forbidden",
+   "to": "client",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 36,
+   "chTop": 130,
+   "entry": 400
+  },
+  {
+   "id": "r6",
+   "from": "perm",
+   "to": "method",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "r7",
+   "from": "method",
+   "to": "notallowed",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "r8",
+   "from": "notallowed",
+   "to": "client",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1046,
+   "chTop": 142,
+   "entry": 640
+  },
+  {
+   "id": "r9",
+   "from": "method",
+   "to": "list",
+   "t": "req",
+   "kind": "poly",
+   "pts": [
+    [
+     405,
+     610
+    ],
+    [
+     240,
+     610
+    ],
+    [
+     240,
+     722
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "from": "list",
+   "to": "out200",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "r11",
+   "from": "out200",
+   "to": "client",
+   "t": "resp",
+   "kind": "retL",
+   "ch": 18,
+   "chTop": 116,
+   "entry": 360
+  },
+  {
+   "id": "r12",
+   "from": "method",
+   "to": "valid",
+   "t": "req",
+   "kind": "v",
+   "tx": 650
+  },
+  {
+   "id": "r13",
+   "from": "valid",
+   "to": "bad400",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "r14",
+   "from": "bad400",
+   "to": "client",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1060,
+   "chTop": 128,
+   "entry": 680
+  },
+  {
+   "id": "r15",
+   "from": "valid",
+   "to": "service",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "r16",
+   "from": "service",
+   "to": "db",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "r17",
+   "from": "db",
+   "to": "created",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "r18",
+   "from": "created",
+   "to": "client",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1072,
+   "chTop": 114,
+   "entry": 720
+  }
+ ],
+ "labels": [
+  {
+   "x": 362,
+   "y": 442,
+   "text": "ні",
+   "t": "error",
+   "edges": [
+    "r4"
+   ]
+  },
+  {
+   "x": 566,
+   "y": 534,
+   "text": "так",
+   "t": "success",
+   "edges": [
+    "r6"
+   ]
+  },
+  {
+   "x": 715,
+   "y": 592,
+   "text": "PUT",
+   "t": "error",
+   "edges": [
+    "r7"
+   ]
+  },
+  {
+   "x": 300,
+   "y": 610,
+   "text": "GET → list",
+   "t": "req",
+   "edges": [
+    "r9"
+   ]
+  },
+  {
+   "x": 640,
+   "y": 690,
+   "text": "POST → create",
+   "t": "req",
+   "edges": [
+    "r12"
+   ]
+  },
+  {
+   "x": 778,
+   "y": 742,
+   "text": "ні",
+   "t": "error",
+   "edges": [
+    "r13"
+   ]
+  },
+  {
+   "x": 676,
+   "y": 836,
+   "text": "так",
+   "t": "success",
+   "edges": [
+    "r15"
+   ]
+  },
+  {
+   "x": 36,
+   "y": 300,
+   "text": "403",
+   "t": "resp",
+   "edges": [
+    "r5"
+   ],
+   "rot": true
+  },
+  {
+   "x": 18,
+   "y": 600,
+   "text": "200 JSON",
+   "t": "resp",
+   "edges": [
+    "r11"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1046,
+   "y": 400,
+   "text": "405",
+   "t": "resp",
+   "edges": [
+    "r8"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1060,
+   "y": 560,
+   "text": "400 + помилки",
+   "t": "resp",
+   "edges": [
+    "r14"
+   ],
+   "rot": true
+  },
+  {
+   "x": 1072,
+   "y": 900,
+   "text": "201 JSON",
+   "t": "resp",
+   "edges": [
+    "r18"
+   ],
+   "rot": true
+  }
+ ],
+ "intro": {
+  "heading": "Що відбувається з запитом до /api/notes/?",
+  "hint": "Натисни на <b>будь-який блок</b>, щоб побачити код проєкту.<br><br>Або обери <b>сценарій угорі</b>: п'ять запитів, п'ять різних статусів.",
+  "legend": [
+   {
+    "t": "req",
+    "text": "Запит іде вглиб"
+   },
+   {
+    "t": "success",
+    "text": "Перевірку пройдено"
+   },
+   {
+    "t": "error",
+    "text": "Відмова: 403 / 405 / 400"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "JSON-відповідь клієнту"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "<code>bob</code> (як у <code>notes_app/tests/test_api.py</code>) запитує список нотаток, створює «Нотатка Боба» з <code>priority</code> 4, надсилає невалідні дані, пробує <code>PUT</code>; а анонім стукає без сесії."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

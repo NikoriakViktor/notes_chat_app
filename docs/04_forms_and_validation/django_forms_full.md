@@ -20,6 +20,9 @@
 > | PRG pattern після POST | `README.md` → секція `03 · WRITE flow` |
 
 
+!!! tip "Інтерактивна схема"
+    [Потік даних у формі і view: GET, POST успіх, POST помилка](../interactive/django_form_data_flow.html){ target=_blank }
+
 ## 1. Core Mechanism — Що таке Django Form зсередини?
 
 ### 🧠 Ментальна модель

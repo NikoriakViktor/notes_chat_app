@@ -1109,7 +1109,7 @@ def update_note(note, *, title=None, content=None, priority=None,
         changed_fields.append('is_pinned')
 
     if changed_fields:
-        note.save(update_fields=changed_fields)
+        note.save(update_fields=[*changed_fields, 'updated_at'])
 
     if tag_ids is not None:
         valid_tags = Tag.objects.filter(id__in=tag_ids, user=note.user)
@@ -1889,8 +1889,9 @@ if title is not None:
 # ... для кожного поля ...
 
 if changed_fields:
-    note.save(update_fields=changed_fields)
-    # update_fields=['title'] → SQL: UPDATE note SET title=? WHERE id=?
+    note.save(update_fields=[*changed_fields, 'updated_at'])
+    # updated_at має auto_now, але записується лише зі списку update_fields
+    # update_fields=['title', 'updated_at'] → SQL: UPDATE note SET title=?, updated_at=? WHERE id=?
     # Без update_fields:      → SQL: UPDATE note SET title=?, content=?,
     #                                priority=?, is_pinned=?, ... (ВСІ поля!)
     # З update_fields: тільки змінені! Безпечніше для конкурентних записів.

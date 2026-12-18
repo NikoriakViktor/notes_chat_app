@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Від HTTP-дії до події в чаті</title>
+<link rel="stylesheet" href="_engine/flow.css">
+</head>
+<body>
+<noscript>Ця схема потребує JavaScript.</noscript>
+<script>
+window.FLOW = {
+ "id": "group-events-flow",
+ "title": "Від HTTP-дії до <b>події в чаті</b>",
+ "subtitle": "Як виключення учасника чи видалення групи закриває WebSocket: services → on_commit → channel layer → consumer",
+ "board": {
+  "w": 1080,
+  "h": 1210
+ },
+ "scenes": [
+  {
+   "id": "remove",
+   "label": "① Виключити учасницю",
+   "color": "#2f6df0",
+   "seq": [
+    "owner",
+    "view",
+    "svcRemove",
+    "commit",
+    "notify",
+    "layer",
+    "memberRemoved",
+    "close",
+    "carol"
+   ],
+   "edges": [
+    "g1",
+    "g4",
+    "g6",
+    "g10",
+    "g12",
+    "g13",
+    "g15",
+    "g17"
+   ]
+  },
+  {
+   "id": "delete",
+   "label": "② Видалити групу",
+   "color": "#8a5cf0",
+   "seq": [
+    "owner",
+    "view",
+    "svcDelete",
+    "commit",
+    "notify",
+    "layer",
+    "groupDeleted",
+    "close",
+    "carol"
+   ],
+   "edges": [
+    "g1",
+    "g5",
+    "g7",
+    "g10",
+    "g12",
+    "g14",
+    "g16",
+    "g17"
+   ]
+  },
+  {
+   "id": "noredis",
+   "label": "③ Подія не дійшла ⚠️",
+   "color": "#c98e1c",
+   "seq": [
+    "owner",
+    "view",
+    "svcRemove",
+    "commit",
+    "notify",
+    "notifyFail",
+    "recheck",
+    "close",
+    "carol"
+   ],
+   "edges": [
+    "g1",
+    "g4",
+    "g6",
+    "g10",
+    "g11",
+    "g18",
+    "g19",
+    "g17"
+   ]
+  },
+  {
+   "id": "deny",
+   "label": "④ Не власник → 403",
+   "color": "#e0533d",
+   "seq": [
+    "owner",
+    "view",
+    "forbidden"
+   ],
+   "edges": [
+    "g1",
+    "g2",
+    "g3"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "owner",
+   "x": 540,
+   "y": 60,
+   "w": 460,
+   "h": 84,
+   "cat": "client",
+   "ic": "🌐",
+   "title": "Браузер demo_alice",
+   "sub": "POST /groups/7/ · action=remove · user_pk",
+   "d": {
+    "tag": "Клієнт · HTTP",
+    "lead": "Звичайна HTML-форма на сторінці групи. Власниця <code>demo_alice</code> натискає «видалити» біля <code>demo_carol</code> — браузер шле <b>POST</b>, не WebSocket.",
+    "code": [
+     [
+      "",
+      "{% csrf_token %}"
+     ],
+     [
+      "",
+      "<input type=\"hidden\" name=\"action\" value=\"remove\">"
+     ],
+     [
+      "",
+      "<input type=\"hidden\" name=\"user_pk\" value=\"{{ member.pk }}\">"
+     ]
+    ],
+    "note": "Для видалення групи — POST на <code>/groups/7/delete/</code> (<code>group_delete</code>).",
+    "src": "notes_app/templates/notes_app/group_detail.html"
+   }
+  },
+  {
+   "id": "view",
+   "x": 540,
+   "y": 200,
+   "w": 400,
+   "h": 84,
+   "cat": "view",
+   "ic": "🧭",
+   "title": "group_detail · group_delete",
+   "sub": "can_manage_group()? → сервіс → 302",
+   "d": {
+    "tag": "View",
+    "lead": "View перевіряє, що користувач — <b>власник</b> групи (або суперкористувач), і викликає сервіс. Після сервісу — <code>redirect()</code>, власниця отримує <b>302</b>.",
+    "code": [
+     [
+      "",
+      "elif action == 'remove':"
+     ],
+     [
+      "",
+      "    if not can_manage:"
+     ],
+     [
+      "",
+      "        raise PermissionDenied"
+     ],
+     [
+      "",
+      "    remove_pk = request.POST.get('user_pk', '')"
+     ],
+     [
+      "",
+      "    …"
+     ],
+     [
+      "",
+      "    services.remove_user_from_group(group, target)"
+     ],
+     [
+      "",
+      "    return redirect('notes_app:group_detail', pk=pk)"
+     ],
+     [
+      "c",
+      "# group_delete:"
+     ],
+     [
+      "",
+      "services.delete_group(group)"
+     ]
+    ],
+    "note": "Дія <code>action == 'leave'</code> теж викликає <code>remove_user_from_group()</code> — для себе.",
+    "src": "notes_app/views.py · group_detail() · group_delete()"
+   }
+  },
+  {
+   "id": "forbidden",
+   "x": 935,
+   "y": 200,
+   "w": 210,
+   "h": 84,
+   "cat": "err",
+   "ic": "⛔",
+   "title": "403",
+   "sub": "PermissionDenied",
+   "d": {
+    "tag": "Не власник",
+    "lead": "<code>demo_bob</code> — учасник, але не власник. <code>can_manage_group()</code> повертає <code>False</code>, view кидає <code>PermissionDenied</code> → <b>403</b>. Сервіс не викликається, жодної події.",
+    "code": [
+     [
+      "",
+      "def can_manage_group(group, user):"
+     ],
+     [
+      "",
+      "    if user.is_superuser:"
+     ],
+     [
+      "",
+      "        return True"
+     ],
+     [
+      "",
+      "    owner = get_group_owner(group)"
+     ],
+     [
+      "",
+      "    return owner is not None and owner.pk == user.pk"
+     ]
+    ],
+    "src": "notes_app/selectors.py · can_manage_group()"
+   }
+  },
+  {
+   "id": "svcRemove",
+   "x": 320,
+   "y": 340,
+   "w": 380,
+   "h": 84,
+   "cat": "service",
+   "ic": "⚙️",
+   "title": "remove_user_from_group()",
+   "sub": "transaction.atomic()",
+   "d": {
+    "tag": "Service",
+    "lead": "У транзакції: прибрати користувача з <code>user_set</code>, за потреби передати власність. Подію в чат <b>не шлють одразу</b> — лише реєструють на момент коміту.",
+    "code": [
+     [
+      "",
+      "with transaction.atomic():"
+     ],
+     [
+      "",
+      "    group.user_set.remove(user)"
+     ],
+     [
+      "",
+      "    …"
+     ],
+     [
+      "",
+      "    group_pk, user_pk = group.pk, user.pk"
+     ],
+     [
+      "",
+      "    transaction.on_commit("
+     ],
+     [
+      "",
+      "        lambda: _notify_group_chat(group_pk, {'type': 'member.removed', 'user_id': user_pk})"
+     ],
+     [
+      "",
+      "    )"
+     ]
+    ],
+    "note": "<code>group_pk</code> і <code>user_pk</code> копіюються в локальні змінні до лямбди: після коміту обʼєкти можуть змінитись.",
+    "src": "notes_app/services.py · remove_user_from_group()"
+   }
+  },
+  {
+   "id": "svcDelete",
+   "x": 765,
+   "y": 340,
+   "w": 360,
+   "h": 84,
+   "cat": "service",
+   "ic": "🗑️",
+   "title": "delete_group()",
+   "sub": "transaction.atomic()",
+   "d": {
+    "tag": "Service",
+    "lead": "Видаляє групу. Нотатки й списки стають особистими (<code>SET_NULL</code>), повідомлення чату видаляються (CASCADE). Подія — так само після коміту.",
+    "code": [
+     [
+      "",
+      "group_pk = group.pk"
+     ],
+     [
+      "",
+      "with transaction.atomic():"
+     ],
+     [
+      "",
+      "    group.delete()"
+     ],
+     [
+      "",
+      "    transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))"
+     ]
+    ],
+    "src": "notes_app/services.py · delete_group()"
+   }
+  },
+  {
+   "id": "commit",
+   "x": 540,
+   "y": 480,
+   "w": 440,
+   "h": 76,
+   "cat": "safe",
+   "ic": "✅",
+   "title": "COMMIT → transaction.on_commit",
+   "sub": "зміна вже в PostgreSQL",
+   "d": {
+    "tag": "Після коміту",
+    "lead": "Колбек виконується, <b>лише коли транзакція зафіксована</b>. Якщо щось упало й був rollback — подію не надіслано, і чат не закриє сокет через зміну, якої немає в БД.",
+    "code": [
+     [
+      "",
+      "transaction.on_commit("
+     ],
+     [
+      "",
+      "    lambda: _notify_group_chat(group_pk, {…})"
+     ],
+     [
+      "",
+      ")"
+     ]
+    ],
+    "note": "<code>ATOMIC_REQUESTS</code> у settings не ввімкнено, тож коміт стається на виході з <code>atomic()</code> у сервісі, ще до <code>redirect()</code>.",
+    "src": "notes_app/services.py"
+   }
+  },
+  {
+   "id": "notify",
+   "x": 540,
+   "y": 610,
+   "w": 440,
+   "h": 76,
+   "cat": "service",
+   "ic": "📣",
+   "title": "_notify_group_chat()",
+   "sub": "(group_pk, event) · async_to_sync(group_send)",
+   "d": {
+    "tag": "Міст HTTP → Channels",
+    "lead": "HTTP-код синхронний, а <code>group_send</code> — корутина. <code>async_to_sync</code> виконує її й чекає. Подія йде в ту саму групу <code>chat_group_7</code>, що й повідомлення чату.",
+    "code": [
+     [
+      "",
+      "channel_layer = get_channel_layer()"
+     ],
+     [
+      "",
+      "if channel_layer is None:"
+     ],
+     [
+      "",
+      "    return"
+     ],
+     [
+      "",
+      "try:"
+     ],
+     [
+      "",
+      "    async_to_sync(channel_layer.group_send)(f'chat_group_{group_pk}', event)"
+     ],
+     [
+      "",
+      "except Exception:"
+     ],
+     [
+      "",
+      "    logger.exception('Не вдалося надіслати подію %s у чат групи %s', event.get('type'), group_pk)"
+     ]
+    ],
+    "note": "Без Redis подія йде в InMemoryChannelLayer <b>процесу, що обробив HTTP-запит</b>; сокети в інших процесах її не отримають.",
+    "src": "notes_app/services.py · _notify_group_chat()"
+   }
+  },
+  {
+   "id": "notifyFail",
+   "x": 930,
+   "y": 610,
+   "w": 220,
+   "h": 84,
+   "cat": "err",
+   "ic": "⚠️",
+   "title": "logger.exception",
+   "sub": "Redis недоступний",
+   "d": {
+    "tag": "Подія не пішла",
+    "lead": "Помилка channel layer <b>не ламає</b> HTTP-запит: її лише записують у лог. Зміна в БД уже є, власниця отримує свій 302.",
+    "code": [
+     [
+      "",
+      "except Exception:"
+     ],
+     [
+      "",
+      "    logger.exception('Не вдалося надіслати подію %s у чат групи %s', …)"
+     ]
+    ],
+    "note": "Сокет <code>demo_carol</code> лишається відкритим і <b>далі отримує</b> повідомлення групи, поки сама щось не надішле.",
+    "danger": true,
+    "src": "notes_app/services.py · _notify_group_chat()"
+   }
+  },
+  {
+   "id": "layer",
+   "x": 540,
+   "y": 740,
+   "w": 440,
+   "h": 76,
+   "cat": "queue",
+   "ic": "📢",
+   "title": "channel layer · chat_group_7",
+   "sub": "{'type': 'member.removed', 'user_id': …}",
+   "d": {
+    "tag": "Розсилка",
+    "lead": "Подію отримує <b>кожен</b> consumer групи. Крапка в <code>type</code> стає підкресленням: <code>member.removed</code> → метод <code>member_removed()</code>.",
+    "code": [
+     [
+      "",
+      "{'type': 'member.removed', 'user_id': user_pk}   # → member_removed()"
+     ],
+     [
+      "",
+      "{'type': 'group.deleted'}                      # → group_deleted()"
+     ]
+    ],
+    "src": "notes_app/services.py · notes_app/consumers.py"
+   }
+  },
+  {
+   "id": "memberRemoved",
+   "x": 330,
+   "y": 880,
+   "w": 320,
+   "h": 76,
+   "cat": "ws",
+   "ic": "🎯",
+   "title": "member_removed(event)",
+   "sub": "user_id == self.user.pk?",
+   "d": {
+    "tag": "Consumer",
+    "lead": "Подію бачать усі з'єднання групи, але закривається лише те, чий користувач <b>щойно втратив доступ</b>. Сокети Аліси й Боба лишаються відкритими.",
+    "code": [
+     [
+      "",
+      "async def member_removed(self, event):"
+     ],
+     [
+      "",
+      "    if event['user_id'] == self.user.pk:"
+     ],
+     [
+      "",
+      "        await self.close(code=4003)"
+     ]
+    ],
+    "src": "notes_app/consumers.py · member_removed()"
+   }
+  },
+  {
+   "id": "groupDeleted",
+   "x": 740,
+   "y": 880,
+   "w": 280,
+   "h": 76,
+   "cat": "ws",
+   "ic": "💥",
+   "title": "group_deleted(event)",
+   "sub": "закрити всіх",
+   "d": {
+    "tag": "Consumer",
+    "lead": "Групи більше немає — закриваються <b>всі</b> з'єднання її чату з кодом 4004.",
+    "code": [
+     [
+      "",
+      "async def group_deleted(self, event):"
+     ],
+     [
+      "",
+      "    await self.close(code=4004)"
+     ]
+    ],
+    "src": "notes_app/consumers.py · group_deleted()"
+   }
+  },
+  {
+   "id": "recheck",
+   "x": 930,
+   "y": 1010,
+   "w": 220,
+   "h": 84,
+   "cat": "ws",
+   "ic": "🔁",
+   "title": "receive() знову",
+   "sub": "check_access()",
+   "d": {
+    "tag": "Страховка",
+    "lead": "Якщо подія не дійшла, спрацює перевірка в <code>receive()</code>: щойно <code>demo_carol</code> щось напише, членства вже немає → <code>close(code=4003)</code> (групи немає → 4004), <code>ChatMessage</code> не створюється.",
+    "code": [
+     [
+      "",
+      "access = await self.check_access(self.group_pk, self.user)"
+     ],
+     [
+      "",
+      "if access != 'ok':"
+     ],
+     [
+      "",
+      "    await self.close(code=4004 if access == 'not_found' else 4003)"
+     ],
+     [
+      "",
+      "    return"
+     ]
+    ],
+    "note": "Писати вона вже не може, але <b>читати</b> чат до першого свого повідомлення може.",
+    "src": "notes_app/consumers.py · receive()"
+   }
+  },
+  {
+   "id": "close",
+   "x": 540,
+   "y": 1010,
+   "w": 420,
+   "h": 76,
+   "cat": "err",
+   "ic": "🔒",
+   "title": "self.close(code=4003 | 4004)",
+   "sub": "після accept() → код доходить до браузера",
+   "d": {
+    "tag": "Закриття сокета",
+    "lead": "З'єднання вже було прийняте, тож браузер отримує саме <b>4003</b> (доступ відкликано) або <b>4004</b> (групу видалено). <code>disconnect()</code> робить <code>group_discard</code>.",
+    "code": [
+     [
+      "c",
+      "# notes_app/tests/test_consumers.py · test_remove_service_closes_member_socket"
+     ],
+     [
+      "",
+      "await database_sync_to_async(services.remove_user_from_group)(self.group, self.member)"
+     ],
+     [
+      "",
+      "output = await communicator.receive_output(timeout=2)"
+     ],
+     [
+      "",
+      "self.assertEqual(output['type'], 'websocket.close')"
+     ],
+     [
+      "",
+      "self.assertEqual(output.get('code'), 4003)"
+     ]
+    ],
+    "src": "notes_app/consumers.py · notes_app/tests/test_consumers.py"
+   }
+  },
+  {
+   "id": "carol",
+   "x": 540,
+   "y": 1140,
+   "w": 420,
+   "h": 84,
+   "cat": "client",
+   "ic": "👩",
+   "title": "Браузер demo_carol",
+   "sub": "onclose: 4003 / 4004 → showFatal()",
+   "d": {
+    "tag": "Клієнт",
+    "lead": "Коди 4003/4004 — відмова сервера, а не обрив: <code>group_chat.js</code> <b>не перепідключається</b>. Статус і повідомлення в стрічці: «Ви більше не є учасником цієї групи.» або «Цю групу видалено.»",
+    "code": [
+     [
+      "",
+      "const FATAL_CLOSE_CODES = {"
+     ],
+     [
+      "",
+      "    …"
+     ],
+     [
+      "",
+      "    4003: 'Ви більше не є учасником цієї групи.',"
+     ],
+     [
+      "",
+      "    4004: 'Цю групу видалено.',"
+     ],
+     [
+      "",
+      "};"
+     ],
+     [
+      "",
+      "…"
+     ],
+     [
+      "",
+      "if (event.code in FATAL_CLOSE_CODES) {"
+     ],
+     [
+      "",
+      "    showFatal(FATAL_CLOSE_CODES[event.code]);"
+     ],
+     [
+      "",
+      "    return;"
+     ],
+     [
+      "",
+      "}"
+     ]
+    ],
+    "note": "Поле вводу лишається вимкненим. Backoff-перепідключення — лише для обриву мережі (1006).",
+    "src": "notes_app/static/notes_app/js/group_chat.js · socket.onclose · showFatal()"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "g1",
+   "from": "owner",
+   "to": "view",
+   "t": "req",
+   "kind": "v"
+  },
+  {
+   "id": "g2",
+   "from": "view",
+   "to": "forbidden",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "g3",
+   "from": "forbidden",
+   "to": "owner",
+   "t": "resp",
+   "kind": "retR",
+   "ch": 1060,
+   "chTop": 120,
+   "entry": 720
+  },
+  {
+   "id": "g4",
+   "from": "view",
+   "to": "svcRemove",
+   "t": "req",
+   "kind": "v",
+   "fx": 420,
+   "tx": 320
+  },
+  {
+   "id": "g5",
+   "from": "view",
+   "to": "svcDelete",
+   "t": "req",
+   "kind": "v",
+   "fx": 660,
+   "tx": 765
+  },
+  {
+   "id": "g6",
+   "from": "svcRemove",
+   "to": "commit",
+   "t": "success",
+   "kind": "v",
+   "tx": 440
+  },
+  {
+   "id": "g7",
+   "from": "svcDelete",
+   "to": "commit",
+   "t": "success",
+   "kind": "v",
+   "tx": 640
+  },
+  {
+   "id": "g10",
+   "from": "commit",
+   "to": "notify",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "g11",
+   "from": "notify",
+   "to": "notifyFail",
+   "t": "error",
+   "kind": "hR"
+  },
+  {
+   "id": "g12",
+   "from": "notify",
+   "to": "layer",
+   "t": "success",
+   "kind": "v"
+  },
+  {
+   "id": "g13",
+   "from": "layer",
+   "to": "memberRemoved",
+   "t": "success",
+   "kind": "v",
+   "fx": 440,
+   "tx": 330
+  },
+  {
+   "id": "g14",
+   "from": "layer",
+   "to": "groupDeleted",
+   "t": "success",
+   "kind": "v",
+   "fx": 640,
+   "tx": 740
+  },
+  {
+   "id": "g15",
+   "from": "memberRemoved",
+   "to": "close",
+   "t": "error",
+   "kind": "v",
+   "fx": 330,
+   "tx": 440
+  },
+  {
+   "id": "g16",
+   "from": "groupDeleted",
+   "to": "close",
+   "t": "error",
+   "kind": "v",
+   "fx": 740,
+   "tx": 640
+  },
+  {
+   "id": "g17",
+   "from": "close",
+   "to": "carol",
+   "t": "resp",
+   "kind": "v"
+  },
+  {
+   "id": "g18",
+   "from": "notifyFail",
+   "to": "recheck",
+   "t": "neutral",
+   "kind": "v",
+   "dash": true
+  },
+  {
+   "id": "g19",
+   "from": "recheck",
+   "to": "close",
+   "t": "error",
+   "kind": "hL"
+  }
+ ],
+ "labels": [
+  {
+   "x": 785,
+   "y": 178,
+   "text": "не власник",
+   "t": "error",
+   "edges": [
+    "g2"
+   ]
+  },
+  {
+   "x": 285,
+   "y": 272,
+   "text": "remove / leave",
+   "t": "req",
+   "edges": [
+    "g4"
+   ]
+  },
+  {
+   "x": 790,
+   "y": 272,
+   "text": "group_delete",
+   "t": "req",
+   "edges": [
+    "g5"
+   ]
+  },
+  {
+   "x": 900,
+   "y": 120,
+   "text": "403",
+   "t": "resp",
+   "edges": [
+    "g3"
+   ]
+  },
+  {
+   "x": 790,
+   "y": 592,
+   "text": "виняток",
+   "t": "error",
+   "edges": [
+    "g11"
+   ]
+  },
+  {
+   "x": 920,
+   "y": 800,
+   "text": "подія не дійшла",
+   "t": "neutral",
+   "edges": [
+    "g18"
+   ]
+  },
+  {
+   "x": 330,
+   "y": 810,
+   "text": "member.removed",
+   "t": "success",
+   "edges": [
+    "g13"
+   ]
+  },
+  {
+   "x": 745,
+   "y": 810,
+   "text": "group.deleted",
+   "t": "success",
+   "edges": [
+    "g14"
+   ]
+  },
+  {
+   "x": 540,
+   "y": 1075,
+   "text": "4003 / 4004",
+   "t": "resp",
+   "edges": [
+    "g17"
+   ]
+  }
+ ],
+ "intro": {
+  "heading": "Як звичайна форма закриває чужий сокет?",
+  "hint": "Натисни на <b>будь-який блок</b>, щоб побачити код.<br><br>Сценарій <b>③</b> показує, що буде, коли channel layer недоступний.",
+  "legend": [
+   {
+    "t": "req",
+    "text": "HTTP-запит і виклик сервісу"
+   },
+   {
+    "t": "success",
+    "text": "Подія після коміту"
+   },
+   {
+    "t": "error",
+    "text": "Відмова, збій або закриття"
+   },
+   {
+    "t": "resp",
+    "dash": true,
+    "text": "Відповідь або close-кадр у браузер"
+   }
+  ],
+  "example": {
+   "title": "Приклад на схемі",
+   "html": "У групі «Команда розробки» (нехай pk = 7) власниця <code>demo_alice</code> виключає <code>demo_carol</code>, у якої саме відкритий чат. Сокет Кароль має закритися одразу, а не тоді, коли вона щось напише."
+  }
+ }
+};
+</script>
+<script src="_engine/flow.js"></script>
+</body>
+</html>

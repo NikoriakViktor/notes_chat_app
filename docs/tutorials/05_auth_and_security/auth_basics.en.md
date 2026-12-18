@@ -31,6 +31,9 @@ A passport without a ticket — you won't be let in. A ticket without a passport
 
 ---
 
+!!! tip "Interactive diagram"
+    [Login, session and CSRF: wrong password, next, 403, logout](../../interactive/auth_login_flow.html){ target=_blank } (in Ukrainian)
+
 ## Django Auth components
 
 ```python

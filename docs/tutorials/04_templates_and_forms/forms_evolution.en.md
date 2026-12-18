@@ -6,6 +6,9 @@
 
 ---
 
+!!! tip "Interactive diagram"
+    [Form and view data flow: GET, POST success, POST error](../../interactive/django_form_data_flow.html){ target=_blank } (in Ukrainian)
+
 ## Why learn three levels
 
 Django forms solve **two independent tasks**:

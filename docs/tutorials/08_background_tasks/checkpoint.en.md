@@ -89,6 +89,7 @@ The browser toast in a real browser is checked here by the `SeleniumReminderToas
 | Every reminder arrives twice | the email is sent before the `is_sent` mark, without `select_for_update`, and runs overlap (two `celery-beat`, a long run, redelivery) | "claim, then act": `select_for_update(skip_locked=True)` + `is_sent=True` before the email (see [Implementation](implementation.md#why-the-task-must-be-idempotent)); Beat as one instance |
 | After worker downtime a series of "daily" emails arrives, one per minute | the next reminder is created in the past (`remind_at + delta`) | `while next_at <= now: next_at += delta` |
 | The email did not arrive, the log shows `Не вдалося надіслати нагадування <id>` | SMTP is unavailable; `is_sent` was reset to `False` | fix `EMAIL_*`; the next Beat run sends the email by itself |
+| The email did not arrive, the worker log shows `Нагадування <id> не надіслано: у користувача <id> немає email` | the note owner's `email` is empty; the reminder is marked `is_sent=True` | add an email to the profile; this reminder is not sent again |
 | The email does not arrive in the mailbox | `EMAIL_BACKEND` = `console` | look at `docker compose logs celery-worker`; for real mail, the SMTP `EMAIL_*` variables |
 | The toast does not appear | the user is not logged in (`302`), the reminder is older than an hour, or it was already shown in this session | DevTools → Network → `/reminders/check/` → JSON; clear `sessionStorage` |
 | A monthly repeat goes from January 31 → March 1 | `timedelta(days=30)` instead of `relativedelta(months=1)` | `relativedelta` |
@@ -120,6 +121,7 @@ sent = 0
 for reminder in batch:
     user = reminder.note.user
     if not user.email:
+        logger.warning('Нагадування %s не надіслано: у користувача %s немає email', reminder.pk, user.pk)
         continue
     try:
         send_mail(
@@ -138,7 +140,8 @@ return sent
 2. `select_for_update(skip_locked=True, of=('self',))` inside `transaction.atomic()`: the `Reminder` rows are locked until the commit; a parallel run skips them. `of=('self',)` does not lock the note and user rows from the JOIN.
 3. `is_sent=False` in the filter + `update(is_sent=True)` **before** sending: the next Beat pass will no longer pick up this reminder. One `UPDATE` for the whole batch, and only the `is_sent` column changes.
 4. `_schedule_next` creates the next reminder for `daily` / `weekly` / `monthly` with `get_or_create`, and never in the past.
-5. The emails go out after the commit; an SMTP error → a log entry + `is_sent=False` → a retry a minute later.
+5. The emails go out after the commit; an SMTP error → a log entry + `is_sent=False` → a retry by the next Beat run a minute later, with no attempt limit (this task does not use Celery retry).
+6. A user without an email → `logger.warning`, the reminder stays `is_sent=True` so it is not taken every minute.
 
 The diagram of two overlapping runs is in the [Implementation](implementation.md#why-the-task-must-be-idempotent).
 

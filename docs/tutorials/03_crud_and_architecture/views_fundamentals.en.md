@@ -5,6 +5,9 @@
 
 ---
 
+!!! tip "Interactive diagram"
+    [HTTP request path: ASGI → middleware → URL → view → template](../../interactive/request_lifecycle.html){ target=_blank } (in Ukrainian)
+
 ## Why views — the HTTP Request/Response cycle
 
 ```
@@ -197,6 +200,9 @@ note = get_object_or_404(Note, pk=pk, user=request.user)
 ```
 
 ---
+
+!!! tip "Interactive diagram"
+    [Editing and deleting a note: update_note, PRG, CASCADE](../../interactive/crud_update_delete_flow.html){ target=_blank } (in Ukrainian)
 
 ## PRG Pattern — Post/Redirect/Get
 

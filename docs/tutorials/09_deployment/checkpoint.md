@@ -164,7 +164,7 @@ System check identified 5 issues (0 silenced).
 | CSRF + ngrok | `settings.py` — `CSRF_TRUSTED_ORIGINS` з `NGROK_DOMAIN` |
 | `entrypoint.sh` ланцюг | migrate → collectstatic → (superuser) → (seed) → uvicorn |
 | Consumer lifecycle | `notes_app/consumers.py` — `connect` / `receive` / `chat_message` / `disconnect` |
-| `database_sync_to_async` | `consumers.py` — `check_membership`, `load_history`, `save_message` |
+| `database_sync_to_async` | `consumers.py` — `check_access`, `load_history`, `save_message` |
 | XSS захист у JS | `notes_app/static/notes_app/js/group_chat.js` — `escapeHtml()` |
 | IDOR захист | `notes_app/views.py` — особисті об'єкти `get_object_or_404(Model, pk=pk, user=request.user)`, нотатки — Q-фільтр + перевірка власника |
 | Q-фільтр групи | `notes_app/selectors.py` — `Q(user=user) \| Q(group__in=user_groups)` |

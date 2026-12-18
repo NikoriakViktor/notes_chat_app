@@ -184,6 +184,9 @@ def flood_events_get_visible_for(*, user) -> QuerySet:
 
 ---
 
+!!! tip "Interactive diagram"
+    [QuerySet → SQL: laziness, select_related, prefetch_related, N+1](../interactive/orm_queryset_flow.html){ target=_blank } (in Ukrainian)
+
 ## Centralizing ORM optimizations
 
 The main technical advantage of Selectors is that **N+1 is solved in one place**.

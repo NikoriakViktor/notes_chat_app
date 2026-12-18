@@ -94,12 +94,14 @@ sequenceDiagram
     C->>C: scope["user"] ← AuthMiddlewareStack (session cookie)
     C->>DB: group membership check (database_sync_to_async)
     alt authenticated + member
-        C->>DB: SELECT the latest 50 ChatMessage
-        C-->>B: history JSON
         C->>RL: group_add(room_group_name, channel_name)
         C-->>B: WebSocket accepted
-    else anonymous or not a member
-        C-->>B: close(4003 or 4004)
+        C->>DB: SELECT the latest 50 ChatMessage
+        C-->>B: history JSON
+    else anonymous / not a member / no such group
+        C-->>B: WebSocket accepted
+        C-->>B: close(4001 / 4003 / 4004)
+        Note over B: group_chat.js shows the reason,<br>no reconnect
     end
 ```
 

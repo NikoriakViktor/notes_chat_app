@@ -130,6 +130,9 @@ Django performs SET_NULL automatically as part of the cascading delete:
 
 ---
 
+!!! tip "Interactive diagram"
+    [Group sharing: 200, 302, 404 and 403](../../interactive/group_sharing_flow.html){ target=_blank } (in Ukrainian)
+
 ## Q-filter: "mine or the group's"
 
 ```python
