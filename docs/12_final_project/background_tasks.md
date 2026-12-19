@@ -27,8 +27,8 @@ flowchart TD
     Django -->|JSON| Browser
     Browser -->|Bootstrap Toast| User["👤 Користувач"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     class Beat,Broker,Worker,DB,Browser,Django step;
     class Email,User success;

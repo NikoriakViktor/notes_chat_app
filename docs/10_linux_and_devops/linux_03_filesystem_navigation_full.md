@@ -33,8 +33,8 @@ flowchart TD
     Var --> Log["/var/log — логи"]
     Etc --> Nginx["/etc/nginx — конфіг Nginx"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Root,Home,Etc,Var,Usr,Tmp,Opt,Srv,Projects,Log,Nginx step;
     class Student,Django success;
 ```

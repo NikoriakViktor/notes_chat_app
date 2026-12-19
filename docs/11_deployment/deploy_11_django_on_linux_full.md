@@ -24,9 +24,9 @@ flowchart TD
     AppServer --> Nginx["Nginx приймає запити<br>і проксує до app server"]
     Nginx --> Users["Користувачі"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class Local,Git,Server,Venv,Migrate,Static,AppServer,Nginx step;
     class Users success;
     class Env warning;
