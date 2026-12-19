@@ -5516,8 +5516,8 @@
     Server --&gt; App["Django app&lt;br&gt;(Gunicorn/Uvicorn)"]
     App --&gt; Users["Site users&lt;br&gt;(browser)"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Dev,Git,Server,App step;
     class Users success;</code></pre>
 <p>Here is what a typical path looks like:</p>
@@ -5539,8 +5539,8 @@
     Django --&gt; Cache["Redis&lt;br&gt;(port 6379)"]
     Django --&gt; Static["Static files&lt;br&gt;(/var/www/static)"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Internet,Nginx,Gunicorn,DB,Cache,Static step;
     class Django success;</code></pre>
 <p>Each component is a separate program on the server. They all run in parallel and communicate with each other via the network or the filesystem.</p>
