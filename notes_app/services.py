@@ -2,7 +2,7 @@
 services.py — INSERT / UPDATE / DELETE with business logic.
 
 Детально про services і selectors:
-https://nikoriakviktor.github.io/notes_chat_app/tutorials/03_crud_and_architecture/services_and_selectors/
+https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/services_and_selectors/
 """
 import logging
 

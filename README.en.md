@@ -108,7 +108,7 @@ The book is built with [Zensical](https://zensical.org/) (the successor of Mater
 Zensical doesn't run `mkdocs-static-i18n`, so `tools/build_site.py` builds both languages: Ukrainian into `site/`,
 English (`*.en.md`, menu labels from `nav_translations`) into `site/en/`.
 
-**Online:** https://nikoriakviktor.github.io/notes_chat_app/
+**Online:** https://nikoriak.dev/notes_chat_app/
 
 ### Local preview
 

@@ -6,7 +6,7 @@
 
 ### Структура документації
 
-**Онлайн:** https://nikoriakviktor.github.io/notes_chat_app/
+**Онлайн:** https://nikoriak.dev/notes_chat_app/
 
 | Розділ | Опис |
 |--------|------|
@@ -138,7 +138,7 @@ flowchart TD
 Zensical не запускає `mkdocs-static-i18n`, тому `tools/build_site.py` збирає дві мови: українську в `site/`,
 англійську (`*.en.md`, меню з `nav_translations`) у `site/en/`.
 
-**Онлайн:** https://nikoriakviktor.github.io/notes_chat_app/
+**Онлайн:** https://nikoriak.dev/notes_chat_app/
 
 ### Локальний перегляд
 
