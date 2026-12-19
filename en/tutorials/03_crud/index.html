@@ -2255,7 +2255,7 @@ This is a <strong>business decision</strong>, not a technical one. Think about t
 <p>The most common performance bug in Django — Django makes 1 + N SQL queries instead of 1.</p>
 </blockquote>
 <h3 id="the-connection-with-lazy-evaluation">The connection with lazy evaluation<a class="headerlink" href="#the-connection-with-lazy-evaluation" title="Permanent link">&para;</a></h3>
-<p>N+1 happens <strong>precisely because</strong> a QuerySet is lazy. The student already knows that <code>for note in notes:</code> materializes one SELECT. But as soon as <code>note.notebook</code> appears in the template, Django does not know that <code>notebook</code> will be needed for every note, and makes a separate SELECT for each one:</p>
+<p>N+1 happens <strong>precisely because</strong> a QuerySet is lazy. You already know that <code>for note in notes:</code> materializes one SELECT. But as soon as <code>note.notebook</code> appears in the template, Django does not know that <code>notebook</code> will be needed for every note, and makes a separate SELECT for each one:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>{% for note in notes %}
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    {{ note.notebook.title }}   ← for each note: SELECT FROM notebooks WHERE id=?
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>{% endfor %}

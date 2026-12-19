@@ -1205,10 +1205,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#01-what-the-student-will-learn" class="md-nav__link">
+  <a href="#01-what-you-will-learn" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        01. What the student will learn
+        01. What you will learn
       </span>
     </span>
   </a>
@@ -1750,15 +1750,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15-common-student-mistakes" class="md-nav__link">
+  <a href="#15-common-beginner-mistakes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        15. Common student mistakes
+        15. Common beginner mistakes
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="15. Common student mistakes">
+    <nav class="md-nav" aria-label="15. Common beginner mistakes">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1811,15 +1811,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#16-practical-exercises-for-students" class="md-nav__link">
+  <a href="#16-practical-exercises" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        16. Practical exercises for students
+        16. Practical exercises
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="16. Practical exercises for students">
+    <nav class="md-nav" aria-label="16. Practical exercises">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2233,7 +2233,7 @@
 
 <h1 id="crispy-notes-project-sync-vs-async-django">Crispy Notes Project: Sync vs Async Django<a class="headerlink" href="#crispy-notes-project-sync-vs-async-django" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>A learning project for the Python/Django course.
+<p>A learning project of the Python/Django book.
 It demonstrates <strong>synchronous</strong> and <strong>asynchronous</strong> Django side by side on the same code.</p>
 </blockquote>
 <hr />
@@ -2251,7 +2251,7 @@ We <strong>don't rewrite it from scratch</strong> — we add async capabilities 
 <p>Async views and the async ORM show <strong>how</strong> to write async code.
 The group chat shows <strong>why</strong> async is needed — sync simply doesn't fit here.</p>
 <hr />
-<h2 id="01-what-the-student-will-learn">01. What the student will learn<a class="headerlink" href="#01-what-the-student-will-learn" title="Permanent link">&para;</a></h2>
+<h2 id="01-what-you-will-learn">01. What you will learn<a class="headerlink" href="#01-what-you-will-learn" title="Permanent link">&para;</a></h2>
 <p>After completing this project you will understand:</p>
 <p><strong>Async views and the ORM:</strong>
 - [ ] Why <code>async def view</code> doesn't become useful just because you wrote <code>async</code>
@@ -2474,7 +2474,7 @@ is implemented directly in <code>consumers.py</code> (Django Channels) without s
 <hr />
 <h2 id="04-the-async-version-what-we-added-and-why">04. The async version: what we added and why<a class="headerlink" href="#04-the-async-version-what-we-added-and-why" title="Permanent link">&para;</a></h2>
 <p>We added new files <strong>without changing</strong> the sync code.
-A student can open <code>views.py</code> and <code>async_views.py</code> side by side and see the difference.</p>
+You can open <code>views.py</code> and <code>async_views.py</code> side by side and see the difference.</p>
 <h3 id="how-an-async-request-works">How an async request works<a class="headerlink" href="#how-an-async-request-works" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>sequenceDiagram
     participant Browser as Browser
@@ -2595,7 +2595,7 @@ A student can open <code>views.py</code> and <code>async_views.py</code> side by
 </table>
 <p>Rewriting the whole project in async without a real bottleneck means
 overengineering + more complex code + the same results.</p>
-<p><strong>We convert only Notes</strong> so the student can compare the architecture.
+<p><strong>We convert only Notes</strong> so you can compare the architecture.
 <strong>The group chat</strong> is a separate use case where async is the only correct choice (→ section 18).</p>
 <hr />
 <h2 id="06-running-sync-django-with-runserver">06. Running sync Django with runserver<a class="headerlink" href="#06-running-sync-django-with-runserver" title="Permanent link">&para;</a></h2>
@@ -3212,7 +3212,7 @@ use PostgreSQL with a connection pool.</p>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="c1"># Open http://localhost:8089 and start the test</span>
 </code></pre></div>
 <hr />
-<h2 id="15-common-student-mistakes">15. Common student mistakes<a class="headerlink" href="#15-common-student-mistakes" title="Permanent link">&para;</a></h2>
+<h2 id="15-common-beginner-mistakes">15. Common beginner mistakes<a class="headerlink" href="#15-common-beginner-mistakes" title="Permanent link">&para;</a></h2>
 <h3 id="-mistake-1-sync-orm-in-an-async-view">❌ Mistake 1: Sync ORM in an async view<a class="headerlink" href="#-mistake-1-sync-orm-in-an-async-view" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">bad_note_detail</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
 <a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># ← SynchronousOnlyOperation!</span>
@@ -3271,7 +3271,7 @@ use PostgreSQL with a connection pool.</p>
 <a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'note.html'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'note'</span><span class="p">:</span> <span class="n">note</span><span class="p">})</span>
 </code></pre></div>
 <hr />
-<h2 id="16-practical-exercises-for-students">16. Practical exercises for students<a class="headerlink" href="#16-practical-exercises-for-students" title="Permanent link">&para;</a></h2>
+<h2 id="16-practical-exercises">16. Practical exercises<a class="headerlink" href="#16-practical-exercises" title="Permanent link">&para;</a></h2>
 <h3 id="exercise-1-compare-the-code">Exercise 1: Compare the code<a class="headerlink" href="#exercise-1-compare-the-code" title="Permanent link">&para;</a></h3>
 <p>Open <code>views.py:note_list()</code> and <code>async_views.py:async_note_list()</code> side by side.
 Find all the lines that changed. Write them down in a table:</p>

@@ -2255,7 +2255,7 @@ QuerySet API → selectors/services архітектура → тонкі views.
 <p>Найпоширеніший перформанс-баг у Django — Django робить 1 + N SQL запитів замість 1.</p>
 </blockquote>
 <h3 id="звязок-з-lazy-evaluation">Зв'язок з lazy evaluation<a class="headerlink" href="#звязок-з-lazy-evaluation" title="Permanent link">&para;</a></h3>
-<p>N+1 виникає <strong>саме тому</strong>, що QuerySet ліниий. Студент вже знає, що <code>for note in notes:</code> матеріалізує один SELECT. Але щойно в шаблоні з'являється <code>note.notebook</code> — Django не знає, що <code>notebook</code> буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:</p>
+<p>N+1 виникає <strong>саме тому</strong>, що QuerySet ліниий. Ти вже знаєш, що <code>for note in notes:</code> матеріалізує один SELECT. Але щойно в шаблоні з'являється <code>note.notebook</code> — Django не знає, що <code>notebook</code> буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>{% for note in notes %}
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    {{ note.notebook.title }}   ← для кожного note: SELECT FROM notebooks WHERE id=?
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>{% endfor %}

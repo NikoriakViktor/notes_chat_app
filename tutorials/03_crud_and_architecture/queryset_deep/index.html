@@ -5159,7 +5159,7 @@
 <p>Найпоширеніший перформанс-баг у Django — Django робить 1 + N SQL запитів замість 1.</p>
 </blockquote>
 <h3 id="чому-виникає-n1">Чому виникає N+1<a class="headerlink" href="#чому-виникає-n1" title="Permanent link">&para;</a></h3>
-<p>N+1 виникає <strong>саме тому</strong>, що QuerySet лінивий. Студент вже знає, що <code>for note in notes:</code> матеріалізує один SELECT. Але щойно в шаблоні з'являється <code>note.notebook</code> — Django не знає, що <code>notebook</code> буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:</p>
+<p>N+1 виникає <strong>саме тому</strong>, що QuerySet лінивий. Ти вже знаєш, що <code>for note in notes:</code> матеріалізує один SELECT. Але щойно в шаблоні з'являється <code>note.notebook</code> — Django не знає, що <code>notebook</code> буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{% for note in notes %}
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    {{ note.notebook.title }}   ← для кожного note: SELECT FROM notebooks WHERE id=?
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>{% endfor %}
