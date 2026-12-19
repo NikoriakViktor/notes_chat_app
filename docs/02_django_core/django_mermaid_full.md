@@ -20,8 +20,8 @@ graph TD
     MW_OUT -->|Заголовки / Cookies| WebServer
     WebServer -->|HTTP Response| Browser
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Browser,WebServer,MW_IN,MW_OUT,URLDisp,ORM,Tmpl,DB step;
     class View success;
 ```
@@ -78,10 +78,10 @@ flowchart TD
     BookUrls -->|"path: int:pk /<br>/api/books/42/"| BookDetail["BookDetailView<br>Деталі книги pk=42"]
     BookUrls -->|path: нічого не збіглось| NotFound
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     class Req,Admin,UserUrls,BookList step;
     class Root,APIUrls,BookUrls decision;
     class BookDetail success;
@@ -119,8 +119,8 @@ graph TD
     S2_out --> S1_out["Middleware 1 out<br>Security headers"]
     S1_out --> Response[HTTP Response]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Request,S1,S2,S3,S4,S4_out,S3_out,S2_out,S1_out step;
     class View,Response success;
 ```
@@ -154,8 +154,8 @@ graph LR
     CONN -->|raw data| SQL_GEN
     SQL_GEN -->|hydration| PO
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Model,QS,SQL_GEN,CONN,PG step;
     class PO success;
 ```
@@ -183,8 +183,8 @@ graph TD
     App1 --> Admin_py["admin.py<br>Адмін реєстрація"]
     App1 --> Migrations["migrations/<br>0001_initial.py..."]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
     class Root,Manage,Settings,URLs,WSGI,ASGI,Models,Views,AppURLs,Templates,Admin_py,Migrations step;
     class Config,App1,App2 decision;
 ```
@@ -266,8 +266,8 @@ flowchart LR
 
     Django -->|"request.user"| User
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class User,Browser,DB step;
     class Django success;
 ```
@@ -294,8 +294,8 @@ flowchart TB
 
     Session --> User
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Request,Cookie,Session step;
     class User success;
 ```
@@ -334,10 +334,10 @@ flowchart LR
 
     Expire --> Anonymous
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     class Login,Logout step;
     class Expire warning;
     class Auth success;
@@ -369,8 +369,8 @@ flowchart TB
 
     SessionDB --> User
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Browser,Cookie,Django,SessionDB step;
     class User success;
 ```
@@ -422,10 +422,10 @@ graph TD
         Note2[Тисячі паралельних з'єднань]
     end
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     class W_Nginx,W_Gunicorn,A_Nginx,A_Uvicorn,EL,T1,T2,T3,T4 step;
     class W1,W2 warning;
     class W3,W4,Note2 success;
@@ -459,8 +459,8 @@ graph TD
     PG_Exec -->|Result set| Pool
     Pool -->|Python objects| ORM
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class ORM,PG_Auth,PG_Parser,PG_Exec,PG_Storage step;
     class Pool warning;
 ```
@@ -487,8 +487,8 @@ graph LR
     
     CeleryW --> Flower
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class User,DjangoView,Redis,CeleryW,Email,Flower step;
     class Note1 success;
 ```
@@ -522,8 +522,8 @@ graph TD
     DjApp -->|Tasks| CeleryQ[Celery Workers]
     CeleryQ --> PG
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Client,Nginx,Disk,Gunicorn,W1,W2,W3,W4,PG,RedisDB,CeleryQ step;
     class DjApp success;
 ```
@@ -583,9 +583,9 @@ graph TD
     
     AdminSite -->|"auth check<br>is_staff=True"| Auth[Authentication System]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class Dev,User,BA,UA,OtherAdmin,ORM_A,DB_A step;
     class AdminSite success;
     class Auth warning;
@@ -615,9 +615,9 @@ graph TD
     CeleryQ --> CW1[Celery Worker 1]
     CeleryQ --> CW2[Celery Worker 2]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class Internet,LB,Nginx1,Nginx2,PG_Master,PG_Read,CeleryQ,CW1,CW2 step;
     class App1,App2,App3,App4 success;
     class Redis_Cluster warning;

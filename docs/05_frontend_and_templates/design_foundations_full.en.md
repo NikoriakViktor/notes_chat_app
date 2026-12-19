@@ -114,9 +114,9 @@ graph TD
     E --> F[Subsections / Details]
     F -.->|Breadcrumbs| E
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class B,C,D,E step;
     class F success;
     class A warning;
@@ -152,8 +152,8 @@ graph TD
         C --- F
     end
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class H,S,F step;
     class C success;
 ```
@@ -203,9 +203,9 @@ graph TD
     C -.-> G["components/confirm_modal.html"]
     D -.-> H["crispy_forms FormHelper + Layout"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class B,C,D step;
     class E,F,G,H success;
     class A warning;
@@ -283,10 +283,10 @@ graph LR
     C -->|Clicks the CTA| E[Creates the first item]
     E --> D
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class A,E step;
     class B decision;
     class D success;
@@ -426,9 +426,9 @@ graph TD
         I -->|renders via| J["{% crispy form %}"]
     end
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class A,B,C,G,H,I step;
     class D,E,J success;
     class F warning;
@@ -661,8 +661,8 @@ graph TD
     D -->|Compilation and Rendering| E[Compiled HTML string]
     E -->|HTTP Response| A
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class A,B,C,D step;
     class E success;
 ```
@@ -694,9 +694,9 @@ graph TD
     E -->|"{% extends 'base_dashboard.html' %}"| B
     F -->|"{% extends 'base_public.html' %}"| C
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class B,C step;
     class D,E,F success;
     class A warning;
@@ -712,8 +712,8 @@ graph LR
     A -->|"{% include 'components/pagination.html' %}"| C[pagination.html]
     A -->|"{% include 'components/navbar.html' %}"| D[navbar.html]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class A step;
     class B,C,D success;
 ```
@@ -772,9 +772,9 @@ graph TD
     E -->|Template Pack injection| F[Styled HTML Output]
     F --> G[Browser]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class A,B,C,D step;
     class F,G success;
     class E warning;
@@ -796,9 +796,9 @@ graph TD
     B --> H["Template: {% crispy form %}"]
     H --> I[Fully Styled Bootstrap Form]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class A,B,C,D,E,F,G step;
     class I success;
     class H warning;
@@ -848,11 +848,11 @@ graph TD
     F -->|Injects .is-invalid CSS| G[Re-render with Bootstrap validation states]
     G --> A
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class A,B,F step;
     class C decision;
     class D success;

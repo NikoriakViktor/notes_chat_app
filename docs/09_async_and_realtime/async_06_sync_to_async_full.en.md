@@ -178,8 +178,8 @@ graph TD
     AV -->|sync_to_async| ORM
     SM -->|async_to_sync| AC
 
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class AV,AC success;
     class ORM,SM warning;
 ```
@@ -199,8 +199,8 @@ graph LR
     C -->|Context switch ⚠️| B
     B --> A
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     class A,B,D step;
     class C,E error;
 ```

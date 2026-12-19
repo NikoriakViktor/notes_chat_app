@@ -222,8 +222,8 @@ flowchart TD
     H --> I["9. Перевірити coverage"]
     I --> J["10. Автоматизувати через CI/CD<br>(GitHub Actions)"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     class A,B,C,D,E,F,G,H,I step;
     class J success;

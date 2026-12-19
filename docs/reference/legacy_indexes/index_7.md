@@ -30,8 +30,8 @@ flowchart TD
     G --> H["08 — Benchmarking<br>Як об'єктивно порівняти sync і async?"]
     H --> I["09 — Use Cases<br>Коли async справді потрібен?"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     class A,B,C,D,E,F,G,H step;
     class I success;

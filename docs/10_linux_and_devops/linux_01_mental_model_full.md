@@ -123,8 +123,8 @@ flowchart LR
     Server --> App["Django app<br>(Gunicorn/Uvicorn)"]
     App --> Users["Користувачі сайту<br>(браузер)"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Dev,Git,Server,App step;
     class Users success;
 ```
@@ -151,8 +151,8 @@ flowchart TD
     Django --> Cache["Redis<br>(port 6379)"]
     Django --> Static["Static files<br>(/var/www/static)"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Internet,Nginx,Gunicorn,DB,Cache,Static step;
     class Django success;
 ```

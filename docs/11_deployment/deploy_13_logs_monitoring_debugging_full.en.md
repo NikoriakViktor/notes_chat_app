@@ -124,10 +124,10 @@ flowchart TD
     Static -->|yes| FixStatic["collectstatic + check the Nginx alias"]
     Static -->|no| Config["Check ALLOWED_HOSTS and .env"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     class Logs step;
     class SSH,Nginx,Gunicorn,DB,Static decision;
     class StartNginx,StartGunicorn,FixDB,FixStatic,Config success;

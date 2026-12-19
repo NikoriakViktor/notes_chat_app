@@ -17,9 +17,9 @@ flowchart TD
     APT --> System["Встановлюється в /usr/bin, /usr/lib<br>— для всієї системи"]
     PIP --> Venv["Краще встановлювати у virtualenv<br>— ізольовано для проєкту"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class OS,APT,Python,PIP step;
     class Venv success;
     class System warning;
@@ -125,8 +125,8 @@ flowchart TD
     System --> P2["project_B/.venv/<br>Django 4.2, pillow 10.0"]
     System --> P3["project_C/.venv/<br>FastAPI, sqlalchemy"]
 
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
     class P1,P2,P3 success;
     class System warning;
 ```

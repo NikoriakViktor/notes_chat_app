@@ -204,8 +204,8 @@ flowchart TD
     CMD5 --> CMD6["python manage.py migrate"]
     CMD6 --> CMD7["systemctl restart myapp"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
     class Dev,CMD1,CMD2,CMD3,CMD4,CMD5,CMD6,CMD7 step;
     class MakeRun,MakeTest,MakeLint,MakeDeploy success;
 ```

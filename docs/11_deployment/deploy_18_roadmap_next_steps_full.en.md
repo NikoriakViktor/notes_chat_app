@@ -19,8 +19,8 @@ flowchart TD
     L4 --> L5["Level 5<br>DevOps basics"]
     L5 --> L6["Level 6<br>Cloud and beyond"]
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     class L1,L2,L3,L4,L5 step;
     class Start,L6 success;
@@ -211,8 +211,8 @@ flowchart LR
     Next2 --> Future
     Next3 --> Future
 
-    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px;
-    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
 
     class Start,Now,Next1,Next2,Next3 step;
     class Future success;
