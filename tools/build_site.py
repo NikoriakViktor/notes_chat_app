@@ -98,6 +98,8 @@ def build_language(config: dict, locale: str, work: Path) -> None:
         "INHERIT": str(CONFIG),
         "docs_dir": "docs",
         "site_dir": "site",
+        # the temporary config lives elsewhere: give the theme overrides by absolute path
+        "theme": {"custom_dir": str(ROOT / "overrides")},
         "extra": {
             "alternate": [
                 {"name": langs["uk"].get("name", "Українська"), "link": site_url, "lang": "uk"},
@@ -109,7 +111,7 @@ def build_language(config: dict, locale: str, work: Path) -> None:
         en = langs["en"]
         override.update(
             site_url=f"{site_url}{EN_DIR}/",
-            theme={"language": "en"},
+            theme={"language": "en", "custom_dir": str(ROOT / "overrides")},
             nav=translate_nav(config["nav"], en.get("nav_translations") or {}),
         )
         for key in ("site_name", "site_description", "copyright"):
