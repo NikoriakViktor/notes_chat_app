@@ -6,7 +6,7 @@
 
 ## 1. Why you need this
 
-Individual examples are useful, but in real learning a student needs a route.
+Individual examples are useful, but in real learning you need a route.
 
 Not just:
 
@@ -27,7 +27,7 @@ But like this:
 6. Here is when we add Selenium.
 ```
 
-This file is the final practical lesson. It brings all the previous topics together into one project.
+This file is the final practical chapter. It brings all the previous topics together into one project.
 
 ---
 
@@ -366,7 +366,7 @@ class NoteFormTest(TestCase):
         self.assertIn("title", form.errors)
 ```
 
-What the student should notice:
+What to notice:
 
 - a form test does not need a browser;
 - a form test does not need to create a Note in the DB;

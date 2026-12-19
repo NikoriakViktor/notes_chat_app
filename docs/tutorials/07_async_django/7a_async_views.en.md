@@ -205,7 +205,7 @@ Django 4.1 added native async ORM methods:
 
 ---
 
-## Common student mistakes
+## Common beginner mistakes
 
 ### ❌ Mistake 1: Sync ORM in an async view
 

@@ -1,6 +1,6 @@
 # Asynchronous Django: from the basics to production
 
-> A series of learning documents for students of the Python/Django course.
+> A series of learning documents on Python and Django.
 > Topic: asynchronous programming — from Python asyncio to real Django projects.
 
 ---

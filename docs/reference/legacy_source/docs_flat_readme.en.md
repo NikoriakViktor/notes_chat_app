@@ -322,5 +322,5 @@ pytest notes_app/tests/ --tb=short
 
 ---
 
-*This lesson is part of the [Python course](legacy_missing_reference.md).  
-Previous lesson: Django Auth | Next lesson: Django REST Framework*
+*This material comes from an archived series ([about missing materials](legacy_missing_reference.md)).  
+Previous topic: Django Auth | Next topic: Django REST Framework*

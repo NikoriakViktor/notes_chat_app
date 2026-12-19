@@ -43,9 +43,9 @@ a reliable, secure and scalable product. Instagram was launched by two developer
 
 ---
 
-## What you will learn in this course
+## What you will learn in this book
 
-By the end of the course you will build **notes_chat_app** — a complete, production-ready application:
+By the end of the book you will build **notes_chat_app** — a complete, production-ready application:
 
 ```
 notes_chat_app — what it can do:
@@ -60,9 +60,9 @@ notes_chat_app — what it can do:
   ✓ Docker Compose — one command starts everything
 ```
 
-### Course modules
+### Stages of the book
 
-| Module | Topic | What you will learn |
+| Stage | Topic | What you will learn |
 |--------|------|-------------|
 | 01 | First Django view | HTTP, URL, View, Template — the basic cycle |
 | 02 | First model | ORM, ModelForm, PRG, Django Messages |
@@ -197,7 +197,7 @@ More details: [03 — CRUD and models](../tutorials/03_crud.md)
 | [Prerequisites](prerequisites.md) | What to install: Python, Docker, Git, VSCode |
 | [Local setup](local_setup.md) | How to run it: `docker compose up --build` |
 | [Repository structure](repository_structure.md) | What lives where in the repository |
-| [How to use course](how_to_use_course.md) | How to read the materials effectively |
+| [How to read the book](how_to_use_course.md) | How to read the materials effectively |
 
 ---
 

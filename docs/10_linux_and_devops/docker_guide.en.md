@@ -18,7 +18,7 @@
 8. [Networking](#8-networking)
 9. [Common Mistakes](#9-common-mistakes)
 10. [Best Practices](#10-best-practices)
-11. [Official Images for the Python Advanced Course](#11-official-images-for-the-python-advanced-course)
+11. [Official Images for the Book Project](#11-official-images-for-the-book-project)
 
 ---
 
@@ -1225,7 +1225,7 @@ Compose:
 
 ---
 
-## 11. Official Images for the Python Advanced Course
+## 11. Official Images for the Book Project
 
 All the images listed are official and available on **[Docker Hub](https://hub.docker.com/)**.
 
@@ -1420,7 +1420,7 @@ docker run --rm -it ubuntu:24.04 bash -c "
 
 ---
 
-### Course images summary table
+### Project images summary table
 
 | Image | Version | Port | Purpose |
 |-------|--------|------|-------------|

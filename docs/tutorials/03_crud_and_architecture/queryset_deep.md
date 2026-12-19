@@ -80,7 +80,7 @@ class Employee(models.Model):
 
 ### Чому виникає N+1
 
-N+1 виникає **саме тому**, що QuerySet лінивий. Студент вже знає, що `for note in notes:` матеріалізує один SELECT. Але щойно в шаблоні з'являється `note.notebook` — Django не знає, що `notebook` буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:
+N+1 виникає **саме тому**, що QuerySet лінивий. Ти вже знаєш, що `for note in notes:` матеріалізує один SELECT. Але щойно в шаблоні з'являється `note.notebook` — Django не знає, що `notebook` буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:
 
 ```
 {% for note in notes %}

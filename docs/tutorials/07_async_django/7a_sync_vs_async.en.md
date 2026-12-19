@@ -136,7 +136,7 @@ sequenceDiagram
 ## The async version: what we added and why
 
 We added new files **without changing** the sync code.
-A student can open `views.py` and `async_views.py` side by side and see the difference.
+You can open `views.py` and `async_views.py` side by side and see the difference.
 
 ### How an async request works
 
@@ -197,7 +197,7 @@ Async is not "better". Async is "for a different kind of task".
 Rewriting the whole project in async without a real bottleneck is
 overengineering + more complex code + the same results.
 
-**We convert only Notes** so that a student can compare the architectures.
+**We convert only Notes** so that you can compare the architectures.
 **The group chat** is a separate use case where async is the only correct choice.
 
 ---

@@ -41,9 +41,9 @@
 
 ## 01 · ОГЛЯД
 
-> **Головне питання:** Чим `notes_chat_app` відрізняється від попередніх уроків?
+> **Головне питання:** Чим `notes_chat_app` відрізняється від попередніх кроків?
 >
-> У попередніх уроках — SQLite, `runserver`, без nginx, без Redis.
+> У попередніх кроках — SQLite, `runserver`, без nginx, без Redis.
 > Тут — production стек. Та сама Django логіка, але під справжнім навантаженням.
 
 ### Компоненти production стеку
@@ -89,7 +89,7 @@
 
 ### Чому production стек складніший
 
-| | Dev (попередні уроки) | Production (цей урок) |
+| | Dev (попередні кроки) | Production (цей крок) |
 |--|----------------------|----------------------|
 | **БД** | SQLite (файл) | PostgreSQL (контейнер) |
 | **Сервер** | `runserver` (WSGI) | Uvicorn (ASGI) |
@@ -1537,13 +1537,13 @@ docker compose run --rm web sh -c "
 
 ## 12 · SELENIUM У DOCKER
 
-> **Різниця від попередніх уроків:** тут Selenium запускається у окремому контейнері
+> **Різниця від попередніх кроків:** тут Selenium запускається у окремому контейнері
 > (не локально). Django test server і Chrome у різних контейнерах — потрібна special configuration.
 
 ### Проблема: localhost ≠ localhost між контейнерами
 
 ```
-БЕЗ Docker Selenium (попередні уроки):
+БЕЗ Docker Selenium (попередні кроки):
   Runner VM: Django test server (localhost:PORT) + Chrome (localhost:PORT) ✓
   Chrome бачить Django за localhost → OK
 

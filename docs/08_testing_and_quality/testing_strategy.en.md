@@ -2,7 +2,7 @@
 
 > The testing pyramid helps you choose the right level of verification.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

@@ -1,6 +1,6 @@
 # Step 10. REST API: notes for programs
 
-> The course project: **notes_chat_app**, the same one as in Steps 5–9.
+> The learning project: **notes_chat_app**, the same one as in Steps 5–9.
 >
 > **Result:** the notes are available not only to the browser but also to programs: `GET/POST /api/notes/`, `GET /api/notes/<id>/`, `POST /api/notes/<id>/pin/`, as JSON, with the same access rules as the HTML part.
 
@@ -34,7 +34,7 @@ You could write an API by hand with `JsonResponse`, but then every endpoint repe
 
 ---
 
-## The course project
+## The learning project
 
 The same `notes_chat_app`. This step adds:
 

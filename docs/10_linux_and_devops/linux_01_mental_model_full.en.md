@@ -94,7 +94,7 @@ Popular distributions:
 | **Arch Linux** | Experienced users, maximum control |
 | **Alpine Linux** | Docker images (very small size) |
 
-In this lesson we'll use **Ubuntu** — the most common choice for Django developers and cloud servers.
+In this part we'll use **Ubuntu** — the most common choice for Django developers and cloud servers.
 
 ---
 

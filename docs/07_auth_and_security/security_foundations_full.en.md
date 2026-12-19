@@ -1,6 +1,6 @@
 # Web Application Security Foundations — Security Foundations
 
-> **Audience:** Students with no prior cybersecurity knowledge.
+> **Audience:** Readers with no prior cybersecurity knowledge.
 >
 > **Goal:** Build a foundation — understand HOW an attacker thinks so you can build protection correctly.
 >
@@ -99,7 +99,7 @@ Availability:
 | **Integrity** | An attacker changes a price from $99 to $1 | Financial losses for the company |
 | **Availability** | A DDoS attack with 10 Gbps of traffic | The site is down → lost customers |
 
-> **Important for beginners:** Most students think of security only as
+> **Important for beginners:** Most beginners think of security only as
 > "don't let the password get stolen" (Confidentiality). But tampering with data (Integrity)
 > and making a system unavailable (Availability) are attacks too!
 

@@ -2,7 +2,7 @@
 
 > A Django Form validates data; Crispy Forms describes the Bootstrap layout without duplicating HTML.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

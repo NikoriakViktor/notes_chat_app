@@ -2,7 +2,7 @@
 
 > Template inheritance removes HTML duplication and creates a single UI structure.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

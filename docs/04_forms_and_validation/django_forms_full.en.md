@@ -888,7 +888,7 @@ POST request with errors:
 {{ form.as_div }}       {# each field in a <div> #}
 ```
 
-**Level 2 — django-bootstrap5 (recommended for the course):**
+**Level 2 — django-bootstrap5 (recommended in this book):**
 ```html
 {% load django_bootstrap5 %}
 

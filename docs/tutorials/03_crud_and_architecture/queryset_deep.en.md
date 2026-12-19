@@ -80,7 +80,7 @@ class Employee(models.Model):
 
 ### Why N+1 happens
 
-N+1 happens **precisely because** a QuerySet is lazy. The student already knows that `for note in notes:` materializes a single SELECT. But as soon as `note.notebook` appears in the template, Django does not know that `notebook` will be needed for every note, so it runs a separate SELECT for each one:
+N+1 happens **precisely because** a QuerySet is lazy. You already know that `for note in notes:` materializes a single SELECT. But as soon as `note.notebook` appears in the template, Django does not know that `notebook` will be needed for every note, so it runs a separate SELECT for each one:
 
 ```
 {% for note in notes %}

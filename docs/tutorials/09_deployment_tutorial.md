@@ -67,7 +67,7 @@ Selenium :4444 ← headless Chrome для E2E тестів
 
 ### Dev vs Production
 
-| | Dev (попередні уроки) | Production (notes_chat_app) |
+| | Dev (попередні кроки) | Production (notes_chat_app) |
 |--|----------------------|---------------------------|
 | **БД** | SQLite (файл) | PostgreSQL (окремий контейнер) |
 | **Сервер** | `runserver` (WSGI) | Uvicorn (ASGI) |

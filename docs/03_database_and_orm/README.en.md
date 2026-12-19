@@ -214,7 +214,7 @@ Group ──1:N──► ChatMessage  (author CASCADE, group CASCADE)
 
 ---
 
-## How this connects to the rest of the course
+## How this connects to the rest of the book
 
 ```text
 Part III: Models/ORM → Part VI: Selectors (read-only ORM)

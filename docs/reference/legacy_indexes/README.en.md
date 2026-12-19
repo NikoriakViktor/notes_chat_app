@@ -1,1 +1,1 @@
-# Legacy course indexes
+# Legacy chapter indexes

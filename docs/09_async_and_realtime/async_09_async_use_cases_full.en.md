@@ -356,7 +356,7 @@ Draw (or describe) the architecture of a Django application that processes uploa
 
 ---
 
-## Final summary of the whole lesson
+## Final summary of the whole part
 
 You have gone the full way from the basics to practice:
 

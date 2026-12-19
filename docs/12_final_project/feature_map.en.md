@@ -62,7 +62,7 @@ What is implemented in Notes Chat App and where it lives in the code.
 
 | Feature | Reason |
 |---------|---------|
-| DRF serializers / REST API | the course focuses on templates |
+| DRF serializers / REST API | the book focuses on templates |
 | Async HTTP views | `async_views.py` is absent from the current working tree |
 | Kubernetes | outside the scope of a learning project |
 | Production Docker | there is a Dockerfile, but it needs more work (SECRET_KEY, DEBUG, HTTPS) |

@@ -126,7 +126,7 @@ def users_list(request):
 
 ## 4. Common misconceptions and edge cases
 
-* **The "best match" trap:** Students often think Django looks for the most precise match. It does not — it takes the *first* one. If you put the `<str:name>/` route above `about/`, a request to `/about/` will be intercepted by the first route, and the view will receive the string `"about"` in the `name` variable. Always put static routes above dynamic ones.
+* **The "best match" trap:** Beginners often think Django looks for the most precise match. It does not — it takes the *first* one. If you put the `<str:name>/` route above `about/`, a request to `/about/` will be intercepted by the first route, and the view will receive the string `"about"` in the `name` variable. Always put static routes above dynamic ones.
 * **Debugging intuition:** When you see a `404` error in development mode (`DEBUG = True`), Django shows you the exact list of regular expressions and routes it checked, **in exactly the order in which it checked them**. This is your main tool for understanding where the system "took a wrong turn".
 
 ---

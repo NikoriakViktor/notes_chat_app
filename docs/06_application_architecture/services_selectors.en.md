@@ -2,7 +2,7 @@
 
 > A selector reads data, a service changes data, a view coordinates HTTP.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

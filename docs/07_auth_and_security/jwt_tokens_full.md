@@ -1,6 +1,6 @@
 # JWT і токени для API
 
-> **Для кого:** студенти, які вже мають REST API на DRF ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) з входом через сесію і хочуть відкрити його мобільному застосунку, боту чи фронтенду на іншому домені.
+> **Для кого:** читачі, які вже мають REST API на DRF ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) з входом через сесію і хочуть відкрити його мобільному застосунку, боту чи фронтенду на іншому домені.
 >
 > **Головне питання глави:** чим токен відрізняється від сесії, як влаштований JWT і як підключити його до DRF через `djangorestframework-simplejwt`.
 >

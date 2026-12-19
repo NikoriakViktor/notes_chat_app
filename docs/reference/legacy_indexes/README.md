@@ -1,1 +1,1 @@
-# Legacy course indexes
+# Архівні індекси розділів

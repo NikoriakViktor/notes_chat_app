@@ -1,6 +1,6 @@
 # Glossary
 
-Terms from the Django course and Notes Chat App. Sorted alphabetically (by English letter).
+Terms from the Django book and Notes Chat App. Sorted alphabetically (by English letter).
 
 ---
 

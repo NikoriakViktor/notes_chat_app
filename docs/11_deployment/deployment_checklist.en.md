@@ -2,7 +2,7 @@
 
 > A production checklist separates what is ready from what is merely desired.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

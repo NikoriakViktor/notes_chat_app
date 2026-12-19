@@ -1,8 +1,8 @@
 # 18. Roadmap and next steps
 
-## You have completed this lesson
+## You have completed this path
 
-If you've reached this file and worked through the whole lesson — congratulations. You are no longer afraid of Linux. You understand how your Python code lives on a real server.
+If you've reached this file and worked through the whole path — congratulations. You are no longer afraid of Linux. You understand how your Python code lives on a real server.
 
 But this is not the end — it is the beginning. DevOps and server-side development are a huge field of knowledge. This roadmap will help you understand where you are now and where to go next.
 
@@ -12,7 +12,7 @@ But this is not the end — it is the beginning. DevOps and server-side developm
 
 ```mermaid
 flowchart TD
-    Start["This lesson ✓"] --> L1["Level 1<br>Confident with Linux"]
+    Start["Path completed ✓"] --> L1["Level 1<br>Confident with Linux"]
     L1 --> L2["Level 2<br>I can run a backend"]
     L2 --> L3["Level 3<br>Automation"]
     L3 --> L4["Level 4<br>Containerization"]
@@ -30,7 +30,7 @@ flowchart TD
 
 ## Level 1. Using Linux with confidence
 
-**What you can do after this lesson:**
+**What you can do at this level:**
 
 - [ ] Navigate the file system (`cd`, `ls`, `pwd`, `find`)
 - [ ] Work with files (`cp`, `mv`, `rm`, `chmod`, `chown`)
@@ -48,7 +48,7 @@ flowchart TD
 
 ## Level 2. Being able to run a backend project
 
-**What you can do after this lesson:**
+**What you can do at this level:**
 
 - [ ] Install dependencies via `apt` and `pip`
 - [ ] Set up a `virtualenv`
@@ -66,7 +66,7 @@ flowchart TD
 
 ## Level 3. Automating your work
 
-**What you can do after this lesson:**
+**What you can do at this level:**
 
 - [ ] Write Bash scripts with variables, conditions, and loops
 - [ ] Use `set -e` and exit codes
@@ -83,7 +83,7 @@ flowchart TD
 
 ## Level 4. Containerization
 
-**What you can do after this lesson:**
+**What you can do at this level:**
 
 - [ ] Write a `Dockerfile` for Django
 - [ ] Build and run Docker images
@@ -100,7 +100,7 @@ flowchart TD
 
 ## Level 5. DevOps basics
 
-**What you can do after this lesson:**
+**What you can do at this level:**
 
 - [ ] Understand a CI/CD pipeline
 - [ ] Write a basic GitHub Actions workflow
@@ -199,7 +199,7 @@ After that you have a real production server and hands-on deployment experience.
 
 ---
 
-## Summary of the whole lesson
+## Summary of the whole path
 
 ```mermaid
 flowchart LR

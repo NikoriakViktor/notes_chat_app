@@ -42,7 +42,7 @@
 | [Docker Compose](../11_deployment/deploy_15_docker_compose_full.md) | сервіси, volumes, networks, health checks, depends_on |
 | [DevOps workflow](../11_deployment/deploy_16_devops_workflow_full.md) | CI/CD pipeline, blue-green deploy, rollback |
 | [Kubernetes огляд](../11_deployment/deploy_17_kubernetes_overview_full.md) | Pod, Deployment, Service, Ingress — концептуально |
-| [Roadmap](../11_deployment/deploy_18_roadmap_next_steps_full.md) | що вчити далі після курсу |
+| [Roadmap](../11_deployment/deploy_18_roadmap_next_steps_full.md) | що вчити далі після книги |
 
 ---
 

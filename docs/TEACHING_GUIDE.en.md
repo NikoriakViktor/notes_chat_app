@@ -1,6 +1,6 @@
 # Teaching Guide
 
-This document helps a teacher turn the repository into a course.
+This document is for teachers who work through the book with a group: routes, live coding, assignments and assessment criteria.
 
 ## Short route
 
@@ -43,7 +43,7 @@ Add:
 - Show an IDOR bug and the test that catches it.
 - Show a WebSocket connection in the browser DevTools.
 
-## Homework
+## Assignments between sessions
 
 - Minimal: change a template and add a test.
 - Core: add a feature through a model, form, service, view, template.
@@ -67,7 +67,7 @@ Add:
 - The README and docs match the actual code.
 - Deployment notes honestly separate what is ready from what is planned.
 
-## What can be skipped in a shortened course
+## What can be skipped when time is short
 
 - Kubernetes overview.
 - Deep indexing.

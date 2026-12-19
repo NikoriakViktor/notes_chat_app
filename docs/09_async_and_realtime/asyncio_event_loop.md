@@ -520,11 +520,11 @@ ValueError: ...
 
 ---
 
-## Зв'язок з попередніми уроками
+## Зв'язок з іншими темами
 
-| Урок | Тема | Відношення до Asyncio |
-|------|------|-----------------------|
-| 32 | Threading | Preemptive vs Cooperative multitasking |
-| 33 | Multiprocessing | ProcessPoolExecutor для run_in_executor |
-| 34 | **Asyncio** | **Цей урок** |
-| — | FastAPI | Asyncio = engine для ASGI web серверів |
+| Тема | Відношення до Asyncio |
+|------|-----------------------|
+| Threading | Preemptive vs Cooperative multitasking |
+| Multiprocessing | ProcessPoolExecutor для run_in_executor |
+| **Asyncio** | **Ця глава** |
+| FastAPI | Asyncio = engine для ASGI web серверів |

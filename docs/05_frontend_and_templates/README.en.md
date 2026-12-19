@@ -124,7 +124,7 @@ function appendMessage(author, content, timestamp) {
 
 ---
 
-## How it connects to the rest of the course
+## How it connects to the rest of the book
 
 ```text
 Part V: Template render → HTML (static content)

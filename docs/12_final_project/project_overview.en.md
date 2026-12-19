@@ -1,12 +1,12 @@
 # Project Overview
 
-`notes_chat_app` is a learning Django application that brings all the key topics of the course together in a single codebase: CRUD, authentication, sharing through groups, testing, and a real-time chat.
+`notes_chat_app` is a learning Django application that brings all the key topics of the book together in a single codebase: CRUD, authentication, sharing through groups, testing, and a real-time chat.
 
 ---
 
 ## The problem it solves
 
-Students often find it hard to see how the separate Django topics fit together into one coherent application. This project demonstrates every layer, from models to WebSocket, in a single codebase.
+Beginners often find it hard to see how the separate Django topics fit together into one coherent application. This project demonstrates every layer, from models to WebSocket, in a single codebase.
 
 ---
 
@@ -68,7 +68,7 @@ Students often find it hard to see how the separate Django topics fit together i
 
 | Component | Reason |
 |-----------|---------|
-| DRF / REST API | the course focuses on templates |
+| DRF / REST API | the book focuses on templates |
 | Async HTTP views | `async_views.py` is absent from the current working tree |
 | Production hardening | needs more work (SECRET_KEY, DEBUG, HTTPS) |
 

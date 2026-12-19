@@ -3,8 +3,8 @@
 > This tutorial walks you through the **full security stack of a Django application**:
 > login/logout → password reset → object protection → groups for shared access.
 >
-> The project is **the same notes manager** from the previous lesson (crispy forms + SaaS Dashboard).
-> In this lesson we add security layers on top of a finished application.
+> The project is **the same notes manager** from the previous step (crispy forms + SaaS Dashboard).
+> In this step we add security layers on top of a finished application.
 > You will see how security is "woven into" real code rather than existing separately.
 
 ---
@@ -465,7 +465,7 @@ SQL (simplified):
 
 ### Comparing approaches to sharing
 
-| | M2M `shared_with` (previous lesson) | Group FK (this lesson) |
+| | M2M `shared_with` (previous step) | Group FK (this step) |
 |--|-------------------------------------|---------------------|
 | **Where** | `TodoList.shared_with = ManyToManyField(User)` | `Note.group = ForeignKey(Group)` |
 | **Shared with** | Specific users (a list of people) | All group members |
@@ -1506,7 +1506,7 @@ crispy_notes_project/
 
 ---
 
-## Lesson documentation
+## Step documentation
 
 | File | Topic |
 |------|------|

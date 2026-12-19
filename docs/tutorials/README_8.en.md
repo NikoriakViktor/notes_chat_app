@@ -1,6 +1,6 @@
 # Crispy Notes Project: Sync vs Async Django
 
-> A learning project for the Python/Django course.
+> A learning project of the Python/Django book.
 > It demonstrates **synchronous** and **asynchronous** Django side by side on the same code.
 
 ---
@@ -26,7 +26,7 @@ The group chat shows **why** async is needed — sync simply doesn't fit here.
 
 ---
 
-## 01. What the student will learn
+## 01. What you will learn
 
 After completing this project you will understand:
 
@@ -163,7 +163,7 @@ sequenceDiagram
 ## 04. The async version: what we added and why
 
 We added new files **without changing** the sync code.
-A student can open `views.py` and `async_views.py` side by side and see the difference.
+You can open `views.py` and `async_views.py` side by side and see the difference.
 
 ### How an async request works
 
@@ -224,7 +224,7 @@ Async is not "better". Async is "for a different kind of task".
 Rewriting the whole project in async without a real bottleneck means
 overengineering + more complex code + the same results.
 
-**We convert only Notes** so the student can compare the architecture.
+**We convert only Notes** so you can compare the architecture.
 **The group chat** is a separate use case where async is the only correct choice (→ section 18).
 
 ---
@@ -771,7 +771,7 @@ locust -f locustfile.py
 
 ---
 
-## 15. Common student mistakes
+## 15. Common beginner mistakes
 
 ### ❌ Mistake 1: Sync ORM in an async view
 
@@ -855,7 +855,7 @@ def simple_crud_view(request):
 
 ---
 
-## 16. Practical exercises for students
+## 16. Practical exercises
 
 ### Exercise 1: Compare the code
 

@@ -1,4 +1,4 @@
-# Student Tasks
+# Practice Tasks
 
 Practical tasks for Notes Chat App at three difficulty levels.
 

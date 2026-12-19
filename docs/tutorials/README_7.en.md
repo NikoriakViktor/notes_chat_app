@@ -3,8 +3,8 @@
 > This tutorial walks you through the **full testing stack of a Django application**:
 > unit tests → services → forms → integration (views) → E2E (Selenium).
 >
-> The project is **the same CrispyNotes** from the previous lessons (crispy forms + auth + groups).
-> In this lesson we write tests for an application that is already finished.
+> The project is **the same CrispyNotes** from the previous steps (crispy forms + auth + groups).
+> In this step we write tests for an application that is already finished.
 > You will see how each level of tests protects a different layer of the system.
 >
 > **Result:** 129 tests — 123 pass + 6 Selenium
@@ -127,7 +127,7 @@ You fix it in 2 minutes before committing.
 
 ### What we test at each level
 
-**Unit tests** (this lesson):
+**Unit tests** (this step):
 ```python
 # We test a function in isolation from HTTP
 def test_create_notebook_default_unsets_previous_default(self):
@@ -2015,11 +2015,11 @@ crispy_notes_project/
 
 ---
 
-## Lesson documentation
+## Step documentation
 
 | File | Topic |
 |------|------|
-| [Part VIII overview](../08_testing_and_quality/README.md) | Navigation across the whole testing lesson |
+| [Part VIII overview](../08_testing_and_quality/README.md) | Navigation across the whole testing part |
 | [Testing Foundations](../08_testing_and_quality/testing_foundations_full.md) | The pyramid, principles, AAA |
 | [unittest](../08_testing_and_quality/unittest_basics_full.md) | Python unittest: TestCase, lifecycle |
 | [pytest](../08_testing_and_quality/pytest_basics_full.md) | pytest: fixtures, parametrize |
