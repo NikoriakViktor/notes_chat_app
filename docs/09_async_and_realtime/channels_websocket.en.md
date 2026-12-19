@@ -2,7 +2,7 @@
 
 > A WebSocket connection lives longer than an HTTP request, so it is handled by a Consumer.
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

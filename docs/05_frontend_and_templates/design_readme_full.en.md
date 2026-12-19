@@ -3,7 +3,7 @@
 > **This tutorial** takes you from an empty `<html>` to a full-featured SaaS Dashboard
 > with a dark theme, sidebar navigation and note cards — step by step.
 >
-> Language: **CrispyNotes** (`crispy_notes_chat_app`) — the course's real project.
+> Language: **CrispyNotes** (`crispy_notes_chat_app`) — the book's real project.
 > Every code example is a **live line** from the project files.
 
 ---
@@ -18,7 +18,7 @@
 6. [Sidebar: styles, hover, active state](#6--sidebar-styles-hover-active-state)
 7. [Cards and typography](#7--cards-and-typography)
 8. [Bootstrap vs Custom CSS — what goes where](#8--bootstrap-vs-custom-css--what-goes-where)
-9. [Course documentation](#9--course-documentation)
+9. [Documentation in the book](#9--documentation-in-the-book)
 
 ---
 
@@ -767,9 +767,9 @@ templates/layouts/dashboard.html
 
 ---
 
-## 9 · Course documentation
+## 9 · Documentation in the book
 
-> The complete learning material for this module. Read in order from left to right.
+> The complete learning material for this part of the book. Read in order from left to right.
 
 | File | Level | What's inside |
 |------|--------|-------------|

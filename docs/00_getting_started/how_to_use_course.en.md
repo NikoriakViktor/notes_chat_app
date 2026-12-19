@@ -1,6 +1,6 @@
-# How to Read This Course
+# How to Read the Book
 
-> This course is both a hands-on tutorial and a theory book.
+> This book is both a hands-on tutorial and a theory reference.
 > There are two paths: **Zero to Hero** (practice) and **The Django Book** (theory).
 > They complement each other.
 
@@ -10,7 +10,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    NOTES CHAT APP COURSE                        │
+│                     NOTES CHAT APP: THE BOOK                    │
 ├──────────────────────────┬──────────────────────────────────────┤
 │   ZERO TO HERO           │   THE DJANGO BOOK                    │
 │   (practice)             │   (theory)                           │
@@ -137,7 +137,7 @@ Search works across text, headings and code examples.
 | New to Django | Zero to Hero Steps 1→9, alongside book Parts I-II |
 | Experienced in Python, first time with Django | Start with book Parts II-III, then Zero to Hero Steps 2-3 |
 | You know Django and want production skills | Zero to Hero Steps 6-9 (tests, async, deployment) |
-| Teacher | `TEACHING_GUIDE.md` in the root of `docs/` |
+| Teacher working through the book with a group | `TEACHING_GUIDE.md` in the root of `docs/` |
 | DevOps focus | Parts X-XI, Step 9 (Deployment) |
 
 ---

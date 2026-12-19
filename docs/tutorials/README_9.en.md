@@ -41,9 +41,9 @@
 
 ## 01 · OVERVIEW
 
-> **The main question:** How is `notes_chat_app` different from the previous lessons?
+> **The main question:** How is `notes_chat_app` different from the previous steps?
 >
-> In the previous lessons — SQLite, `runserver`, no nginx, no Redis.
+> In the previous steps — SQLite, `runserver`, no nginx, no Redis.
 > Here — a production stack. The same Django logic, but under real load.
 
 ### Components of the production stack
@@ -89,7 +89,7 @@
 
 ### Why the production stack is more complex
 
-| | Dev (previous lessons) | Production (this lesson) |
+| | Dev (previous steps) | Production (this step) |
 |--|----------------------|----------------------|
 | **DB** | SQLite (a file) | PostgreSQL (a container) |
 | **Server** | `runserver` (WSGI) | Uvicorn (ASGI) |
@@ -1537,13 +1537,13 @@ docker compose run --rm web sh -c "
 
 ## 12 · SELENIUM IN DOCKER
 
-> **The difference from previous lessons:** here Selenium runs in a separate container
+> **The difference from previous steps:** here Selenium runs in a separate container
 > (not locally). The Django test server and Chrome are in different containers — special configuration is needed.
 
 ### Problem: localhost ≠ localhost between containers
 
 ```
-WITHOUT Docker Selenium (previous lessons):
+WITHOUT Docker Selenium (previous steps):
   Runner VM: Django test server (localhost:PORT) + Chrome (localhost:PORT) ✓
   Chrome sees Django at localhost → OK
 

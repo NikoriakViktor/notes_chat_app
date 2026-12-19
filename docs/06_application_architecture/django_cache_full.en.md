@@ -1,6 +1,6 @@
 # Caching in Django
 
-> **Who it's for:** students who already have a working application with selectors and services ([Services and Selectors](services_selectors_full.md)) and see the same heavy work repeated on every request.
+> **Who it's for:** readers who already have a working application with selectors and services ([Services and Selectors](services_selectors_full.md)) and see the same heavy work repeated on every request.
 >
 > **The chapter's main question:** when a cache really helps, how to enable it in Django, and how not to serve stale data to users.
 >

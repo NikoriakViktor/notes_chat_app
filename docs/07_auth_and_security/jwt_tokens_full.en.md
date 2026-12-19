@@ -1,6 +1,6 @@
 # JWT and API tokens
 
-> **Who it's for:** students who already have a DRF REST API ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) with session login and want to open it to a mobile app, a bot or a frontend on another domain.
+> **Who it's for:** readers who already have a DRF REST API ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) with session login and want to open it to a mobile app, a bot or a frontend on another domain.
 >
 > **The chapter's main question:** how a token differs from a session, how a JWT is built, and how to connect it to DRF through `djangorestframework-simplejwt`.
 >

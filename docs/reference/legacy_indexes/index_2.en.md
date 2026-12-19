@@ -1,10 +1,10 @@
-# 🎓 How to use this course — A beginner's guide
+# 🎓 How to use this section — A beginner's guide
 
 ## New to frontend?
 
-If HTML, CSS, and Django are new concepts for you, don't worry. This course is built so that you can figure things out from scratch.
+If HTML, CSS, and Django are new concepts for you, don't worry. This section is built so that you can figure things out from scratch.
 
-### The course's mental model
+### The section's mental model
 
 Imagine you are building a house:
 
@@ -26,7 +26,7 @@ Every topic has three levels:
 2. **"How it works inside"** — you understand what happens in the browser/Django
 3. **"Architectural consequences"** — you know why it should be done exactly this way and not another
 
-The goal of this course is to bring you to level 2-3.
+The goal of this section is to bring you to level 2-3.
 
 ### How the browser processes a web page (the main context)
 

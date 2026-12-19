@@ -18,7 +18,7 @@
 
 ---
 
-## The course project
+## The learning project
 
 This step uses `notes_chat_app` — the same Django application as in the previous steps, but now packaged into a **production-ready Docker Compose stack**.
 

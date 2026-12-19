@@ -455,7 +455,7 @@ Note.objects.all()[0]                          # LIMIT 1 (= .first() але не
 
 ### Зв'язок з lazy evaluation
 
-N+1 виникає **саме тому**, що QuerySet ліниий. Студент вже знає, що `for note in notes:` матеріалізує один SELECT. Але щойно в шаблоні з'являється `note.notebook` — Django не знає, що `notebook` буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:
+N+1 виникає **саме тому**, що QuerySet ліниий. Ти вже знаєш, що `for note in notes:` матеріалізує один SELECT. Але щойно в шаблоні з'являється `note.notebook` — Django не знає, що `notebook` буде потрібен для кожної нотатки, і робить окремий SELECT для кожного:
 
 ```
 {% for note in notes %}

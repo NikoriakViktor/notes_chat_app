@@ -80,7 +80,7 @@ HTTP request lifecycle   (Part I)
         → Template render → HTML (Part V)
 ```
 
-**Zero to Hero:** Step 1 (hello_project) — the first `HttpResponse`. The student sees HTTP first-hand through `manage.py runserver`.
+**Zero to Hero:** Step 1 (hello_project) — the first `HttpResponse`. You see HTTP first-hand through `manage.py runserver`.
 
 ---
 

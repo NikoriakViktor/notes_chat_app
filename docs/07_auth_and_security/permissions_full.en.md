@@ -1,6 +1,6 @@
 # Permissions and Groups — Permissions & Groups
 
-> **Audience:** Students learning how to control access to resources in Django.
+> **Audience:** Readers learning how to control access to resources in Django.
 >
 > **The main question of this document:** How do we make sure Alice can edit only **her own** notes, and not Bob's?
 

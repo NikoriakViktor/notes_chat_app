@@ -3,8 +3,8 @@
 > Цей туторіал проводить тебе через **повний стек тестування Django-застосунку**:
 > unit тести → сервіси → форми → integration (views) → E2E (Selenium).
 >
-> Проєкт — **той самий CrispyNotes** з попередніх уроків (crispy forms + auth + групи).
-> У цьому уроці ми пишемо тести для вже готового застосунку.
+> Проєкт — **той самий CrispyNotes** з попередніх кроків (crispy forms + auth + групи).
+> У цьому кроці ми пишемо тести для вже готового застосунку.
 > Ти побачиш як кожен рівень тестів захищає різний шар системи.
 >
 > **Результат:** 129 тестів — 123 pass + 6 Selenium
@@ -127,7 +127,7 @@ AssertionError: <Note: Team meeting> not found in queryset for bob
 
 ### Що тестуємо на кожному рівні
 
-**Unit тести** (цей урок):
+**Unit тести** (цей крок):
 ```python
 # Тестуємо функцію ізольовано від HTTP
 def test_create_notebook_default_unsets_previous_default(self):
@@ -2015,11 +2015,11 @@ crispy_notes_project/
 
 ---
 
-## Документація уроку
+## Документація до кроку
 
 | Файл | Тема |
 |------|------|
-| [Огляд частини VIII](../08_testing_and_quality/README.md) | Навігація по всьому уроку тестування |
+| [Огляд частини VIII](../08_testing_and_quality/README.md) | Навігація по всій частині про тестування |
 | [Основи тестування](../08_testing_and_quality/testing_foundations_full.md) | Піраміда, принципи, AAA |
 | [unittest](../08_testing_and_quality/unittest_basics_full.md) | Python unittest: TestCase, lifecycle |
 | [pytest](../08_testing_and_quality/pytest_basics_full.md) | pytest: fixtures, parametrize |

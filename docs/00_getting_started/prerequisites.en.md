@@ -1,6 +1,6 @@
 # What You Need to Know Before You Start
 
-> This course is designed for someone who already knows Python and can use the terminal.
+> This book is designed for someone who already knows Python and can use the terminal.
 > Django is not your first language — it is your first serious framework.
 
 ---

@@ -1,6 +1,6 @@
 # Sessions, Login/Logout and Data Ownership
 
-> **Audience:** Students learning how Django "remembers" a logged-in user between requests.
+> **Audience:** Readers learning how Django "remembers" a logged-in user between requests.
 
 ---
 

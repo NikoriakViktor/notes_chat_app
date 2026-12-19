@@ -1,4 +1,4 @@
-# Lesson: Network Foundation — From the Wire to Python
+# Network Foundation — From the Wire to Python
 
 > **Before learning Django, you need to understand where your code lives.**
 > Django is just one layer in a large stack. This document describes all the layers below it.

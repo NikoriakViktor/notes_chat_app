@@ -1,6 +1,6 @@
 # Notes Chat App — Deep Dive
 
-`notes_chat_app` is the final project of the course, built on Django 5.2. It combines CRUD, group sharing of objects, a WebSocket chat, a full testing pyramid, and Docker Compose in a single codebase.
+`notes_chat_app` is the final project of the book, built on Django 5.2. It combines CRUD, group sharing of objects, a WebSocket chat, a full testing pyramid, and Docker Compose in a single codebase.
 
 ---
 
@@ -19,7 +19,7 @@
 | **[Testing Strategy](testing_strategy.md)** | 7 test files, 200+ tests, TransactionTestCase |
 | **[Setup](setup.md)** | running with Docker Compose |
 | **[Deployment](deployment.md)** | Docker services, production checklist |
-| **[Student Tasks](student_tasks.md)** | practical tasks at 3 levels |
+| **[Practice Tasks](student_tasks.md)** | practical tasks at 3 levels |
 
 ---
 

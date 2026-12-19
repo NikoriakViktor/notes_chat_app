@@ -2,7 +2,7 @@
 
 > Authentication answers the question "who are you", authorization answers "what are you allowed to do".
 
-## What the student will learn
+## What you will learn
 
 - the basic mental model of the topic;
 - how the topic works in Django;

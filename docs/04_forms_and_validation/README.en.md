@@ -111,7 +111,7 @@ class NoteForm(forms.ModelForm):
 
 ---
 
-## How it connects to the rest of the course
+## How it connects to the rest of the book
 
 ```text
 Part IV: Form.is_valid() → cleaned_data

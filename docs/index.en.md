@@ -6,7 +6,7 @@ An educational project: from HTTP to a production-ready Django application with 
 
 ---
 
-## Course architecture
+## How the book is built
 
 ```mermaid
 graph LR
@@ -53,15 +53,15 @@ Notes Chat App is a full-featured Django application with:
 
 ---
 
-## Course structure
+## Book structure
 
 | Section | Topics |
 |--------|------|
-| [Book](00_getting_started/README.md) | 12 sequential modules, from Web basics to deployment |
+| [Book](00_getting_started/README.md) | 12 sequential parts, from Web basics to deployment |
 | [Notes Chat App](12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
 | [Practice](tutorials/README.md) | Tutorials and labs with hands-on exercises |
 | [Reference](reference/README.md) | Cheatsheets, glossary, troubleshooting |
-| [For teachers](TEACHING_GUIDE.md) | Teaching paths, learning path |
+| [For teachers](TEACHING_GUIDE.md) | Reading the book with a group: paths and topic order |
 
 ## Licence and citation
 

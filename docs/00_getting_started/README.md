@@ -43,9 +43,9 @@ Django:
 
 ---
 
-## Що ти вивчиш у цьому курсі
+## Що ти вивчиш у цій книзі
 
-На кінець курсу ти побудуєш **notes_chat_app** — повноцінний production-ready додаток:
+Наприкінці книги ти побудуєш **notes_chat_app** — повноцінний production-ready додаток:
 
 ```
 notes_chat_app — що вміє:
@@ -60,9 +60,9 @@ notes_chat_app — що вміє:
   ✓ Docker Compose — одна команда запускає все
 ```
 
-### Модулі курсу
+### Етапи книги
 
-| Модуль | Тема | Що навчишся |
+| Етап | Тема | Що навчишся |
 |--------|------|-------------|
 | 01 | Перший Django view | HTTP, URL, View, Template — базовий цикл |
 | 02 | Перша модель | ORM, ModelForm, PRG, Django Messages |
@@ -197,7 +197,7 @@ Group ──1:N──► ChatMessage
 | [Prerequisites](prerequisites.md) | Що встановити: Python, Docker, Git, VSCode |
 | [Local setup](local_setup.md) | Як запустити: `docker compose up --build` |
 | [Repository structure](repository_structure.md) | Що де лежить у репозиторії |
-| [How to use course](how_to_use_course.md) | Як ефективно читати матеріали |
+| [How to read the book](how_to_use_course.md) | Як ефективно читати матеріали |
 
 ---
 

@@ -42,7 +42,7 @@ An application that runs only on a developer's laptop is not production. This pa
 | [Docker Compose](../11_deployment/deploy_15_docker_compose_full.md) | services, volumes, networks, health checks, depends_on |
 | [DevOps workflow](../11_deployment/deploy_16_devops_workflow_full.md) | CI/CD pipeline, blue-green deploy, rollback |
 | [Kubernetes overview](../11_deployment/deploy_17_kubernetes_overview_full.md) | Pod, Deployment, Service, Ingress — conceptually |
-| [Roadmap](../11_deployment/deploy_18_roadmap_next_steps_full.md) | what to learn next after the course |
+| [Roadmap](../11_deployment/deploy_18_roadmap_next_steps_full.md) | what to learn next after the book |
 
 ---
 

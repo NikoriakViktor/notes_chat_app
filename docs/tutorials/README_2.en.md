@@ -1,6 +1,6 @@
 # Bootstrap Notes — Beautiful notes with Django + Bootstrap 5
 
-A step-by-step guide for students.
+A step-by-step guide for the reader.
 We will turn a simple Django project (with bare HTML) into a full-fledged Bootstrap 5 application
 with a **Navbar, cards, forms, alerts and an admin panel**.
 

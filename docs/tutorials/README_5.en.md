@@ -286,7 +286,7 @@ class NoteFormManual(forms.ModelForm):
 - When the Bootstrap version changes → edit every template
 - 10 forms in the application = 800 lines of duplication
 
-> **Where this approach is used:** in `notes_project` (the previous lesson) — that's exactly how the forms are written there.
+> **Where this approach is used:** in `notes_project` (the previous step) — that's exactly how the forms are written there.
 > It's a perfectly fine approach for small projects. Crispy is an upgrade for scale.
 
 ---

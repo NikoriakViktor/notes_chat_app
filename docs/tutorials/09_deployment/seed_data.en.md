@@ -7,7 +7,7 @@
 
 ## Why seed data
 
-**Problem:** on the first `docker compose up` the database is empty. You see an empty application — no notes, no groups, the chat is silent. It is hard to show students what a real application looks like and hard to check the group features.
+**Problem:** on the first `docker compose up` the database is empty. You see an empty application — no notes, no groups, the chat is silent. It is hard to show what a real application looks like and hard to check the group features.
 
 **Solution:** the seed command creates realistic demo data:
 - 3 users with passwords — you can log in right away

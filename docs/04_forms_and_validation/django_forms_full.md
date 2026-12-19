@@ -888,7 +888,7 @@ POST запит з помилками:
 {{ form.as_div }}       {# кожне поле в <div> #}
 ```
 
-**Рівень 2 — django-bootstrap5 (рекомендований для курсу):**
+**Рівень 2 — django-bootstrap5 (рекомендований у цій книзі):**
 ```html
 {% load django_bootstrap5 %}
 

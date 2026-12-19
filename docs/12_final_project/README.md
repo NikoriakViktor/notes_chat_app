@@ -1,6 +1,6 @@
 # Notes Chat App — Deep Dive
 
-`notes_chat_app` — фінальний проєкт курсу на Django 5.2. Поєднує CRUD, групове ділення об'єктів, WebSocket-чат, повну тестову піраміду і Docker Compose в одному codebase.
+`notes_chat_app` — фінальний проєкт книги на Django 5.2. Поєднує CRUD, групове ділення об'єктів, WebSocket-чат, повну тестову піраміду і Docker Compose в одному codebase.
 
 ---
 
@@ -19,7 +19,7 @@
 | **[Testing Strategy](testing_strategy.md)** | 7 test файлів, 200+ тестів, TransactionTestCase |
 | **[Setup](setup.md)** | запуск через Docker Compose |
 | **[Deployment](deployment.md)** | Docker сервіси, production checklist |
-| **[Student Tasks](student_tasks.md)** | практичні завдання 3 рівнів |
+| **[Завдання для практики](student_tasks.md)** | практичні завдання 3 рівнів |
 
 ---
 
