@@ -13,5 +13,5 @@ The book text is licensed under CC BY 4.0 (<https://creativecommons.org/licenses
 ## Як цитувати / How to cite
 
 ```text
-Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriakviktor.github.io/notes_chat_app/
+Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
 ```

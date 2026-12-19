@@ -3,7 +3,7 @@ models.py — Персональний менеджер записів
 
 Модель з'явилась у кроці 3 книги (CRUD і архітектура).
 У цьому проєкті акцент на Templates + Crispy Forms, а не на ORM.
-Детально про ORM: https://nikoriakviktor.github.io/notes_chat_app/tutorials/03_crud_and_architecture/models/
+Детально про ORM: https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/models/
 
 Архітектура (зв'язки між моделями):
     User ──1:1──► UserProfile

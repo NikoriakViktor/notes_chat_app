@@ -68,5 +68,5 @@ Notes Chat App is a full-featured Django application with:
 The text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse it with attribution to Viktor Nikoriak and a link to the book. The code is MIT.
 
 ```text
-Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriakviktor.github.io/notes_chat_app/
+Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
 ```

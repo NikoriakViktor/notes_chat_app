@@ -2,7 +2,7 @@
 selectors.py — SELECT queries only (no mutations).
 
 Детально про оптимізацію запитів ORM:
-https://nikoriakviktor.github.io/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/
+https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/
 
 Доповнення кроку 5 (автентифікація):
   - get_user_notes: includes group notes (Q filter)

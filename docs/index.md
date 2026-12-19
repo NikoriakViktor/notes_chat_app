@@ -68,5 +68,5 @@ Notes Chat App — повноцінний Django-застосунок із:
 Текст — за ліцензією [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.uk): можна використовувати з посиланням на автора (Viktor Nikoriak) і книгу. Код — MIT.
 
 ```text
-Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriakviktor.github.io/notes_chat_app/
+Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
 ```
