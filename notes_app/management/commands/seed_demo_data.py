@@ -11,8 +11,9 @@ seed_demo_data.py — заповнює БД реалістичними демо-
 """
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.contrib.auth.models import Group as DjangoGroup, User
@@ -40,261 +41,450 @@ DEMO_PASSWORD = "demo1234"
 DEMO_USERNAME_PREFIX = "demo_"
 DEMO_GROUP_PREFIX = "demo_"
 
+# ── Історія ───────────────────────────────────────────────────────────────────
+#
+# Дмитро знає Python і вчить Django. Його нотатки були розкидані: папірці,
+# «Збережене» в месенджері, три застосунки, а список покупок для мами губився
+# в листуванні. Тож він пише свій застосунок. Ним користуються:
+#   • Дмитро — нотатки про Django, сімейні документи, подарунки;
+#   • Олена, його мама (інше місто) — спільний список покупок, прийом у лікаря;
+#   • Тарас, друг Дмитра, мобільний розробник — ідеї і запит «дай мені JSON».
+
 # ── Користувачі ───────────────────────────────────────────────────────────────
 
 USER_DATA = [
     {
-        "username": "demo_alice",
-        "email": "alice@demo.example.com",
-        "first_name": "Аліса",
-        "last_name": "Шевченко",
-        "display_name": "Аліса Шевченко",
+        "username": "demo_dmytro",
+        "email": "dmytro@demo.example.com",
+        "first_name": "Дмитро",
+        "last_name": "",
+        "display_name": "Дмитро",
         "timezone": "Europe/Kyiv",
-        "bio": "Розробниця, читаю технічні книги й пишу нотатки до кожного розділу.",
+        "bio": "Python-розробник, вчу Django. Зібрав тут нотатки, справи й покупки, "
+               "які раніше губились у месенджері.",
     },
     {
-        "username": "demo_bob",
-        "email": "bob@demo.example.com",
-        "first_name": "Боб",
-        "last_name": "Коваленко",
-        "display_name": "Боб Коваленко",
+        "username": "demo_olena",
+        "email": "olena@demo.example.com",
+        "first_name": "Олена",
+        "last_name": "",
+        "display_name": "Олена (мама)",
         "timezone": "Europe/Kyiv",
-        "bio": "Тімлід. Списки задач — мій основний інструмент управління часом.",
+        "bio": "Мама Дмитра, живу в іншому місті. Тут наш спільний список покупок "
+               "і нагадування про лікаря.",
     },
     {
-        "username": "demo_carol",
-        "email": "carol@demo.example.com",
-        "first_name": "Кароль",
-        "last_name": "Мельник",
-        "display_name": "Кароль Мельник",
+        "username": "demo_taras",
+        "email": "taras@demo.example.com",
+        "first_name": "Тарас",
+        "last_name": "",
+        "display_name": "Тарас",
         "timezone": "Europe/Kyiv",
-        "bio": "UX-дизайнерка. Збираю ідеї, цитати й натхнення у нотатках.",
+        "bio": "Мобільний розробник, друг Дмитра. Записую ідеї для застосунків.",
     },
 ]
 
-# ── Групи (назва, список username учасників) ──────────────────────────────────
+# ── Групи (назва в БД, назва для людей, список username учасників) ────────────
+#   Перший учасник — власник групи (GroupOwnership).
 
 GROUP_DATA = [
-    ("demo_команда_розробки", "Команда розробки", ["demo_alice", "demo_bob", "demo_carol"]),
-    ("demo_сімейний_чат",    "Сімейний чат",      ["demo_alice", "demo_carol"]),
+    ("demo_сім'я",   "Сім'я",   ["demo_dmytro", "demo_olena"]),
+    ("demo_команда", "Команда", ["demo_dmytro", "demo_taras"]),
 ]
 
-# ── Теги (name, color) — однакові для кожного юзера ──────────────────────────
+FAMILY = "demo_сім'я"
+TEAM = "demo_команда"
 
-TAG_DATA = [
-    ("робота",     "#4dabf7"),
-    ("особисте",   "#ff6b6b"),
-    ("навчання",   "#ffd43b"),
-    ("важливо",    "#b197fc"),
-    ("ідеї",       "#69db7c"),
-    ("перечитати", "#ffa94d"),
-]
+# ── Теги (name, color) — у кожного свої ──────────────────────────────────────
+
+TAG_DATA = {
+    "demo_dmytro": [
+        ("django",     "#4dabf7"),
+        ("сім'я",      "#ff6b6b"),
+        ("ідеї",       "#69db7c"),
+        ("важливо",    "#b197fc"),
+        ("перечитати", "#ffa94d"),
+        ("особисте",   "#ffd43b"),
+    ],
+    "demo_olena": [
+        ("рецепти",  "#ffa94d"),
+        ("здоров'я", "#ff6b6b"),
+        ("сім'я",    "#ffd43b"),
+        ("важливо",  "#b197fc"),
+    ],
+    "demo_taras": [
+        ("ідеї",    "#69db7c"),
+        ("mobile",  "#4dabf7"),
+        ("api",     "#ffd43b"),
+        ("важливо", "#b197fc"),
+    ],
+}
 
 # ── Записники (title, color, is_default) ─────────────────────────────────────
 
-NOTEBOOK_DATA = [
-    ("Робочі нотатки",  "#4A90E2", True),
-    ("Особисте",        "#E24A4A", False),
-    ("Навчання Python", "#4AE29A", False),
-]
+NOTEBOOK_DATA = {
+    "demo_dmytro": [
+        ("Вчу Django", "#4A90E2", True),
+        ("Сім'я",      "#E24A4A", False),
+        ("Особисте",   "#4AE29A", False),
+    ],
+    "demo_olena": [
+        ("Домашнє",  "#E2A44A", True),
+        ("Здоров'я", "#E24A4A", False),
+    ],
+    "demo_taras": [
+        ("Ідеї застосунків", "#4AE29A", True),
+        ("Робота",           "#4A90E2", False),
+    ],
+}
 
 # ── Нотатки (title, content, priority, is_pinned, notebook_idx, tag_names, group_slug_or_None)
 #   priority: 1=low, 2=medium, 3=high, 4=urgent
+#   group_slug=None — особиста нотатка (бачить лише автор).
 
-NOTE_DATA = [
-    (
-        "Архітектура нового модуля",
-        "Визначити межі bounded context для модуля сповіщень.\n"
-        "Порти: NotificationPort (вихідний), UserPort.\n"
-        "Адаптери: EmailAdapter, WebSocketAdapter.",
-        3, True, 0, ["робота", "важливо"], "demo_команда_розробки",
-    ),
-    (
-        "Docker Compose + PostgreSQL",
-        "Налаштувати healthcheck для db-сервісу.\n"
-        "CONN_MAX_AGE=0 обов'язково при async-режимі — інакше race condition.",
-        2, False, 0, ["робота", "навчання"], None,
-    ),
-    (
-        "Django Channels: channel layer",
-        "InMemoryChannelLayer — тільки для одного процесу.\n"
-        "RedisChannelLayer — для production і горизонтального масштабування.\n"
-        "Ключ: group_send() доставляє всім підписаним consumer-ам.",
-        2, True, 2, ["навчання"], None,
-    ),
-    (
-        "Ідея: фільтрація нотаток за датою",
-        "Додати DateRangeFilter у note_list view.\n"
-        "Selectors: додати параметри date_from, date_to у get_user_notes().\n"
-        "UI: два date-поля у sidebar.",
-        2, False, 0, ["ідеї", "робота"], None,
-    ),
-    (
-        "Книги до прочитання",
-        "1. Django ORM — Two Scoops of Django\n"
-        "2. Asyncio у Python — Matthew Fowler\n"
-        "3. Clean Architecture — Robert Martin",
-        1, False, 1, ["навчання", "перечитати"], None,
-    ),
-    (
-        "Конспект: asyncio event loop",
-        "Event loop — центр asyncio. Обробляє корутини, I/O, таймери.\n"
-        "await дозволяє іншим корутинам працювати поки поточна чекає на I/O.\n"
-        "database_sync_to_async — запуск sync-ORM у thread pool.",
-        3, False, 2, ["навчання"], None,
-    ),
-    (
-        "Зворотний зв'язок після демо",
-        "Команда відзначила: WebSocket-чат працює стабільно.\n"
-        "Побажання: показувати статус 'набирає...' при введенні тексту.\n"
-        "Пріоритет: низький, наступний спринт.",
-        1, False, 0, ["робота"], "demo_команда_розробки",
-    ),
-    (
-        "Рефакторинг selectors.py",
-        "Об'єднати get_user_notes і get_note_detail — дублюється prefetch.\n"
-        "Винести user_groups у окремий selector get_user_groups_qs().\n"
-        "Покрити тестами після рефакторингу.",
-        2, False, 0, ["робота", "важливо"], None,
-    ),
-    (
-        "Плани на вихідні",
-        "Поїхати на природу, відпочити від екрану.\n"
-        "Прочитати хоча б 50 сторінок книги.",
-        1, False, 1, ["особисте"], None,
-    ),
-    (
-        "WebSocket: оптимізація history",
-        "Зараз load_history() завантажує 50 повідомлень при кожному connect().\n"
-        "Ідея: завантажувати тільки якщо клієнт надсилає last_message_id.\n"
-        "Зменшить навантаження при реконнекті.",
-        2, True, 0, ["ідеї", "навчання"], "demo_команда_розробки",
-    ),
-]
+NOTE_DATA = {
+    "demo_dmytro": [
+        (
+            "Чому я пишу свій застосунок нотаток",
+            "Нотатки розкидані: папірці на холодильнику, «Збережене» в месенджері, три застосунки.\n"
+            "Список покупок для мами губиться в листуванні, яке ніхто не перечитує.\n"
+            "План: одне місце для нотаток, справ і покупок — і заодно вивчити Django.",
+            3, True, 0, ["django", "важливо"], None,
+        ),
+        (
+            "Django: шлях запиту",
+            "URL → view → шаблон → відповідь.\n"
+            "urls.py зіставляє шлях із view, view повертає HttpResponse.\n"
+            "Middleware обгортає кожен запит до і після view.",
+            2, False, 0, ["django"], None,
+        ),
+        (
+            "ORM: Note, Notebook, Tag",
+            "Нотатки мають переживати перезапуск — тому моделі, а не список у пам'яті.\n"
+            "Note → Notebook: ForeignKey, on_delete=SET_NULL.\n"
+            "Note ↔ Tag: ManyToManyField.\n"
+            "select_related — для FK, prefetch_related — для M:N.",
+            3, True, 0, ["django", "перечитати"], None,
+        ),
+        (
+            "Групи: спільне з мамою й Тарасом",
+            "Кожен бачить лише своє: Q(user=user) | Q(group__in=user_groups).\n"
+            "Група «Сім'я» — я і мама: список покупок, нагадування, документи.\n"
+            "Група «Команда» — я і Тарас: ідеї, питання до API, чат.",
+            2, False, 0, ["django", "ідеї"], None,
+        ),
+        (
+            "Channels: чат групи",
+            "Мама дзвонить: «Я вже купила молоко!» — а я вже стою в магазині з молоком.\n"
+            "Рішення: чат групи на WebSocket, повідомлення приходить одразу.\n"
+            "InMemoryChannelLayer — лише один процес; RedisChannelLayer — для Docker.\n"
+            "ORM у consumer — тільки через database_sync_to_async.",
+            2, False, 0, ["django"], None,
+        ),
+        (
+            "Рецепт маминого борщу",
+            "Буряк, морква, цибуля, капуста, картопля.\n"
+            "Буряк тушкувати окремо з ложкою оцту — тоді колір не втече.\n"
+            "Часник і зелень — наприкінці, під кришку на 10 хвилин.\n"
+            "Мама каже: «Борщ має постояти до вечора».",
+            1, True, 1, ["сім'я"], FAMILY,
+        ),
+        (
+            "Документи для мами",
+            "Копія паспорта та ІПН — у теці на полиці.\n"
+            "Направлення від сімейного лікаря — сфотографувати й надіслати в чат.\n"
+            "Страховий поліс: перевірити термін дії до кінця місяця.",
+            3, False, 1, ["сім'я", "важливо"], FAMILY,
+        ),
+        (
+            "Подарунки на день народження",
+            "Мамі: тонометр на зап'ясток або новий кавник.\n"
+            "Тарасові: книга про архітектуру мобільних застосунків.\n"
+            "Замовити за тиждень, щоб встигла доставка.",
+            2, False, 2, ["сім'я", "ідеї"], None,
+        ),
+        (
+            "Тарас просить JSON",
+            "Тарас хоче показувати мої нотатки у своєму мобільному застосунку.\n"
+            "Йому потрібен JSON, а не HTML: «Дай мені API».\n"
+            "Подивитись Django REST Framework — і, можливо, FastAPI.",
+            2, True, 0, ["ідеї", "django"], TEAM,
+        ),
+        (
+            "Плани на вихідні",
+            "Поїхати до мами, полагодити кран на кухні.\n"
+            "Забрати банки з варенням.\n"
+            "Увечері — розділ про тести.",
+            1, False, 2, ["особисте"], None,
+        ),
+    ],
+    "demo_olena": [
+        (
+            "Прийом у лікаря",
+            "Кардіолог, поліклініка, кабінет 14.\n"
+            "Прийом о 10:00, прийти на 15 хвилин раніше.\n"
+            "Взяти: паспорт, направлення, результати аналізів.",
+            4, True, 1, ["здоров'я", "важливо"], FAMILY,
+        ),
+        (
+            "Ліки",
+            "Вранці — таблетка від тиску після сніданку.\n"
+            "Увечері — вітамін D.\n"
+            "Коли закінчуються — дописати в спільний список покупок.",
+            3, True, 1, ["здоров'я"], None,
+        ),
+        (
+            "Сирники для Дмитра",
+            "500 г сиру, 2 яйця, 3 ложки борошна, ложка цукру, дрібка солі.\n"
+            "Тісто не має липнути до рук.\n"
+            "Смажити на малому вогні під кришкою.",
+            1, False, 0, ["рецепти", "сім'я"], FAMILY,
+        ),
+        (
+            "Дні народження",
+            "Дмитро — у жовтні, спекти «Наполеон».\n"
+            "Тарас, друг Дмитра — у березні, передати банку варення.",
+            2, False, 0, ["сім'я"], None,
+        ),
+        (
+            "Комунальні платежі",
+            "Світло — до 20 числа.\n"
+            "Газ і вода — показники лічильників до 1 числа.\n"
+            "Квитанції складати в синю теку.",
+            2, False, 0, ["важливо"], None,
+        ),
+        (
+            "Варення на зиму",
+            "Абрикосове — 6 банок.\n"
+            "Вишневе — 4 банки, дві віддати Дмитрові.\n"
+            "Цукру на 1 кг ягід — 700 г.",
+            1, False, 0, ["рецепти"], None,
+        ),
+    ],
+    "demo_taras": [
+        (
+            "Мобільний клієнт для нотаток Дмитра",
+            "Список нотаток, фільтр за тегами, push-сповіщення про нагадування.\n"
+            "Потрібен API: GET /api/notes/ і JSON.\n"
+            "Авторизація — токен, а не сесійна кука.",
+            3, True, 0, ["ідеї", "api", "mobile"], TEAM,
+        ),
+        (
+            "Офлайн-режим",
+            "Кешувати нотатки локально, синхронізувати, коли з'явиться мережа.\n"
+            "Конфлікти: перемагає новіший updated_at.",
+            2, False, 0, ["ідеї", "mobile"], None,
+        ),
+        (
+            "Чекліст перед релізом",
+            "Іконки для всіх розмірів екрана.\n"
+            "Скриншоти для магазину застосунків.\n"
+            "Перевірити темну тему.",
+            2, False, 1, ["mobile", "важливо"], None,
+        ),
+        (
+            "Питання до API Дмитра",
+            "Пагінація: page чи cursor?\n"
+            "Дати — в ISO 8601 з часовою зоною.\n"
+            "Теги віддавати як id чи як назви?",
+            2, False, 0, ["api"], TEAM,
+        ),
+        (
+            "Голосові нотатки для Олени",
+            "Мамі Дмитра незручно друкувати на телефоні.\n"
+            "Кнопка «записати» → розпізнавання мовлення → нова нотатка.",
+            1, False, 0, ["ідеї"], None,
+        ),
+        (
+            "Стендап із замовником",
+            "Щопонеділка о 10:00.\n"
+            "Показати прогрес по екрану налаштувань.",
+            1, False, 1, ["mobile"], None,
+        ),
+    ],
+}
 
-# ── Нагадування (note_idx, days_from_now, message, repeat) ───────────────────
+# ── Нагадування (note_idx, days_from_now, hour_kyiv, message, repeat) ─────────
+#   Час — за Києвом. Нагадування в минулому (days < 0) створюються вже
+#   надісланими (is_sent=True), щоб Celery не надсилав їх повторно.
 
-REMINDER_DATA = [
-    (0,  3,  "Перевірити прогрес архітектури",          "none"),
-    (3,  7,  "Реалізувати фільтрацію за датою",          "none"),
-    (7, 14,  "Code review рефакторингу selectors",       "none"),
-    (5,  1,  "Повторити event loop перед співбесідою",   "weekly"),
-]
+REMINDER_DATA = {
+    "demo_dmytro": [
+        (6,  5, 19, "Перевірити термін дії страхового поліса",       "none"),
+        (7, 10,  9, "Замовити подарунок мамі",                       "none"),
+        (2,  1, 20, "Повторити select_related і prefetch_related",   "weekly"),
+        (9, -2, 18, "Подзвонити мамі перед поїздкою",                "none"),
+    ],
+    "demo_olena": [
+        (0,  2,  8, "Прийом у лікаря о 10:00 — взяти паспорт і направлення", "none"),
+        (1,  1,  8, "Випити таблетку від тиску",                     "daily"),
+        (4,  7, 10, "Передати показники лічильників",                "monthly"),
+        (0, -7,  7, "Здати аналізи натщесерце",                      "none"),
+    ],
+    "demo_taras": [
+        (3,  3, 11, "Обговорити з Дмитром формат JSON",              "none"),
+        (5,  4,  9, "Стендап із замовником о 10:00",                 "weekly"),
+    ],
+}
 
-# ── Списки задач (title, description, items, shared_with_usernames) ──────────
+# ── Списки справ (title, description, items, shared_with_usernames) ──────────
+#   Перші два пункти кожного списку позначаються виконаними.
 
-TODO_DATA = [
-    (
-        "Задачі спринту",
-        "Технічні задачі поточного спринту",
-        [
-            "Написати тести для GroupChatConsumer",
-            "Оновити GitHub Actions workflow",
-            "Рефакторинг selectors.py",
-            "Документація WebSocket API",
-            "Code review PR #42",
-        ],
-        ["demo_bob"],
-    ),
-    (
-        "Домашні справи",
-        "Побутові задачі на тиждень",
-        [
-            "Прибирання квартири",
-            "Сплатити комунальні",
-            "Замовити продукти",
-        ],
-        [],
-    ),
-    (
-        "Навчальний план",
-        "Технічне навчання на місяць",
-        [
-            "Django Channels: повна документація",
-            "PostgreSQL: EXPLAIN ANALYZE для складних запитів",
-            "Python asyncio: практика з реальним проєктом",
-            "Redis: pub/sub та структури даних",
-        ],
-        [],
-    ),
-]
+TODO_DATA = {
+    "demo_dmytro": [
+        (
+            "Навчальний план Django",
+            "Що вивчити, щоб застосунок був готовий для мами й Тараса",
+            [
+                "Моделі та міграції",
+                "Форми й валідація",
+                "Групи та доступ",
+                "Тести для спільного списку покупок",
+                "Чат групи на WebSocket",
+            ],
+            [],
+        ),
+        (
+            "Справи для мами",
+            "Те, що треба зробити для Олени цього місяця",
+            [
+                "Передати документи для страховки",
+                "Налаштувати мамі застосунок на телефоні",
+                "Записати маму до кардіолога",
+                "Купити тонометр",
+            ],
+            ["demo_olena"],
+        ),
+        (
+            "API для Тараса",
+            "Що потрібно мобільному застосунку Тараса",
+            [
+                "Список нотаток у JSON",
+                "Токен-авторизація",
+                "Документація ендпоінтів",
+            ],
+            ["demo_taras"],
+        ),
+    ],
+    "demo_olena": [
+        (
+            "Домашні справи",
+            "На тиждень",
+            [
+                "Сплатити комунальні",
+                "Полити розсаду",
+                "Закрити варення",
+                "Подзвонити Дмитрові в неділю",
+            ],
+            [],
+        ),
+    ],
+    "demo_taras": [
+        (
+            "Мобільний клієнт нотаток",
+            "Застосунок, що показує нотатки Дмитра",
+            [
+                "Макет екрана списку",
+                "Підключити API Дмитра",
+                "Push-сповіщення про нагадування",
+                "Офлайн-кеш",
+            ],
+            ["demo_dmytro"],
+        ),
+    ],
+}
 
 # ── Списки покупок (title, store, items: [(name, qty, unit, price)], group_slug) ─
+#   Перший товар кожного списку позначається купленим.
 
-SHOPPING_DATA = [
-    (
-        "Продукти на тиждень",
-        "АТБ",
-        [
-            ("Молоко",         Decimal("2"),   "л",  Decimal("45.00")),
-            ("Хліб",           Decimal("2"),   "шт", Decimal("38.00")),
-            ("Яблука",         Decimal("1"),   "кг", Decimal("55.00")),
-            ("Кава мелена",    Decimal("250"), "г",  Decimal("120.00")),
-            ("Гречка",         Decimal("1"),   "кг", Decimal("62.00")),
-            ("Олія",           Decimal("1"),   "л",  Decimal("75.00")),
-        ],
-        None,
-    ),
-    (
-        "Офісне обладнання",
-        "Rozetka",
-        [
-            ("Механічна клавіатура", Decimal("1"), "шт", Decimal("2800.00")),
-            ("Мишка бездротова",     Decimal("1"), "шт", Decimal("850.00")),
-            ("Килимок для мишки XL", Decimal("1"), "шт", Decimal("320.00")),
-            ("USB-хаб 7-портовий",   Decimal("1"), "шт", Decimal("480.00")),
-        ],
-        None,
-    ),
-    (
-        "Спільні покупки для офісу",
-        "Metro",
-        [
-            ("Кава в зернах 1 кг",  Decimal("2"),  "шт", Decimal("450.00")),
-            ("Цукор",               Decimal("2"),  "кг", Decimal("80.00")),
-            ("Чай асорті",          Decimal("3"),  "шт", Decimal("95.00")),
-            ("Серветки",            Decimal("10"), "шт", Decimal("25.00")),
-        ],
-        "demo_команда_розробки",
-    ),
-]
+SHOPPING_DATA = {
+    "demo_olena": [
+        (
+            "Продукти на тиждень",
+            "АТБ",
+            [
+                ("Молоко",              Decimal("2"),   "л",  Decimal("45.00")),
+                ("Хліб",                Decimal("1"),   "шт", Decimal("38.00")),
+                ("Сир кисломолочний",   Decimal("500"), "г",  Decimal("95.00")),
+                ("Яйця",                Decimal("10"),  "шт", Decimal("6.00")),
+                ("Гречка",              Decimal("1"),   "кг", Decimal("62.00")),
+                ("Буряк",               Decimal("1"),   "кг", Decimal("18.00")),
+            ],
+            FAMILY,
+        ),
+    ],
+    "demo_dmytro": [
+        (
+            "Ліки для мами",
+            "Аптека",
+            [
+                ("Таблетки від тиску", Decimal("2"), "шт", Decimal("210.00")),
+                ("Вітамін D",          Decimal("1"), "шт", Decimal("280.00")),
+                ("Тонометр",           Decimal("1"), "шт", Decimal("1450.00")),
+            ],
+            FAMILY,
+        ),
+        (
+            "Для дому",
+            "Rozetka",
+            [
+                ("Подовжувач на 5 розеток", Decimal("1"), "шт", Decimal("420.00")),
+                ("USB-хаб",                 Decimal("1"), "шт", Decimal("480.00")),
+                ("Лампочки E27",            Decimal("4"), "шт", Decimal("55.00")),
+            ],
+            None,
+        ),
+    ],
+    "demo_taras": [
+        (
+            "Субота: кодимо разом",
+            "Сільпо",
+            [
+                ("Піца",            Decimal("2"), "шт", Decimal("260.00")),
+                ("Сік",             Decimal("2"), "л",  Decimal("70.00")),
+                ("Кава в зернах",   Decimal("1"), "кг", Decimal("450.00")),
+            ],
+            TEAM,
+        ),
+    ],
+}
 
 # ── Повідомлення чату (group_slug → [(author_username, text)]) ────────────────
 
 CHAT_DATA = {
-    "demo_команда_розробки": [
-        ("demo_alice", "Привіт команда! Починаємо новий спринт 🚀"),
-        ("demo_bob",   "Всім привіт! Я переглянув задачі — виглядає реалістично."),
-        ("demo_carol", "Привіт! Чи є якісь блокери з дизайну?"),
-        ("demo_alice", "Поки ні, але треба уточнити UX для фільтрів."),
-        ("demo_carol", "Ок, підготую макети до завтрашнього дня."),
-        ("demo_bob",   "До речі, workflow для GitHub Actions оновив — тепер тести йдуть через Docker."),
-        ("demo_alice", "Бачила, дякую! Selenium через standalone-chrome — набагато стабільніше."),
-        ("demo_carol", "А коли плануємо демо замовнику?"),
-        ("demo_bob",   "Думаю наприкінці спринту, через 12 днів."),
-        ("demo_alice", "Зроблю нотатки по всіх фічах до демо."),
-        ("demo_carol", "Я підготую UI-screenshots для презентації."),
-        ("demo_bob",   "Чудово! Тоді зустрічаємось на стендапі о 10:00."),
-        ("demo_alice", "Побачимось! До речі, хтось тестував WebSocket на мобільному?"),
-        ("demo_carol", "Так, на iOS Safari — все ок. На Android Chrome теж."),
-        ("demo_bob",   "Відмінно. Закриваємо цю задачу."),
-        ("demo_alice", "PR з рефакторингом selectors.py готовий до ревью."),
-        ("demo_bob",   "Переглянув — є один коментар, але загалом добре."),
-        ("demo_alice", "Дякую! Виправлю і замерджу."),
-        ("demo_carol", "Нагадайте — ми деплоїмо в п'ятницю?"),
-        ("demo_bob",   "Так, о 18:00. Всі будьте напоготові 👍"),
+    FAMILY: [
+        ("demo_olena",  "Дмитрику, я записалася до кардіолога на четвер, на 10:00."),
+        ("demo_dmytro", "Добре, мам. Я додав нагадування — прийде заздалегідь."),
+        ("demo_olena",  "А як я його побачу?"),
+        ("demo_dmytro", "Воно з'явиться в застосунку, і телефон дзенькне. Нічого натискати не треба."),
+        ("demo_olena",  "Я вже купила молоко!"),
+        ("demo_dmytro", "Бачу, у списку вже позначено 🙂 Тоді я не купуватиму."),
+        ("demo_olena",  "Таблетки від тиску закінчуються."),
+        ("demo_dmytro", "Дописав у «Ліки для мами», куплю в аптеці біля роботи."),
+        ("demo_olena",  "Рецепт сирників поклала в нотатки, як ти просив."),
+        ("demo_dmytro", "Дякую! У неділю спробую."),
     ],
-    "demo_сімейний_чат": [
-        ("demo_alice", "Привіт! Де зустрічаємось у вихідні?"),
-        ("demo_carol", "Привіт! Пропоную кав'ярню біля парку о 12:00."),
-        ("demo_alice", "Чудово! Я куплю пиріжки до чаю."),
-        ("demo_carol", "Візьми також яблучний. Там смачні 😊"),
-        ("demo_alice", "Ок! До речі, мама телефонувала — хоче побачити нас разом."),
-        ("demo_carol", "Може наступного тижня в неділю? Я буду вільна."),
-        ("demo_alice", "Домовились! Напишу їй."),
-        ("demo_carol", "Список покупок для офісу поповнила — перевір."),
-        ("demo_alice", "Бачу, дякую! Замовлю сьогодні."),
-        ("demo_carol", "До зустрічі в суботу! ☕"),
+    TEAM: [
+        ("demo_taras",  "Глянув твій застосунок нотаток. Виглядає живим!"),
+        ("demo_dmytro", "Дякую. Мама вже веде в ньому список покупок 😄"),
+        ("demo_taras",  "Серйозно? Вона ж телефон ледве відкриває."),
+        ("demo_dmytro", "Відкриває, коли там молоко. Додав чат групи на WebSocket — тепер вона не дзвонить, а пише."),
+        ("demo_taras",  "Channels?"),
+        ("demo_dmytro", "Так, Django Channels і Redis як channel layer."),
+        ("demo_taras",  "У мене ідея: показувати твої нотатки в моєму мобільному застосунку."),
+        ("demo_dmytro", "HTML-сторінки тобі там не допоможуть."),
+        ("demo_taras",  "Дай мені JSON. GET /api/notes/ — і далі я сам."),
+        ("demo_dmytro", "Подивлюсь Django REST Framework. Або взагалі FastAPI."),
+        ("demo_taras",  "Мені байдуже на чому, аби дати були в ISO 8601 🙏"),
+        ("demo_dmytro", "Записав у нотатку, разом із твоїми «Питаннями до API»."),
+        ("demo_taras",  "І авторизація токеном: куки в мобільному — біль."),
+        ("demo_dmytro", "Ок, токен. Але спершу тести — не хочу, щоб мамин список зник через мою зміну."),
+        ("demo_taras",  "Правильно. Тести на доступ до груп обов'язково."),
+        ("demo_dmytro", "Вже пишу: чужий користувач не має бачити сімейні нотатки."),
+        ("demo_taras",  "А коли деплой?"),
+        ("demo_dmytro", "Коли переїду з ноутбука на сервер. Docker і nginx уже в планах."),
+        ("demo_taras",  "Тоді в суботу кодимо разом? Я візьму піцу."),
+        ("demo_dmytro", "Домовились! Список покупок на вечір — у групі 👍"),
     ],
 }
 
@@ -346,7 +536,7 @@ class Command(BaseCommand):
 
     def _reset(self):
         deleted_users, _ = User.objects.filter(username__startswith=DEMO_USERNAME_PREFIX).delete()
-        deleted_groups, _ = DjangoGroup.objects.filter(name__startswith="demo_").delete()
+        deleted_groups, _ = DjangoGroup.objects.filter(name__startswith=DEMO_GROUP_PREFIX).delete()
         self.stdout.write(f"  Deleted {deleted_users} users, {deleted_groups} groups and their related data.")
 
     # ── Users ──────────────────────────────────────────────────────────────────
@@ -407,7 +597,7 @@ class Command(BaseCommand):
         tags = {}  # {username: {tag_name: Tag}}
         for user in users.values():
             tags[user.username] = {}
-            for name, color in TAG_DATA:
+            for name, color in TAG_DATA.get(user.username, []):
                 tag, _ = Tag.objects.update_or_create(
                     user=user,
                     name=name,
@@ -424,7 +614,7 @@ class Command(BaseCommand):
         for user in users.values():
             notebooks[user.username] = []
             first = True
-            for title, color, is_default in NOTEBOOK_DATA:
+            for title, color, is_default in NOTEBOOK_DATA.get(user.username, []):
                 if is_default and first:
                     # Ensure only one default
                     Notebook.objects.filter(user=user, is_default=True).update(is_default=False)
@@ -447,7 +637,9 @@ class Command(BaseCommand):
             user_notebooks = notebooks[user.username]
             user_tags = tags[user.username]
 
-            for idx, (title, content, priority, is_pinned, nb_idx, tag_names, group_slug) in enumerate(NOTE_DATA):
+            for idx, (title, content, priority, is_pinned, nb_idx, tag_names, group_slug) in enumerate(
+                NOTE_DATA.get(user.username, [])
+            ):
                 nb = user_notebooks[nb_idx] if nb_idx < len(user_notebooks) else None
                 group = groups.get(group_slug) if group_slug else None
 
@@ -473,20 +665,24 @@ class Command(BaseCommand):
     def _create_reminders(self, users, all_notes):
         self.stdout.write("Creating reminders...")
         now = timezone.now()
+        kyiv = ZoneInfo("Europe/Kyiv")
+        today_kyiv = now.astimezone(kyiv).date()
         for user in users.values():
             notes = all_notes[user.username]
-            for note_idx, days, message, repeat in REMINDER_DATA:
+            for note_idx, days, hour, message, repeat in REMINDER_DATA.get(user.username, []):
                 if note_idx >= len(notes):
                     continue
                 note = notes[note_idx]
-                remind_at = now + timedelta(days=days)
+                day = today_kyiv + timedelta(days=days)
+                remind_at = datetime.combine(day, time(hour=hour), tzinfo=kyiv)
                 Reminder.objects.update_or_create(
                     note=note,
                     message=message,
                     defaults={
                         "remind_at": remind_at,
                         "repeat_pattern": repeat,
-                        "is_sent": False,
+                        # Минулі нагадування — вже надіслані, щоб Celery їх не чіпав.
+                        "is_sent": remind_at <= now,
                     },
                 )
 
@@ -497,7 +693,7 @@ class Command(BaseCommand):
         user_list = list(users.values())
 
         for user in user_list:
-            for title, description, item_texts, share_usernames in TODO_DATA:
+            for title, description, item_texts, share_usernames in TODO_DATA.get(user.username, []):
                 todo, _ = TodoList.objects.update_or_create(
                     user=user,
                     title=title,
@@ -527,7 +723,7 @@ class Command(BaseCommand):
     def _create_shopping_lists(self, users, groups):
         self.stdout.write("Creating shopping lists...")
         for user in users.values():
-            for title, store, items, group_slug in SHOPPING_DATA:
+            for title, store, items, group_slug in SHOPPING_DATA.get(user.username, []):
                 group = groups.get(group_slug) if group_slug else None
                 sl, _ = ShoppingList.objects.update_or_create(
                     user=user,

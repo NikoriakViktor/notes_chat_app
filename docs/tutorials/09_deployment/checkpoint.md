@@ -76,7 +76,7 @@ System check identified 5 issues (0 silenced).
 - [ ] `docker compose up --build` завершується без помилок; `docker compose ps` — `db`, `redis`, `web`, `nginx`, `celery-worker` мають `(healthy)`, `celery-beat` — `Up`.
 - [ ] `docker compose logs web` показує `[entrypoint] Applying database migrations...` → `Collecting static files...` → `Starting ASGI web server on port 8001...`.
 - [ ] `http://localhost` (nginx, порт 80) і `http://localhost:8001` (напряму `web`) відкривають сторінку логіну; статика (`/static/...`) віддається nginx з volume `staticfiles`.
-- [ ] Логін `demo_alice / demo1234` (з `SEED_DEMO_DATA=1` або після `docker compose run --rm web python manage.py seed_demo_data`) — успішний, без `403`.
+- [ ] Логін `demo_dmytro / demo1234` (з `SEED_DEMO_DATA=1` або після `docker compose run --rm web python manage.py seed_demo_data`) — успішний, без `403`.
 
 **WebSocket і фонові задачі**
 

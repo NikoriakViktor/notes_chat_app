@@ -2,7 +2,7 @@
 
 ## Check that the step works { #check }
 
-The check runs on `notes_chat_app` (this repository), PostgreSQL 16, with demo data from `python manage.py seed_demo_data --force` (`demo_alice`, `demo_bob`, `demo_carol`, password `demo1234`; `--force` is needed because without `DJANGO_DEBUG=1` the seeder refuses: `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.`). In Docker, `docker compose run --rm web python manage.py seed_demo_data` does the same.
+The check runs on `notes_chat_app` (this repository), PostgreSQL 16, with demo data from `python manage.py seed_demo_data --force` (`demo_dmytro`, `demo_olena`, `demo_taras`, password `demo1234`; `--force` is needed because without `DJANGO_DEBUG=1` the seeder refuses: `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.`). In Docker, `docker compose run --rm web python manage.py seed_demo_data` does the same.
 
 Authentication, IDOR and group tests:
 
@@ -25,31 +25,31 @@ How the application responds (Django test client on the same demo data):
 anon GET /notes/              302 /accounts/login/?next=/notes/
 anon GET /groups/             302 /accounts/login/?next=/groups/
 GET  /accounts/login/         200
-POST /accounts/login/ demo_alice / demo1234   302 /notes/
-POST /accounts/login/ demo_alice / wrong      200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
+POST /accounts/login/ demo_dmytro / demo1234  302 /notes/
+POST /accounts/login/ demo_dmytro / wrong     200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
 GET  /accounts/logout/        405
 POST /accounts/logout/        302 /accounts/login/
-POST /accounts/password_reset/ email=alice@demo.example.com   302 /accounts/password_reset/done/, emails: 1
+POST /accounts/password_reset/ email=dmytro@demo.example.com   302 /accounts/password_reset/done/, emails: 1
 ```
 
-IDOR: `demo_bob` tries `demo_alice`'s personal note (`pk=3`) and a shared note of the group `demo_команда_розробки` (`pk=1`), where he is a member:
+IDOR: `demo_olena` tries `demo_dmytro`'s personal note «Чому я пишу свій застосунок нотаток» (`pk=1`) and a shared note of the group `demo_сім'я`, «Рецепт маминого борщу» (`pk=6`), where she is a member:
 
 ```text
-bob GET  /notes/3/          404
-bob GET  /notes/3/edit/     404
-bob GET  /notes/3/delete/   404
-bob POST /notes/3/delete/   404   note exists: True
-bob GET  /notes/1/          200   (shared group note: reading is allowed)
-bob GET  /notes/1/edit/     302 /notes/1/   (editing someone else's note is not: a message and back to the detail page)
+olena GET  /notes/1/          404
+olena GET  /notes/1/edit/     404
+olena GET  /notes/1/delete/   404
+olena POST /notes/1/delete/   404   note exists: True
+olena GET  /notes/6/          200   (shared group note: reading is allowed)
+olena GET  /notes/6/edit/     302 /notes/6/   (editing someone else's note is not: a message and back to the detail page)
 ```
 
-The `pk` values in your database may differ: the seeder creates the objects from scratch. Take the `pk` of any `demo_alice` note without a group.
+The `pk` values in your database may differ: the seeder creates the objects from scratch. Take the `pk` of any `demo_dmytro` note without a group.
 
 Security settings (`python manage.py shell -c "from django.conf import settings; ..."`):
 
 ```text
 SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
-alice.password → pbkdf2_sha256$1000000$...
+dmytro.password → pbkdf2_sha256$1000000$...
 ```
 
 ### Security tests: group owner, escaping, access { #security-tests }
@@ -72,14 +72,14 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 ### Manual IDOR test in the browser
 
 ```
-1. Log in as alice (demo_alice / demo1234)
+1. Log in as Dmytro (demo_dmytro / demo1234)
 
 2. Go to /notes/ and remember the pk of one of your notes WITHOUT a group (for example pk=3)
 
-3. Open an incognito window and log in as bob (demo_bob / demo1234)
+3. Open an incognito window and log in as Taras (demo_taras / demo1234)
 
-4. In bob's window, type the URL by hand:
-   http://localhost/notes/3/edit/     ← alice's note pk!
+4. In Taras's window, type the URL by hand:
+   http://localhost/notes/3/edit/     ← Dmytro's note pk!
    (through nginx, port 80; directly to web: http://localhost:8001/notes/3/edit/)
 
 5. Expected result:
@@ -96,7 +96,7 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 
 - [ ] Anonymous `GET /notes/` → `302` to `/accounts/login/?next=/notes/` (`@login_required`, `LOGIN_URL = /accounts/login/`).
 - [ ] `include("django.contrib.auth.urls")` is mounted under `accounts/`; `templates/registration/login.html` and `register.html` exist.
-- [ ] Logging in with `demo_alice / demo1234` → `302` to `/notes/`; a wrong password → `200` with a form error.
+- [ ] Logging in with `demo_dmytro / demo1234` → `302` to `/notes/`; a wrong password → `200` with a form error.
 - [ ] `GET /accounts/logout/` → `405`; logout is only a POST form with `{% csrf_token %}` → `302` to `/accounts/login/`.
 - [ ] `{% csrf_token %}` in EVERY form with `method="post"`; `SESSION_COOKIE_HTTPONLY = True`.
 
@@ -127,7 +127,7 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 - [ ] HTTPS is switched on with the `DJANGO_SECURE`, `DJANGO_HSTS_SECONDS`, `DJANGO_SSL_REDIRECT` variables, not by editing code; you can explain why HSTS starts at `3600`.
 - [ ] On the server `SECRET_KEY` is set in `.env`; `check --deploy` does not show `security.W009`.
 - [ ] You can explain why someone else's object gives `404` and not `403`.
-- [ ] You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using `/notes/1/edit/` for `demo_bob` as the example.
+- [ ] You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using `/notes/6/edit/` for `demo_olena` as the example.
 
 ## Common mistakes { #mistakes }
 
@@ -190,9 +190,9 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 
 ## Practice { #practice }
 
-### Worked example: why `demo_bob` can see but not edit { #worked-example }
+### Worked example: why `demo_olena` can see but not edit { #worked-example }
 
-`demo_bob` is a member of the group `demo_команда_розробки`. The note `pk=1` belongs to `demo_alice` and is tagged with this group. How does `note_edit` decide what to do?
+`demo_olena` is a member of the group `demo_сім'я`. The note `pk=6` («Рецепт маминого борщу») belongs to `demo_dmytro` and is tagged with this group. How does `note_edit` decide what to do?
 
 1. **Find it or 404.** The queryset is limited to what the user is allowed to see:
 
@@ -204,9 +204,9 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
     )
     ```
 
-    For alice's personal note (`pk=3`) bob matches neither condition → `404`. The fact that the note exists is not revealed.
+    For Dmytro's personal note (`pk=1`) Olena matches neither condition → `404`. The fact that the note exists is not revealed.
 
-2. **Reading ≠ changing.** The note `pk=1` is found (bob is in the group), but:
+2. **Reading ≠ changing.** The note `pk=6` is found (Olena is in the group), but:
 
     ```python
     if note.user != request.user:
@@ -217,20 +217,20 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 3. **Result** (measured):
 
     ```text
-    bob GET /notes/3/edit/   404
-    bob GET /notes/1/        200
-    bob GET /notes/1/edit/   302 /notes/1/
+    olena GET /notes/1/edit/   404
+    olena GET /notes/6/        200
+    olena GET /notes/6/edit/   302 /notes/6/
     ```
 
 ### Modify the example { #modify }
 
 1. Allow group members to edit shared notes but not delete them: change the check in `note_edit` only. Which test in `NoteEditViewTest` should fail, and is it right that it fails?
-2. Temporarily replace the queryset in `note_edit` with `get_object_or_404(Note, pk=pk)` (no Q filter), repeat the IDOR test, and make sure bob now gets `302` instead of `404`. Then restore the protection.
+2. Temporarily replace the queryset in `note_edit` with `get_object_or_404(Note, pk=pk)` (no Q filter), repeat the IDOR test, and make sure Olena now gets `302` instead of `404`. Then restore the protection.
 
 ### Try it yourself { #try-yourself }
 
 1. **Basic:** run `docker compose up --build`, register a new user, test Password Reset: find the email in `docker compose logs web` and change the password.
-2. **Intermediate:** create a group «My team» and add `demo_bob`. Create a note with this group, log in as `demo_bob` and make sure the note is in `/notes/`.
+2. **Intermediate:** create a group «My team» and add `demo_taras`. Create a note with this group, log in as `demo_taras` and make sure the note is in `/notes/`.
 3. **Exploratory:** DevTools → Application → Cookies after logging in: `sessionid` must have `HttpOnly ✓`. In the Console, `document.cookie` does not contain `sessionid`.
 
 **Success criteria:** the IDOR test gives `404` for other users' personal objects; a group member sees the shared note; the link from the email opens the new password form, and opening it again gives `validlink` = `False`; the 29 tests from the "Check" section pass.

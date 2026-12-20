@@ -236,7 +236,7 @@ from django.test import RequestFactory, Client
 
 # Client — the full lifecycle with middleware
 client = Client()
-client.login(username='demo_alice', password='demo1234')
+client.login(username='demo_dmytro', password='demo1234')
 response = client.get('/notes/')
 print(response.status_code)    # 200
 print(response.context['notes'].count())
@@ -248,7 +248,7 @@ from notes_app import views
 
 factory = RequestFactory()
 request = factory.get('/notes/')
-request.user = User.objects.get(username='demo_alice')
+request.user = User.objects.get(username='demo_dmytro')
 response = views.note_list(request)
 ```
 

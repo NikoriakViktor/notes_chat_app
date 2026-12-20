@@ -576,11 +576,11 @@ docker compose run --rm web python manage.py shell
 from django.contrib.auth.models import User
 from notes_app.forms import NoteForm
 
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 
 # Симулюємо GET (порожня форма)
 form = NoteForm(user=user)
-print(form.fields['tags'].queryset)   # → QuerySet[Tag] тільки для alice
+print(form.fields['tags'].queryset)   # → QuerySet[Tag] тільки для demo_dmytro
 
 # Симулюємо POST з невалідними даними
 data = {'title': '', 'priority': '2'}  # title порожній

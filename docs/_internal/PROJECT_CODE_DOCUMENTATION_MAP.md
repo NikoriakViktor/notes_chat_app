@@ -407,7 +407,7 @@
 |----------|---------|
 | Команда | `python manage.py seed_demo_data` |
 | Прапорці | `--reset`, `--force` |
-| Демо-дані | demo_alice, demo_bob + Notebooks, Notes, Tags, TodoLists, ShoppingLists, ChatMessages |
+| Демо-дані | demo_dmytro, demo_olena, demo_taras + Notebooks, Notes, Tags, TodoLists, ShoppingLists, ChatMessages |
 | SEED_DEMO_DATA=1 | автосідинг при старті контейнера |
 | Документація | `CLAUDE.md` (проєкт), `tutorials/08_deployment.md` |
 | Статус | ✅ **accurate** |

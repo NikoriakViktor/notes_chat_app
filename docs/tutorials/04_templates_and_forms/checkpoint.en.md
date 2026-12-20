@@ -21,7 +21,7 @@ Destroying test database for alias 'default'...
 
 22 form tests (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 9 tests that create and edit a note through the view.
 
-What a logged-in user sees (Django test client, `demo_alice` from `seed_demo_data`):
+What a logged-in user sees (Django test client, `demo_dmytro` from `seed_demo_data`):
 
 ```text
 GET /notes/       200   templates: ['notes_app/note_list.html', 'layouts/dashboard.html', 'base.html']

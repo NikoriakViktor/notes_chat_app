@@ -2,7 +2,7 @@
 
 ## Перевір, що крок робочий { #check }
 
-Перевірка — на `notes_chat_app` (цей репозиторій), PostgreSQL 16, демо-дані з `python manage.py seed_demo_data --force` (`demo_alice`, `demo_bob`, `demo_carol`, пароль `demo1234`; `--force` потрібен, бо без `DJANGO_DEBUG=1` сидер відмовляє: `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.`). У Docker те саме робить `docker compose run --rm web python manage.py seed_demo_data`.
+Перевірка — на `notes_chat_app` (цей репозиторій), PostgreSQL 16, демо-дані з `python manage.py seed_demo_data --force` (`demo_dmytro`, `demo_olena`, `demo_taras`, пароль `demo1234`; `--force` потрібен, бо без `DJANGO_DEBUG=1` сидер відмовляє: `CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.`). У Docker те саме робить `docker compose run --rm web python manage.py seed_demo_data`.
 
 Тести автентифікації, IDOR і груп:
 
@@ -25,31 +25,31 @@ Destroying test database for alias 'default'...
 anon GET /notes/              302 /accounts/login/?next=/notes/
 anon GET /groups/             302 /accounts/login/?next=/groups/
 GET  /accounts/login/         200
-POST /accounts/login/ demo_alice / demo1234   302 /notes/
-POST /accounts/login/ demo_alice / wrong      200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
+POST /accounts/login/ demo_dmytro / demo1234  302 /notes/
+POST /accounts/login/ demo_dmytro / wrong     200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
 GET  /accounts/logout/        405
 POST /accounts/logout/        302 /accounts/login/
-POST /accounts/password_reset/ email=alice@demo.example.com   302 /accounts/password_reset/done/, листів: 1
+POST /accounts/password_reset/ email=dmytro@demo.example.com   302 /accounts/password_reset/done/, листів: 1
 ```
 
-IDOR — `demo_bob` пробує чужу особисту нотатку `demo_alice` (`pk=3`) і спільну нотатку групи `demo_команда_розробки` (`pk=1`), де він учасник:
+IDOR — `demo_olena` пробує чужу особисту нотатку `demo_dmytro` «Чому я пишу свій застосунок нотаток» (`pk=1`) і спільну нотатку групи `demo_сім'я` «Рецепт маминого борщу» (`pk=6`), де вона учасниця:
 
 ```text
-bob GET  /notes/3/          404
-bob GET  /notes/3/edit/     404
-bob GET  /notes/3/delete/   404
-bob POST /notes/3/delete/   404   нотатка існує: True
-bob GET  /notes/1/          200   (спільна нотатка групи — читати можна)
-bob GET  /notes/1/edit/     302 /notes/1/   (редагувати чужу не можна — повідомлення і назад до деталі)
+olena GET  /notes/1/          404
+olena GET  /notes/1/edit/     404
+olena GET  /notes/1/delete/   404
+olena POST /notes/1/delete/   404   нотатка існує: True
+olena GET  /notes/6/          200   (спільна нотатка групи — читати можна)
+olena GET  /notes/6/edit/     302 /notes/6/   (редагувати чужу не можна — повідомлення і назад до деталі)
 ```
 
-`pk` у твоїй базі можуть бути іншими: сидер створює об'єкти заново. Візьми `pk` будь-якої нотатки `demo_alice` без групи.
+`pk` у твоїй базі можуть бути іншими: сидер створює об'єкти заново. Візьми `pk` будь-якої нотатки `demo_dmytro` без групи.
 
 Налаштування безпеки (`python manage.py shell -c "from django.conf import settings; ..."`):
 
 ```text
 SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
-alice.password → pbkdf2_sha256$1000000$...
+dmytro.password → pbkdf2_sha256$1000000$...
 ```
 
 ### Тести безпеки: власник групи, екранування, доступ { #security-tests }
@@ -72,14 +72,14 @@ docker compose run --rm web python manage.py test \
 ### IDOR-тест вручну в браузері
 
 ```
-1. Залогінься як alice (demo_alice / demo1234)
+1. Залогінься як Дмитро (demo_dmytro / demo1234)
 
 2. Перейди на /notes/ і запам'ятай pk однієї зі своїх нотаток БЕЗ групи (наприклад pk=3)
 
-3. Відкрий incognito-вікно і залогінься як bob (demo_bob / demo1234)
+3. Відкрий incognito-вікно і залогінься як Тарас (demo_taras / demo1234)
 
-4. У вікні bob'а вручну введи URL:
-   http://localhost/notes/3/edit/     ← pk нотатки alice!
+4. У вікні Тараса вручну введи URL:
+   http://localhost/notes/3/edit/     ← pk нотатки Дмитра!
    (через nginx — порт 80; напряму до web — http://localhost:8001/notes/3/edit/)
 
 5. Очікуваний результат:
@@ -96,7 +96,7 @@ docker compose run --rm web python manage.py test \
 
 - [ ] Анонімний `GET /notes/` → `302` на `/accounts/login/?next=/notes/` (`@login_required`, `LOGIN_URL = /accounts/login/`).
 - [ ] `include("django.contrib.auth.urls")` підключено під `accounts/`; є `templates/registration/login.html` і `register.html`.
-- [ ] Вхід `demo_alice / demo1234` → `302` на `/notes/`; неправильний пароль → `200` з помилкою форми.
+- [ ] Вхід `demo_dmytro / demo1234` → `302` на `/notes/`; неправильний пароль → `200` з помилкою форми.
 - [ ] `GET /accounts/logout/` → `405`; вихід — тільки POST-форма з `{% csrf_token %}` → `302` на `/accounts/login/`.
 - [ ] `{% csrf_token %}` у КОЖНІЙ формі з `method="post"`; `SESSION_COOKIE_HTTPONLY = True`.
 
@@ -127,7 +127,7 @@ docker compose run --rm web python manage.py test \
 - [ ] HTTPS вмикається змінними `DJANGO_SECURE`, `DJANGO_HSTS_SECONDS`, `DJANGO_SSL_REDIRECT`, а не редагуванням коду; можеш пояснити, чому HSTS починають з `3600`.
 - [ ] На сервері `SECRET_KEY` задано в `.env`; `check --deploy` не показує `security.W009`.
 - [ ] Можеш пояснити, чому для чужого об'єкта `404`, а не `403`.
-- [ ] Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі `/notes/1/edit/` для `demo_bob`.
+- [ ] Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі `/notes/6/edit/` для `demo_olena`.
 
 ## Типові помилки { #mistakes }
 
@@ -190,9 +190,9 @@ docker compose run --rm web python manage.py test \
 
 ## Практика { #practice }
 
-### Розібраний приклад: чому `demo_bob` бачить, але не редагує { #worked-example }
+### Розібраний приклад: чому `demo_olena` бачить, але не редагує { #worked-example }
 
-`demo_bob` — учасник групи `demo_команда_розробки`. Нотатка `pk=1` належить `demo_alice` і позначена цією групою. Як `note_edit` вирішує, що робити?
+`demo_olena` — учасниця групи `demo_сім'я`. Нотатка `pk=6` («Рецепт маминого борщу») належить `demo_dmytro` і позначена цією групою. Як `note_edit` вирішує, що робити?
 
 1. **Знайти чи 404.** Queryset обмежено тим, що користувач має право бачити:
 
@@ -204,9 +204,9 @@ docker compose run --rm web python manage.py test \
     )
     ```
 
-    Для особистої нотатки alice (`pk=3`) bob не проходить жодну з умов → `404`. Факт існування нотатки не розкрито.
+    Для особистої нотатки Дмитра (`pk=1`) Олена не проходить жодну з умов → `404`. Факт існування нотатки не розкрито.
 
-2. **Читати ≠ змінювати.** Нотатку `pk=1` знайдено (bob у групі), але:
+2. **Читати ≠ змінювати.** Нотатку `pk=6` знайдено (Олена в групі), але:
 
     ```python
     if note.user != request.user:
@@ -217,20 +217,20 @@ docker compose run --rm web python manage.py test \
 3. **Результат** (виміряно):
 
     ```text
-    bob GET /notes/3/edit/   404
-    bob GET /notes/1/        200
-    bob GET /notes/1/edit/   302 /notes/1/
+    olena GET /notes/1/edit/   404
+    olena GET /notes/6/        200
+    olena GET /notes/6/edit/   302 /notes/6/
     ```
 
 ### Зміни приклад { #modify }
 
 1. Дозволь учасникам групи редагувати спільні нотатки, але не видаляти: зміни перевірку лише в `note_edit`. Який тест у `NoteEditViewTest` має впасти — і чи правильно, що впаде?
-2. Тимчасово заміни в `note_edit` queryset на `get_object_or_404(Note, pk=pk)` (без Q-фільтра), повтори IDOR-тест — і переконайся, що bob тепер отримує не `404`, а `302`. Поверни захист.
+2. Тимчасово заміни в `note_edit` queryset на `get_object_or_404(Note, pk=pk)` (без Q-фільтра), повтори IDOR-тест — і переконайся, що Олена тепер отримує не `404`, а `302`. Поверни захист.
 
 ### Спробуй самостійно { #try-yourself }
 
 1. **Базове:** запусти `docker compose up --build`, зареєструй нового користувача, протестуй Password Reset — знайди лист у `docker compose logs web` і зміни пароль.
-2. **Середнє:** створи групу «Моя команда», додай `demo_bob`. Створи нотатку з цією групою, залогінься як `demo_bob` і переконайся, що нотатка є в `/notes/`.
+2. **Середнє:** створи групу «Моя команда», додай `demo_taras`. Створи нотатку з цією групою, залогінься як `demo_taras` і переконайся, що нотатка є в `/notes/`.
 3. **Дослідницьке:** DevTools → Application → Cookies після входу: у `sessionid` має бути `HttpOnly ✓`. У Console `document.cookie` не містить `sessionid`.
 
 **Критерії перевірки:** IDOR-тест дає `404` для чужих особистих об'єктів; учасник групи бачить спільну нотатку; посилання з листа відкриває форму нового пароля, а повторне — `validlink` = `False`; 29 тестів з розділу «Перевір» проходять.

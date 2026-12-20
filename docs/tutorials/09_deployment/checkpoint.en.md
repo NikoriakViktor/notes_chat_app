@@ -76,7 +76,7 @@ The full stack `docker compose up --build`, nginx on `http://localhost`, ngrok a
 - [ ] `docker compose up --build` finishes without errors; in `docker compose ps`, `db`, `redis`, `web`, `nginx`, `celery-worker` are `(healthy)`, and `celery-beat` is `Up`.
 - [ ] `docker compose logs web` shows `[entrypoint] Applying database migrations...` → `Collecting static files...` → `Starting ASGI web server on port 8001...`.
 - [ ] `http://localhost` (nginx, port 80) and `http://localhost:8001` (`web` directly) open the login page; static files (`/static/...`) are served by nginx from the `staticfiles` volume.
-- [ ] Logging in as `demo_alice / demo1234` (with `SEED_DEMO_DATA=1` or after `docker compose run --rm web python manage.py seed_demo_data`) succeeds, without a `403`.
+- [ ] Logging in as `demo_dmytro / demo1234` (with `SEED_DEMO_DATA=1` or after `docker compose run --rm web python manage.py seed_demo_data`) succeeds, without a `403`.
 
 **WebSocket and background tasks**
 

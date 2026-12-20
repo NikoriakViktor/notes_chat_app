@@ -148,10 +148,10 @@ python manage.py shell
 ```python
 >>> from notes_app.models import Note
 >>> from django.contrib.auth.models import User
->>> user = User.objects.get(username='demo_alice')
+>>> user = User.objects.get(username='demo_dmytro')
 >>> notes = Note.objects.filter(user=user)
 >>> notes.count()
-5
+10
 >>> qs = notes.select_related('notebook')
 >>> print(qs.query)   # ← показує SQL
 ```
@@ -199,23 +199,23 @@ class Command(BaseCommand):
             User.objects.filter(username__startswith='demo_').delete()
 
         # get_or_create → безпечно для повторного запуску
-        alice, created = User.objects.get_or_create(
-            username='demo_alice',
-            defaults={'email': 'alice@demo.com'}
+        dmytro, created = User.objects.get_or_create(
+            username='demo_dmytro',
+            defaults={'email': 'dmytro@demo.example.com'}
         )
         if created:
-            alice.set_password('demo1234')
-            alice.save()
-            self.stdout.write(self.style.SUCCESS('✓ Created user: demo_alice'))
+            dmytro.set_password('demo1234')
+            dmytro.save()
+            self.stdout.write(self.style.SUCCESS('✓ Created user: demo_dmytro'))
         else:
-            self.stdout.write('  User demo_alice already exists, skipping')
+            self.stdout.write('  User demo_dmytro already exists, skipping')
 
         # Demо нотатки
         notebook, _ = Notebook.objects.get_or_create(
-            user=alice, title='Мої нотатки', defaults={'is_default': True}
+            user=dmytro, title='Мої нотатки', defaults={'is_default': True}
         )
         Note.objects.get_or_create(
-            user=alice, title='Перша нотатка',
+            user=dmytro, title='Перша нотатка',
             defaults={
                 'content': 'Привіт! Це демо-нотатка.',
                 'notebook': notebook,

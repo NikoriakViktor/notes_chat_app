@@ -1,7 +1,7 @@
 # Group Sharing — Shared access via Django Groups
 
-> **Idea:** Alice wants to share notes with her team.
-> She creates a group "Dev team" and adds Bob.
+> **Idea:** Dmytro wants to share the shopping list and reminders with his mother.
+> He creates a group «Сім'я» (Family) and adds Olena.
 > Both of them can see the notes and shopping lists assigned to this group.
 
 ---
@@ -115,11 +115,11 @@ class ShoppingList(models.Model):
 
 ```
 CASCADE:  deleting a group → ALL of the group's notes are deleted
-          Alice deletes "Dev team" → Bob loses the shared notes!
+          Dmytro deletes «Сім'я» → Olena loses the shared notes!
           Unexpected and irreversible.
 
 SET_NULL: deleting a group → the notes remain but become personal (group=NULL)
-          Alice deletes the group → the notes move to their owners' personal spaces
+          Dmytro deletes the group → the notes move to their owners' personal spaces
           Safe behavior: no data is lost, only the sharing stops.
 
 Django performs SET_NULL automatically as part of the cascading delete:
@@ -152,12 +152,12 @@ def get_user_notes(user, *, archived=False, notebook=None, tag=None, search=None
 ```
 
 ```
-Alice is in the groups: [Team(id=1), Family(id=3)]
+Dmytro is in the groups: [Family(id=1), Team(id=3)]
 
 SQL (simplified):
   SELECT * FROM note
-  WHERE (user_id = 42)              -- Alice's personal notes
-     OR (group_id IN (1, 3))        -- notes of her groups
+  WHERE (user_id = 42)              -- Dmytro's personal notes
+     OR (group_id IN (1, 3))        -- notes of his groups
   AND is_archived = FALSE
   ORDER BY is_pinned DESC, priority DESC, updated_at DESC
 ```
@@ -171,7 +171,7 @@ SQL (simplified):
 | **Where** | `TodoList.shared_with = ManyToManyField(User)` | `Note.group = ForeignKey(Group)` |
 | **Shared with** | Specific users (a list of people) | All group members |
 | **Management** | Via a form with checkboxes | Via `/groups/<pk>/` |
-| **When it fits** | "Share with Bob specifically" | "Share with the whole team" |
+| **When it fits** | "Share with Taras specifically" | "Share with the whole team" |
 | **Deletion** | The `ManyToMany` record is deleted | `SET_NULL` → the note becomes personal |
 
 !!! warning "M2M in `Q(...)` — together with `.distinct()`"
@@ -254,7 +254,7 @@ class GroupOwnershipAdmin(admin.ModelAdmin):
 
 A superuser opens `/admin/` → "Власники груп" → "Додати" → picks a group and an owner. `list_select_related` removes the N+1 in the admin list.
 
-In `seed_demo_data` the first member of a group becomes its owner via `GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})` — a repeated run does not create a second record. The owner of both demo groups is `demo_alice`.
+In `seed_demo_data` the first member of a group becomes its owner via `GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})` — a repeated run does not create a second record. The owner of both demo groups is `demo_dmytro`.
 
 **Documentation:**
 
@@ -659,11 +659,11 @@ docker compose run --rm web python manage.py test \
   notes_app.tests.test_views.GroupOwnershipViewTest -v 2
 ```
 
-By hand with demo data (the owner of both groups is `demo_alice`):
+By hand with demo data (the owner of both groups is `demo_dmytro`):
 
-1. Log in as `demo_bob` → "Групи" → "Команда розробки": there are no ✕ buttons next to members and no "Видалити групу"; `demo_alice` has the "Власник" badge.
-2. As `demo_bob`, open `/groups/<pk>/delete/` by hand → **403 Forbidden**.
-3. Log in as `demo_alice` → the buttons are there, removing and deleting work.
+1. Log in as `demo_olena` → "Групи" → `demo_сім'я`: there are no ✕ buttons next to members and no "Видалити групу"; `demo_dmytro` has the "Власник" badge.
+2. As `demo_olena`, open `/groups/<pk>/delete/` by hand → **403 Forbidden**.
+3. Log in as `demo_dmytro` → the buttons are there, removing and deleting work.
 
 **Documentation:**
 

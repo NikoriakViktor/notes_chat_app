@@ -25,7 +25,7 @@ docker compose up --build
 docker compose ps
 
 # 5. Відкрити застосунок:
-# http://localhost — через nginx (логін: demo_alice / demo1234)
+# http://localhost — через nginx (логін: demo_dmytro / demo1234)
 # http://localhost:4040 — ngrok dashboard
 ```
 
@@ -111,12 +111,12 @@ docker compose exec web python manage.py shell
 # Приклади у shell:
 >>> from notes_app.models import Note, User
 >>> User.objects.count()
-4
->>> Note.objects.filter(user__username='demo_alice').count()
-8
+3
+>>> Note.objects.filter(user__username='demo_dmytro').count()
+10
 >>> from notes_app import selectors
->>> selectors.get_user_tags(User.objects.get(username='demo_alice'))
-<QuerySet [<Tag: django>, <Tag: python>, <Tag: ідеї>]>
+>>> selectors.get_user_tags(User.objects.get(username='demo_dmytro'))
+<QuerySet [<Tag: #django>, <Tag: #важливо>, <Tag: #особисте>, <Tag: #перечитати>, <Tag: #сім'я>, <Tag: #ідеї>]>
 ```
 
 ---
@@ -252,7 +252,7 @@ http://localhost:7900     # VNC (Selenium Chrome браузер живцем)
 https://your-domain.ngrok-free.app
 
 # Демо-облікові записи (пароль: demo1234):
-# demo_alice, demo_bob, demo_carol
+# demo_dmytro, demo_olena, demo_taras
 ```
 
 ---

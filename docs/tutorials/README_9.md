@@ -1661,24 +1661,24 @@ class SeleniumLoginFlowTest(_DockerLiveServerMixin, StaticLiveServerTestCase):
 ```python
 # notes_app/management/commands/seed_demo_data.py
 
-# Створює трьох юзерів:
-#   demo_alice / demo1234
-#   demo_bob   / demo1234
-#   demo_carol / demo1234
+# Створює трьох юзерів (історія книги):
+#   demo_dmytro / demo1234   — Дмитро, пише застосунок і вчить Django
+#   demo_olena  / demo1234   — Олена, мама Дмитра
+#   demo_taras  / demo1234   — Тарас, друг Дмитра, мобільний розробник
 
 # Створює UserProfile для кожного
 
-# Створює групи:
-#   "Команда розробки" (alice + bob)
-#   "Сімя" (alice + carol)
+# Створює групи (власник — перший учасник):
+#   "demo_сім'я"   (dmytro + olena)
+#   "demo_команда" (dmytro + taras)
 
-# Створює Notebooks для alice:
-#   "Особисті" (default=True), "Робота", "Проєкти"
+# Створює Notebooks для dmytro:
+#   "Вчу Django" (default=True), "Сім'я", "Особисте"
 
-# Створює Tags для alice:
-#   python (#3776AB), django (#092E20), ідеї (#FFD700)...
+# Створює Tags для dmytro:
+#   django (#4dabf7), сім'я (#ff6b6b), ідеї (#69db7c)...
 
-# Створює Notes (особисті + групові + архівні + закріплені)
+# Створює Notes (особисті + групові + закріплені) і Reminders (минулі й майбутні)
 # Створює TodoLists з TodoItems
 # Створює ShoppingLists з ShopItems
 # Створює ChatMessages для групових чатів (history для чату)
@@ -1739,7 +1739,7 @@ NGROK_DOMAIN=             # твій static domain (ngrok free tier: 1 static do
 cp .env.example .env          # скопіювати конфігурацію
 # Відредагувати .env: додати NGROK_AUTHTOKEN і NGROK_DOMAIN якщо потрібно
 docker compose up --build     # білд + запуск всіх сервісів
-# Відкрий http://localhost — логін: demo_alice / demo1234
+# Відкрий http://localhost — логін: demo_dmytro / demo1234
 
 # ─── Щоденна розробка ──────────────────────────────────────────────────────
 docker compose up             # піднять стек (без rebuild якщо Dockerfile не змінився)

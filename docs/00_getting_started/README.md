@@ -214,7 +214,7 @@ docker compose up --build
 # http://localhost
 #
 # Демо-облікові записи (пароль: demo1234):
-# demo_alice, demo_bob, demo_carol
+# demo_dmytro, demo_olena, demo_taras
 ```
 
 ---

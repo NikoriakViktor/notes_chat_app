@@ -1123,7 +1123,7 @@ open http://localhost:4040     # ngrok dashboard
 open https://your-domain.ngrok-free.app
 
 # Демо-облікові записи (пароль: demo1234):
-# demo_alice, demo_bob, demo_carol
+# demo_dmytro, demo_olena, demo_taras
 ```
 
 ### Зупинка і очищення

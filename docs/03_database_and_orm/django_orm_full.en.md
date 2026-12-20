@@ -150,7 +150,7 @@ Note.objects.filter(user=user)[:10]                 # LIMIT 10
 Note.objects.filter(user=user)[10:20]               # LIMIT 10 OFFSET 10
 
 # Lookups across FKs via __ (Django does the JOIN automatically)
-Note.objects.filter(user__username='demo_alice')
+Note.objects.filter(user__username='demo_dmytro')
 Note.objects.filter(notebook__title__icontains='django')
 Note.objects.filter(tags__name='python').distinct()  # M:N → distinct because of the JOIN
 ```
@@ -593,7 +593,7 @@ reset_queries()
 
 from notes_app import selectors
 from django.contrib.auth.models import User
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 notes = list(selectors.get_user_notes(user))
 
 print(f"SQL queries: {len(connection.queries)}")

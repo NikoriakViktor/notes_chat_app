@@ -228,7 +228,7 @@ reset_queries()
 # Виконай queryset
 from notes_app import selectors
 from django.contrib.auth.models import User
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 notes = list(selectors.get_user_notes(user))
 
 # Перевір кількість запитів

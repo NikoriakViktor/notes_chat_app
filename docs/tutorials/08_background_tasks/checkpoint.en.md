@@ -37,27 +37,27 @@ A manual run of the task without Celery: create an overdue reminder and call the
 
 ```text
 $ python manage.py shell -c "...Reminder.objects.create(note=n, remind_at=timezone.now() - timedelta(minutes=2), message='Ручний тест!')..."
-Created reminder id: 13
+Created reminder id: 11
 $ python manage.py shell -c "from notes_app.tasks import send_reminder_notifications; send_reminder_notifications()"
 Content-Type: text/plain; charset="utf-8"
 ...
 Subject: =?utf-8?b?0J3QsNCz0LDQtNGD0LLQsNC90L3Rjzog...?=
 From: noreply@notes.local
-To: alice@demo.example.com
+To: dmytro@demo.example.com
 ...
 Ручний тест!
 -------------------------------------------------------------------------------
 $ python manage.py shell -c "from notes_app.models import Reminder; print('Sent:', Reminder.objects.filter(is_sent=True).count())"
-Sent: 1
+Sent: 3
 ```
 
-The default `EMAIL_BACKEND` is `console`, so the email is printed to the terminal (in Docker: `docker compose logs web` / `celery-worker`). The `Subject` is MIME-encoded: it is `Нагадування: <note title>`. Checked on PostgreSQL 16 + Redis 7 with demo data from `seed_demo_data --force`; the `id` and the count in your database will differ.
+The default `EMAIL_BACKEND` is `console`, so the email is printed to the terminal (in Docker: `docker compose logs web` / `celery-worker`). The `Subject` is MIME-encoded: it is `Нагадування: <note title>`. Checked on PostgreSQL 16 + Redis 7 with demo data from `seed_demo_data --force`; the `id` and the count in your database will differ. It is `Sent: 3`, not `1`: the seeder creates the two past reminders as already sent (`is_sent=True`).
 
 The HTTP endpoint for the toasts (Django test client):
 
 ```text
 anon  GET /reminders/check/   302 /accounts/login/?next=/reminders/check/
-alice GET /reminders/check/   200 application/json  keys: ['reminders']
+dmytro GET /reminders/check/  200 application/json  keys: ['reminders']
 ```
 
 The browser toast in a real browser is checked here by the `SeleniumReminderToastTest` Selenium tests (4 tests, `ok` in a local run with Remote Chrome, see [step 6](../06_testing/checkpoint.md#check)).

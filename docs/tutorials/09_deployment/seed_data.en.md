@@ -21,41 +21,47 @@
 
 ### Users
 
-| Login | Password | Role |
-|-------|--------|------|
-| `demo_alice` | `demo1234` | Member of "Команда розробки" and "Сімейний чат" |
-| `demo_bob` | `demo1234` | Member of "Команда розробки" |
-| `demo_carol` | `demo1234` | Member of "Команда розробки" and "Сімейний чат" |
+The demo data tells the book's story: Dmytro writes the application for himself, his mother Olena and his friend Taras.
 
-Each user has their own `UserProfile`.
+| Login | Password | Who it is |
+|-------|--------|------|
+| `demo_dmytro` | `demo1234` | Dmytro, learning Django and writing the application. Member and owner of the «Сім'я» (Family) and «Команда» (Team) groups |
+| `demo_olena` | `demo1234` | Olena, Dmytro's mother, lives in another city. Member of «Сім'я» |
+| `demo_taras` | `demo1234` | Taras, Dmytro's friend, a mobile developer. Member of «Команда» |
+
+Each user has their own `UserProfile` (time zone `Europe/Kyiv`).
 
 ### Groups and members
 
 | Group | Members |
 |-------|---------|
-| `demo_команда_розробки` ("Команда розробки", "Dev team") | alice, bob, carol |
-| `demo_сімейний_чат` ("Сімейний чат", "Family chat") | alice, carol |
+| `demo_сім'я` ("Сім'я", "Family") | dmytro, olena |
+| `demo_команда` ("Команда", "Team") | dmytro, taras |
 
-In the DB the group name carries the `demo_` prefix (that prefix is what `--reset` uses). Alice and Carol are members of both groups → they see the group notes and chat of both groups; Bob only those of "Команда розробки".
+In the DB the group name carries the `demo_` prefix (that prefix is what `--reset` uses). The first member is the group owner (`GroupOwnership`), so Dmytro manages both groups. Dmytro sees the group notes and chat of both groups; Olena only those of «Сім'я», Taras only those of «Команда». Olena and Taras see nothing shared by each other.
 
 ### Each user's notes
 
-Each of the three users gets the same set of 10 notes of their own:
+Each user has their own set of notes:
 
-| Type | Count |
-|-----|---------|
-| Total (different priorities 1–3) | 10 |
-| Pinned (`is_pinned=True`) | 3 |
-| With reminders (`Reminder`) | 4 |
-| Group (group="Команда розробки") | 3 |
+| Type | Dmytro | Olena | Taras |
+|-----|--------|-------|-------|
+| Total | 10 (priorities 1–3) | 6 (priorities 1–4) | 6 (priorities 1–3) |
+| Pinned (`is_pinned=True`) | 4 | 2 | 1 |
+| Reminders (`Reminder`) | 4 | 4 | 2 |
+| Group | 3 (2 in «Сім'я», 1 in «Команда») | 2 (in «Сім'я») | 2 (in «Команда») |
+
+Examples: Dmytro has «Чому я пишу свій застосунок нотаток» (Why I'm writing my own notes app), «ORM: Note, Notebook, Tag», «Рецепт маминого борщу» (Mum's borscht recipe, in «Сім'я»), «Тарас просить JSON» (Taras asks for JSON, in «Команда»); Olena has «Прийом у лікаря» (Doctor's appointment, priority 4, in «Сім'я»), «Сирники для Дмитра» (Syrnyky for Dmytro); Taras has «Мобільний клієнт для нотаток Дмитра» (A mobile client for Dmytro's notes), «Питання до API Дмитра» (Questions about Dmytro's API).
+
+Reminders are set to a specific hour, Kyiv time. Two of them are already in the past («Здати аналізи натщесерце», get blood tests on an empty stomach, for Olena; «Подзвонити мамі перед поїздкою», call mum before the trip, for Dmytro) and are created with `is_sent=True`, so Celery does not send them. The rest are in the future, including «Прийом у лікаря о 10:00 — взяти паспорт і направлення» (doctor's appointment at 10:00, take the passport and the referral) and the daily «Випити таблетку від тиску» (take the blood pressure pill).
 
 ### Other data
 
-- **Notebooks:** "Робочі нотатки" (default), "Особисте", "Навчання Python"
-- **Tags:** робота, особисте, навчання, важливо, ідеї, перечитати — each with a unique color
-- **TodoList:** 3 lists ("Задачі спринту", "Домашні справи", "Навчальний план"), the first two TodoItems in each are done
-- **ShoppingList:** 3 lists, one of them ("Спільні покупки для офісу") belongs to the "Команда розробки" group
-- **ChatMessages:** 20 messages in "Команда розробки" and 10 in "Сімейний чат"
+- **Notebooks:** Dmytro: «Вчу Django» (default), «Сім'я», «Особисте»; Olena: «Домашнє» (default), «Здоров'я»; Taras: «Ідеї застосунків» (default), «Робота»
+- **Tags:** each user has their own, with colors: Dmytro `django`, `сім'я`, `ідеї`, `важливо`, `перечитати`, `особисте`; Olena `рецепти`, `здоров'я`, `сім'я`, `важливо`; Taras `ідеї`, `mobile`, `api`, `важливо`
+- **TodoList:** 5 lists, the first two TodoItems in each are done. Dmytro shared «Справи для мами» (Things to do for mum) with Olena (`shared_with`) and «API для Тараса» with Taras; Taras shared «Мобільний клієнт нотаток» with Dmytro
+- **ShoppingList:** 4 lists, the first item in each is purchased. Olena's «Продукти на тиждень» (Groceries for the week, the milk is already bought) and Dmytro's «Ліки для мами» (Medicine for mum) belong to «Сім'я»; Taras's «Субота: кодимо разом» (Saturday: coding together) belongs to «Команда»; Dmytro's «Для дому» (For the home) is personal
+- **ChatMessages:** 20 messages in «Команда» (Taras asks for JSON for his app) and 10 in «Сім'я» («Я вже купила молоко!», "I've already bought the milk!")
 
 ---
 
@@ -133,7 +139,7 @@ print('ChatMessages:', ChatMessage.objects.count())
 
 # Expected output:
 # Users: 3
-# Notes: 30
+# Notes: 22
 # Groups: 2
 # ChatMessages: 30 (or more)
 # (on a clean DB; the command also prints its own summary after seeding)
@@ -144,9 +150,9 @@ print('ChatMessages:', ChatMessage.objects.count())
 docker compose exec db psql -U notes_user -d notes_db -c "
 SELECT username FROM auth_user WHERE username LIKE 'demo_%';
 "
-#  demo_alice
-#  demo_bob
-#  demo_carol
+#  demo_dmytro
+#  demo_olena
+#  demo_taras
 ```
 
 ---
@@ -158,28 +164,28 @@ The seed lets you test real scenarios:
 ### Scenario: group note
 
 ```
-1. Browser 1: log in as demo_alice
-2. Browser 2 (or Private window): log in as demo_bob
-3. Alice: open a note from the "Команда розробки" group
-4. Bob: open the same note (visible through group membership)
+1. Browser 1: log in as demo_dmytro
+2. Browser 2 (or Private window): log in as demo_olena
+3. Dmytro: open the «Рецепт маминого борщу» note from the "Сім'я" group
+4. Olena: open the same note (visible through group membership)
 ```
 
 ### Scenario: real-time group chat
 
 ```
-1. Browser 1: demo_alice → Groups → "Команда розробки" → Chat
-2. Browser 2: demo_bob → Groups → "Команда розробки" → Chat
-3. Alice: type a message → Enter
-4. Bob: the message appears instantly (WebSocket!)
+1. Browser 1: demo_olena → Groups → "demo_сім'я" → Chat
+2. Browser 2: demo_dmytro → Groups → "demo_сім'я" → Chat
+3. Olena: type «Я вже купила молоко!» → Enter
+4. Dmytro: the message appears instantly (WebSocket!)
 ```
 
 ### Scenario: data isolation
 
 ```
-1. demo_carol: tries to open a personal note of demo_alice
-2. → 404 (the note does not belong to carol and is not attached to a shared group)
-3. demo_bob: tries to open a note of demo_alice
-4. → 404 if it is a personal note, 200 if it is from "Команда розробки"
+1. demo_taras: tries to open demo_dmytro's personal note «Подарунки на день народження»
+2. → 404 (the note does not belong to Taras and is not attached to a shared group)
+3. demo_olena: tries to open a note of demo_dmytro
+4. → 404 if it is a personal note or a «Команда» note, 200 if it is from "Сім'я"
 ```
 
 ---
@@ -241,7 +247,7 @@ The current command is idempotent: it uses `update_or_create`, so running it aga
 ```
 django.db.utils.IntegrityError: duplicate key value violates unique constraint
 "auth_user_username_key"
-DETAIL: Key (username)=(demo_alice) already exists.
+DETAIL: Key (username)=(demo_dmytro) already exists.
 ```
 
 **Solution:**
@@ -274,14 +280,14 @@ After a successful seed you can open `http://localhost` and log in:
 
 ```
 http://localhost/accounts/login/
-  Username: demo_alice
+  Username: demo_dmytro
   Password: demo1234
 ```
 
-Alice sees:
+Dmytro sees:
 - Personal notes with different priorities and tags
 - Pinned notes at the top of the list
-- Group notes from "Команда розробки" (her own and other members')
+- Group notes from «Сім'я» and «Команда» (his own, his mother's and Taras's)
 - Todo lists with several tasks
 - Shopping lists with groceries
 - Group chats of both groups with message history

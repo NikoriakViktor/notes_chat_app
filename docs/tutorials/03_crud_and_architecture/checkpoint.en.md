@@ -27,14 +27,14 @@ Destroying test database for alias 'default'...
 
 The time depends on your machine. 90 = 25 model tests (`test_models.py`: `unique_together` for tags, `SET_NULL` when a notebook or a group is deleted, `__str__`) + 65 service tests (`test_services.py`: `transaction.atomic()`, isolation between users, `F()` toggles).
 
-What a selector gives you compared with a "naive" loop — on the demo data (`python manage.py seed_demo_data --force`, user `demo_alice`), the number of SQL queries measured with `CaptureQueriesContext`:
+What a selector gives you compared with a "naive" loop — on the demo data (`python manage.py seed_demo_data --force`, user `demo_dmytro`), the number of SQL queries measured with `CaptureQueriesContext`:
 
 ```text
-naive notes: 10 queries: 11      # Note.objects.filter(user=alice) + n.notebook.title in the loop
-selector notes: 16 queries: 2    # selectors.get_user_notes(alice) + notebook + tags
+naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title in the loop
+selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
 ```
 
-The selector returns more notes (16 also includes the notes of groups that `demo_alice` belongs to), but in 2 queries: `select_related('notebook', 'group')` and `prefetch_related('tags')`.
+The selector returns more notes (14 also includes Olena's and Taras's notes from the groups that `demo_dmytro` belongs to), but in 2 queries: `select_related('notebook', 'group')` and `prefetch_related('tags')`.
 
 A migration is SQL that you can read before applying it:
 
@@ -183,7 +183,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 
 Task: the list page shows the notebook title and the tags for every note. How many SQL queries does this cost?
 
-1. **Naive.** `for n in Note.objects.filter(user=alice): n.notebook.title` — one query for the list and one more for every notebook. For the 10 notes of `demo_alice` that is **11** queries (measured with `CaptureQueriesContext`).
+1. **Naive.** `for n in Note.objects.filter(user=dmytro): n.notebook.title` — one query for the list and one more for every notebook. For the 10 notes of `demo_dmytro` that is **11** queries (measured with `CaptureQueriesContext`).
 2. **Selector.** What is already in `notes_app/selectors.py`:
 
     ```python title="notes_app/selectors.py (excerpt)"
@@ -197,7 +197,7 @@ Task: the list page shows the notebook title and the tags for every note. How ma
     ```
 
     `select_related` is a JOIN in the same query (the "one" side of an FK); `prefetch_related` is one extra query for all the tags (the "many" side of an M2M).
-3. **Result:** 16 notes (own + group notes), each with its notebook title and tags — **2** queries. The number of queries no longer depends on the number of notes.
+3. **Result:** 14 notes (own + group notes), each with its notebook title and tags — **2** queries. The number of queries no longer depends on the number of notes.
 
 ### Modify the example { #modify }
 
@@ -243,7 +243,7 @@ Task: the list page shows the notebook title and the tags for every note. How ma
 ??? success "Answers"
 
     1. A notebook is only a "folder": if you delete the folder, the notes must stay (they become "without a notebook"). A reminder without a note makes no sense — it disappears together with the note.
-    2. Two, just as for 16: one query with a JOIN on the notebooks and one for all the tags. The number does not depend on N.
+    2. Two, just as for 14: one query with a JOIN on the notebooks and one for all the tags. The number does not depend on N.
     3. With `atomic()` — ROLLBACK: there is no note, and the database is in its previous state. Without it — a note without tags, that is, a half-written object.
     4. `reverse()` runs when the class is defined, that is, while `views.py` is being imported, when the root `urls.py` is still importing this very module — a circular import. `reverse_lazy` postpones the evaluation until the first request.
     5. To see the SQL before it changes the database: which column, `NULL` or not, which constraint. This matters especially on a production database with data.

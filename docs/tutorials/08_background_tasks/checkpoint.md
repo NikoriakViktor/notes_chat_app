@@ -37,27 +37,27 @@ Celery підключився до Redis **DB 1** (`/1`), хоча `REDIS_URL` �
 
 ```text
 $ python manage.py shell -c "...Reminder.objects.create(note=n, remind_at=timezone.now() - timedelta(minutes=2), message='Ручний тест!')..."
-Created reminder id: 13
+Created reminder id: 11
 $ python manage.py shell -c "from notes_app.tasks import send_reminder_notifications; send_reminder_notifications()"
 Content-Type: text/plain; charset="utf-8"
 ...
 Subject: =?utf-8?b?0J3QsNCz0LDQtNGD0LLQsNC90L3Rjzog...?=
 From: noreply@notes.local
-To: alice@demo.example.com
+To: dmytro@demo.example.com
 ...
 Ручний тест!
 -------------------------------------------------------------------------------
 $ python manage.py shell -c "from notes_app.models import Reminder; print('Sent:', Reminder.objects.filter(is_sent=True).count())"
-Sent: 1
+Sent: 3
 ```
 
-`EMAIL_BACKEND` за замовчуванням — `console`, тож лист друкується в термінал (у Docker — `docker compose logs web` / `celery-worker`). `Subject` закодовано MIME: це `Нагадування: <назва нотатки>`. Перевірено на PostgreSQL 16 + Redis 7 з демо-даними `seed_demo_data --force`; `id` і кількість у твоїй базі будуть іншими.
+`EMAIL_BACKEND` за замовчуванням — `console`, тож лист друкується в термінал (у Docker — `docker compose logs web` / `celery-worker`). `Subject` закодовано MIME: це `Нагадування: <назва нотатки>`. Перевірено на PostgreSQL 16 + Redis 7 з демо-даними `seed_demo_data --force`; `id` і кількість у твоїй базі будуть іншими. `Sent: 3`, а не `1`: два минулі нагадування сидер створює вже надісланими (`is_sent=True`).
 
 HTTP-ендпоінт для toast'ів (Django test client):
 
 ```text
 anon  GET /reminders/check/   302 /accounts/login/?next=/reminders/check/
-alice GET /reminders/check/   200 application/json  ключі: ['reminders']
+dmytro GET /reminders/check/  200 application/json  ключі: ['reminders']
 ```
 
 Browser toast у справжньому браузері тут перевірено Selenium-тестами `SeleniumReminderToastTest` (4 тести — `ok` у локальному прогоні з Remote Chrome, див. [крок 6](../06_testing/checkpoint.md#check)).

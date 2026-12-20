@@ -792,7 +792,7 @@ class SeleniumReminderToastTest(_DockerLiveServerMixin, StaticLiveServerTestCase
 
 
 _EXTERNAL_BASE_URL = os.environ.get("SELENIUM_EXTERNAL_BASE_URL", "").rstrip("/")
-_EXTERNAL_USERNAME = os.environ.get("SELENIUM_EXTERNAL_USERNAME", "demo_alice")
+_EXTERNAL_USERNAME = os.environ.get("SELENIUM_EXTERNAL_USERNAME", "demo_dmytro")
 _EXTERNAL_PASSWORD = os.environ.get("SELENIUM_EXTERNAL_PASSWORD", "demo1234")
 
 

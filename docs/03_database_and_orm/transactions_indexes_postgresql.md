@@ -223,7 +223,7 @@ from django.db import connection
 from notes_app import selectors
 from django.contrib.auth.models import User
 
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 qs = selectors.get_user_notes(user)
 
 # Отримати EXPLAIN ANALYZE з PostgreSQL

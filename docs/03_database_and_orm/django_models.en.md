@@ -309,7 +309,7 @@ from notes_app.models import Note, Tag, Notebook
 from django.contrib.auth.models import User
 
 # Find the user
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 
 # All of their notes
 notes = Note.objects.filter(user=user)

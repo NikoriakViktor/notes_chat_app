@@ -37,16 +37,16 @@ INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
 ```text
 GET /accounts/login/                       200
 GET /notes/                                302 → /accounts/login/?next=/notes/
-WS  /ws/groups/1/chat/     без cookie              101 → close 4001
-WS  /ws/groups/1/chat/     demo_bob (учасник)      101 → 20 history-фреймів
-WS  /ws/groups/2/chat/     demo_bob (не учасник)   101 → close 4003
-WS  /ws/groups/1002/chat/  demo_bob (групи немає)  101 → close 4004
+WS  /ws/groups/2/chat/     без cookie                101 → close 4001
+WS  /ws/groups/2/chat/     demo_taras (учасник)      101 → 20 history-фреймів
+WS  /ws/groups/1/chat/     demo_taras (не учасник)   101 → close 4003
+WS  /ws/groups/1002/chat/  demo_taras (групи немає)  101 → close 4004
 ```
 
 !!! note "`curl` і заголовок `Origin`"
     `AllowedHostsOriginValidator` у `notes_project/asgi.py` відхиляє handshake без `Origin` або з `Origin`, якого немає в `ALLOWED_HOSTS` (`403` навіть для учасника групи). Тому в `curl` додавай `-H "Origin: http://localhost:8001"`; з `-H "Origin: https://evil.example"` очікуй `403`. Браузер додає `Origin` сам.
 
-Лог uvicorn для всіх чотирьох WebSocket-з'єднань — `[accepted]`: consumer спершу приймає з'єднання, а відмовляє вже close frame'ом із кодом (`4001` / `4003` / `4004`), тож браузер бачить причину в `event.code`. Перевірено на PostgreSQL 16 + Redis 7 (`redis:7-alpine`) з демо-даними `seed_demo_data --force`; `sessionid` для `demo_bob` створено через `SessionStore`, як у тестах. `403` на handshake лишається лише за `AllowedHostsOriginValidator` (чужий або відсутній `Origin`).
+Лог uvicorn для всіх чотирьох WebSocket-з'єднань — `[accepted]`: consumer спершу приймає з'єднання, а відмовляє вже close frame'ом із кодом (`4001` / `4003` / `4004`), тож браузер бачить причину в `event.code`. Перевірено на PostgreSQL 16 + Redis 7 (`redis:7-alpine`) з демо-даними `seed_demo_data --force`; `sessionid` для `demo_taras` створено через `SessionStore`, як у тестах. `403` на handshake лишається лише за `AllowedHostsOriginValidator` (чужий або відсутній `Origin`).
 
 **7A — async views (`hello_app`).** Це окремий навчальний проєкт кроку: `async_views.py`, `async_selectors.py`, `async_services.py` і маршрути `/async/notes/` у цьому репозиторії не живуть, тож тут їх не перевірено. Перевір на своєму проєкті: `python manage.py check`, твої тести з `AsyncClient`, і що `runserver` (:8000) та `uvicorn` (:8001) віддають ту саму нотатку.
 
@@ -395,10 +395,10 @@ async def test_message_broadcast_to_other_member(self):
 ### Спробуй самостійно { #try-yourself }
 
 1. **Спостереження:** `docker compose up -d`, відкрий чат групи, DevTools → Network → WS: знайди `ws://.../ws/groups/<pk>/chat/`, надішли повідомлення і переглянь frames.
-2. **Broadcast:** два браузери під `demo_alice` і `demo_bob` (пароль `demo1234`) у групі `demo_команда_розробки` — повідомлення з'являється в іншому вікні без перезавантаження.
-3. **Авторизація:** підключись до групи, членом якої не є (`demo_bob` → `demo_сімейний_чат`). Що показує DevTools і який `event.code` отримує `onclose`? (`101`, одразу close frame з кодом `4003`; у статусі чату — «Ви більше не є учасником цієї групи.»)
+2. **Broadcast:** два браузери під `demo_dmytro` і `demo_taras` (пароль `demo1234`) у групі `demo_команда` — повідомлення з'являється в іншому вікні без перезавантаження.
+3. **Авторизація:** підключись до групи, членом якої не є (`demo_taras` → `demo_сім'я`). Що показує DevTools і який `event.code` отримує `onclose`? (`101`, одразу close frame з кодом `4003`; у статусі чату — «Ви більше не є учасником цієї групи.»)
 4. **Розуміння коду:** що станеться, якщо в `load_history()` прибрати `list()`?
-5. **Відкликаний доступ:** відкрий чат `demo_команда_розробки` під `demo_bob`, а в іншому браузері власником групи виключи `demo_bob` зі сторінки групи. Який `event.code` отримує `onclose` у вкладці Боба? (`4003`.) Що робить далі `group_chat.js`? (Не перепідключається, показує причину в статусі і в стрічці чату.)
+5. **Відкликаний доступ:** відкрий чат `demo_команда` під `demo_taras`, а в іншому браузері власником групи (`demo_dmytro`) виключи `demo_taras` зі сторінки групи. Який `event.code` отримує `onclose` у вкладці Тараса? (`4003`.) Що робить далі `group_chat.js`? (Не перепідключається, показує причину в статусі і в стрічці чату.)
 6. **Чужий Origin:** повтори `curl`-перевірку handshake з розділу «Перевір» для учасника групи двічі: з `-H "Origin: http://localhost:8001"` і з `-H "Origin: https://evil.example"`. Який статус у кожному випадку і що пише лог uvicorn?
 
 **Критерії перевірки:** у DevTools видно `101 Switching Protocols` для своєї групи і відмову для чужої; повідомлення зберігаються (`ChatMessage` у адмінці); виключений учасник отримує закриття з кодом `4003`; 12 consumer-тестів проходять і з `REDIS_URL`, і без.
@@ -432,7 +432,7 @@ async def test_message_broadcast_to_other_member(self):
 ??? success "Відповіді"
 
     1. `routing` імпортує `consumers`, а ті — моделі. Моделі можна імпортувати лише після `django.setup()`, який робить `get_asgi_application()`. Інакше — `AppRegistryNotReady`.
-    2. `HTTP/1.1 101`, а одразу після нього — close frame з кодом `4003` (перевірено для `demo_bob` → група 2). У `connect()`: `check_access()` повертає `'not_member'` → `reject(4003)`, тобто `accept()` і `close(code=4003)`; history не надсилається.
+    2. `HTTP/1.1 101`, а одразу після нього — close frame з кодом `4003` (перевірено для `demo_taras` → група 1). У `connect()`: `check_access()` повертає `'not_member'` → `reject(4003)`, тобто `accept()` і `close(code=4003)`; history не надсилається.
     3. InMemory живе в пам'яті одного процесу. У Docker / production працює кілька процесів (воркери uvicorn, кілька контейнерів) — повідомлення з одного має дійти до клієнтів іншого. Це вміє лише спільний брокер.
     4. QuerySet лінивий: без `list()` SQL виконався б пізніше, вже в async-коді поза потоком `database_sync_to_async` → `SynchronousOnlyOperation`. `values()` до того ж дає прості словники замість моделей.
     5. Daphne підміняє команду `runserver` на ASGI-версію, яка обслуговує й WebSocket. Підміна працює, лише якщо `daphne` стоїть перед `django.contrib.staticfiles`, що теж перевизначає `runserver`.
