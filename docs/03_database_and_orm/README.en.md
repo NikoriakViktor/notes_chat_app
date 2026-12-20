@@ -1,5 +1,7 @@
 # Part III. Models, Database and ORM
 
+**Where we are in the story.** Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the `Note`, `Notebook` and `Tag` models, stores them in PostgreSQL and learns to read them through the ORM without extra queries.
+
 Models are a Python description of the domain. The ORM turns Python calls into SQL. This part covers the whole stack: relational DBs → Django models → migrations → QuerySet API → PostgreSQL specifics → optimization.
 
 **Prerequisites:** Part II (Django Core).

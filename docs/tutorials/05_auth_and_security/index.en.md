@@ -1,5 +1,7 @@
 # Step 5. Auth and Security
 
+**Where we are in the story.** His mother Olena saw the app and asked: "Can I keep my shopping list there too?" Taras wants in as well, for the shared notes of their group. Now the app has several people, and each one must see only their own data: his mother's list must not open from someone else's link, and shared things must be visible only to group members. This is where sign-in, protecting objects from IDOR, and groups based on Django's `Group` come in.
+
 > This step covers two projects: **crispy_notes_project** (Steps 1–6) and **notes_chat_app** (Steps 7–11).
 > The first is a standalone application on SQLite without Docker.
 > The second is a production-like stack with Docker, PostgreSQL, Redis, Group sharing and a WebSocket chat.

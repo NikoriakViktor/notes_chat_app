@@ -1,5 +1,7 @@
 # Step 6. Django Testing from A to Z
 
+**Where we are in the story.** His mother and Taras use the app every day. If Dmytro changes a selector in the evening and makes a mistake, in the morning his mother may not see her shopping list, or may see someone else's. He can't check everything by hand after each change, so he writes tests: from models and services up to a real browser in Selenium.
+
 > This step covers two projects: **crispy_notes_project** (standalone, SQLite, no Docker)
 > and **notes_chat_app** (Docker + PostgreSQL + Redis + WebSocket).
 >

@@ -1,5 +1,7 @@
 # Step 10. REST API: notes for programs
 
+**Where we are in the story.** Taras is a mobile developer, and a page in the browser is not enough for him: "Give me JSON, and I'll show your notes in my app." Dmytro adds an API with Django REST Framework on top of the same selectors and services, so the access rules for HTML and for JSON are the same: Taras sees his own notes and the group's notes, but not his mother's.
+
 > The learning project: **notes_chat_app**, the same one as in Steps 5–9.
 >
 > **Result:** the notes are available not only to the browser but also to programs: `GET/POST /api/notes/`, `GET /api/notes/<id>/`, `POST /api/notes/<id>/pin/`, as JSON, with the same access rules as the HTML part.
@@ -85,3 +87,9 @@ Two entry points, one logic. If an access rule changes in a selector tomorrow, i
 5. **[Checkpoint](checkpoint.md)**: verification, checklist, self-check
 
 **How it works inside:** the chapter [REST API: Django REST Framework](../../06_application_architecture/drf_rest_api_full.md): the request lifecycle in DRF, permissions, common mistakes, DRF vs Django Ninja vs FastAPI.
+
+---
+
+## What's next in the story
+
+The API works: Taras sees the notes in his mobile app. But Dmytro notices that most of the new code is now serializers, JSON and input validation, while Taras needs neither templates nor forms. Dmytro decides to try a framework built specifically for APIs: FastAPI. The story continues in the News Hub book: [the notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/), with the same notes, Pydantic schemas instead of serializers, and SQLAlchemy instead of the Django ORM.

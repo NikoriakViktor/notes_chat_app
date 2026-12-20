@@ -1,5 +1,7 @@
 # Part IV. Forms and Validation
 
+**Where we are in the story.** Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage: empty fields, malformed dates, other people's notebooks. So in this part he builds forms with server-side validation.
+
 A form is a trust boundary: user input becomes safe only after server-side validation. Never trust data from the browser without checking it.
 
 **Prerequisites:** Part III (Models).

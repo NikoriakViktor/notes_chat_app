@@ -1,5 +1,7 @@
 # Part II. Django Core
 
+**Where we are in the story.** Dmytro opens his first page, `/notes/`, and wants to know what path the request takes before it reaches his function. In this part he takes apart the Django pipeline: middleware, the URL dispatcher, the view and the response.
+
 Django is a pipeline: an HTTP request passes through middleware → URL dispatcher → view → response. This part builds a mental model of that pipeline.
 
 **Prerequisites:** Part I (HTTP).

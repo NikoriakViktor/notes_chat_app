@@ -1,5 +1,7 @@
 # Deployment
 
+**Де ми в історії.** Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі. У цьому розділі — як саме стек Notes Chat App запускається з production-налаштуваннями і що перевірити, перш ніж давати посилання рідним.
+
 Deployment — це запуск application stack на сервері з production settings. Notes Chat App розгортається через Docker Compose з Uvicorn (ASGI) + Nginx + PostgreSQL + Redis + Celery.
 
 Цей розділ є частиною [Частини X. Linux, DevOps і Deployment](../10_linux_and_devops/README.md).

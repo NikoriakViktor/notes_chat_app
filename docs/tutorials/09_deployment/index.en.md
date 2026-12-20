@@ -1,5 +1,7 @@
 # Step 9. Deployment
 
+**Where we are in the story.** As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and the group chat stays silent. The app has to run all the time. Dmytro puts the whole stack into Docker Compose (PostgreSQL, Redis, Django, nginx) and checks what has to be done before production.
+
 > This step walks you through a **complete production-ready stack**:
 > PostgreSQL → Django → Redis → Channels → nginx → ngrok.
 >

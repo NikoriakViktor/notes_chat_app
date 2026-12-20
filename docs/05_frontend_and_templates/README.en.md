@@ -1,5 +1,7 @@
 # Part V. Templates and Frontend
 
+**Where we are in the story.** Notes are already being saved, but the pages are raw and awkward on a phone. Dmytro builds his templates around `base.html` and Bootstrap 5, so that the app is comfortable to use not only for him but, later, for his mum too.
+
 The Django Template Language (DTL) turns a Python context into HTML. Bootstrap 5 provides a ready-made UI system. This part covers the entire frontend stack of Notes Chat App: from `base.html` to the WebSocket JS client.
 
 **Prerequisites:** Part II (Django Core).
