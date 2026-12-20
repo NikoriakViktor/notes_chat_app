@@ -8,14 +8,31 @@
 
 ## Карта маршруту
 
-```
-[0] Середовище ──► [1] Hello Django ──► [2] Перша модель ──► [3] CRUD + arch
-                                                                      │
-                                                                      ▼
-[9] Deployment ◄── [8] Celery ◄── [7] WebSocket ◄── [6] Тести ◄── [5] Auth ◄── [4] Forms + UI
-      │
-      ▼
-[10] REST API
+```mermaid
+flowchart LR
+    subgraph PREP["Підготовка"]
+        direction TB
+        S0["0 · Середовище<br>Python, pyenv, Docker"]
+    end
+    subgraph SOLO["Кроки 1–4: окремі навчальні проєкти"]
+        direction TB
+        S1["1 · Hello Django<br>hello_project"] --> S2["2 · Перша модель<br>bootstrap_notes"] --> S3["3 · CRUD + arch<br>notes_project"] --> S4["4 · Forms + UI<br>crispy_notes"]
+    end
+    subgraph APP["Кроки 5–10: notes_chat_app"]
+        direction TB
+        S5["5 · Auth"] --> S6["6 · Тести"] --> S7["7 · WebSocket"] --> S8["8 · Celery"] --> S9["9 · Deployment"] --> S10["10 · REST API"]
+    end
+    PREP --> SOLO --> APP
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    class S0 step;
+    class S1,S2,S3,S4 decision;
+    class S5,S6,S7,S8,S9,S10 success;
 ```
 
 Кроки 1–4 — standalone навчальні проєкти.
