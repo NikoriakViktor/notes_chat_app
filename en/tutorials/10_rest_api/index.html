@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The learning project: notes_chat_app, the same one as in Steps 5–9. Result: the notes are available not only to the browser but also to programs…">
+        <meta name="description" content="Where we are in the story. Taras is a mobile developer, and a page in the browser is not enough for him: &quot;Give me JSON, and I&#x27;ll show your notes in my…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Overview - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="The learning project: notes_chat_app, the same one as in Steps 5–9. Result: the notes are available not only to the browser but also to programs…">
+<meta property="og:description" content="Where we are in the story. Taras is a mobile developer, and a page in the browser is not enough for him: &quot;Give me JSON, and I&#x27;ll show your notes in my…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Overview - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="The learning project: notes_chat_app, the same one as in Steps 5–9. Result: the notes are available not only to the browser but also to programs…">
+<meta name="twitter:description" content="Where we are in the story. Taras is a mobile developer, and a page in the browser is not enough for him: &quot;Give me JSON, and I&#x27;ll show your notes in my…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -4280,6 +4280,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#whats-next-in-the-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What's next in the story
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4420,6 +4431,7 @@
 
 
 <h1 id="step-10-rest-api-notes-for-programs">Step 10. REST API: notes for programs<a class="headerlink" href="#step-10-rest-api-notes-for-programs" title="Permanent link">&para;</a></h1>
+<p><strong>Where we are in the story.</strong> Taras is a mobile developer, and a page in the browser is not enough for him: "Give me JSON, and I'll show your notes in my app." Dmytro adds an API with Django REST Framework on top of the same selectors and services, so the access rules for HTML and for JSON are the same: Taras sees his own notes and the group's notes, but not his mother's.</p>
 <blockquote>
 <p>The learning project: <strong>notes_chat_app</strong>, the same one as in Steps 5–9.</p>
 <p><strong>Result:</strong> the notes are available not only to the browser but also to programs: <code>GET/POST /api/notes/</code>, <code>GET /api/notes/&lt;id&gt;/</code>, <code>POST /api/notes/&lt;id&gt;/pin/</code>, as JSON, with the same access rules as the HTML part.</p>
@@ -4491,6 +4503,9 @@
 <li><strong><a href="checkpoint/">Checkpoint</a></strong>: verification, checklist, self-check</li>
 </ol>
 <p><strong>How it works inside:</strong> the chapter <a href="../../06_application_architecture/drf_rest_api_full/">REST API: Django REST Framework</a>: the request lifecycle in DRF, permissions, common mistakes, DRF vs Django Ninja vs FastAPI.</p>
+<hr />
+<h2 id="whats-next-in-the-story">What's next in the story<a class="headerlink" href="#whats-next-in-the-story" title="Permanent link">&para;</a></h2>
+<p>The API works: Taras sees the notes in his mobile app. But Dmytro notices that most of the new code is now serializers, JSON and input validation, while Taras needs neither templates nor forms. Dmytro decides to try a framework built specifically for APIs: FastAPI. The story continues in the News Hub book: <a href="https://nikoriak.dev/news_hub/notes_tutorial/">the notes route on FastAPI</a>, with the same notes, Pydantic schemas instead of serializers, and SQLAlchemy instead of the Django ORM.</p>
 
 
 

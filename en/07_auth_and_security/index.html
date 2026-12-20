@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Authentication (AuthN): who are you? → credential check → session. Authorization (AuthZ): what are you allowed to do? → object-level permissions.">
+        <meta name="description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Overview - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="Authentication (AuthN): who are you? → credential check → session. Authorization (AuthZ): what are you allowed to do? → object-level permissions.">
+<meta property="og:description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Overview - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="Authentication (AuthN): who are you? → credential check → session. Authorization (AuthZ): what are you allowed to do? → object-level permissions.">
+<meta name="twitter:description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -4945,6 +4945,7 @@
 
 
 <h1 id="part-vii-authentication-and-security">Part VII. Authentication and Security<a class="headerlink" href="#part-vii-authentication-and-security" title="Permanent link">&para;</a></h1>
+<p><strong>Where we are in the story.</strong> Dmytro's notes already live in the database, adding them through forms is convenient, and the code is split into selectors and services. Now two more people want to use the app: his mother Olena, for the shopping list and reminders, and his friend Taras, for the shared notes of their group "Команда" ("Team"). So everyone has to sign in under their own name and see only their own data, and shared things only through a group. This part explains how Django answers two questions: "who are you?" and "what are you allowed to do?".</p>
 <p><strong>Authentication (AuthN):</strong> who are you? → credential check → session.
 <strong>Authorization (AuthZ):</strong> what are you allowed to do? → object-level permissions.</p>
 <p><code>@login_required</code> is only AuthN. Without an object-level permission → an IDOR vulnerability.</p>

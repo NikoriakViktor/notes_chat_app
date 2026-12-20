@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Authentication (AuthN): хто ти? → перевірка credentials → сесія. Authorization (AuthZ): що ти маєш право робити? → object-level permissions.">
+        <meta name="description" content="Де ми в історії. Нотатки Дмитра вже живуть у базі, їх зручно додавати через форми, а код розкладено по selectors і services. Тепер застосунком хочуть…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Authentication (AuthN): хто ти? → перевірка credentials → сесія. Authorization (AuthZ): що ти маєш право робити? → object-level permissions.">
+<meta property="og:description" content="Де ми в історії. Нотатки Дмитра вже живуть у базі, їх зручно додавати через форми, а код розкладено по selectors і services. Тепер застосунком хочуть…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/07_auth_and_security/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Authentication (AuthN): хто ти? → перевірка credentials → сесія. Authorization (AuthZ): що ти маєш право робити? → object-level permissions.">
+<meta name="twitter:description" content="Де ми в історії. Нотатки Дмитра вже живуть у базі, їх зручно додавати через форми, а код розкладено по selectors і services. Тепер застосунком хочуть…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -4945,6 +4945,7 @@
 
 
 <h1 id="частина-vii-authentication-і-security">Частина VII. Authentication і Security<a class="headerlink" href="#частина-vii-authentication-і-security" title="Permanent link">&para;</a></h1>
+<p><strong>Де ми в історії.</strong> Нотатки Дмитра вже живуть у базі, їх зручно додавати через форми, а код розкладено по selectors і services. Тепер застосунком хочуть користуватися ще двоє: мама Олена — для списку покупок і нагадувань, і друг Тарас — для спільних нотаток їхньої групи «Команда». Отже, кожен має входити під своїм іменем і бачити лише своє, а спільне — тільки через групу. Ця частина пояснює, як Django відповідає на два питання: «хто ти?» і «що тобі можна?».</p>
 <p><strong>Authentication (AuthN):</strong> хто ти? → перевірка credentials → сесія.
 <strong>Authorization (AuthZ):</strong> що ти маєш право робити? → object-level permissions.</p>
 <p><code>@login_required</code> — це тільки AuthN. Без object-level permission → IDOR-вразливість.</p>

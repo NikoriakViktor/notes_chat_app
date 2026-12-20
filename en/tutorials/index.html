@@ -4224,6 +4224,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-story-of-the-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The story of the route
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#route-map" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4504,6 +4515,9 @@
 <p>This route takes you from an empty directory to a production-ready Django application with a WebSocket chat, Docker Compose, authentication and CI.</p>
 <p>Each step solves <strong>one specific problem</strong> and leaves behind a working application.</p>
 <hr />
+<h2 id="the-story-of-the-route">The story of the route<a class="headerlink" href="#the-story-of-the-route" title="Permanent link">&para;</a></h2>
+<p>This route follows Dmytro. It's 2021; Dmytro knows Python but doesn't know Django yet. His notes are scattered: paper scraps on the fridge, "Saved Messages" in a messenger, three different apps, and the shopping list for his mother Olena gets lost in a chat nobody rereads. Dmytro decides to build his own place for notes, and to learn Django along the way. He goes through Steps 1–4 on small learning projects, and from Step 5 on he builds the real app that his mother and his friend Taras use. Every step starts with something that hurts Dmytro: see the "What hurts Dmytro" column in the <a href="#summary-table-of-steps">summary table</a>.</p>
+<hr />
 <h2 id="route-map">Route map<a class="headerlink" href="#route-map" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     subgraph PREP["Preparation"]
@@ -4548,6 +4562,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <th style="text-align: right;">#</th>
 <th>Name</th>
+<th>What hurts Dmytro</th>
 <th>Project</th>
 <th>New concept</th>
 <th>Knowledge</th>
@@ -4558,6 +4573,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">0</td>
 <td><a href="#step-0-environment">Environment</a></td>
+<td>wants to learn Django: where to start?</td>
 <td>—</td>
 <td>Python, pyenv, Docker</td>
 <td>—</td>
@@ -4566,6 +4582,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">1</td>
 <td><a href="#step-1-hello-django">Hello Django</a></td>
+<td>doesn't understand how a browser talks to a server</td>
 <td>hello_project</td>
 <td>MTV, URLconf, HttpResponse</td>
 <td>I, II</td>
@@ -4574,6 +4591,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">2</td>
 <td><a href="#step-2-the-first-model">First model</a></td>
+<td>what he writes disappears when the server restarts</td>
 <td>bootstrap_notes</td>
 <td>ORM, migration, Admin</td>
 <td>III</td>
@@ -4582,6 +4600,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">3</td>
 <td><a href="#step-3-crud-and-architecture">CRUD + arch</a></td>
+<td>notebooks and tags, and the views are bloated with logic</td>
 <td>notes_project</td>
 <td>selectors/services, PostgreSQL</td>
 <td>VI</td>
@@ -4590,6 +4609,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">4</td>
 <td><a href="#step-4-forms-and-bootstrap">Forms + UI</a></td>
+<td>filling in the form on a phone is awkward, junk goes into the DB</td>
 <td>crispy_notes</td>
 <td>ModelForm, Bootstrap 5</td>
 <td>IV, V</td>
@@ -4598,6 +4618,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">5</td>
 <td><a href="#step-5-authentication-and-security">Auth + security</a></td>
+<td>his mother and Taras want in too: each must see only their own</td>
 <td>notes_chat_app</td>
 <td>IDOR, Q-filter, Groups</td>
 <td>VII</td>
@@ -4606,6 +4627,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">6</td>
 <td><a href="#step-6-testing">Testing</a></td>
+<td>his change may break his mother's shopping list</td>
 <td>notes_chat_app</td>
 <td>TransactionTestCase, Selenium</td>
 <td>VIII</td>
@@ -4614,6 +4636,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">7</td>
 <td><a href="#step-7-async-and-websocket">WebSocket</a></td>
+<td>"I've already bought the milk!": calls instead of chat messages</td>
 <td>notes_chat_app</td>
 <td>Channels, Redis, ASGI</td>
 <td>IX</td>
@@ -4622,6 +4645,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">8</td>
 <td><a href="#step-8-celery-and-background-tasks">Celery</a></td>
+<td>his mother forgot the "doctor's appointment at 10:00"</td>
 <td>notes_chat_app</td>
 <td>Celery Worker, Beat, Redis broker, HTTP polling</td>
 <td>IX</td>
@@ -4630,6 +4654,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">9</td>
 <td><a href="#step-9-deployment-and-ci">Deployment</a></td>
+<td>the app lives only on his laptop</td>
 <td>notes_chat_app</td>
 <td>Docker Compose, Nginx, CI</td>
 <td>X</td>
@@ -4638,6 +4663,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">10</td>
 <td><a href="#step-10-rest-api">REST API</a></td>
+<td>Taras: "Give me JSON" for his mobile app</td>
 <td>notes_chat_app</td>
 <td>DRF: serializers, ViewSet, router; then JWT and cache</td>
 <td>VI, VII</td>
@@ -5059,6 +5085,7 @@ It shows only the concept needed at that step.</p>
 <li><strong><a href="../12_final_project/">Notes Chat App Deep Dive</a></strong>: a full architectural breakdown of the final application</li>
 <li><strong><a href="../">The Django book</a></strong>: the theoretical foundation for deepening your knowledge</li>
 <li><strong><a href="../labs/">Labs</a></strong>: practice without step-by-step hints</li>
+<li><strong><a href="https://nikoriak.dev/news_hub/notes_tutorial/">The notes route on FastAPI</a></strong>: the story continues as Dmytro tries a framework built specifically for APIs (the News Hub book)</li>
 </ul>
 
 

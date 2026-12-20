@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчальний проєкт: notes_chat_app — той самий, що в Кроках 5–9. Результат: нотатки доступні не лише браузеру, а й програмам: GET/POST /api/notes/, GET…">
+        <meta name="description" content="Де ми в історії. Тарас — мобільний розробник, і сторінки в браузері йому замало: «Дай мені JSON — покажу твої нотатки у своєму застосунку». Дмитро додає…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Навчальний проєкт: notes_chat_app — той самий, що в Кроках 5–9. Результат: нотатки доступні не лише браузеру, а й програмам: GET/POST /api/notes/, GET…">
+<meta property="og:description" content="Де ми в історії. Тарас — мобільний розробник, і сторінки в браузері йому замало: «Дай мені JSON — покажу твої нотатки у своєму застосунку». Дмитро додає…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/10_rest_api/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Навчальний проєкт: notes_chat_app — той самий, що в Кроках 5–9. Результат: нотатки доступні не лише браузеру, а й програмам: GET/POST /api/notes/, GET…">
+<meta name="twitter:description" content="Де ми в історії. Тарас — мобільний розробник, і сторінки в браузері йому замало: «Дай мені JSON — покажу твої нотатки у своєму застосунку». Дмитро додає…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -4280,6 +4280,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#що-далі-в-історії" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Що далі в історії
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4420,6 +4431,7 @@
 
 
 <h1 id="крок-10-rest-api-нотатки-для-програм">Крок 10. REST API: нотатки для програм<a class="headerlink" href="#крок-10-rest-api-нотатки-для-програм" title="Permanent link">&para;</a></h1>
+<p><strong>Де ми в історії.</strong> Тарас — мобільний розробник, і сторінки в браузері йому замало: «Дай мені JSON — покажу твої нотатки у своєму застосунку». Дмитро додає API на Django REST Framework поверх тих самих selectors і services, тож правила доступу для HTML і для JSON однакові: Тарас бачить свої нотатки й нотатки групи, а мамині — ні.</p>
 <blockquote>
 <p>Навчальний проєкт: <strong>notes_chat_app</strong> — той самий, що в Кроках 5–9.</p>
 <p><strong>Результат:</strong> нотатки доступні не лише браузеру, а й програмам: <code>GET/POST /api/notes/</code>, <code>GET /api/notes/&lt;id&gt;/</code>, <code>POST /api/notes/&lt;id&gt;/pin/</code> — у JSON, з тими самими правилами доступу, що й HTML-частина.</p>
@@ -4491,6 +4503,9 @@
 <li><strong><a href="checkpoint/">Контрольна точка</a></strong> — перевірка, чекліст, самоперевірка</li>
 </ol>
 <p><strong>Як працює всередині:</strong> глава <a href="../../06_application_architecture/drf_rest_api_full/">REST API: Django REST Framework</a> — lifecycle запиту в DRF, права, типові помилки, DRF vs Django Ninja vs FastAPI.</p>
+<hr />
+<h2 id="що-далі-в-історії">Що далі в історії<a class="headerlink" href="#що-далі-в-історії" title="Permanent link">&para;</a></h2>
+<p>API працює: Тарас бачить нотатки у своєму мобільному застосунку. Але Дмитро помічає, що тепер більша частина нового коду — серіалізатори, JSON і перевірка вхідних даних, а шаблони й форми Тарасові не потрібні. Дмитро вирішує спробувати фреймворк, створений саме для API, — FastAPI. Історія продовжується в книзі News Hub: <a href="https://nikoriak.dev/news_hub/notes_tutorial/">маршрут нотаток на FastAPI</a> — ті самі нотатки, Pydantic-схеми замість серіалізаторів і SQLAlchemy замість Django ORM.</p>
 
 
 

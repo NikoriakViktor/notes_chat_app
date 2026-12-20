@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Навчальний проєкт: notes_chat_app — той самий, що у Кроках 1–7. Результат: нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує…">
+        <meta name="description" content="Де ми в історії. Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Навчальний проєкт: notes_chat_app — той самий, що у Кроках 1–7. Результат: нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує…">
+<meta property="og:description" content="Де ми в історії. Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Огляд - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Навчальний проєкт: notes_chat_app — той самий, що у Кроках 1–7. Результат: нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує…">
+<meta name="twitter:description" content="Де ми в історії. Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -4409,6 +4409,7 @@
 
 
 <h1 id="крок-8-background-tasks-celery--redis--browser-notifications">Крок 8. Background Tasks: Celery + Redis + Browser Notifications<a class="headerlink" href="#крок-8-background-tasks-celery--redis--browser-notifications" title="Permanent link">&para;</a></h1>
+<p><strong>Де ми в історії.</strong> Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто не відкриває сайт. Робити це всередині HTTP-запиту не можна, тож Дмитро виносить роботу у фон: Celery Beat перевіряє нагадування, worker надсилає email, а браузер показує toast.</p>
 <blockquote>
 <p>Навчальний проєкт: <strong>notes_chat_app</strong> — той самий, що у Кроках 1–7.</p>
 <p><strong>Результат:</strong> нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує Toast-повідомлення через HTTP polling.</p>
