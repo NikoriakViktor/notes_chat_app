@@ -4505,23 +4505,39 @@
 <p>Each step solves <strong>one specific problem</strong> and leaves behind a working application.</p>
 <hr />
 <h2 id="route-map">Route map<a class="headerlink" href="#route-map" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[0] Environment ──► [1] Hello Django ──► [2] First model ──► [3] CRUD + arch
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                                                      │
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                                                      ▼
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>[9] Deployment ◄── [8] Celery ◄── [7] WebSocket ◄── [6] Tests ◄── [5] Auth ◄── [4] Forms + UI
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>      │
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>      ▼
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>[10] REST API
-</code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+    subgraph PREP["Preparation"]
+        direction TB
+        S0["0 · Environment&lt;br&gt;Python, pyenv, Docker"]
+    end
+    subgraph SOLO["Steps 1–4: standalone learning projects"]
+        direction TB
+        S1["1 · Hello Django&lt;br&gt;hello_project"] --&gt; S2["2 · First model&lt;br&gt;bootstrap_notes"] --&gt; S3["3 · CRUD + arch&lt;br&gt;notes_project"] --&gt; S4["4 · Forms + UI&lt;br&gt;crispy_notes"]
+    end
+    subgraph APP["Steps 5–10: notes_chat_app"]
+        direction TB
+        S5["5 · Auth"] --&gt; S6["6 · Tests"] --&gt; S7["7 · WebSocket"] --&gt; S8["8 · Celery"] --&gt; S9["9 · Deployment"] --&gt; S10["10 · REST API"]
+    end
+    PREP --&gt; SOLO --&gt; APP
+
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
+    classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
+
+    class S0 step;
+    class S1,S2,S3,S4 decision;
+    class S5,S6,S7,S8,S9,S10 success;</code></pre>
 <p>Steps 1–4 are standalone learning projects.
 Steps 5–10 develop <strong>notes_chat_app</strong> (the final production application).</p>
 <hr />
 <h2 id="route-projects">Route projects<a class="headerlink" href="#route-projects" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>hello_project        ← Step 1  — one view, SQLite, no models
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bootstrap_notes      ← Step 2  — the first model, Django Admin
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>notes_project        ← Step 3  — CRUD, selectors/services, PostgreSQL
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>crispy_notes         ← Step 4  — ModelForm, Bootstrap 5, template inheritance
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>notes_chat_app       ← Steps 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hello_project        ← Step 1  — one view, SQLite, no models
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bootstrap_notes      ← Step 2  — the first model, Django Admin
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>notes_project        ← Step 3  — CRUD, selectors/services, PostgreSQL
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>crispy_notes         ← Step 4  — ModelForm, Bootstrap 5, template inheritance
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>notes_chat_app       ← Steps 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
 </code></pre></div>
 <p>Each standalone project is a <strong>separate repository</strong>, not a branch of notes_chat_app.
 It shows only the concept needed at that step.</p>
@@ -4634,10 +4650,10 @@ It shows only the concept needed at that step.</p>
 <p><strong>Problem:</strong> nothing runs.</p>
 <p><strong>What we install:</strong> Python (through pyenv), Git, Docker Desktop, VS Code + the Python extension.</p>
 <p><strong>Check:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>--version<span class="w">        </span><span class="c1"># 3.12.x</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>version<span class="w">          </span><span class="c1"># Engine: 24+</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>--version<span class="w">           </span><span class="c1"># 2.x</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import django; print(django.__version__)"</span><span class="w">  </span><span class="c1"># 5.2.x</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>--version<span class="w">        </span><span class="c1"># 3.12.x</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>version<span class="w">          </span><span class="c1"># Engine: 24+</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>--version<span class="w">           </span><span class="c1"># 2.x</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import django; print(django.__version__)"</span><span class="w">  </span><span class="c1"># 5.2.x</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> virtual environment, PATH, Docker daemon.</p>
 <hr />
@@ -4647,11 +4663,11 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> how do you make a browser get a response from Python?</p>
 <p><strong>What we build:</strong> <code>hello_project</code>, an empty Django project with one view.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>django-admin<span class="w"> </span>startproject<span class="w"> </span>hello_project<span class="w"> </span>.
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>django-admin<span class="w"> </span>startproject<span class="w"> </span>hello_project<span class="w"> </span>.
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
 </code></pre></div>
 <p><strong>Architecture at this step:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Browser → urls.py → view function → HttpResponse
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Browser → urls.py → view function → HttpResponse
 </code></pre></div>
 <p><strong>New concepts:</strong> MTV, URLconf, <code>HttpResponse</code>, <code>DEBUG</code>, <code>INSTALLED_APPS</code>.</p>
 <p><strong>Common mistakes:</strong>
@@ -4665,14 +4681,14 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> data disappears after the server restarts.</p>
 <p><strong>What we build:</strong> <code>bootstrap_notes</code>, a project with a <code>Note</code> model, migrations and Django Admin.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">title</span>   <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">()</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">created</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">title</span>   <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">created</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </code></pre></div>
 <p><strong>Architectural change:</strong> stateless HTTP → data is stored in SQLite between requests.</p>
 <p><strong>New concepts:</strong> <code>models.Model</code>, migration graph, <code>__str__</code>, <code>ForeignKey</code>, <code>on_delete</code>, Django Admin, QuerySet.</p>
@@ -4688,23 +4704,23 @@ It shows only the concept needed at that step.</p>
 <p><strong>Problem:</strong> the view gets fat: ORM queries, validation and HTTP logic are mixed in one function.</p>
 <p><strong>What we build:</strong> <code>notes_project</code>, CRUD with <code>selectors.py</code> and <code>services.py</code>, PostgreSQL.</p>
 <p><strong>Pedagogical evolution:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>def note_list(request):
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    notes = Note.objects.filter(user=request.user)  # ORM in the view
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    ...
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a># Duplicated in 5 views → we extract it:
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a># selectors.py
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>def get_notes_for_user(user):
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    return Note.objects.filter(user=user)  # read only
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a># services.py
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>def create_note(user, title, content):
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    return Note.objects.create(user=user, title=title, content=content)  # mutation only
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>def note_list(request):
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    notes = Note.objects.filter(user=request.user)  # ORM in the view
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    ...
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a># Duplicated in 5 views → we extract it:
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a># selectors.py
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>def get_notes_for_user(user):
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    return Note.objects.filter(user=user)  # read only
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a># services.py
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>def create_note(user, title, content):
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    return Note.objects.create(user=user, title=title, content=content)  # mutation only
 </code></pre></div>
 <p><strong>Moving from SQLite → PostgreSQL:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>SQLite: no full FOREIGN KEY constraints, limited concurrent writes
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraints
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>SQLite: no full FOREIGN KEY constraints, limited concurrent writes
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraints
 </code></pre></div>
 <p><strong>New concepts:</strong> PRG (Post/Redirect/Get), thin view, selector (read-only), service (mutation), <code>get_object_or_404</code>.</p>
 <p><strong>Common mistakes:</strong>
@@ -4718,26 +4734,26 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> HTML forms look bad, and validation is duplicated in the view and the template.</p>
 <p><strong>What we build:</strong> <code>crispy_notes</code>: <code>ModelForm</code>, crispy-forms, Bootstrap 5, a SaaS dashboard.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="n">model</span>  <span class="o">=</span> <span class="n">Note</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'title'</span><span class="p">,</span> <span class="s1">'content'</span><span class="p">,</span> <span class="s1">'priority'</span><span class="p">]</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clean_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">title</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">title</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"Заголовок занадто короткий."</span><span class="p">)</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="k">return</span> <span class="n">title</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="n">model</span>  <span class="o">=</span> <span class="n">Note</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'title'</span><span class="p">,</span> <span class="s1">'content'</span><span class="p">,</span> <span class="s1">'priority'</span><span class="p">]</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">clean_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="n">title</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">title</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">"Заголовок занадто короткий."</span><span class="p">)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>        <span class="k">return</span> <span class="n">title</span>
 </code></pre></div>
 <p><strong>Template inheritance:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>templates/base.html           ← DOCTYPE, head, navbar
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>└── templates/layouts/dashboard.html  ← sidebar, content block
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    └── notes_app/note_list.html       ← a specific page
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>templates/base.html           ← DOCTYPE, head, navbar
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>└── templates/layouts/dashboard.html  ← sidebar, content block
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    └── notes_app/note_list.html       ← a specific page
 </code></pre></div>
 <p><strong>FBV vs CBV:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>FBV: explicit if request.method == 'POST': more code, but more transparent
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>CBV: CreateView, UpdateView: less boilerplate, but harder to debug
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>→ notes_chat_app chooses FBV for explicitness and flexibility with permissions
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>FBV: explicit if request.method == 'POST': more code, but more transparent
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>CBV: CreateView, UpdateView: less boilerplate, but harder to debug
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>→ notes_chat_app chooses FBV for explicitness and flexibility with permissions
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>ModelForm</code>, <code>clean_&lt;field&gt;</code>, CSRF, <code>{{ form|crispy }}</code>, <code>{% extends %}</code>, <code>{% block %}</code>, <code>{% include %}</code>.</p>
 <hr />
@@ -4755,19 +4771,19 @@ It shows only the concept needed at that step.</p>
 <li>Password reset flow</li>
 </ul>
 <p><strong>The IDOR attack and the defense:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># VULNERABLE: only login is checked, not ownership</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nd">@login_required</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">note_edit</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># any note at all!</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="o">...</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># SAFE: Q-filter by owner and group</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_user</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="k">return</span> <span class="n">get_object_or_404</span><span class="p">(</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>        <span class="n">Note</span><span class="p">,</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">))</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># VULNERABLE: only login is checked, not ownership</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nd">@login_required</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">note_edit</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># any note at all!</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="o">...</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1"># SAFE: Q-filter by owner and group</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_note_for_user</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">user_groups</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="k">return</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="n">Note</span><span class="p">,</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="n">Q</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">Q</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span> <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">group__in</span><span class="o">=</span><span class="n">user_groups</span><span class="p">))</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="p">)</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>request.user</code>, <code>login_required</code>, sessions, <code>UserProfile</code>, <code>Q</code> objects, IDOR, <code>AbstractBaseUser</code>, password hashing, <code>authenticate()</code>.</p>
 <p><strong>Common mistakes:</strong>
@@ -4780,29 +4796,29 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> refactoring breaks things nobody notices.</p>
 <p><strong>Test suite architecture:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>test_models.py    — check constraints, __str__, on_delete behaviour
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>test_services.py  — check the return value + persistence
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>test_forms.py     — valid data, invalid data, custom clean_
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>test_views.py     — Client + force_login, status codes, redirect targets
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>test_consumers.py — WebsocketCommunicator + TransactionTestCase (not TestCase!)
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>test_selenium.py  — E2E in a real browser (StaticLiveServerTestCase)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>test_models.py    — check constraints, __str__, on_delete behaviour
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>test_services.py  — check the return value + persistence
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>test_forms.py     — valid data, invalid data, custom clean_
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>test_views.py     — Client + force_login, status codes, redirect targets
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>test_consumers.py — WebsocketCommunicator + TransactionTestCase (not TestCase!)
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>test_selenium.py  — E2E in a real browser (StaticLiveServerTestCase)
 </code></pre></div>
 <p><strong>Critical: TransactionTestCase for consumer tests:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>TestCase wraps each test in a transaction → rollback after the test.
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>An async consumer reads the DB from a separate worker thread —
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  that transaction is invisible to it → the setUp objects "disappear".
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>ALWAYS use TransactionTestCase for consumer tests.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TestCase wraps each test in a transaction → rollback after the test.
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>An async consumer reads the DB from a separate worker thread —
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  that transaction is invisible to it → the setUp objects "disappear".
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>ALWAYS use TransactionTestCase for consumer tests.
 </code></pre></div>
 <p><strong>Running:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Unit + integration + consumer</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>notes_app.tests.test_models<span class="w"> </span>notes_app.tests.test_services<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span>notes_app.tests.test_forms<span class="w"> </span>notes_app.tests.test_views<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span>notes_app.tests.test_consumers<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Selenium E2E (requires the stack to be running)</span>
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>notes_app.tests.test_selenium<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Unit + integration + consumer</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span>notes_app.tests.test_models<span class="w"> </span>notes_app.tests.test_services<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span>notes_app.tests.test_forms<span class="w"> </span>notes_app.tests.test_views<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span>notes_app.tests.test_consumers<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># Selenium E2E (requires the stack to be running)</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>notes_app.tests.test_selenium<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> AAA (Arrange/Act/Assert), <code>setUp</code>, <code>force_login</code>, <code>WebsocketCommunicator</code>, <code>StaticLiveServerTestCase</code>, CI YAML.</p>
 <hr />
@@ -4812,43 +4828,43 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> HTTP request/response is not suitable for real time: 100 clients = 100 requests/sec with polling.</p>
 <p><strong>Pedagogical evolution:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>HTTP polling
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  setInterval(() =&gt; fetch('/new-messages/'), 1000)
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  → 100 clients = 100 requests/sec: inefficient
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>WebSocket
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>  → one long-lived connection
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>  → the server can push events without a request from the client
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>  → Django Channels: an ASGI handler for WS
-<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>  → Redis channel layer: broadcast to a group
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>HTTP polling
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>  setInterval(() =&gt; fetch('/new-messages/'), 1000)
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>  → 100 clients = 100 requests/sec: inefficient
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>WebSocket
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>  → one long-lived connection
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>  → the server can push events without a request from the client
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>  → Django Channels: an ASGI handler for WS
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>  → Redis channel layer: broadcast to a group
 </code></pre></div>
 <p><strong>The ASGI stack:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Browser WS connect
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  → Nginx (proxy_pass ws://)
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  → Daphne ASGI server
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  → ProtocolTypeRouter (asgi.py)
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>  → AuthMiddlewareStack  (reads the session cookie → scope["user"])
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>  → URLRouter (routing.py: /ws/groups/&lt;pk&gt;/chat/)
-<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>  → GroupChatConsumer
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Browser WS connect
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  → Nginx (proxy_pass ws://)
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  → Daphne ASGI server
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>  → ProtocolTypeRouter (asgi.py)
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>  → AuthMiddlewareStack  (reads the session cookie → scope["user"])
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>  → URLRouter (routing.py: /ws/groups/&lt;pk&gt;/chat/)
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>  → GroupChatConsumer
 </code></pre></div>
 <p><strong>Critical implementation details:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># asgi.py: get_asgi_application() BEFORE importing notes_app</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">django</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span> <span class="err">→</span> <span class="n">get_asgi_application</span><span class="p">()</span> <span class="err">→</span> <span class="kn">from</span><span class="w"> </span><span class="nn">notes_app.consumers</span><span class="w"> </span><span class="kn">import</span> <span class="o">...</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># consumers.py: never call the sync ORM directly</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">database_sync_to_async</span><span class="p">(</span>
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
-<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="p">)()</span>  <span class="c1"># list() materializes the QuerySet BEFORE leaving the worker</span>
-<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
-<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="c1"># RedisChannelLayer (settings.py):</span>
-<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="n">CHANNEL_LAYERS</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="s2">"default"</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>        <span class="s2">"BACKEND"</span><span class="p">:</span> <span class="s2">"channels_redis.core.RedisChannelLayer"</span><span class="p">,</span>
-<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>        <span class="s2">"CONFIG"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hosts"</span><span class="p">:</span> <span class="p">[</span><span class="n">REDIS_URL</span><span class="p">],</span> <span class="s2">"socket_timeout"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
-<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>        <span class="c1">#                                 ^^^^^^^^^^^^^^^^^^^</span>
-<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>        <span class="c1">#                     None = no timeout for idle WS</span>
-<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="p">}</span>
-<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># asgi.py: get_asgi_application() BEFORE importing notes_app</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">django</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span> <span class="err">→</span> <span class="n">get_asgi_application</span><span class="p">()</span> <span class="err">→</span> <span class="kn">from</span><span class="w"> </span><span class="nn">notes_app.consumers</span><span class="w"> </span><span class="kn">import</span> <span class="o">...</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1"># consumers.py: never call the sync ORM directly</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">database_sync_to_async</span><span class="p">(</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">ChatMessage</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">group_pk</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">)()</span>  <span class="c1"># list() materializes the QuerySet BEFORE leaving the worker</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="c1"># RedisChannelLayer (settings.py):</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">CHANNEL_LAYERS</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>    <span class="s2">"default"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>        <span class="s2">"BACKEND"</span><span class="p">:</span> <span class="s2">"channels_redis.core.RedisChannelLayer"</span><span class="p">,</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>        <span class="s2">"CONFIG"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hosts"</span><span class="p">:</span> <span class="p">[</span><span class="n">REDIS_URL</span><span class="p">],</span> <span class="s2">"socket_timeout"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>        <span class="c1">#                                 ^^^^^^^^^^^^^^^^^^^</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>        <span class="c1">#                     None = no timeout for idle WS</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>    <span class="p">}</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="p">}</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>asyncio</code>, coroutine, <code>await</code>, ASGI vs WSGI, <code>AsyncWebsocketConsumer</code>, channel layer, <code>group_send</code>, <code>database_sync_to_async</code>.</p>
 <hr />
@@ -4858,26 +4874,26 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> Django cannot send an email at exactly the scheduled time: a view runs only in response to a request.</p>
 <p><strong>Two levels of reminders:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Email (Celery Worker)
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  Celery Beat → every 60 sec → @shared_task send_reminder_notifications()
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  → Reminder.filter(remind_at__lte=now, is_sent=False)
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  → send_mail() → reminder.is_sent = True
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  → _schedule_next() → a new Reminder if repeat_pattern ≠ none
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>Browser Toast (HTTP polling)
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>  reminders.js → every 60 sec → GET /reminders/check/
-<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>  → JsonResponse({reminders: [...]})
-<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>  → Bootstrap Toast for new ones (sessionStorage for deduplication)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>Email (Celery Worker)
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  Celery Beat → every 60 sec → @shared_task send_reminder_notifications()
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>  → Reminder.filter(remind_at__lte=now, is_sent=False)
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>  → send_mail() → reminder.is_sent = True
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>  → _schedule_next() → a new Reminder if repeat_pattern ≠ none
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>Browser Toast (HTTP polling)
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>  reminders.js → every 60 sec → GET /reminders/check/
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>  → JsonResponse({reminders: [...]})
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>  → Bootstrap Toast for new ones (sessionStorage for deduplication)
 </code></pre></div>
 <p><strong>Redis DB allocation:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Redis DB 0 — Django Channels channel layer (WebSocket)
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Redis DB 1 — Celery broker and result backend
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Redis DB 0 — Django Channels channel layer (WebSocket)
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>Redis DB 1 — Celery broker and result backend
 </code></pre></div>
 <p><strong>Docker Compose services:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">celery-worker</span><span class="p">:</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">celery -A notes_project worker -l info --concurrency=2</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nt">celery-beat</span><span class="p">:</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">celery -A notes_project beat -l info</span><span class="w">   </span><span class="c1"># exactly 1 instance!</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">celery-worker</span><span class="p">:</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">celery -A notes_project worker -l info --concurrency=2</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nt">celery-beat</span><span class="p">:</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">celery -A notes_project beat -l info</span><span class="w">   </span><span class="c1"># exactly 1 instance!</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>@shared_task</code>, Celery Beat, broker, <code>CELERY_BEAT_SCHEDULE</code>, <code>relativedelta</code>, HTTP polling, Bootstrap Toast API, <code>sessionStorage</code>, <code>@override_settings(EMAIL_BACKEND=...)</code>, <code>mail.outbox</code>.</p>
 <hr />
@@ -4887,27 +4903,27 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> the application only works locally.</p>
 <p><strong>The Docker Compose stack:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nt">services</span><span class="p">:</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span><span class="w">       </span><span class="c1"># PostgreSQL + PostGIS</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="nt">redis</span><span class="p">:</span><span class="w">    </span><span class="c1"># the channel layer for Channels</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="nt">web</span><span class="p">:</span><span class="w">      </span><span class="c1"># Django (Daphne ASGI)</span>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="nt">nginx</span><span class="p">:</span><span class="w">    </span><span class="c1"># reverse proxy, SSL termination, static files</span>
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">  </span><span class="nt">ngrok</span><span class="p">:</span><span class="w">    </span><span class="c1"># a public HTTPS tunnel for development</span>
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">  </span><span class="nt">selenium</span><span class="p">:</span><span class="w"> </span><span class="c1"># Selenium Grid for E2E tests</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span><span class="w">       </span><span class="c1"># PostgreSQL + PostGIS</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span><span class="nt">redis</span><span class="p">:</span><span class="w">    </span><span class="c1"># the channel layer for Channels</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="nt">web</span><span class="p">:</span><span class="w">      </span><span class="c1"># Django (Daphne ASGI)</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span><span class="nt">nginx</span><span class="p">:</span><span class="w">    </span><span class="c1"># reverse proxy, SSL termination, static files</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">  </span><span class="nt">ngrok</span><span class="p">:</span><span class="w">    </span><span class="c1"># a public HTTPS tunnel for development</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">  </span><span class="nt">selenium</span><span class="p">:</span><span class="w"> </span><span class="c1"># Selenium Grid for E2E tests</span>
 </code></pre></div>
 <p><strong>Production checklist:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>✓ DEBUG=False
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>✓ SECRET_KEY — from env, not in the code
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>✓ DATABASE_URL — missing → Exception (no SQLite fallback!)
-<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>✓ ALLOWED_HOSTS — specific domains
-<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>✓ Static files — through Nginx, not Django
-<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>✓ DebugExceptionMiddleware — only if DEBUG=True
-<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>✓ HTTPS — CSRF_TRUSTED_ORIGINS, SESSION_COOKIE_SECURE
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>✓ DEBUG=False
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>✓ SECRET_KEY — from env, not in the code
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>✓ DATABASE_URL — missing → Exception (no SQLite fallback!)
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>✓ ALLOWED_HOSTS — specific domains
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>✓ Static files — through Nginx, not Django
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>✓ DebugExceptionMiddleware — only if DEBUG=True
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>✓ HTTPS — CSRF_TRUSTED_ORIGINS, SESSION_COOKIE_SECURE
 </code></pre></div>
 <p><strong>GitHub Actions CI:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nt">jobs</span><span class="p">:</span>
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="nt">test</span><span class="p">:</span><span class="w">       </span><span class="c1"># unit + integration + consumer tests</span>
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="nt">selenium</span><span class="p">:</span><span class="w">   </span><span class="c1"># E2E in Selenium Grid</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nt">jobs</span><span class="p">:</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">test</span><span class="p">:</span><span class="w">       </span><span class="c1"># unit + integration + consumer tests</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="nt">selenium</span><span class="p">:</span><span class="w">   </span><span class="c1"># E2E in Selenium Grid</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>Dockerfile</code>, multi-service <code>docker-compose.yml</code>, <code>ENTRYPOINT</code>, Nginx <code>proxy_pass</code>, <code>collectstatic</code>, the <code>.env</code> file, GitHub Actions workflow.</p>
 <hr />
@@ -4917,15 +4933,15 @@ It shows only the concept needed at that step.</p>
 </blockquote>
 <p><strong>Problem:</strong> the notes are available only to the browser; a mobile app, a bot or a script needs JSON.</p>
 <p><strong>What we build:</strong> <code>notes_app/api.py</code>, a DRF notes API <strong>on top of the existing</strong> selectors and services:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>GET  /api/notes/            list (the user's notes and their groups' notes, ?search=)
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>POST /api/notes/            create; the owner is request.user
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>GET  /api/notes/&lt;id&gt;/       one note; someone else's → 404
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>POST /api/notes/&lt;id&gt;/pin/   pin / unpin
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>GET  /api/notes/            list (the user's notes and their groups' notes, ?search=)
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>POST /api/notes/            create; the owner is request.user
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>GET  /api/notes/&lt;id&gt;/       one note; someone else's → 404
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>POST /api/notes/&lt;id&gt;/pin/   pin / unpin
 </code></pre></div>
 <p><strong>Architecture at this step:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>browser  → views.py ─┐
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>                     ├─► selectors.py / services.py → models.py
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>program  → api.py  ──┘
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>browser  → views.py ─┐
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>                     ├─► selectors.py / services.py → models.py
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>program  → api.py  ──┘
 </code></pre></div>
 <p><strong>New concepts:</strong> Input/Output serializers, <code>viewsets.ViewSet</code>, <code>@action</code>, <code>DefaultRouter</code>, <code>APITestCase</code>, <code>force_authenticate</code>.</p>
 <p><strong>What's next in this step:</strong> <a href="../07_auth_and_security/jwt_tokens_full/">JWT</a> for clients without a browser and a <a href="../06_application_architecture/django_cache_full/">cache</a> for repeated reads: exercises with full chapters in the book.</p>
