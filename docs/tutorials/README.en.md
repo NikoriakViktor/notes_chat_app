@@ -6,6 +6,12 @@ Each step solves **one specific problem** and leaves behind a working applicatio
 
 ---
 
+## The story of the route
+
+This route follows Dmytro. It's 2021; Dmytro knows Python but doesn't know Django yet. His notes are scattered: paper scraps on the fridge, "Saved Messages" in a messenger, three different apps, and the shopping list for his mother Olena gets lost in a chat nobody rereads. Dmytro decides to build his own place for notes, and to learn Django along the way. He goes through Steps 1–4 on small learning projects, and from Step 5 on he builds the real app that his mother and his friend Taras use. Every step starts with something that hurts Dmytro: see the "What hurts Dmytro" column in the [summary table](#summary-table-of-steps).
+
+---
+
 ## Route map
 
 ```mermaid
@@ -57,19 +63,19 @@ It shows only the concept needed at that step.
 
 ## Summary table of steps
 
-| # | Name | Project | New concept | Knowledge | Completion criterion |
-|--:|-------|--------|---------------|-----------|---------------------|
-| 0 | [Environment](#step-0-environment) | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
-| 1 | [Hello Django](#step-1-hello-django) | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
-| 2 | [First model](#step-2-the-first-model) | bootstrap_notes | ORM, migration, Admin | III | a DB record through Admin |
-| 3 | [CRUD + arch](#step-3-crud-and-architecture) | notes_project | selectors/services, PostgreSQL | VI | a unit TestCase passes |
-| 4 | [Forms + UI](#step-4-forms-and-bootstrap) | crispy_notes | ModelForm, Bootstrap 5 | IV, V | a crispy form in the browser |
-| 5 | [Auth + security](#step-5-authentication-and-security) | notes_chat_app | IDOR, Q-filter, Groups | VII | the IDOR test fails without the fix and passes after it |
-| 6 | [Testing](#step-6-testing) | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ tests green |
-| 7 | [WebSocket](#step-7-async-and-websocket) | notes_chat_app | Channels, Redis, ASGI | IX | the consumer test passes |
-| 8 | [Celery](#step-8-celery-and-background-tasks) | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | reminders arrive by email + toast in the browser |
-| 9 | [Deployment](#step-9-deployment-and-ci) | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
-| 10 | [REST API](#step-10-rest-api) | notes_chat_app | DRF: serializers, ViewSet, router; then JWT and cache | VI, VII | `test_api`: 4 tests green |
+| # | Name | What hurts Dmytro | Project | New concept | Knowledge | Completion criterion |
+|--:|-------|-------------------|--------|---------------|-----------|---------------------|
+| 0 | [Environment](#step-0-environment) | wants to learn Django: where to start? | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
+| 1 | [Hello Django](#step-1-hello-django) | doesn't understand how a browser talks to a server | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
+| 2 | [First model](#step-2-the-first-model) | what he writes disappears when the server restarts | bootstrap_notes | ORM, migration, Admin | III | a DB record through Admin |
+| 3 | [CRUD + arch](#step-3-crud-and-architecture) | notebooks and tags, and the views are bloated with logic | notes_project | selectors/services, PostgreSQL | VI | a unit TestCase passes |
+| 4 | [Forms + UI](#step-4-forms-and-bootstrap) | filling in the form on a phone is awkward, junk goes into the DB | crispy_notes | ModelForm, Bootstrap 5 | IV, V | a crispy form in the browser |
+| 5 | [Auth + security](#step-5-authentication-and-security) | his mother and Taras want in too: each must see only their own | notes_chat_app | IDOR, Q-filter, Groups | VII | the IDOR test fails without the fix and passes after it |
+| 6 | [Testing](#step-6-testing) | his change may break his mother's shopping list | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ tests green |
+| 7 | [WebSocket](#step-7-async-and-websocket) | "I've already bought the milk!": calls instead of chat messages | notes_chat_app | Channels, Redis, ASGI | IX | the consumer test passes |
+| 8 | [Celery](#step-8-celery-and-background-tasks) | his mother forgot the "doctor's appointment at 10:00" | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | reminders arrive by email + toast in the browser |
+| 9 | [Deployment](#step-9-deployment-and-ci) | the app lives only on his laptop | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
+| 10 | [REST API](#step-10-rest-api) | Taras: "Give me JSON" for his mobile app | notes_chat_app | DRF: serializers, ViewSet, router; then JWT and cache | VI, VII | `test_api`: 4 tests green |
 
 ---
 
@@ -515,3 +521,4 @@ After finishing the Zero to Hero route:
 - **[Notes Chat App Deep Dive](../12_final_project/README.md)**: a full architectural breakdown of the final application
 - **[The Django book](../index.md)**: the theoretical foundation for deepening your knowledge
 - **[Labs](../labs/README.md)**: practice without step-by-step hints
+- **[The notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)**: the story continues as Dmytro tries a framework built specifically for APIs (the News Hub book)

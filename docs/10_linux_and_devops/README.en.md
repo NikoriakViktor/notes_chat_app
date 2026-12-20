@@ -1,5 +1,7 @@
 # Part X. Linux, DevOps and Deployment
 
+**Where we are in the story.** As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and Taras's chat messages go nowhere. The app has to run all the time, on a server. For that Dmytro needs Linux, Docker, Docker Compose and nginx, and that is what this part is made of.
+
 An application that runs only on a developer's laptop is not production. This part covers Linux basics, Docker, Docker Compose, Nginx and CI.
 
 **Prerequisites:** a general understanding of the project.

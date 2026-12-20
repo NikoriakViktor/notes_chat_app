@@ -1,5 +1,7 @@
 # Крок 7. Async Django
 
+**Де ми в історії.** «Я вже купила молоко!» — мама дзвонить Дмитрові, бо в застосунку немає де швидко про це написати. Дмитро хоче чат для групи, де повідомлення з'являється в усіх одразу, без оновлення сторінки. Спершу (7A) він розбирається, що дає async у Django, а потім (7B) будує груповий чат на WebSocket і Django Channels.
+
 > Цей крок охоплює два самостійних проєкти: **7A** (hello_app — sync vs async порівняння) та **7B** (notes_chat_app — WebSocket груповий чат).
 > Перший — standalone застосунок на SQLite під Uvicorn.
 > Другий — production-like стек з Docker, PostgreSQL, Redis, Daphne і Django Channels.

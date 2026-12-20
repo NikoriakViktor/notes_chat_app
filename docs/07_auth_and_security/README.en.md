@@ -1,5 +1,7 @@
 # Part VII. Authentication and Security
 
+**Where we are in the story.** Dmytro's notes already live in the database, adding them through forms is convenient, and the code is split into selectors and services. Now two more people want to use the app: his mother Olena, for the shopping list and reminders, and his friend Taras, for the shared notes of their group "Команда" ("Team"). So everyone has to sign in under their own name and see only their own data, and shared things only through a group. This part explains how Django answers two questions: "who are you?" and "what are you allowed to do?".
+
 **Authentication (AuthN):** who are you? → credential check → session.
 **Authorization (AuthZ):** what are you allowed to do? → object-level permissions.
 

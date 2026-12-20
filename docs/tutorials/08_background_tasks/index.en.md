@@ -1,5 +1,7 @@
 # Step 8. Background Tasks: Celery + Redis + Browser Notifications
 
+**Where we are in the story.** His mother wrote a note "Doctor's appointment at 10:00" and still forgot. The note needs a reminder that fires by itself, even when nobody has the site open. That can't happen inside an HTTP request, so Dmytro moves the work to the background: Celery Beat checks the reminders, a worker sends the email, and the browser shows a toast.
+
 > Learning project: **notes_chat_app**, the same one as in Steps 1–7.
 >
 > **Result:** note reminders are sent in the background through Celery Beat, and the browser receives Toast messages through HTTP polling.

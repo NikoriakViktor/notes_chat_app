@@ -6,6 +6,12 @@
 
 ---
 
+## Історія маршруту
+
+Цей маршрут іде за Дмитром. На дворі 2021 рік; Дмитро знає Python, але Django ще не знає. Його нотатки розкидані: папірці на холодильнику, «Збережене» в месенджері, три різні застосунки, а список покупок для мами Олени губиться в листуванні, яке ніхто не перечитує. Дмитро вирішує зробити своє місце для нотаток — і заодно вивчити Django. Кроки 1–4 він проходить на маленьких навчальних проєктах, а з кроку 5 будує справжній застосунок, яким користуються мама й друг Тарас. Кожен крок починається з того, що в Дмитра щось болить, — колонка «Що болить Дмитрові» в [зведеній таблиці](#зведена-таблиця-кроків).
+
+---
+
 ## Карта маршруту
 
 ```mermaid
@@ -57,19 +63,19 @@ notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery,
 
 ## Зведена таблиця кроків
 
-| # | Назва | Проєкт | Нова концепція | Knowledge | Критерій завершення |
-|--:|-------|--------|---------------|-----------|---------------------|
-| 0 | [Середовище](#крок-0-середовище) | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
-| 1 | [Hello Django](#крок-1-hello-django) | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
-| 2 | [Перша модель](#крок-2-перша-модель) | bootstrap_notes | ORM, migration, Admin | III | запис у БД через Admin |
-| 3 | [CRUD + arch](#крок-3-crud-і-архітектура) | notes_project | selectors/services, PostgreSQL | VI | unit TestCase проходить |
-| 4 | [Forms + UI](#крок-4-форми-та-bootstrap) | crispy_notes | ModelForm, Bootstrap 5 | IV, V | crispy форма у браузері |
-| 5 | [Auth + безпека](#крок-5-автентифікація-та-безпека) | notes_chat_app | IDOR, Q-filter, Groups | VII | IDOR-тест падає без fix, проходить після |
-| 6 | [Тестування](#крок-6-тестування) | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ тестів зелені |
-| 7 | [WebSocket](#крок-7-async-та-websocket) | notes_chat_app | Channels, Redis, ASGI | IX | consumer-тест проходить |
-| 8 | [Celery](#крок-8-celery-та-фонові-задачі) | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | нагадування надходять по email + toast у браузері |
-| 9 | [Deployment](#крок-9-deployment-та-ci) | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
-| 10 | [REST API](#крок-10-rest-api) | notes_chat_app | DRF: серіалізатори, ViewSet, роутер; далі JWT і кеш | VI, VII | `test_api` — 4 тести зелені |
+| # | Назва | Що болить Дмитрові | Проєкт | Нова концепція | Knowledge | Критерій завершення |
+|--:|-------|--------------------|--------|---------------|-----------|---------------------|
+| 0 | [Середовище](#крок-0-середовище) | хоче вивчити Django — з чого почати? | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
+| 1 | [Hello Django](#крок-1-hello-django) | не розуміє, як браузер говорить із сервером | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
+| 2 | [Перша модель](#крок-2-перша-модель) | записане зникає після перезапуску сервера | bootstrap_notes | ORM, migration, Admin | III | запис у БД через Admin |
+| 3 | [CRUD + arch](#крок-3-crud-і-архітектура) | блокноти й теги, а views розпухли від логіки | notes_project | selectors/services, PostgreSQL | VI | unit TestCase проходить |
+| 4 | [Forms + UI](#крок-4-форми-та-bootstrap) | з телефона форму заповнювати незручно, в базу йде сміття | crispy_notes | ModelForm, Bootstrap 5 | IV, V | crispy форма у браузері |
+| 5 | [Auth + безпека](#крок-5-автентифікація-та-безпека) | мама й Тарас теж хочуть користуватися — кожен має бачити своє | notes_chat_app | IDOR, Q-filter, Groups | VII | IDOR-тест падає без fix, проходить після |
+| 6 | [Тестування](#крок-6-тестування) | його зміна може зламати мамин список покупок | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ тестів зелені |
+| 7 | [WebSocket](#крок-7-async-та-websocket) | «Я вже купила молоко!» — дзвінки замість повідомлень у чаті | notes_chat_app | Channels, Redis, ASGI | IX | consumer-тест проходить |
+| 8 | [Celery](#крок-8-celery-та-фонові-задачі) | мама забула про «прийом у лікаря о 10:00» | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | нагадування надходять по email + toast у браузері |
+| 9 | [Deployment](#крок-9-deployment-та-ci) | застосунок живе лише на ноутбуці | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
+| 10 | [REST API](#крок-10-rest-api) | Тарас: «Дай мені JSON» для мобільного застосунку | notes_chat_app | DRF: серіалізатори, ViewSet, роутер; далі JWT і кеш | VI, VII | `test_api` — 4 тести зелені |
 
 ---
 
@@ -515,3 +521,4 @@ POST /api/notes/<id>/pin/   закріпити / відкріпити
 - **[Notes Chat App Deep Dive](../12_final_project/README.md)** — повний архітектурний розбір фінального застосунку
 - **[Книга Django](../index.md)** — теоретична база для поглиблення знань
 - **[Лабораторні роботи](../labs/README.md)** — практика без покрокових підказок
+- **[Маршрут нотаток на FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)** — продовження історії: Дмитро пробує фреймворк, створений саме для API (книга News Hub)

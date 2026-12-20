@@ -1,5 +1,7 @@
 # Частина V. Templates і Frontend
 
+**Де ми в історії.** Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо `base.html` і Bootstrap 5, щоб застосунком було зручно користуватися не лише йому, а згодом і мамі.
+
 Django Template Language (DTL) перетворює Python-контекст на HTML. Bootstrap 5 дає готову UI-систему. Ця частина охоплює весь frontend-стек Notes Chat App: від `base.html` до WebSocket JS-клієнта.
 
 **Передумови:** Частина II (Django Core).

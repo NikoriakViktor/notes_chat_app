@@ -1,5 +1,7 @@
 # Step 1. Hello Django
 
+**Where we are in the story.** Dmytro's notes are scattered: paper scraps on the fridge, "Saved Messages" in a messenger, three different apps, and the shopping list for his mother gets lost in a chat nobody rereads. Dmytro knows Python and decides to build his own place for notes, and to learn Django along the way. But first he has to understand how a browser talks to a server at all, so the first step is the smallest possible site, in a separate learning project.
+
 > You will go from an **empty folder** to a full-fledged Django site with view functions,
 > URL routing, an admin panel and your first model.
 >

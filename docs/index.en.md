@@ -6,6 +6,12 @@ An educational project: from HTTP to a production-ready Django application with 
 
 ---
 
+## The story of the book
+
+It is 2021. Dmytro knows Python but has never tried Django, and his notes are scattered everywhere: scraps of paper on the fridge, "Saved Messages" in a messenger, three different apps. The shopping list for his mum, Olena, lives in a chat thread nobody rereads. So Dmytro decides to build his own place for notes and learn Django along the way, because it already has everything he needs: the ORM, forms, authentication, the admin. The application grows with the book: first notes with notebooks and tags, then todos and a shared shopping list with his mum, then a group chat where Olena writes "I already bought the milk", and reminders about the "doctor's appointment at 10:00". Once his mum and his friend Taras use it, tests appear, and then a server, Docker and nginx, so that everything runs not only on Dmytro's laptop. At the end Taras, a mobile developer, asks: "Give me JSON", and Dmytro builds a REST API. The story continues in the [FastAPI book](https://nikoriak.dev/news_hub/notes_tutorial/): there Dmytro builds the same notes API with FastAPI.
+
+---
+
 ## How the book is built
 
 ```mermaid

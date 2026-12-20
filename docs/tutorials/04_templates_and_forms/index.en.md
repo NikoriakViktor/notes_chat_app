@@ -1,5 +1,7 @@
 # Step 4. Templates and Forms
 
+**Where we are in the story.** Dmytro adds notes mostly from his phone: in a queue, on a minibus. A hand-written HTML form is awkward on a small screen, and empty or wrong values go straight into the database. So he builds a responsive dashboard with a sidebar and moves to validated forms with crispy-forms.
+
 > **Tutorial project:** `crispy_notes` — a standalone application on SQLite, without authentication.
 > This is the fourth step of the evolution: we build a SaaS Dashboard with 3-level Template Inheritance, move from hand-written Bootstrap HTML to `{% crispy form %}`, and implement a Context Processor for the Sidebar.
 

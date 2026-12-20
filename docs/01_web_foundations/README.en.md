@@ -1,5 +1,7 @@
 # Part I. Web Foundation
 
+**Where we are in the story.** Before writing his first line of Django, Dmytro wants to understand what really happens between the browser and the server when he opens a page with his notes. Without that, Django would look like magic. So he starts with HTTP, DNS and TCP.
+
 Django is a library on top of HTTP. Without understanding HTTP, Django looks like magic. This part builds the foundation: TCP/IP, DNS, HTTP request/response, the browser and the server.
 
 **Prerequisites:** basic Python.

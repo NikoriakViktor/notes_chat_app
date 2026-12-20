@@ -1,5 +1,7 @@
 # Deployment
 
+**Where we are in the story.** Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the group chat even at night. This section shows exactly how the Notes Chat App stack runs with production settings and what to check before you hand the link to your family.
+
 Deployment means running the application stack on a server with production settings. Notes Chat App is deployed with Docker Compose using Uvicorn (ASGI) + Nginx + PostgreSQL + Redis + Celery.
 
 This section is part of [Part X. Linux, DevOps and Deployment](../10_linux_and_devops/README.md).

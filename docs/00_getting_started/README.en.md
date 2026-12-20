@@ -1,5 +1,7 @@
 # 00. Getting Started — Where Django Begins
 
+**Where we are in the story.** Dmytro is tired of hunting for his notes across paper scraps, "Saved Messages" in a messenger and three apps, and the shopping list for his mum, Olena, gets lost in a chat thread. He decides to build his own notes application and learn Django on it. In this part he sets up his workspace: understanding what he will build, installing the tools and finding his way around the repository.
+
 > This section answers the main question: **why learn Django, and what will you have by the end?**
 > Before running any code, understand what you are building and why it matters.
 

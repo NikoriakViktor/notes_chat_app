@@ -1,5 +1,7 @@
 # Notes Chat App — Deep Dive
 
+**Where we are in the story.** Everything Dmytro built over the book is gathered here: his own place for notes instead of paper scraps and "Saved Messages" in a messenger, a shopping list shared with his mother, reminders, a group chat, tests and Docker. At the end Taras asks: "Give me JSON, and I'll show your notes in my mobile app." That is how the [REST API](../tutorials/10_rest_api/index.md) appears, and with it the thought the FastAPI book starts from: [the notes route in News Hub](https://nikoriak.dev/news_hub/notes_tutorial/).
+
 `notes_chat_app` is the final project of the book, built on Django 5.2. It combines CRUD, group sharing of objects, a WebSocket chat, a full testing pyramid, and Docker Compose in a single codebase.
 
 ---

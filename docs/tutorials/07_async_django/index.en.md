@@ -1,5 +1,7 @@
 # Step 7. Async Django
 
+**Where we are in the story.** "I've already bought the milk!" His mother calls Dmytro, because the app has no quick way to say it. Dmytro wants a group chat where a message shows up for everyone at once, without reloading the page. First (7A) he works out what async gives you in Django, then (7B) he builds the group chat on WebSocket and Django Channels.
+
 > This step covers two independent projects: **7A** (hello_app, a sync vs async comparison) and **7B** (notes_chat_app, a WebSocket group chat).
 > The first is a standalone application on SQLite under Uvicorn.
 > The second is a production-like stack with Docker, PostgreSQL, Redis, Daphne and Django Channels.

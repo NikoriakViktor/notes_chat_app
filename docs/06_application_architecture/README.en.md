@@ -1,5 +1,7 @@
 # Part VI. Application architecture
 
+**Where we are in the story.** The application is growing: besides notes there are now todo lists and shopping lists, and the views are swelling with queries and logic. Dmytro moves reads into `selectors.py` and changes into `services.py`, so the views stay thin. He will need this soon, when his mum and his friend Taras start using the app.
+
 A fat view is the first sign that an application has outgrown its initial structure. This part teaches you to separate HTTP coordination (the view) from reading data (the selector) and changing state (the service).
 
 **Prerequisites:** Parts II, III, IV.

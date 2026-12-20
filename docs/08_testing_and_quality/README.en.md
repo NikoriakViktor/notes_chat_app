@@ -1,5 +1,7 @@
 # Part VIII. Testing and Quality
 
+**Where we are in the story.** Dmytro's mother and Taras now use his app every day. One bad change in a selector, and his mother's shopping list disappears or, worse, a stranger can see it. Dmytro can no longer check everything by hand after each change, so he writes tests: they catch a breakage before his mother notices it.
+
 Tests turn a learning project into a system you can change without fear. Notes Chat App has ~205 tests in 6 files — from unit tests to Selenium E2E.
 
 **Prerequisites:** Parts II–VII.

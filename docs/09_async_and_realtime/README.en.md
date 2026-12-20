@@ -1,5 +1,7 @@
 # Part IX. Async and Real-Time
 
+**Where we are in the story.** His mother adds "milk" to the shared list, and an hour later she calls Dmytro: "I've already bought the milk, cross it out." Dmytro needs a group chat where a message shows up for everyone at once, without reloading the page. Plain HTTP can't do that, so this part brings in asyncio, ASGI, WebSocket and Django Channels.
+
 HTTP polling for a chat means 100 requests/sec for 100 clients. WebSocket gives you one long-lived connection. Django Channels implements WebSocket on top of ASGI, and Redis handles broadcast between processes.
 
 **Prerequisites:** Parts II, III, VIII.

@@ -1,5 +1,7 @@
 # Step 3. CRUD and architecture
 
+**Where we are in the story.** Dmytro has more and more notes: he wants to sort them into notebooks and label them with tags. Together with the new models, the code in the views grows too: queries, saving and HTTP get mixed up in one function. In this step Dmytro first designs the domain, then moves reads into selectors and changes into services.
+
 > **Training project:** `notes_project` — a standalone application that starts with SQLite and moves to PostgreSQL.
 > This is the third step of the evolution. You go through the full cycle: from domain design to a finished application with the Services & Selectors architecture.
 
