@@ -37,7 +37,7 @@ docker compose up --build     # first run (3–7 minutes)
 
 After `Application startup complete`, open `http://localhost`.
 
-**Demo accounts** (password: `demo1234`): `demo_alice`, `demo_bob`, `demo_carol`
+**Demo accounts** (password: `demo1234`): `demo_dmytro`, `demo_olena`, `demo_taras`
 
 ### Option B — Locally without Docker
 

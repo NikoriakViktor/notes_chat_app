@@ -677,7 +677,7 @@ open http://localhost:8001   # напряму до Uvicorn
 # Якщо SEED_DEMO_DATA=1 у .env → автоматично при старті
 # Вручну:
 docker compose exec web python manage.py seed_demo_data
-# Логіни: demo_alice/demo1234, demo_bob/demo1234, demo_carol/demo1234
+# Логіни: demo_dmytro/demo1234, demo_olena/demo1234, demo_taras/demo1234
 ```
 
 ### Що дивитись у браузері

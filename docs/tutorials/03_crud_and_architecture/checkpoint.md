@@ -27,14 +27,14 @@ Destroying test database for alias 'default'...
 
 Час залежить від машини. 90 = 25 тестів моделей (`test_models.py`: `unique_together` тегів, `SET_NULL` при видаленні записника й групи, `__str__`) + 65 тестів сервісів (`test_services.py`: `transaction.atomic()`, ізоляція між користувачами, `F()`-перемикачі).
 
-Що дає селектор замість «наївного» циклу — на демо-даних (`python manage.py seed_demo_data --force`, користувач `demo_alice`), кількість SQL-запитів через `CaptureQueriesContext`:
+Що дає селектор замість «наївного» циклу — на демо-даних (`python manage.py seed_demo_data --force`, користувач `demo_dmytro`), кількість SQL-запитів через `CaptureQueriesContext`:
 
 ```text
-naive notes: 10 queries: 11      # Note.objects.filter(user=alice) + n.notebook.title у циклі
-selector notes: 16 queries: 2    # selectors.get_user_notes(alice) + notebook + tags
+naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title у циклі
+selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
 ```
 
-Селектор повертає більше нотаток (16 — це ще й нотатки груп, у яких є `demo_alice`), але за 2 запити: `select_related('notebook', 'group')` і `prefetch_related('tags')`.
+Селектор повертає більше нотаток (14 — це ще й нотатки Олени й Тараса з груп, у яких є `demo_dmytro`), але за 2 запити: `select_related('notebook', 'group')` і `prefetch_related('tags')`.
 
 Міграція — це SQL, який можна прочитати до застосування:
 
@@ -183,7 +183,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 
 Задача: сторінка списку показує для кожної нотатки назву записника і теги. Скільки SQL-запитів це коштує?
 
-1. **Наївно.** `for n in Note.objects.filter(user=alice): n.notebook.title` — один запит на список і ще один на кожен записник. Для 10 нотаток `demo_alice` — **11** запитів (виміряно `CaptureQueriesContext`).
+1. **Наївно.** `for n in Note.objects.filter(user=dmytro): n.notebook.title` — один запит на список і ще один на кожен записник. Для 10 нотаток `demo_dmytro` — **11** запитів (виміряно `CaptureQueriesContext`).
 2. **Селектор.** Те, що вже є в `notes_app/selectors.py`:
 
     ```python title="notes_app/selectors.py (фрагмент)"
@@ -197,7 +197,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
     ```
 
     `select_related` — JOIN в тому самому запиті (FK «один»); `prefetch_related` — один додатковий запит на всі теги (M2M «багато»).
-3. **Результат:** 16 нотаток (власні + групові), назва записника й теги кожної — **2** запити. Кількість запитів більше не залежить від кількості нотаток.
+3. **Результат:** 14 нотаток (власні + групові), назва записника й теги кожної — **2** запити. Кількість запитів більше не залежить від кількості нотаток.
 
 ### Зміни приклад { #modify }
 
@@ -243,7 +243,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 ??? success "Відповіді"
 
     1. Записник — лише «папка»: видалив папку — нотатки мають лишитися (стають «без записника»). Нагадування без нотатки не має сенсу — воно зникає разом з нею.
-    2. Два, як і для 16: один запит з JOIN на записники й один на всі теги. Кількість не залежить від N.
+    2. Два, як і для 14: один запит з JOIN на записники й один на всі теги. Кількість не залежить від N.
     3. З `atomic()` — ROLLBACK: нотатки немає, база в попередньому стані. Без нього — нотатка без тегів, тобто напівзаписаний об'єкт.
     4. `reverse()` виконується під час визначення класу, тобто під час імпорту `views.py`, коли кореневий `urls.py` ще імпортує цей самий модуль — круговий імпорт. `reverse_lazy` відкладає обчислення до першого запиту.
     5. Щоб побачити SQL до того, як він змінить базу: який стовпець, `NULL` чи ні, яке обмеження. Особливо на production-базі з даними.

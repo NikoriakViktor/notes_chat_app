@@ -37,16 +37,16 @@ The first line is not an error: Django does not implement ASGI lifespan, so uvic
 ```text
 GET /accounts/login/                       200
 GET /notes/                                302 → /accounts/login/?next=/notes/
-WS  /ws/groups/1/chat/     no cookie                 101 → close 4001
-WS  /ws/groups/1/chat/     demo_bob (member)         101 → 20 history frames
-WS  /ws/groups/2/chat/     demo_bob (not a member)   101 → close 4003
-WS  /ws/groups/1002/chat/  demo_bob (no such group)  101 → close 4004
+WS  /ws/groups/2/chat/     no cookie                   101 → close 4001
+WS  /ws/groups/2/chat/     demo_taras (member)         101 → 20 history frames
+WS  /ws/groups/1/chat/     demo_taras (not a member)   101 → close 4003
+WS  /ws/groups/1002/chat/  demo_taras (no such group)  101 → close 4004
 ```
 
 !!! note "`curl` and the `Origin` header"
     `AllowedHostsOriginValidator` in `notes_project/asgi.py` rejects a handshake with no `Origin` or with an `Origin` that is not in `ALLOWED_HOSTS` (`403` even for a group member). So add `-H "Origin: http://localhost:8001"` to `curl`; with `-H "Origin: https://evil.example"` expect `403`. A browser adds `Origin` by itself.
 
-The uvicorn log for all four WebSocket connections is `[accepted]`: the consumer accepts the connection first and refuses with a close frame carrying a code (`4001` / `4003` / `4004`), so the browser sees the reason in `event.code`. Checked on PostgreSQL 16 + Redis 7 (`redis:7-alpine`) with demo data from `seed_demo_data --force`; the `sessionid` for `demo_bob` was created through `SessionStore`, as in the tests. A `403` on the handshake remains only from `AllowedHostsOriginValidator` (a foreign or missing `Origin`).
+The uvicorn log for all four WebSocket connections is `[accepted]`: the consumer accepts the connection first and refuses with a close frame carrying a code (`4001` / `4003` / `4004`), so the browser sees the reason in `event.code`. Checked on PostgreSQL 16 + Redis 7 (`redis:7-alpine`) with demo data from `seed_demo_data --force`; the `sessionid` for `demo_taras` was created through `SessionStore`, as in the tests. A `403` on the handshake remains only from `AllowedHostsOriginValidator` (a foreign or missing `Origin`).
 
 **7A — async views (`hello_app`).** This is the step's separate learning project: `async_views.py`, `async_selectors.py`, `async_services.py` and the `/async/notes/` routes do not live in this repository, so they are not checked here. Check them in your own project: `python manage.py check`, your tests with `AsyncClient`, and that `runserver` (:8000) and `uvicorn` (:8001) return the same note.
 
@@ -395,10 +395,10 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
 ### Try it yourself { #try-yourself }
 
 1. **Observation:** `docker compose up -d`, open a group chat, DevTools → Network → WS: find `ws://.../ws/groups/<pk>/chat/`, send a message and inspect the frames.
-2. **Broadcast:** two browsers as `demo_alice` and `demo_bob` (password `demo1234`) in the group `demo_команда_розробки`: the message appears in the other window without a reload.
-3. **Authorization:** connect to a group you are not a member of (`demo_bob` → `demo_сімейний_чат`). What does DevTools show, and which `event.code` does `onclose` get? (`101`, then right away a close frame with code `4003`; the chat status says «Ви більше не є учасником цієї групи.»)
+2. **Broadcast:** two browsers as `demo_dmytro` and `demo_taras` (password `demo1234`) in the group `demo_команда`: the message appears in the other window without a reload.
+3. **Authorization:** connect to a group you are not a member of (`demo_taras` → `demo_сім'я`). What does DevTools show, and which `event.code` does `onclose` get? (`101`, then right away a close frame with code `4003`; the chat status says «Ви більше не є учасником цієї групи.»)
 4. **Understanding the code:** what happens if you remove `list()` in `load_history()`?
-5. **Revoked access:** open the `demo_команда_розробки` chat as `demo_bob`, and in another browser, as the group owner, remove `demo_bob` from the group page. Which `event.code` does `onclose` get in Bob's tab? (`4003`.) What does `group_chat.js` do next? (It does not reconnect; it shows the reason in the status bar and in the chat feed.)
+5. **Revoked access:** open the `demo_команда` chat as `demo_taras`, and in another browser, as the group owner (`demo_dmytro`), remove `demo_taras` from the group page. Which `event.code` does `onclose` get in Taras's tab? (`4003`.) What does `group_chat.js` do next? (It does not reconnect; it shows the reason in the status bar and in the chat feed.)
 6. **A foreign Origin:** repeat the `curl` handshake check from the "Check" section for a group member twice: with `-H "Origin: http://localhost:8001"` and with `-H "Origin: https://evil.example"`. What status do you get each time, and what does the uvicorn log say?
 
 **Success criteria:** DevTools shows `101 Switching Protocols` for your own group and a refusal for someone else's; messages are saved (`ChatMessage` in the admin); a removed member gets a close with code `4003`; the 12 consumer tests pass both with and without `REDIS_URL`.
@@ -432,7 +432,7 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
 ??? success "Answers"
 
     1. `routing` imports `consumers`, and those import the models. Models can be imported only after `django.setup()`, which `get_asgi_application()` performs. Otherwise you get `AppRegistryNotReady`.
-    2. `HTTP/1.1 101`, and right after it a close frame with code `4003` (checked for `demo_bob` → group 2). In `connect()`: `check_access()` returns `'not_member'` → `reject(4003)`, that is `accept()` and `close(code=4003)`; no history is sent.
+    2. `HTTP/1.1 101`, and right after it a close frame with code `4003` (checked for `demo_taras` → group 1). In `connect()`: `check_access()` returns `'not_member'` → `reject(4003)`, that is `accept()` and `close(code=4003)`; no history is sent.
     3. InMemory lives in the memory of a single process. In Docker / production several processes run (uvicorn workers, several containers), and a message from one has to reach the clients of another. Only a shared broker can do that.
     4. A QuerySet is lazy: without `list()` the SQL would run later, already in async code outside the `database_sync_to_async` thread → `SynchronousOnlyOperation`. On top of that, `values()` gives plain dictionaries instead of model instances.
     5. Daphne replaces the `runserver` command with an ASGI version that also serves WebSocket. The replacement works only if `daphne` comes before `django.contrib.staticfiles`, which also overrides `runserver`.

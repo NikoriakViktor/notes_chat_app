@@ -197,53 +197,61 @@ docker compose run --rm web python manage.py seed_demo_data --reset
 
 Password for all of them: **`demo1234`**
 
-The demo content itself is in Ukrainian (it is the real data created by the seeder), so the values below are kept as-is, with English glosses in parentheses.
+The demo data tells the book's story: Dmytro learns Django and writes the application for himself, his mother and his friend. The demo content itself is in Ukrainian (it is the real data created by the seeder), so the values below are kept as-is, with English glosses in parentheses.
 
-| Login | Name | Email |
-|-------|------|-------|
-| `demo_alice` | Аліса Шевченко (Alisa Shevchenko) | alice@demo.example.com |
-| `demo_bob` | Боб Коваленко (Bob Kovalenko) | bob@demo.example.com |
-| `demo_carol` | Кароль Мельник (Karol Melnyk) | carol@demo.example.com |
+| Login | Name | Email | Who it is |
+|-------|------|-------|--------|
+| `demo_dmytro` | Дмитро (Dmytro) | dmytro@demo.example.com | learns Django, writes the application; owner of both groups |
+| `demo_olena` | Олена (мама) (Olena, mum) | olena@demo.example.com | Dmytro's mother, lives in another city |
+| `demo_taras` | Тарас (Taras) | taras@demo.example.com | Dmytro's friend, a mobile developer |
 
 ### Demo groups
 
 | Group name | Members |
 |-------------|----------|
-| Команда розробки (Development team) | demo_alice, demo_bob, demo_carol |
-| Сімейний чат (Family chat) | demo_alice, demo_carol |
+| `demo_сім'я` (Сім'я, Family) | demo_dmytro, demo_olena |
+| `demo_команда` (Команда, Team) | demo_dmytro, demo_taras |
 
 ### What gets created
 
 | Object | Count | Details |
 |--------|-----------|--------|
-| Users | 3 | alice, bob, carol |
-| Groups | 2 | Команда розробки (Development team), Сімейний чат (Family chat) |
-| Tags | 18 | 6 tags × 3 users (робота/work, особисте/personal, навчання/learning, важливо/important, ідеї/ideas, перечитати/re-read) |
-| Notebooks | 9 | 3 notebooks × 3 users (Робочі нотатки/Work notes, Особисте/Personal, Навчання Python/Learning Python) |
-| Notes | 30 | 10 notes × 3 users, with tags, priorities, and pinned notes |
-| Reminders | 12 | 4 reminders × 3 users |
-| Todo lists | 9 | 3 todo lists × 3 users, with items and sharing between users |
-| Shopping lists | 9 | 3 shopping lists × 3 users, with prices and quantities |
-| Chat messages | 30 | A realistic conversation in the «Команда розробки» (Development team) group |
+| Users | 3 | dmytro, olena, taras |
+| Groups | 2 | Сім'я (Family), Команда (Team) |
+| Tags | 14 | each user has their own: Dmytro 6, Olena 4, Taras 4 |
+| Notebooks | 7 | Dmytro 3 (Вчу Django/Learning Django, Сім'я/Family, Особисте/Personal), Olena 2, Taras 2 |
+| Notes | 22 | Dmytro 10, Olena 6, Taras 6; with tags, priorities and pinned notes; 7 group notes |
+| Reminders | 10 | past (already sent) and future ones, including «Прийом у лікаря о 10:00» (doctor's appointment at 10:00) |
+| Todo lists | 5 | with items and sharing between users («Справи для мами»/Things to do for mum, «API для Тараса»/API for Taras) |
+| Shopping lists | 4 | with prices and quantities; «Продукти на тиждень» (Groceries for the week) and «Ліки для мами» (Medicine for mum) belong to the «Сім'я» group |
+| Chat messages | 30 | 20 in «Команда» (Taras asks for JSON) and 10 in «Сім'я» («Я вже купила молоко!», "I've already bought the milk!") |
 
-### Tags (for every user)
+### Tags
 
-`робота` · `особисте` · `навчання` · `важливо` · `ідеї` · `перечитати`
+Dmytro: `django` · `сім'я` · `ідеї` · `важливо` · `перечитати` · `особисте`
+Olena: `рецепти` · `здоров'я` · `сім'я` · `важливо`
+Taras: `ідеї` · `mobile` · `api` · `важливо`
 
-(work · personal · learning · important · ideas · re-read)
+(django · family · ideas · important · re-read · personal · recipes · health · mobile · api)
 
-### Notes (10 topics, the same for all users)
+### Notes
 
-- Архітектура нового модуля — New module architecture *(робота, важливо — pinned, shared with the group)*
-- Docker Compose + PostgreSQL *(робота, навчання)*
-- Django Channels: channel layer *(навчання — pinned)*
-- Ідея: фільтрація нотаток за датою — Idea: filtering notes by date *(ідеї, робота)*
-- Книги до прочитання — Books to read *(навчання, перечитати)*
-- Конспект: asyncio event loop — Notes: asyncio event loop *(навчання)*
-- Зворотний зв'язок після демо — Feedback after the demo *(робота, shared with the group)*
-- Рефакторинг selectors.py — Refactoring selectors.py *(робота, важливо)*
+Dmytro:
+
+- Чому я пишу свій застосунок нотаток — Why I'm writing my own notes app *(django, важливо — pinned)*
+- Django: шлях запиту — Django: the path of a request *(django)*
+- ORM: Note, Notebook, Tag *(django, перечитати — pinned)*
+- Групи: спільне з мамою й Тарасом — Groups: shared with mum and Taras *(django, ідеї)*
+- Channels: чат групи — Channels: the group chat *(django)*
+- Рецепт маминого борщу — Mum's borscht recipe *(сім'я — pinned, in the «Сім'я» group)*
+- Документи для мами — Documents for mum *(сім'я, важливо — in the «Сім'я» group)*
+- Подарунки на день народження — Birthday gifts *(сім'я, ідеї — personal)*
+- Тарас просить JSON — Taras asks for JSON *(ідеї, django — pinned, in the «Команда» group)*
 - Плани на вихідні — Weekend plans *(особисте)*
-- WebSocket: оптимізація history — WebSocket: history optimization *(ідеї, навчання — pinned, shared with the group)*
+
+Olena: Прийом у лікаря — Doctor's appointment *(priority 4, pinned, in the «Сім'я» group)*, Ліки — Medicine, Сирники для Дмитра — Syrnyky for Dmytro *(in the «Сім'я» group)*, Дні народження — Birthdays, Комунальні платежі — Utility bills, Варення на зиму — Jam for the winter.
+
+Taras: Мобільний клієнт для нотаток Дмитра — A mobile client for Dmytro's notes *(pinned, in the «Команда» group)*, Офлайн-режим — Offline mode, Чекліст перед релізом — Pre-release checklist, Питання до API Дмитра — Questions about Dmytro's API *(in the «Команда» group)*, Голосові нотатки для Олени — Voice notes for Olena, Стендап із замовником — Stand-up with the client.
 
 ### Idempotency
 

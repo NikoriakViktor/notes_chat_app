@@ -238,7 +238,7 @@ var CHECK_URL = document.getElementById('reminder-toast-container').dataset.chec
 ```bash
 # Спочатку потрібна сесія. Логінимось і зберігаємо cookie:
 curl -c cookies.txt -X POST http://localhost/accounts/login/ \
-  -d "username=demo_alice&password=demo1234&csrfmiddlewaretoken=TOKEN"
+  -d "username=demo_dmytro&password=demo1234&csrfmiddlewaretoken=TOKEN"
 
 # Тепер перевіряємо endpoint:
 curl -b cookies.txt http://localhost/reminders/check/
@@ -255,7 +255,7 @@ docker compose run --rm web python manage.py shell
 from django.contrib.auth.models import User
 from notes_app.selectors import get_due_reminders_for_browser
 
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 reminders = get_due_reminders_for_browser(user)
 print(reminders)
 # [] — немає нагадувань з remind_at за останню годину (вікно [now − 1 год, now])

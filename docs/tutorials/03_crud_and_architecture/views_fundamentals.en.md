@@ -567,7 +567,7 @@ docker compose exec web python manage.py shell
 from django.contrib.auth.models import User
 from notes_app.forms import NoteForm
 
-user = User.objects.get(username='demo_alice')
+user = User.objects.get(username='demo_dmytro')
 
 # Simulate is_valid() with POST data:
 data = {

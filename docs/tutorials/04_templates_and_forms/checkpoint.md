@@ -21,7 +21,7 @@ Destroying test database for alias 'default'...
 
 22 тести форм (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 9 тестів створення й редагування нотатки через view.
 
-Що бачить залогінений користувач (Django test client, `demo_alice` з `seed_demo_data`):
+Що бачить залогінений користувач (Django test client, `demo_dmytro` з `seed_demo_data`):
 
 ```text
 GET /notes/       200   templates: ['notes_app/note_list.html', 'layouts/dashboard.html', 'base.html']

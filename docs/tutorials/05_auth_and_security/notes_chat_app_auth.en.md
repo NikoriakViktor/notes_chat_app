@@ -28,7 +28,7 @@ open http://localhost:8001   # directly to Uvicorn
 # If SEED_DEMO_DATA=1 in .env → automatically on startup
 # Manually:
 docker compose exec web python manage.py seed_demo_data
-# Logins: demo_alice/demo1234, demo_bob/demo1234, demo_carol/demo1234
+# Logins: demo_dmytro/demo1234, demo_olena/demo1234, demo_taras/demo1234
 ```
 
 ### What to look at in the browser

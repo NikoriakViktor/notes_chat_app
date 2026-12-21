@@ -1338,7 +1338,7 @@ docker compose up -d
 
 **Task 2 — broadcast:**
 ```
-Open two browsers as demo_alice and demo_bob (password: demo1234)
+Open two browsers as demo_dmytro and demo_olena (group demo_сім'я) (password: demo1234)
 Send a message from one → did it appear in the other without a reload?
 ```
 

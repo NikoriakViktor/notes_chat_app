@@ -37,7 +37,7 @@ docker compose up --build     # перший запуск (3–7 хвилин)
 
 Після `Application startup complete` — відкрий `http://localhost`.
 
-**Демо облікові записи** (пароль: `demo1234`): `demo_alice`, `demo_bob`, `demo_carol`
+**Демо облікові записи** (пароль: `demo1234`): `demo_dmytro`, `demo_olena`, `demo_taras`
 
 ### Спосіб B — Локально без Docker
 
