@@ -14,6 +14,9 @@ on:
       - 'overrides/**'
       - 'mkdocs.yml'
       - 'tools/build_site.py'
+      - 'tools/language_seo.py'
+      - 'tools/test_language_seo.py'
+      - 'tools/page_descriptions.py'
       - 'requirements-docs.txt'
       - 'requirements-mkdocs.txt'
       - '.github/workflows/docs.yml'
@@ -23,6 +26,9 @@ on:
       - 'overrides/**'
       - 'mkdocs.yml'
       - 'tools/build_site.py'
+      - 'tools/language_seo.py'
+      - 'tools/test_language_seo.py'
+      - 'tools/page_descriptions.py'
       - 'requirements-docs.txt'
       - 'requirements-mkdocs.txt'
       - '.github/workflows/docs.yml'
@@ -52,6 +58,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test bilingual SEO
+        run: python -m unittest discover -s tools -p test_language_seo.py
+
       - name: Build with Zensical
         if: env.BUILDER == 'zensical'
         run: |
@@ -63,6 +72,7 @@ jobs:
         run: |
           pip install -r requirements-mkdocs.txt
           mkdocs build --strict
+          python tools/language_seo.py site
 
       - name: Give every page its own meta description
         run: python tools/page_descriptions.py site
@@ -74,3 +84,4 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           pip install ghp-import
           ghp-import --no-jekyll --push --force --message "Deploy $GITHUB_SHA ($BUILDER)" site
+

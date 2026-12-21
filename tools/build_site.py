@@ -12,6 +12,7 @@ Each pass builds a temporary project whose config inherits mkdocs.yml:
    Output -> ``site/en/``.
 3. Language switcher: every page's "Українська" / "English" link points at the same page in the
    other language (or at that language's home page when there is no counterpart).
+4. SEO: publish reciprocal language annotations in the sitemaps, not language-home HTML tags.
 
 Usage (from anywhere):  python tools/build_site.py
 """
@@ -28,6 +29,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
+
+from language_seo import apply_language_seo
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "mkdocs.yml"
@@ -126,7 +129,6 @@ def build_language(config: dict, locale: str, work: Path) -> None:
 # --- language switcher ---------------------------------------------------------------------------
 
 SELECT_LINK = re.compile(r'<a href="[^"]*" hreflang="(\w+)" class="md-select__link">')
-HEAD_LINK = re.compile(r'<link rel="alternate" href="[^"]*" hreflang="(\w+)">')
 
 
 def directory_url(path: str) -> str:
@@ -159,9 +161,9 @@ def link_languages(site_path: str) -> None:
                 continue
             inner = page[len(base):]
 
-            def target(other: str, home: bool) -> str:
+            def target(other: str) -> str:
                 counterpart = bases[other] + inner
-                if not home and inner != "404.html" and (SITE / counterpart).exists():
+                if inner != "404.html" and (SITE / counterpart).exists():
                     return directory_url(counterpart)
                 return bases[other]
 
@@ -169,15 +171,10 @@ def link_languages(site_path: str) -> None:
                 return site_path + target_path if inner == "404.html" else relative(page, target_path)
 
             def menu(match: re.Match) -> str:
-                href = href_to(target(match.group(1), home=False))
+                href = href_to(target(match.group(1)))
                 return f'<a href="{href}" hreflang="{match.group(1)}" class="md-select__link">'
 
-            def head(match: re.Match) -> str:
-                # The theme reads <language home>/sitemap.xml through these links; keep them on the home page.
-                href = href_to(target(match.group(1), home=True))
-                return f'<link rel="alternate" href="{href}" hreflang="{match.group(1)}">'
-
-            new = HEAD_LINK.sub(head, SELECT_LINK.sub(menu, text))
+            new = SELECT_LINK.sub(menu, text)
             if new != text:
                 html.write_text(new, encoding="utf-8")
 
@@ -189,8 +186,10 @@ def main() -> None:
         with tempfile.TemporaryDirectory(prefix=f"zensical-{locale}-") as tmp:
             build_language(config, locale, Path(tmp))
     link_languages(urlsplit(config["site_url"]).path.rstrip("/") + "/")
+    apply_language_seo(SITE, DOCS, config["site_url"])
     print(f"Built {SITE} (uk) and {SITE / EN_DIR} (en)")
 
 
 if __name__ == "__main__":
     main()
+
