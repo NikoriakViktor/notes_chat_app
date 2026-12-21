@@ -61,3 +61,9 @@
 7. **[test_selenium.py](test_selenium.md)** — browser tests, Docker, the session cookie trick
 8. **[GitHub Actions CI](ci_github_actions.md)** — workflow, jobs, steps, results
 9. **[Checkpoint](checkpoint.md)** — expected result, checklist, practical exercise
+
+---
+
+**Theory for this step:** [Part VIII. Testing and Quality](../../08_testing_and_quality/README.md): `TestCase`, mocks, Selenium, CI.
+
+**Next →** [Why Tests](why_tests.md) — we start with what exactly a test protects and how it runs.

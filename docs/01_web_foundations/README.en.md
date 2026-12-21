@@ -105,4 +105,4 @@ HTTP request lifecycle   (Part I)
 
 ---
 
-**Next →** [Part II. Django Core](../02_django_core/README.md) — where Python meets HTTP.
+**Next →** [Network foundation](network_foundation_full.md) — we start at the lowest layer: IP, DNS, ports and TCP, which every request travels over. After the last chapter of the part comes [Part II. Django Core](../02_django_core/README.md), where Python meets HTTP.

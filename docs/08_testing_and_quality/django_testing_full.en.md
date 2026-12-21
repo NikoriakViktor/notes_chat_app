@@ -1,5 +1,7 @@
 # Testing a Django application: the complete reference
 
+What you already have: `unittest` and `pytest` on plain functions. What this page adds: **Django's `TestCase`** — a separate test database, the test `Client`, and checks for models, forms, views and permissions (User A does not see User B's notes). The sections on mocks and Selenium are short here; each has its own page next.
+
 > After this file you will be able to write Django tests with `TestCase`, understand the test database, check models/forms/views/URLs, test authorization, mock external services, write Selenium E2E tests, and read the results of `python manage.py test`.
 
 ---
@@ -1142,3 +1144,7 @@ flowchart TD
 8. What can coverage show, and what can't it?
 9. Why are ownership tests critical for a notes app?
 10. When is it worth using `pytest` instead of `unittest`?
+
+---
+
+**Next →** [Mocking](mocking_and_patching_full.md) — some code reaches outside: it sends email or calls an API; in tests these calls are replaced.

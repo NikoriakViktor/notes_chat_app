@@ -1,5 +1,7 @@
 # 10. Makefile
 
+What you already have: Bash scripts. What this page adds: **Makefile** — short targets such as `make test` instead of long commands.
+
 ## Why this matters
 
 Every Python/Django project has commands you run all the time: `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py runserver`, `pytest`, `ruff check .`...
@@ -251,3 +253,7 @@ Run `make --dry-run migrate`. What does this option print? When is it useful?
 ## Short summary
 
 A Makefile is a "button panel" for your project. Instead of long commands, you get short aliases. Use `.PHONY` for targets that are not files. Tabs, not spaces. The next step is deploying Django to a real Linux server.
+
+---
+
+**Next →** [Docker and Runtime](docker_and_runtime.md) — the last layer: packing the application together with its dependencies into a container.

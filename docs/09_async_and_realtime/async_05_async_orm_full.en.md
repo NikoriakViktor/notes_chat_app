@@ -311,4 +311,4 @@ Django provides async counterparts: `aget`, `acount`, `afirst`, `adelete`, `asav
 
 Transactions and some other operations require `sync_to_async` — more on that in the next document.
 
-→ [06_sync_to_async.md](async_06_sync_to_async_full.md)
+**Next →** [sync_to_async](async_06_sync_to_async_full.md) — a bridge for code that cannot be made async.

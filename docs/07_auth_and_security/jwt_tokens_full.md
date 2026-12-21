@@ -1,5 +1,7 @@
 # JWT і токени для API
 
+Що вже є: сесії й права для браузера. Що додає ця сторінка: **токен замість cookie** — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і XSS тут лише згадуються; що це за атаки, пояснюють [Архітектура безпеки](django_security_architecture_full.md) і [Основи безпеки](security_foundations_full.md) далі в цій частині.
+
 > **Для кого:** читачі, які вже мають REST API на DRF ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) з входом через сесію і хочуть відкрити його мобільному застосунку, боту чи фронтенду на іншому домені.
 >
 > **Головне питання глави:** чим токен відрізняється від сесії, як влаштований JWT і як підключити його до DRF через `djangorestframework-simplejwt`.
@@ -400,3 +402,7 @@ print(json.loads(base64.urlsafe_b64decode(payload)))
 - [Сесії](sessions_flow_full.md) — альтернатива для браузера.
 - [OWASP Top 10](owasp_top_10_full.md) — A01 і A07.
 - Документація: [Simple JWT](https://django-rest-framework-simplejwt.readthedocs.io/), [DRF Authentication](https://www.django-rest-framework.org/api-guide/authentication/).
+
+---
+
+**Далі →** [Архітектура безпеки](django_security_architecture_full.md) — від входу й прав — до захистів, які Django вмикає сам: CSRF, XSS, clickjacking, HTTPS-налаштування.

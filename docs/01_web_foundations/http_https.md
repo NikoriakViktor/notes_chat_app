@@ -1,5 +1,7 @@
 # HTTP та HTTPS
 
+**Що вже є.** Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з'єднання. Тепер — що саме передається цим з'єднанням і як це бачить view Дмитра `note_create`.
+
 > HTTP — це мова якою браузер розмовляє із сервером.
 > Django — це "перекладач" на стороні сервера: він розуміє HTTP і відповідає теж HTTP.
 
@@ -261,3 +263,7 @@ SESSION_COOKIE_SECURE = True   # cookie надсилається тільки п
 - [MDN: HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers) — всі заголовки
 - [MDN: HTTPS](https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security) — TLS/HTTPS
 - [Django: Request and response objects](https://docs.djangoproject.com/en/5.2/ref/request-response/) — HttpRequest API
+
+---
+
+**Далі →** [HTTP Requests: архітектура](http_requests_docs.md) — досі ми дивилися на HTTP з боку браузера; тепер Дмитро сам надсилає запити з Python через `requests` і бачить кожну фазу запиту зсередини.

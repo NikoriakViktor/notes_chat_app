@@ -1,5 +1,7 @@
 # Deployment
 
+What you already have: an application that passes its tests locally and in CI. What this page adds: **the state of the deploy** — what is ready and what to finish before production.
+
 ---
 
 ## Current state
@@ -90,3 +92,7 @@ File: `.github/workflows/django-tests.yml`
 Watches: `notes_app/**`, `notes_project/**`.
 
 Job 1 (unit + integration, ubuntu-latest) → Job 2 (Selenium, only if Job 1 ✅).
+
+---
+
+**Next →** [ORM Architecture Board](orm_architecture_board.md) — an interactive map of the models to see every relationship at once.

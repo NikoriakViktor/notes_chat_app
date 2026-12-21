@@ -305,4 +305,4 @@ Async views are useful for I/O-bound tasks: several external API requests, WebSo
 
 The main trap: sync ORM in an async view will raise `SynchronousOnlyOperation`. More on that in the next document.
 
-→ [05_async_orm.md](async_05_async_orm_full.md)
+**Next →** [Async ORM](async_05_async_orm_full.md) — the main trap of an async view: the regular ORM inside it.

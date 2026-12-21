@@ -103,3 +103,9 @@ This step uses `notes_chat_app` — the same Django application as in the previo
 9. **[Development Workflow](development_workflow.md)** — first launch, day-to-day development, useful commands
 10. **[Production Checklist](production_checklist.md)** — security, performance, monitoring, common mistakes
 11. **[Checkpoint](checkpoint.md)** — checklist, final table, congratulations
+
+---
+
+**Theory for this step:** [Part X. Linux, DevOps and Deployment](../../10_linux_and_devops/README.md) and the [Deployment Overview](../../11_deployment/README.md): Linux, Docker, Compose, Nginx.
+
+**Next →** [Docker Compose](docker_compose.md) — we start with the map of the whole stack and the order in which services start.

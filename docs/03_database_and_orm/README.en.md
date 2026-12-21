@@ -250,4 +250,4 @@ Part III: Transactions → Part VIII: test isolation (TransactionTestCase)
 
 ---
 
-**Next →** [Part IV. Forms and Validation](../04_forms_and_validation/README.md) — how data arrives from the user.
+**Next →** [Relational databases](relational_db_foundations_full.md) — first the tables, keys and SQL that the ORM translates Python into. After the last chapter of the part comes [Part IV. Forms and Validation](../04_forms_and_validation/README.md): how data arrives from the user.

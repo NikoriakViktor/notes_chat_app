@@ -1,5 +1,7 @@
 # Архітектура Celery
 
+Що вже є: `notes_chat_app` з чатом; модель `Reminder` для нотаток спроєктована ще в [Кроці 3](../03_crud_and_architecture/domain_design.md). Що додає ця сторінка: **чому нагадування не можна надсилати у view** і як Celery виконує цю роботу у фоні.
+
 ## Проблема: чому Django-view не може відправляти email
 
 Django побудований за моделлю **Request → Response**. Кожен HTTP-запит займає один потік (thread) виконання. Поки view не поверне відповідь — браузер чекає. Тому всі операції всередині view мають завершитись якнайшвидше.
@@ -253,3 +255,7 @@ Redis сервер (один)
 - [Celery: Periodic Tasks (Beat)](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html)
 - [Celery: Workers Guide](https://docs.celeryq.dev/en/stable/userguide/workers.html)
 - [Redis: Select DB](https://redis.io/commands/select/) — розуміння Redis databases
+
+---
+
+**Далі →** [Реалізація](implementation.md) — архітектуру зрозуміло; підключаємо Celery до проєкту файл за файлом.

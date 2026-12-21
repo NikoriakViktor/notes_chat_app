@@ -1,5 +1,7 @@
 # Django Project Architecture and Database Evolution
 
+**What you already have.** The `Note`, `Notebook` and `Tag` models are described in `models.py`, but PostgreSQL has no tables for them yet. Migrations are the bridge between the Python description and the database schema.
+
 This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.
 
 ## Part 1: Orchestrating Database Evolution (Migrations and the ORM)
@@ -73,3 +75,7 @@ If you want to know exactly what changes Django plans to make to the system righ
 Migration files are committed to your Git repository along with the Python code. When your code is deployed to a production server, the CI/CD pipeline automatically runs `python manage.py migrate`. Because the dependency graph is clearly defined in the files, the production database updates its schema in exactly the same sequence you used on your local machine.
 
 ---
+
+---
+
+**Next →** [PostgreSQL](postgresql_advanced_full.md) — the schema is in the database; now the database itself where the notes live: how PostgreSQL works inside and what it offers beyond SQLite.

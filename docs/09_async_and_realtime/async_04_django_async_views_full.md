@@ -305,4 +305,4 @@ Async views корисні для I/O-bound задач: кілька зовні�
 
 Головна пастка: sync ORM у async view підніме `SynchronousOnlyOperation`. Про це — в наступному документі.
 
-→ [05_async_orm.md](async_05_async_orm_full.md)
+**Далі →** [Async ORM](async_05_async_orm_full.md) — головна пастка async view — звичайний ORM усередині.

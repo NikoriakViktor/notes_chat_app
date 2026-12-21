@@ -2,7 +2,7 @@
 
 **Where we are in the story.** His mother wrote a note "Doctor's appointment at 10:00" and still forgot. The note needs a reminder that fires by itself, even when nobody has the site open. That can't happen inside an HTTP request, so Dmytro moves the work to the background: Celery Beat checks the reminders, a worker sends the email, and the browser shows a toast.
 
-> Learning project: **notes_chat_app**, the same one as in Steps 1–7.
+> Learning project: **notes_chat_app**, the same one as in Steps 5–7.
 >
 > **Result:** note reminders are sent in the background through Celery Beat, and the browser receives Toast messages through HTTP polling.
 
@@ -70,3 +70,9 @@ reminders.js  →  Bootstrap Toast (bottom right)
 3. **[Browser Notifications](browser_notifications.md)**: the JSON endpoint, JavaScript polling, the Toast container
 4. **[Tests](testing.md)**: unit tests for the task, view tests, Selenium E2E
 5. **[Checkpoint](checkpoint.md)**: a practical exercise, a self-check checklist
+
+---
+
+**Theory for this step:** [Celery Tasks](../../06_application_architecture/django_tasks_full.md) in Part VI: tasks, the worker, Beat, redelivery.
+
+**Next →** [Celery Architecture](celery_architecture.md) — first, why a view cannot send a reminder by itself and what takes over that work.

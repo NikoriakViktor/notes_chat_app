@@ -1,5 +1,7 @@
 # API tests
 
+What you already have: a working notes API. What this page adds: **API tests** — `APITestCase` and a check that other people's notes are out of reach.
+
 ## `APITestCase` and two users in a group { #setup }
 
 ```python

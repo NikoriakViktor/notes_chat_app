@@ -1,5 +1,7 @@
 # Практичний проєкт: тестуємо notes_chat_app від model до Selenium
 
+Що вже є: окремі інструменти — `TestCase`, mock, fixtures, Selenium, CI. Що додає ця сторінка: **один наскрізний маршрут** тестування notes app, у якому всі вони працюють разом.
+
 > Після цього файлу ти збереш повний навчальний сценарій тестування Django notes app: model, form, URL, view, permissions, service з email, mock, Selenium E2E, Docker headless і coverage.
 
 ---
@@ -1280,3 +1282,7 @@ jobs:
 6. Що таке Branch Protection і як він пов'язаний з CI?
 7. Чому не можна зберігати `SECRET_KEY` прямо у YAML файлі?
 8. Для чого потрібен `matrix.python-version`?
+
+---
+
+**Далі →** [Частина IX. Async і Real-Time](../09_async_and_realtime/README.md) — тести стоять на варті маминого списку. Але мама все одно дзвонить: «Я вже купила молоко!» — бо сторінку треба оновлювати, щоб побачити зміни. Наступна частина — про те, як сервер сам надсилає повідомлення в браузер.

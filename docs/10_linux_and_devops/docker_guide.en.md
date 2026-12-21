@@ -1,5 +1,7 @@
 # Docker: A Complete Practical Guide
 
+What you already have: the Linux basics and the short Docker model from the previous page. What this page adds: **a complete Docker reference**, from mental models to production patterns. It goes deeper than the rest of the part: if Docker is new to you, go through [Docker Basics](../11_deployment/deploy_14_docker_basics_full.md) and [Docker Compose](../11_deployment/deploy_15_docker_compose_full.md) first and come back here as to a reference.
+
 > **Viktor Nikoriak**  
 > An experienced engineer's guide to Docker: mental models, architecture, real-world workflows, and production patterns.
 
@@ -1434,3 +1436,7 @@ docker run --rm -it ubuntu:24.04 bash -c "
 ---
 
 *Docker Guide · Viktor Nikoriak*
+
+---
+
+**Next →** [Deployment Overview](../11_deployment/README.md) — the tools are in place; now, how they add up to deploying Notes Chat App.

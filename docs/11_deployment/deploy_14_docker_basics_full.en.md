@@ -1,5 +1,7 @@
 # 14. Docker: the basics
 
+What you already have: a manual deploy on Linux and logs. What this page adds: **Docker** — image, container, Dockerfile, volumes.
+
 ## Why you need this
 
 "It works on my laptop" is a classic phrase that destroys a team's productivity. The laptop has Python 3.11, the server has 3.9. The laptop has PostgreSQL 15, CI has 13. The result: bugs that are impossible to reproduce.
@@ -255,3 +257,7 @@ Explain where you ended up after `docker exec -it ... bash`.
 ## Short summary
 
 Docker packages an application together with its dependencies — the same environment everywhere. A Dockerfile is the build instruction. `docker build` → image, `docker run` → container. Volumes are for persisting data between restarts. The next step is Docker Compose for running several containers together.
+
+---
+
+**Next →** [Docker Compose](deploy_15_docker_compose_full.md) — Notes Chat App is not one container but a whole stack.

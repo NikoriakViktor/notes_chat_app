@@ -1,5 +1,7 @@
 # Network Foundation — From the Wire to Python
 
+**What you already have.** The Notes Chat App stack is running and the `/notes/` page opens in the browser. But what happens between pressing Enter and the first line of Dmytro's Python code? This chapter goes bottom-up: the network, IP, DNS, ports, TCP, and only then HTTP.
+
 > **Before learning Django, you need to understand where your code lives.**
 > Django is just one layer in a large stack. This document describes all the layers below it.
 
@@ -381,6 +383,9 @@ def my_view(request):
     response = requests.get("https://slow-api.example.com/data")  # waits 5 sec
     return JsonResponse(response.json())
 ```
+
+The async view below is only for comparison; `async`/`await` is covered in detail in [Part IX](../09_async_and_realtime/README.md).
+
 ```python
 # GOOD: async view (Django 3.1+)
 import httpx
@@ -408,3 +413,7 @@ Never deploy to production without TLS. Session cookies, passwords, tokens — e
 3. Why are `127.0.0.1` and `localhost` the same thing?
 4. How does the server know you are logged in if HTTP is stateless?
 5. Why is `python manage.py runserver` not suitable for production?
+
+---
+
+**Next →** [HTTP and HTTPS](http_https.md) — the layers under HTTP are clear; now the language itself that the browser speaks with Django: request, response, methods and status codes.

@@ -257,3 +257,7 @@ python manage.py runserver
 
 Add a few notes through the admin before you continue — you will need them
 to check the Bootstrap Cards in the next section.
+
+---
+
+**Next →** [Django Admin](django_admin.md) — the model and the table exist; the quickest way to fill and browse them is an extended admin.

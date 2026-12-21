@@ -1,5 +1,7 @@
 # 04. Files, Permissions, and Users
 
+What you already have: moving around the filesystem. What this page adds: **permissions and users** — `chmod`, `chown`, owner and group.
+
 ## Why this matters
 
 Linux is a multi-user system. Several people, several programs, and several services can all work on one server. To keep them from getting in each other's way and from accessing each other's data, Linux uses a permissions system.
@@ -248,3 +250,7 @@ Explain what you did and why these permissions are the right choice for secret f
 ## Short summary
 
 Permissions protect files from unauthorized access. Every file has an owner, a group, and permissions (r/w/x) for three categories. `chmod` changes permissions, `chown` changes the owner, `sudo` grants temporary root privileges. The next step is processes, ports, and services.
+
+---
+
+**Next →** [Processes and Ports](linux_05_processes_ports_services_full.md) — from files to running programs: processes, ports and services.

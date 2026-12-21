@@ -1,5 +1,7 @@
 # Context Processor
 
+Що вже є: дашборд із sidebar. Що додає ця сторінка: **context processor** — дані для sidebar у контексті кожного шаблону без участі views.
+
 > **Проблема:** Sidebar показує список записників і тегів на КОЖНІЙ сторінці.
 > Якщо передавати їх з кожного view — дублювання коду у 20 місцях.
 
@@ -211,4 +213,4 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'     # Production: collectstatic
 ## Навігація
 
 - Попередня: [Dashboard Architecture](dashboard_architecture.md)
-- Наступна: [Components](components.md)
+- Наступна: [Components](components.md) — повторювані шматки UI (порожній стан, пагінацію) виносимо в компоненти.

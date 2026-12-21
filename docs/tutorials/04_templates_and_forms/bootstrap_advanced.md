@@ -1,5 +1,7 @@
 # Bootstrap Advanced
 
+Що вже є: дашборд із компонентами. Що додає ця сторінка: **окремий практичний проєкт `django_bootstrap_project`** — Bootstrap 5 крок за кроком, Unfold Admin і Debug Toolbar. Це поглиблення: якщо дашборд уже працює, сторінку можна пройти пізніше.
+
 > Цей розділ охоплює матеріал з `django_bootstrap_project` — практичного проєкту де Bootstrap підключається через CDN, налаштовується Unfold Admin і Debug Toolbar.
 
 ---
@@ -886,4 +888,4 @@ Toolbar вже підключений (ми додали в Settings і URLs).
 ## Навігація
 
 - Попередня: [Components](components.md)
-- Наступна: [Checkpoint](checkpoint.md)
+- Наступна: [Checkpoint](checkpoint.md) — перевір крок.

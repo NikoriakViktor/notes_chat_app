@@ -82,3 +82,9 @@ bootstrap_notes/
 2. **[Django Admin](django_admin.md)** — registering models, a custom ModelAdmin
 3. **[ModelForm and CRUD](modelform_and_crud.md)** — ModelForm, PRG, Messages, base.html, all CRUD views and templates
 4. **[Checkpoint](checkpoint.md)** — checklist, common mistakes, practical exercises
+
+---
+
+**Theory for this step:** [Part III. Models, Database and ORM](../../03_database_and_orm/README.md) and [Part IV. Forms and Validation](../../04_forms_and_validation/README.md): models, migrations, ModelForm.
+
+**Next →** [Models and Migrations](models_and_migrations.md) — we start with the `Note` model: how a Python class becomes a table that survives a server restart.

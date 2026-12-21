@@ -79,3 +79,9 @@ hello_django/
 4. **[Шаблони](templates.md)** — перший HTML-шаблон, render(), MVT архітектура
 5. **[Django Admin](admin.md)** — адмін-панель, перша модель, ORM shell
 6. **[Контрольна точка](checkpoint.md)** — чеклист, часті помилки, практичні завдання
+
+---
+
+**Теорія до цього кроку:** [Частина I. Web Foundation](../../01_web_foundations/README.md) і [Частина II. Django Core](../../02_django_core/README.md) — HTTP, шлях запиту, URL, views.
+
+**Далі →** [Середовище та запуск](environment.md) — перший крок — віртуальне середовище і порожній проєкт, що відкривається в браузері.

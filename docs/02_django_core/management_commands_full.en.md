@@ -1,5 +1,7 @@
 # Django — The Command System
 
+**What you already have.** So far everything in Django started with an HTTP request. But migrations, seeding demo data (`seed_demo_data`) or cleaning up old records are run from the terminal: these are `manage.py` commands.
+
 > `python manage.py` is Django's command line.
 > Every command is a Python class with access to all of Django (ORM, settings, signals).
 
@@ -307,3 +309,7 @@ Step 5: Before deployment
 
 - [Django: Writing custom management commands](https://docs.djangoproject.com/en/5.2/howto/custom-management-commands/) — the full API
 - [Django: django-admin and manage.py](https://docs.djangoproject.com/en/5.2/ref/django-admin/) — all built-in commands
+
+---
+
+**Next →** [Diagrams](django_mermaid_full.md) — the whole part as diagrams: review the Django pipeline at a glance before moving on to the database.

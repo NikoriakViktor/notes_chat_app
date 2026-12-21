@@ -274,4 +274,4 @@ ASGI вирішує цю проблему: один event loop обслугов�
 
 Для деплою ASGI-Django використовують Uvicorn (швидкість), Daphne (WebSockets), або Hypercorn (HTTP/2). Точка входу — файл `asgi.py`.
 
-→ [04_django_async_views.md](async_04_django_async_views_full.md)
+**Далі →** [Django Async Views](async_04_django_async_views_full.md) — сервер уміє async; тепер — як писати async view і коли він справді корисний.

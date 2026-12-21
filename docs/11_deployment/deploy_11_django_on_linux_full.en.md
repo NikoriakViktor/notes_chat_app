@@ -1,5 +1,7 @@
 # 11. Deploying Django on Linux
 
+What you already have: Linux, SSH, `.env` and scripts from the previous pages. What this page adds: **a step-by-step Django deploy**, from `git clone` to a working site on the server.
+
 ## Why you need this
 
 You've written a Django project. It runs on your laptop. Now you need real users to be able to see it — over the internet, 24/7. That is what **deployment** is.
@@ -288,3 +290,7 @@ Write a systemd unit file for your project and explain every line.
 ## Short summary
 
 Deploying Django means: clone the code, configure `.env`, create a virtualenv, install dependencies, run migrations and collectstatic, start Gunicorn via systemd, and configure Nginx. Next, we will look at Nginx and Gunicorn in more detail.
+
+---
+
+**Next →** [Nginx + Gunicorn/Uvicorn](deploy_12_nginx_gunicorn_uvicorn_full.md) — who really accepts the requests: Nginx, Gunicorn and Uvicorn.

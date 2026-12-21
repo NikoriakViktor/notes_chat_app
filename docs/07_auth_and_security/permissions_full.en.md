@@ -1,5 +1,7 @@
 # Permissions and Groups — Permissions & Groups
 
+What you already have: login, the session and `request.user` in every view. What this page adds: **permissions and groups** — how to close access to other people's objects and how Django's `Group` gives shared access, such as the family shopping list.
+
 > **Audience:** Readers learning how to control access to resources in Django.
 >
 > **The main question of this document:** How do we make sure Alice can edit only **her own** notes, and not Bob's?
@@ -225,3 +227,7 @@ erDiagram
 | `notes_app/selectors.py` | `get_user_notes` (Q filter), `get_user_groups`, `get_group_with_members` |
 | `notes_app/forms.py` | `GroupCreateForm`, `GroupAddMemberForm` |
 | `notes_app/templates/notes_app/` | `group_list.html`, `group_form.html`, `group_detail.html` |
+
+---
+
+**Next →** [JWT and API tokens](jwt_tokens_full.md) — the session works in a browser; Taras's mobile app needs another way to prove who it is.

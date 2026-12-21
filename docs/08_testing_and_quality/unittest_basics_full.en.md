@@ -1,5 +1,7 @@
 # unittest: first tests with standard Python tools
 
+What you already have: an understanding of why tests exist. What this page adds: **your first test with `unittest`**, the standard library whose ideas Django's `TestCase` is built on.
+
 > After this file, you will be able to create a test file, write a `unittest.TestCase` class, run tests with `python -m unittest`, and understand the basic assert methods.
 
 ---
@@ -347,3 +349,7 @@ def normalize_email(email):
 3. How does a `failure` differ from an `error`?
 4. When should you use `setUp()`?
 5. Why must tests not depend on the order in which they run?
+
+---
+
+**Next →** [pytest](pytest_basics_full.md) — the same test, shorter: a plain `assert` instead of methods and fixtures instead of `setUp()`.

@@ -1,7 +1,6 @@
 # Django Views — FBV та CBV
 
-> **Де ти зараз у системі знань:**
-> `RELATIONAL_DB_FOUNDATIONS` → `DJANGO_ORM_DEEP` → `DJANGO_FORMS` → **`DJANGO_VIEWS`** ← ти тут
+> **Що вже є.** URL dispatcher уже знайшов маршрут для `/notes/`. Тепер — функція, яку він викликає. Приклади нижче вже використовують ORM, форми й декоратори доступу: тут достатньо загальної ідеї, а детально вони розбираються в [Частині III](../03_database_and_orm/README.md), [Частині IV](../04_forms_and_validation/README.md) і [Частині VII](../07_auth_and_security/README.md).
 >
 > View — це точка де HTTP-запит зустрічається з твоєю бізнес-логікою.
 > Django отримує request і повертає response. Все інше — деталі реалізації.
@@ -1234,3 +1233,7 @@ urlpatterns = [
 | Selectors (читання даних, N+1) | [DJANGO_SELECTORS.md](../06_application_architecture/django_selectors_full.md) |
 | ORM: QuerySet, select_related, prefetch_related | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Практичний проект (notes_chat_app) | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) |
+
+---
+
+**Далі →** [Request Lifecycle](request_lifecycle.md) — URL і view розібрано окремо; тепер — повний шлях запиту крізь Django, разом із middleware до і після view.

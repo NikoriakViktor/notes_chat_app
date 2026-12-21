@@ -1,5 +1,7 @@
 # Test data and fixtures: how to prepare state for tests
 
+What you already have: tests and replacing external services. What this page adds: **test data** — an object right in the test, `setUp()`, `setUpTestData()`, fixtures and factories.
+
 > After this file, you will understand how to create data for tests, and when to use an object right inside the test, `setUp()`, `setUpTestData()`, pytest fixtures, and factories.
 
 ---
@@ -308,3 +310,7 @@ flowchart TD
 3. How does `setUp()` differ from `setUpTestData()`?
 4. How does a helper factory differ from a pytest fixture?
 5. Why can overly “clever” factories make a test harder to read?
+
+---
+
+**Next →** [Selenium](selenium_full.md) — everything so far checked the code without a browser; Selenium opens a real browser and clicks the way his mother does.

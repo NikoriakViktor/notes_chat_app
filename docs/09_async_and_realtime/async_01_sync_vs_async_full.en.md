@@ -1,5 +1,7 @@
 # 01 — Synchronous and asynchronous execution
 
+What you already have: an application where every request is handled from start to finish while the browser waits. What this page adds: **the difference between synchronous and asynchronous execution**, and why it matters for a chat.
+
 ## Why you need this
 
 Before writing any async code in Django, you need to understand one simple thing: **why did the idea of asynchrony appear at all?**
@@ -265,4 +267,4 @@ Async is **concurrency** (switching between tasks), not **parallelism** (simulta
 
 In the next document, we will look at how Python implements this idea with `asyncio`.
 
-→ [02_asyncio.md](async_02_asyncio_full.md)
+**Next →** [asyncio](async_02_asyncio_full.md) — how Python implements the idea: `async def`, `await` and the event loop.

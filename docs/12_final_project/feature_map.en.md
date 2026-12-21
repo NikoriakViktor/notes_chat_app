@@ -1,5 +1,7 @@
 # Feature Map
 
+What you already have: models and relationships. What this page adds: **the feature map** — every feature of the application and its URL, view and service.
+
 What is implemented in Notes Chat App and where it lives in the code.
 
 ---
@@ -62,7 +64,11 @@ What is implemented in Notes Chat App and where it lives in the code.
 
 | Feature | Reason |
 |---------|---------|
-| DRF serializers / REST API | the book focuses on templates |
+| JWT and a cache for the REST API | the API uses `SessionAuthentication` and has no cache; these are exercises in [Step 10](../tutorials/10_rest_api/jwt_and_cache.md) |
 | Async HTTP views | `async_views.py` is absent from the current working tree |
 | Kubernetes | outside the scope of a learning project |
 | Production Docker | there is a Dockerfile, but it needs more work (SECRET_KEY, DEBUG, HTTPS) |
+
+---
+
+**Next →** [Request Flows](request_flows.md) — how these features work from a click to the database and back.

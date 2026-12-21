@@ -1,5 +1,7 @@
 # test_services.py — Testing services
 
+What you already have: model tests. What this page adds: **service tests** — business logic without HTTP or templates.
+
 ---
 
 ## Why services are easy to test

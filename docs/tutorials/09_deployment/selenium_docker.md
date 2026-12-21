@@ -1,5 +1,7 @@
 # Selenium у Docker
 
+Що вже є: Selenium-тести з [Кроку 6](../06_testing/test_selenium.md) і стек у Docker. Що додає ця сторінка: **Selenium в окремому контейнері** — Remote WebDriver і чому `localhost` у різних контейнерах різний.
+
 > **Різниця від попередніх кроків:** тут Selenium запускається у окремому контейнері
 > (не локально). Django test server і Chrome у різних контейнерах — потрібна спеціальна конфігурація.
 
@@ -231,3 +233,7 @@ docker compose run --rm web sh -c "
 - [Selenium: standalone-chrome Docker image](https://github.com/SeleniumHQ/docker-selenium) — `shm_size`, VNC на :7900
 - [Django: StaticLiveServerTestCase](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.LiveServerTestCase) — live server host, port, URL
 - [Django: Testing tools](https://docs.djangoproject.com/en/5.2/topics/testing/tools/) — force_login, Client.cookies, session management у тестах
+
+---
+
+**Далі →** [Seed Data](seed_data.md) — щоб перевіряти застосунок і тести, потрібні демо-дані.

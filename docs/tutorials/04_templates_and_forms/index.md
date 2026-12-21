@@ -69,3 +69,9 @@ http://127.0.0.1:8000/admin/           →  Django Admin (Unfold)
 6. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
 7. **[Bootstrap Advanced](bootstrap_advanced.md)** — Підключення Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
 8. **[Checkpoint](checkpoint.md)** — структура файлів, чеклист, типові помилки, практичне завдання
+
+---
+
+**Теорія до цього кроку:** [Частина IV. Forms і Validation](../../04_forms_and_validation/README.md) і [Частина V. Templates і Frontend](../../05_frontend_and_templates/README.md) — форми, crispy, шаблони, Bootstrap.
+
+**Далі →** [Template Inheritance](template_inheritance.md) — спершу — каркас сторінок, щоб навігацію не копіювати в кожен шаблон.

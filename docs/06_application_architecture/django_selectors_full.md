@@ -1,5 +1,7 @@
 # Django Selectors — Шар читання даних
 
+**Що вже є.** Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у `selectors.py` як іменовані запити.
+
 > `selectors.py` — це окремий файл у кожному Django app,
 > де живуть усі ORM-запити для ЧИТАННЯ даних.
 > Selector — це **іменований, перевикористовуваний запит**.
@@ -436,3 +438,7 @@ def <model>s_get_for_<condition>(*, <param>) -> QuerySet:
 | Services + Selectors + Serializers (повна картина) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | ORM: QuerySet API, N+1, `select_related` | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: як викликати Selector з View | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Крок 8 |
+
+---
+
+**Далі →** [REST API: Django REST Framework](drf_rest_api_full.md) — ядро частини завершено: selectors і services готові. Наступні розділи — «на потім»: вони показують, як ці шари перевикористовуються, коли даним потрібен не HTML, а JSON, фонова черга чи кеш.

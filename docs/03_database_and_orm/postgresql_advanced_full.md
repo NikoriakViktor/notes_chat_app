@@ -1,5 +1,7 @@
 # PostgreSQL Advanced — Архітектура, Docker та Production патерни
 
+**Що вже є.** Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через Docker і які поля він дає Django.
+
 > Продовження після [`django_orm_full.md`](django_orm_full.md).
 > Тут: внутрішня механіка PostgreSQL, чому він такий швидкий, як підключити через Docker,
 > специфічні PostgreSQL поля та production-оптимізація.
@@ -679,3 +681,7 @@ T1 виконує SELECT о 10:00:02
 8. Яка різниця між `EXPLAIN` та `EXPLAIN ANALYZE`?
 9. Що означає `xmin` і `xmax` у внутрішньому представленні PostgreSQL?
 10. Чому `POSTGRES_HOST_AUTH_METHOD=trust` небезпечно на production?
+
+---
+
+**Далі →** [Індекси](indexing_deep_full.md) — `EXPLAIN ANALYZE` уже показав `Seq Scan`; тепер — як індекси прибирають читання кожного рядка, коли нотаток стає багато.

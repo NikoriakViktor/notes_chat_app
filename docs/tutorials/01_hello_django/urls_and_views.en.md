@@ -1,5 +1,7 @@
 # URLs and Views
 
+What you already have: the request path and the `hello_app` app created with `startapp`. What this page adds: **the first view functions and URL routes** — the `/` and `/about/` pages.
+
 > Here you will write your first view functions and URL routes.
 > This is the heart of Django — the code that receives a request and returns a response.
 
@@ -254,3 +256,7 @@ python manage.py runserver
 | `hello_app/views.py` | Wrote the functions `index()` and `about()` |
 | `hello_app/urls.py` | Created the file with `app_name` and routes |
 | `hello_project/urls.py` | Connected the routes via `include()` |
+
+---
+
+**Next →** [Templates](templates.md) — answering with a line of text is awkward; real pages are HTML templates.

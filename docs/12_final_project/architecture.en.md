@@ -1,5 +1,7 @@
 # Notes Chat App Architecture
 
+What you already have: the overall picture of the project. What this page adds: **components and layers** — settings, ASGI routing, views, selectors, services, the channel layer.
+
 ---
 
 ## Components and responsibilities
@@ -138,3 +140,7 @@ Business logic is not added directly to a view without a documented reason.
 | `REDIS_URL` is set | `RedisChannelLayer` (Docker, production) |
 
 `socket_timeout=None` in the `RedisChannelLayer CONFIG` is required — it prevents `TimeoutError` on idle WebSocket connections.
+
+---
+
+**Next →** [Domain Model](domain_model.md) — under the layers lies the data: the models and their relationships.

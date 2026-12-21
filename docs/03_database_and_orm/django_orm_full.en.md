@@ -1,5 +1,7 @@
 # Django ORM — From the Basics to the Deep Mechanics
 
+**What you already have.** You know how data sits in tables and how SQL reads it. Here the same tables become Python classes: the `Note`, `Notebook` and `Tag` models and the QuerySet that turns calls into SQL.
+
 > ORM (Object-Relational Mapping) is a translator between Python and SQL.
 > You write `Note.objects.filter(user=user)` — Django generates `SELECT ... WHERE user_id = ?`.
 > But the ORM is **smart**: it runs SQL only when needed, caches results, and protects against SQL injection.
@@ -687,3 +689,7 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 |---|---|---|
 | <code>.get(Q(user=u) &#124; Q(shared_with=u), pk=pk)</code> across an M2M | `MultipleObjectsReturned` (500) for the owner when the list is shared with 2+ people | `.filter(...).distinct().get()` or `Exists()` |
 | `get_object_or_404(queryset_with_M2M_Q, pk=pk)` without `.distinct()` | the same 500, not a 404 | `.distinct()` on the queryset |
+
+---
+
+**Next →** [Migrations](django_migrations_full.md) — the models are described in Python; now, how Django carries them into a real database schema and updates it when a model changes.

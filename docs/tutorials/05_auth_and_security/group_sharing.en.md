@@ -1,5 +1,7 @@
 # Group Sharing — Shared access via Django Groups
 
+What you already have: everyone sees only their own data. What this page adds: **sharing through a group** — Django's `Group` and the Q filter "mine or my groups'".
+
 > **Idea:** Dmytro wants to share the shopping list and reminders with his mother.
 > He creates a group «Сім'я» (Family) and adds Olena.
 > Both of them can see the notes and shopping lists assigned to this group.

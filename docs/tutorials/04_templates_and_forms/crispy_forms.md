@@ -1,5 +1,7 @@
 # Crispy Forms
 
+Що вже є: порівняння трьох рівнів форм. Що додає ця сторінка: **crispy-forms детально** — `FormHelper`, `Layout` і його елементи.
+
 > **FormHelper** — об'єкт, прикріплений до форми, що описує:
 > - Атрибути `<form>` тегу (method, action, id, class)
 > - Поведінку рендерингу
@@ -302,4 +304,4 @@ ButtonHolder(Submit('s', 'OK'), HTML('<a href="#">Cancel</a>'))
 ## Навігація
 
 - Попередня: [Forms Evolution](forms_evolution.md)
-- Наступна: [Dashboard Architecture](dashboard_architecture.md)
+- Наступна: [Dashboard Architecture](dashboard_architecture.md) — форми готові; тепер — сторінка, в якій вони живуть: sidebar, topbar, контент.

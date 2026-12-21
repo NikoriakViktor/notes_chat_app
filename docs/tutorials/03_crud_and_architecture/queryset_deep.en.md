@@ -1,5 +1,7 @@
 # QuerySet in depth: N+1, normalization, transactions
 
+What you already have: thin views that read through selectors. What this page adds: **QuerySet in depth** — normalization, the N+1 problem, `select_related`/`prefetch_related` and transactions.
+
 > This section covers three key concepts: database schema normalization, solving the N+1 problem, and atomic operations.
 
 ---
@@ -404,5 +406,5 @@ with transaction.atomic():  # select_for_update REQUIRES atomic!
 
 ## Navigation
 
-- Previous: [Services and Selectors](services_and_selectors.md)
-- Next: [PostgreSQL](postgresql.md)
+- Previous: [Views in detail](views_fundamentals.md)
+- Next: [PostgreSQL](postgresql.md) — transactions and concurrent access really work on PostgreSQL; time to move off SQLite.

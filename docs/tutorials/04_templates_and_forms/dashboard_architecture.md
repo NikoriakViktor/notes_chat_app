@@ -1,5 +1,7 @@
 # Dashboard Architecture
 
+Що вже є: шаблони й crispy-форми. Що додає ця сторінка: **SaaS-дашборд** — sidebar, topbar і контент у `layouts/dashboard.html`.
+
 > **SaaS Dashboard** — UI-паттерн для застосунків:
 > фіксований sidebar зліва, topbar зверху, scrollable контент по центру.
 > Gmail, Notion, Linear — всі побудовані на цьому паттерні.
@@ -387,4 +389,4 @@ TEMPLATES = [{
 ## Навігація
 
 - Попередня: [Crispy Forms](crispy_forms.md)
-- Наступна: [Context Processor](context_processor.md)
+- Наступна: [Context Processor](context_processor.md) — sidebar показує блокноти й теги на кожній сторінці; як передати їх, не дублюючи код у кожному view.

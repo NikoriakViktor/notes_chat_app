@@ -1,5 +1,7 @@
 # Components
 
+What you already have: the dashboard, the sidebar and the context processor. What this page adds: **components** — repeated blocks through `{% include %}`, custom tags and filters.
+
 > Components are reusable UI blocks that are used via `{% include %}`.
 
 **Location:** `crispy_notes_project/templates/components/`
@@ -199,4 +201,4 @@
 ## Navigation
 
 - Previous: [Context Processor](context_processor.md)
-- Next: [Bootstrap Advanced](bootstrap_advanced.md)
+- Next: [Bootstrap Advanced](bootstrap_advanced.md) — a separate hands-on project: Bootstrap step by step, Unfold Admin and Debug Toolbar.

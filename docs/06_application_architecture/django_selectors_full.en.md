@@ -1,5 +1,7 @@
 # Django Selectors — the data reading layer
 
+**What you already have.** Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro gathers them into `selectors.py` as named queries.
+
 > `selectors.py` is a separate file in every Django app
 > where all ORM queries for READING data live.
 > A selector is a **named, reusable query**.
@@ -436,3 +438,7 @@ def <model>s_get_for_<condition>(*, <param>) -> QuerySet:
 | Services + Selectors + Serializers (the full picture) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | ORM: QuerySet API, N+1, `select_related` | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: how to call a Selector from a View | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Step 8 |
+
+---
+
+**Next →** [REST API: Django REST Framework](drf_rest_api_full.md) — the core of the part is done: selectors and services are ready. The next chapters are "for later": they show how these layers are reused when the data needs JSON, a background queue or a cache instead of HTML.

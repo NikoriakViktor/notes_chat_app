@@ -1,5 +1,7 @@
 # 08 — Benchmarking: how to compare sync and async Django objectively
 
+What you already have: async views, the async ORM, the `sync_to_async` bridges and async HTTP clients. What this page adds: **honest measurement** — how to compare sync and async by throughput rather than by a single request.
+
 ## Why this matters
 
 "Async is faster" — you've heard that already. But how do you prove it? How do you measure it?
@@ -308,4 +310,4 @@ Async Django outperforms sync not for a single request, but for hundreds of simu
 
 Always use a local mock API instead of a public one. Check that the whole stack (middleware, ORM) is async-compatible. Don't forget about the database connection pool — it can become the real bottleneck sooner than the event loop.
 
-→ [09_async_use_cases.md](async_09_async_use_cases_full.md)
+**Next →** [Async Use Cases](async_09_async_use_cases_full.md) — when all of this is really worth using, and when sync is simpler.

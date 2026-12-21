@@ -1,5 +1,7 @@
 # Мережевий фундамент — від проводу до Python
 
+**Що вже є.** Стек Notes Chat App запущено, і сторінка `/notes/` відкривається в браузері. Але що відбувається між натисканням Enter і першим рядком Python-коду Дмитра? Цей розділ іде знизу вгору: мережа, IP, DNS, порти, TCP — і лише потім HTTP.
+
 > **Перш ніж вивчати Django, потрібно зрозуміти, де живе твій код.**
 > Django — це лише один шар у великому стеку. Цей документ описує всі шари нижче.
 
@@ -381,6 +383,9 @@ def my_view(request):
     response = requests.get("https://slow-api.example.com/data")  # чекає 5 сек
     return JsonResponse(response.json())
 ```
+
+Async view нижче — лише для порівняння; `async`/`await` детально — у [Частині IX](../09_async_and_realtime/README.md).
+
 ```python
 # ДОБРЕ: async view (Django 3.1+)
 import httpx
@@ -408,3 +413,7 @@ async def my_view(request):
 3. Чому `127.0.0.1` і `localhost` — це одне і те ж?
 4. Як сервер дізнається, що ти залогінений, якщо HTTP stateless?
 5. Чому `python manage.py runserver` не підходить для продакшну?
+
+---
+
+**Далі →** [HTTP та HTTPS](http_https.md) — шари під HTTP зрозумілі; тепер — сама мова, якою браузер розмовляє з Django: запит, відповідь, методи й статус-коди.

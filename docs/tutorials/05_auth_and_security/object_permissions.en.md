@@ -1,5 +1,7 @@
 # Object Permissions — Protecting Against IDOR
 
+What you already have: everyone logs in under their own name. What this page adds: **checking the object's owner**, so Taras cannot open Dmytro's note just by changing the id in the address (IDOR).
+
 > **The most common vulnerability in web applications (OWASP A01):**
 > Broken Access Control — a user gains access to someone else's data.
 

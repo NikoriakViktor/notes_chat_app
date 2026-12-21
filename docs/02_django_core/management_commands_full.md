@@ -1,5 +1,7 @@
 # Django — Система команд
 
+**Що вже є.** Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (`seed_demo_data`) чи очищення старих записів запускаються з терміналу: це команди `manage.py`.
+
 > `python manage.py` — командний рядок Django.
 > Кожна команда — Python клас що має доступ до всього Django (ORM, settings, signals).
 
@@ -307,3 +309,7 @@ docker compose exec web python manage.py check
 
 - [Django: Writing custom management commands](https://docs.djangoproject.com/en/5.2/howto/custom-management-commands/) — повний API
 - [Django: django-admin and manage.py](https://docs.djangoproject.com/en/5.2/ref/django-admin/) — всі вбудовані команди
+
+---
+
+**Далі →** [Діаграми](django_mermaid_full.md) — уся частина на схемах: повтори конвеєр Django одним поглядом, перш ніж іти до бази даних.

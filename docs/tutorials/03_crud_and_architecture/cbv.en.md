@@ -1,5 +1,7 @@
 # Class-Based Views (CBV)
 
+What you already have: a working CRUD built from functions (FBV) on top of selectors and services, on PostgreSQL. What this page adds: **class-based views (CBV)** — the same result with less duplication.
+
 > **Chapter structure:** first, complete working FBVs (function-based views) for note CRUD.
 > Then — how duplication appears when Notebook views are added.
 > Then — CBV as an upgrade: the same result, less code.
@@ -1173,4 +1175,4 @@ class NoteDeleteView(LoginRequiredMixin, UserQuerySetMixin, DeleteView):
 ## Navigation
 
 - Previous: [PostgreSQL](postgresql.md)
-- Next: [Checkpoint](checkpoint.md)
+- Next: [Checkpoint](checkpoint.md) — check the step and answer the questions.

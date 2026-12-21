@@ -82,3 +82,9 @@ bootstrap_notes/
 2. **[Django Admin](django_admin.md)** — реєстрація моделей, кастомний ModelAdmin
 3. **[ModelForm і CRUD](modelform_and_crud.md)** — ModelForm, PRG, Messages, base.html, всі CRUD views і шаблони
 4. **[Контрольна точка](checkpoint.md)** — чеклист, типові помилки, практичні завдання
+
+---
+
+**Теорія до цього кроку:** [Частина III. Models, Database та ORM](../../03_database_and_orm/README.md) і [Частина IV. Forms і Validation](../../04_forms_and_validation/README.md) — моделі, міграції, ModelForm.
+
+**Далі →** [Моделі і міграції](models_and_migrations.md) — почнемо з моделі `Note`: як клас Python стає таблицею, що переживає перезапуск сервера.

@@ -1,5 +1,7 @@
 # Ngrok
 
+What you already have: the stack behind nginx on `localhost`. What this page adds: **ngrok** — a public HTTPS tunnel and the CSRF settings that come with it.
+
 > **Why ngrok:** `localhost:80` is not reachable from the internet.
 > ngrok creates a public HTTPS URL that tunnels to your nginx.
 
@@ -213,3 +215,7 @@ Without `NGROK_DOMAIN`, ngrok generates a random URL on every start. With `NGROK
 - [ngrok: Traffic Inspector](https://ngrok.com/docs/agent/web-inspection-interface/) — the dashboard on :4040
 - [Django: CSRF_TRUSTED_ORIGINS](https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-trusted-origins) — configuring trusted origins
 - [Django: ALLOWED_HOSTS](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) — protection against Host header attacks
+
+---
+
+**Next →** [Entrypoint](entrypoint.md) — what happens inside the `web` container on every start.

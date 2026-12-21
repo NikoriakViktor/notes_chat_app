@@ -1,5 +1,7 @@
 # Setting Up the Environment
 
+**What you already have.** Your basics are checked and Docker is installed. Now Dmytro starts the whole application stack on his laptop: here are the two ways to run it, the `.env` file and the usual first-run problems.
+
 > **Recommended path:** go straight to [Step 1 — Hello Django](../tutorials/01_hello_django/index.md).
 > It contains a step-by-step setup with a check at every step.
 >
@@ -101,15 +103,15 @@ SEED_DEMO_DATA=1     # automatically fills the database with demo data on startu
 
 ---
 
-## Next step
-
-All set? Go to the tutorial:
-
-**→ [Step 1. Hello Django](../tutorials/01_hello_django/index.md)**
-
----
-
 ## In the book
 
 - [Part X. Linux and DevOps](../10_linux_and_devops/README.md) — Docker architecture, volumes, networks
 - [Step 9. Deployment](../tutorials/09_deployment/index.md) — details on every service in the stack
+
+---
+
+## Next
+
+**Next →** [Repository structure](repository_structure.md) — the stack is running; now it is worth knowing which file holds what, so you can find your way around the code.
+
+Want to start building right away? Go to the tutorial: **→ [Step 1. Hello Django](../tutorials/01_hello_django/index.md)**

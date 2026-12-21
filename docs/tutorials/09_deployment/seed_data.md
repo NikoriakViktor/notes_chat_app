@@ -1,5 +1,7 @@
 # Seed Data
 
+Що вже є: стек і тести в Docker. Що додає ця сторінка: **демо-дані** — команда `seed_demo_data` з користувачами Дмитра, Олени й Тараса.
+
 > **`seed_demo_data`** — Django management command що заповнює БД демо-даними для розробки.
 > Дозволяє відразу побачити застосунок з реальними нотатками, групами і чатом.
 
@@ -305,3 +307,7 @@ http://localhost/accounts/login/
 
 - [Django: Management Commands](https://docs.djangoproject.com/en/5.2/howto/custom-management-commands/) — як писати свої management команди
 - [Django: Fixtures vs management commands](https://docs.djangoproject.com/en/5.2/howto/initial-data/) — різниця між fixtures і custom seed commands
+
+---
+
+**Далі →** [Development Workflow](development_workflow.md) — як з усім цим працювати щодня.

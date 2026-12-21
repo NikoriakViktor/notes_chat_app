@@ -1,5 +1,7 @@
 # Django Tasks — Celery та Асинхронні Задачі
 
+**Що вже є.** Services уже викликаються з views і з API. Але деяку роботу не можна робити під час запиту: в історії це нагадування мамі про «прийом у лікаря о 10:00», яке має прийти в потрібний час, а не тоді, коли хтось відкрив сторінку. Тут — Celery: задача стає в чергу й делегує роботу service. Покроково з Redis і нагадуваннями — у [кроці 8 Zero to Hero](../tutorials/08_background_tasks/index.md).
+
 > `tasks.py` — це транспортний шар для фонових операцій.
 > Task не містить бізнес-логіки. Він лише ставить роботу у чергу
 > і делегує виконання в Service.
@@ -697,3 +699,7 @@ def <model>_create(*, <field>: <type>) -> <Model>:
 | Selectors (читання даних всередині task) | [DJANGO_SELECTORS.md](django_selectors_full.md) |
 | Повна картина бізнес-шару | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | Структура проєкту (`infrastructure/celery/`) | [DJANGO_PROJECT_STRUCTURE.md](../02_django_core/project_structure_full.md) |
+
+---
+
+**Далі →** [Кешування](django_cache_full.md) — services і selectors працюють з HTTP, API й фоновими задачами; тепер — як не повторювати ту саму важку роботу на кожному запиті.

@@ -1,5 +1,7 @@
 # Архітектура Notes Chat App
 
+Що вже є: загальна картина проєкту. Що додає ця сторінка: **компоненти й шари** — settings, ASGI-маршрутизація, views, selectors, services, channel layer.
+
 ---
 
 ## Компоненти і відповідальність
@@ -138,3 +140,7 @@ views.py         ← HTTP координація (тонкий шар)
 | `REDIS_URL` встановлено | `RedisChannelLayer` (Docker, production) |
 
 `socket_timeout=None` у `RedisChannelLayer CONFIG` є обов'язковим — запобігає `TimeoutError` при idle WebSocket з'єднаннях.
+
+---
+
+**Далі →** [Domain Model](domain_model.md) — під шарами лежать дані: моделі та їхні зв'язки.

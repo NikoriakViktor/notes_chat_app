@@ -1,5 +1,7 @@
 # Сесії, Login/Logout та Власність даних
 
+Що вже є: різниця між автентифікацією й авторизацією і `@login_required`. Що додає ця сторінка: **сесія й cookie** — як після одного входу Django впізнає користувача в кожному запиті, а також вхід, вихід і скидання пароля.
+
 > **Для кого:** Читачі, що вивчають як Django "пам'ятає" залогіненого юзера між запитами.
 
 ---
@@ -193,3 +195,7 @@ LOGOUT_REDIRECT_URL = '/accounts/login/'  # куди після виходу
 | Посилання "Забули пароль?" | `templates/registration/login.html` | `{% url 'password_reset' %}` |
 | Посилання "Змінити пароль" | `templates/layouts/dashboard.html` | dropdown menu |
 | EMAIL_BACKEND | `notes_project/settings.py` | `console.EmailBackend` |
+
+---
+
+**Далі →** [Права доступу](permissions_full.md) — Django знає, хто прийшов; тепер — що саме йому можна: свої нотатки, групи, спільний список покупок.

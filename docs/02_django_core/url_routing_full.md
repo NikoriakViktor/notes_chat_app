@@ -1,4 +1,7 @@
 # Django URL Routing
+
+**Що вже є.** Карта Django знайома: запит → middleware → URL dispatcher → view. Тут — перший крок цього ланцюжка в деталях: як Django за адресою `/notes/42/` знаходить потрібну функцію Дмитра.
+
 Коли HTTP-запит досягає вашого бекенду, Django не просто викликає випадкову функцію. Він використовує **URL Dispatcher** (диспетчер маршрутів) — сувору систему правил для визначення того, який саме код Python повинен відреагувати на цей конкретний запит.
 
 Ось архітектурний розбір того, як працює ця система.
@@ -130,6 +133,107 @@ def users_list(request):
 * **Інтуїція для дебагінгу:** Коли ви бачите помилку `404` в режимі розробки (`DEBUG = True`), Django показує вам точний список регулярних виразів та маршрутів, які він перевірив, **саме в тому порядку, в якому він це робив**. Це ваш головний інструмент для розуміння того, де система "звернула не туди".
 
 ---
+
+## 5. Завдання на передбачення (Prediction Exercise)
+
+Проаналізуйте наступний код диспетчера маршрутів:
+
+```python
+# urls.py
+urlpatterns = [
+    path('api/users/', views.all_users),               # 1
+    path('api/<str:username>/', views.user_profile),   # 2
+    path('api/users/active/', views.active_users),     # 3
+]
+
+```
+
+**Запитання для роздумів:** Що відбудеться, якщо користувач надішле запит на `/api/users/active/`? Який View виконається і чому?
+
+> **Відповідь:** Виконається **маршрут №3** (`active_users`). Маршрут №1 (`api/users/`) не збігається, бо шлях довший. Маршрут №2 теж не збігається: конвертер `<str:username>` захоплює будь-які символи, **крім** `/`, тому рядок `users/active` (зі слешем) не може стати значенням `username`. Отже, Django доходить до маршруту №3.
+>
+> Пастка порядку «зверху вниз» тут інша: маршрут №2 перехоплює будь-який **односегментний** шлях. Наприклад, `/api/users/` збігається і з №1, і з №2, але виконається №1, бо він стоїть вище. Якби статичний маршрут на кшталт `path('api/active/', ...)` стояв **після** №2, він ніколи не був би досягнутий — `active` сприйнявся б як `username`. Тому статичні маршрути розміщують вище за маршрути з параметрами.
+
+---
+
+## notes_chat_app — реальні URL patterns
+
+### Головний router (`notes_project/urls.py`)
+
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('accounts/', include('django.contrib.auth.urls')),  # login, logout, password
+    path('', include('notes_app.urls', namespace='notes_app')),
+]
+```
+
+### App router (`notes_app/urls.py`)
+
+```python
+app_name = 'notes_app'   # ← namespace для reverse()
+
+urlpatterns = [
+    path('', views.index, name='index'),
+
+    # Notes CRUD
+    path('notes/', views.note_list, name='note_list'),
+    path('notes/new/', views.note_create, name='note_create'),    # ← ПЕРЕД <int:pk>!
+    path('notes/<int:pk>/', views.note_detail, name='note_detail'),
+    path('notes/<int:pk>/edit/', views.note_edit, name='note_edit'),
+    path('notes/<int:pk>/delete/', views.note_delete, name='note_delete'),
+
+    # Notebooks, Tags
+    path('notebooks/', views.notebook_list, name='notebook_list'),
+    path('tags/new/', views.tag_create, name='tag_create'),
+
+    # Group chat
+    path('groups/<int:pk>/chat/', views.group_chat, name='group_chat'),
+
+    # Todos, Shopping
+    path('todo/', views.todo_list_list, name='todo_list'),
+    path('shopping/', views.shopping_list_list, name='shopping_list'),
+]
+```
+
+### Named URLs — `reverse()` і `{% url %}`
+
+```python
+# В views.py — redirect по імені URL
+return redirect('notes_app:note_detail', pk=note.pk)
+
+# reverse() — отримати рядок URL
+from django.urls import reverse
+url = reverse('notes_app:note_detail', kwargs={'pk': 42})
+# url == '/notes/42/'
+```
+
+```html
+<!-- В шаблоні -->
+<a href="{% url 'notes_app:note_detail' pk=note.pk %}">{{ note.title }}</a>
+<a href="{% url 'notes_app:note_create' %}">Нова нотатка</a>
+```
+
+### Debug — `resolve()` і `show_urls`
+
+```python
+from django.urls import resolve
+
+result = resolve('/notes/42/')
+result.url_name   # 'note_detail'
+result.namespace  # 'notes_app'
+result.kwargs     # {'pk': 42}
+result.func       # <function note_detail at 0x...>
+```
+
+---
+
+## Пізніше: коли знадобиться
+
+Нижче — обробка GET-фільтрів і POST-форм. Вона спирається на форми з [Частини IV](../04_forms_and_validation/README.md), тому при першому читанні її можна пропустити й повернутися після форм.
 
 Ось навчальний матеріал, який пояснює архітектурну різницю між обробкою `GET` та `POST` запитів, а також демонструє, як безпечно передавати дані від користувача до бази даних.
 
@@ -415,103 +519,6 @@ urlpatterns = [
 
 ---
 
-## 5. Завдання на передбачення (Prediction Exercise)
-
-Проаналізуйте наступний код диспетчера маршрутів:
-
-```python
-# urls.py
-urlpatterns = [
-    path('api/users/', views.all_users),               # 1
-    path('api/<str:username>/', views.user_profile),   # 2
-    path('api/users/active/', views.active_users),     # 3
-]
-
-```
-
-**Запитання для роздумів:** Що відбудеться, якщо користувач надішле запит на `/api/users/active/`? Який View виконається і чому?
-
-> **Відповідь:** Виконається **маршрут №3** (`active_users`). Маршрут №1 (`api/users/`) не збігається, бо шлях довший. Маршрут №2 теж не збігається: конвертер `<str:username>` захоплює будь-які символи, **крім** `/`, тому рядок `users/active` (зі слешем) не може стати значенням `username`. Отже, Django доходить до маршруту №3.
->
-> Пастка порядку «зверху вниз» тут інша: маршрут №2 перехоплює будь-який **односегментний** шлях. Наприклад, `/api/users/` збігається і з №1, і з №2, але виконається №1, бо він стоїть вище. Якби статичний маршрут на кшталт `path('api/active/', ...)` стояв **після** №2, він ніколи не був би досягнутий — `active` сприйнявся б як `username`. Тому статичні маршрути розміщують вище за маршрути з параметрами.
-
----
-
-## notes_chat_app — реальні URL patterns
-
-### Головний router (`notes_project/urls.py`)
-
-```python
-from django.contrib import admin
-from django.urls import path, include
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),  # login, logout, password
-    path('', include('notes_app.urls', namespace='notes_app')),
-]
-```
-
-### App router (`notes_app/urls.py`)
-
-```python
-app_name = 'notes_app'   # ← namespace для reverse()
-
-urlpatterns = [
-    path('', views.index, name='index'),
-
-    # Notes CRUD
-    path('notes/', views.note_list, name='note_list'),
-    path('notes/new/', views.note_create, name='note_create'),    # ← ПЕРЕД <int:pk>!
-    path('notes/<int:pk>/', views.note_detail, name='note_detail'),
-    path('notes/<int:pk>/edit/', views.note_edit, name='note_edit'),
-    path('notes/<int:pk>/delete/', views.note_delete, name='note_delete'),
-
-    # Notebooks, Tags
-    path('notebooks/', views.notebook_list, name='notebook_list'),
-    path('tags/new/', views.tag_create, name='tag_create'),
-
-    # Group chat
-    path('groups/<int:pk>/chat/', views.group_chat, name='group_chat'),
-
-    # Todos, Shopping
-    path('todo/', views.todo_list_list, name='todo_list'),
-    path('shopping/', views.shopping_list_list, name='shopping_list'),
-]
-```
-
-### Named URLs — `reverse()` і `{% url %}`
-
-```python
-# В views.py — redirect по імені URL
-return redirect('notes_app:note_detail', pk=note.pk)
-
-# reverse() — отримати рядок URL
-from django.urls import reverse
-url = reverse('notes_app:note_detail', kwargs={'pk': 42})
-# url == '/notes/42/'
-```
-
-```html
-<!-- В шаблоні -->
-<a href="{% url 'notes_app:note_detail' pk=note.pk %}">{{ note.title }}</a>
-<a href="{% url 'notes_app:note_create' %}">Нова нотатка</a>
-```
-
-### Debug — `resolve()` і `show_urls`
-
-```python
-from django.urls import resolve
-
-result = resolve('/notes/42/')
-result.url_name   # 'note_detail'
-result.namespace  # 'notes_app'
-result.kwargs     # {'pk': 42}
-result.func       # <function note_detail at 0x...>
-```
-
----
-
 ## У книзі
 
 - [Request Lifecycle](request_lifecycle.md) — повний шлях запиту крізь Django
@@ -525,3 +532,7 @@ result.func       # <function note_detail at 0x...>
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), re_path(), include()
 - [Django: Reverse resolution of URLs](https://docs.djangoproject.com/en/5.2/topics/http/urls/#reverse-resolution-of-urls) — reverse(), {% url %}
 - [Django: URL converters](https://docs.djangoproject.com/en/5.2/topics/http/urls/#path-converters) — int, str, slug, uuid, path
+
+---
+
+**Далі →** [Views](views_full.md) — маршрут знайдено; тепер — сама функція, яку він викликає, і контракт «request на вході, response на виході».

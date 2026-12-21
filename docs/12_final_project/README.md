@@ -523,3 +523,7 @@ Browser JS                 Nginx      Uvicorn   GroupChatConsumer    Redis
 | Redis `socket_timeout` не `None` | `TimeoutError` на idle WS | `"socket_timeout": None` у `CONFIG` |
 | `DebugExceptionMiddleware` без `if DEBUG:` | traceback у HTTP-відповіді у prod | обгорнути `if DEBUG:` у `settings.py` |
 | `note.group = group_instance; note.save()` у selector | порушення шару (мутація) | перенести до `services.py` |
+
+---
+
+**Далі →** [Project Overview](project_overview.md) — почни з того, яку задачу розв'язує застосунок і з чого він складається.

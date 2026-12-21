@@ -564,3 +564,7 @@ Generated code is a **draft**. Before committing, go through the list:
 - Anthropic Help Center: [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design), [Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design), [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474), [What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
 - Django: [Working with forms — rendering fields manually](https://docs.djangoproject.com/en/5.2/topics/forms/#rendering-fields-manually), [The messages framework](https://docs.djangoproject.com/en/5.2/ref/contrib/messages/), [CSRF protection](https://docs.djangoproject.com/en/5.2/ref/csrf/), [Managing static files](https://docs.djangoproject.com/en/5.2/howto/static-files/)
 - [Bootstrap 5.3 — Forms: validation](https://getbootstrap.com/docs/5.3/forms/validation/), [django-crispy-forms](https://django-crispy-forms.readthedocs.io/), [django-bootstrap5](https://django-bootstrap5.readthedocs.io/)
+
+---
+
+**Next →** [Part VI. Application Architecture](../06_application_architecture/README.md) — the interface is ready and the application is growing: besides notes there are todos and a shopping list for his mother, and the views are swelling with queries and logic. Next, Dmytro splits the code into layers.

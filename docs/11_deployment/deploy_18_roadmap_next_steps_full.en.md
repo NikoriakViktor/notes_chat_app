@@ -239,3 +239,7 @@ The most important thing now is practice. Open a terminal, rent a VPS, deploy yo
 - [ ] I understand a CI/CD pipeline and can write a GitHub Actions workflow
 - [ ] I know why Kubernetes exists and when it is needed
 - [ ] I have a plan for further learning
+
+---
+
+**Next →** [Zero to Hero](../tutorials/README.md) — you have finished the theory of the book. Next comes the hands-on route: Dmytro's same path from an empty folder to Notes Chat App with a chat, reminders, Docker and a REST API, but by hand, step by step, with a checkpoint after each step.

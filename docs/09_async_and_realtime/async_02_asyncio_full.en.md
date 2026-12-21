@@ -322,4 +322,4 @@ Explain: what happens if you write `time.sleep(5)` inside an async function? Why
 
 The main danger: `time.sleep()` and CPU-bound code block the event loop — async does not save you from that.
 
-→ [03_asgi.md](async_03_asgi_full.md)
+**Next →** [asyncio: Event Loop](asyncio_event_loop.md) — an in-depth look at how the event loop switches tasks. You can postpone this chapter: this page is enough for the rest of the part, so go straight to [ASGI](async_03_asgi_full.md).

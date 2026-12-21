@@ -1,5 +1,7 @@
 # Notes Chat App Auth — Project specifics
 
+What you already have: login, IDOR protection, groups and settings, on the learning `crispy_notes_project`. What this page adds: **the same in `notes_chat_app`** — Docker, `DATABASE_URL`, registration and URL configuration. From here on the route continues on this application.
+
 > This chapter describes authentication implementation details specific to `notes_chat_app` —
 > a production-like stack with Docker, PostgreSQL, Redis and a WebSocket chat.
 > The material does not duplicate what was described in previous chapters — only the unique details are here.

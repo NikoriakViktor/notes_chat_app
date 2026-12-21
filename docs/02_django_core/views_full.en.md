@@ -1,7 +1,6 @@
 # Django Views — FBV and CBV
 
-> **Where you are in the knowledge map:**
-> `RELATIONAL_DB_FOUNDATIONS` → `DJANGO_ORM_DEEP` → `DJANGO_FORMS` → **`DJANGO_VIEWS`** ← you are here
+> **What you already have.** The URL dispatcher has already found the route for `/notes/`. Now, the function it calls. The examples below already use the ORM, forms and access decorators: here the general idea is enough, and they are covered in detail in [Part III](../03_database_and_orm/README.md), [Part IV](../04_forms_and_validation/README.md) and [Part VII](../07_auth_and_security/README.md).
 >
 > A view is the point where an HTTP request meets your business logic.
 > Django receives a request and returns a response. Everything else is implementation detail.
@@ -1234,3 +1233,7 @@ urlpatterns = [
 | Selectors (reading data, N+1) | [DJANGO_SELECTORS.md](../06_application_architecture/django_selectors_full.md) |
 | ORM: QuerySet, select_related, prefetch_related | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Practical project (notes_chat_app) | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) |
+
+---
+
+**Next →** [Request Lifecycle](request_lifecycle.md) — URLs and views have been covered separately; now the full path of a request through Django, including the middleware before and after the view.

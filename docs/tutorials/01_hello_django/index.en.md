@@ -79,3 +79,9 @@ hello_django/
 4. **[Templates](templates.md)** — your first HTML template, render(), the MVT architecture
 5. **[Django Admin](admin.md)** — the admin panel, your first model, the ORM shell
 6. **[Checkpoint](checkpoint.md)** — checklist, common mistakes, practical exercises
+
+---
+
+**Theory for this step:** [Part I. Web Foundation](../../01_web_foundations/README.md) and [Part II. Django Core](../../02_django_core/README.md): HTTP, the request path, URLs, views.
+
+**Next →** [Environment and First Run](environment.md) — the first move: a virtual environment and an empty project that opens in the browser.

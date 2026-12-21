@@ -1,5 +1,7 @@
 # Browser Notifications
 
+Що вже є: Celery надсилає нагадування на email. Що додає ця сторінка: **toast у браузері** — JSON endpoint і опитування (polling) з JavaScript.
+
 ## Чому не WebSocket для notifications
 
 Celery надсилає email у фоні. Але щоб показати нагадування прямо у браузері, потрібен окремий механізм.
@@ -296,3 +298,7 @@ print(Reminder.objects.filter(note__user=user).values('remind_at', 'is_sent'))
 - [MDN: setInterval](https://developer.mozilla.org/en-US/docs/Web/API/setInterval)
 - [Bootstrap: Toasts](https://getbootstrap.com/docs/5.3/components/toasts/)
 - [MDN: aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live)
+
+---
+
+**Далі →** [Тестування](testing.md) — перевіримо задачу й endpoint тестами.

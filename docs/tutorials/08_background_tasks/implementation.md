@@ -1,5 +1,7 @@
 # Реалізація
 
+Що вже є: схема Celery — worker, Beat і Redis як broker. Що додає ця сторінка: **реалізація** — `celery.py`, задача, налаштування і два нові сервіси в `docker-compose.yml`.
+
 ## Що встановити
 
 Перед початком — переконайся що ці пакети є у `requirements.txt`:
@@ -610,3 +612,7 @@ send_reminder_notifications()
 - [Django: EMAIL_BACKEND](https://docs.djangoproject.com/en/5.2/topics/email/#email-backends)
 - [python-dateutil: relativedelta](https://dateutil.readthedocs.io/en/stable/relativedelta.html)
 - [Docker Compose: depends_on](https://docs.docker.com/compose/compose-file/05-services/#depends_on)
+
+---
+
+**Далі →** [Browser Notifications](browser_notifications.md) — лист піде на пошту; але мама частіше дивиться на відкриту вкладку, ніж у пошту.

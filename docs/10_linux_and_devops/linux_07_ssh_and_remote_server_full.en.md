@@ -1,5 +1,7 @@
 # 07. SSH and Connecting to a Server
 
+What you already have: local Linux: commands, permissions, processes, packages. What this page adds: **SSH** — how to connect to a remote server safely with a key.
+
 ## Why this matters
 
 The server sits in a data center thousands of kilometers away. To work on it, you need **SSH** (Secure Shell). It is a protocol that lets you securely connect to a remote server and control it through the terminal, as if you were sitting right next to it.
@@ -252,3 +254,7 @@ Add an entry to `~/.ssh/config` for an imaginary server and explain what each li
 ## Short summary
 
 SSH is an encrypted tunnel for working with a remote server. A key pair (private + public) replaces the password and is more secure. The public key goes on the server. The private key stays only with you. The next step is environment variables and secrets.
+
+---
+
+**Next →** [Environment Variables](linux_08_environment_variables_and_secrets_full.md) — the server will need secrets (`SECRET_KEY`, the database password) that must not go into the code.

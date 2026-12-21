@@ -1,5 +1,7 @@
 # Services і Selectors
 
+Що вже є: моделі й таблиці для нотаток, блокнотів і тегів. Що додає ця сторінка: **шари selectors (читання) і services (запис)**, щоб view лише координував запит. Теорія шарів — у [Частині VI](../../06_application_architecture/README.md).
+
 > **Thin Views · Selectors Read · Services Write**
 > Кожен шар має **одну відповідальність**. Порушення цього правила — головна причина "fat view" антипатерну.
 
@@ -643,4 +645,4 @@ def note_delete(request, pk):
 ## Навігація
 
 - Попередня: [Міграції](migrations.md)
-- Наступна: [QuerySet глибоко](queryset_deep.md)
+- Наступна: [Views детально](views_fundamentals.md) — шари готові; тепер — сам view, що їх викликає, і повний HTTP-цикл.

@@ -1,5 +1,7 @@
 # Тести
 
+Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: **тести** — задача без реального SMTP, view і E2E-сценарій.
+
 ## Unit тести задачі
 
 ```python
@@ -244,3 +246,7 @@ send_reminder_notifications.delay() # ← Worker виконає асинхрон
 - [Celery: Testing](https://docs.celeryq.dev/en/stable/userguide/testing.html)
 - [Django: StaticLiveServerTestCase](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#liveservertestcase)
 - [Selenium: WebDriverWait](https://www.selenium.dev/documentation/webdriver/waits/)
+
+---
+
+**Далі →** [Контрольна точка](checkpoint.md) — перевір крок і відповідай на питання.

@@ -1,5 +1,7 @@
 # Django Project Structure
 
+**What you already have.** You have seen a request pass through `asgi.py`, `urls.py` and `views.py`. Here is the whole structure of a Django project: which files Django creates, what each is for, and what the production structure looks like that Dmytro arrives at in [Part VI](../06_application_architecture/README.md).
+
 ## Standard file hierarchy
 
 ```text
@@ -537,3 +539,7 @@ Apps **import** from infrastructure, but infrastructure **does not know** about 
 | Shared code | `utils.py` in the root | `shared/` |
 
 > The learning structure is the right one for studying Django. The production structure is right when the project grows and a team works on it.
+
+---
+
+**Next →** [Management Commands](management_commands_full.md) — the project files are familiar; one more entry point into Django is left, one that does not go through HTTP: the `python manage.py` commands.

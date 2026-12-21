@@ -1,5 +1,7 @@
 # HTTP and HTTPS
 
+**What you already have.** You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that connection and how Dmytro's `note_create` view sees it.
+
 > HTTP is the language the browser uses to talk to the server.
 > Django is the "translator" on the server side: it understands HTTP and replies in HTTP too.
 
@@ -261,3 +263,7 @@ Fill in the note form and click Submit — you will see a POST request with a 30
 - [MDN: HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers) — all headers
 - [MDN: HTTPS](https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security) — TLS/HTTPS
 - [Django: Request and response objects](https://docs.djangoproject.com/en/5.2/ref/request-response/) — HttpRequest API
+
+---
+
+**Next →** [HTTP Requests: architecture](http_requests_docs.md) — so far we looked at HTTP from the browser's side; now Dmytro sends requests from Python himself with `requests` and sees every phase of a request from the inside.

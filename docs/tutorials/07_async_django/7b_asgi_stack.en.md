@@ -1,5 +1,7 @@
 # 7B. The ASGI stack
 
+What you already have: the WebSocket protocol. What this page adds: **the ASGI stack** — how `asgi.py` splits HTTP from WebSocket and how `AuthMiddlewareStack` gives the consumer `scope["user"]`.
+
 ---
 
 ## WSGI vs ASGI

@@ -2,7 +2,7 @@
 
 **Де ми в історії.** Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто не відкриває сайт. Робити це всередині HTTP-запиту не можна, тож Дмитро виносить роботу у фон: Celery Beat перевіряє нагадування, worker надсилає email, а браузер показує toast.
 
-> Навчальний проєкт: **notes_chat_app** — той самий, що у Кроках 1–7.
+> Навчальний проєкт: **notes_chat_app** — той самий, що у Кроках 5–7.
 >
 > **Результат:** нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує Toast-повідомлення через HTTP polling.
 
@@ -70,3 +70,9 @@ reminders.js  →  Bootstrap Toast (знизу-праворуч)
 3. **[Browser Notifications](browser_notifications.md)** — JSON endpoint, JavaScript polling, Toast container
 4. **[Тести](testing.md)** — unit тести задачі, тести view, Selenium E2E
 5. **[Checkpoint](checkpoint.md)** — практичне завдання, чеклист самоперевірки
+
+---
+
+**Теорія до цього кроку:** [Celery Tasks](../../06_application_architecture/django_tasks_full.md) у Частині VI — задачі, worker, Beat, повторна доставка.
+
+**Далі →** [Архітектура Celery](celery_architecture.md) — спершу — чому view не може надіслати нагадування сам і що бере цю роботу на себе.

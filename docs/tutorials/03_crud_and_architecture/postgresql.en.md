@@ -1,5 +1,7 @@
 # PostgreSQL
 
+What you already have: `notes_project` on SQLite with optimized queries and transactions. What this page adds: **the move to PostgreSQL** in Docker, the database the final application will run on.
+
 > Moving from SQLite to PostgreSQL is an important step before production.
 > SQLite is ideal for development, but PostgreSQL provides: concurrent access, extended field types, ACID transactions with isolation levels, and performance with large volumes of data.
 
@@ -186,4 +188,4 @@ notes_project/
 ## Navigation
 
 - Previous: [QuerySet in depth](queryset_deep.md)
-- Next: [Class-Based Views](cbv.md)
+- Next: [Class-Based Views](cbv.md) — the database is ready; what remains is removing duplication in the views.

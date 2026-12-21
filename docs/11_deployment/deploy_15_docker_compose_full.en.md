@@ -1,5 +1,7 @@
 # 15. Docker Compose
 
+What you already have: one container with Django. What this page adds: **Docker Compose** — the whole stack (Django, PostgreSQL, Redis, Celery) with one command.
+
 ## Why you need this
 
 A Django project is not a single container. It usually consists of:
@@ -313,3 +315,7 @@ docker compose exec web ping db
 ## Short summary
 
 Docker Compose lets you describe the whole stack in YAML and start it with one command. Containers in one Compose file form a shared network and find each other by service name. For dev — a bind mount of the code. For prod — named volumes for data. The next step is the DevOps workflow.
+
+---
+
+**Next →** [DevOps workflow](deploy_16_devops_workflow_full.md) — the stack starts; now, how to ship changes without manual SSH.

@@ -383,3 +383,7 @@ async def dashboard_view(request):
 > **Головне правило:** async — це інструмент для конкретних проблем. Якщо проблеми немає — інструмент не потрібен. Почни зі звичайного sync Django, і додавай async тільки там, де є реальний bottleneck.
 
 ← [08_benchmarking.md](async_08_benchmarking_full.md) | [INDEX.md](../reference/legacy_indexes/index_7.md) ↑
+
+---
+
+**Далі →** [WebSocket та Channels](channels_websocket.md) — головний випадок, заради якого Дмитро взявся за async: чат групи, де повідомлення приходить одразу.

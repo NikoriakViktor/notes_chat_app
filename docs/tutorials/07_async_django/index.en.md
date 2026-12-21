@@ -80,3 +80,9 @@
 7. **[7B. Consumer](7b_consumer.md)**: lifecycle, the full `GroupChatConsumer` code, `database_sync_to_async`, broadcast
 8. **[7B. WebSocket JS client](7b_websocket_client.md)**: the Vanilla JS WebSocket API, the full client, XSS protection, the full flow
 9. **[Checkpoint](checkpoint.md)**: 7A and 7B checklists, Consumer tests, common mistakes, navigation
+
+---
+
+**Theory for this step:** [Part IX. Async and Real-Time](../../09_async_and_realtime/README.md): the event loop, ASGI, the async ORM, WebSocket and Channels.
+
+**Next →** [7A: Sync vs Async](7a_sync_vs_async.md) — first, async on ordinary notes, where the difference from sync is visible side by side.

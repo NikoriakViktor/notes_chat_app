@@ -80,3 +80,9 @@
 7. **[7B. Consumer](7b_consumer.md)** — lifecycle, `GroupChatConsumer` повний код, `database_sync_to_async`, broadcast
 8. **[7B. WebSocket JS клієнт](7b_websocket_client.md)** — Vanilla JS WebSocket API, повний клієнт, XSS захист, повний flow
 9. **[Checkpoint](checkpoint.md)** — чеклисти 7A і 7B, Consumer тести, типові помилки, навігація
+
+---
+
+**Теорія до цього кроку:** [Частина IX. Async і Real-Time](../../09_async_and_realtime/README.md) — event loop, ASGI, async ORM, WebSocket і Channels.
+
+**Далі →** [7A: Sync vs Async](7a_sync_vs_async.md) — спершу — async на звичайних нотатках, де різницю з sync видно поруч.

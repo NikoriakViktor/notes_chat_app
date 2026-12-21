@@ -1,5 +1,7 @@
 # Django Ninja + Rendering Architecture
 
+**What you already have.** You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style: type hints and Pydantic. This is also a "for later" chapter: it is useful if you are choosing between DRF and Ninja. Dmytro builds the same notes API on FastAPI in the [FastAPI book](https://nikoriak.dev/news_hub/notes_tutorial/).
+
 > Django Ninja is a fast API framework on top of Django built around Python type hints.
 > Even though it is API-oriented, it fully uses the Django rendering engine
 > for HTML responses — the same `render()`, `TemplateResponse`, DTL, Jinja2.
@@ -1292,3 +1294,7 @@ api = NinjaAPI(docs_url='/docs/' if settings.DEBUG else None)
 8. The Ninja Schema `NoteOutSchema` has a `created_at: datetime` field. How is it serialized to JSON?
 9. Why do you need to disable `APP_DIRS=True` in production when using `cached.Loader`?
 10. An HTMX request returns an HTML fragment without `<!DOCTYPE html>`. Why is this correct and when is it a problem?
+
+---
+
+**Next →** [Part VII. Authentication and Security](../07_auth_and_security/README.md) — the code is split into layers, and now his mother and Taras want to use the application too. Each of them has to log in under their own name and see only their own data, and shared data only through a group.

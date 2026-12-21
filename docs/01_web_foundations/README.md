@@ -105,4 +105,4 @@ HTTP request lifecycle   (Частина I)
 
 ---
 
-**Далі →** [Частина II. Django Core](../02_django_core/README.md) — де Python зустрічається з HTTP.
+**Далі →** [Мережевий фундамент](network_foundation_full.md) — почнемо з найнижчого шару: IP, DNS, порти й TCP, по яких іде кожен запит. Після останнього розділу частини — [Частина II. Django Core](../02_django_core/README.md), де Python зустрічається з HTTP.

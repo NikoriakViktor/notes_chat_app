@@ -323,4 +323,4 @@ async def view(request):
 
 Для продакшну: використовуй `return_exceptions=True` у gather, щоб один недоступний API не ламав всю відповідь.
 
-→ [08_benchmarking.md](async_08_benchmarking_full.md)
+**Далі →** [Benchmarking](async_08_benchmarking_full.md) — як переконатися, що async справді дав виграш, а не лише ускладнив код.

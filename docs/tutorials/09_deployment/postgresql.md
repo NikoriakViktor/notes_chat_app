@@ -1,5 +1,7 @@
 # PostgreSQL
 
+Що вже є: схема сервісів Compose. Що додає ця сторінка: **PostgreSQL у контейнері** — `DATABASE_URL`, volume і health check.
+
 > **Ключова відмінність від SQLite:** PostgreSQL — окремий сервіс у мережі.
 > Django з'єднується через `DATABASE_URL` (парсимо рядок підключення у `settings.py`).
 
@@ -196,3 +198,7 @@ services:
 - [PostgreSQL: Connection strings](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING) — URL формат
 - [PostgreSQL: pg_isready](https://www.postgresql.org/docs/current/app-pg-isready.html) — health check утиліта
 - [Docker: Named volumes](https://docs.docker.com/engine/storage/volumes/) — коли використовувати named vs anonymous volumes
+
+---
+
+**Далі →** [Redis та Channels](redis.md) — другий сервіс, без якого чат працює лише в одному процесі.

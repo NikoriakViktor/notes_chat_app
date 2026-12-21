@@ -1,5 +1,7 @@
 # 13. Logs, monitoring and debugging
 
+What you already have: Django behind Nginx on a server. What this page adds: **logs and debugging** — where to look for the cause when the site goes down.
+
 ## Why you need this
 
 The site is down. What do you do? Without logs you are blind — you don't know where the error happened, at what time, or why. With logs, you have answers.
@@ -238,3 +240,7 @@ Write a command that shows all lines with code `500` in the Nginx access log for
 ## Short summary
 
 Logs are the first place to look when there are problems. `tail -f` for real time, `journalctl -u` for systemd services, `grep` for filtering. A systematic checklist helps you find the problem quickly. The next step is Docker.
+
+---
+
+**Next →** [Docker Basics](deploy_14_docker_basics_full.md) — to make the server behave exactly like the laptop, the application is packed into a container.

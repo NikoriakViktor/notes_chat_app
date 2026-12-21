@@ -1,5 +1,7 @@
 # test_consumers.py — WebSocket tests
 
+What you already have: tests for the whole HTTP layer. What this page adds: **tests for the group chat's WebSocket consumer**. `GroupChatConsumer` itself is built in [Step 7](../07_async_django/index.md); if its code is still new to you, come back to this page after Step 7.
+
 !!! info "Specific to notes_chat_app"
     This section describes testing `GroupChatConsumer` — a WebSocket consumer that exists only in **notes_chat_app**.
     `crispy_notes_project` (standalone) does not have this section.

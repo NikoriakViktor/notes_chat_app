@@ -1,5 +1,7 @@
 # CI/CD and GitHub Actions: automated testing of a Django project
 
+What you already have: tests from models to Selenium that you run by hand. What this page adds: **CI/CD and GitHub Actions** — the same tests run automatically on every `git push`.
+
 > This file is a self-contained reference on CI/CD in the context of Django Testing.
 > It explains: what CI/CD is, how GitHub Actions works, how to read
 > the existing `django-tests.yml` in our project, and how all of this relates to the tests
@@ -767,3 +769,7 @@ Solution:
 8. What role does `SELENIUM_REMOTE_URL` play in Job 2, and where does the test code read this variable?
 9. Why does lint run first in the pipeline and Selenium last?
 10. If a test fails in CI but passes locally — what should you check first?
+
+---
+
+**Next →** [Testing in Practice](testing_practice_project_full.md) — to finish, everything together on one project, from a model test to coverage.

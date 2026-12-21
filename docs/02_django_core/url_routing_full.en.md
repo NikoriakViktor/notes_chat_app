@@ -1,4 +1,7 @@
 # Django URL Routing
+
+**What you already have.** The map of Django is familiar: request → middleware → URL dispatcher → view. Here is the first step of that chain in detail: how Django finds the right function of Dmytro's for the address `/notes/42/`.
+
 When an HTTP request reaches your backend, Django does not just call some random function. It uses the **URL Dispatcher** — a strict system of rules for determining exactly which Python code should respond to this particular request.
 
 Here is an architectural breakdown of how this system works.
@@ -130,6 +133,107 @@ def users_list(request):
 * **Debugging intuition:** When you see a `404` error in development mode (`DEBUG = True`), Django shows you the exact list of regular expressions and routes it checked, **in exactly the order in which it checked them**. This is your main tool for understanding where the system "took a wrong turn".
 
 ---
+
+## 5. Prediction exercise
+
+Analyze the following URL dispatcher code:
+
+```python
+# urls.py
+urlpatterns = [
+    path('api/users/', views.all_users),               # 1
+    path('api/<str:username>/', views.user_profile),   # 2
+    path('api/users/active/', views.active_users),     # 3
+]
+
+```
+
+**Question to think about:** What happens if the user sends a request to `/api/users/active/`? Which view runs, and why?
+
+> **Answer:** **Route #3** (`active_users`) runs. Route #1 (`api/users/`) does not match, because the path is longer. Route #2 does not match either: the `<str:username>` converter captures any characters **except** `/`, so the string `users/active` (which contains a slash) cannot become the value of `username`. So Django gets to route #3.
+>
+> The top-down ordering trap here is a different one: route #2 captures any **single-segment** path. For example, `/api/users/` matches both #1 and #2, but #1 runs because it comes first. If a static route such as `path('api/active/', ...)` were placed **after** #2, it would never be reached: `active` would be treated as a `username`. That is why static routes go above routes with parameters.
+
+---
+
+## notes_chat_app — real URL patterns
+
+### Main router (`notes_project/urls.py`)
+
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('accounts/', include('django.contrib.auth.urls')),  # login, logout, password
+    path('', include('notes_app.urls', namespace='notes_app')),
+]
+```
+
+### App router (`notes_app/urls.py`)
+
+```python
+app_name = 'notes_app'   # ← namespace for reverse()
+
+urlpatterns = [
+    path('', views.index, name='index'),
+
+    # Notes CRUD
+    path('notes/', views.note_list, name='note_list'),
+    path('notes/new/', views.note_create, name='note_create'),    # ← BEFORE <int:pk>!
+    path('notes/<int:pk>/', views.note_detail, name='note_detail'),
+    path('notes/<int:pk>/edit/', views.note_edit, name='note_edit'),
+    path('notes/<int:pk>/delete/', views.note_delete, name='note_delete'),
+
+    # Notebooks, Tags
+    path('notebooks/', views.notebook_list, name='notebook_list'),
+    path('tags/new/', views.tag_create, name='tag_create'),
+
+    # Group chat
+    path('groups/<int:pk>/chat/', views.group_chat, name='group_chat'),
+
+    # Todos, Shopping
+    path('todo/', views.todo_list_list, name='todo_list'),
+    path('shopping/', views.shopping_list_list, name='shopping_list'),
+]
+```
+
+### Named URLs — `reverse()` and `{% url %}`
+
+```python
+# In views.py — redirect by URL name
+return redirect('notes_app:note_detail', pk=note.pk)
+
+# reverse() — get the URL string
+from django.urls import reverse
+url = reverse('notes_app:note_detail', kwargs={'pk': 42})
+# url == '/notes/42/'
+```
+
+```html
+<!-- In a template -->
+<a href="{% url 'notes_app:note_detail' pk=note.pk %}">{{ note.title }}</a>
+<a href="{% url 'notes_app:note_create' %}">Нова нотатка</a>
+```
+
+### Debug — `resolve()` and `show_urls`
+
+```python
+from django.urls import resolve
+
+result = resolve('/notes/42/')
+result.url_name   # 'note_detail'
+result.namespace  # 'notes_app'
+result.kwargs     # {'pk': 42}
+result.func       # <function note_detail at 0x...>
+```
+
+---
+
+## Later: when you need it
+
+Below is the handling of GET filters and POST forms. It builds on the forms from [Part IV](../04_forms_and_validation/README.md), so on a first reading you can skip it and come back after forms.
 
 Here is a learning section that explains the architectural difference between handling `GET` and `POST` requests and shows how to safely pass data from the user to the database.
 
@@ -415,103 +519,6 @@ urlpatterns = [
 
 ---
 
-## 5. Prediction exercise
-
-Analyze the following URL dispatcher code:
-
-```python
-# urls.py
-urlpatterns = [
-    path('api/users/', views.all_users),               # 1
-    path('api/<str:username>/', views.user_profile),   # 2
-    path('api/users/active/', views.active_users),     # 3
-]
-
-```
-
-**Question to think about:** What happens if the user sends a request to `/api/users/active/`? Which view runs, and why?
-
-> **Answer:** **Route #3** (`active_users`) runs. Route #1 (`api/users/`) does not match, because the path is longer. Route #2 does not match either: the `<str:username>` converter captures any characters **except** `/`, so the string `users/active` (which contains a slash) cannot become the value of `username`. So Django gets to route #3.
->
-> The top-down ordering trap here is a different one: route #2 captures any **single-segment** path. For example, `/api/users/` matches both #1 and #2, but #1 runs because it comes first. If a static route such as `path('api/active/', ...)` were placed **after** #2, it would never be reached: `active` would be treated as a `username`. That is why static routes go above routes with parameters.
-
----
-
-## notes_chat_app — real URL patterns
-
-### Main router (`notes_project/urls.py`)
-
-```python
-from django.contrib import admin
-from django.urls import path, include
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),  # login, logout, password
-    path('', include('notes_app.urls', namespace='notes_app')),
-]
-```
-
-### App router (`notes_app/urls.py`)
-
-```python
-app_name = 'notes_app'   # ← namespace for reverse()
-
-urlpatterns = [
-    path('', views.index, name='index'),
-
-    # Notes CRUD
-    path('notes/', views.note_list, name='note_list'),
-    path('notes/new/', views.note_create, name='note_create'),    # ← BEFORE <int:pk>!
-    path('notes/<int:pk>/', views.note_detail, name='note_detail'),
-    path('notes/<int:pk>/edit/', views.note_edit, name='note_edit'),
-    path('notes/<int:pk>/delete/', views.note_delete, name='note_delete'),
-
-    # Notebooks, Tags
-    path('notebooks/', views.notebook_list, name='notebook_list'),
-    path('tags/new/', views.tag_create, name='tag_create'),
-
-    # Group chat
-    path('groups/<int:pk>/chat/', views.group_chat, name='group_chat'),
-
-    # Todos, Shopping
-    path('todo/', views.todo_list_list, name='todo_list'),
-    path('shopping/', views.shopping_list_list, name='shopping_list'),
-]
-```
-
-### Named URLs — `reverse()` and `{% url %}`
-
-```python
-# In views.py — redirect by URL name
-return redirect('notes_app:note_detail', pk=note.pk)
-
-# reverse() — get the URL string
-from django.urls import reverse
-url = reverse('notes_app:note_detail', kwargs={'pk': 42})
-# url == '/notes/42/'
-```
-
-```html
-<!-- In a template -->
-<a href="{% url 'notes_app:note_detail' pk=note.pk %}">{{ note.title }}</a>
-<a href="{% url 'notes_app:note_create' %}">Нова нотатка</a>
-```
-
-### Debug — `resolve()` and `show_urls`
-
-```python
-from django.urls import resolve
-
-result = resolve('/notes/42/')
-result.url_name   # 'note_detail'
-result.namespace  # 'notes_app'
-result.kwargs     # {'pk': 42}
-result.func       # <function note_detail at 0x...>
-```
-
----
-
 ## In the book
 
 - [Request Lifecycle](request_lifecycle.md) — the full path of a request through Django
@@ -525,3 +532,7 @@ result.func       # <function note_detail at 0x...>
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), re_path(), include()
 - [Django: Reverse resolution of URLs](https://docs.djangoproject.com/en/5.2/topics/http/urls/#reverse-resolution-of-urls) — reverse(), {% url %}
 - [Django: URL converters](https://docs.djangoproject.com/en/5.2/topics/http/urls/#path-converters) — int, str, slug, uuid, path
+
+---
+
+**Next →** [Views](views_full.md) — the route is found; now the function it calls, and the contract "request in, response out".

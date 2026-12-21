@@ -1,5 +1,7 @@
 # Transactions, Locking and Concurrency in Django + PostgreSQL
 
+**What you already have.** The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data must not spoil each other. Here are transactions, locking and concurrency.
+
 > This document is for backend developers who want to understand
 > how data integrity is maintained in concurrent systems.
 > Inside: an MVCC deep dive, select_for_update(), race conditions, deadlocks and how to resolve them.
@@ -715,3 +717,7 @@ with transaction.atomic():
 | Several workers take the queue without `skip_locked=True` | the workers wait for each other or process a row twice | `select_for_update(skip_locked=True)` + the mark in the same transaction |
 | An email / event before the commit | the outside world sees changes that may not exist after a rollback | `transaction.on_commit()` or the action after the `atomic()` block |
 | `group.pk` inside an `on_commit` lambda after `delete()` | `None` instead of the id | save `group_pk` before `on_commit` |
+
+---
+
+**Next →** [ORM diagrams](orm_mermaid_full.md) — the whole database part as diagrams: the ER model, QuerySet, transactions; handy for review.

@@ -1,5 +1,7 @@
 # Security Settings — What and Why
 
+What you already have: login, permissions and groups in the code. What this page adds: **security settings** in `settings.py`: what is off for local development and what to turn on on the server.
+
 > Django has plenty of security settings. Most of them are "off" by default
 > so as not to break localhost development. In production you need to turn them on.
 

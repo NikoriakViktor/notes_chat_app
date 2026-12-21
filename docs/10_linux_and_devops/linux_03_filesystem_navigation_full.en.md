@@ -1,5 +1,7 @@
 # 03. The Filesystem and Navigation
 
+What you already have: the terminal and the shape of a command. What this page adds: **the filesystem** — the tree from `/`, navigation, where to look for configs and logs.
+
 ## Why this matters
 
 On a server there are no folders with icons and no files you can drag with the mouse. There is only the terminal. To find a config file, go into the project directory, copy or delete a file — you need to know the basic navigation commands.
@@ -291,3 +293,7 @@ What did these commands find?
 ## Short summary
 
 The Linux filesystem is a tree starting at the root `/`. Each directory has its own purpose: `/etc` for configs, `/var/log` for logs, `/home` for your files. Basic commands: `pwd`, `cd`, `ls`, `mkdir`, `touch`, `cp`, `mv`, `rm`. The next step is permissions and users.
+
+---
+
+**Next →** [Files and Permissions](linux_04_files_permissions_users_full.md) — you found the file; now, who may read and change it and where `Permission denied` comes from.

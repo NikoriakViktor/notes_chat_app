@@ -1,5 +1,7 @@
 # 10. Makefile
 
+Що вже є: Bash-скрипти. Що додає ця сторінка: **Makefile** — короткі цілі на кшталт `make test` замість довгих команд.
+
 ## Навіщо це потрібно
 
 У кожному Python/Django-проєкті є команди, які ти запускаєш постійно: `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py runserver`, `pytest`, `ruff check .`...
@@ -251,3 +253,7 @@ flowchart TD
 ## Короткий підсумок
 
 Makefile — це "панель кнопок" для проєкту. Замість довгих команд — короткі псевдоніми. `.PHONY` для targets, що не є файлами. Tab, не пробіли. Наступний крок — деплой Django на реальний Linux-сервер.
+
+---
+
+**Далі →** [Docker та Runtime](docker_and_runtime.md) — останній шар: упакувати застосунок разом із залежностями в контейнер.

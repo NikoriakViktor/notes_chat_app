@@ -1,5 +1,7 @@
 # OWASP Top 10 — The 10 Most Dangerous Vulnerabilities
 
+What you already have: the main attacks and common mistakes. What this page adds: **OWASP Top 10** — the widely accepted list of web application risks and how Django closes each one.
+
 > **OWASP** (Open Web Application Security Project) is a non-profit organization that regularly publishes a list
 > of the 10 most common vulnerabilities in web applications. It's a "blacklist" of attacks you **must** know.
 >
@@ -315,3 +317,7 @@ def upload_avatar(request):
 | A08 | Integrity Failures | SRI for CDN resources |
 | A09 | Logging Failures | `django.security` logger, structured logs |
 | A10 | SSRF | A whitelist of allowed URLs for outgoing requests |
+
+---
+
+**Next →** [Zero Trust](zero_trust_full.md) — from single vulnerabilities to the principle that ties all the checks together: trust nothing without verifying it.

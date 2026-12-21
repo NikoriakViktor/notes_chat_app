@@ -1,5 +1,7 @@
 # What You Need to Know Before You Start
 
+**What you already have.** You already know what Dmytro is going to build: an app for notes, a shared shopping list with his mother and a group chat. Before setting up a workspace for it, check that you have the basics: here is the minimum of Python, HTML, the terminal and Git, and why the project will not start without Docker.
+
 > This book is designed for someone who already knows Python and can use the terminal.
 > Django is not your first language — it is your first serious framework.
 
@@ -53,7 +55,7 @@ except Note.DoesNotExist:
     raise Http404
 ```
 
-**If this is not clear**, take a Python course first. Django uses all of these constructs everywhere.
+**If this is not clear**, start with the book [Python Fundamentals («Основи Python»)](https://nikoriak.dev/python-fundamentals/). Django uses all of these constructs everywhere.
 
 ### HTML — basic level
 

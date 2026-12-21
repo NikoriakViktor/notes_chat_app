@@ -1,5 +1,7 @@
 # CSS — Cascading Style Sheets
 
+**What you already have.** You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and responsiveness, which Bootstrap later builds on.
+
 > CSS (Cascading Style Sheets) defines **how HTML markup looks**.
 > HTML is the skeleton, CSS is the clothes and makeup.
 > Three ways to include it: inline, `<style>`, an external file (recommended).
@@ -1340,3 +1342,7 @@ Here is a concrete example of why `transform` is more efficient than `left` for 
 8. There is a Bootstrap class `col-12 col-md-6`. On a 900px screen, what is the width?
 9. Why is `transition: all 0.3s` a bad practice for performance?
 10. Which three CSS properties can be animated without triggering reflow?
+
+---
+
+**Next →** [Django Templates](django_templates_full.md) — HTML and CSS are in place; now Django fills them with data: notes from the database instead of static text.

@@ -1,5 +1,7 @@
 # Django Crispy Forms — від нуля до практики
 
+**Що вже є.** `NoteForm` перевіряє дані й показує помилки, але `{{ form.as_p }}` виглядає сиро. Crispy Forms рендерить ту саму форму з класами Bootstrap. Bootstrap детально — у [Частині V](../05_frontend_and_templates/bootstrap_5_full.md); тут достатньо знати, що це готовий набір CSS-класів для кнопок, полів і сітки.
+
 > Джерело: [django-crispy-forms.readthedocs.io](https://django-crispy-forms.readthedocs.io/en/latest/)
 > Версія: crispy-forms ≥ 2.x + crispy-bootstrap5
 
@@ -697,3 +699,7 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = ('bootstrap5', 'chocolate')
 | [DESIGN_FOUNDATIONS.md §14](../05_frontend_and_templates/design_foundations_full.md#14-детальна-архітектура-crispy-forms) | Архітектура, конвеєри, before/after порівняння |
 | [crispy_notes_app/forms.py](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/forms.py) | **Реальний код** — NoteForm, NotebookForm, TagForm з FormHelper + Layout |
 | [crispy_notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) | Покроковий туторіал по crispy з 3-рівневим порівнянням |
+
+---
+
+**Далі →** [Частина V. Templates і Frontend](../05_frontend_and_templates/README.md) — форми охайні, але решта сторінок ще сирі й незручні на телефоні. Далі Дмитро збирає шаблони навколо `base.html` і Bootstrap 5.

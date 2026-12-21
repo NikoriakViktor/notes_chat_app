@@ -1,5 +1,7 @@
 # 7B. ASGI стек
 
+Що вже є: протокол WebSocket. Що додає ця сторінка: **ASGI-стек** — як `asgi.py` розводить HTTP і WebSocket і як `AuthMiddlewareStack` дає consumer-у `scope["user"]`.
+
 ---
 
 ## WSGI vs ASGI

@@ -1,5 +1,7 @@
 # Міграції
 
+Що вже є: усі моделі в `models.py`. Що додає ця сторінка: **міграції** — як Django перетворює зміни моделей на SQL і пам'ятає, що вже застосовано.
+
 > **"Git для схеми бази даних."**
 > Кожна міграція — коміт що описує зміни схеми. Django відстежує які вже виконані у `django_migrations`.
 
@@ -272,4 +274,4 @@ python manage.py migrate
 ## Навігація
 
 - Попередня: [Django моделі](models.md)
-- Наступна: [Services і Selectors](services_and_selectors.md)
+- Наступна: [Services і Selectors](services_and_selectors.md) — таблиці є; тепер — де в коді живуть читання й запис, щоб views не розпухали.

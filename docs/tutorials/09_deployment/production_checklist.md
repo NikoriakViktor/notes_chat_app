@@ -1,5 +1,7 @@
 # Production Checklist
 
+Що вже є: стек, що працює і доступний ззовні. Що додає ця сторінка: **checklist перед реальними користувачами** — безпека, продуктивність, моніторинг.
+
 > Що перевірити перед тим як відкрити доступ реальним користувачам.
 
 ---
@@ -306,3 +308,7 @@ docker compose exec web python manage.py migrate notes_app 0005
 - [Uvicorn: Settings](https://www.uvicorn.org/settings/) — `--workers`, `--host`, `--port` flags
 - [nginx: Reverse proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) — proxy_pass, upstream
 - [PostgreSQL: pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) — backup and restore
+
+---
+
+**Далі →** [Контрольна точка](checkpoint.md) — перевір крок і відповідай на питання.

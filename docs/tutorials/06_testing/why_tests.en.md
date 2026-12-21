@@ -1,5 +1,7 @@
 # Why tests matter and how they work
 
+What you already have: `notes_chat_app` with login, permissions and groups, used by his mother and Taras. What this page adds: **why tests exist and how they work** — the test pyramid and the first run.
+
 ---
 
 ## 01 · WHY TESTS

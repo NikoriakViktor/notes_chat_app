@@ -1,5 +1,7 @@
 # Implementation
 
+What you already have: the Celery picture: the worker, Beat and Redis as the broker. What this page adds: **the implementation** — `celery.py`, the task, the settings and two new services in `docker-compose.yml`.
+
 ## What to install
 
 Before you start, make sure these packages are in `requirements.txt`:
@@ -610,3 +612,7 @@ Check settings.py and the celery-worker logs:
 - [Django: EMAIL_BACKEND](https://docs.djangoproject.com/en/5.2/topics/email/#email-backends)
 - [python-dateutil: relativedelta](https://dateutil.readthedocs.io/en/stable/relativedelta.html)
 - [Docker Compose: depends_on](https://docs.docker.com/compose/compose-file/05-services/#depends_on)
+
+---
+
+**Next →** [Browser Notifications](browser_notifications.md) — the email goes out; but his mother looks at the open tab more often than at her mail.

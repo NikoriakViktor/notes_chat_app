@@ -1,5 +1,7 @@
 # Django ORM — від основ до глибокої механіки
 
+**Що вже є.** Ти знаєш, як дані лежать у таблицях і як їх читає SQL. Тут ті самі таблиці стають Python-класами: моделі `Note`, `Notebook`, `Tag` і QuerySet, який перетворює виклики на SQL.
+
 > ORM (Object-Relational Mapping) — перекладач між Python і SQL.
 > Ти пишеш `Note.objects.filter(user=user)` — Django генерує `SELECT ... WHERE user_id = ?`.
 > Але ORM **розумний**: виконує SQL тільки коли потрібно, кешує результати, захищає від SQL injection.
@@ -687,3 +689,7 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 |---|---|---|
 | <code>.get(Q(user=u) &#124; Q(shared_with=u), pk=pk)</code> через M2M | `MultipleObjectsReturned` (500) у власника, коли список поділено з 2+ людьми | `.filter(...).distinct().get()` або `Exists()` |
 | `get_object_or_404(queryset_з_M2M_Q, pk=pk)` без `.distinct()` | той самий 500, а не 404 | `.distinct()` на queryset |
+
+---
+
+**Далі →** [Міграції](django_migrations_full.md) — моделі описано в Python; тепер — як Django переносить їх у справжню схему бази й оновлює її, коли модель змінюється.

@@ -1,5 +1,7 @@
 # 7A. Async Views and the ORM
 
+What you already have: the overview of project 7A and the table of sync and async routes. What this page adds: **async selectors, services and views**, line by line next to their sync counterparts.
+
 This section is a detailed comparison of the sync and async layers: `async_selectors.py`, `async_services.py`, `async_views.py` side by side with their sync counterparts.
 
 ---

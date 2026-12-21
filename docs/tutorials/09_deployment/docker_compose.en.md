@@ -1,5 +1,7 @@
 # Docker Compose
 
+What you already have: `notes_chat_app` with the chat and reminders, which Dmytro runs on his laptop. What this page adds: **the whole stack in Docker Compose** and the start order of services through health checks.
+
 > **Key concept:** health checks and `depends_on: condition: service_healthy`
 > guarantee that each service waits for the previous one to be ready before starting.
 
@@ -318,3 +320,7 @@ ngrok-1    | started tunnel session ... url=https://your-domain.ngrok-free.app
 - [Docker: Named volumes](https://docs.docker.com/engine/storage/volumes/) — data persistence across restarts
 - [Docker: Networking](https://docs.docker.com/engine/network/bridge/) — bridge networks, DNS resolution between containers
 - [Dockerfile: Best practices](https://docs.docker.com/build/building/best-practices/) — layer caching, COPY order, ENV
+
+---
+
+**Next →** [PostgreSQL](postgresql.md) — the first service of the stack: the database.

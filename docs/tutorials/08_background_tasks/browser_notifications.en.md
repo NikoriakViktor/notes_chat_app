@@ -1,5 +1,7 @@
 # Browser Notifications
 
+What you already have: Celery sends reminders by email. What this page adds: **a toast in the browser** — a JSON endpoint and polling from JavaScript.
+
 ## Why not WebSocket for notifications
 
 Celery sends email in the background. But to show a reminder right in the browser, you need a separate mechanism.
@@ -296,3 +298,7 @@ print(Reminder.objects.filter(note__user=user).values('remind_at', 'is_sent'))
 - [MDN: setInterval](https://developer.mozilla.org/en-US/docs/Web/API/setInterval)
 - [Bootstrap: Toasts](https://getbootstrap.com/docs/5.3/components/toasts/)
 - [MDN: aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live)
+
+---
+
+**Next →** [Testing](testing.md) — let's check the task and the endpoint with tests.

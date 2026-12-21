@@ -1,5 +1,7 @@
 # 7A. Benchmark and testing
 
+What you already have: an async layer next to the sync one. What this page adds: **tests and measurement** — `AsyncClient` and a benchmark, to check whether async paid off.
+
 ---
 
 ## Tests: sync vs async

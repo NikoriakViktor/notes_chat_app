@@ -1,5 +1,7 @@
 # HTTP Requests: Documentation and Architecture Diagrams
 
+**What you already have.** The anatomy of an HTTP request and response is familiar from the previous chapter. Here is the same HTTP from the client side in Python: the `requests` library, the phases of a request, errors, timeouts and retries. This is a reference: on a first reading sections 1–3 and 6 are enough; the rest will be useful when the application itself calls other APIs.
+
 > This file is a reference and architectural companion to hands-on practice with HTTP requests in Python.
 > It contains Mermaid diagrams, in-depth explanations and production patterns.
 
@@ -681,3 +683,7 @@ Step 5: Bypass Python
 ---
 
 *HTTP Requests · a Django book reference*
+
+---
+
+**Next →** [Browser ↔ Server](browser_server_lifecycle.md) — the separate pieces (DNS, TCP, TLS, HTTP) are in place; now the whole path from Enter in the address bar to the finished page with the notes, in 8 steps.

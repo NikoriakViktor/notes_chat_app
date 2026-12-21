@@ -1,5 +1,7 @@
 # Testing Strategy
 
+What you already have: a running application. What this page adds: **the testing strategy** — the test modules, base classes and CI.
+
 The tests live in `notes_app/tests/`.
 
 ---
@@ -89,3 +91,7 @@ GitHub Actions: `.github/workflows/django-tests.yml`.
 Watches: `notes_app/**`, `notes_project/**`.
 
 Job 1 (unit+integration) → Job 2 (Selenium, only if Job 1 ✅).
+
+---
+
+**Next →** [Deployment](deployment.md) — the state of the deploy and what production still needs.

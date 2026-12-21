@@ -1,5 +1,7 @@
 # Testing Strategy
 
+Що вже є: запущений застосунок. Що додає ця сторінка: **стратегія тестування** — модулі тестів, базові класи і CI.
+
 Тести знаходяться у `notes_app/tests/`.
 
 ---
@@ -89,3 +91,7 @@ GitHub Actions: `.github/workflows/django-tests.yml`.
 Watches: `notes_app/**`, `notes_project/**`.
 
 Job 1 (unit+integration) → Job 2 (Selenium, тільки якщо Job 1 ✅).
+
+---
+
+**Далі →** [Деплоймент](deployment.md) — стан деплою і що ще треба для production.

@@ -55,4 +55,6 @@ docker compose exec web python manage.py check --deploy
 | `.github/workflows/` | CI: tests before merge |
 | `notes_project/settings.py` | `os.environ.get("SECRET_KEY", ...)`, `DATABASE_URL` parsing |
 
-**Next →** [Notes Chat App Deep Dive](../12_final_project/README.md)
+**Next →** [Django on Linux](deploy_11_django_on_linux_full.md) — we start with the simplest case: Django on a bare Linux server, without Docker.
+
+The final architectural walkthrough: [Notes Chat App Deep Dive](../12_final_project/README.md).

@@ -1,5 +1,7 @@
 # Design Foundations for Django Projects
 
+**What you already have.** You can assemble a page from templates, Bootstrap and crispy-forms. Here is why some interfaces are comfortable and others are not: hierarchy, components, form states, and how this maps onto the template architecture.
+
 > **User interface architecture in Django applications**
 >
 > To build scalable, maintainable and user-friendly Django applications, a developer has to
@@ -936,3 +938,7 @@ class NoteForm(forms.ModelForm):
 ---
 
 > **Learning path:** Read this file → study `ADVANCED_TEMPLATES.md §3 + §5` → open `notes_app/forms.py` (the `NoteForm` docstring compares BEFORE and AFTER) → look at `notes_app/templates/notes_app/note_form.html`
+
+---
+
+**Next →** [From mockup to template](ui_design_tools_full.md) — the principles are clear; now the tools that give you a ready mockup instead of drawing from scratch.

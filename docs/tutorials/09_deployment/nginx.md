@@ -1,5 +1,7 @@
 # Nginx
 
+Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: **nginx як reverse proxy** — статика, проксі на Uvicorn і upgrade для WebSocket.
+
 > **Nginx як reverse proxy:** браузер не підключається до Uvicorn напряму.
 > Nginx приймає з'єднання, термінує SSL, роздає статику, проксує решту.
 
@@ -261,3 +263,7 @@ docker compose exec nginx curl -I http://web:8001/accounts/login/
 - [nginx: Static files](https://docs.nginx.com/nginx/admin-guide/web-server/serving-static-content/) — `location`, `alias`, `expires`
 - [MDN: HTTP/1.1 Upgrade mechanism](https://developer.mozilla.org/en-US/docs/Web/HTTP/Protocol_upgrade_mechanism) — як відбувається WebSocket handshake
 - [MDN: Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) — `public`, `immutable`, `max-age`
+
+---
+
+**Далі →** [Ngrok](ngrok.md) — nginx слухає `localhost`; щоб мама відкрила застосунок з телефона, потрібна публічна адреса.

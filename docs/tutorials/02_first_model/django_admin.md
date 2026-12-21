@@ -194,3 +194,7 @@ class TagAdmin(admin.ModelAdmin):
 - `django-unfold` — Tailwind-стилізований admin замість стандартного
 - `UNFOLD` config у settings.py (sidebar navigation, icons, branding)
 - Ре-реєстрація `User` і `Group` через Unfold форми
+
+---
+
+**Далі →** [ModelForm і CRUD](modelform_and_crud.md) — адмінка — інструмент для Дмитра, а не для мами; користувачам потрібні власні сторінки створення й редагування нотаток.

@@ -1,5 +1,7 @@
 # 01. The Linux Mental Model
 
+What you already have: an application with a chat and tests that runs on Dmytro's laptop. What this page adds: **a mental model of Linux**, the system the server will run.
+
 ## Why this matters
 
 Before running any command, you need to understand: **what is Linux, and why does it matter to a backend developer?**
@@ -211,3 +213,7 @@ Draw by hand or in your notes a diagram: how your Django project gets from your 
 ## Short summary
 
 Linux is the foundation of most modern servers. As a Python/Django developer, you'll regularly connect to Linux servers, start services, read logs, and deploy your applications. The next file is about the terminal and the shell: how to talk to Linux in the first place.
+
+---
+
+**Next →** [Terminal and Shell](linux_02_terminal_and_shell_full.md) — everything on a server is done from the terminal; let's start there.

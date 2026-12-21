@@ -1,5 +1,7 @@
 # 09. Bash scripts
 
+What you already have: commands, a server and secrets in `.env`. What this page adds: **Bash scripts** — the sequence of deploy commands in one file.
+
 ## Why this matters
 
 Imagine typing 15 commands by hand every time you deploy: `git pull`, `source .venv/bin/activate`, `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py collectstatic`, `sudo systemctl restart myapp`... It is slow, and sooner or later you will skip something or make a typo.
@@ -258,3 +260,7 @@ Run the script with tracing and analyze the output.
 ## Short summary
 
 A Bash script is a set of commands in a file. The shebang specifies the interpreter. `set -e` stops the script on an error. Real deployment starts with writing a script that automates all the manual steps. The next step is the Makefile, another way to organize commands.
+
+---
+
+**Next →** [Makefile](linux_10_makefile_basics_full.md) — short "buttons" for the project's everyday commands.

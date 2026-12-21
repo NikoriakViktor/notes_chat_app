@@ -64,16 +64,18 @@ notes_chat_app — що вміє:
 
 ### Етапи книги
 
-| Етап | Тема | Що навчишся |
-|--------|------|-------------|
-| 01 | Перший Django view | HTTP, URL, View, Template — базовий цикл |
-| 02 | Перша модель | ORM, ModelForm, PRG, Django Messages |
-| 03 | CRUD та бізнес-логіка | selectors/services, N+1, транзакції |
-| 04 | Шаблони та Bootstrap | 3-рівневе наслідування, Crispy Forms |
-| 05 | Автентифікація | login, register, UserProfile, декоратори |
-| 06 | Тестування | піраміда тестів, TestCase, WebSocket, Selenium |
-| 07 | Async та WebSocket | ASGI, Channels, channel layer |
-| 08 | Deployment | Docker Compose, nginx, ngrok |
+Ці етапи — кроки практичного маршруту (туторіали), а не номери частин книги. Теорію до кожного кроку пояснюють частини I–XII; у колонці «Частини книги» — де її шукати.
+
+| Етап | Тема | Що навчишся | Частини книги |
+|--------|------|-------------|---------------|
+| 01 | Перший Django view | HTTP, URL, View, Template — базовий цикл | I–II |
+| 02 | Перша модель | ORM, ModelForm, PRG, Django Messages | III–IV |
+| 03 | CRUD та бізнес-логіка | selectors/services, N+1, транзакції | III, VI |
+| 04 | Шаблони та Bootstrap | 3-рівневе наслідування, Crispy Forms | IV–V |
+| 05 | Автентифікація | login, register, UserProfile, декоратори | VII |
+| 06 | Тестування | піраміда тестів, TestCase, WebSocket, Selenium | VIII |
+| 07 | Async та WebSocket | ASGI, Channels, channel layer | IX |
+| 08 | Deployment | Docker Compose, nginx, ngrok | X–XI |
 
 ---
 
@@ -124,6 +126,8 @@ class NoteForm(ModelForm):
 admin.site.register(Note)
 # → повний CRUD у адмін-панелі
 ```
+
+Тут не треба розуміти кожен рядок: моделі детально — у [Частині III](../03_database_and_orm/README.md), ModelForm — у [Частині IV](../04_forms_and_validation/README.md), адмінка — у [Частині V](../05_frontend_and_templates/django_admin_full.md).
 
 ### Batteries Included — що вже є у Django
 
@@ -252,6 +256,6 @@ docker compose up --build
 
 ## Далі
 
-[01 — Web foundations](../01_web_foundations/README.md) → HTTP, браузер, DNS.
+**Далі →** [Необхідні знання](prerequisites.md) — перш ніж запускати стек, перевір, чи вистачає Python, HTML, терміналу й Git, і встанови Docker. Після вступних сторінок книга переходить до [Частини I. Web foundations](../01_web_foundations/README.md): HTTP, браузер, DNS.
 
 Або одразу до туторіалів: [01 — Перший Django view](../tutorials/01_first_django_page.md)

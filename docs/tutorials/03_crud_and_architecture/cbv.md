@@ -1,5 +1,7 @@
 # Class-Based Views (CBV)
 
+Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: **класові views (CBV)** — той самий результат з меншим дублюванням.
+
 > **Структура глави:** спочатку повний робочий FBV (функціональні view) для CRUD нотаток.
 > Потім — як з'являється дублювання при додаванні Notebook views.
 > Потім — CBV як апгрейд: той самий результат, менше коду.
@@ -1173,4 +1175,4 @@ class NoteDeleteView(LoginRequiredMixin, UserQuerySetMixin, DeleteView):
 ## Навігація
 
 - Попередня: [PostgreSQL](postgresql.md)
-- Наступна: [Чекпоінт](checkpoint.md)
+- Наступна: [Чекпоінт](checkpoint.md) — перевір крок і відповідай на питання.

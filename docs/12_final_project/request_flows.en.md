@@ -1,5 +1,7 @@
 # Request Flows
 
+What you already have: the list of features. What this page adds: **end-to-end scenarios** — the path of a request from the browser to the database and back for CRUD, login and WebSocket.
+
 End-to-end scenarios: from the browser to the database and back.
 
 ---
@@ -145,3 +147,7 @@ Docker Compose up
   ↓ ngrok (dev tunnel, profile tunnel)
   ↓ selenium, selenium-tests (E2E tests, profile test)
 ```
+
+---
+
+**Next →** [Async and Chat](async_and_chat.md) — the liveliest part of the application, the group chat, in detail.

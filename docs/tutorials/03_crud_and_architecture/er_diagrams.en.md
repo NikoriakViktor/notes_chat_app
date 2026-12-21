@@ -1,5 +1,7 @@
 # ER diagrams and relationship types
 
+What you already have: the list of entities and requirements from the domain design. What this page adds: **relationship types** — 1:1, 1:N, M:N, `on_delete` and the full ER schema.
+
 > Three types of relationships between tables. The question "where does the FK live?" is not a technical one, it is an **architectural** one.
 
 ---
@@ -414,4 +416,4 @@ flowchart TD
 ## Navigation
 
 - Previous: [Domain design](domain_design.md)
-- Next: [Django models](models.md)
+- Next: [Django models](models.md) — the ER schema moves into `models.py`.

@@ -1,5 +1,7 @@
 # Django Services — the business logic layer
 
+**What you already have.** You have seen the overall map: view → selector / service. Here is the layer of changes: how Dmytro moves creating and updating notes out of the views into `services.py`.
+
 > `services.py` is a separate file in every Django app
 > where all the business logic lives.
 > A service is a **transport-agnostic function that describes what the system does**.
@@ -536,3 +538,7 @@ def <model>_delete(*, obj: <Model>) -> None:
 | Services + Selectors + Serializers (the full picture) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | ORM: `full_clean`, `save`, transactions | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: how to pass data to a Service | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Step 8 |
+
+---
+
+**Next →** [Selectors (in depth)](django_selectors_full.md) — changes have their own layer; now the read layer, where all the queries for notes live and where N+1 gets solved.

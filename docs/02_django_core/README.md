@@ -148,4 +148,4 @@ application = ProtocolTypeRouter({
 
 ---
 
-**Далі →** [Частина III. Models, Database та ORM](../03_database_and_orm/README.md) — де зберігаються дані.
+**Далі →** [Архітектура Django](django_architecture_full.md) — спершу загальна карта Django від запиту до відповіді, потім кожен шар окремо. Після останнього розділу частини — [Частина III. Models, Database та ORM](../03_database_and_orm/README.md), де зберігаються дані.

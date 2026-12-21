@@ -1,6 +1,8 @@
 # Advanced Django Templates — Production-Grade Architecture
 
-> A continuation of `DJANGO_TEMPLATES_BOOTSTRAP.md` and `DJANGO_NINJA_TEMPLATES.md`.
+**What you already have.** Dmytro's templates already show notes from the database and extend `base.html`. Here is the production level: shared data in every template, custom tags, crispy-forms and static asset building. The Bootstrap classes in the examples are explained in the next chapter, [Bootstrap 5](bootstrap_5_full.md), and the sections on Vite, HTMX and the SaaS dashboard can wait until you need them.
+
+> A continuation of the [Django Templates](django_templates_full.md) chapter; HTML responses through Django Ninja are in [Part VI](../06_application_architecture/django_ninja_templates_full.md).
 > Here: Context Processors, Custom Template Tags, crispy-forms,
 > the Vite asset pipeline, SaaS Dashboard Architecture.
 
@@ -1818,3 +1820,7 @@ document.addEventListener('noteCreated', function() {
 8. HTMX `hx-trigger="keyup changed delay:300ms"` — what does `changed` mean? Why `delay`?
 9. An HTMX view returns `HttpResponse(status=204)` with an `HX-Redirect` header. How is that different from `redirect()`?
 10. In what order does Django look for templates if there are both a DTL and a Jinja2 backend? How do you control which backend is used?
+
+---
+
+**Next →** [Bootstrap 5](bootstrap_5_full.md) — the templates are assembled; now a ready-made UI system, so the pages look tidy on his mother's phone without custom CSS.

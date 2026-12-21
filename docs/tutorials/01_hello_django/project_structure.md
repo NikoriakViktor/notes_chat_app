@@ -1,5 +1,7 @@
 # Структура проєкту
 
+Що вже є: порожній `hello_project`, який відкривається на `http://127.0.0.1:8000/`. Що додає ця сторінка: **карта проєкту** — що лежить у кожному файлі і шлях запиту від браузера до відповіді.
+
 > Ця сторінка пояснює **чому** Django виглядає саме так.
 > Перш ніж писати код — зрозумій архітектуру.
 
@@ -284,7 +286,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ### SQLite vs PostgreSQL
 
-| | SQLite (цей крок) | PostgreSQL (Кроки 5–9) |
+| | SQLite (цей крок) | PostgreSQL (Крок 3, Кроки 5–10) |
 |-|-------------------|------------------------|
 | **Запуск** | Нічого не потрібно, файл | Окремий сервер |
 | **Де файл** | `db.sqlite3` в папці проєкту | На сервері БД |
@@ -293,3 +295,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 | **Налаштування** | `'ENGINE': 'django.db.backends.sqlite3'` | `'ENGINE': 'django.db.backends.postgresql'` |
 
 > У notes_chat_app (Крок 5 і далі) SQLite-fallback відсутній — використовується тільки PostgreSQL через Docker.
+
+---
+
+**Далі →** [URLs та Views](urls_and_views.md) — карту прочитано; пишемо перші view і маршрути.

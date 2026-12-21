@@ -1,5 +1,7 @@
 # Sessions, Login/Logout and Data Ownership
 
+What you already have: the difference between authentication and authorization, and `@login_required`. What this page adds: **the session and the cookie** — how, after one login, Django recognises the user in every request; plus login, logout and password reset.
+
 > **Audience:** Readers learning how Django "remembers" a logged-in user between requests.
 
 ---
@@ -193,3 +195,7 @@ The full password reset cycle (already implemented in the project):
 | The "Забули пароль?" ("Forgot password?") link | `templates/registration/login.html` | `{% url 'password_reset' %}` |
 | The "Змінити пароль" ("Change password") link | `templates/layouts/dashboard.html` | dropdown menu |
 | EMAIL_BACKEND | `notes_project/settings.py` | `console.EmailBackend` |
+
+---
+
+**Next →** [Permissions](permissions_full.md) — Django knows who came in; now, what exactly they may do: their own notes, groups, the shared shopping list.

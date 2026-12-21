@@ -1,5 +1,7 @@
 # Relational Foundations and SQL
 
+**What you already have.** Django accepts a request and returns a page, but Dmytro's notes are not stored anywhere yet. Before describing them as models, it is worth understanding what lies under the ORM: tables, keys, relationships and SQL.
+
 > This document is the theoretical foundation you need before working with any ORM.
 > Understand this → Django ORM, SQLAlchemy and Hibernate become transparent.
 > Don't understand it → you write queries by "trial and error", without knowing why they are slow.
@@ -1108,3 +1110,7 @@ def note_create(request):
 13. What is a parameterized query and how does it protect against SQLi?
 14. When does Django ORM NOT automatically protect against SQL injection?
 15. What is the Principle of Least Privilege and how does it relate to databases?
+
+---
+
+**Next →** [Django ORM](django_orm_full.md) — tables and SQL are clear; now Dmytro describes `Note`, `Notebook` and `Tag` as Python classes and lets the ORM write the SQL for him.

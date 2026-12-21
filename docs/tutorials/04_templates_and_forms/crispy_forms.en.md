@@ -1,5 +1,7 @@
 # Crispy Forms
 
+What you already have: the comparison of three form levels. What this page adds: **crispy-forms in detail** — `FormHelper`, `Layout` and its elements.
+
 > **FormHelper** is an object attached to a form that describes:
 > - The attributes of the `<form>` tag (method, action, id, class)
 > - Rendering behavior
@@ -302,4 +304,4 @@ ButtonHolder(Submit('s', 'OK'), HTML('<a href="#">Cancel</a>'))
 ## Navigation
 
 - Previous: [Forms Evolution](forms_evolution.md)
-- Next: [Dashboard Architecture](dashboard_architecture.md)
+- Next: [Dashboard Architecture](dashboard_architecture.md) — the forms are ready; now, the page they live in: sidebar, topbar, content.

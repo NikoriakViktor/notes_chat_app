@@ -1,5 +1,7 @@
 # 06 — sync_to_async: міст між sync і async кодом
 
+Що вже є: async views і async-методи ORM (`aget`, `acount`…). Що додає ця сторінка: **`sync_to_async` і `async_to_sync`** — мости між синхронним і асинхронним кодом.
+
 ## Навіщо це потрібно
 
 Не весь код можна просто "зробити async". Є бібліотеки, що працюють тільки синхронно. Є транзакції з БД. Є legacy-код.
@@ -283,4 +285,4 @@ async def view(request):
 
 Головне правило: мінімізуй кількість перетинів межі sync/async. Збирай всю sync-роботу в одну функцію і роби один виклик — замість кількох.
 
-→ [07_async_http_clients.md](async_07_async_http_clients_full.md)
+**Далі →** [Async HTTP Clients](async_07_async_http_clients_full.md) — найчастіший реальний випадок: кілька зовнішніх HTTP-запитів одночасно.

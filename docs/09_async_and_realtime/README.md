@@ -255,7 +255,7 @@ WebSocket:
   ← Частина VIII: TransactionTestCase (consumer tests)
 ```
 
-**Zero to Hero:** Крок 7 — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
+**Zero to Hero:** [Крок 7. Async Django](../tutorials/07_async_django/index.md) — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
 
 **Lab:** [Async Lab](../labs/async_lab.md) — написати простий consumer, тест, channel layer broadcast.
 
@@ -289,4 +289,6 @@ WebSocket:
 
 ---
 
-**Далі →** [Частина X. Linux, DevOps і Deployment](../10_linux_and_devops/README.md) — як запустити в production.
+**Далі →** [Sync vs Async](async_01_sync_vs_async_full.md) — перш ніж писати async-код, з'ясуймо, чого саме чекає сервер, поки обробляє запит.
+
+Після частини — [Частина X. Linux, DevOps і Deployment](../10_linux_and_devops/README.md): як запустити в production.

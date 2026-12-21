@@ -1,5 +1,7 @@
 # 7B. Consumer
 
+What you already have: the ASGI stack and the channel layer. What this page adds: **`GroupChatConsumer`**, the code that receives, stores and broadcasts the group's messages.
+
 A Consumer is the equivalent of a view, but:
 - It lives for the whole duration of the connection (not a single request)
 - It runs as an async coroutine

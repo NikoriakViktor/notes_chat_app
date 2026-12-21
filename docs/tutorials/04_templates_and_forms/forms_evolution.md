@@ -1,5 +1,7 @@
 # Forms Evolution
 
+Що вже є: ієрархія шаблонів і `NoteForm` з Кроку 2. Що додає ця сторінка: **три рівні рендерингу однієї форми** — сирий, ручний Bootstrap і crispy; логіка в `services` при цьому не змінюється.
+
 > Три рівні еволюції форм — від "просто працює" до "красиво і без дублювання".
 > Один і той самий `NoteForm` рендериться по-різному залежно від підходу.
 > Різниця тільки у шарі **presentation** — бізнес-логіка (`services.create_note()`) не змінюється.
@@ -626,3 +628,7 @@ print(form.cleaned_data)        # → {'title': 'Тестова нотатка',
 - [django-crispy-forms: docs](https://django-crispy-forms.readthedocs.io/en/latest/) — FormHelper, Layout, Field, Row, Column
 - [crispy-bootstrap5: docs](https://crispy-bootstrap5.readthedocs.io/en/latest/) — пакет Bootstrap 5 для crispy-forms
 - [Bootstrap: Forms](https://getbootstrap.com/docs/5.3/forms/overview/) — `form-control`, `form-select`, `form-check`, `invalid-feedback`
+
+---
+
+**Далі →** [Crispy Forms](crispy_forms.md) — третій рівень детально: `FormHelper` і `Layout`.

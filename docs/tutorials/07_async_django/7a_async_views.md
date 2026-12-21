@@ -1,5 +1,7 @@
 # 7A. Async Views та ORM
 
+Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: **async selectors, services і views** рядок за рядком поруч із sync-аналогами.
+
 Цей розділ — детальне порівняння sync і async шарів: `async_selectors.py`, `async_services.py`, `async_views.py` поруч із їхніми sync-аналогами.
 
 ---

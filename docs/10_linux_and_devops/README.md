@@ -217,10 +217,10 @@ SECRET_KEY = os.environ['SECRET_KEY']   # ← Exception якщо відсутн�
 
 ```text
 Linux basics → Docker → Docker Compose → Nginx → GitHub Actions CI
-Частина X охоплює весь deployment стек Notes Chat App (Крок 8 Zero to Hero)
+Частина X охоплює весь deployment стек Notes Chat App (Крок 9 Zero to Hero)
 ```
 
-**Zero to Hero:** Крок 8 — Docker Compose, Nginx, GitHub Actions.
+**Zero to Hero:** [Крок 9. Deployment](../tutorials/09_deployment/index.md) — Docker Compose, Nginx, GitHub Actions.
 
 ---
 
@@ -246,4 +246,6 @@ Linux basics → Docker → Docker Compose → Nginx → GitHub Actions CI
 
 ---
 
-**Далі →** [Notes Chat App Deep Dive](../12_final_project/README.md) — фінальний архітектурний розбір.
+**Далі →** [Ментальна модель Linux](linux_01_mental_model_full.md) — почнемо з того, що таке Linux і чому на ньому працює майже кожен сервер.
+
+Після Linux-основ і Docker частина переходить до [деплою](../11_deployment/README.md), а після неї — практичний маршрут [Zero to Hero](../tutorials/README.md) і [фінальний розбір Notes Chat App](../12_final_project/README.md).

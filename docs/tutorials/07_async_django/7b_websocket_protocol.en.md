@@ -1,5 +1,7 @@
 # 7B. The WebSocket protocol and asyncio
 
+What you already have: async views and the event loop from 7A. What this page adds: **WebSocket** — why HTTP does not fit a chat where "I've already bought the milk" must arrive at once, and how a long-lived connection works. This is where 7B starts: the chat in `notes_chat_app`.
+
 ---
 
 ## Why HTTP is not suitable for chat

@@ -1,5 +1,7 @@
 # 12. Nginx, Gunicorn і Uvicorn
 
+Що вже є: Django, запущений на сервері. Що додає ця сторінка: **Nginx + Gunicorn/Uvicorn** — хто приймає запит, хто роздає статику і хто виконує Python. Для Notes Chat App важливий Uvicorn: він обслуговує і HTTP, і WebSocket чату.
+
 ## Навіщо це потрібно
 
 Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS — потрібна зв'язка: **Nginx + Gunicorn/Uvicorn**.
@@ -223,3 +225,7 @@ gunicorn myapp.wsgi:application --bind 0.0.0.0:8000 --workers 3 --log-level debu
 ## Короткий підсумок
 
 Nginx — швейцар: приймає запити, роздає статику, проксує до Gunicorn. Gunicorn — команда workers: паралельно обробляє запити і запускає Django. Uvicorn — для async Django. Разом вони забезпечують production-готову роботу сайту.
+
+---
+
+**Далі →** [Логи та моніторинг](deploy_13_logs_monitoring_debugging_full.md) — сайт працює; коли щось зламається, відповідь шукають у логах.

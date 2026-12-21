@@ -1,5 +1,7 @@
 # Django Services, Selectors & Serializers — Шар бізнес-логіки
 
+**Що вже є.** Views Дмитра вміють усе: читають нотатки, перевіряють форми, зберігають, рендерять шаблони. Саме тому вони й розпухли. Тут — карта шарів, на які він їх розкладає: selectors читають, services змінюють, view лише координує.
+
 > Цей документ описує production-архітектуру бізнес-шару Django:
 > де живе логіка, хто читає дані, хто пише, і як HTTP ніколи не потрапляє в домен.
 
@@ -618,3 +620,7 @@ View → Service → Selector → ORM. Ніяких стрибків через 
 | Views: FBV, CBV, Generic | [Django_Views.md](../02_django_core/views_full.md) |
 | Архітектурні схеми (Mermaid) | [django_mermaid.md](../02_django_core/django_mermaid_full.md) |
 | Структура проєкту | [DJANGO_PROJECT_STRUCTURE.md](../02_django_core/project_structure_full.md) |
+
+---
+
+**Далі →** [Services (поглиблено)](django_services_full.md) — карта шарів є; тепер докладно про шар, що змінює дані: сигнатури, транзакції, що повертати.

@@ -1,5 +1,7 @@
 # Django Templates
 
+**What you already have.** You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template receives the context from a view and turns it into HTML.
+
 This material covers the Presentation Layer in Django from a system architecture perspective. Django templates are not just HTML files; they are a powerful mechanism for processing and interpolating data.
 
 ## 1. Core Mechanism
@@ -203,3 +205,7 @@ You can use Django's `{% verbatim %}` tag to stop the engine from processing cer
 
 1. If you need to change the date format for a specific locale, should you format it in Python (`views.py`) or use a template filter in the HTML? Why?
 2. Why must the `{% extends %}` tag be the very first tag in a child template?
+
+---
+
+**Next →** [Advanced Templates](advanced_templates_full.md) — the basic template works; now, how not to repeat the same thing on every page: context processors, custom tags, components.

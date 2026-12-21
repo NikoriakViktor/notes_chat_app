@@ -255,7 +255,7 @@ Part IX: ASGI / Channels
   ← Part VIII: TransactionTestCase (consumer tests)
 ```
 
-**Zero to Hero:** Step 7 — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
+**Zero to Hero:** [Step 7. Async Django](../tutorials/07_async_django/index.md) — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
 
 **Lab:** [Async Lab](../labs/async_lab.md) — write a simple consumer, a test, and a channel layer broadcast.
 
@@ -289,4 +289,6 @@ Part IX: ASGI / Channels
 
 ---
 
-**Next →** [Part X. Linux, DevOps, and Deployment](../10_linux_and_devops/README.md) — how to run it in production.
+**Next →** [Sync vs Async](async_01_sync_vs_async_full.md) — before writing async code, let's find out what exactly the server waits for while it handles a request.
+
+After the part: [Part X. Linux, DevOps, and Deployment](../10_linux_and_devops/README.md), how to run it in production.

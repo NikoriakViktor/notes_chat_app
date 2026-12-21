@@ -1,5 +1,7 @@
 # Feature Map
 
+Що вже є: моделі й зв'язки. Що додає ця сторінка: **карта функцій** — кожна можливість застосунку і її URL, view та сервіс.
+
 Що реалізовано у Notes Chat App і де знаходиться у коді.
 
 ---
@@ -64,7 +66,11 @@
 
 | Feature | Причина |
 |---------|---------|
-| DRF serializers / REST API | навчальний фокус на templates |
+| JWT і кеш для REST API | API на `SessionAuthentication`, кешу немає — це вправи [Кроку 10](../tutorials/10_rest_api/jwt_and_cache.md) |
 | Async HTTP views | `async_views.py` відсутній у поточному working tree |
 | Kubernetes | поза scope навчального проєкту |
 | Production Docker | є Dockerfile, але потребує доопрацювання (SECRET_KEY, DEBUG, HTTPS) |
+
+---
+
+**Далі →** [Request Flows](request_flows.md) — як ці функції працюють від кліку до бази й назад.

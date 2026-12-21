@@ -1,5 +1,7 @@
 # Views in detail — the full HTTP cycle
 
+What you already have: selectors for reading and services for writing. What this page adds: **the view in detail** — the full request cycle, `request`, GET and POST, `redirect`, and a thin view that only calls the layers.
+
 > A view is a Python function (or class) that receives an HTTP request and returns an HTTP response.
 > It is the single entry point for every URL in Django.
 
@@ -735,3 +737,9 @@ Checked by `TagCreateRedirectTest` (`notes_app/tests/test_views.py`). By hand: `
 | `redirect(request.GET.get('next'))` without a check | open redirect: a link on our domain leads to a phishing page | `url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, ...)` |
 | Checking only `next_url.startswith('/')` | `//evil.example` passes the check | `url_has_allowed_host_and_scheme()` |
 
+---
+
+## Navigation
+
+- Previous: [Services and Selectors](services_and_selectors.md)
+- Next: [QuerySet in depth](queryset_deep.md) — the view calls selectors; now, how many SQL queries they really run (N+1).

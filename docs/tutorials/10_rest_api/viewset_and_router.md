@@ -1,5 +1,7 @@
 # ViewSet і роутер
 
+Що вже є: `NoteSerializer`. Що додає ця сторінка: **`NoteViewSet` і роутер** — URL `/api/notes/` поверх тих самих selectors і services.
+
 ## `NoteViewSet`: лише координація { #viewset }
 
 !!! tip "Інтерактивна схема"

@@ -1,7 +1,6 @@
 # DJANGO FORMS — From Raw Data to the Database
 
-> **Where you are in the knowledge map:**
-> `RELATIONAL_DB_FOUNDATIONS` → `DJANGO_ORM_DEEP` → **`DJANGO_FORMS`** ← you are here
+> **What you already have.** The `Note`, `Notebook` and `Tag` models are stored in PostgreSQL ([Part III](../03_database_and_orm/README.md)), and a view can accept a POST request ([Part II](../02_django_core/views_full.md)). But everything that comes from the browser is strings that cannot be trusted. This chapter is about how Dmytro turns them into validated Python objects.
 >
 > Forms are the bridge between the browser and the ORM. They turn unsafe HTTP strings
 > into typed Python objects that are ready to be written to the database.
@@ -1401,3 +1400,7 @@ print(form3.cleaned_data)  # before is_valid()!
 > between the unsafe HTTP space and the safe ORM space.
 > Every byte that passes through `is_valid()` → `cleaned_data`
 > is typed, validated, and safe to write to the database.
+
+---
+
+**Next →** [Crispy Forms](crispy_forms_full.md) — the form already validates the data; now, how to make it look tidy on a phone as well, without hand-writing the markup for every field.
