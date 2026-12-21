@@ -1,5 +1,7 @@
 # Django ORM and the DB — Mermaid Diagrams
 
+**What you already have.** The relational model, the ORM, migrations, indexes and transactions have been explained in text. This page gathers them into diagrams for review.
+
 > All the diagrams visualize concepts from all of the documentation files.
 > Use them after reading the theory to reinforce your understanding through diagrams.
 > Order: ER → Relationships → ORM Flow → Query Lifecycle → Transactions → Architecture
@@ -752,3 +754,7 @@ sequenceDiagram
     Note over A,PG: PostgreSQL serializes them: first A, then B
     Note over A,PG: Result: views=102 (correct!)
 ```
+
+---
+
+**Next →** [Part IV. Forms and Validation](../04_forms_and_validation/README.md) — the notes are stored in the database, but for now they can only be added through the admin or the shell. Dmytro wants to do it from his phone, so he needs forms that do not let junk through.

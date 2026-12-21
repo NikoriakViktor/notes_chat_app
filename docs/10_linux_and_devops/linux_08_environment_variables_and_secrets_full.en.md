@@ -1,5 +1,7 @@
 # 08. Environment Variables and Secrets
 
+What you already have: access to the server. What this page adds: **environment variables and `.env`** — how to pass secrets to Django without writing them into the code.
+
 ## Why this matters
 
 A Django project contains things that **must not be stored in code**: database passwords, `SECRET_KEY`, API keys, tokens. If they end up in Git, the whole world (or attackers) will see them.
@@ -267,3 +269,7 @@ Make sure `.gitignore` contains `.env`. Run `git status` and check that `.env` d
 ## Short summary
 
 Environment variables are a way to keep secrets separate from code. Django reads `SECRET_KEY`, database passwords, and email settings from `.env` or from environment variables. `.env` always goes in `.gitignore`. The next step is Bash scripts for automation.
+
+---
+
+**Next →** [Bash Scripts](linux_09_bash_scripts_full.md) — there are more and more commands to run; they go into a script.

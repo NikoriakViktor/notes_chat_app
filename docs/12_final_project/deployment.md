@@ -1,5 +1,7 @@
 # Deployment
 
+Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: **стан деплою** — що готово і що доопрацювати перед production.
+
 ---
 
 ## Поточний стан
@@ -90,3 +92,7 @@ Nginx (`nginx:1.27-alpine`) проксіює:
 Watches: `notes_app/**`, `notes_project/**`.
 
 Job 1 (unit + integration, ubuntu-latest) → Job 2 (Selenium, тільки якщо Job 1 ✅).
+
+---
+
+**Далі →** [ORM Architecture Board](orm_architecture_board.md) — інтерактивна карта моделей, щоб побачити всі зв'язки разом.

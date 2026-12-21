@@ -1,5 +1,7 @@
 # Components
 
+Що вже є: дашборд, sidebar і context processor. Що додає ця сторінка: **компоненти** — повторювані блоки через `{% include %}`, власні теги й фільтри.
+
 > Компоненти — повторювані блоки UI, що використовуються через `{% include %}`.
 
 **Місце:** `crispy_notes_project/templates/components/`
@@ -199,4 +201,4 @@
 ## Навігація
 
 - Попередня: [Context Processor](context_processor.md)
-- Наступна: [Bootstrap Advanced](bootstrap_advanced.md)
+- Наступна: [Bootstrap Advanced](bootstrap_advanced.md) — окремий практичний проєкт: Bootstrap крок за кроком, Unfold Admin і Debug Toolbar.

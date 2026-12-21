@@ -1,5 +1,7 @@
 # Bootstrap 5 — grid, responsiveness and components
 
+**What you already have.** Dmytro's templates extend `base.html` and receive data from the database, and Bootstrap classes have already appeared in the examples. Here is how to read them and how to build a responsive page that is comfortable on a phone.
+
 > This chapter is for a Django developer who is not a designer.
 > First we learn to **see a page the way a designer does** (boxes, columns, screen width),
 > then to **read Bootstrap classes** like sentences, and only then do we get to components.
@@ -1976,3 +1978,7 @@ deleteModal.addEventListener('show.bs.modal', function(e) {
 10. Why doesn't a Bootstrap Dropdown open on hover? What is the right way?
 
 > Questions 9–10 go beyond this chapter. Hints: Layout Thrashing is interleaving reads of DOM geometry (`offsetHeight`, `getBoundingClientRect()`) with style writes, which forces the browser to recalculate layout synchronously; Bootstrap JS itself deliberately triggers one such reflow (it reads `offsetHeight`) to restart the CSS transition in Modal/Collapse. A Dropdown opens on click on purpose: hover doesn't work on touch screens and is awkward for keyboard users, so Bootstrap keeps click (and manages `aria-expanded`).
+
+---
+
+**Next →** [Django Admin](django_admin_full.md) — the pages for users are ready; now an interface for Dmytro himself, to manage the data without separate views.

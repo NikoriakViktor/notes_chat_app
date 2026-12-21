@@ -362,4 +362,4 @@ Note.objects.all()[0]                          # LIMIT 1 (= .first() but not Non
 ## Navigation
 
 - Previous: [ER diagrams](er_diagrams.md)
-- Next: [Migrations](migrations.md)
+- Next: [Migrations](migrations.md) — the models are written; migrations turn them into tables.

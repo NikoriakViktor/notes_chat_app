@@ -1,5 +1,7 @@
 # Django Serializers — Transport Layer
 
+**Що вже є.** У розділі про DRF серіалізатори вже перетворювали нотатки на JSON. Тут — їхня роль в архітектурі: окремі Input- і Output-серіалізатори, які не знають бізнес-логіки й передають роботу services.
+
 > `serializers.py` — це межа між HTTP і доменом.
 > Serializer не знає бізнес-логіки. Він лише:
 > приймає сирі HTTP-дані → валідує → повертає `validated_data`,
@@ -540,3 +542,7 @@ class <Model>OutputSerializer(serializers.Serializer):
 | Selectors (як підготувати дані для OutputSerializer) | [DJANGO_SELECTORS.md](django_selectors_full.md) |
 | Services + Selectors + Serializers (повна картина) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | Views: як поєднати все разом | [Django_Views.md](../02_django_core/views_full.md) |
+
+---
+
+**Далі →** [Celery Tasks](django_tasks_full.md) — ще один транспорт до тих самих services: не HTTP, а фонова черга.

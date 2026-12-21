@@ -1,5 +1,7 @@
 # Python Web Servers, the Kernel and Production Networking
 
+**What you already have.** You have seen the full path of a request from the browser to Django. Between them sits one more layer beginners do not think about: the web server (Uvicorn, Gunicorn) and the OS kernel that accept the connection. The first half of the page is the mental model; diagrams 1–9 at the end will be useful when Dmytro deploys the application to a server ([Parts X–XI](../10_linux_and_devops/README.md)).
+
 ---
 
 # The main idea
@@ -716,3 +718,6 @@ stateDiagram-v2
     close --> [*]
 ```
 
+---
+
+**Next →** [Network diagrams](network_mermaid_full.md) — the whole part as diagrams: review the path of a request at a glance before moving into Django.

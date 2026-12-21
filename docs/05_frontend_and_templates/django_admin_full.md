@@ -1,5 +1,7 @@
 # Django Admin — Адміністрування
 
+**Що вже є.** Сторінки для користувачів Дмитро зібрав сам: шаблони, форми, Bootstrap. Для себе як адміністратора йому не треба писати нічого: Django генерує адмінку з моделей.
+
 > **Django Admin** — автоматично згенерований інтерфейс для керування даними у базі.
 > Доступний за адресою: `http://127.0.0.1:8001/admin/` (порт `web`-сервісу в Docker)
 
@@ -127,3 +129,7 @@ Password: (мінімум 8 символів)
 | `notes_app/admin.py` | Реєстрація моделей через `admin.site.register()` (Note, Notebook, Tag тощо) |
 | `notes_project/urls.py` | `path('admin/', admin.site.urls)` |
 | `notes_project/settings.py` | `django.contrib.admin` у INSTALLED_APPS |
+
+---
+
+**Далі →** [Django Admin Unfold](django_admin_unfold_full.md) — стандартна адмінка працює; тепер — як зробити з неї сучасний внутрішній інструмент.

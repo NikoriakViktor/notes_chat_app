@@ -1,5 +1,7 @@
 # HTML — Markup Language Basics
 
+**What you already have.** Django can return an HTML response, and forms can validate input. But for Dmytro's templates to be comfortable on a phone, you need to read the markup itself with confidence: tags, page structure, forms.
+
 > HTML (HyperText Markup Language) is a markup language that describes the **structure** of a web page.
 > HTML does not program logic — it tells the browser WHAT to show.
 > CSS says HOW it looks. JavaScript says WHAT happens on interaction.
@@ -1409,3 +1411,7 @@ This full example is not just "code that works". It demonstrates EVERY concept f
 </body>
 </html>
 ```
+
+---
+
+**Next →** [CSS basics](css_basics_full.md) — HTML describes what is on the page; CSS describes how it looks.

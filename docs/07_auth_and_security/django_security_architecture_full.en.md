@@ -1,5 +1,7 @@
 # Django Security Architecture
 
+What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: **the protections Django gives by default** — the chain of checks every request goes through. If CSRF or XSS are new words to you, read sections 1–4 of [Security Foundations](security_foundations_full.md) (the next page) first, then come back.
+
 > Django follows a **"secure by default"** philosophy.
 > This means the framework itself protects against most common attacks —
 > you only need to use it correctly and not switch the protections off.
@@ -301,3 +303,7 @@ SECURE_CONTENT_TYPE_NOSNIFF = True  # Protection against MIME sniffing
 ```
 
 > **Why all this?** Imagine your site is a house. `DEBUG=True` in production is like leaving every door open and hanging a sign saying "There's a safe here, and here's its code".
+
+---
+
+**Next →** [Security Foundations](security_foundations_full.md) — why these protections are what they are: how an attacker thinks and what each layer saves you from.

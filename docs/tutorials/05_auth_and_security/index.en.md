@@ -51,3 +51,9 @@
 5. **[Security Settings](security_settings.md)** — a settings table, `DEBUG=True` leaks, HTTPS production settings
 6. **[Notes Chat App Auth](notes_chat_app_auth.md)** — notes_chat_app specifics: Docker, `DATABASE_URL`, registration, URL configuration
 7. **[Checkpoint](checkpoint.md)** — checklist, IDOR test, common mistakes, practical exercise
+
+---
+
+**Theory for this step:** [Part VII. Authentication and Security](../../07_auth_and_security/README.md): login, sessions, permissions, groups, security settings.
+
+**Next →** [Auth Basics and Sessions](auth_basics.md) — first of all, login: Django has to know who came in before deciding what to show them.

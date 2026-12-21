@@ -1,5 +1,7 @@
 # Структура проєкту Django
 
+**Що вже є.** Ти бачив, як запит проходить крізь `asgi.py`, `urls.py` і `views.py`. Тут — уся структура Django-проєкту: які файли створює Django, навіщо кожен, і як виглядає production-структура, до якої Дмитро прийде в [Частині VI](../06_application_architecture/README.md).
+
 ## Стандартна ієрархія файлів
 
 ```text
@@ -537,3 +539,7 @@ App-и **імпортують** з infrastructure, але infrastructure **не 
 | Спільний код | `utils.py` у корені | `shared/` |
 
 > Навчальна структура — правильна для вивчення Django. Production-структура — правильна коли проєкт росте і над ним працює команда.
+
+---
+
+**Далі →** [Management Commands](management_commands_full.md) — файли проєкту знайомі; лишився ще один вхід у Django, не через HTTP: команди `python manage.py`.

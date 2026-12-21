@@ -1,5 +1,7 @@
 # Проектування домену
 
+Що вже є: CRUD однієї моделі `Note` з Кроку 2. Що додає ця сторінка: **проєктування домену до коду** — які сутності потрібні (блокноти, теги, нагадування, списки) і як вони пов'язані.
+
 > **"Design before code."**
 > Помилка №1 — починати з `class Note(models.Model)` і додавати поля «на ходу».
 > Через місяць — рефакторинг схеми = складна міграція, яку важко відкотити в prod.
@@ -696,3 +698,7 @@ print(note2.notebook)  # → None (SET_NULL спрацював)
 - [Django: ManyToManyField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#manytomanyfield)
 - [Django: DecimalField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#decimalfield) — чому не FloatField для грошей
 - [Django: Making queries](https://docs.djangoproject.com/en/5.2/topics/db/queries/) — add, set, remove для M:N
+
+---
+
+**Далі →** [ER-діаграми та зв'язки](er_diagrams.md) — сутності знайдено; тепер — де живе зовнішній ключ у кожному зв'язку.

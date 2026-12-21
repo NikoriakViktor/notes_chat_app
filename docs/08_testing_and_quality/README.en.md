@@ -159,7 +159,7 @@ Part VIII: TestCase ← Part II (Django)
            CI ← Part X (Docker)
 ```
 
-**Zero to Hero:** Step 6 — write your first test, an IDOR test, a consumer test, CI.
+**Zero to Hero:** [Step 6. Testing](../tutorials/06_testing/index.md) — write your first test, an IDOR test, a consumer test, CI.
 
 **Lab:** [Testing Lab](../labs/testing_lab.md) — service test + IDOR test + consumer test.
 
@@ -177,4 +177,6 @@ Part VIII: TestCase ← Part II (Django)
 
 ---
 
-**Next →** [Part IX. Async and Real-Time](../09_async_and_realtime/README.md) — WebSocket and Channels.
+**Next →** [Testing Foundations](testing_foundations_full.md) — first, why tests exist and how to think about them; then the tools one at a time.
+
+After the part: [Part IX. Async and Real-Time](../09_async_and_realtime/README.md), WebSocket and Channels.

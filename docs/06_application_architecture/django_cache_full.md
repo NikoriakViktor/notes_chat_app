@@ -1,5 +1,7 @@
 # Кешування в Django
 
+**Що вже є.** Selectors Дмитра читають нотатки, і на кожному запиті виконується той самий SQL. Поки користувачів троє, це не проблема; тут — як і коли кеш допомагає і як не показати мамі застарілий список покупок.
+
 > **Для кого:** читачі, які вже мають робочий застосунок з selectors і services ([Services та Selectors](services_selectors_full.md)) і бачать, що та сама важка робота повторюється на кожному запиті.
 >
 > **Головне питання глави:** коли кеш справді допомагає, як його ввімкнути в Django і як не віддавати користувачам застарілі дані.
@@ -359,3 +361,7 @@ cache.get_or_set("notes:stats", compute, 300)   # ❌ одне значення 
 - [Redis та Channels](../tutorials/09_deployment/redis.md) — як Redis уже працює в проєкті.
 - [JWT і токени для API](../07_auth_and_security/jwt_tokens_full.md) — друга частина того самого мінімального проєкту.
 - Документація: [Django's cache framework](https://docs.djangoproject.com/en/5.2/topics/cache/).
+
+---
+
+**Далі →** [Django Ninja](django_ninja_templates_full.md) — останній розділ частини: альтернатива DRF для API на Django і HTML-відповіді через той самий шар.

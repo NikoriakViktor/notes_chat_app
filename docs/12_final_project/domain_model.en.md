@@ -1,5 +1,7 @@
 # Domain Model
 
+What you already have: components and layers. What this page adds: **the data model** — the ER diagram, the fields and what happens on deletion.
+
 Source: `notes_app/models.py`.
 
 ---
@@ -174,3 +176,7 @@ Index: `(group, timestamp)` — `chat_group_ts_idx`.
 | `ShoppingList` | through the `group` FK **and** through the `shared_with` M2M (directly with users) |
 | `TodoList` | through the `shared_with` M2M (directly with users) |
 | `ChatMessage` | through the group (`Group` membership) |
+
+---
+
+**Next →** [Feature Map](feature_map.md) — what the user sees of all this: the features and where they are in the code.

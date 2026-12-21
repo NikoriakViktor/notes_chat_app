@@ -1,5 +1,7 @@
 # Repository Structure
 
+**What you already have.** The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the models, where the views are, where the templates and the Docker configuration are.
+
 > Knowing where everything lives is a basic skill for working with any Django project.
 > Here is a map of `notes_chat_app`: every directory and the most important files.
 
@@ -168,4 +170,6 @@ Find these files in your editor and open each one:
 
 ## Next
 
-→ [Step 1. Hello Django](../tutorials/01_hello_django/index.md) — let's start building
+**Next →** [How to read the book](how_to_use_course.md) — you have the map of the code; what is left is choosing a route: the Zero to Hero practice or the parts of the book.
+
+Or start building right away: → [Step 1. Hello Django](../tutorials/01_hello_django/index.md)

@@ -64,16 +64,18 @@ notes_chat_app — what it can do:
 
 ### Stages of the book
 
-| Stage | Topic | What you will learn |
-|--------|------|-------------|
-| 01 | First Django view | HTTP, URL, View, Template — the basic cycle |
-| 02 | First model | ORM, ModelForm, PRG, Django Messages |
-| 03 | CRUD and business logic | selectors/services, N+1, transactions |
-| 04 | Templates and Bootstrap | 3-level inheritance, Crispy Forms |
-| 05 | Authentication | login, register, UserProfile, decorators |
-| 06 | Testing | the test pyramid, TestCase, WebSocket, Selenium |
-| 07 | Async and WebSocket | ASGI, Channels, channel layer |
-| 08 | Deployment | Docker Compose, nginx, ngrok |
+These stages are steps of the practice route (the tutorials), not the numbers of the book's parts. Parts I–XII explain the theory behind each step; the "Book parts" column shows where to find it.
+
+| Stage | Topic | What you will learn | Book parts |
+|--------|------|-------------|------------|
+| 01 | First Django view | HTTP, URL, View, Template — the basic cycle | I–II |
+| 02 | First model | ORM, ModelForm, PRG, Django Messages | III–IV |
+| 03 | CRUD and business logic | selectors/services, N+1, transactions | III, VI |
+| 04 | Templates and Bootstrap | 3-level inheritance, Crispy Forms | IV–V |
+| 05 | Authentication | login, register, UserProfile, decorators | VII |
+| 06 | Testing | the test pyramid, TestCase, WebSocket, Selenium | VIII |
+| 07 | Async and WebSocket | ASGI, Channels, channel layer | IX |
+| 08 | Deployment | Docker Compose, nginx, ngrok | X–XI |
 
 ---
 
@@ -124,6 +126,8 @@ class NoteForm(ModelForm):
 admin.site.register(Note)
 # → full CRUD in the admin panel
 ```
+
+You do not need to understand every line here: models are covered in detail in [Part III](../03_database_and_orm/README.md), ModelForm in [Part IV](../04_forms_and_validation/README.md), the admin in [Part V](../05_frontend_and_templates/django_admin_full.md).
 
 ### Batteries Included — what Django already has
 
@@ -252,6 +256,6 @@ If you have gaps, take a look at [Prerequisites](prerequisites.md).
 
 ## Next
 
-[01 — Web foundations](../01_web_foundations/README.md) → HTTP, the browser, DNS.
+**Next →** [Prerequisites](prerequisites.md) — before starting the stack, check that your Python, HTML, terminal and Git are enough, and install Docker. After the introductory pages the book moves on to [Part I. Web foundations](../01_web_foundations/README.md): HTTP, the browser, DNS.
 
 Or go straight to the tutorials: [01 — First Django view](../tutorials/01_first_django_page.md)

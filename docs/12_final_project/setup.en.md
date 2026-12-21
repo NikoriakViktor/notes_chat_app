@@ -1,5 +1,7 @@
 # Running Notes Chat App
 
+What you already have: an understanding of how the application is built. What this page adds: **running it** with Docker Compose.
+
 ## Docker: the only supported way
 
 Notes Chat App requires PostgreSQL and Redis. `settings.py` raises an `Exception` if `DATABASE_URL` is not set; there is no SQLite fallback.
@@ -101,3 +103,7 @@ docker compose exec web python manage.py test \
 ## Known limitation
 
 The async HTTP demo files (`async_views.py`, `async_selectors.py`, `async_services.py`) are absent from the current working tree. The WebSocket chat is the active ASGI/async example.
+
+---
+
+**Next →** [Testing](testing_strategy.md) — how to make sure what you started works correctly.

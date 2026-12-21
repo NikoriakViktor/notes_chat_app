@@ -1,5 +1,7 @@
 # 7B. Channel Layers and Daphne
 
+What you already have: the WebSocket route in `asgi.py`. What this page adds: **Channels settings** — Daphne, the channel layer (in-memory or Redis) and `socket_timeout=None`.
+
 ---
 
 ## Daphne: why it comes first in INSTALLED_APPS

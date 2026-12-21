@@ -1,5 +1,7 @@
 # Nginx
 
+What you already have: web, PostgreSQL and Redis in Compose. What this page adds: **nginx as a reverse proxy** — static files, proxying to Uvicorn and the WebSocket upgrade.
+
 > **Nginx as a reverse proxy:** the browser does not connect to Uvicorn directly.
 > Nginx accepts the connection, terminates SSL, serves static files, and proxies everything else.
 
@@ -261,3 +263,7 @@ docker compose exec nginx curl -I http://web:8001/accounts/login/
 - [nginx: Static files](https://docs.nginx.com/nginx/admin-guide/web-server/serving-static-content/) — `location`, `alias`, `expires`
 - [MDN: HTTP/1.1 Upgrade mechanism](https://developer.mozilla.org/en-US/docs/Web/HTTP/Protocol_upgrade_mechanism) — how the WebSocket handshake happens
 - [MDN: Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) — `public`, `immutable`, `max-age`
+
+---
+
+**Next →** [Ngrok](ngrok.md) — nginx listens on `localhost`; for his mother to open the app from her phone, it needs a public address.

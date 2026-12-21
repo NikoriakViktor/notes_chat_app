@@ -1,5 +1,7 @@
 # Domain design
 
+What you already have: a CRUD for a single `Note` model from Step 2. What this page adds: **designing the domain before the code** — which entities we need (notebooks, tags, reminders, lists) and how they relate.
+
 > **"Design before code."**
 > Mistake #1 is starting with `class Note(models.Model)` and adding fields "on the fly".
 > A month later, refactoring the schema = a complex migration that is hard to roll back in prod.
@@ -696,3 +698,7 @@ print(note2.notebook)  # → None (SET_NULL worked)
 - [Django: ManyToManyField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#manytomanyfield)
 - [Django: DecimalField](https://docs.djangoproject.com/en/5.2/ref/models/fields/#decimalfield) — why not FloatField for money
 - [Django: Making queries](https://docs.djangoproject.com/en/5.2/topics/db/queries/) — add, set, remove for M:N
+
+---
+
+**Next →** [ER Diagrams and Relationships](er_diagrams.md) — the entities are found; now, where the foreign key lives in each relationship.

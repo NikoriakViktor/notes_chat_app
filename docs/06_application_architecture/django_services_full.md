@@ -1,5 +1,7 @@
 # Django Services — Шар бізнес-логіки
 
+**Що вже є.** Ти бачив загальну карту: view → selector / service. Тут — шар змін: як Дмитро виносить створення й оновлення нотаток з views у `services.py`.
+
 > `services.py` — це окремий файл у кожному Django app,
 > де живе вся бізнес-логіка.
 > Service — це **transport-агностична функція, що описує що система робить**.
@@ -536,3 +538,7 @@ def <model>_delete(*, obj: <Model>) -> None:
 | Services + Selectors + Serializers (повна картина) | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | ORM: `full_clean`, `save`, транзакції | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: як передати дані у Service | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Крок 8 |
+
+---
+
+**Далі →** [Selectors (поглиблено)](django_selectors_full.md) — зміни мають свій шар; тепер — шар читання, де живуть усі запити до нотаток і де вирішується N+1.

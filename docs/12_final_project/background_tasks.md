@@ -1,5 +1,7 @@
 # Background Tasks та Browser Notifications
 
+Що вже є: чат на WebSocket. Що додає ця сторінка: **нагадування** — Celery worker і Beat для email та polling для toast у браузері.
+
 `notes_chat_app` реалізує систему нагадувань на двох рівнях: фоновий email-воркер (Celery) і browser-polling з Bootstrap Toast.
 
 ---
@@ -343,7 +345,11 @@ docker compose exec web python manage.py test \
 
 ## Пов'язані розділи
 
-- [Туторіал 09 — Celery та фонові задачі](../tutorials/08_celery.md)
+- [Крок 8. Background Tasks](../tutorials/08_background_tasks/index.md)
 - [Celery Tasks — теорія](../06_application_architecture/django_tasks_full.md)
 - [Async та Chat](async_and_chat.md)
 - [Testing Strategy](testing_strategy.md)
+
+---
+
+**Далі →** [Security Model](security_model.md) — усе це має бачити лише той, кому можна.

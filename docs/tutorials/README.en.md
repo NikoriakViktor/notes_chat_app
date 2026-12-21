@@ -73,7 +73,7 @@ It shows only the concept needed at that step.
 | 5 | [Auth + security](#step-5-authentication-and-security) | his mother and Taras want in too: each must see only their own | notes_chat_app | IDOR, Q-filter, Groups | VII | the IDOR test fails without the fix and passes after it |
 | 6 | [Testing](#step-6-testing) | his change may break his mother's shopping list | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ tests green |
 | 7 | [WebSocket](#step-7-async-and-websocket) | "I've already bought the milk!": calls instead of chat messages | notes_chat_app | Channels, Redis, ASGI | IX | the consumer test passes |
-| 8 | [Celery](#step-8-celery-and-background-tasks) | his mother forgot the "doctor's appointment at 10:00" | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | reminders arrive by email + toast in the browser |
+| 8 | [Celery](#step-8-celery-and-background-tasks) | his mother forgot the "doctor's appointment at 10:00" | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | VI | reminders arrive by email + toast in the browser |
 | 9 | [Deployment](#step-9-deployment-and-ci) | the app lives only on his laptop | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
 | 10 | [REST API](#step-10-rest-api) | Taras: "Give me JSON" for his mobile app | notes_chat_app | DRF: serializers, ViewSet, router; then JWT and cache | VI, VII | `test_api`: 4 tests green |
 
@@ -501,10 +501,10 @@ program  → api.py  ──┘
 
 | Step | DB | Auth | Forms | Tests | Deploy | Background process |
 |-----:|----|----|-------|-------|--------|----------------|
-| 1 | SQLite (not used) | — | — | — | runserver | — |
-| 2 | SQLite | — | Admin | — | runserver | — |
+| 1 | SQLite | — | — | — | runserver | — |
+| 2 | SQLite | — | Admin + ModelForm | — | runserver | — |
 | 3 | PostgreSQL | — | raw HTML | TestCase | runserver | — |
-| 4 | PostgreSQL | — | ModelForm + crispy | Form tests | runserver | — |
+| 4 | SQLite | — | ModelForm + crispy | Form tests | runserver | — |
 | 5 | PostgreSQL | login_required + Q-filter | ModelForm | IDOR test | runserver | — |
 | 6 | PostgreSQL | ✓ | ✓ | 200+ tests | runserver | — |
 | 7 | PostgreSQL | ✓ | ✓ | + consumer | Daphne ASGI | — |
@@ -522,3 +522,7 @@ After finishing the Zero to Hero route:
 - **[The Django book](../index.md)**: the theoretical foundation for deepening your knowledge
 - **[Labs](../labs/README.md)**: practice without step-by-step hints
 - **[The notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)**: the story continues as Dmytro tries a framework built specifically for APIs (the News Hub book)
+
+---
+
+**Next →** [Step 0 — Environment](../00_getting_started/local_setup.md) — the route starts with your workspace: Python, a virtual environment and Docker, without which no step will run.

@@ -156,7 +156,7 @@ Part VII: @login_required + Q-scoped selector
   → Part IX: WebSocket connect() → check_access()
 ```
 
-**Zero to Hero:** Step 5 — adding auth to notes_chat_app, the first IDOR test.
+**Zero to Hero:** [Step 5. Auth and Security](../tutorials/05_auth_and_security/index.md) — adding auth to notes_chat_app, the first IDOR test.
 
 **Lab:** write a bug (no object-level permission) → write a test that catches it → fix it.
 
@@ -188,4 +188,6 @@ Documentation: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/setti
 
 ---
 
-**Next →** [Part VIII. Testing and Quality](../08_testing_and_quality/README.md) — how to prove everything is correct.
+**Next →** [Authentication](auth_basics_full.md) — start with the difference between "who are you?" and "what may you do?": the rest of the part rests on it.
+
+After the part: [Part VIII. Testing and Quality](../08_testing_and_quality/README.md), how to prove everything is correct.

@@ -383,3 +383,7 @@ You have gone the full way from the basics to practice:
 > **The main rule:** async is a tool for specific problems. If there is no problem, you don't need the tool. Start with regular sync Django, and add async only where there is a real bottleneck.
 
 ← [08_benchmarking.md](async_08_benchmarking_full.md) | [INDEX.md](../reference/legacy_indexes/index_7.md) ↑
+
+---
+
+**Next →** [WebSocket and Channels](channels_websocket.md) — the main case Dmytro took up async for: a group chat where a message arrives at once.

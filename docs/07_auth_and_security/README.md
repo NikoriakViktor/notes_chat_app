@@ -156,7 +156,7 @@ async def reject(self, code):
   → Частина IX: WebSocket connect() → check_access()
 ```
 
-**Zero to Hero:** Крок 5 — додавання auth до notes_chat_app, перший IDOR-тест.
+**Zero to Hero:** [Крок 5. Auth і безпека](../tutorials/05_auth_and_security/index.md) — додавання auth до notes_chat_app, перший IDOR-тест.
 
 **Lab:** написати bug (без object-level permission) → написати тест що його ловить → виправити.
 
@@ -188,4 +188,6 @@ async def reject(self, code):
 
 ---
 
-**Далі →** [Частина VIII. Testing і Quality](../08_testing_and_quality/README.md) — як довести що все правильно.
+**Далі →** [Автентифікація](auth_basics_full.md) — почни з різниці між «хто ти?» і «що тобі можна?»: на ній тримається решта частини.
+
+Після частини — [Частина VIII. Testing і Quality](../08_testing_and_quality/README.md): як довести, що все правильно.

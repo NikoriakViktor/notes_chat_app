@@ -66,7 +66,14 @@ http://localhost:8000/admin/          →  Django Admin (with select_related)
 3. **[Django models](models.md)** — the full code of all models, the ORM QuerySet API
 4. **[Migrations](migrations.md)** — Migration Lifecycle, the dependency DAG, the first run with SQLite
 5. **[Services and Selectors](services_and_selectors.md)** — layer architecture, READ/WRITE flow, full code
-6. **[QuerySet in depth](queryset_deep.md)** — normalization, N+1, select_related, prefetch_related, F(), transactions
-7. **[PostgreSQL](postgresql.md)** — Docker, configuring Django, moving data
-8. **[Class-Based Views](cbv.md)** — CBV vs FBV, Generic Views, Mixins, hooks
-9. **[Checkpoint](checkpoint.md)** — checklist, common mistakes, practical exercise
+6. **[Views in detail](views_fundamentals.md)** — the full HTTP cycle, GET and POST, redirect, a thin view
+7. **[QuerySet in depth](queryset_deep.md)** — normalization, N+1, select_related, prefetch_related, F(), transactions
+8. **[PostgreSQL](postgresql.md)** — Docker, configuring Django, moving data
+9. **[Class-Based Views](cbv.md)** — CBV vs FBV, Generic Views, Mixins, hooks
+10. **[Checkpoint](checkpoint.md)** — checklist, common mistakes, practical exercise
+
+---
+
+**Theory for this step:** [Part III. Models, Database and ORM](../../03_database_and_orm/README.md) and [Part VI. Application Architecture](../../06_application_architecture/README.md): relationships, QuerySet, transactions, selectors and services.
+
+**Next →** [Domain Design](domain_design.md) — before adding notebooks and tags, let's decide on paper which entities we need and how they relate.

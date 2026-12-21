@@ -1,5 +1,7 @@
 # Celery architecture
 
+What you already have: `notes_chat_app` with the chat; the `Reminder` model for notes was designed back in [Step 3](../03_crud_and_architecture/domain_design.md). What this page adds: **why a reminder cannot be sent from a view**, and how Celery does that work in the background.
+
 ## The problem: why a Django view cannot send email
 
 Django is built on the **Request → Response** model. Each HTTP request occupies one thread of execution. Until the view returns a response, the browser waits. That is why every operation inside a view has to finish as quickly as possible.
@@ -253,3 +255,7 @@ If both used DB 0, Redis could mix up chat WebSocket messages with Celery remind
 - [Celery: Periodic Tasks (Beat)](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html)
 - [Celery: Workers Guide](https://docs.celeryq.dev/en/stable/userguide/workers.html)
 - [Redis: Select DB](https://redis.io/commands/select/): understanding Redis databases
+
+---
+
+**Next →** [Implementation](implementation.md) — the architecture is clear; let's wire Celery into the project file by file.

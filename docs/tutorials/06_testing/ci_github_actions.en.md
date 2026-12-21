@@ -1,5 +1,7 @@
 # GitHub Actions CI
 
+What you already have: the whole test suite that you run by hand. What this page adds: **CI** — the same tests automatically on every `git push`.
+
 > **Goal:** every `git push` that changes the application code automatically runs the same tests
 > you have just learned to write. On a clean GitHub machine, without you.
 

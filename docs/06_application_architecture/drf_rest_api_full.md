@@ -1,5 +1,7 @@
 # Django REST Framework — REST API на Django
 
+**Що вже є.** Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого мобільного застосунку. Розділ можна прочитати зараз, бо він спирається на ті самі шари, або повернутися після [Частини VII](../07_auth_and_security/README.md), де пояснено права доступу й токени, які тут уже використовуються.
+
 > **Для кого:** читачі, які вже мають Django-застосунок з моделями, views і шаблонами (Частини II–V) і хочуть віддати ті самі дані **програмам**: мобільному застосунку, фронтенду на JavaScript, Telegram-боту, дашборду.
 >
 > **Головне питання глави:** як додати до Django REST API так, щоб він був безпечним (кожен бачить лише свої дані), тонким (без бізнес-логіки у view) і узгодженим з рештою застосунку?
@@ -637,3 +639,7 @@ flowchart TD
 - [Django Testing](../08_testing_and_quality/django_testing_full.md) — `APITestCase` і тестова база.
 - [Django Ninja](django_ninja_templates_full.md) — альтернативний підхід до API на Django.
 - Документація: [Django REST framework](https://www.django-rest-framework.org/), [drf-spectacular](https://drf-spectacular.readthedocs.io/).
+
+---
+
+**Далі →** [Serializers](django_serializers_full.md) — API працює; тепер докладно про межу між HTTP і доменом: як серіалізатор перевіряє вхід і форматує вихід.

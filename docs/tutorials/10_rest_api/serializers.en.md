@@ -1,5 +1,7 @@
 # Serializers
 
+What you already have: `notes_chat_app` in Docker with selectors and services. What this page adds: **DRF and a serializer** — turning a note into JSON and validating incoming data.
+
 ## Installing DRF { #install }
 
 ```bash

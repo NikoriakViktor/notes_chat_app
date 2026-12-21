@@ -1,5 +1,7 @@
 # Дозволи та Групи — Permissions & Groups
 
+Що вже є: вхід, сесія і `request.user` у кожному view. Що додає ця сторінка: **права й групи** — як закрити доступ до чужих об'єктів і як Django `Group` дає спільний доступ, як-от сімейний список покупок.
+
 > **Для кого:** Читачі, що вивчають як контролювати доступ до ресурсів у Django.
 >
 > **Головне питання цього документа:** Як зробити так, щоб Аліса могла редагувати лише **свої** нотатки, а не нотатки Боба?
@@ -225,3 +227,7 @@ erDiagram
 | `notes_app/selectors.py` | `get_user_notes` (Q filter), `get_user_groups`, `get_group_with_members` |
 | `notes_app/forms.py` | `GroupCreateForm`, `GroupAddMemberForm` |
 | `notes_app/templates/notes_app/` | `group_list.html`, `group_form.html`, `group_detail.html` |
+
+---
+
+**Далі →** [JWT і токени для API](jwt_tokens_full.md) — сесія працює в браузері; мобільному застосунку Тараса потрібен інший спосіб довести, хто він.

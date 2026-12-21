@@ -1,5 +1,7 @@
 # Caching in Django
 
+**What you already have.** Dmytro's selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is how and when a cache helps, and how not to show his mother a stale shopping list.
+
 > **Who it's for:** readers who already have a working application with selectors and services ([Services and Selectors](services_selectors_full.md)) and see the same heavy work repeated on every request.
 >
 > **The chapter's main question:** when a cache really helps, how to enable it in Django, and how not to serve stale data to users.
@@ -359,3 +361,7 @@ The cache is not reset between tests like the DB is. Without `cache.clear()` in 
 - [Redis and Channels](../tutorials/09_deployment/redis.md): how Redis already works in the project.
 - [JWT and API tokens](../07_auth_and_security/jwt_tokens_full.md): the second part of the same minimal project.
 - Documentation: [Django's cache framework](https://docs.djangoproject.com/en/5.2/topics/cache/).
+
+---
+
+**Next →** [Django Ninja](django_ninja_templates_full.md) — the last chapter of the part: an alternative to DRF for APIs on Django, and HTML responses through the same layer.

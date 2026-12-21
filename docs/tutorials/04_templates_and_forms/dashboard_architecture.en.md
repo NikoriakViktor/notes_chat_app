@@ -1,5 +1,7 @@
 # Dashboard Architecture
 
+What you already have: templates and crispy forms. What this page adds: **a SaaS dashboard** — sidebar, topbar and content in `layouts/dashboard.html`.
+
 > **SaaS Dashboard** is a UI pattern for applications:
 > a fixed sidebar on the left, a topbar on top, scrollable content in the center.
 > Gmail, Notion, Linear — all of them are built on this pattern.
@@ -387,4 +389,4 @@ Child templates (level 3) write **only the content**. Sidebar, topbar, Bootstrap
 ## Navigation
 
 - Previous: [Crispy Forms](crispy_forms.md)
-- Next: [Context Processor](context_processor.md)
+- Next: [Context Processor](context_processor.md) — the sidebar shows notebooks and tags on every page; how to pass them without repeating code in every view.

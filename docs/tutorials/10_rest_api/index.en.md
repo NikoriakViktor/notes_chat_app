@@ -93,3 +93,7 @@ Two entry points, one logic. If an access rule changes in a selector tomorrow, i
 ## What's next in the story
 
 The API works: Taras sees the notes in his mobile app. But Dmytro notices that most of the new code is now serializers, JSON and input validation, while Taras needs neither templates nor forms. Dmytro decides to try a framework built specifically for APIs: FastAPI. The story continues in the News Hub book: [the notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/), with the same notes, Pydantic schemas instead of serializers, and SQLAlchemy instead of the Django ORM.
+
+---
+
+**Next →** [Serializers](serializers.md) — we start with how a note becomes JSON and how the data coming from Taras's app is checked.

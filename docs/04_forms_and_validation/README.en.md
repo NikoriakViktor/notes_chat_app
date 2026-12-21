@@ -141,4 +141,4 @@ CSRF (Part IV) → Part VII: security (Cross-Site Request Forgery)
 
 ---
 
-**Next →** [Part V. Templates and Frontend](../05_frontend_and_templates/README.md) — how the response is rendered into HTML.
+**Next →** [Django Forms](django_forms_full.md) — the path from the raw strings of a POST request to `cleaned_data` ready to be saved. Then [Crispy Forms](crispy_forms_full.md), so the forms look tidy, and after them [Part V. Templates and Frontend](../05_frontend_and_templates/README.md): how the response is rendered into HTML.

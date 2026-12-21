@@ -159,4 +159,4 @@ collectstatic (Part V) → Nginx serves /static/ (Part X)
 
 ---
 
-**Next →** [Part VI. Application Architecture](../06_application_architecture/README.md) — how to split responsibilities between layers.
+**Next →** [HTML basics](html_basics_full.md) — we start with the markup that templates generate, then CSS, Django Templates and Bootstrap. After the last chapter of the part comes [Part VI. Application Architecture](../06_application_architecture/README.md): how to split responsibilities between layers.

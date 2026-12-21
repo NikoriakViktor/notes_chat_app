@@ -1,5 +1,7 @@
 # JWT and API tokens
 
+What you already have: sessions and permissions for the browser. What this page adds: **a token instead of a cookie**, for clients without a browser, such as Taras's mobile app. CSRF and XSS are only mentioned here; [Security Architecture](django_security_architecture_full.md) and [Security Foundations](security_foundations_full.md), later in this part, explain these attacks.
+
 > **Who it's for:** readers who already have a DRF REST API ([REST API: Django REST Framework](../06_application_architecture/drf_rest_api_full.md)) with session login and want to open it to a mobile app, a bot or a frontend on another domain.
 >
 > **The chapter's main question:** how a token differs from a session, how a JWT is built, and how to connect it to DRF through `djangorestframework-simplejwt`.
@@ -400,3 +402,7 @@ print(json.loads(base64.urlsafe_b64decode(payload)))
 - [Sessions](sessions_flow_full.md): the alternative for the browser.
 - [OWASP Top 10](owasp_top_10_full.md): A01 and A07.
 - Documentation: [Simple JWT](https://django-rest-framework-simplejwt.readthedocs.io/), [DRF Authentication](https://www.django-rest-framework.org/api-guide/authentication/).
+
+---
+
+**Next →** [Security Architecture](django_security_architecture_full.md) — from login and permissions to the protections Django turns on by itself: CSRF, XSS, clickjacking, HTTPS settings.

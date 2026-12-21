@@ -323,4 +323,4 @@ The main advantage of async HTTP: `asyncio.gather()` lets you run several reques
 
 For production: use `return_exceptions=True` in gather so that one unavailable API does not break the whole response.
 
-→ [08_benchmarking.md](async_08_benchmarking_full.md)
+**Next →** [Benchmarking](async_08_benchmarking_full.md) — how to make sure async really paid off rather than just making the code harder.

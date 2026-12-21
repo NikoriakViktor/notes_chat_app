@@ -66,7 +66,14 @@ http://localhost:8000/admin/          →  Django Admin (з select_related)
 3. **[Django моделі](models.md)** — повний код усіх моделей, ORM QuerySet API
 4. **[Міграції](migrations.md)** — Migration Lifecycle, DAG залежностей, перший запуск з SQLite
 5. **[Services і Selectors](services_and_selectors.md)** — архітектура шарів, READ/WRITE flow, повний код
-6. **[QuerySet глибоко](queryset_deep.md)** — нормалізація, N+1, select_related, prefetch_related, F(), transactions
-7. **[PostgreSQL](postgresql.md)** — Docker, налаштування Django, перенесення даних
-8. **[Class-Based Views](cbv.md)** — CBV vs FBV, Generic Views, Mixins, хуки
-9. **[Чекпоінт](checkpoint.md)** — чеклист, типові помилки, практичне завдання
+6. **[Views детально](views_fundamentals.md)** — повний HTTP-цикл, GET і POST, redirect, тонкий view
+7. **[QuerySet глибоко](queryset_deep.md)** — нормалізація, N+1, select_related, prefetch_related, F(), transactions
+8. **[PostgreSQL](postgresql.md)** — Docker, налаштування Django, перенесення даних
+9. **[Class-Based Views](cbv.md)** — CBV vs FBV, Generic Views, Mixins, хуки
+10. **[Чекпоінт](checkpoint.md)** — чеклист, типові помилки, практичне завдання
+
+---
+
+**Теорія до цього кроку:** [Частина III. Models, Database та ORM](../../03_database_and_orm/README.md) і [Частина VI. Архітектура застосунку](../../06_application_architecture/README.md) — зв'язки, QuerySet, транзакції, selectors і services.
+
+**Далі →** [Проєктування домену](domain_design.md) — перш ніж додавати блокноти й теги, вирішимо на папері, які сутності потрібні і як вони пов'язані.

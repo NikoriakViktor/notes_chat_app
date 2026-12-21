@@ -1,5 +1,7 @@
 # Ngrok
 
+Що вже є: стек за nginx на `localhost`. Що додає ця сторінка: **ngrok** — публічний HTTPS-тунель і пов'язані з ним налаштування CSRF.
+
 > **Навіщо ngrok:** `localhost:80` недоступний з інтернету.
 > ngrok створює публічний HTTPS URL що тунелює до твого nginx.
 
@@ -213,3 +215,7 @@ http://localhost:4040   ← ngrok web UI
 - [ngrok: Traffic Inspector](https://ngrok.com/docs/agent/web-inspection-interface/) — dashboard на :4040
 - [Django: CSRF_TRUSTED_ORIGINS](https://docs.djangoproject.com/en/5.2/ref/settings/#csrf-trusted-origins) — налаштування довірених origins
 - [Django: ALLOWED_HOSTS](https://docs.djangoproject.com/en/5.2/ref/settings/#allowed-hosts) — захист від Host header attacks
+
+---
+
+**Далі →** [Entrypoint](entrypoint.md) — що відбувається всередині контейнера `web` при кожному старті.

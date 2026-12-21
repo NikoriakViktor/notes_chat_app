@@ -1,5 +1,7 @@
 # PostgreSQL Indexes — The Deep Mechanics
 
+**What you already have.** You can read a query plan with `EXPLAIN ANALYZE` and have seen a `Seq Scan`. With thousands of notes such a query slows down; here you can see how indexes fix that and when they hurt.
+
 > Indexes exist to avoid reading every row on disk.
 > This document explains WHY indexes are so effective (B-Tree, GIN),
 > when to add them, when not to, and how to check their effectiveness with EXPLAIN ANALYZE.
@@ -475,3 +477,7 @@ Index(fields=['user', 'status', 'updated_at'])
 8. How do you check whether a specific query uses an index?
 9. Why use `include` in `models.Index`, and what is an Index-Only Scan?
 10. Why do too many indexes slow the system down?
+
+---
+
+**Next →** [Transactions](transactions_concurrency_full.md) — reads are fast now; what is left is keeping writes consistent, even when two people change the same data at the same time.

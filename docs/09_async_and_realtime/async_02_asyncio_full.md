@@ -322,4 +322,4 @@ CPU-bound задачі потрібно виносити в `ProcessPoolExecutor
 
 Головна небезпека: `time.sleep()` і CPU-bound код блокують event loop — async не рятує від цього.
 
-→ [03_asgi.md](async_03_asgi_full.md)
+**Далі →** [asyncio: Event Loop](asyncio_event_loop.md) — поглиблено про те, як event loop перемикає задачі. Цю главу можна відкласти: для решти частини вистачає цієї сторінки, тоді переходь одразу до [ASGI](async_03_asgi_full.md).

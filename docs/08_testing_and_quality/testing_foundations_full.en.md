@@ -1,5 +1,7 @@
 # Testing foundations: a complete study guide
 
+What you already have: an application with login, permissions and groups that his mother and Taras use every day. What this page adds: **why tests exist and how to think about them**. This is a large reference chapter: on a first read the sections on philosophy and mindset are enough; `unittest`, `pytest`, Django tests and Selenium have their own shorter pages next.
+
 > This file is a self-contained reference on the philosophy, tools, and practice of testing.
 > From the first `assert` to Selenium → it is all here.
 >
@@ -1292,3 +1294,7 @@ Testing is an engineering discipline for managing uncertainty. It gives you:
 | Architectural pressure | Poor design is hard to test → you can see where the problem is |
 
 **Next step:** `basics/01_first_test.py` → your first test that runs.
+
+---
+
+**Next →** [unittest](unittest_basics_full.md) — the first test you run, with the Python standard library and nothing to install.

@@ -1,5 +1,7 @@
 # QuerySet глибоко: N+1, нормалізація, транзакції
 
+Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: **QuerySet глибоко** — нормалізація, проблема N+1, `select_related`/`prefetch_related` і транзакції.
+
 > Цей розділ охоплює три ключові концепції: нормалізацію схеми БД, вирішення N+1 проблеми та атомарні операції.
 
 ---
@@ -404,5 +406,5 @@ with transaction.atomic():  # select_for_update ВИМАГАЄ atomic!
 
 ## Навігація
 
-- Попередня: [Services і Selectors](services_and_selectors.md)
-- Наступна: [PostgreSQL](postgresql.md)
+- Попередня: [Views детально](views_fundamentals.md)
+- Наступна: [PostgreSQL](postgresql.md) — транзакції й одночасний доступ по-справжньому працюють на PostgreSQL; час перейти з SQLite.

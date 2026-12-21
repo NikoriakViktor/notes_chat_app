@@ -1,5 +1,7 @@
 # Domain Model
 
+Що вже є: компоненти й шари. Що додає ця сторінка: **модель даних** — ER-діаграма, поля і що відбувається при видаленні.
+
 Джерело: `notes_app/models.py`.
 
 ---
@@ -174,3 +176,7 @@ Index: `(group, timestamp)` — `chat_group_ts_idx`.
 | `ShoppingList` | через `group` FK **і** через `shared_with` M2M (прямо з користувачами) |
 | `TodoList` | через `shared_with` M2M (прямо з користувачами) |
 | `ChatMessage` | через групу (`Group` membership) |
+
+---
+
+**Далі →** [Feature Map](feature_map.md) — що з цього бачить користувач: функції і де вони в коді.

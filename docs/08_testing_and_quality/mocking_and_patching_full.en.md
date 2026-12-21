@@ -1,5 +1,7 @@
 # Mock and patch: how to substitute email, APIs, and payments in tests
 
+What you already have: Django tests for models, forms and views. What this page adds: **mock and `patch`** — how to replace email, an external API or a payment so the test does not depend on the outside world.
+
 > After this file you will understand what a mock is, when you need one, how `patch` works, why it matters to mock the right path, and how not to turn your tests into a fake show.
 
 ---
@@ -362,3 +364,7 @@ flowchart TD
 3. What does "patch where used" mean?
 4. How does `return_value` differ from `side_effect`?
 5. Why shouldn't a mock be used for everything?
+
+---
+
+**Next →** [Test Data](test_data_and_fixtures_full.md) — every test needs data, users and notes; how to prepare it without duplicating code.

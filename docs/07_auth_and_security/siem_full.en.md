@@ -1,5 +1,7 @@
 # SIEM — Security Information and Event Management Systems
 
+What you already have: protections that fire on every request. What this page adds: **SIEM** — how to collect and analyse security logs to notice an attack before the users do. This is an overview for later: for Notes Chat App, the `django.security` logger at the end of the page is enough.
+
 > **SIEM** (Security Information and Event Management) is a tool that collects logs from across your server, analyzes them in real time and alerts the administrator about suspicious activity.
 >
 > **Analogy:** Imagine your house has 100 video cameras. A SIEM is the security guard who watches all the screens at once and presses the alarm button when they notice something suspicious.
@@ -282,3 +284,7 @@ LOGGING = {
 ```
 
 For production, connect ELK or Splunk following the scheme above.
+
+---
+
+**Next →** [Part VIII. Testing and Quality](../08_testing_and_quality/README.md) — now only the family sees his mother's shopping list. But one bad change in a selector and the rule breaks without anyone noticing. The next part is about proving that access works and checking it after every change.

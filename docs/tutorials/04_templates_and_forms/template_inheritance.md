@@ -1,5 +1,7 @@
 # Template Inheritance
 
+Що вже є: CRUD нотаток із Кроку 3 і `base.html` з Кроку 2. Що додає ця сторінка: **трирівнева ієрархія шаблонів** — `base` → `layout` → сторінка, щоб навігацію не копіювати в кожен файл.
+
 > **"Не повторюй HTML — успадковуй."**
 > Django дозволяє будувати шаблони як дерево: батько визначає структуру, дитина — контент.
 
@@ -549,3 +551,7 @@ notes_chat_app/
 - [Django: Built-in template tags](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/) — `{% include %}`, `{% load %}`, `{% static %}`
 - [Django: TEMPLATES settings](https://docs.djangoproject.com/en/5.2/ref/settings/#templates) — DIRS, APP_DIRS, context_processors
 - [Django: Template loaders](https://docs.djangoproject.com/en/5.2/ref/templates/api/#loader-types) — як Django знаходить шаблони
+
+---
+
+**Далі →** [Еволюція форм (Tier 1→3)](forms_evolution.md) — каркас сторінок готовий; тепер — форми в ньому, від сирого HTML до crispy.

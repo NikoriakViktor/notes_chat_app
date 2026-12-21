@@ -1,5 +1,7 @@
 # Context Processor
 
+What you already have: a dashboard with a sidebar. What this page adds: **a context processor** — data for the sidebar in every template's context, without the views.
+
 > **Problem:** The sidebar shows the list of notebooks and tags on EVERY page.
 > If you pass them from every view, the code is duplicated in 20 places.
 
@@ -211,4 +213,4 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'     # Production: collectstatic
 ## Navigation
 
 - Previous: [Dashboard Architecture](dashboard_architecture.md)
-- Next: [Components](components.md)
+- Next: [Components](components.md) — repeated pieces of UI (the empty state, pagination) move into components.

@@ -73,7 +73,7 @@ notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery,
 | 5 | [Auth + безпека](#крок-5-автентифікація-та-безпека) | мама й Тарас теж хочуть користуватися — кожен має бачити своє | notes_chat_app | IDOR, Q-filter, Groups | VII | IDOR-тест падає без fix, проходить після |
 | 6 | [Тестування](#крок-6-тестування) | його зміна може зламати мамин список покупок | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ тестів зелені |
 | 7 | [WebSocket](#крок-7-async-та-websocket) | «Я вже купила молоко!» — дзвінки замість повідомлень у чаті | notes_chat_app | Channels, Redis, ASGI | IX | consumer-тест проходить |
-| 8 | [Celery](#крок-8-celery-та-фонові-задачі) | мама забула про «прийом у лікаря о 10:00» | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | IX | нагадування надходять по email + toast у браузері |
+| 8 | [Celery](#крок-8-celery-та-фонові-задачі) | мама забула про «прийом у лікаря о 10:00» | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | VI | нагадування надходять по email + toast у браузері |
 | 9 | [Deployment](#крок-9-deployment-та-ci) | застосунок живе лише на ноутбуці | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
 | 10 | [REST API](#крок-10-rest-api) | Тарас: «Дай мені JSON» для мобільного застосунку | notes_chat_app | DRF: серіалізатори, ViewSet, роутер; далі JWT і кеш | VI, VII | `test_api` — 4 тести зелені |
 
@@ -501,10 +501,10 @@ POST /api/notes/<id>/pin/   закріпити / відкріпити
 
 | Крок | DB | Auth | Форми | Тести | Deploy | Фоновий процес |
 |-----:|----|----|-------|-------|--------|----------------|
-| 1 | SQLite (не використовується) | — | — | — | runserver | — |
-| 2 | SQLite | — | Admin | — | runserver | — |
+| 1 | SQLite | — | — | — | runserver | — |
+| 2 | SQLite | — | Admin + ModelForm | — | runserver | — |
 | 3 | PostgreSQL | — | raw HTML | TestCase | runserver | — |
-| 4 | PostgreSQL | — | ModelForm + crispy | Form tests | runserver | — |
+| 4 | SQLite | — | ModelForm + crispy | Form tests | runserver | — |
 | 5 | PostgreSQL | login_required + Q-filter | ModelForm | IDOR test | runserver | — |
 | 6 | PostgreSQL | ✓ | ✓ | 200+ tests | runserver | — |
 | 7 | PostgreSQL | ✓ | ✓ | + consumer | Daphne ASGI | — |
@@ -522,3 +522,7 @@ POST /api/notes/<id>/pin/   закріпити / відкріпити
 - **[Книга Django](../index.md)** — теоретична база для поглиблення знань
 - **[Лабораторні роботи](../labs/README.md)** — практика без покрокових підказок
 - **[Маршрут нотаток на FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)** — продовження історії: Дмитро пробує фреймворк, створений саме для API (книга News Hub)
+
+---
+
+**Далі →** [Крок 0 — Середовище](../00_getting_started/local_setup.md) — маршрут починається з робочого місця: Python, віртуальне середовище і Docker, без яких не запуститься жоден крок.

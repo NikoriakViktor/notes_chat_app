@@ -274,4 +274,4 @@ ASGI solves this problem: one event loop serves thousands of connections. While 
 
 To deploy ASGI Django, people use Uvicorn (speed), Daphne (WebSockets), or Hypercorn (HTTP/2). The entry point is the `asgi.py` file.
 
-→ [04_django_async_views.md](async_04_django_async_views_full.md)
+**Next →** [Django Async Views](async_04_django_async_views_full.md) — the server can do async; now, how to write an async view and when it really helps.

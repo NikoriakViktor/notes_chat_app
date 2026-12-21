@@ -141,4 +141,4 @@ CSRF (Частина IV) → Частина VII: security (Cross-Site Request Fo
 
 ---
 
-**Далі →** [Частина V. Templates і Frontend](../05_frontend_and_templates/README.md) — як відповідь рендериться у HTML.
+**Далі →** [Django Forms](django_forms_full.md) — шлях від сирих рядків POST-запиту до `cleaned_data`, готових до запису. Потім — [Crispy Forms](crispy_forms_full.md), щоб форми виглядали охайно, а після них [Частина V. Templates і Frontend](../05_frontend_and_templates/README.md): як відповідь рендериться у HTML.

@@ -1,5 +1,7 @@
 # Development Workflow
 
+What you already have: the full stack with demo data. What this page adds: **the everyday work cycle** — the first start, code changes, useful commands and debugging.
+
 > A practical guide to day-to-day work with the `notes_chat_app` production stack.
 > This section contains unique content: real workflows, debug tips and useful commands.
 
@@ -269,3 +271,7 @@ https://your-domain.ngrok-free.app
 - [Docker Compose: CLI reference](https://docs.docker.com/reference/cli/docker/compose/) — up, down, exec, run, logs, ps, restart
 - [Docker: docker logs](https://docs.docker.com/reference/cli/docker/container/logs/) — `--since`, `--follow`, `--tail`
 - [Django: Management commands](https://docs.djangoproject.com/en/5.2/ref/django-admin/) — check, showmigrations, makemigrations, migrate, shell, dbshell
+
+---
+
+**Next →** [Production Checklist](production_checklist.md) — before opening the app to his mother and Taras, check the production settings.

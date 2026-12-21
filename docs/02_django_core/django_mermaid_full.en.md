@@ -1,5 +1,7 @@
 # Django Architecture — Mermaid Diagrams
 
+**What you already have.** The Django pipeline has been taken apart layer by layer. This page shows the same concepts as diagrams; some of them (ORM, Celery, scaling) run ahead and will be useful later.
+
 > All diagrams visualize concepts from `django_architecture.md`.
 
 ---
@@ -622,3 +624,7 @@ graph TD
     class App1,App2,App3,App4 success;
     class Redis_Cluster warning;
 ```
+
+---
+
+**Next →** [Part III. Models, Database, and ORM](../03_database_and_orm/README.md) — Dmytro's first page works, but the notes are not stored anywhere yet. They have to survive a server restart, so next come the database and the ORM.

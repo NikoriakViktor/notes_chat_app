@@ -1,5 +1,7 @@
 # ModelForm і CRUD
 
+Що вже є: модель `Note`, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: **власний CRUD для користувачів** — форма на основі моделі, створення, редагування й видалення з Bootstrap-шаблонами.
+
 > На цій сторінці ти побудуєш повноцінний CRUD для `Note`:
 > форму створення/редагування (ModelForm), захист від дублікатів (PRG),
 > Flash-повідомлення і Bootstrap-шаблони.
@@ -1027,3 +1029,7 @@ DELETE:  GET  /notes/42/delete/  → note_delete view → підтверджен
 | `hello_app/templates/hello_app/note_detail.html` | Деталь з Breadcrumb — **НОВИЙ** |
 | `hello_app/templates/hello_app/note_form.html` | Bootstrap Form — **НОВИЙ** |
 | `hello_app/templates/hello_app/note_confirm_delete.html` | Видалення — **НОВИЙ** |
+
+---
+
+**Далі →** [Контрольна точка](checkpoint.md) — перевір, що CRUD працює, і відповідай на питання кроку.

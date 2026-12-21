@@ -1,5 +1,7 @@
 # Bootstrap Advanced
 
+What you already have: a dashboard with components. What this page adds: **a separate hands-on project, `django_bootstrap_project`** — Bootstrap 5 step by step, Unfold Admin and Debug Toolbar. This is a deep dive: if your dashboard already works, you can do this page later.
+
 > This section covers material from `django_bootstrap_project` — a practical project where Bootstrap is included via a CDN, and Unfold Admin and the Debug Toolbar are configured.
 
 ---
@@ -886,4 +888,4 @@ Go to **http://localhost:8000/notes/** — a black DJDT panel will appear on the
 ## Navigation
 
 - Previous: [Components](components.md)
-- Next: [Checkpoint](checkpoint.md)
+- Next: [Checkpoint](checkpoint.md) — check the step.

@@ -1,5 +1,7 @@
 # test_views.py — Integration тести через Test Client
 
+Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: **integration-тести views** через Test Client — запит, вхід, права, відповідь.
+
 ---
 
 ## Django Test Client

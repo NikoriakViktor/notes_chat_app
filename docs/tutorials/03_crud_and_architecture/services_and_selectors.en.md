@@ -1,5 +1,7 @@
 # Services and Selectors
 
+What you already have: models and tables for notes, notebooks and tags. What this page adds: **the selectors (read) and services (write) layers**, so the view only coordinates the request. The theory of the layers is in [Part VI](../../06_application_architecture/README.md).
+
 > **Thin Views · Selectors Read · Services Write**
 > Each layer has **one responsibility**. Breaking this rule is the main cause of the "fat view" anti-pattern.
 
@@ -643,4 +645,4 @@ def note_delete(request, pk):
 ## Navigation
 
 - Previous: [Migrations](migrations.md)
-- Next: [QuerySet in depth](queryset_deep.md)
+- Next: [Views in detail](views_fundamentals.md) — the layers are ready; now, the view that calls them and the full HTTP cycle.

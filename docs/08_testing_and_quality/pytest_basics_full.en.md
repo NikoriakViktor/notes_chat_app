@@ -1,5 +1,7 @@
 # pytest: short tests, fixtures, and pytest-django
 
+What you already have: tests with `unittest`, `setUp()` and the assert methods. What this page adds: **pytest** — shorter syntax, fixtures, parametrization and connecting it to Django with `pytest-django`.
+
 > After this file you will be able to write tests with `pytest`, run them, use fixtures and parametrization, and hook pytest up to a Django project.
 
 ---
@@ -410,3 +412,7 @@ def test_is_even(number, expected):
 3. What is `conftest.py` for?
 4. When is parametrization better than several separate tests?
 5. Why do you need `@pytest.mark.django_db`?
+
+---
+
+**Next →** [Django Testing](django_testing_full.md) — now tests for Django itself: the test database, `Client`, models, forms and views.

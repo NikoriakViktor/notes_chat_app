@@ -1,5 +1,7 @@
 # Tests
 
+What you already have: the Celery task and browser reminders. What this page adds: **tests** — the task without a real SMTP server, the view and an E2E scenario.
+
 ## Unit tests for the task
 
 ```python
@@ -244,3 +246,7 @@ This is the standard Celery testing pattern: we test the function's logic, not t
 - [Celery: Testing](https://docs.celeryq.dev/en/stable/userguide/testing.html)
 - [Django: StaticLiveServerTestCase](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#liveservertestcase)
 - [Selenium: WebDriverWait](https://www.selenium.dev/documentation/webdriver/waits/)
+
+---
+
+**Next →** [Checkpoint](checkpoint.md) — check the step and answer the questions.

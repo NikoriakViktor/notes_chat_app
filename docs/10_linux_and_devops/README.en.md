@@ -217,10 +217,10 @@ SECRET_KEY = os.environ['SECRET_KEY']   # ← Exception if missing (no default!)
 
 ```text
 Linux basics → Docker → Docker Compose → Nginx → GitHub Actions CI
-Part X covers the entire Notes Chat App deployment stack (Step 8 of Zero to Hero)
+Part X covers the entire Notes Chat App deployment stack (Step 9 of Zero to Hero)
 ```
 
-**Zero to Hero:** Step 8 — Docker Compose, Nginx, GitHub Actions.
+**Zero to Hero:** [Step 9. Deployment](../tutorials/09_deployment/index.md) — Docker Compose, Nginx, GitHub Actions.
 
 ---
 
@@ -246,4 +246,6 @@ Part X covers the entire Notes Chat App deployment stack (Step 8 of Zero to Hero
 
 ---
 
-**Next →** [Notes Chat App Deep Dive](../12_final_project/README.md) — the final architectural walkthrough.
+**Next →** [Linux Mental Model](linux_01_mental_model_full.md) — we start with what Linux is and why almost every server runs it.
+
+After the Linux basics and Docker, the part moves on to [deployment](../11_deployment/README.md), followed by the hands-on [Zero to Hero](../tutorials/README.md) route and the [final Notes Chat App walkthrough](../12_final_project/README.md).

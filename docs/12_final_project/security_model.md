@@ -1,5 +1,7 @@
 # Security Model
 
+Що вже є: усі функції застосунку. Що додає ця сторінка: **модель безпеки** — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.
+
 ---
 
 ## Автентифікація
@@ -173,3 +175,7 @@ WebSocket з'єднання не підлягають CSRF (окремий пр�
 - [`OneToOneField`](https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [Міграції](https://docs.djangoproject.com/en/5.2/topics/migrations/), [`on_commit`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
 - [`LoginView` і `next`](https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView), [OWASP: Unvalidated Redirects](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
 - [DRF permissions](https://www.django-rest-framework.org/api-guide/permissions/), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html), [Channels authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html)
+
+---
+
+**Далі →** [Налаштування](setup.md) — як підняти все це в себе.

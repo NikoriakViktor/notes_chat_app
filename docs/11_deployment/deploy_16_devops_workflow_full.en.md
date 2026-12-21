@@ -1,5 +1,7 @@
 # 16. DevOps workflow
 
+What you already have: the stack in Docker Compose and tests in CI. What this page adds: **the DevOps workflow**, from `git push` to production: CI, CD, staging.
+
 ## Why you need this
 
 You wrote some code. You ran `git push`. Five minutes later the changes are already in production — automatically. No manual SSH, no copying files, no "I just deployed, please check". That is a **DevOps workflow**.
@@ -253,3 +255,7 @@ Write `deploy.sh` — a script for deploying to the server that runs git pull, m
 ## Short summary
 
 DevOps is a set of practices for delivering code quickly and safely. CI checks the tests on every push. CD automates deployment. Staging is a safe place for testing before production. Rollback is the retreat plan. The next step is the Kubernetes overview.
+
+---
+
+**Next →** [Kubernetes Overview](deploy_17_kubernetes_overview_full.md) — what to do when one server is no longer enough (for Notes Chat App, not soon).

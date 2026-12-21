@@ -1,5 +1,7 @@
 # Project Overview
 
+What you already have: every step of the route is done, and `notes_chat_app` works. What this page adds: **the view from above** — the roles, stack and patterns of the application on one page.
+
 `notes_chat_app` is a learning Django application that brings all the key topics of the book together in a single codebase: CRUD, authentication, sharing through groups, testing, and a real-time chat.
 
 ---
@@ -97,3 +99,7 @@ notes_chat_app/
 ├── requirements.txt
 └── .env.example
 ```
+
+---
+
+**Next →** [Architecture](architecture.md) — what the application is made of and who is responsible for what.

@@ -103,3 +103,9 @@
 9. **[Development Workflow](development_workflow.md)** — перший запуск, щоденна розробка, корисні команди
 10. **[Production Checklist](production_checklist.md)** — безпека, продуктивність, моніторинг, типові помилки
 11. **[Checkpoint](checkpoint.md)** — чеклист, фінальна таблиця, вітання
+
+---
+
+**Теорія до цього кроку:** [Частина X. Linux, DevOps і Deployment](../../10_linux_and_devops/README.md) і [Огляд Deployment](../../11_deployment/README.md) — Linux, Docker, Compose, Nginx.
+
+**Далі →** [Docker Compose](docker_compose.md) — почнемо зі схеми всього стеку і порядку, в якому стартують сервіси.

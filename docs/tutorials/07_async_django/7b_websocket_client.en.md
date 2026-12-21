@@ -1,5 +1,7 @@
 # 7B. The WebSocket JS client
 
+What you already have: the chat server. What this page adds: **the client in the browser** — JavaScript that opens the socket, shows the history and inserts messages safely.
+
 ---
 
 ## The vanilla JS WebSocket API

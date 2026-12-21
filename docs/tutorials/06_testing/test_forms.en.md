@@ -1,5 +1,7 @@
 # test_forms.py — Testing forms
 
+What you already have: model and service tests. What this page adds: **form tests** — validation and a safe queryset in choice fields.
+
 ---
 
 ## Two form modes: bound vs unbound

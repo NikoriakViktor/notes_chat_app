@@ -1,5 +1,7 @@
 # 05. Processes, Ports, and Services
 
+What you already have: files and permissions. What this page adds: **processes, ports and services** — what happens when `runserver` "listens" on port 8000.
+
 ## Why this matters
 
 When you run `python manage.py runserver`, a **process** starts — Django listens on **port** 8000. When you deploy to a server, Nginx and Gunicorn are processes too. To understand why "the site won't open" or "the port is already in use", you need to know how to manage processes and services.
@@ -249,3 +251,7 @@ What changed after `start`?
 ## Short summary
 
 A process is a running program with a unique PID. A port is a network address on which a process listens for connections. A service is a process managed by systemd (autostart, restart, logs). Understanding these three concepts means understanding how your Django lives on a server.
+
+---
+
+**Next →** [Package Managers](linux_06_package_managers_and_software_full.md) — to run Nginx or PostgreSQL, you first have to install them.

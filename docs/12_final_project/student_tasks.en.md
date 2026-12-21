@@ -1,5 +1,7 @@
 # Practice Tasks
 
+What you already have: the whole application, its architecture and its tests. What this page adds: **tasks at three levels** — changing the application yourself.
+
 Practical tasks for Notes Chat App at three difficulty levels.
 
 ---
@@ -73,3 +75,9 @@ Implement an async view for the note list:
 - The command is documented.
 - Tests / checks pass, or the blocker is described honestly.
 - Existing features do not break.
+
+---
+
+**Next →** [The notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/) — the story goes on. Taras got his JSON, and Dmytro noticed that most of the new code is serializers and input validation, while Taras needs neither templates nor forms. He tries a framework made precisely for APIs: the same notes, Pydantic schemas instead of serializers and SQLAlchemy instead of the Django ORM (the News Hub book).
+
+Practice without step-by-step hints: the [Labs](../labs/README.md).

@@ -1,5 +1,7 @@
 # Auth Basics — Authentication vs Authorization
 
+What you already have: a dashboard with the notes CRUD from Step 4, but without login, so everyone sees everything. What this page adds: **login and the session** — how Django finds out who came in.
+
 > **The main question:** Who are you, and what are you allowed to do?
 >
 > These two questions are the foundation of any security system.

@@ -1,5 +1,7 @@
 # Django Tasks — Celery and Asynchronous Tasks
 
+**What you already have.** Services are already called from views and from the API. But some work cannot be done during a request: in the story it is the reminder to his mother about the "doctor's appointment at 10:00", which has to arrive at the right time, not when someone happens to open a page. Here is Celery: a task goes into a queue and delegates the work to a service. Step by step with Redis and reminders: [Zero to Hero step 8](../tutorials/08_background_tasks/index.md).
+
 > `tasks.py` is the transport layer for background operations.
 > A task contains no business logic. It only queues the work
 > and delegates execution to a Service.
@@ -697,3 +699,7 @@ def <model>_create(*, <field>: <type>) -> <Model>:
 | Selectors (reading data inside a task) | [DJANGO_SELECTORS.md](django_selectors_full.md) |
 | The full picture of the business layer | [DJANGO_SERVICES_SELECTORS.md](services_selectors_full.md) |
 | Project structure (`infrastructure/celery/`) | [DJANGO_PROJECT_STRUCTURE.md](../02_django_core/project_structure_full.md) |
+
+---
+
+**Next →** [Caching](django_cache_full.md) — services and selectors work with HTTP, the API and background tasks; now, how not to repeat the same heavy work on every request.

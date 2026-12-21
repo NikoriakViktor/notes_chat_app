@@ -1,5 +1,7 @@
 # ViewSet and router
 
+What you already have: `NoteSerializer`. What this page adds: **`NoteViewSet` and the router** — the `/api/notes/` URLs on top of the same selectors and services.
+
 ## `NoteViewSet`: coordination only { #viewset }
 
 !!! tip "Interactive diagram"

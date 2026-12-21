@@ -1,5 +1,7 @@
 # 06 — sync_to_async: the bridge between sync and async code
 
+What you already have: async views and the async ORM methods (`aget`, `acount`…). What this page adds: **`sync_to_async` and `async_to_sync`**, the bridges between synchronous and asynchronous code.
+
 ## Why this matters
 
 Not all code can simply be "made async". Some libraries work only synchronously. There are database transactions. There is legacy code.
@@ -283,4 +285,4 @@ Explain: why is `thread_sensitive=True` the default? What can go wrong if ORM qu
 
 The main rule: minimize the number of sync/async boundary crossings. Gather all the sync work into one function and make a single call instead of several.
 
-→ [07_async_http_clients.md](async_07_async_http_clients_full.md)
+**Next →** [Async HTTP Clients](async_07_async_http_clients_full.md) — the most common real case: several external HTTP requests at once.

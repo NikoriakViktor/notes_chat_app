@@ -1,5 +1,7 @@
 # 06. Package Managers and Installing Software
 
+What you already have: processes and services. What this page adds: **package managers** — `apt` for system programs and `pip` in a virtualenv for Python libraries.
+
 ## Why this matters
 
 A server has no App Store and no `.exe` files. To install Nginx, Python, PostgreSQL, or any other program, you use a **package manager**. For Python libraries — `pip`.
@@ -248,3 +250,7 @@ Open two terminals. In one, activate the virtualenv and enter `which python`. In
 ## Short summary
 
 `apt` is for system programs (Nginx, PostgreSQL, Git). `pip` is for Python libraries (Django, requests). A virtualenv isolates each project's libraries. Always activate `.venv` before working on a project. The next step is SSH and connecting to a server.
+
+---
+
+**Next →** [SSH and Servers](linux_07_ssh_and_remote_server_full.md) — so far everything was local; now, a real server over SSH.

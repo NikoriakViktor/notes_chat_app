@@ -1,5 +1,7 @@
 # 02. The Terminal and the Shell
 
+What you already have: an understanding of what Linux is and why a server needs it. What this page adds: **the terminal and the shell** — how any command is read.
+
 ## Why this matters
 
 The terminal is your main tool for working with Linux. Everything you'll do on a server — connecting, running programs, viewing files, managing services — happens through the terminal.
@@ -305,3 +307,7 @@ What did this command do? Break down its structure: where is the command, where 
 ## Short summary
 
 The terminal isn't scary. It's just a text-based way to control Linux. The shell reads your commands and executes them. The structure of a command is always the same: name + options + arguments. The next step is learning to find your way around the filesystem.
+
+---
+
+**Next →** [Filesystem](linux_03_filesystem_navigation_full.md) — the first commands: where you are and how to move around the file tree.

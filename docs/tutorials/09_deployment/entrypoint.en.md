@@ -1,5 +1,7 @@
 # Entrypoint
 
+What you already have: the whole stack, reachable from outside. What this page adds: **`entrypoint.sh`** — migrations, `collectstatic` and starting Uvicorn on every container start.
+
 > **`entrypoint.sh`** — a shell script that runs on every `docker compose up`.
 > It runs the preparation steps and then starts uvicorn.
 
@@ -232,3 +234,7 @@ In the real `entrypoint.sh`, `--reload` is added only when `UVICORN_RELOAD=1` (t
 - [Bash: set -e](https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin) — the errexit option
 - [Linux: exec (shell builtin)](https://man7.org/linux/man-pages/man3/exec.3.html) — replace the current process
 - [Django: collectstatic](https://docs.djangoproject.com/en/5.2/ref/contrib/staticfiles/#collectstatic) — the command and its options
+
+---
+
+**Next →** [Selenium in Docker](selenium_docker.md) — the E2E tests from Step 6 now have to work across containers.

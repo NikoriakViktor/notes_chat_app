@@ -66,5 +66,5 @@ bob   POST /api/notes/2/pin/      200   is_pinned: true
 
 ## What's next { #next }
 
+- [Notes Chat App: project overview](../../12_final_project/README.md): the next page, the whole application in one picture.
 - [JWT and API tokens](../../07_auth_and_security/jwt_tokens_full.md) and [Caching in Django](../../06_application_architecture/django_cache_full.md): two exercises for the API.
-- [Notes Chat App: project overview](../../12_final_project/README.md): the whole application in one picture.

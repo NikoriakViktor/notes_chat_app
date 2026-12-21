@@ -1,5 +1,7 @@
 # Async and Chat
 
+What you already have: the general request flows. What this page adds: **the chat in detail** — the files, `GroupChatConsumer`, the channel layer and the client.
+
 The WebSocket chat is the main async component of the project.
 
 ---
@@ -154,3 +156,7 @@ function escapeHtml(text) {
 ```
 
 Message content is inserted through `escapeHtml()`, not directly through `innerHTML`.
+
+---
+
+**Next →** [Background Tasks](background_tasks.md) — the application's second background mechanism: reminders.

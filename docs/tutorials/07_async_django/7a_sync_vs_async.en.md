@@ -1,5 +1,7 @@
 # 7A. Sync vs Async Django: an overview
 
+What you already have: `notes_chat_app` with tests, where every request is synchronous. What this page adds: **async next to sync** on the separate 7A project, to see the difference on the same notes before building the chat.
+
 ## What this project is about
 
 This is an already finished Django app for notes (Notes, Notebooks, Tags, TodoList, ShoppingList).

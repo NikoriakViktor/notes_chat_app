@@ -1,5 +1,7 @@
 # Practice project: testing notes_chat_app from model to Selenium
 
+What you already have: separate tools: `TestCase`, mocks, fixtures, Selenium, CI. What this page adds: **one end-to-end route** for testing a notes app, where they all work together.
+
 > After this file, you will assemble a complete learning scenario for testing a Django notes app: model, form, URL, view, permissions, a service with email, mock, Selenium E2E, Docker headless, and coverage.
 
 ---
@@ -1280,3 +1282,7 @@ Result: three parallel jobs — `Test on Python 3.11`, `3.12`, `3.13`.
 6. What is Branch Protection and how is it related to CI?
 7. Why must you not store `SECRET_KEY` directly in the YAML file?
 8. What is `matrix.python-version` for?
+
+---
+
+**Next →** [Part IX. Async and Real-Time](../09_async_and_realtime/README.md) — the tests guard his mother's list. But she still phones: "I've already bought the milk!", because the page has to be reloaded to see changes. The next part is about the server sending messages to the browser by itself.

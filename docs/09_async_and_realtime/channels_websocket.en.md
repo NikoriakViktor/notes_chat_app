@@ -1,5 +1,7 @@
 # Channels and WebSocket
 
+What you already have: the event loop, ASGI, async views and `sync_to_async`. What this page adds: **WebSocket and Django Channels** — a long-lived connection over which the server itself sends his mother's "I've already bought the milk" to everyone in the group. The chat is built step by step in [Step 7](../tutorials/07_async_django/index.md).
+
 > A WebSocket connection lives longer than an HTTP request, so it is handled by a Consumer.
 
 ## What you will learn
@@ -125,4 +127,4 @@ Then remove the second member from the group page without closing their chat tab
 
 ## Next
 
-Next: [Linux and DevOps](../10_linux_and_devops/README.md).
+**Next →** [Part X. Linux, DevOps and Deployment](../10_linux_and_devops/README.md) — the chat works, but only while Dmytro's laptop is open. For his mother to open the list and the chat at any time, the application has to live on a server; we start with Linux, which that server runs.

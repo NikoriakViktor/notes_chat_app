@@ -1,7 +1,9 @@
 # Lifecycle: From URL to Page
 
-> What happens between the moment a student presses Enter in the address bar
-> and the moment they see the page with their notes?
+**What you already have.** DNS, TCP, TLS and HTTP have been taken apart one by one. Here they become a single chain: what happens to Dmytro's request to `/notes/` from Enter to the rendered page.
+
+> What happens between the moment Dmytro presses Enter in the address bar
+> and the moment he sees the page with their notes?
 > These 8 steps are the foundation for every web developer.
 
 ---
@@ -164,6 +166,8 @@ location /static/ {
 ---
 
 ## Step 6: The Django ASGI stack
+
+This is only an overview of Django's layers; each one is covered separately: URLs and views in [Part II](../02_django_core/README.md), selectors in [Part VI](../06_application_architecture/README.md).
 
 The request reaches Django and passes through several layers:
 
@@ -416,3 +420,7 @@ What you will see:
 - [Django: Request and response](https://docs.djangoproject.com/en/5.2/ref/request-response/) — HttpRequest API
 - [Django: Middleware](https://docs.djangoproject.com/en/5.2/topics/http/middleware/) — writing middleware and its order
 - [nginx: proxy_pass](http://nginx.org/en/docs/http/ngx_http_proxy_module.html) — proxy configuration
+
+---
+
+**Next →** [Web servers and the kernel](server.md) — in steps 5–6 the request moves from nginx to Python; now, who actually accepts the connection: the OS kernel, Uvicorn or Gunicorn, and how a server differs from a framework.

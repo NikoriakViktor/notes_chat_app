@@ -1,5 +1,7 @@
 # Запуск Notes Chat App
 
+Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: **запуск** через Docker Compose.
+
 ## Docker — єдиний підтримуваний спосіб
 
 Notes Chat App потребує PostgreSQL і Redis. `settings.py` піднімає `Exception` якщо `DATABASE_URL` не встановлено — SQLite fallback відсутній.
@@ -101,3 +103,7 @@ docker compose exec web python manage.py test \
 ## Відоме обмеження
 
 Async HTTP demo файли (`async_views.py`, `async_selectors.py`, `async_services.py`) відсутні у поточному working tree. WebSocket chat — активний ASGI/async приклад.
+
+---
+
+**Далі →** [Тестування](testing_strategy.md) — як переконатися, що запущене працює правильно.

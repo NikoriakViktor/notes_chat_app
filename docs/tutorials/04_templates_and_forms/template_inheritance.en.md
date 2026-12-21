@@ -1,5 +1,7 @@
 # Template Inheritance
 
+What you already have: the notes CRUD from Step 3 and `base.html` from Step 2. What this page adds: **a three-level template hierarchy**, `base` → `layout` → page, so the navigation is not copied into every file.
+
 > **"Don't repeat HTML — inherit it."**
 > Django lets you build templates as a tree: the parent defines the structure, the child provides the content.
 
@@ -549,3 +551,7 @@ Without a namespace: if two apps have `note_list.html`, Django will find the fir
 - [Django: Built-in template tags](https://docs.djangoproject.com/en/5.2/ref/templates/builtins/) — `{% include %}`, `{% load %}`, `{% static %}`
 - [Django: TEMPLATES settings](https://docs.djangoproject.com/en/5.2/ref/settings/#templates) — DIRS, APP_DIRS, context_processors
 - [Django: Template loaders](https://docs.djangoproject.com/en/5.2/ref/templates/api/#loader-types) — how Django finds templates
+
+---
+
+**Next →** [Form Evolution (Tier 1→3)](forms_evolution.md) — the page skeleton is ready; now, the forms inside it, from raw HTML to crispy.

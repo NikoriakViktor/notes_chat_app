@@ -1,6 +1,8 @@
 # Lifecycle: від URL до сторінки
 
-> Що відбувається між тим як студент натискає Enter в адресному рядку
+**Що вже є.** DNS, TCP, TLS і HTTP розібрано по одному. Тут вони стають одним ланцюжком: що відбувається із запитом Дмитра до `/notes/` від Enter до відмальованої сторінки.
+
+> Що відбувається між тим як Дмитро натискає Enter в адресному рядку
 > і тим як бачить сторінку з нотатками?
 > Ці 8 кроків — фундамент будь-якого веб-розробника.
 
@@ -164,6 +166,8 @@ location /static/ {
 ---
 
 ## Крок 6: Django ASGI stack
+
+Тут лише огляд шарів Django; кожен розбирається окремо: URL і views — у [Частині II](../02_django_core/README.md), selectors — у [Частині VI](../06_application_architecture/README.md).
 
 Запит досягає Django і проходить крізь декілька шарів:
 
@@ -416,3 +420,7 @@ F12 → Network → перезавантаж сторінку
 - [Django: Request and response](https://docs.djangoproject.com/en/5.2/ref/request-response/) — HttpRequest API
 - [Django: Middleware](https://docs.djangoproject.com/en/5.2/topics/http/middleware/) — написання та порядок middleware
 - [nginx: proxy_pass](http://nginx.org/en/docs/http/ngx_http_proxy_module.html) — конфігурація проксі
+
+---
+
+**Далі →** [Web сервери та ядро](server.md) — у кроках 5–6 запит переходить від nginx до Python; тепер — хто саме приймає з'єднання: ядро ОС, Uvicorn чи Gunicorn, і чим server відрізняється від framework.

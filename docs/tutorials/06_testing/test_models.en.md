@@ -1,5 +1,7 @@
 # test_models.py — Testing models
 
+What you already have: the test pyramid and the `tests/` layout. What this page adds: **model tests** — validators, relationships, `on_delete`.
+
 ---
 
 ## What lives in a model (and what can break)

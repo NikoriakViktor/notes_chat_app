@@ -1,5 +1,7 @@
 # Entrypoint
 
+Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: **`entrypoint.sh`** — міграції, `collectstatic` і запуск Uvicorn при кожному старті контейнера.
+
 > **`entrypoint.sh`** — shell скрипт що виконується при кожному `docker compose up`.
 > Він запускає підготовчі кроки і потім uvicorn.
 
@@ -232,3 +234,7 @@ exec python -m uvicorn notes_project.asgi:application \
 - [Bash: set -e](https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin) — опція errexit
 - [Linux: exec (shell builtin)](https://man7.org/linux/man-pages/man3/exec.3.html) — замінити поточний процес
 - [Django: collectstatic](https://docs.djangoproject.com/en/5.2/ref/contrib/staticfiles/#collectstatic) — команда і параметри
+
+---
+
+**Далі →** [Selenium у Docker](selenium_docker.md) — E2E-тести з Кроку 6 тепер мають працювати між контейнерами.

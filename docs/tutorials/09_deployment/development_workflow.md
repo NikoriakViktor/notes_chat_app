@@ -1,5 +1,7 @@
 # Development Workflow
 
+Що вже є: повний стек із демо-даними. Що додає ця сторінка: **щоденний робочий цикл** — перший запуск, зміни коду, корисні команди й дебаг.
+
 > Практичний гід по щоденній роботі з production стеком `notes_chat_app`.
 > Цей розділ містить унікальний контент: реальні workflows, debug tips і корисні команди.
 
@@ -269,3 +271,7 @@ https://your-domain.ngrok-free.app
 - [Docker Compose: CLI reference](https://docs.docker.com/reference/cli/docker/compose/) — up, down, exec, run, logs, ps, restart
 - [Docker: docker logs](https://docs.docker.com/reference/cli/docker/container/logs/) — `--since`, `--follow`, `--tail`
 - [Django: Management commands](https://docs.djangoproject.com/en/5.2/ref/django-admin/) — check, showmigrations, makemigrations, migrate, shell, dbshell
+
+---
+
+**Далі →** [Production Checklist](production_checklist.md) — перед тим як відкрити застосунок мамі й Тарасові, перевір production-налаштування.

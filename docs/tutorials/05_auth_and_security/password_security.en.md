@@ -1,5 +1,7 @@
 # Password Security — Resetting and Changing a Password
 
+What you already have: login, logout and the session. What this page adds: **passwords** — resetting and changing them, and how Django stores them (PBKDF2).
+
 > Django provides a **complete password management system "out of the box"** through `django.contrib.auth`.
 > You don't need to write a single view for login, logout, password reset or change.
 

@@ -1,5 +1,7 @@
 # Network Foundation — Mermaid Diagrams
 
+**What you already have.** The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a handy place to come back to when something slips your mind.
+
 > All diagrams in this file visualize concepts from [`network_foundation_full.md`](network_foundation_full.md).
 > They render in any Markdown viewer with Mermaid support (GitHub, Obsidian, VSCode).
 
@@ -361,3 +363,7 @@ graph TD
     class L4 warning;
     class L3,L2,L1 step;
 ```
+
+---
+
+**Next →** [Part II. Django Core](../02_django_core/README.md) — the request has reached Python. Now Dmytro opens his first page, `/notes/`, and wants to know what path the request takes inside Django before it reaches his function.

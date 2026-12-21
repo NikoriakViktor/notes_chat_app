@@ -1,5 +1,7 @@
 # ModelForm and CRUD
 
+What you already have: the `Note` model, migrations and the admin where Dmytro has already added a few notes. What this page adds: **a CRUD of your own for users** — a form built from the model, create, edit and delete with Bootstrap templates.
+
 > On this page you will build a complete CRUD for `Note`:
 > a create/edit form (ModelForm), protection against duplicates (PRG),
 > flash messages, and Bootstrap templates.
@@ -1027,3 +1029,7 @@ DELETE:  GET  /notes/42/delete/  → note_delete view → confirmation
 | `hello_app/templates/hello_app/note_detail.html` | Detail with Breadcrumb — **NEW** |
 | `hello_app/templates/hello_app/note_form.html` | Bootstrap Form — **NEW** |
 | `hello_app/templates/hello_app/note_confirm_delete.html` | Deletion — **NEW** |
+
+---
+
+**Next →** [Checkpoint](checkpoint.md) — check that the CRUD works and answer the step's questions.

@@ -69,3 +69,9 @@ http://127.0.0.1:8000/admin/           →  Django Admin (Unfold)
 6. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
 7. **[Bootstrap Advanced](bootstrap_advanced.md)** — Adding Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
 8. **[Checkpoint](checkpoint.md)** — file structure, checklist, common mistakes, practical exercise
+
+---
+
+**Theory for this step:** [Part IV. Forms and Validation](../../04_forms_and_validation/README.md) and [Part V. Templates and Frontend](../../05_frontend_and_templates/README.md): forms, crispy, templates, Bootstrap.
+
+**Next →** [Template Inheritance](template_inheritance.md) — first, the page skeleton, so the navigation is not copied into every template.

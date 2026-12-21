@@ -1,5 +1,7 @@
 # Zero Trust Architecture — Архітектура Нульової Довіри
 
+Що вже є: окремі захисти й список OWASP. Що додає ця сторінка: **Zero Trust** — принцип «ніколи не довіряй, завжди перевіряй», який пояснює, чому `@login_required` і перевірка власника потрібні в кожному view.
+
 > **"Never trust, always verify"** — жодного користувача, пристрою чи мережі
 > не вважати безпечним лише тому, що він "всередині" системи.
 >
@@ -317,3 +319,7 @@ class UserProfileForm(forms.ModelForm):
 | Least Privilege | `user.groups.all()` фільтрація для Group sharing |
 | Audit Logging | (для розширення) `django.security` logger |
 | MFA | (для розширення) `django-two-factor-auth` |
+
+---
+
+**Далі →** [SIEM](siem_full.md) — перевіряти кожен запит — половина справи; друга половина — бачити підозрілі події в логах.

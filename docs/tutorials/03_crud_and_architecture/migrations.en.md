@@ -1,5 +1,7 @@
 # Migrations
 
+What you already have: all the models in `models.py`. What this page adds: **migrations** — how Django turns model changes into SQL and remembers what has been applied.
+
 > **"Git for your database schema."**
 > Each migration is a commit that describes schema changes. Django tracks which ones have already been applied in `django_migrations`.
 
@@ -273,4 +275,4 @@ python manage.py migrate
 ## Navigation
 
 - Previous: [Django models](models.md)
-- Next: [Services and Selectors](services_and_selectors.md)
+- Next: [Services and Selectors](services_and_selectors.md) — the tables exist; now, where reads and writes live in the code so the views don't swell.

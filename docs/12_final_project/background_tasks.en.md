@@ -1,5 +1,7 @@
 # Background Tasks and Browser Notifications
 
+What you already have: the WebSocket chat. What this page adds: **reminders** — the Celery worker and Beat for email, and polling for a toast in the browser.
+
 `notes_chat_app` implements its reminder system on two levels: a background email worker (Celery) and browser polling with a Bootstrap Toast.
 
 ---
@@ -343,7 +345,11 @@ docker compose exec web python manage.py test \
 
 ## Related sections
 
-- [Tutorial 09 — Celery and background tasks](../tutorials/08_celery.md)
+- [Step 8. Background Tasks](../tutorials/08_background_tasks/index.md)
 - [Celery Tasks — theory](../06_application_architecture/django_tasks_full.md)
 - [Async and Chat](async_and_chat.md)
 - [Testing Strategy](testing_strategy.md)
+
+---
+
+**Next →** [Security Model](security_model.md) — all of this must be visible only to those allowed to see it.

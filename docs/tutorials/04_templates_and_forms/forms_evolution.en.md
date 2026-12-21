@@ -1,5 +1,7 @@
 # Forms Evolution
 
+What you already have: the template hierarchy and `NoteForm` from Step 2. What this page adds: **three levels of rendering one form** — raw, hand-written Bootstrap and crispy; the logic in `services` stays the same.
+
 > Three levels of form evolution — from "it just works" to "beautiful and without duplication".
 > The very same `NoteForm` is rendered differently depending on the approach.
 > The difference is only in the **presentation** layer — the business logic (`services.create_note()`) does not change.
@@ -626,3 +628,7 @@ print(form.cleaned_data)        # → {'title': 'Тестова нотатка',
 - [django-crispy-forms: docs](https://django-crispy-forms.readthedocs.io/en/latest/) — FormHelper, Layout, Field, Row, Column
 - [crispy-bootstrap5: docs](https://crispy-bootstrap5.readthedocs.io/en/latest/) — the Bootstrap 5 package for crispy-forms
 - [Bootstrap: Forms](https://getbootstrap.com/docs/5.3/forms/overview/) — `form-control`, `form-select`, `form-check`, `invalid-feedback`
+
+---
+
+**Next →** [Crispy Forms](crispy_forms.md) — the third level in detail: `FormHelper` and `Layout`.

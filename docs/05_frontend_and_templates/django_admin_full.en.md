@@ -1,5 +1,7 @@
 # Django Admin — Administration
 
+**What you already have.** Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write anything: Django generates the admin from the models.
+
 > **Django Admin** is an automatically generated interface for managing the data in the database.
 > It is available at: `http://127.0.0.1:8001/admin/` (the port of the `web` service in Docker)
 
@@ -127,3 +129,7 @@ Password: (at least 8 characters)
 | `notes_app/admin.py` | Model registration via `admin.site.register()` (Note, Notebook, Tag, etc.) |
 | `notes_project/urls.py` | `path('admin/', admin.site.urls)` |
 | `notes_project/settings.py` | `django.contrib.admin` in INSTALLED_APPS |
+
+---
+
+**Next →** [Django Admin Unfold](django_admin_unfold_full.md) — the standard admin works; now, how to turn it into a modern internal tool.

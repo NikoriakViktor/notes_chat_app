@@ -1,5 +1,7 @@
 # Asyncio: Cooperative Multitasking and Event Loop Architecture
 
+What you already have: `async def`, `await`, `gather()` and the rule "don't block the event loop". What this page adds: **how the event loop works inside** — cooperative multitasking, the task queue, the selector. This is a deep dive: on a first read you can skip it and come back when you need it.
+
 **Level:** intermediate  
 **Language:** English
 
@@ -528,3 +530,7 @@ ValueError: ...
 | Multiprocessing | ProcessPoolExecutor for run_in_executor |
 | **Asyncio** | **This chapter** |
 | FastAPI | Asyncio = the engine for ASGI web servers |
+
+---
+
+**Next →** [ASGI](async_03_asgi_full.md) — how Django connects to the event loop: the ASGI interface instead of WSGI.

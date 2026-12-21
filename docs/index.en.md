@@ -69,6 +69,8 @@ Notes Chat App is a full-featured Django application with:
 | [Reference](reference/README.md) | Cheatsheets, glossary, troubleshooting |
 | [For teachers](TEACHING_GUIDE.md) | Reading the book with a group: paths and topic order |
 
+**Next →** [Introduction: where Django begins](00_getting_started/README.md) — what Dmytro is going to build and how to set up a workspace for it.
+
 ## Licence and citation
 
 The text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse it with attribution to Viktor Nikoriak and a link to the book. The code is MIT.

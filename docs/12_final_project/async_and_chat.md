@@ -1,5 +1,7 @@
 # Async і Chat
 
+Що вже є: загальні потоки запитів. Що додає ця сторінка: **чат детально** — файли, `GroupChatConsumer`, channel layer і клієнт.
+
 WebSocket-чат є основним async-компонентом проєкту.
 
 ---
@@ -154,3 +156,7 @@ function escapeHtml(text) {
 ```
 
 Вміст повідомлень вставляється через `escapeHtml()`, а не через `innerHTML` напряму.
+
+---
+
+**Далі →** [Background Tasks](background_tasks.md) — другий фоновий механізм застосунку — нагадування.

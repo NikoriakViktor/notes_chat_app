@@ -1,5 +1,7 @@
 # From mockup to template: Figma, UI builders and free UI kits
 
+**What you already have.** You know the principles of an interface and can build layouts with Bootstrap. Now, how not to start from a blank page: a mockup in Figma or a ready UI kit, and the path from it to a Django template.
+
 > This chapter is for a backend developer who needs a page to **look decent** but does not want to become a frontend designer.
 > We do not teach "drawing". We teach **the path**: idea → mockup → ready HTML with Bootstrap or Tailwind → Django Templates with data from the database.
 > The live windows below are real Bootstrap 5.3 and Tailwind CSS 4 from a CDN: change the parameters and the HTML and watch the result.
@@ -526,3 +528,7 @@ flowchart TD
 - Tailwind CSS: [documentation](https://tailwindcss.com/docs), [Tailwind Play](https://play.tailwindcss.com/)
 - Kits: [Tabler](https://tabler.io/), [AdminLTE](https://adminlte.io/), [Flowbite](https://flowbite.com/), [Preline UI](https://preline.co/), [DaisyUI](https://daisyui.com/), [HyperUI](https://www.hyperui.dev/)
 - Django: [The Django template language](https://docs.djangoproject.com/en/5.2/ref/templates/language/), [Managing static files](https://docs.djangoproject.com/en/5.2/howto/static-files/)
+
+---
+
+**Next →** [Claude Design → Django](claude_design_django_full.md) — you have the map of tools; now one of them in detail, with prompts that produce a design that easily becomes a Django template.

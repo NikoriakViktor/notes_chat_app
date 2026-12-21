@@ -1,5 +1,7 @@
 # test_selenium.py — E2E tests through the browser
 
+What you already have: tests that run without a browser. What this page adds: **E2E tests** — Selenium opens a real Chrome and walks through a scenario the way his mother would.
+
 ---
 
 ## What Selenium tests (and what unit tests can't)

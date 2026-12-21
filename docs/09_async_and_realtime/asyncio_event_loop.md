@@ -1,5 +1,7 @@
 # Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop
 
+Що вже є: `async def`, `await`, `gather()` і правило «не блокуй event loop». Що додає ця сторінка: **як event loop влаштований усередині** — кооперативна багатозадачність, черга задач, селектор. Це поглиблення: при першому читанні його можна пропустити й повернутися, коли знадобиться.
+
 **Складність:** intermediate  
 **Мова:** Українська
 
@@ -528,3 +530,7 @@ ValueError: ...
 | Multiprocessing | ProcessPoolExecutor для run_in_executor |
 | **Asyncio** | **Ця глава** |
 | FastAPI | Asyncio = engine для ASGI web серверів |
+
+---
+
+**Далі →** [ASGI](async_03_asgi_full.md) — як Django під'єднується до event loop: інтерфейс ASGI замість WSGI.

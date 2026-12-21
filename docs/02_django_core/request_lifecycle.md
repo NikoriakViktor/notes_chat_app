@@ -1,5 +1,7 @@
 # Django Request Lifecycle
 
+**Що вже є.** Ти знаєш, як URL знаходить view і що view повертає. Тут ці шматки складаються в один шлях — від ASGI через middleware до шаблону, — і видно, де він найчастіше ламається.
+
 > Коли HTTP запит досягає Django — він проходить крізь кілька шарів перед тим як повернутись відповіддю.
 > Розуміти ці шари означає розуміти де шукати баги і як організувати код.
 
@@ -268,3 +270,7 @@ response = views.note_list(request)
 - [Django: Middleware](https://docs.djangoproject.com/en/5.2/topics/http/middleware/) — написання і порядок
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), include(), re_path()
 - [Django: View functions](https://docs.djangoproject.com/en/5.2/topics/http/views/) — shortcuts, errors
+
+---
+
+**Далі →** [WSGI vs ASGI](wsgi_vs_asgi.md) — шлях усередині Django зрозумілий; лишилося питання, через який протокол запит у нього входить і чому Notes Chat App обирає ASGI.

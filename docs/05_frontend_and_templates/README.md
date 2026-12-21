@@ -159,4 +159,4 @@ collectstatic (Частина V) → Nginx роздає /static/ (Частина
 
 ---
 
-**Далі →** [Частина VI. Архітектура застосунку](../06_application_architecture/README.md) — як розділити відповідальність між шарами.
+**Далі →** [HTML основи](html_basics_full.md) — почнемо з розмітки, яку генерують шаблони, потім CSS, Django Templates і Bootstrap. Після останнього розділу частини — [Частина VI. Архітектура застосунку](../06_application_architecture/README.md): як розділити відповідальність між шарами.

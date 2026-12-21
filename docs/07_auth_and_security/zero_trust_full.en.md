@@ -1,5 +1,7 @@
 # Zero Trust Architecture
 
+What you already have: individual protections and the OWASP list. What this page adds: **Zero Trust** — the "never trust, always verify" principle, which explains why `@login_required` and the owner check belong in every view.
+
 > **"Never trust, always verify"** — no user, device or network
 > should be considered safe just because it is "inside" the system.
 >
@@ -317,3 +319,7 @@ class UserProfileForm(forms.ModelForm):
 | Least Privilege | `user.groups.all()` filtering for Group sharing |
 | Audit Logging | (for extension) `django.security` logger |
 | MFA | (for extension) `django-two-factor-auth` |
+
+---
+
+**Next →** [SIEM](siem_full.md) — checking every request is half the job; the other half is seeing suspicious events in the logs.

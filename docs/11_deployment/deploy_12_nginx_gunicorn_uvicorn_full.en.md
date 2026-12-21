@@ -1,5 +1,7 @@
 # 12. Nginx, Gunicorn and Uvicorn
 
+What you already have: Django running on a server. What this page adds: **Nginx + Gunicorn/Uvicorn** — who accepts the request, who serves static files and who runs Python. Uvicorn matters for Notes Chat App: it serves both HTTP and the chat's WebSocket.
+
 ## Why you need this
 
 Django on its own is just a Python application. For it to handle thousands of requests in parallel, serve static files quickly, and communicate over HTTPS, you need a combination: **Nginx + Gunicorn/Uvicorn**.
@@ -223,3 +225,7 @@ Add `location /static/` to the Nginx config and check that static files open dir
 ## Short summary
 
 Nginx is the doorman: it accepts requests, serves static files, and proxies to Gunicorn. Gunicorn is the team of workers: it handles requests in parallel and runs Django. Uvicorn is for async Django. Together they provide production-ready operation of the site.
+
+---
+
+**Next →** [Logs and Monitoring](deploy_13_logs_monitoring_debugging_full.md) — the site works; when something breaks, the answer is in the logs.

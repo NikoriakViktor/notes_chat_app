@@ -1,5 +1,7 @@
 # Common Security Mistakes — Security Misconceptions
 
+What you already have: the attacks and Django's protections. What this page adds: **misconceptions about security** — what looks like protection but is not, such as a hidden button or a check only in the template.
+
 > **Goal:** Dispel common misconceptions about web application security.
 > EVEN experienced developers make these mistakes!
 
@@ -173,3 +175,7 @@ def my_view(request, pk):
     # Template: hide buttons for UX, but the protection is in the view ✓
     return render(request, 'template.html', {'obj': obj})
 ```
+
+---
+
+**Next →** [OWASP Top 10](owasp_top_10_full.md) — these mistakes are collected in the widely accepted list of web application risks.

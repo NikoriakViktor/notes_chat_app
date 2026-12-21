@@ -1,5 +1,7 @@
 # How to Read the Book
 
+**What you already have.** The workspace is ready and the map of the repository is in front of you. What is left is deciding how to go on: the book has two parallel paths, and this page shows how they connect.
+
 > This book is both a hands-on tutorial and a theory reference.
 > There are two paths: **Zero to Hero** (practice) and **The Django Book** (theory).
 > They complement each other.
@@ -152,4 +154,4 @@ Search works across text, headings and code examples.
 
 ## Next
 
-→ [Repository structure](repository_structure.md) — where each part of the code lives
+**Next →** [Part I. Web Foundation](../01_web_foundations/README.md) — before writing the first line of Django, Dmytro wants to understand what happens between the browser and the server when he opens the page with his notes.

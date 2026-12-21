@@ -1,5 +1,7 @@
 # Redis і Channel Layer
 
+Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: **Redis як channel layer** — щоб повідомлення чату доходили між процесами.
+
 > **Проблема InMemoryChannelLayer:** він зберігає повідомлення в RAM одного процесу.
 > Якщо запустити 2 uvicorn workers — вони не бачать один одного → broadcast не дійде.
 > Redis channel layer вирішує це через shared pub/sub.
@@ -195,3 +197,7 @@ KEYS asgi.*
 - [Redis: Commands reference](https://redis.io/docs/latest/commands/) — KEYS, TYPE, TTL, MONITOR, LPUSH, BRPOP
 - [Redis: Pub/Sub](https://redis.io/docs/latest/develop/interact/pubsub/) — publish/subscribe механізм
 - [redis-py: Connection pools](https://redis-py.readthedocs.io/en/stable/connections.html) — socket_timeout, socket_connect_timeout
+
+---
+
+**Далі →** [Nginx](nginx.md) — сервіси працюють; тепер — хто приймає запити з браузера.

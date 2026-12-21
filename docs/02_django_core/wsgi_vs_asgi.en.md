@@ -1,5 +1,7 @@
 # WSGI vs ASGI — a practical breakdown
 
+**What you already have.** The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why Dmytro will need it later: for the group chat where Olena writes "I already bought the milk".
+
 > WSGI is enough for sync HTTP Django. ASGI is needed for WebSocket and an async runtime.
 > In `notes_chat_app` both protocols coexist in a single Uvicorn process.
 
@@ -185,8 +187,12 @@ docker compose exec web cat notes_project/routing.py
 
 ---
 
-## What's next
+## More on async
 
 More about Channels, async consumers and WebSocket:
 - [07 — Async and the WebSocket chat](../tutorials/07_async.md)
 - [Async and Realtime](../09_async_and_realtime/README.md)
+
+---
+
+**Next →** [Project structure](project_structure_full.md) — the protocols are clear; now, which project files are responsible for what: `settings.py`, `urls.py`, `asgi.py`, the apps.

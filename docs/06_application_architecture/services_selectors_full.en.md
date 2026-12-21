@@ -1,5 +1,7 @@
 # Django Services, Selectors & Serializers — The Business Logic Layer
 
+**What you already have.** Dmytro's views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here is the map of layers he splits them into: selectors read, services change, the view only coordinates.
+
 > This document describes the production architecture of the Django business layer:
 > where logic lives, who reads data, who writes it, and how HTTP never leaks into the domain.
 
@@ -618,3 +620,7 @@ View → Service → Selector → ORM. No skipping layers.
 | Views: FBV, CBV, Generic | [Django_Views.md](../02_django_core/views_full.md) |
 | Architecture diagrams (Mermaid) | [django_mermaid.md](../02_django_core/django_mermaid_full.md) |
 | Project structure | [DJANGO_PROJECT_STRUCTURE.md](../02_django_core/project_structure_full.md) |
+
+---
+
+**Next →** [Services (in depth)](django_services_full.md) — you have the map of layers; now the layer that changes data in detail: signatures, transactions, what to return.

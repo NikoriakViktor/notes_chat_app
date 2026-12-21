@@ -1,5 +1,7 @@
 # Web Application Security Foundations — Security Foundations
 
+What you already have: the list of Django's protections and the settings that turn them on. What this page adds: **the attacker's mindset** — CIA, the trust boundary, the attack surface, defence in depth, and the attacks these settings save you from.
+
 > **Audience:** Readers with no prior cybersecurity knowledge.
 >
 > **Goal:** Build a foundation — understand HOW an attacker thinks so you can build protection correctly.
@@ -1064,3 +1066,7 @@ LOGGING = {
 > **Summary:** Security isn't a single `@login_required`. It's **layers**: settings,
 > hashing, CSRF, headers, minimal privileges, monitoring. Every layer matters.
 > Skip one and an attacker will find it.
+
+---
+
+**Next →** [Common Misconceptions](security_misconceptions_full.md) — once you know the attacks, it is easy to trust a false "protection"; the next page takes apart the most common ones.

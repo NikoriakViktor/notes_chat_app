@@ -1,5 +1,7 @@
 # PostgreSQL
 
+What you already have: the map of Compose services. What this page adds: **PostgreSQL in a container** — `DATABASE_URL`, a volume and a health check.
+
 > **Key difference from SQLite:** PostgreSQL is a separate service on the network.
 > Django connects through `DATABASE_URL` (we parse the connection string in `settings.py`).
 
@@ -196,3 +198,7 @@ services:
 - [PostgreSQL: Connection strings](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING) — URL format
 - [PostgreSQL: pg_isready](https://www.postgresql.org/docs/current/app-pg-isready.html) — health check utility
 - [Docker: Named volumes](https://docs.docker.com/engine/storage/volumes/) — when to use named vs anonymous volumes
+
+---
+
+**Next →** [Redis and Channels](redis.md) — the second service, without which the chat works only inside one process.

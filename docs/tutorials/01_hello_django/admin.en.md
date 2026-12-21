@@ -1,5 +1,7 @@
 # Django Admin
 
+What you already have: the `/` and `/about/` pages and the `note_list.html` template. What this page adds: **the first `Note` model, migrations and the admin panel**, where Dmytro saves a note to the database for the first time.
+
 > Django Admin is an automatically generated web interface for managing data.
 > It is a built-in Django app, `django.contrib.admin`, with its own models, views and templates.
 > It is available right after `migrate` + `createsuperuser`.
@@ -339,3 +341,7 @@ class NoteAdmin(admin.ModelAdmin):
 
 Both do the same thing, but `@admin.register` is more readable and lets you
 set `list_display`, `search_fields` and `list_filter` at the same time.
+
+---
+
+**Next →** [Checkpoint](checkpoint.md) — check that everything in the step works and answer the questions.

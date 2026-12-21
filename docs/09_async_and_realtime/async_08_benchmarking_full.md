@@ -1,5 +1,7 @@
 # 08 — Benchmarking: як об'єктивно порівняти sync і async Django
 
+Що вже є: async views, async ORM, мости `sync_to_async` і async HTTP-клієнти. Що додає ця сторінка: **чесне вимірювання** — як порівняти sync і async за пропускною здатністю, а не за одним запитом.
+
 ## Навіщо це потрібно
 
 "Async швидший" — це ти вже чув. Але як це довести? Як виміряти?
@@ -308,4 +310,4 @@ Async Django перевершує sync не для одного запиту —
 
 Завжди використовуй локальний mock API замість публічного. Перевіряй що весь стек (middleware, ORM) async-сумісний. Не забувай про database connection pool — він може стати справжнім bottleneck раніше, ніж event loop.
 
-→ [09_async_use_cases.md](async_09_async_use_cases_full.md)
+**Далі →** [Async Use Cases](async_09_async_use_cases_full.md) — коли все це справді варто використовувати, а коли sync простіший.

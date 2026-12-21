@@ -1,5 +1,7 @@
 # test_views.py — Integration tests with the Test Client
 
+What you already have: unit tests for models, services and forms. What this page adds: **integration tests for views** through the Test Client: request, login, permissions, response.
+
 ---
 
 ## Django Test Client

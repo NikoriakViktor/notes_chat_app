@@ -1,5 +1,7 @@
 # Project structure
 
+What you already have: an empty `hello_project` that opens at `http://127.0.0.1:8000/`. What this page adds: **a map of the project** — what is in each file and the path of a request from the browser to the response.
+
 > This page explains **why** Django looks the way it does.
 > Before writing code, understand the architecture.
 
@@ -284,7 +286,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ### SQLite vs PostgreSQL
 
-| | SQLite (this step) | PostgreSQL (Steps 5–9) |
+| | SQLite (this step) | PostgreSQL (Step 3, Steps 5–10) |
 |-|-------------------|------------------------|
 | **Running** | Nothing needed, it is a file | A separate server |
 | **Where the file is** | `db.sqlite3` in the project folder | On the DB server |
@@ -293,3 +295,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 | **Configuration** | `'ENGINE': 'django.db.backends.sqlite3'` | `'ENGINE': 'django.db.backends.postgresql'` |
 
 > In notes_chat_app (Step 5 and later) there is no SQLite fallback — only PostgreSQL via Docker is used.
+
+---
+
+**Next →** [URLs and Views](urls_and_views.md) — the map is read; let's write the first views and routes.

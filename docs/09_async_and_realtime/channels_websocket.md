@@ -1,5 +1,7 @@
 # Channels and WebSocket
 
+Що вже є: event loop, ASGI, async views і `sync_to_async`. Що додає ця сторінка: **WebSocket і Django Channels** — довге з'єднання, через яке сервер сам надсилає мамине «Я вже купила молоко» всім учасникам групи. Покроково чат будується в [Кроці 7](../tutorials/07_async_django/index.md).
+
 > WebSocket connection живе довше, ніж HTTP request, тому його обробляє Consumer.
 
 ## Що ти вивчиш
@@ -125,4 +127,4 @@ flowchart TD
 
 ## Далі
 
-Далі: [Linux and DevOps](../10_linux_and_devops/README.md).
+**Далі →** [Частина X. Linux, DevOps і Deployment](../10_linux_and_devops/README.md) — чат працює, але лише поки відкритий ноутбук Дмитра. Щоб мама відкривала список і чат будь-коли, застосунок має жити на сервері; почнемо з Linux, на якому цей сервер працює.

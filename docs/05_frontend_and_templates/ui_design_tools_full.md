@@ -1,5 +1,7 @@
 # Від макета до шаблону: Figma, UI-конструктори і безкоштовні UI-набори
 
+**Що вже є.** Ти знаєш принципи інтерфейсу й умієш верстати з Bootstrap. Тепер — як не починати з чистого аркуша: макет у Figma чи готовий UI-набір і шлях від нього до Django-шаблону.
+
 > Цей розділ — для backend-розробника, якому треба, щоб сторінка **виглядала пристойно**, але який не хоче ставати фронтенд-дизайнером.
 > Ми не вчимо «малювати». Ми вчимо **шлях**: ідея → макет → готовий HTML з Bootstrap або Tailwind → Django Templates з даними з бази.
 > Живі вікна нижче — справжні Bootstrap 5.3 і Tailwind CSS 4 з CDN: міняй параметри та HTML і дивись результат.
@@ -526,3 +528,7 @@ flowchart TD
 - Tailwind CSS: [документація](https://tailwindcss.com/docs), [Tailwind Play](https://play.tailwindcss.com/)
 - Набори: [Tabler](https://tabler.io/), [AdminLTE](https://adminlte.io/), [Flowbite](https://flowbite.com/), [Preline UI](https://preline.co/), [DaisyUI](https://daisyui.com/), [HyperUI](https://www.hyperui.dev/)
 - Django: [The Django template language](https://docs.djangoproject.com/en/5.2/ref/templates/language/), [Managing static files](https://docs.djangoproject.com/en/5.2/howto/static-files/)
+
+---
+
+**Далі →** [Claude Design → Django](claude_design_django_full.md) — карта інструментів є; тепер один із них докладно, з промптами, які дають дизайн, що легко стає Django-шаблоном.

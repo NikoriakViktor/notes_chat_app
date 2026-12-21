@@ -1,5 +1,7 @@
 # Docker and Runtime
 
+What you already have: the Linux tools to run the application on a server by hand. What this page adds: **Docker as a description of the runtime** — a short mental model and where it shows up in Notes Chat App.
+
 > Docker describes the runtime, but the runtime has to match the actual structure of the repository.
 
 ## What you will learn
@@ -43,4 +45,4 @@ Make a plan for fixing Docker without changing the application code.
 
 ## Next
 
-Next: [Deployment](../11_deployment/README.md).
+**Next →** [Docker: Complete Guide](docker_guide.md) — a large reference chapter. If Docker is new to you, you can first go through the [Deployment Overview](../11_deployment/README.md) and [Docker Basics](../11_deployment/deploy_14_docker_basics_full.md), and read the guide as a reference when you need it.

@@ -1,5 +1,7 @@
 # 16. DevOps workflow
 
+Що вже є: стек у Docker Compose і тести в CI. Що додає ця сторінка: **DevOps workflow** — від `git push` до production: CI, CD, staging.
+
 ## Навіщо це потрібно
 
 Ти написав код. Натиснув `git push`. Через 5 хвилин зміни вже на production — автоматично. Без ручного SSH, без копіювання файлів, без "я щойно задеплоїв, перевіряйте". Це і є **DevOps workflow**.
@@ -253,3 +255,7 @@ docker compose up -d           # з попередньою версією
 ## Короткий підсумок
 
 DevOps — практики для швидкої і безпечної доставки коду. CI перевіряє тести при кожному push. CD автоматизує деплой. Staging — безпечне місце для тестування перед production. Rollback — план відступу. Наступний крок — Kubernetes overview.
+
+---
+
+**Далі →** [Kubernetes огляд](deploy_17_kubernetes_overview_full.md) — що робити, коли одного сервера стане замало (для Notes Chat App — не скоро).

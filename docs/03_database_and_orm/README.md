@@ -250,4 +250,4 @@ Group ──1:N──► ChatMessage  (author CASCADE, group CASCADE)
 
 ---
 
-**Далі →** [Частина IV. Forms і Validation](../04_forms_and_validation/README.md) — як дані потрапляють від користувача.
+**Далі →** [Реляційні БД](relational_db_foundations_full.md) — спершу таблиці, ключі й SQL, на які ORM перекладає Python. Після останнього розділу частини — [Частина IV. Forms і Validation](../04_forms_and_validation/README.md): як дані потрапляють від користувача.

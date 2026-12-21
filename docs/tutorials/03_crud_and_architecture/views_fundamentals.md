@@ -1,5 +1,7 @@
 # Views детально — повний HTTP цикл
 
+Що вже є: selectors для читання і services для запису. Що додає ця сторінка: **view детально** — повний цикл запиту, `request`, GET і POST, `redirect` і тонкий view, що лише викликає шари.
+
 > View — це Python-функція (або клас), яка отримує HTTP-запит і повертає HTTP-відповідь.
 > Це єдина точка входу для кожного URL у Django.
 
@@ -735,3 +737,9 @@ def tag_create(request):
 | `redirect(request.GET.get('next'))` без перевірки | open redirect: посилання з нашого домену веде на фішингову сторінку | `url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, ...)` |
 | Перевіряти лише `next_url.startswith('/')` | `//evil.example` проходить перевірку | `url_has_allowed_host_and_scheme()` |
 
+---
+
+## Навігація
+
+- Попередня: [Services і Selectors](services_and_selectors.md)
+- Наступна: [QuerySet глибоко](queryset_deep.md) — view викликає selectors; тепер — скільки SQL-запитів вони насправді роблять (N+1).

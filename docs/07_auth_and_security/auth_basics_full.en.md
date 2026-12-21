@@ -1,5 +1,7 @@
 # Authentication vs Authorization — The Basics
 
+What you already have: Dmytro's notes in the database, forms, selectors and services — but anyone who opens the site sees everything. What this page adds: **two questions, "who are you?" and "what may you do?"**, and the places in Django where each one is answered.
+
 > **Audience:** Readers learning web application security in Django for the first time.
 > **Project:** `notes_chat_app` — the notes application from this repository
 
@@ -171,3 +173,7 @@ graph TD
 | `notes_app/views.py` | `@login_required` on every protected view |
 | `selectors.py` | `Note.objects.filter(user=user)` — filtering by owner |
 | `settings.py` | `LOGIN_URL`, `LOGIN_REDIRECT_URL` — where to redirect |
+
+---
+
+**Next →** [Sessions](sessions_flow_full.md) — his mother logged in once; how Django recognises her in every request after that.

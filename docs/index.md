@@ -69,6 +69,8 @@ Notes Chat App — повноцінний Django-застосунок із:
 | [Довідник](reference/README.md) | Cheatsheets, глосарій, troubleshooting |
 | [Для викладачів](TEACHING_GUIDE.md) | Як читати книгу з групою: маршрути і порядок тем |
 
+**Далі →** [Вступ: де починається Django](00_getting_started/README.md) — що Дмитро будуватиме і як підготувати для цього робоче місце.
+
 ## Ліцензія і цитування
 
 Текст — за ліцензією [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.uk): можна використовувати з посиланням на автора (Viktor Nikoriak) і книгу. Код — MIT.

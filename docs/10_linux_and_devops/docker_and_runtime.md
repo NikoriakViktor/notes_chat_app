@@ -1,5 +1,7 @@
 # Docker and Runtime
 
+Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: **Docker як опис runtime** — коротка ментальна модель і де вона в Notes Chat App.
+
 > Docker описує runtime, але runtime має відповідати реальній структурі репозиторію.
 
 ## Що ти вивчиш
@@ -43,4 +45,4 @@
 
 ## Далі
 
-Далі: [Deployment](../11_deployment/README.md).
+**Далі →** [Docker: повний посібник](docker_guide.md) — велика довідкова глава. Якщо Docker для тебе новий, можна спершу пройти [Огляд Deployment](../11_deployment/README.md) і [Docker основи](../11_deployment/deploy_14_docker_basics_full.md), а посібник читати як довідник, коли знадобиться.

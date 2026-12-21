@@ -1,5 +1,7 @@
 # Docker Compose
 
+Що вже є: `notes_chat_app` з чатом і нагадуваннями, який Дмитро запускає на ноутбуці. Що додає ця сторінка: **увесь стек у Docker Compose** і порядок старту сервісів через health checks.
+
 > **Ключова концепція:** health checks і `depends_on: condition: service_healthy`
 > гарантують що кожен сервіс чекає готовності попереднього перед стартом.
 
@@ -318,3 +320,7 @@ ngrok-1    | started tunnel session ... url=https://your-domain.ngrok-free.app
 - [Docker: Named volumes](https://docs.docker.com/engine/storage/volumes/) — data persistence між restartами
 - [Docker: Networking](https://docs.docker.com/engine/network/bridge/) — bridge networks, DNS резолюція між контейнерами
 - [Dockerfile: Best practices](https://docs.docker.com/build/building/best-practices/) — layer caching, COPY order, ENV
+
+---
+
+**Далі →** [PostgreSQL](postgresql.md) — перший сервіс стеку — база.

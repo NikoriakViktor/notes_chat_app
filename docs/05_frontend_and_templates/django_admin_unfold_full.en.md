@@ -1,5 +1,7 @@
 # Django Admin + Unfold — Internal Tools Architecture
 
+**What you already have.** The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth chapter: the standard admin is enough for Dmytro's application, so you can read it later, when you need a more convenient interface.
+
 > Django Admin is the built-in admin interface for managing models.
 > Unfold is a modern UI layer on top of it, built with Tailwind CSS.
 > This file covers the standard Django admin and the complete Unfold system,
@@ -2363,3 +2365,7 @@ UX
 ✅ autocomplete_fields instead of raw_id_fields (better UX)
 ✅ Unfold dark mode configured via THEME or CSS variables
 ```
+
+---
+
+**Next →** [Design foundations](design_foundations_full.md) — from tools to principles: how to design an interface that is comfortable to use, not just "draw pages".

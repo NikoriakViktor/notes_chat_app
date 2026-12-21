@@ -159,7 +159,7 @@ jobs:
              CI ← Частина X (Docker)
 ```
 
-**Zero to Hero:** Крок 6 — написати перший тест, IDOR-тест, consumer тест, CI.
+**Zero to Hero:** [Крок 6. Тестування](../tutorials/06_testing/index.md) — написати перший тест, IDOR-тест, consumer тест, CI.
 
 **Lab:** [Testing Lab](../labs/testing_lab.md) — service test + IDOR test + consumer test.
 
@@ -177,4 +177,6 @@ jobs:
 
 ---
 
-**Далі →** [Частина IX. Async і Real-Time](../09_async_and_realtime/README.md) — WebSocket і Channels.
+**Далі →** [Основи тестування](testing_foundations_full.md) — спершу — навіщо тести і як про них думати, потім інструменти по одному.
+
+Після частини — [Частина IX. Async і Real-Time](../09_async_and_realtime/README.md): WebSocket і Channels.

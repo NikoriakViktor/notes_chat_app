@@ -1,5 +1,7 @@
 # Django Architecture — from request to response
 
+**What you already have.** The request has passed through the network and the web server and reached Python. Here is the map of what Django does with it: middleware, URL, view, template, ORM. This is an overview: models, authentication, migrations and Celery are mentioned briefly, and each topic is covered in detail in its own part.
+
 > Django is not just a "framework". It is part of the network stack.
 > This document is a general overview of Django architecture. For a detailed study of each component, see the extended documentation below.
 
@@ -844,3 +846,7 @@ MIDDLEWARE = [
 3. Why is `collectstatic` needed, and why shouldn't Django serve static files in production?
 4. What is the difference between WSGI and ASGI in terms of handling 1,000 concurrent requests?
 5. What is a "lazy QuerySet", and when is the SQL query actually executed?
+
+---
+
+**Next →** [URL Routing](url_routing_full.md) — of the whole map, we start with Django's first decision: which function to call for `/notes/`.

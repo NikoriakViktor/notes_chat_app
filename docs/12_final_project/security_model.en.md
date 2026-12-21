@@ -1,5 +1,7 @@
 # Security Model
 
+What you already have: all the features of the application. What this page adds: **the security model** — who sees what, from login, IDOR and the group Q filter to WebSocket.
+
 ---
 
 ## Authentication
@@ -173,3 +175,7 @@ Checked by the tests `GroupOwnershipViewTest`, `GroupShoppingListAccessTest`, `G
 - [`OneToOneField`](https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield), [`Group`](https://docs.djangoproject.com/en/5.2/ref/contrib/auth/#group-model), [Migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/), [`on_commit`](https://docs.djangoproject.com/en/5.2/topics/db/transactions/#performing-actions-after-commit)
 - [`LoginView` and `next`](https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView), [OWASP: Unvalidated Redirects](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
 - [DRF permissions](https://www.django-rest-framework.org/api-guide/permissions/), [Channels security](https://channels.readthedocs.io/en/stable/topics/security.html), [Channels authentication](https://channels.readthedocs.io/en/stable/topics/authentication.html)
+
+---
+
+**Next →** [Setup](setup.md) — how to bring all of this up on your machine.

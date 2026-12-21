@@ -1,5 +1,7 @@
 # Selenium WebDriver: browser automation from your first script to Django E2E
 
+What you already have: unit and integration tests through `Client`. What this page adds: **Selenium** — a test that drives a real browser, from the first `driver.get()` to Django's `StaticLiveServerTestCase`. The sections on Remote WebDriver and GitHub Actions go together with the next page on CI.
+
 > This file is a self-contained reference on Selenium for Python.
 > From installation and your first `driver.get()` to Django's `StaticLiveServerTestCase`,
 > the session cookie trick, and Remote WebDriver on GitHub Actions.
@@ -1270,3 +1272,7 @@ Rule: Selenium only for critical user flows.
 | Django StaticLiveServerTestCase | https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.LiveServerTestCase |
 | chromedriver | https://developer.chrome.com/docs/chromedriver |
 | geckodriver (Firefox) | https://github.com/mozilla/geckodriver |
+
+---
+
+**Next →** [CI/CD](ci_cd_full.md) — the tests exist, but it is easy to forget to run them; CI runs them by itself on every push.

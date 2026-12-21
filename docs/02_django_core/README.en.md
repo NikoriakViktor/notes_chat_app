@@ -148,4 +148,4 @@ Part V: view → Template → HTML
 
 ---
 
-**Next →** [Part III. Models, Database, and ORM](../03_database_and_orm/README.md) — where the data is stored.
+**Next →** [Django architecture](django_architecture_full.md) — first the overall map of Django from request to response, then each layer on its own. After the last chapter of the part comes [Part III. Models, Database, and ORM](../03_database_and_orm/README.md), where the data is stored.

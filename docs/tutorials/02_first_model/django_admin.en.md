@@ -194,3 +194,7 @@ In **Step 4 (Templates and Forms)** you will get:
 - `django-unfold` — a Tailwind-styled admin instead of the standard one
 - the `UNFOLD` config in settings.py (sidebar navigation, icons, branding)
 - re-registering `User` and `Group` with Unfold forms
+
+---
+
+**Next →** [ModelForm and CRUD](modelform_and_crud.md) — the admin is a tool for Dmytro, not for his mother; users need their own pages to create and edit notes.

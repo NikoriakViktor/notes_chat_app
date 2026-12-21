@@ -1,5 +1,7 @@
 # Environment and first run
 
+What you already have: Python and a terminal ([Step 0 — Environment](../../00_getting_started/local_setup.md)). What this page adds: **a virtual environment, Django installed, and the first run** of the empty `hello_project`.
+
 > **Python and Django compatibility:**
 >
 > | Python | Django | Note |
@@ -267,3 +269,7 @@ python manage.py runserver
 python manage.py startapp hello_app
 # (next, we edit the files by hand — on the following pages)
 ```
+
+---
+
+**Next →** [Project Structure](project_structure.md) — the project runs; now, what Django has just created and how it handles a request.
