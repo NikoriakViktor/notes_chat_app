@@ -4937,33 +4937,34 @@
 <hr />
 <h2 id="що-створює-seed_demo_data">Що створює <code>seed_demo_data</code><a class="headerlink" href="#що-створює-seed_demo_data" title="Permanent link">&para;</a></h2>
 <h3 id="юзери">Юзери<a class="headerlink" href="#юзери" title="Permanent link">&para;</a></h3>
+<p>Демо-дані розповідають історію книги: Дмитро пише застосунок для себе, своєї мами Олени і друга Тараса.</p>
 <table>
 <thead>
 <tr>
 <th>Логін</th>
 <th>Пароль</th>
-<th>Роль</th>
+<th>Хто це</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>demo_alice</code></td>
+<td><code>demo_dmytro</code></td>
 <td><code>demo1234</code></td>
-<td>Учасниця "Команда розробки" і "Сімейний чат"</td>
+<td>Дмитро — вчить Django, пише застосунок. Учасник і власник груп «Сім'я» та «Команда»</td>
 </tr>
 <tr>
-<td><code>demo_bob</code></td>
+<td><code>demo_olena</code></td>
 <td><code>demo1234</code></td>
-<td>Учасник "Команда розробки"</td>
+<td>Олена — мама Дмитра, живе в іншому місті. Учасниця «Сім'ї»</td>
 </tr>
 <tr>
-<td><code>demo_carol</code></td>
+<td><code>demo_taras</code></td>
 <td><code>demo1234</code></td>
-<td>Учасниця "Команда розробки" і "Сімейний чат"</td>
+<td>Тарас — друг Дмитра, мобільний розробник. Учасник «Команди»</td>
 </tr>
 </tbody>
 </table>
-<p>Кожен юзер має свій <code>UserProfile</code>.</p>
+<p>Кожен юзер має свій <code>UserProfile</code> (часовий пояс <code>Europe/Kyiv</code>).</p>
 <h3 id="групи-та-учасники">Групи та учасники<a class="headerlink" href="#групи-та-учасники" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4974,51 +4975,63 @@
 </thead>
 <tbody>
 <tr>
-<td><code>demo_команда_розробки</code> ("Команда розробки")</td>
-<td>alice, bob, carol</td>
+<td><code>demo_сім'я</code> ("Сім'я")</td>
+<td>dmytro, olena</td>
 </tr>
 <tr>
-<td><code>demo_сімейний_чат</code> ("Сімейний чат")</td>
-<td>alice, carol</td>
+<td><code>demo_команда</code> ("Команда")</td>
+<td>dmytro, taras</td>
 </tr>
 </tbody>
 </table>
-<p>У БД група зберігається під назвою з префіксом <code>demo_</code> (саме цей префікс використовує <code>--reset</code>). Alice і Carol — учасниці обох груп → бачать групові нотатки і чат обох груп; Bob — тільки "Команди розробки".</p>
+<p>У БД група зберігається під назвою з префіксом <code>demo_</code> (саме цей префікс використовує <code>--reset</code>). Перший учасник — власник групи (<code>GroupOwnership</code>), тож обома групами керує Дмитро. Дмитро бачить групові нотатки і чат обох груп; Олена — лише «Сім'ї», Тарас — лише «Команди». Олена і Тарас не бачать нічого спільного одне одного.</p>
 <h3 id="нотатки-кожного-юзера">Нотатки кожного юзера<a class="headerlink" href="#нотатки-кожного-юзера" title="Permanent link">&para;</a></h3>
-<p>Кожен із трьох юзерів отримує однаковий набір із 10 власних нотаток:</p>
+<p>У кожного свій набір нотаток:</p>
 <table>
 <thead>
 <tr>
 <th>Тип</th>
-<th>Кількість</th>
+<th>Дмитро</th>
+<th>Олена</th>
+<th>Тарас</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Усього (різні пріоритети 1–3)</td>
-<td>10</td>
+<td>Усього</td>
+<td>10 (пріоритети 1–3)</td>
+<td>6 (пріоритети 1–4)</td>
+<td>6 (пріоритети 1–3)</td>
 </tr>
 <tr>
 <td>Закріплені (<code>is_pinned=True</code>)</td>
-<td>3</td>
-</tr>
-<tr>
-<td>З нагадуваннями (<code>Reminder</code>)</td>
 <td>4</td>
+<td>2</td>
+<td>1</td>
 </tr>
 <tr>
-<td>Групові (group="Команда розробки")</td>
-<td>3</td>
+<td>Нагадування (<code>Reminder</code>)</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Групові</td>
+<td>3 (2 у «Сім'ї», 1 у «Команді»)</td>
+<td>2 (у «Сім'ї»)</td>
+<td>2 (у «Команді»)</td>
 </tr>
 </tbody>
 </table>
+<p>Приклади: у Дмитра — «Чому я пишу свій застосунок нотаток», «ORM: Note, Notebook, Tag», «Рецепт маминого борщу» (у «Сім'ї»), «Тарас просить JSON» (у «Команді»); в Олени — «Прийом у лікаря» (пріоритет 4, у «Сім'ї»), «Сирники для Дмитра»; у Тараса — «Мобільний клієнт для нотаток Дмитра», «Питання до API Дмитра».</p>
+<p>Нагадування ставляться на конкретну годину за Києвом. Два з них уже в минулому («Здати аналізи натщесерце» в Олени, «Подзвонити мамі перед поїздкою» в Дмитра) і створюються з <code>is_sent=True</code>, тож Celery їх не надсилає. Решта — в майбутньому, зокрема «Прийом у лікаря о 10:00 — взяти паспорт і направлення» і щоденне «Випити таблетку від тиску».</p>
 <h3 id="інші-дані">Інші дані<a class="headerlink" href="#інші-дані" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Notebooks:</strong> "Робочі нотатки" (default), "Особисте", "Навчання Python"</li>
-<li><strong>Tags:</strong> робота, особисте, навчання, важливо, ідеї, перечитати — кожен з унікальним кольором</li>
-<li><strong>TodoList:</strong> 3 списки ("Задачі спринту", "Домашні справи", "Навчальний план"), у кожному перші два TodoItems виконані</li>
-<li><strong>ShoppingList:</strong> 3 списки, один з них ("Спільні покупки для офісу") — у групі "Команда розробки"</li>
-<li><strong>ChatMessages:</strong> 20 повідомлень у "Команді розробки" і 10 у "Сімейному чаті"</li>
+<li><strong>Notebooks:</strong> Дмитро — «Вчу Django» (default), «Сім'я», «Особисте»; Олена — «Домашнє» (default), «Здоров'я»; Тарас — «Ідеї застосунків» (default), «Робота»</li>
+<li><strong>Tags:</strong> у кожного свої, з кольорами: у Дмитра <code>django</code>, <code>сім'я</code>, <code>ідеї</code>, <code>важливо</code>, <code>перечитати</code>, <code>особисте</code>; в Олени <code>рецепти</code>, <code>здоров'я</code>, <code>сім'я</code>, <code>важливо</code>; у Тараса <code>ідеї</code>, <code>mobile</code>, <code>api</code>, <code>важливо</code></li>
+<li><strong>TodoList:</strong> 5 списків, у кожному перші два TodoItems виконані. «Справи для мами» Дмитро поділив з Оленою (<code>shared_with</code>), «API для Тараса» — з Тарасом, а Тарас поділив з Дмитром «Мобільний клієнт нотаток»</li>
+<li><strong>ShoppingList:</strong> 4 списки, у кожному перший товар куплений. «Продукти на тиждень» Олени (молоко вже куплене) і «Ліки для мами» Дмитра — у групі «Сім'я»; «Субота: кодимо разом» Тараса — у «Команді»; «Для дому» Дмитра — особистий</li>
+<li><strong>ChatMessages:</strong> 20 повідомлень у «Команді» (Тарас просить JSON для свого застосунку) і 10 у «Сім'ї» («Я вже купила молоко!»)</li>
 </ul>
 <hr />
 <h2 id="seed_demo_data1-при-старті"><code>SEED_DEMO_DATA=1</code> при старті<a class="headerlink" href="#seed_demo_data1-при-старті" title="Permanent link">&para;</a></h2>
@@ -5081,7 +5094,7 @@
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># Очікуваний вивід:</span>
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1"># Users: 3</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Notes: 30</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Notes: 22</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># Groups: 2</span>
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1"># ChatMessages: 30 (або більше)</span>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c1"># (на чистій БД; команда також сама друкує підсумок після seed)</span>
@@ -5090,30 +5103,30 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>notes_user<span class="w"> </span>-d<span class="w"> </span>notes_db<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s2">SELECT username FROM auth_user WHERE username LIKE 'demo_%';</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s2">"</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">#  demo_alice</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1">#  demo_bob</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1">#  demo_carol</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">#  demo_dmytro</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1">#  demo_olena</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1">#  demo_taras</span>
 </code></pre></div>
 <hr />
 <h2 id="тестування-групових-функцій-з-двома-акаунтами">Тестування групових функцій з двома акаунтами<a class="headerlink" href="#тестування-групових-функцій-з-двома-акаунтами" title="Permanent link">&para;</a></h2>
 <p>Seed дозволяє тестувати реальні сценарії:</p>
 <h3 id="сценарій-групова-нотатка">Сценарій: групова нотатка<a class="headerlink" href="#сценарій-групова-нотатка" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1. Браузер 1: залогінись як demo_alice
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2. Браузер 2 (або Private): залогінись як demo_bob
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>3. Alice: відкрий нотатку з групи "Команда розробки"
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>4. Bob: відкрий ту саму нотатку (видна через group membership)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1. Браузер 1: залогінись як demo_dmytro
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2. Браузер 2 (або Private): залогінись як demo_olena
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>3. Дмитро: відкрий нотатку «Рецепт маминого борщу» з групи "Сім'я"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>4. Олена: відкрий ту саму нотатку (видна через group membership)
 </code></pre></div>
 <h3 id="сценарій-груповий-чат-у-реальному-часі">Сценарій: груповий чат у реальному часі<a class="headerlink" href="#сценарій-груповий-чат-у-реальному-часі" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Браузер 1: demo_alice → Groups → "Команда розробки" → Chat
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Браузер 2: demo_bob → Groups → "Команда розробки" → Chat
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>3. Alice: введи повідомлення → Enter
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>4. Bob: повідомлення з'являється миттєво (WebSocket!)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Браузер 1: demo_olena → Groups → "demo_сім'я" → Chat
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Браузер 2: demo_dmytro → Groups → "demo_сім'я" → Chat
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>3. Олена: введи «Я вже купила молоко!» → Enter
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>4. Дмитро: повідомлення з'являється миттєво (WebSocket!)
 </code></pre></div>
 <h3 id="сценарій-ізоляція-даних">Сценарій: ізоляція даних<a class="headerlink" href="#сценарій-ізоляція-даних" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1. demo_carol: намагається відкрити особисту нотатку demo_alice
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>2. → 404 (нотатка не належить carol і не прив'язана до спільної групи)
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>3. demo_bob: намагається відкрити нотатку demo_alice
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>4. → 404 якщо особиста нотатка, 200 якщо з "Команди розробки"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1. demo_taras: намагається відкрити особисту нотатку demo_dmytro «Подарунки на день народження»
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>2. → 404 (нотатка не належить Тарасові і не прив'язана до спільної групи)
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>3. demo_olena: намагається відкрити нотатку demo_dmytro
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>4. → 404 якщо особиста нотатка чи нотатка «Команди», 200 якщо з "Сім'ї"
 </code></pre></div>
 <hr />
 <h2 id="env-конфігурація-для-dev"><code>.env</code> конфігурація для dev<a class="headerlink" href="#env-конфігурація-для-dev" title="Permanent link">&para;</a></h2>
@@ -5155,7 +5168,7 @@
 <p>Поточна команда ідемпотентна: вона використовує <code>update_or_create</code>, тому повторний запуск без <code>--reset</code> <strong>не</strong> дає цієї помилки. Вона можлива лише у власних seed-командах, що використовують <code>create()</code>, або якщо дані змінені вручну:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>django.db.utils.IntegrityError: duplicate key value violates unique constraint
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>"auth_user_username_key"
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>DETAIL: Key (username)=(demo_alice) already exists.
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>DETAIL: Key (username)=(demo_dmytro) already exists.
 </code></pre></div>
 <p><strong>Рішення:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_demo_data<span class="w"> </span>--reset
@@ -5175,13 +5188,13 @@
 <h2 id="demо-облікові-записи-після-seed">Demо облікові записи після seed<a class="headerlink" href="#demо-облікові-записи-після-seed" title="Permanent link">&para;</a></h2>
 <p>Після успішного seed можна відкрити <code>http://localhost</code> і залогінитись:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>http://localhost/accounts/login/
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  Username: demo_alice
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  Username: demo_dmytro
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  Password: demo1234
 </code></pre></div>
-<p>Alice бачить:
+<p>Дмитро бачить:
 - Особисті нотатки з різними пріоритетами і тегами
 - Закріплені нотатки вгорі списку
-- Групові нотатки "Команди розробки" (свої й інших учасників)
+- Групові нотатки «Сім'ї» і «Команди» (свої, мамині й Тарасові)
 - Todo списки з кількома задачами
 - Shopping lists з продуктами
 - Групові чати обох груп з history повідомлень</p>

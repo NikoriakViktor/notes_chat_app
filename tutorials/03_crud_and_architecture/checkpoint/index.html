@@ -4676,11 +4676,11 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Destroying test database for alias 'default'...
 </code></pre></div>
 <p>Час залежить від машини. 90 = 25 тестів моделей (<code>test_models.py</code>: <code>unique_together</code> тегів, <code>SET_NULL</code> при видаленні записника й групи, <code>__str__</code>) + 65 тестів сервісів (<code>test_services.py</code>: <code>transaction.atomic()</code>, ізоляція між користувачами, <code>F()</code>-перемикачі).</p>
-<p>Що дає селектор замість «наївного» циклу — на демо-даних (<code>python manage.py seed_demo_data --force</code>, користувач <code>demo_alice</code>), кількість SQL-запитів через <code>CaptureQueriesContext</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=alice) + n.notebook.title у циклі
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 16 queries: 2    # selectors.get_user_notes(alice) + notebook + tags
+<p>Що дає селектор замість «наївного» циклу — на демо-даних (<code>python manage.py seed_demo_data --force</code>, користувач <code>demo_dmytro</code>), кількість SQL-запитів через <code>CaptureQueriesContext</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title у циклі
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
 </code></pre></div>
-<p>Селектор повертає більше нотаток (16 — це ще й нотатки груп, у яких є <code>demo_alice</code>), але за 2 запити: <code>select_related('notebook', 'group')</code> і <code>prefetch_related('tags')</code>.</p>
+<p>Селектор повертає більше нотаток (14 — це ще й нотатки Олени й Тараса з груп, у яких є <code>demo_dmytro</code>), але за 2 запити: <code>select_related('notebook', 'group')</code> і <code>prefetch_related('tags')</code>.</p>
 <p>Міграція — це SQL, який можна прочитати до застосування:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ python manage.py sqlmigrate notes_app 0003
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>BEGIN;
@@ -4837,7 +4837,7 @@
 <h3 id="worked-example">Розібраний приклад: прибрати N+1 зі списку нотаток<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
 <p>Задача: сторінка списку показує для кожної нотатки назву записника і теги. Скільки SQL-запитів це коштує?</p>
 <ol>
-<li><strong>Наївно.</strong> <code>for n in Note.objects.filter(user=alice): n.notebook.title</code> — один запит на список і ще один на кожен записник. Для 10 нотаток <code>demo_alice</code> — <strong>11</strong> запитів (виміряно <code>CaptureQueriesContext</code>).</li>
+<li><strong>Наївно.</strong> <code>for n in Note.objects.filter(user=dmytro): n.notebook.title</code> — один запит на список і ще один на кожен записник. Для 10 нотаток <code>demo_dmytro</code> — <strong>11</strong> запитів (виміряно <code>CaptureQueriesContext</code>).</li>
 <li>
 <p><strong>Селектор.</strong> Те, що вже є в <code>notes_app/selectors.py</code>:</p>
 <div class="highlight"><span class="filename">notes_app/selectors.py (фрагмент)</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">archived</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -4849,7 +4849,7 @@
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="k">return</span> <span class="n">qs</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-is_pinned'</span><span class="p">,</span> <span class="s1">'-priority'</span><span class="p">,</span> <span class="s1">'-updated_at'</span><span class="p">)</span>
 </code></pre></div>
 <p><code>select_related</code> — JOIN в тому самому запиті (FK «один»); <code>prefetch_related</code> — один додатковий запит на всі теги (M2M «багато»).
-3. <strong>Результат:</strong> 16 нотаток (власні + групові), назва записника й теги кожної — <strong>2</strong> запити. Кількість запитів більше не залежить від кількості нотаток.</p>
+3. <strong>Результат:</strong> 14 нотаток (власні + групові), назва записника й теги кожної — <strong>2</strong> запити. Кількість запитів більше не залежить від кількості нотаток.</p>
 </li>
 </ol>
 <h3 id="modify">Зміни приклад<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
@@ -4935,7 +4935,7 @@
 <summary>Відповіді</summary>
 <ol>
 <li>Записник — лише «папка»: видалив папку — нотатки мають лишитися (стають «без записника»). Нагадування без нотатки не має сенсу — воно зникає разом з нею.</li>
-<li>Два, як і для 16: один запит з JOIN на записники й один на всі теги. Кількість не залежить від N.</li>
+<li>Два, як і для 14: один запит з JOIN на записники й один на всі теги. Кількість не залежить від N.</li>
 <li>З <code>atomic()</code> — ROLLBACK: нотатки немає, база в попередньому стані. Без нього — нотатка без тегів, тобто напівзаписаний об'єкт.</li>
 <li><code>reverse()</code> виконується під час визначення класу, тобто під час імпорту <code>views.py</code>, коли кореневий <code>urls.py</code> ще імпортує цей самий модуль — круговий імпорт. <code>reverse_lazy</code> відкладає обчислення до першого запиту.</li>
 <li>Щоб побачити SQL до того, як він змінить базу: який стовпець, <code>NULL</code> чи ні, яке обмеження. Особливо на production-базі з даними.</li>

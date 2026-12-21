@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ідея: Аліса хоче ділитись нотатками з командою. Вона створює групу &quot;Команда розробки&quot; і додає Боба. Нотатки та списки покупок позначені цією групою…">
+        <meta name="description" content="Ідея: Дмитро хоче ділитися списком покупок і нагадуваннями з мамою. Він створює групу «Сім&#x27;я» і додає Олену. Нотатки та списки покупок, позначені цією…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Group Sharing - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Ідея: Аліса хоче ділитись нотатками з командою. Вона створює групу &quot;Команда розробки&quot; і додає Боба. Нотатки та списки покупок позначені цією групою…">
+<meta property="og:description" content="Ідея: Дмитро хоче ділитися списком покупок і нагадуваннями з мамою. Він створює групу «Сім&#x27;я» і додає Олену. Нотатки та списки покупок, позначені цією…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Group Sharing - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Ідея: Аліса хоче ділитись нотатками з командою. Вона створює групу &quot;Команда розробки&quot; і додає Боба. Нотатки та списки покупок позначені цією групою…">
+<meta name="twitter:description" content="Ідея: Дмитро хоче ділитися списком покупок і нагадуваннями з мамою. Він створює групу «Сім&#x27;я» і додає Олену. Нотатки та списки покупок, позначені цією…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5073,9 +5073,9 @@
 
 <h1 id="group-sharing--спільний-доступ-через-django-groups">Group Sharing — Спільний доступ через Django Groups<a class="headerlink" href="#group-sharing--спільний-доступ-через-django-groups" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Ідея:</strong> Аліса хоче ділитись нотатками з командою.
-Вона створює групу "Команда розробки" і додає Боба.
-Нотатки та списки покупок позначені цією групою бачать обидва.</p>
+<p><strong>Ідея:</strong> Дмитро хоче ділитися списком покупок і нагадуваннями з мамою.
+Він створює групу «Сім'я» і додає Олену.
+Нотатки та списки покупок, позначені цією групою, бачать обоє.</p>
 </blockquote>
 <hr />
 <h2 id="django-вбудована-модель-group">Django вбудована модель Group<a class="headerlink" href="#django-вбудована-модель-group" title="Permanent link">&para;</a></h2>
@@ -5173,11 +5173,11 @@
 </code></pre></div>
 <h3 id="чому-set_null-а-не-cascade">Чому <code>SET_NULL</code>, а не <code>CASCADE</code>?<a class="headerlink" href="#чому-set_null-а-не-cascade" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>CASCADE:  видалення групи → видаляються ВСІ нотатки групи
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>          Аліса видаляє "Команда розробки" → Боб втрачає спільні нотатки!
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>          Дмитро видаляє «Сім'я» → Олена втрачає спільні нотатки!
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>          Несподівано і незворотньо.
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>SET_NULL: видалення групи → нотатки залишаються, але стають особистими (group=NULL)
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          Аліса видаляє групу → нотатки переходять до особистих просторів власників
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          Дмитро видаляє групу → нотатки переходять до особистих просторів власників
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>          Безпечна поведінка: дані не губляться, тільки шерінг зупиняється.
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>Django виконує SET_NULL автоматично в CASCADE delete:
@@ -5205,12 +5205,12 @@
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="c1"># ...</span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">return</span> <span class="n">qs</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-is_pinned'</span><span class="p">,</span> <span class="s1">'-priority'</span><span class="p">,</span> <span class="s1">'-updated_at'</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Аліса є в групах: [Команда(id=1), Сімя(id=3)]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Дмитро є в групах: [Сім'я(id=1), Команда(id=3)]
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>SQL (спрощено):
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  SELECT * FROM note
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  WHERE (user_id = 42)              -- особисті нотатки Аліси
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>     OR (group_id IN (1, 3))        -- нотатки її груп
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  WHERE (user_id = 42)              -- особисті нотатки Дмитра
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>     OR (group_id IN (1, 3))        -- нотатки його груп
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  AND is_archived = FALSE
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>  ORDER BY is_pinned DESC, priority DESC, updated_at DESC
 </code></pre></div>
@@ -5242,7 +5242,7 @@
 </tr>
 <tr>
 <td><strong>Коли підходить</strong></td>
-<td>"Поділитись з конкретним Бобом"</td>
+<td>"Поділитись з конкретним Тарасом"</td>
 <td>"Поділитись з усією командою"</td>
 </tr>
 <tr>
@@ -5335,7 +5335,7 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'group__name'</span><span class="p">,</span> <span class="s1">'owner__username'</span><span class="p">)</span>
 </code></pre></div>
 <p>Суперкористувач відкриває <code>/admin/</code> → «Власники груп» → «Додати» → обирає групу і власника. <code>list_select_related</code> прибирає N+1 у списку admin.</p>
-<p>У <code>seed_demo_data</code> перший учасник групи стає власником через <code>GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})</code> — повторний запуск не створює другий запис. Власниця обох демо-груп — <code>demo_alice</code>.</p>
+<p>У <code>seed_demo_data</code> перший учасник групи стає власником через <code>GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})</code> — повторний запуск не створює другий запис. Власник обох демо-груп — <code>demo_dmytro</code>.</p>
 <p><strong>Документація:</strong></p>
 <ul>
 <li><a href="https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield">OneToOneField</a></li>
@@ -5740,11 +5740,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>notes_app.tests.test_views.GroupOwnershipViewTest<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
-<p>Вручну з демо-даними (власниця обох груп — <code>demo_alice</code>):</p>
+<p>Вручну з демо-даними (власник обох груп — <code>demo_dmytro</code>):</p>
 <ol>
-<li>Увійди як <code>demo_bob</code> → «Групи» → «Команда розробки»: немає кнопок ✕ біля учасників і немає «Видалити групу»; біля <code>demo_alice</code> бейдж «Власник».</li>
-<li>Як <code>demo_bob</code> відкрий вручну <code>/groups/&lt;pk&gt;/delete/</code> → <strong>403 Forbidden</strong>.</li>
-<li>Увійди як <code>demo_alice</code> → кнопки є, виключення і видалення працюють.</li>
+<li>Увійди як <code>demo_olena</code> → «Групи» → <code>demo_сім'я</code>: немає кнопок ✕ біля учасників і немає «Видалити групу»; біля <code>demo_dmytro</code> бейдж «Власник».</li>
+<li>Як <code>demo_olena</code> відкрий вручну <code>/groups/&lt;pk&gt;/delete/</code> → <strong>403 Forbidden</strong>.</li>
+<li>Увійди як <code>demo_dmytro</code> → кнопки є, виключення і видалення працюють.</li>
 </ol>
 <p><strong>Документація:</strong></p>
 <ul>

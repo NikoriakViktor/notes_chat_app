@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Idea: Alice wants to share notes with her team. She creates a group &quot;Dev team&quot; and adds Bob. Both of them can see the notes and shopping lists assigned…">
+        <meta name="description" content="Idea: Dmytro wants to share the shopping list and reminders with his mother. He creates a group «Сім&#x27;я» (Family) and adds Olena. Both of them can see the…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Group Sharing - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="Idea: Alice wants to share notes with her team. She creates a group &quot;Dev team&quot; and adds Bob. Both of them can see the notes and shopping lists assigned…">
+<meta property="og:description" content="Idea: Dmytro wants to share the shopping list and reminders with his mother. He creates a group «Сім&#x27;я» (Family) and adds Olena. Both of them can see the…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Group Sharing - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="Idea: Alice wants to share notes with her team. She creates a group &quot;Dev team&quot; and adds Bob. Both of them can see the notes and shopping lists assigned…">
+<meta name="twitter:description" content="Idea: Dmytro wants to share the shopping list and reminders with his mother. He creates a group «Сім&#x27;я» (Family) and adds Olena. Both of them can see the…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5073,8 +5073,8 @@
 
 <h1 id="group-sharing--shared-access-via-django-groups">Group Sharing — Shared access via Django Groups<a class="headerlink" href="#group-sharing--shared-access-via-django-groups" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Idea:</strong> Alice wants to share notes with her team.
-She creates a group "Dev team" and adds Bob.
+<p><strong>Idea:</strong> Dmytro wants to share the shopping list and reminders with his mother.
+He creates a group «Сім'я» (Family) and adds Olena.
 Both of them can see the notes and shopping lists assigned to this group.</p>
 </blockquote>
 <hr />
@@ -5173,11 +5173,11 @@ Both of them can see the notes and shopping lists assigned to this group.</p>
 </code></pre></div>
 <h3 id="why-set_null-and-not-cascade">Why <code>SET_NULL</code> and not <code>CASCADE</code>?<a class="headerlink" href="#why-set_null-and-not-cascade" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>CASCADE:  deleting a group → ALL of the group's notes are deleted
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>          Alice deletes "Dev team" → Bob loses the shared notes!
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>          Dmytro deletes «Сім'я» → Olena loses the shared notes!
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>          Unexpected and irreversible.
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>SET_NULL: deleting a group → the notes remain but become personal (group=NULL)
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          Alice deletes the group → the notes move to their owners' personal spaces
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          Dmytro deletes the group → the notes move to their owners' personal spaces
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>          Safe behavior: no data is lost, only the sharing stops.
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>Django performs SET_NULL automatically as part of the cascading delete:
@@ -5205,12 +5205,12 @@ Both of them can see the notes and shopping lists assigned to this group.</p>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="c1"># ...</span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">return</span> <span class="n">qs</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-is_pinned'</span><span class="p">,</span> <span class="s1">'-priority'</span><span class="p">,</span> <span class="s1">'-updated_at'</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Alice is in the groups: [Team(id=1), Family(id=3)]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Dmytro is in the groups: [Family(id=1), Team(id=3)]
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>SQL (simplified):
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  SELECT * FROM note
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  WHERE (user_id = 42)              -- Alice's personal notes
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>     OR (group_id IN (1, 3))        -- notes of her groups
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  WHERE (user_id = 42)              -- Dmytro's personal notes
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>     OR (group_id IN (1, 3))        -- notes of his groups
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  AND is_archived = FALSE
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>  ORDER BY is_pinned DESC, priority DESC, updated_at DESC
 </code></pre></div>
@@ -5242,7 +5242,7 @@ Both of them can see the notes and shopping lists assigned to this group.</p>
 </tr>
 <tr>
 <td><strong>When it fits</strong></td>
-<td>"Share with Bob specifically"</td>
+<td>"Share with Taras specifically"</td>
 <td>"Share with the whole team"</td>
 </tr>
 <tr>
@@ -5335,7 +5335,7 @@ The owner is not assigned automatically ("first member"): in old data it is unkn
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'group__name'</span><span class="p">,</span> <span class="s1">'owner__username'</span><span class="p">)</span>
 </code></pre></div>
 <p>A superuser opens <code>/admin/</code> → "Власники груп" → "Додати" → picks a group and an owner. <code>list_select_related</code> removes the N+1 in the admin list.</p>
-<p>In <code>seed_demo_data</code> the first member of a group becomes its owner via <code>GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})</code> — a repeated run does not create a second record. The owner of both demo groups is <code>demo_alice</code>.</p>
+<p>In <code>seed_demo_data</code> the first member of a group becomes its owner via <code>GroupOwnership.objects.update_or_create(group=group, defaults={"owner": owner})</code> — a repeated run does not create a second record. The owner of both demo groups is <code>demo_dmytro</code>.</p>
 <p><strong>Documentation:</strong></p>
 <ul>
 <li><a href="https://docs.djangoproject.com/en/5.2/ref/models/fields/#onetoonefield">OneToOneField</a></li>
@@ -5740,11 +5740,11 @@ An outsider (not a member) gets a 404 — for them the group "does not exist".</
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>notes_app.tests.test_views.GroupOwnershipViewTest<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
-<p>By hand with demo data (the owner of both groups is <code>demo_alice</code>):</p>
+<p>By hand with demo data (the owner of both groups is <code>demo_dmytro</code>):</p>
 <ol>
-<li>Log in as <code>demo_bob</code> → "Групи" → "Команда розробки": there are no ✕ buttons next to members and no "Видалити групу"; <code>demo_alice</code> has the "Власник" badge.</li>
-<li>As <code>demo_bob</code>, open <code>/groups/&lt;pk&gt;/delete/</code> by hand → <strong>403 Forbidden</strong>.</li>
-<li>Log in as <code>demo_alice</code> → the buttons are there, removing and deleting work.</li>
+<li>Log in as <code>demo_olena</code> → "Групи" → <code>demo_сім'я</code>: there are no ✕ buttons next to members and no "Видалити групу"; <code>demo_dmytro</code> has the "Власник" badge.</li>
+<li>As <code>demo_olena</code>, open <code>/groups/&lt;pk&gt;/delete/</code> by hand → <strong>403 Forbidden</strong>.</li>
+<li>Log in as <code>demo_dmytro</code> → the buttons are there, removing and deleting work.</li>
 </ol>
 <p><strong>Documentation:</strong></p>
 <ul>

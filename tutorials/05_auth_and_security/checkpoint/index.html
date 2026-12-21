@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_alice, demo_bob, demo_carol…">
+        <meta name="description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_dmytro, demo_olena, demo_taras…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Контрольна точка - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_alice, demo_bob, demo_carol…">
+<meta property="og:description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_dmytro, demo_olena, demo_taras…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Контрольна точка - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_alice, demo_bob, demo_carol…">
+<meta name="twitter:description" content="Перевірка — на notes_chat_app (цей репозиторій), PostgreSQL 16, демо-дані з python manage.py seed_demo_data --force (demo_dmytro, demo_olena, demo_taras…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -2460,7 +2460,7 @@
   <a href="#worked-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Розібраний приклад: чому <code>demo_bob</code> бачить, але не редагує
+        Розібраний приклад: чому <code>demo_olena</code> бачить, але не редагує
       </span>
     </span>
   </a>
@@ -4493,7 +4493,7 @@
   <a href="#worked-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Розібраний приклад: чому <code>demo_bob</code> бачить, але не редагує
+        Розібраний приклад: чому <code>demo_olena</code> бачить, але не редагує
       </span>
     </span>
   </a>
@@ -4705,7 +4705,7 @@
 
 <h1 id="контрольна-точка-крок-5">Контрольна точка: крок 5<a class="headerlink" href="#контрольна-точка-крок-5" title="Permanent link">&para;</a></h1>
 <h2 id="check">Перевір, що крок робочий<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
-<p>Перевірка — на <code>notes_chat_app</code> (цей репозиторій), PostgreSQL 16, демо-дані з <code>python manage.py seed_demo_data --force</code> (<code>demo_alice</code>, <code>demo_bob</code>, <code>demo_carol</code>, пароль <code>demo1234</code>; <code>--force</code> потрібен, бо без <code>DJANGO_DEBUG=1</code> сидер відмовляє: <code>CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.</code>). У Docker те саме робить <code>docker compose run --rm web python manage.py seed_demo_data</code>.</p>
+<p>Перевірка — на <code>notes_chat_app</code> (цей репозиторій), PostgreSQL 16, демо-дані з <code>python manage.py seed_demo_data --force</code> (<code>demo_dmytro</code>, <code>demo_olena</code>, <code>demo_taras</code>, пароль <code>demo1234</code>; <code>--force</code> потрібен, бо без <code>DJANGO_DEBUG=1</code> сидер відмовляє: <code>CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.</code>). У Docker те саме робить <code>docker compose run --rm web python manage.py seed_demo_data</code>.</p>
 <p>Тести автентифікації, IDOR і груп:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py test notes_app.tests.test_views.AuthenticationViewTest notes_app.tests.test_views.NoteDetailViewTest notes_app.tests.test_views.NoteEditViewTest notes_app.tests.test_views.NoteDeleteViewTest notes_app.tests.test_views.GroupViewTest notes_app.tests.test_views.TodoListSharingViewTest
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Found 29 test(s).
@@ -4722,24 +4722,24 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>anon GET /notes/              302 /accounts/login/?next=/notes/
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>anon GET /groups/             302 /accounts/login/?next=/groups/
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>GET  /accounts/login/         200
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>POST /accounts/login/ demo_alice / demo1234   302 /notes/
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>POST /accounts/login/ demo_alice / wrong      200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>POST /accounts/login/ demo_dmytro / demo1234  302 /notes/
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>POST /accounts/login/ demo_dmytro / wrong     200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>GET  /accounts/logout/        405
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>POST /accounts/logout/        302 /accounts/login/
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>POST /accounts/password_reset/ email=alice@demo.example.com   302 /accounts/password_reset/done/, листів: 1
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>POST /accounts/password_reset/ email=dmytro@demo.example.com   302 /accounts/password_reset/done/, листів: 1
 </code></pre></div>
-<p>IDOR — <code>demo_bob</code> пробує чужу особисту нотатку <code>demo_alice</code> (<code>pk=3</code>) і спільну нотатку групи <code>demo_команда_розробки</code> (<code>pk=1</code>), де він учасник:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bob GET  /notes/3/          404
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>bob GET  /notes/3/edit/     404
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>bob GET  /notes/3/delete/   404
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>bob POST /notes/3/delete/   404   нотатка існує: True
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>bob GET  /notes/1/          200   (спільна нотатка групи — читати можна)
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>bob GET  /notes/1/edit/     302 /notes/1/   (редагувати чужу не можна — повідомлення і назад до деталі)
+<p>IDOR — <code>demo_olena</code> пробує чужу особисту нотатку <code>demo_dmytro</code> «Чому я пишу свій застосунок нотаток» (<code>pk=1</code>) і спільну нотатку групи <code>demo_сім'я</code> «Рецепт маминого борщу» (<code>pk=6</code>), де вона учасниця:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>olena GET  /notes/1/          404
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>olena GET  /notes/1/edit/     404
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>olena GET  /notes/1/delete/   404
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>olena POST /notes/1/delete/   404   нотатка існує: True
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>olena GET  /notes/6/          200   (спільна нотатка групи — читати можна)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>olena GET  /notes/6/edit/     302 /notes/6/   (редагувати чужу не можна — повідомлення і назад до деталі)
 </code></pre></div>
-<p><code>pk</code> у твоїй базі можуть бути іншими: сидер створює об'єкти заново. Візьми <code>pk</code> будь-якої нотатки <code>demo_alice</code> без групи.</p>
+<p><code>pk</code> у твоїй базі можуть бути іншими: сидер створює об'єкти заново. Візьми <code>pk</code> будь-якої нотатки <code>demo_dmytro</code> без групи.</p>
 <p>Налаштування безпеки (<code>python manage.py shell -c "from django.conf import settings; ..."</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alice.password → pbkdf2_sha256$1000000$...
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>dmytro.password → pbkdf2_sha256$1000000$...
 </code></pre></div>
 <h3 id="security-tests">Тести безпеки: власник групи, екранування, доступ<a class="headerlink" href="#security-tests" title="Permanent link">&para;</a></h3>
 <p>Тести власника групи, екранування і правил доступу:</p>
@@ -4755,14 +4755,14 @@
 </code></pre></div>
 Пояснення — у <a href="../group_sharing/">Group Sharing</a> (власник групи, <code>escapejs</code>), <a href="../object_permissions/#read-vs-modify">Object Permissions</a> (читати ≠ змінювати, список покупок), <a href="../../../03_database_and_orm/django_orm_full/#q-m2m-duplicates">ORM: Q + M2M</a> і <a href="../../03_crud_and_architecture/views_fundamentals/#open-redirect">Views: open redirect</a>.</p>
 <h3 id="idor-тест-вручну-в-браузері">IDOR-тест вручну в браузері<a class="headerlink" href="#idor-тест-вручну-в-браузері" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Залогінься як alice (demo_alice / demo1234)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Залогінься як Дмитро (demo_dmytro / demo1234)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>2. Перейди на /notes/ і запам'ятай pk однієї зі своїх нотаток БЕЗ групи (наприклад pk=3)
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Відкрий incognito-вікно і залогінься як bob (demo_bob / demo1234)
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Відкрий incognito-вікно і залогінься як Тарас (demo_taras / demo1234)
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. У вікні bob'а вручну введи URL:
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← pk нотатки alice!
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. У вікні Тараса вручну введи URL:
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← pk нотатки Дмитра!
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>   (через nginx — порт 80; напряму до web — http://localhost:8001/notes/3/edit/)
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>5. Очікуваний результат:
@@ -4777,7 +4777,7 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Анонімний <code>GET /notes/</code> → <code>302</code> на <code>/accounts/login/?next=/notes/</code> (<code>@login_required</code>, <code>LOGIN_URL = /accounts/login/</code>).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>include("django.contrib.auth.urls")</code> підключено під <code>accounts/</code>; є <code>templates/registration/login.html</code> і <code>register.html</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Вхід <code>demo_alice / demo1234</code> → <code>302</code> на <code>/notes/</code>; неправильний пароль → <code>200</code> з помилкою форми.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Вхід <code>demo_dmytro / demo1234</code> → <code>302</code> на <code>/notes/</code>; неправильний пароль → <code>200</code> з помилкою форми.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>GET /accounts/logout/</code> → <code>405</code>; вихід — тільки POST-форма з <code>{% csrf_token %}</code> → <code>302</code> на <code>/accounts/login/</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>{% csrf_token %}</code> у КОЖНІЙ формі з <code>method="post"</code>; <code>SESSION_COOKIE_HTTPONLY = True</code>.</li>
 </ul>
@@ -4808,7 +4808,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> HTTPS вмикається змінними <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code>, а не редагуванням коду; можеш пояснити, чому HSTS починають з <code>3600</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> На сервері <code>SECRET_KEY</code> задано в <code>.env</code>; <code>check --deploy</code> не показує <code>security.W009</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити, чому для чужого об'єкта <code>404</code>, а не <code>403</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі <code>/notes/1/edit/</code> для <code>demo_bob</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Можеш пояснити різницю AuthN («хто ти?») і AuthZ («що тобі можна?») на прикладі <code>/notes/6/edit/</code> для <code>demo_olena</code>.</li>
 </ul>
 <h2 id="mistakes">Типові помилки<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
 <table>
@@ -4925,8 +4925,8 @@
 </code></pre></div>
 </details>
 <h2 id="practice">Практика<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<h3 id="worked-example">Розібраний приклад: чому <code>demo_bob</code> бачить, але не редагує<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
-<p><code>demo_bob</code> — учасник групи <code>demo_команда_розробки</code>. Нотатка <code>pk=1</code> належить <code>demo_alice</code> і позначена цією групою. Як <code>note_edit</code> вирішує, що робити?</p>
+<h3 id="worked-example">Розібраний приклад: чому <code>demo_olena</code> бачить, але не редагує<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
+<p><code>demo_olena</code> — учасниця групи <code>demo_сім'я</code>. Нотатка <code>pk=6</code> («Рецепт маминого борщу») належить <code>demo_dmytro</code> і позначена цією групою. Як <code>note_edit</code> вирішує, що робити?</p>
 <ol>
 <li>
 <p><strong>Знайти чи 404.</strong> Queryset обмежено тим, що користувач має право бачити:</p>
@@ -4936,10 +4936,10 @@
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </code></pre></div>
-<p>Для особистої нотатки alice (<code>pk=3</code>) bob не проходить жодну з умов → <code>404</code>. Факт існування нотатки не розкрито.</p>
+<p>Для особистої нотатки Дмитра (<code>pk=1</code>) Олена не проходить жодну з умов → <code>404</code>. Факт існування нотатки не розкрито.</p>
 </li>
 <li>
-<p><strong>Читати ≠ змінювати.</strong> Нотатку <code>pk=1</code> знайдено (bob у групі), але:</p>
+<p><strong>Читати ≠ змінювати.</strong> Нотатку <code>pk=6</code> знайдено (Олена в групі), але:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
@@ -4947,21 +4947,21 @@
 </li>
 <li>
 <p><strong>Результат</strong> (виміряно):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bob GET /notes/3/edit/   404
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>bob GET /notes/1/        200
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>bob GET /notes/1/edit/   302 /notes/1/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>olena GET /notes/1/edit/   404
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>olena GET /notes/6/        200
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>olena GET /notes/6/edit/   302 /notes/6/
 </code></pre></div>
 </li>
 </ol>
 <h3 id="modify">Зміни приклад<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Дозволь учасникам групи редагувати спільні нотатки, але не видаляти: зміни перевірку лише в <code>note_edit</code>. Який тест у <code>NoteEditViewTest</code> має впасти — і чи правильно, що впаде?</li>
-<li>Тимчасово заміни в <code>note_edit</code> queryset на <code>get_object_or_404(Note, pk=pk)</code> (без Q-фільтра), повтори IDOR-тест — і переконайся, що bob тепер отримує не <code>404</code>, а <code>302</code>. Поверни захист.</li>
+<li>Тимчасово заміни в <code>note_edit</code> queryset на <code>get_object_or_404(Note, pk=pk)</code> (без Q-фільтра), повтори IDOR-тест — і переконайся, що Олена тепер отримує не <code>404</code>, а <code>302</code>. Поверни захист.</li>
 </ol>
 <h3 id="try-yourself">Спробуй самостійно<a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Базове:</strong> запусти <code>docker compose up --build</code>, зареєструй нового користувача, протестуй Password Reset — знайди лист у <code>docker compose logs web</code> і зміни пароль.</li>
-<li><strong>Середнє:</strong> створи групу «Моя команда», додай <code>demo_bob</code>. Створи нотатку з цією групою, залогінься як <code>demo_bob</code> і переконайся, що нотатка є в <code>/notes/</code>.</li>
+<li><strong>Середнє:</strong> створи групу «Моя команда», додай <code>demo_taras</code>. Створи нотатку з цією групою, залогінься як <code>demo_taras</code> і переконайся, що нотатка є в <code>/notes/</code>.</li>
 <li><strong>Дослідницьке:</strong> DevTools → Application → Cookies після входу: у <code>sessionid</code> має бути <code>HttpOnly ✓</code>. У Console <code>document.cookie</code> не містить <code>sessionid</code>.</li>
 </ol>
 <p><strong>Критерії перевірки:</strong> IDOR-тест дає <code>404</code> для чужих особистих об'єктів; учасник групи бачить спільну нотатку; посилання з листа відкриває форму нового пароля, а повторне — <code>validlink</code> = <code>False</code>; 29 тестів з розділу «Перевір» проходять.</p>

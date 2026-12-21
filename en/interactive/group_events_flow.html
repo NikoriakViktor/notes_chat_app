@@ -121,11 +121,11 @@ window.FLOW = {
    "h": 84,
    "cat": "client",
    "ic": "🌐",
-   "title": "Браузер demo_alice",
+   "title": "Браузер demo_dmytro",
    "sub": "POST /groups/7/ · action=remove · user_pk",
    "d": {
     "tag": "Клієнт · HTTP",
-    "lead": "Звичайна HTML-форма на сторінці групи. Власниця <code>demo_alice</code> натискає «видалити» біля <code>demo_carol</code> — браузер шле <b>POST</b>, не WebSocket.",
+    "lead": "Звичайна HTML-форма на сторінці групи. Власник <code>demo_dmytro</code> натискає «видалити» біля <code>demo_taras</code> — браузер шле <b>POST</b>, не WebSocket.",
     "code": [
      [
       "",
@@ -211,7 +211,7 @@ window.FLOW = {
    "sub": "PermissionDenied",
    "d": {
     "tag": "Не власник",
-    "lead": "<code>demo_bob</code> — учасник, але не власник. <code>can_manage_group()</code> повертає <code>False</code>, view кидає <code>PermissionDenied</code> → <b>403</b>. Сервіс не викликається, жодної події.",
+    "lead": "Якби «видалити» натиснув сам <code>demo_taras</code> — учасник, але не власник: <code>can_manage_group()</code> повертає <code>False</code>, view кидає <code>PermissionDenied</code> → <b>403</b>. Сервіс не викликається, жодної події.",
     "code": [
      [
       "",
@@ -419,7 +419,7 @@ window.FLOW = {
       "    logger.exception('Не вдалося надіслати подію %s у чат групи %s', …)"
      ]
     ],
-    "note": "Сокет <code>demo_carol</code> лишається відкритим і <b>далі отримує</b> повідомлення групи, поки сама щось не надішле.",
+    "note": "Сокет <code>demo_taras</code> лишається відкритим і <b>далі отримує</b> повідомлення групи, поки сам щось не надішле.",
     "danger": true,
     "src": "notes_app/services.py · _notify_group_chat()"
    }
@@ -462,7 +462,7 @@ window.FLOW = {
    "sub": "user_id == self.user.pk?",
    "d": {
     "tag": "Consumer",
-    "lead": "Подію бачать усі з'єднання групи, але закривається лише те, чий користувач <b>щойно втратив доступ</b>. Сокети Аліси й Боба лишаються відкритими.",
+    "lead": "Подію бачать усі з'єднання групи, але закривається лише те, чий користувач <b>щойно втратив доступ</b>. Сокет Дмитра лишається відкритим.",
     "code": [
      [
       "",
@@ -518,7 +518,7 @@ window.FLOW = {
    "sub": "check_access()",
    "d": {
     "tag": "Страховка",
-    "lead": "Якщо подія не дійшла, спрацює перевірка в <code>receive()</code>: щойно <code>demo_carol</code> щось напише, членства вже немає → <code>close(code=4003)</code> (групи немає → 4004), <code>ChatMessage</code> не створюється.",
+    "lead": "Якщо подія не дійшла, спрацює перевірка в <code>receive()</code>: щойно <code>demo_taras</code> щось напише, членства вже немає → <code>close(code=4003)</code> (групи немає → 4004), <code>ChatMessage</code> не створюється.",
     "code": [
      [
       "",
@@ -587,7 +587,7 @@ window.FLOW = {
    "h": 84,
    "cat": "client",
    "ic": "👩",
-   "title": "Браузер demo_carol",
+   "title": "Браузер demo_taras",
    "sub": "onclose: 4003 / 4004 → showFatal()",
    "d": {
     "tag": "Клієнт",
@@ -885,7 +885,7 @@ window.FLOW = {
   ],
   "example": {
    "title": "Приклад на схемі",
-   "html": "У групі «Команда розробки» (нехай pk = 7) власниця <code>demo_alice</code> виключає <code>demo_carol</code>, у якої саме відкритий чат. Сокет Кароль має закритися одразу, а не тоді, коли вона щось напише."
+   "html": "У групі «Команда» (нехай pk = 7) власник <code>demo_dmytro</code> виключає <code>demo_taras</code>, у якого саме відкритий чат. Сокет Тараса має закритися одразу, а не тоді, коли він щось напише."
   }
  }
 };

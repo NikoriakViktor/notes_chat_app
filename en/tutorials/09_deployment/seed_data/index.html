@@ -4937,33 +4937,34 @@ It lets you see the application right away with realistic notes, groups and chat
 <hr />
 <h2 id="what-seed_demo_data-creates">What <code>seed_demo_data</code> creates<a class="headerlink" href="#what-seed_demo_data-creates" title="Permanent link">&para;</a></h2>
 <h3 id="users">Users<a class="headerlink" href="#users" title="Permanent link">&para;</a></h3>
+<p>The demo data tells the book's story: Dmytro writes the application for himself, his mother Olena and his friend Taras.</p>
 <table>
 <thead>
 <tr>
 <th>Login</th>
 <th>Password</th>
-<th>Role</th>
+<th>Who it is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>demo_alice</code></td>
+<td><code>demo_dmytro</code></td>
 <td><code>demo1234</code></td>
-<td>Member of "Команда розробки" and "Сімейний чат"</td>
+<td>Dmytro, learning Django and writing the application. Member and owner of the «Сім'я» (Family) and «Команда» (Team) groups</td>
 </tr>
 <tr>
-<td><code>demo_bob</code></td>
+<td><code>demo_olena</code></td>
 <td><code>demo1234</code></td>
-<td>Member of "Команда розробки"</td>
+<td>Olena, Dmytro's mother, lives in another city. Member of «Сім'я»</td>
 </tr>
 <tr>
-<td><code>demo_carol</code></td>
+<td><code>demo_taras</code></td>
 <td><code>demo1234</code></td>
-<td>Member of "Команда розробки" and "Сімейний чат"</td>
+<td>Taras, Dmytro's friend, a mobile developer. Member of «Команда»</td>
 </tr>
 </tbody>
 </table>
-<p>Each user has their own <code>UserProfile</code>.</p>
+<p>Each user has their own <code>UserProfile</code> (time zone <code>Europe/Kyiv</code>).</p>
 <h3 id="groups-and-members">Groups and members<a class="headerlink" href="#groups-and-members" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4974,51 +4975,63 @@ It lets you see the application right away with realistic notes, groups and chat
 </thead>
 <tbody>
 <tr>
-<td><code>demo_команда_розробки</code> ("Команда розробки", "Dev team")</td>
-<td>alice, bob, carol</td>
+<td><code>demo_сім'я</code> ("Сім'я", "Family")</td>
+<td>dmytro, olena</td>
 </tr>
 <tr>
-<td><code>demo_сімейний_чат</code> ("Сімейний чат", "Family chat")</td>
-<td>alice, carol</td>
+<td><code>demo_команда</code> ("Команда", "Team")</td>
+<td>dmytro, taras</td>
 </tr>
 </tbody>
 </table>
-<p>In the DB the group name carries the <code>demo_</code> prefix (that prefix is what <code>--reset</code> uses). Alice and Carol are members of both groups → they see the group notes and chat of both groups; Bob only those of "Команда розробки".</p>
+<p>In the DB the group name carries the <code>demo_</code> prefix (that prefix is what <code>--reset</code> uses). The first member is the group owner (<code>GroupOwnership</code>), so Dmytro manages both groups. Dmytro sees the group notes and chat of both groups; Olena only those of «Сім'я», Taras only those of «Команда». Olena and Taras see nothing shared by each other.</p>
 <h3 id="each-users-notes">Each user's notes<a class="headerlink" href="#each-users-notes" title="Permanent link">&para;</a></h3>
-<p>Each of the three users gets the same set of 10 notes of their own:</p>
+<p>Each user has their own set of notes:</p>
 <table>
 <thead>
 <tr>
 <th>Type</th>
-<th>Count</th>
+<th>Dmytro</th>
+<th>Olena</th>
+<th>Taras</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Total (different priorities 1–3)</td>
-<td>10</td>
+<td>Total</td>
+<td>10 (priorities 1–3)</td>
+<td>6 (priorities 1–4)</td>
+<td>6 (priorities 1–3)</td>
 </tr>
 <tr>
 <td>Pinned (<code>is_pinned=True</code>)</td>
-<td>3</td>
-</tr>
-<tr>
-<td>With reminders (<code>Reminder</code>)</td>
 <td>4</td>
+<td>2</td>
+<td>1</td>
 </tr>
 <tr>
-<td>Group (group="Команда розробки")</td>
-<td>3</td>
+<td>Reminders (<code>Reminder</code>)</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>3 (2 in «Сім'я», 1 in «Команда»)</td>
+<td>2 (in «Сім'я»)</td>
+<td>2 (in «Команда»)</td>
 </tr>
 </tbody>
 </table>
+<p>Examples: Dmytro has «Чому я пишу свій застосунок нотаток» (Why I'm writing my own notes app), «ORM: Note, Notebook, Tag», «Рецепт маминого борщу» (Mum's borscht recipe, in «Сім'я»), «Тарас просить JSON» (Taras asks for JSON, in «Команда»); Olena has «Прийом у лікаря» (Doctor's appointment, priority 4, in «Сім'я»), «Сирники для Дмитра» (Syrnyky for Dmytro); Taras has «Мобільний клієнт для нотаток Дмитра» (A mobile client for Dmytro's notes), «Питання до API Дмитра» (Questions about Dmytro's API).</p>
+<p>Reminders are set to a specific hour, Kyiv time. Two of them are already in the past («Здати аналізи натщесерце», get blood tests on an empty stomach, for Olena; «Подзвонити мамі перед поїздкою», call mum before the trip, for Dmytro) and are created with <code>is_sent=True</code>, so Celery does not send them. The rest are in the future, including «Прийом у лікаря о 10:00 — взяти паспорт і направлення» (doctor's appointment at 10:00, take the passport and the referral) and the daily «Випити таблетку від тиску» (take the blood pressure pill).</p>
 <h3 id="other-data">Other data<a class="headerlink" href="#other-data" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Notebooks:</strong> "Робочі нотатки" (default), "Особисте", "Навчання Python"</li>
-<li><strong>Tags:</strong> робота, особисте, навчання, важливо, ідеї, перечитати — each with a unique color</li>
-<li><strong>TodoList:</strong> 3 lists ("Задачі спринту", "Домашні справи", "Навчальний план"), the first two TodoItems in each are done</li>
-<li><strong>ShoppingList:</strong> 3 lists, one of them ("Спільні покупки для офісу") belongs to the "Команда розробки" group</li>
-<li><strong>ChatMessages:</strong> 20 messages in "Команда розробки" and 10 in "Сімейний чат"</li>
+<li><strong>Notebooks:</strong> Dmytro: «Вчу Django» (default), «Сім'я», «Особисте»; Olena: «Домашнє» (default), «Здоров'я»; Taras: «Ідеї застосунків» (default), «Робота»</li>
+<li><strong>Tags:</strong> each user has their own, with colors: Dmytro <code>django</code>, <code>сім'я</code>, <code>ідеї</code>, <code>важливо</code>, <code>перечитати</code>, <code>особисте</code>; Olena <code>рецепти</code>, <code>здоров'я</code>, <code>сім'я</code>, <code>важливо</code>; Taras <code>ідеї</code>, <code>mobile</code>, <code>api</code>, <code>важливо</code></li>
+<li><strong>TodoList:</strong> 5 lists, the first two TodoItems in each are done. Dmytro shared «Справи для мами» (Things to do for mum) with Olena (<code>shared_with</code>) and «API для Тараса» with Taras; Taras shared «Мобільний клієнт нотаток» with Dmytro</li>
+<li><strong>ShoppingList:</strong> 4 lists, the first item in each is purchased. Olena's «Продукти на тиждень» (Groceries for the week, the milk is already bought) and Dmytro's «Ліки для мами» (Medicine for mum) belong to «Сім'я»; Taras's «Субота: кодимо разом» (Saturday: coding together) belongs to «Команда»; Dmytro's «Для дому» (For the home) is personal</li>
+<li><strong>ChatMessages:</strong> 20 messages in «Команда» (Taras asks for JSON for his app) and 10 in «Сім'я» («Я вже купила молоко!», "I've already bought the milk!")</li>
 </ul>
 <hr />
 <h2 id="seed_demo_data1-at-startup"><code>SEED_DEMO_DATA=1</code> at startup<a class="headerlink" href="#seed_demo_data1-at-startup" title="Permanent link">&para;</a></h2>
@@ -5081,7 +5094,7 @@ The command is idempotent (<code>update_or_create</code>), so running it again c
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># Expected output:</span>
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1"># Users: 3</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Notes: 30</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Notes: 22</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># Groups: 2</span>
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1"># ChatMessages: 30 (or more)</span>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c1"># (on a clean DB; the command also prints its own summary after seeding)</span>
@@ -5090,30 +5103,30 @@ The command is idempotent (<code>update_or_create</code>), so running it again c
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>notes_user<span class="w"> </span>-d<span class="w"> </span>notes_db<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s2">SELECT username FROM auth_user WHERE username LIKE 'demo_%';</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s2">"</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">#  demo_alice</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1">#  demo_bob</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1">#  demo_carol</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">#  demo_dmytro</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1">#  demo_olena</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1">#  demo_taras</span>
 </code></pre></div>
 <hr />
 <h2 id="testing-group-features-with-two-accounts">Testing group features with two accounts<a class="headerlink" href="#testing-group-features-with-two-accounts" title="Permanent link">&para;</a></h2>
 <p>The seed lets you test real scenarios:</p>
 <h3 id="scenario-group-note">Scenario: group note<a class="headerlink" href="#scenario-group-note" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1. Browser 1: log in as demo_alice
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2. Browser 2 (or Private window): log in as demo_bob
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>3. Alice: open a note from the "Команда розробки" group
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>4. Bob: open the same note (visible through group membership)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1. Browser 1: log in as demo_dmytro
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2. Browser 2 (or Private window): log in as demo_olena
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>3. Dmytro: open the «Рецепт маминого борщу» note from the "Сім'я" group
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>4. Olena: open the same note (visible through group membership)
 </code></pre></div>
 <h3 id="scenario-real-time-group-chat">Scenario: real-time group chat<a class="headerlink" href="#scenario-real-time-group-chat" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Browser 1: demo_alice → Groups → "Команда розробки" → Chat
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Browser 2: demo_bob → Groups → "Команда розробки" → Chat
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>3. Alice: type a message → Enter
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>4. Bob: the message appears instantly (WebSocket!)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Browser 1: demo_olena → Groups → "demo_сім'я" → Chat
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Browser 2: demo_dmytro → Groups → "demo_сім'я" → Chat
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>3. Olena: type «Я вже купила молоко!» → Enter
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>4. Dmytro: the message appears instantly (WebSocket!)
 </code></pre></div>
 <h3 id="scenario-data-isolation">Scenario: data isolation<a class="headerlink" href="#scenario-data-isolation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1. demo_carol: tries to open a personal note of demo_alice
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>2. → 404 (the note does not belong to carol and is not attached to a shared group)
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>3. demo_bob: tries to open a note of demo_alice
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>4. → 404 if it is a personal note, 200 if it is from "Команда розробки"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1. demo_taras: tries to open demo_dmytro's personal note «Подарунки на день народження»
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>2. → 404 (the note does not belong to Taras and is not attached to a shared group)
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>3. demo_olena: tries to open a note of demo_dmytro
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>4. → 404 if it is a personal note or a «Команда» note, 200 if it is from "Сім'я"
 </code></pre></div>
 <hr />
 <h2 id="env-configuration-for-dev"><code>.env</code> configuration for dev<a class="headerlink" href="#env-configuration-for-dev" title="Permanent link">&para;</a></h2>
@@ -5155,7 +5168,7 @@ The command is idempotent (<code>update_or_create</code>), so running it again c
 <p>The current command is idempotent: it uses <code>update_or_create</code>, so running it again without <code>--reset</code> does <strong>not</strong> cause this error. It can only happen in your own seed commands that use <code>create()</code>, or when the data was changed by hand:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>django.db.utils.IntegrityError: duplicate key value violates unique constraint
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>"auth_user_username_key"
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>DETAIL: Key (username)=(demo_alice) already exists.
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>DETAIL: Key (username)=(demo_dmytro) already exists.
 </code></pre></div>
 <p><strong>Solution:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_demo_data<span class="w"> </span>--reset
@@ -5175,13 +5188,13 @@ The command is idempotent (<code>update_or_create</code>), so running it again c
 <h2 id="demo-accounts-after-seeding">Demo accounts after seeding<a class="headerlink" href="#demo-accounts-after-seeding" title="Permanent link">&para;</a></h2>
 <p>After a successful seed you can open <code>http://localhost</code> and log in:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>http://localhost/accounts/login/
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  Username: demo_alice
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  Username: demo_dmytro
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  Password: demo1234
 </code></pre></div>
-<p>Alice sees:
+<p>Dmytro sees:
 - Personal notes with different priorities and tags
 - Pinned notes at the top of the list
-- Group notes from "Команда розробки" (her own and other members')
+- Group notes from «Сім'я» and «Команда» (his own, his mother's and Taras's)
 - Todo lists with several tasks
 - Shopping lists with groceries
 - Group chats of both groups with message history</p>

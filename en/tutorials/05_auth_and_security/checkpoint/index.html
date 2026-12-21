@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_alice, demo_bob…">
+        <meta name="description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_dmytro, demo_olena…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Checkpoint - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_alice, demo_bob…">
+<meta property="og:description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_dmytro, demo_olena…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Checkpoint - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_alice, demo_bob…">
+<meta name="twitter:description" content="The check runs on notes_chat_app (this repository), PostgreSQL 16, with demo data from python manage.py seed_demo_data --force (demo_dmytro, demo_olena…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -2460,7 +2460,7 @@
   <a href="#worked-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Worked example: why <code>demo_bob</code> can see but not edit
+        Worked example: why <code>demo_olena</code> can see but not edit
       </span>
     </span>
   </a>
@@ -4493,7 +4493,7 @@
   <a href="#worked-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Worked example: why <code>demo_bob</code> can see but not edit
+        Worked example: why <code>demo_olena</code> can see but not edit
       </span>
     </span>
   </a>
@@ -4705,7 +4705,7 @@
 
 <h1 id="checkpoint-step-5">Checkpoint: step 5<a class="headerlink" href="#checkpoint-step-5" title="Permanent link">&para;</a></h1>
 <h2 id="check">Check that the step works<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
-<p>The check runs on <code>notes_chat_app</code> (this repository), PostgreSQL 16, with demo data from <code>python manage.py seed_demo_data --force</code> (<code>demo_alice</code>, <code>demo_bob</code>, <code>demo_carol</code>, password <code>demo1234</code>; <code>--force</code> is needed because without <code>DJANGO_DEBUG=1</code> the seeder refuses: <code>CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.</code>). In Docker, <code>docker compose run --rm web python manage.py seed_demo_data</code> does the same.</p>
+<p>The check runs on <code>notes_chat_app</code> (this repository), PostgreSQL 16, with demo data from <code>python manage.py seed_demo_data --force</code> (<code>demo_dmytro</code>, <code>demo_olena</code>, <code>demo_taras</code>, password <code>demo1234</code>; <code>--force</code> is needed because without <code>DJANGO_DEBUG=1</code> the seeder refuses: <code>CommandError: Demo data seeding is disabled when DEBUG=False. Use --force to override.</code>). In Docker, <code>docker compose run --rm web python manage.py seed_demo_data</code> does the same.</p>
 <p>Authentication, IDOR and group tests:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py test notes_app.tests.test_views.AuthenticationViewTest notes_app.tests.test_views.NoteDetailViewTest notes_app.tests.test_views.NoteEditViewTest notes_app.tests.test_views.NoteDeleteViewTest notes_app.tests.test_views.GroupViewTest notes_app.tests.test_views.TodoListSharingViewTest
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Found 29 test(s).
@@ -4722,24 +4722,24 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>anon GET /notes/              302 /accounts/login/?next=/notes/
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>anon GET /groups/             302 /accounts/login/?next=/groups/
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>GET  /accounts/login/         200
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>POST /accounts/login/ demo_alice / demo1234   302 /notes/
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>POST /accounts/login/ demo_alice / wrong      200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>POST /accounts/login/ demo_dmytro / demo1234  302 /notes/
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>POST /accounts/login/ demo_dmytro / wrong     200  Будь ласка, введіть правильні ім'я користувача та пароль. Зауважте, що обидва поля чутливі до регістру.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>GET  /accounts/logout/        405
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>POST /accounts/logout/        302 /accounts/login/
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>POST /accounts/password_reset/ email=alice@demo.example.com   302 /accounts/password_reset/done/, emails: 1
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>POST /accounts/password_reset/ email=dmytro@demo.example.com   302 /accounts/password_reset/done/, emails: 1
 </code></pre></div>
-<p>IDOR: <code>demo_bob</code> tries <code>demo_alice</code>'s personal note (<code>pk=3</code>) and a shared note of the group <code>demo_команда_розробки</code> (<code>pk=1</code>), where he is a member:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bob GET  /notes/3/          404
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>bob GET  /notes/3/edit/     404
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>bob GET  /notes/3/delete/   404
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>bob POST /notes/3/delete/   404   note exists: True
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>bob GET  /notes/1/          200   (shared group note: reading is allowed)
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>bob GET  /notes/1/edit/     302 /notes/1/   (editing someone else's note is not: a message and back to the detail page)
+<p>IDOR: <code>demo_olena</code> tries <code>demo_dmytro</code>'s personal note «Чому я пишу свій застосунок нотаток» (<code>pk=1</code>) and a shared note of the group <code>demo_сім'я</code>, «Рецепт маминого борщу» (<code>pk=6</code>), where she is a member:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>olena GET  /notes/1/          404
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>olena GET  /notes/1/edit/     404
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>olena GET  /notes/1/delete/   404
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>olena POST /notes/1/delete/   404   note exists: True
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>olena GET  /notes/6/          200   (shared group note: reading is allowed)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>olena GET  /notes/6/edit/     302 /notes/6/   (editing someone else's note is not: a message and back to the detail page)
 </code></pre></div>
-<p>The <code>pk</code> values in your database may differ: the seeder creates the objects from scratch. Take the <code>pk</code> of any <code>demo_alice</code> note without a group.</p>
+<p>The <code>pk</code> values in your database may differ: the seeder creates the objects from scratch. Take the <code>pk</code> of any <code>demo_dmytro</code> note without a group.</p>
 <p>Security settings (<code>python manage.py shell -c "from django.conf import settings; ..."</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>SESSION_COOKIE_HTTPONLY True   X_FRAME_OPTIONS DENY   SESSION_COOKIE_SAMESITE Lax   LOGIN_URL /accounts/login/
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>alice.password → pbkdf2_sha256$1000000$...
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>dmytro.password → pbkdf2_sha256$1000000$...
 </code></pre></div>
 <h3 id="security-tests">Security tests: group owner, escaping, access<a class="headerlink" href="#security-tests" title="Permanent link">&para;</a></h3>
 <p>Tests for the group owner, escaping and access rules:</p>
@@ -4755,14 +4755,14 @@
 </code></pre></div>
 Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, <code>escapejs</code>), <a href="../object_permissions/#read-vs-modify">Object Permissions</a> (reading ≠ modifying, shopping list), <a href="../../../03_database_and_orm/django_orm_full/#q-m2m-duplicates">ORM: Q + M2M</a> and <a href="../../03_crud_and_architecture/views_fundamentals/#open-redirect">Views: open redirect</a>.</p>
 <h3 id="manual-idor-test-in-the-browser">Manual IDOR test in the browser<a class="headerlink" href="#manual-idor-test-in-the-browser" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Log in as alice (demo_alice / demo1234)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Log in as Dmytro (demo_dmytro / demo1234)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>2. Go to /notes/ and remember the pk of one of your notes WITHOUT a group (for example pk=3)
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Open an incognito window and log in as bob (demo_bob / demo1234)
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>3. Open an incognito window and log in as Taras (demo_taras / demo1234)
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. In bob's window, type the URL by hand:
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← alice's note pk!
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>4. In Taras's window, type the URL by hand:
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   http://localhost/notes/3/edit/     ← Dmytro's note pk!
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>   (through nginx, port 80; directly to web: http://localhost:8001/notes/3/edit/)
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>5. Expected result:
@@ -4777,7 +4777,7 @@ Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, 
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Anonymous <code>GET /notes/</code> → <code>302</code> to <code>/accounts/login/?next=/notes/</code> (<code>@login_required</code>, <code>LOGIN_URL = /accounts/login/</code>).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>include("django.contrib.auth.urls")</code> is mounted under <code>accounts/</code>; <code>templates/registration/login.html</code> and <code>register.html</code> exist.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Logging in with <code>demo_alice / demo1234</code> → <code>302</code> to <code>/notes/</code>; a wrong password → <code>200</code> with a form error.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Logging in with <code>demo_dmytro / demo1234</code> → <code>302</code> to <code>/notes/</code>; a wrong password → <code>200</code> with a form error.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>GET /accounts/logout/</code> → <code>405</code>; logout is only a POST form with <code>{% csrf_token %}</code> → <code>302</code> to <code>/accounts/login/</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>{% csrf_token %}</code> in EVERY form with <code>method="post"</code>; <code>SESSION_COOKIE_HTTPONLY = True</code>.</li>
 </ul>
@@ -4808,7 +4808,7 @@ Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, 
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> HTTPS is switched on with the <code>DJANGO_SECURE</code>, <code>DJANGO_HSTS_SECONDS</code>, <code>DJANGO_SSL_REDIRECT</code> variables, not by editing code; you can explain why HSTS starts at <code>3600</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> On the server <code>SECRET_KEY</code> is set in <code>.env</code>; <code>check --deploy</code> does not show <code>security.W009</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You can explain why someone else's object gives <code>404</code> and not <code>403</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using <code>/notes/1/edit/</code> for <code>demo_bob</code> as the example.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You can explain the difference between AuthN ("who are you?") and AuthZ ("what are you allowed to do?") using <code>/notes/6/edit/</code> for <code>demo_olena</code> as the example.</li>
 </ul>
 <h2 id="mistakes">Common mistakes<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
 <table>
@@ -4925,8 +4925,8 @@ Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, 
 </code></pre></div>
 </details>
 <h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
-<h3 id="worked-example">Worked example: why <code>demo_bob</code> can see but not edit<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
-<p><code>demo_bob</code> is a member of the group <code>demo_команда_розробки</code>. The note <code>pk=1</code> belongs to <code>demo_alice</code> and is tagged with this group. How does <code>note_edit</code> decide what to do?</p>
+<h3 id="worked-example">Worked example: why <code>demo_olena</code> can see but not edit<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
+<p><code>demo_olena</code> is a member of the group <code>demo_сім'я</code>. The note <code>pk=6</code> («Рецепт маминого борщу») belongs to <code>demo_dmytro</code> and is tagged with this group. How does <code>note_edit</code> decide what to do?</p>
 <ol>
 <li>
 <p><strong>Find it or 404.</strong> The queryset is limited to what the user is allowed to see:</p>
@@ -4936,10 +4936,10 @@ Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, 
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </code></pre></div>
-<p>For alice's personal note (<code>pk=3</code>) bob matches neither condition → <code>404</code>. The fact that the note exists is not revealed.</p>
+<p>For Dmytro's personal note (<code>pk=1</code>) Olena matches neither condition → <code>404</code>. The fact that the note exists is not revealed.</p>
 </li>
 <li>
-<p><strong>Reading ≠ changing.</strong> The note <code>pk=1</code> is found (bob is in the group), but:</p>
+<p><strong>Reading ≠ changing.</strong> The note <code>pk=6</code> is found (Olena is in the group), but:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Ти не можеш редагувати нотатку іншого користувача.'</span><span class="p">)</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'notes_app:note_detail'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
@@ -4947,21 +4947,21 @@ Explanations are in <a href="../group_sharing/">Group Sharing</a> (group owner, 
 </li>
 <li>
 <p><strong>Result</strong> (measured):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bob GET /notes/3/edit/   404
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>bob GET /notes/1/        200
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>bob GET /notes/1/edit/   302 /notes/1/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>olena GET /notes/1/edit/   404
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>olena GET /notes/6/        200
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>olena GET /notes/6/edit/   302 /notes/6/
 </code></pre></div>
 </li>
 </ol>
 <h3 id="modify">Modify the example<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Allow group members to edit shared notes but not delete them: change the check in <code>note_edit</code> only. Which test in <code>NoteEditViewTest</code> should fail, and is it right that it fails?</li>
-<li>Temporarily replace the queryset in <code>note_edit</code> with <code>get_object_or_404(Note, pk=pk)</code> (no Q filter), repeat the IDOR test, and make sure bob now gets <code>302</code> instead of <code>404</code>. Then restore the protection.</li>
+<li>Temporarily replace the queryset in <code>note_edit</code> with <code>get_object_or_404(Note, pk=pk)</code> (no Q filter), repeat the IDOR test, and make sure Olena now gets <code>302</code> instead of <code>404</code>. Then restore the protection.</li>
 </ol>
 <h3 id="try-yourself">Try it yourself<a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Basic:</strong> run <code>docker compose up --build</code>, register a new user, test Password Reset: find the email in <code>docker compose logs web</code> and change the password.</li>
-<li><strong>Intermediate:</strong> create a group «My team» and add <code>demo_bob</code>. Create a note with this group, log in as <code>demo_bob</code> and make sure the note is in <code>/notes/</code>.</li>
+<li><strong>Intermediate:</strong> create a group «My team» and add <code>demo_taras</code>. Create a note with this group, log in as <code>demo_taras</code> and make sure the note is in <code>/notes/</code>.</li>
 <li><strong>Exploratory:</strong> DevTools → Application → Cookies after logging in: <code>sessionid</code> must have <code>HttpOnly ✓</code>. In the Console, <code>document.cookie</code> does not contain <code>sessionid</code>.</li>
 </ol>
 <p><strong>Success criteria:</strong> the IDOR test gives <code>404</code> for other users' personal objects; a group member sees the shared note; the link from the email opens the new password form, and opening it again gives <code>validlink</code> = <code>False</code>; the 29 tests from the "Check" section pass.</p>

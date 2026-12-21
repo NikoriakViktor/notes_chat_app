@@ -4667,23 +4667,23 @@
 <p>Celery connected to Redis <strong>DB 1</strong> (<code>/1</code>), even though <code>REDIS_URL</code> ends in <code>/0</code>: <code>settings.py</code> does <code>_REDIS_URL.replace("/0", "/1")</code> so that the Celery queue does not mix with the Channels channel layer (DB 0).</p>
 <p>A manual run of the task without Celery: create an overdue reminder and call the function directly:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ python manage.py shell -c "...Reminder.objects.create(note=n, remind_at=timezone.now() - timedelta(minutes=2), message='Ручний тест!')..."
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Created reminder id: 13
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Created reminder id: 11
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>$ python manage.py shell -c "from notes_app.tasks import send_reminder_notifications; send_reminder_notifications()"
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Content-Type: text/plain; charset="utf-8"
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>...
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Subject: =?utf-8?b?0J3QsNCz0LDQtNGD0LLQsNC90L3Rjzog...?=
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>From: noreply@notes.local
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>To: alice@demo.example.com
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>To: dmytro@demo.example.com
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>...
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>Ручний тест!
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>-------------------------------------------------------------------------------
 <a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>$ python manage.py shell -c "from notes_app.models import Reminder; print('Sent:', Reminder.objects.filter(is_sent=True).count())"
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>Sent: 1
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>Sent: 3
 </code></pre></div>
-<p>The default <code>EMAIL_BACKEND</code> is <code>console</code>, so the email is printed to the terminal (in Docker: <code>docker compose logs web</code> / <code>celery-worker</code>). The <code>Subject</code> is MIME-encoded: it is <code>Нагадування: &lt;note title&gt;</code>. Checked on PostgreSQL 16 + Redis 7 with demo data from <code>seed_demo_data --force</code>; the <code>id</code> and the count in your database will differ.</p>
+<p>The default <code>EMAIL_BACKEND</code> is <code>console</code>, so the email is printed to the terminal (in Docker: <code>docker compose logs web</code> / <code>celery-worker</code>). The <code>Subject</code> is MIME-encoded: it is <code>Нагадування: &lt;note title&gt;</code>. Checked on PostgreSQL 16 + Redis 7 with demo data from <code>seed_demo_data --force</code>; the <code>id</code> and the count in your database will differ. It is <code>Sent: 3</code>, not <code>1</code>: the seeder creates the two past reminders as already sent (<code>is_sent=True</code>).</p>
 <p>The HTTP endpoint for the toasts (Django test client):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>anon  GET /reminders/check/   302 /accounts/login/?next=/reminders/check/
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>alice GET /reminders/check/   200 application/json  keys: ['reminders']
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>dmytro GET /reminders/check/  200 application/json  keys: ['reminders']
 </code></pre></div>
 <p>The browser toast in a real browser is checked here by the <code>SeleniumReminderToastTest</code> Selenium tests (4 tests, <code>ok</code> in a local run with Remote Chrome, see <a href="../../06_testing/checkpoint/#check">step 6</a>).</p>
 <h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>

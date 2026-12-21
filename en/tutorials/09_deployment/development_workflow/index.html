@@ -4833,7 +4833,7 @@ This section contains unique content: real workflows, debug tips and useful comm
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># 5. Open the application:</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># http://localhost — through nginx (login: demo_alice / demo1234)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># http://localhost — through nginx (login: demo_dmytro / demo1234)</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># http://localhost:4040 — ngrok dashboard</span>
 </code></pre></div>
 <h3 id="expected-output">Expected output<a class="headerlink" href="#expected-output" title="Permanent link">&para;</a></h3>
@@ -4894,12 +4894,12 @@ This section contains unique content: real workflows, debug tips and useful comm
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Examples in the shell:</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>&gt;&gt;&gt;<span class="w"> </span>from<span class="w"> </span>notes_app.models<span class="w"> </span>import<span class="w"> </span>Note,<span class="w"> </span>User
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>&gt;&gt;&gt;<span class="w"> </span>User.objects.count<span class="o">()</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="m">4</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>&gt;&gt;&gt;<span class="w"> </span>Note.objects.filter<span class="o">(</span><span class="nv">user__username</span><span class="o">=</span><span class="s1">'demo_alice'</span><span class="o">)</span>.count<span class="o">()</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="m">8</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="m">3</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>&gt;&gt;&gt;<span class="w"> </span>Note.objects.filter<span class="o">(</span><span class="nv">user__username</span><span class="o">=</span><span class="s1">'demo_dmytro'</span><span class="o">)</span>.count<span class="o">()</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="m">10</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>&gt;&gt;&gt;<span class="w"> </span>from<span class="w"> </span>notes_app<span class="w"> </span>import<span class="w"> </span>selectors
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>&gt;&gt;&gt;<span class="w"> </span>selectors.get_user_tags<span class="o">(</span>User.objects.get<span class="o">(</span><span class="nv">username</span><span class="o">=</span><span class="s1">'demo_alice'</span><span class="o">))</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>&lt;QuerySet<span class="w"> </span><span class="o">[</span>&lt;Tag:<span class="w"> </span>django&gt;,<span class="w"> </span>&lt;Tag:<span class="w"> </span>python&gt;,<span class="w"> </span>&lt;Tag:<span class="w"> </span>ідеї&gt;<span class="o">]</span>&gt;
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>&gt;&gt;&gt;<span class="w"> </span>selectors.get_user_tags<span class="o">(</span>User.objects.get<span class="o">(</span><span class="nv">username</span><span class="o">=</span><span class="s1">'demo_dmytro'</span><span class="o">))</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>&lt;QuerySet<span class="w"> </span><span class="o">[</span>&lt;Tag:<span class="w"> </span><span class="c1">#django&gt;, &lt;Tag: #важливо&gt;, &lt;Tag: #особисте&gt;, &lt;Tag: #перечитати&gt;, &lt;Tag: #сім'я&gt;, &lt;Tag: #ідеї&gt;]&gt;</span>
 </code></pre></div>
 <hr />
 <h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">&para;</a></h2>
@@ -5003,7 +5003,7 @@ This section contains unique content: real workflows, debug tips and useful comm
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>https://your-domain.ngrok-free.app
 <a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
 <a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="c1"># Demo accounts (password: demo1234):</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># demo_alice, demo_bob, demo_carol</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># demo_dmytro, demo_olena, demo_taras</span>
 </code></pre></div>
 <hr />
 <h2 id="in-the-book">In the book<a class="headerlink" href="#in-the-book" title="Permanent link">&para;</a></h2>

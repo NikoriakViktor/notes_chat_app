@@ -186,14 +186,14 @@ window.FLOW = {
    "h": 96,
    "cat": "client",
    "ic": "🌐",
-   "title": "Браузер demo_alice",
-   "sub": "<code>GET /notes/?q=selectors&amp;tag=1&amp;notebook=1</code><br><code>POST /todo/2/items/add/</code> · тіло форми",
+   "title": "Браузер demo_dmytro",
+   "sub": "<code>GET /notes/?q=ORM&amp;tag=1&amp;notebook=1</code><br><code>POST /todo/2/items/add/</code> · тіло форми",
    "d": {
     "tag": "Клієнт",
-    "lead": "Аліса надсилає два різні запити. <b>GET</b> несе параметри у <b>рядку запиту</b> після <code>?</code> — їх видно в адресі. <b>POST</b> несе дані у <b>тілі</b> запиту — адреса чиста, поля форми йдуть окремо разом із <code>csrfmiddlewaretoken</code>. Cookie <code>sessionid</code> браузер додає сам.",
+    "lead": "Дмитро надсилає два різні запити. <b>GET</b> несе параметри у <b>рядку запиту</b> після <code>?</code> — їх видно в адресі. <b>POST</b> несе дані у <b>тілі</b> запиту — адреса чиста, поля форми йдуть окремо разом із <code>csrfmiddlewaretoken</code>. Cookie <code>sessionid</code> браузер додає сам.",
     "code": [
      [
-      "GET /notes/?q=selectors&tag=1&notebook=1 HTTP/1.1"
+      "GET /notes/?q=ORM&tag=1&notebook=1 HTTP/1.1"
      ],
      [
       "Host: localhost:8001"
@@ -810,7 +810,7 @@ window.FLOW = {
    "cat": "resp",
    "ic": "↩️",
    "title": "302 → login",
-   "sub": "<code>?next=/notes/%3Fq%3Dselectors</code>",
+   "sub": "<code>?next=/notes/%3Fq%3DORM</code>",
    "d": {
     "tag": "Анонім",
     "lead": "Без сесії <code>request.user</code> — <code>AnonymousUser</code>. Декоратор повертає <b>302</b> на <code>LOGIN_URL</code> і кладе в <code>next</code> <b>повний шлях разом із рядком запиту</b> — після входу фільтр не загубиться.",
@@ -836,10 +836,10 @@ window.FLOW = {
       ]
      ],
      [
-      "GET /notes/?q=selectors"
+      "GET /notes/?q=ORM"
      ],
      [
-      "→ 302 Location: /accounts/login/?next=/notes/%3Fq%3Dselectors"
+      "→ 302 Location: /accounts/login/?next=/notes/%3Fq%3DORM"
      ]
     ],
     "note": "POST анонімa (з валідним токеном) теж отримує 302 на вхід: <code>?next=/todo/2/items/add/</code>. Дані форми при цьому губляться.",
@@ -855,7 +855,7 @@ window.FLOW = {
    "cat": "view",
    "ic": "🔗",
    "title": "request.GET · рядок запиту",
-   "sub": "<code>q=\"selectors\"</code> · <code>tag=\"1\"</code> · <code>notebook=\"1\"</code>",
+   "sub": "<code>q=\"ORM\"</code> · <code>tag=\"1\"</code> · <code>notebook=\"1\"</code>",
    "d": {
     "tag": "View · note_list",
     "lead": "Django розбирає все після <code>?</code> у <code>request.GET</code> — словник <b>рядків</b>. View читає три ключі через <code>.get()</code>: відсутній ключ дає <code>None</code> (або <code>''</code> для <code>q</code>), а не помилку.",
@@ -925,7 +925,7 @@ window.FLOW = {
       ")"
      ]
     ],
-    "note": "Інші ключі view не читає: <code>?archived=1</code> нічого не змінює — виміряно, ті самі 16 нотаток.",
+    "note": "Інші ключі view не читає: <code>?archived=1</code> нічого не змінює — виміряно, ті самі 14 нотаток.",
     "src": "notes_app/views.py · note_list"
    }
   },
@@ -1037,7 +1037,7 @@ window.FLOW = {
       "        pass"
      ]
     ],
-    "note": "Виміряно: <code>?tag=abc</code> і <code>?tag=1.5</code> → <code>ValueError</code>, без SQL; <code>?tag=7</code> (тег Боба) і <code>?notebook=999999</code> → <code>DoesNotExist</code>, +1 SQL. В усіх випадках <b>200</b> і <b>всі 16 нотаток</b> без жодного повідомлення. <code>?q=%20%20</code> після <code>.strip()</code> — порожній пошук.",
+    "note": "Виміряно: <code>?tag=abc</code> і <code>?tag=1.5</code> → <code>ValueError</code>, без SQL; <code>?tag=7</code> (тег Олени) і <code>?notebook=999999</code> → <code>DoesNotExist</code>, +1 SQL. В усіх випадках <b>200</b> і <b>всі 14 нотаток</b> без жодного повідомлення. <code>?q=%20%20</code> після <code>.strip()</code> — порожній пошук.",
     "src": "notes_app/views.py · note_list"
    }
   },
@@ -1286,7 +1286,7 @@ window.FLOW = {
       ")"
      ]
     ],
-    "note": "Фільтр <code>tags=tag</code> — це тег <b>Аліси</b>. Нотатки Боба й Кароль із групи мають власні теги «робота», тож під <code>?tag=1</code> вони не потрапляють: 5 нотаток, усі Алісині.",
+    "note": "Фільтр <code>tags=tag</code> — це тег <b>Дмитра</b> («django»). Нотатки Олени й Тараса з груп мають власні теги, тож під <code>?tag=1</code> вони не потрапляють: 6 нотаток, усі Дмитрові.",
     "src": "notes_app/views.py · note_list → notes_app/selectors.py · get_user_notes"
    }
   },
@@ -1302,7 +1302,7 @@ window.FLOW = {
    "sub": "11 запитів · знайдено 2 нотатки",
    "d": {
     "tag": "SQL",
-    "lead": "Кожен фільтр став умовою в <code>WHERE</code>: <code>notebook_id</code>, <code>tag_id</code> через JOIN, і <code>icontains</code> як <code>UPPER(…) LIKE UPPER('%selectors%')</code>. Знайдено <b>2</b> нотатки: «Рефакторинг selectors.py» (у назві) та «Ідея: фільтрація нотаток за датою» (у тексті «Selectors:»).",
+    "lead": "Кожен фільтр став умовою в <code>WHERE</code>: <code>notebook_id</code>, <code>tag_id</code> через JOIN, і <code>icontains</code> як <code>UPPER(…) LIKE UPPER('%ORM%')</code>. Знайдено <b>2</b> нотатки: «ORM: Note, Notebook, Tag» (у назві) та «Channels: чат групи» (у тексті «ORM у consumer»).",
     "code": [
      [
       [
@@ -1516,7 +1516,7 @@ window.FLOW = {
       "(",
       [
        "s",
-       "'%selectors%'"
+       "'%ORM%'"
       ],
       ")"
      ],
@@ -1549,7 +1549,7 @@ window.FLOW = {
       "(",
       [
        "s",
-       "'%selectors%'"
+       "'%ORM%'"
       ],
       ")))"
      ],
@@ -1632,7 +1632,7 @@ window.FLOW = {
    "sub": "контекст: нотатки + самі фільтри",
    "d": {
     "tag": "Формування відповіді",
-    "lead": "View кладе в контекст не лише нотатки, а й <b>самі фільтри</b>: <code>search</code>, <code>active_tag</code>, <code>active_notebook</code>. Шаблон показує їх як бейджі «Фільтри:», а поле пошуку знову містить <code>selectors</code>.",
+    "lead": "View кладе в контекст не лише нотатки, а й <b>самі фільтри</b>: <code>search</code>, <code>active_tag</code>, <code>active_notebook</code>. Шаблон показує їх як бейджі «Фільтри:», а поле пошуку знову містить <code>ORM</code>.",
     "code": [
      [
       [
@@ -1844,7 +1844,7 @@ window.FLOW = {
       " …>×</a>"
      ]
     ],
-    "note": "<code>filter_query</code> бере активні фільтри з контексту (<code>search</code>, <code>active_tag</code>, <code>active_notebook</code>) і змінює лише один параметр. «×» на бейджі тегу дає <code>/notes/?q=selectors&amp;notebook=1</code> — решта фільтрів лишається. Неіснуючий <code>?tag=999</code> у посилання не потрапить: його вже відкинула валідація.",
+    "note": "<code>filter_query</code> бере активні фільтри з контексту (<code>search</code>, <code>active_tag</code>, <code>active_notebook</code>) і змінює лише один параметр. «×» на бейджі тегу дає <code>/notes/?q=ORM&amp;notebook=1</code> — решта фільтрів лишається. Неіснуючий <code>?tag=999</code> у посилання не потрапить: його вже відкинула валідація.",
     "src": "notes_app/views.py · note_list; notes_app/templatetags/note_filters.py · filter_query; notes_app/templates/notes_app/note_list.html"
    }
   },
@@ -1899,7 +1899,7 @@ window.FLOW = {
    "sub": "<code>text</code> · <code>due_date</code> · <code>list_pk=2</code> з URL",
    "d": {
     "tag": "View · todo_item_add",
-    "lead": "<code>list_pk</code> прийшов із <b>шляху</b>, а <code>text</code> і <code>due_date</code> — з <b>тіла</b> у <code>request.POST</code>. Спершу view шукає список <b>серед доступних Алісі</b>: власні або ті, що їй розшарили.",
+    "lead": "<code>list_pk</code> прийшов із <b>шляху</b>, а <code>text</code> і <code>due_date</code> — з <b>тіла</b> у <code>request.POST</code>. Спершу view шукає список <b>серед доступних Дмитрові</b>: власні або ті, що йому розшарили.",
     "code": [
      [
       "@login_required"
@@ -2155,7 +2155,7 @@ window.FLOW = {
    "sub": "чужий список",
    "d": {
     "tag": "Немає доступу",
-    "lead": "Боб (<code>demo_bob</code>) шле POST на «Домашні справи» Аліси. Список йому не розшарено — селектор повертає <code>None</code>, view кидає <b>Http404</b>. Виміряно: 3 SQL, нічого не збережено.",
+    "lead": "Тарас (<code>demo_taras</code>) шле POST на «Справи для мами» Дмитра. Список розшарено лише мамі, не йому — селектор повертає <code>None</code>, view кидає <b>Http404</b>. Виміряно: 3 SQL, нічого не збережено.",
     "code": [
      [
       "todo = selectors.",
@@ -2191,7 +2191,7 @@ window.FLOW = {
       " Http404"
      ]
     ],
-    "note": "На «Задачі спринту» Аліси (там <code>shared_with</code> містить <code>demo_bob</code>) той самий POST Боба проходить: 302.",
+    "note": "На «API для Тараса» Дмитра (там <code>shared_with</code> містить <code>demo_taras</code>) такий самий POST Тараса проходить: 302.",
     "src": "notes_app/views.py · todo_item_add"
    }
   },
@@ -2317,7 +2317,7 @@ window.FLOW = {
    "sub": "MAX(order_position) → INSERT",
    "d": {
     "tag": "Service (запис)",
-    "lead": "Сервіс отримує лише <b>очищені</b> дані з <code>cleaned_data</code>. Він рахує наступну позицію і створює рядок. Виміряно: <b>7 SQL</b> на весь запит, нове завдання має <code>order_position=4</code>.",
+    "lead": "Сервіс отримує лише <b>очищені</b> дані з <code>cleaned_data</code>. Він рахує наступну позицію і створює рядок. Виміряно: <b>7 SQL</b> на весь запит, нове завдання має <code>order_position=5</code>.",
     "code": [
      [
       "services.",
@@ -3031,7 +3031,7 @@ window.FLOW = {
   ],
   "example": {
    "title": "Приклад на схемі",
-   "html": "Аліса (<code>demo_alice</code>) шукає «selectors» у записнику «Робочі нотатки» з тегом «робота»: <code>GET /notes/?q=selectors&amp;tag=1&amp;notebook=1</code>. Потім додає завдання «Купити лампочки» до списку «Домашні справи»: <code>POST /todo/2/items/add/</code> з полями <code>text</code> і <code>due_date</code>. Інші сценарії: порожнє завдання, POST без CSRF-токена, Боб (<code>demo_bob</code>) на чужому списку й анонім."
+   "html": "Дмитро (<code>demo_dmytro</code>) шукає «ORM» у записнику «Вчу Django» з тегом «django»: <code>GET /notes/?q=ORM&amp;tag=1&amp;notebook=1</code>. Потім додає завдання «Купити лампочки» до списку «Справи для мами»: <code>POST /todo/2/items/add/</code> з полями <code>text</code> і <code>due_date</code>. Інші сценарії: порожнє завдання, POST без CSRF-токена, Тарас (<code>demo_taras</code>) на чужому списку й анонім."
   }
  }
 };

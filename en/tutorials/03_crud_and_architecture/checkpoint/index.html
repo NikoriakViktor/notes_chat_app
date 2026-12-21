@@ -4676,11 +4676,11 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Destroying test database for alias 'default'...
 </code></pre></div>
 <p>The time depends on your machine. 90 = 25 model tests (<code>test_models.py</code>: <code>unique_together</code> for tags, <code>SET_NULL</code> when a notebook or a group is deleted, <code>__str__</code>) + 65 service tests (<code>test_services.py</code>: <code>transaction.atomic()</code>, isolation between users, <code>F()</code> toggles).</p>
-<p>What a selector gives you compared with a "naive" loop — on the demo data (<code>python manage.py seed_demo_data --force</code>, user <code>demo_alice</code>), the number of SQL queries measured with <code>CaptureQueriesContext</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=alice) + n.notebook.title in the loop
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 16 queries: 2    # selectors.get_user_notes(alice) + notebook + tags
+<p>What a selector gives you compared with a "naive" loop — on the demo data (<code>python manage.py seed_demo_data --force</code>, user <code>demo_dmytro</code>), the number of SQL queries measured with <code>CaptureQueriesContext</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title in the loop
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
 </code></pre></div>
-<p>The selector returns more notes (16 also includes the notes of groups that <code>demo_alice</code> belongs to), but in 2 queries: <code>select_related('notebook', 'group')</code> and <code>prefetch_related('tags')</code>.</p>
+<p>The selector returns more notes (14 also includes Olena's and Taras's notes from the groups that <code>demo_dmytro</code> belongs to), but in 2 queries: <code>select_related('notebook', 'group')</code> and <code>prefetch_related('tags')</code>.</p>
 <p>A migration is SQL that you can read before applying it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ python manage.py sqlmigrate notes_app 0003
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>BEGIN;
@@ -4837,7 +4837,7 @@
 <h3 id="worked-example">Worked example: removing N+1 from the note list<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h3>
 <p>Task: the list page shows the notebook title and the tags for every note. How many SQL queries does this cost?</p>
 <ol>
-<li><strong>Naive.</strong> <code>for n in Note.objects.filter(user=alice): n.notebook.title</code> — one query for the list and one more for every notebook. For the 10 notes of <code>demo_alice</code> that is <strong>11</strong> queries (measured with <code>CaptureQueriesContext</code>).</li>
+<li><strong>Naive.</strong> <code>for n in Note.objects.filter(user=dmytro): n.notebook.title</code> — one query for the list and one more for every notebook. For the 10 notes of <code>demo_dmytro</code> that is <strong>11</strong> queries (measured with <code>CaptureQueriesContext</code>).</li>
 <li>
 <p><strong>Selector.</strong> What is already in <code>notes_app/selectors.py</code>:</p>
 <div class="highlight"><span class="filename">notes_app/selectors.py (excerpt)</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">archived</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">notebook</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -4849,7 +4849,7 @@
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="k">return</span> <span class="n">qs</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-is_pinned'</span><span class="p">,</span> <span class="s1">'-priority'</span><span class="p">,</span> <span class="s1">'-updated_at'</span><span class="p">)</span>
 </code></pre></div>
 <p><code>select_related</code> is a JOIN in the same query (the "one" side of an FK); <code>prefetch_related</code> is one extra query for all the tags (the "many" side of an M2M).
-3. <strong>Result:</strong> 16 notes (own + group notes), each with its notebook title and tags — <strong>2</strong> queries. The number of queries no longer depends on the number of notes.</p>
+3. <strong>Result:</strong> 14 notes (own + group notes), each with its notebook title and tags — <strong>2</strong> queries. The number of queries no longer depends on the number of notes.</p>
 </li>
 </ol>
 <h3 id="modify">Modify the example<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
@@ -4935,7 +4935,7 @@
 <summary>Answers</summary>
 <ol>
 <li>A notebook is only a "folder": if you delete the folder, the notes must stay (they become "without a notebook"). A reminder without a note makes no sense — it disappears together with the note.</li>
-<li>Two, just as for 16: one query with a JOIN on the notebooks and one for all the tags. The number does not depend on N.</li>
+<li>Two, just as for 14: one query with a JOIN on the notebooks and one for all the tags. The number does not depend on N.</li>
 <li>With <code>atomic()</code> — ROLLBACK: there is no note, and the database is in its previous state. Without it — a note without tags, that is, a half-written object.</li>
 <li><code>reverse()</code> runs when the class is defined, that is, while <code>views.py</code> is being imported, when the root <code>urls.py</code> is still importing this very module — a circular import. <code>reverse_lazy</code> postpones the evaluation until the first request.</li>
 <li>To see the SQL before it changes the database: which column, <code>NULL</code> or not, which constraint. This matters especially on a production database with data.</li>
