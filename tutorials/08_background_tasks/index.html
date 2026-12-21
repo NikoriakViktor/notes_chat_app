@@ -4414,7 +4414,7 @@
 <h1 id="крок-8-background-tasks-celery--redis--browser-notifications">Крок 8. Background Tasks: Celery + Redis + Browser Notifications<a class="headerlink" href="#крок-8-background-tasks-celery--redis--browser-notifications" title="Permanent link">&para;</a></h1>
 <p><strong>Де ми в історії.</strong> Мама записала нотатку «Прийом у лікаря о 10:00» — і все одно забула. Нотатці потрібне нагадування, яке спрацює саме, навіть коли ніхто не відкриває сайт. Робити це всередині HTTP-запиту не можна, тож Дмитро виносить роботу у фон: Celery Beat перевіряє нагадування, worker надсилає email, а браузер показує toast.</p>
 <blockquote>
-<p>Навчальний проєкт: <strong>notes_chat_app</strong> — той самий, що у Кроках 1–7.</p>
+<p>Навчальний проєкт: <strong>notes_chat_app</strong> — той самий, що у Кроках 5–7.</p>
 <p><strong>Результат:</strong> нагадування для нотаток надсилаються у фоні через Celery Beat, браузер отримує Toast-повідомлення через HTTP polling.</p>
 </blockquote>
 <div class="admonition warning">
@@ -4476,6 +4476,9 @@
 <li><strong><a href="testing/">Тести</a></strong> — unit тести задачі, тести view, Selenium E2E</li>
 <li><strong><a href="checkpoint/">Checkpoint</a></strong> — практичне завдання, чеклист самоперевірки</li>
 </ol>
+<hr />
+<p><strong>Теорія до цього кроку:</strong> <a href="../../06_application_architecture/django_tasks_full/">Celery Tasks</a> у Частині VI — задачі, worker, Beat, повторна доставка.</p>
+<p><strong>Далі →</strong> <a href="celery_architecture/">Архітектура Celery</a> — спершу — чому view не може надіслати нагадування сам і що бере цю роботу на себе.</p>
 
 
 

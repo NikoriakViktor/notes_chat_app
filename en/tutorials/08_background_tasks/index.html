@@ -4414,7 +4414,7 @@
 <h1 id="step-8-background-tasks-celery--redis--browser-notifications">Step 8. Background Tasks: Celery + Redis + Browser Notifications<a class="headerlink" href="#step-8-background-tasks-celery--redis--browser-notifications" title="Permanent link">&para;</a></h1>
 <p><strong>Where we are in the story.</strong> His mother wrote a note "Doctor's appointment at 10:00" and still forgot. The note needs a reminder that fires by itself, even when nobody has the site open. That can't happen inside an HTTP request, so Dmytro moves the work to the background: Celery Beat checks the reminders, a worker sends the email, and the browser shows a toast.</p>
 <blockquote>
-<p>Learning project: <strong>notes_chat_app</strong>, the same one as in Steps 1–7.</p>
+<p>Learning project: <strong>notes_chat_app</strong>, the same one as in Steps 5–7.</p>
 <p><strong>Result:</strong> note reminders are sent in the background through Celery Beat, and the browser receives Toast messages through HTTP polling.</p>
 </blockquote>
 <div class="admonition warning">
@@ -4476,6 +4476,9 @@
 <li><strong><a href="testing/">Tests</a></strong>: unit tests for the task, view tests, Selenium E2E</li>
 <li><strong><a href="checkpoint/">Checkpoint</a></strong>: a practical exercise, a self-check checklist</li>
 </ol>
+<hr />
+<p><strong>Theory for this step:</strong> <a href="../../06_application_architecture/django_tasks_full/">Celery Tasks</a> in Part VI: tasks, the worker, Beat, redelivery.</p>
+<p><strong>Next →</strong> <a href="celery_architecture/">Celery Architecture</a> — first, why a view cannot send a reminder by itself and what takes over that work.</p>
 
 
 

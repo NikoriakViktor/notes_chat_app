@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ключова відмінність від SQLite: PostgreSQL — окремий сервіс у мережі. Django з&#x27;єднується через DATABASE_URL (парсимо рядок підключення у settings.py).">
+        <meta name="description" content="Що вже є: схема сервісів Compose. Що додає ця сторінка: PostgreSQL у контейнері — DATABASE_URL, volume і health check.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="PostgreSQL - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Ключова відмінність від SQLite: PostgreSQL — окремий сервіс у мережі. Django з&#x27;єднується через DATABASE_URL (парсимо рядок підключення у settings.py).">
+<meta property="og:description" content="Що вже є: схема сервісів Compose. Що додає ця сторінка: PostgreSQL у контейнері — DATABASE_URL, volume і health check.">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/postgresql/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PostgreSQL - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Ключова відмінність від SQLite: PostgreSQL — окремий сервіс у мережі. Django з&#x27;єднується через DATABASE_URL (парсимо рядок підключення у settings.py).">
+<meta name="twitter:description" content="Що вже є: схема сервісів Compose. Що додає ця сторінка: PostgreSQL у контейнері — DATABASE_URL, volume і health check.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -4615,6 +4615,7 @@
 
 
 <h1 id="postgresql">PostgreSQL<a class="headerlink" href="#postgresql" title="Permanent link">&para;</a></h1>
+<p>Що вже є: схема сервісів Compose. Що додає ця сторінка: <strong>PostgreSQL у контейнері</strong> — <code>DATABASE_URL</code>, volume і health check.</p>
 <blockquote>
 <p><strong>Ключова відмінність від SQLite:</strong> PostgreSQL — окремий сервіс у мережі.
 Django з'єднується через <code>DATABASE_URL</code> (парсимо рядок підключення у <code>settings.py</code>).</p>
@@ -4807,6 +4808,8 @@ Django з'єднується через <code>DATABASE_URL</code> (парсим�
 <li><a href="https://www.postgresql.org/docs/current/app-pg-isready.html">PostgreSQL: pg_isready</a> — health check утиліта</li>
 <li><a href="https://docs.docker.com/engine/storage/volumes/">Docker: Named volumes</a> — коли використовувати named vs anonymous volumes</li>
 </ul>
+<hr />
+<p><strong>Далі →</strong> <a href="../redis/">Redis та Channels</a> — другий сервіс, без якого чат працює лише в одному процесі.</p>
 
 
 

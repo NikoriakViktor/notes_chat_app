@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Складність: intermediate Мова: Українська Навіщо asyncio? Ключові концепції Coroutine Lifecycle Event Loop Architecture">
+        <meta name="description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="asyncio: Event Loop - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Складність: intermediate Мова: Українська Навіщо asyncio? Ключові концепції Coroutine Lifecycle Event Loop Architecture">
+<meta property="og:description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="asyncio: Event Loop - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Складність: intermediate Мова: Українська Навіщо asyncio? Ключові концепції Coroutine Lifecycle Event Loop Architecture">
+<meta name="twitter:description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5931,6 +5931,7 @@
 
 
 <h1 id="asyncio-кооперативна-багатозадачність-та-архітектура-event-loop">Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop<a class="headerlink" href="#asyncio-кооперативна-багатозадачність-та-архітектура-event-loop" title="Permanent link">&para;</a></h1>
+<p>Що вже є: <code>async def</code>, <code>await</code>, <code>gather()</code> і правило «не блокуй event loop». Що додає ця сторінка: <strong>як event loop влаштований усередині</strong> — кооперативна багатозадачність, черга задач, селектор. Це поглиблення: при першому читанні його можна пропустити й повернутися, коли знадобиться.</p>
 <p><strong>Складність:</strong> intermediate<br />
 <strong>Мова:</strong> Українська</p>
 <hr />
@@ -6525,6 +6526,8 @@
 </tr>
 </tbody>
 </table>
+<hr />
+<p><strong>Далі →</strong> <a href="../async_03_asgi_full/">ASGI</a> — як Django під'єднується до event loop: інтерфейс ASGI замість WSGI.</p>
 
 
 

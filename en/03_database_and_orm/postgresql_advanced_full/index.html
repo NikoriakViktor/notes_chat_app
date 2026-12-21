@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A continuation after django_orm_full.md. Here: the internal mechanics of PostgreSQL, why it is so fast, how to connect to it via Docker…">
+        <meta name="description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="PostgreSQL - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="A continuation after django_orm_full.md. Here: the internal mechanics of PostgreSQL, why it is so fast, how to connect to it via Docker…">
+<meta property="og:description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PostgreSQL - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="A continuation after django_orm_full.md. Here: the internal mechanics of PostgreSQL, why it is so fast, how to connect to it via Docker…">
+<meta name="twitter:description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5377,6 +5377,7 @@
 
 
 <h1 id="postgresql-advanced--architecture-docker-and-production-patterns">PostgreSQL Advanced — Architecture, Docker, and Production Patterns<a class="headerlink" href="#postgresql-advanced--architecture-docker-and-production-patterns" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how to connect it through Docker and which fields it gives Django.</p>
 <blockquote>
 <p>A continuation after <a href="../django_orm_full/"><code>django_orm_full.md</code></a>.
 Here: the internal mechanics of PostgreSQL, why it is so fast, how to connect to it via Docker,
@@ -6014,6 +6015,8 @@ PostgreSQL-specific fields, and production optimization.</p>
 <li>What do <code>xmin</code> and <code>xmax</code> mean in PostgreSQL's internal representation?</li>
 <li>Why is <code>POSTGRES_HOST_AUTH_METHOD=trust</code> dangerous in production?</li>
 </ol>
+<hr />
+<p><strong>Next →</strong> <a href="../indexing_deep_full/">Indexes</a> — <code>EXPLAIN ANALYZE</code> has already shown a <code>Seq Scan</code>; now, how indexes avoid reading every row once there are many notes.</p>
 
 
 

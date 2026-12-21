@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Індекси існують щоб запобігти читанню кожного рядка на диску. Цей документ пояснює ЧОМУ індекси такі ефективні (B-Tree, GIN), коли їх додавати, коли не…">
+        <meta name="description" content="Що вже є. Ти вмієш читати план запиту через EXPLAIN ANALYZE і бачив Seq Scan. Коли нотаток тисячі, такий запит гальмує; тут видно, як індекси це…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Індекси - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Індекси існують щоб запобігти читанню кожного рядка на диску. Цей документ пояснює ЧОМУ індекси такі ефективні (B-Tree, GIN), коли їх додавати, коли не…">
+<meta property="og:description" content="Що вже є. Ти вмієш читати план запиту через EXPLAIN ANALYZE і бачив Seq Scan. Коли нотаток тисячі, такий запит гальмує; тут видно, як індекси це…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/03_database_and_orm/indexing_deep_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Індекси - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Індекси існують щоб запобігти читанню кожного рядка на диску. Цей документ пояснює ЧОМУ індекси такі ефективні (B-Tree, GIN), коли їх додавати, коли не…">
+<meta name="twitter:description" content="Що вже є. Ти вмієш читати план запиту через EXPLAIN ANALYZE і бачив Seq Scan. Коли нотаток тисячі, такий запит гальмує; тут видно, як індекси це…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5221,6 +5221,7 @@
 
 
 <h1 id="індекси-postgresql--глибока-механіка">Індекси PostgreSQL — Глибока механіка<a class="headerlink" href="#індекси-postgresql--глибока-механіка" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Ти вмієш читати план запиту через <code>EXPLAIN ANALYZE</code> і бачив <code>Seq Scan</code>. Коли нотаток тисячі, такий запит гальмує; тут видно, як індекси це виправляють і коли вони шкодять.</p>
 <blockquote>
 <p>Індекси існують щоб запобігти читанню кожного рядка на диску.
 Цей документ пояснює ЧОМУ індекси такі ефективні (B-Tree, GIN),
@@ -5645,6 +5646,8 @@
 <li>Навіщо <code>include</code> у <code>models.Index</code> і що таке Index-Only Scan?</li>
 <li>Чому занадто багато індексів уповільнює систему?</li>
 </ol>
+<hr />
+<p><strong>Далі →</strong> <a href="../transactions_concurrency_full/">Транзакції</a> — читання стали швидкими; лишилося, щоб записи були цілісними, навіть коли двоє змінюють ті самі дані одночасно.</p>
 
 
 

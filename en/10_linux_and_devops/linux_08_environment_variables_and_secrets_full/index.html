@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Django project contains things that must not be stored in code: database passwords, SECRET_KEY, API keys, tokens. If they end up in Git, the whole…">
+        <meta name="description" content="What you already have: access to the server. What this page adds: environment variables and.env — how to pass secrets to Django without writing them into…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Environment Variables - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="A Django project contains things that must not be stored in code: database passwords, SECRET_KEY, API keys, tokens. If they end up in Git, the whole…">
+<meta property="og:description" content="What you already have: access to the server. What this page adds: environment variables and.env — how to pass secrets to Django without writing them into…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_08_environment_variables_and_secrets_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Environment Variables - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="A Django project contains things that must not be stored in code: database passwords, SECRET_KEY, API keys, tokens. If they end up in Git, the whole…">
+<meta name="twitter:description" content="What you already have: access to the server. What this page adds: environment variables and.env — how to pass secrets to Django without writing them into…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5505,6 +5505,7 @@
 
 
 <h1 id="08-environment-variables-and-secrets">08. Environment Variables and Secrets<a class="headerlink" href="#08-environment-variables-and-secrets" title="Permanent link">&para;</a></h1>
+<p>What you already have: access to the server. What this page adds: <strong>environment variables and <code>.env</code></strong> — how to pass secrets to Django without writing them into the code.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>A Django project contains things that <strong>must not be stored in code</strong>: database passwords, <code>SECRET_KEY</code>, API keys, tokens. If they end up in Git, the whole world (or attackers) will see them.</p>
 <p>Environment variables are a way to pass confidential data to a program without writing it into the code.</p>
@@ -5697,6 +5698,8 @@ In <code>settings.py</code>, replace <code>SECRET_KEY = '...'</code> with readin
 <hr />
 <h2 id="short-summary">Short summary<a class="headerlink" href="#short-summary" title="Permanent link">&para;</a></h2>
 <p>Environment variables are a way to keep secrets separate from code. Django reads <code>SECRET_KEY</code>, database passwords, and email settings from <code>.env</code> or from environment variables. <code>.env</code> always goes in <code>.gitignore</code>. The next step is Bash scripts for automation.</p>
+<hr />
+<p><strong>Next →</strong> <a href="../linux_09_bash_scripts_full/">Bash Scripts</a> — there are more and more commands to run; they go into a script.</p>
 
 
 

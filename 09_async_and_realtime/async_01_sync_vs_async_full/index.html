@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Перш ніж писати будь-який async-код у Django, потрібно зрозуміти одну просту річ: чому взагалі виникла ідея асинхронності?">
+        <meta name="description" content="Що вже є: застосунок, у якому кожен запит обробляється від початку до кінця, поки браузер чекає. Що додає ця сторінка: різниця між синхронним і…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Sync vs Async - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Перш ніж писати будь-який async-код у Django, потрібно зрозуміти одну просту річ: чому взагалі виникла ідея асинхронності?">
+<meta property="og:description" content="Що вже є: застосунок, у якому кожен запит обробляється від початку до кінця, поки браузер чекає. Що додає ця сторінка: різниця між синхронним і…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_01_sync_vs_async_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sync vs Async - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Перш ніж писати будь-який async-код у Django, потрібно зрозуміти одну просту річ: чому взагалі виникла ідея асинхронності?">
+<meta name="twitter:description" content="Що вже є: застосунок, у якому кожен запит обробляється від початку до кінця, поки браузер чекає. Що додає ця сторінка: різниця між синхронним і…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5441,6 +5441,7 @@
 
 
 <h1 id="01--синхронне-та-асинхронне-виконання">01 — Синхронне та асинхронне виконання<a class="headerlink" href="#01--синхронне-та-асинхронне-виконання" title="Permanent link">&para;</a></h1>
+<p>Що вже є: застосунок, у якому кожен запит обробляється від початку до кінця, поки браузер чекає. Що додає ця сторінка: <strong>різниця між синхронним і асинхронним виконанням</strong> — і чому для чату вона важлива.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Перш ніж писати будь-який async-код у Django, потрібно зрозуміти одну просту річ: <strong>чому взагалі виникла ідея асинхронності?</strong></p>
 <p>Відповідь не в синтаксисі — вона в тому, як комп'ютери чекають.</p>
@@ -5723,7 +5724,7 @@
 <p>Асинхронне програмування існує через величезну різницю в швидкості між CPU та зовнішніми операціями (мережа, диск, БД). Синхронний код змушує потік простоювати в очікуванні — async-код перемикається на іншу задачу в цей час.</p>
 <p>Async — це <strong>concurrency</strong> (перемикання між задачами), а не <strong>parallelism</strong> (одночасне виконання на різних ядрах). Він добре підходить для I/O-bound задач і шкідливий для CPU-bound.</p>
 <p>У наступному документі розберемо, як Python реалізує цю ідею через <code>asyncio</code>.</p>
-<p>→ <a href="../async_02_asyncio_full/">02_asyncio.md</a></p>
+<p><strong>Далі →</strong> <a href="../async_02_asyncio_full/">asyncio</a> — як Python реалізує цю ідею: <code>async def</code>, <code>await</code> і event loop.</p>
 
 
 

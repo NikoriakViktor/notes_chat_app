@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що відбувається між тим як студент натискає Enter в адресному рядку і тим як бачить сторінку з нотатками? Ці 8 кроків — фундамент будь-якого…">
+        <meta name="description" content="Що вже є. DNS, TCP, TLS і HTTP розібрано по одному. Тут вони стають одним ланцюжком: що відбувається із запитом Дмитра до /notes/ від Enter до…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Браузер ↔ Сервер - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Що відбувається між тим як студент натискає Enter в адресному рядку і тим як бачить сторінку з нотатками? Ці 8 кроків — фундамент будь-якого…">
+<meta property="og:description" content="Що вже є. DNS, TCP, TLS і HTTP розібрано по одному. Тут вони стають одним ланцюжком: що відбувається із запитом Дмитра до /notes/ від Enter до…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/01_web_foundations/browser_server_lifecycle/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Браузер ↔ Сервер - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Що відбувається між тим як студент натискає Enter в адресному рядку і тим як бачить сторінку з нотатками? Ці 8 кроків — фундамент будь-якого…">
+<meta name="twitter:description" content="Що вже є. DNS, TCP, TLS і HTTP розібрано по одному. Тут вони стають одним ланцюжком: що відбувається із запитом Дмитра до /notes/ від Enter до…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5395,8 +5395,9 @@
 
 
 <h1 id="lifecycle-від-url-до-сторінки">Lifecycle: від URL до сторінки<a class="headerlink" href="#lifecycle-від-url-до-сторінки" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> DNS, TCP, TLS і HTTP розібрано по одному. Тут вони стають одним ланцюжком: що відбувається із запитом Дмитра до <code>/notes/</code> від Enter до відмальованої сторінки.</p>
 <blockquote>
-<p>Що відбувається між тим як студент натискає Enter в адресному рядку
+<p>Що відбувається між тим як Дмитро натискає Enter в адресному рядку
 і тим як бачить сторінку з нотатками?
 Ці 8 кроків — фундамент будь-якого веб-розробника.</p>
 </blockquote>
@@ -5514,6 +5515,7 @@
 - Rate limiting і security headers</p>
 <hr />
 <h2 id="крок-6-django-asgi-stack">Крок 6: Django ASGI stack<a class="headerlink" href="#крок-6-django-asgi-stack" title="Permanent link">&para;</a></h2>
+<p>Тут лише огляд шарів Django; кожен розбирається окремо: URL і views — у <a href="../../02_django_core/">Частині II</a>, selectors — у <a href="../../06_application_architecture/">Частині VI</a>.</p>
 <p>Запит досягає Django і проходить крізь декілька шарів:</p>
 <h3 id="61-asgi-вхід">6.1 ASGI вхід<a class="headerlink" href="#61-asgi-вхід" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># notes_project/asgi.py</span>
@@ -5769,6 +5771,8 @@
 <li><a href="https://docs.djangoproject.com/en/5.2/topics/http/middleware/">Django: Middleware</a> — написання та порядок middleware</li>
 <li><a href="http://nginx.org/en/docs/http/ngx_http_proxy_module.html">nginx: proxy_pass</a> — конфігурація проксі</li>
 </ul>
+<hr />
+<p><strong>Далі →</strong> <a href="../server/">Web сервери та ядро</a> — у кроках 5–6 запит переходить від nginx до Python; тепер — хто саме приймає з'єднання: ядро ОС, Uvicorn чи Gunicorn, і чим server відрізняється від framework.</p>
 
 
 

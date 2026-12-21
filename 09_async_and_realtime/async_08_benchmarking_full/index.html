@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="&quot;Async швидший&quot; — це ти вже чув. Але як це довести? Як виміряти? Більшість початківців порівнюють неправильно: тестують одиночний запит і дивуються, що…">
+        <meta name="description" content="Що вже є: async views, async ORM, мости sync_to_async і async HTTP-клієнти. Що додає ця сторінка: чесне вимірювання — як порівняти sync і async за…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Benchmarking - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="&quot;Async швидший&quot; — це ти вже чув. Але як це довести? Як виміряти? Більшість початківців порівнюють неправильно: тестують одиночний запит і дивуються, що…">
+<meta property="og:description" content="Що вже є: async views, async ORM, мости sync_to_async і async HTTP-клієнти. Що додає ця сторінка: чесне вимірювання — як порівняти sync і async за…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_08_benchmarking_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarking - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="&quot;Async швидший&quot; — це ти вже чув. Але як це довести? Як виміряти? Більшість початківців порівнюють неправильно: тестують одиночний запит і дивуються, що…">
+<meta name="twitter:description" content="Що вже є: async views, async ORM, мости sync_to_async і async HTTP-клієнти. Що додає ця сторінка: чесне вимірювання — як порівняти sync і async за…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5551,6 +5551,7 @@
 
 
 <h1 id="08--benchmarking-як-обєктивно-порівняти-sync-і-async-django">08 — Benchmarking: як об'єктивно порівняти sync і async Django<a class="headerlink" href="#08--benchmarking-як-обєктивно-порівняти-sync-і-async-django" title="Permanent link">&para;</a></h1>
+<p>Що вже є: async views, async ORM, мости <code>sync_to_async</code> і async HTTP-клієнти. Що додає ця сторінка: <strong>чесне вимірювання</strong> — як порівняти sync і async за пропускною здатністю, а не за одним запитом.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>"Async швидший" — це ти вже чув. Але як це довести? Як виміряти?</p>
 <p>Більшість початківців порівнюють неправильно: тестують одиночний запит і дивуються, що async не швидший. Або тестують проти публічних API і отримують 429 Too Many Requests.</p>
@@ -5792,7 +5793,7 @@
 <h2 id="підсумок">Підсумок<a class="headerlink" href="#підсумок" title="Permanent link">&para;</a></h2>
 <p>Async Django перевершує sync не для одного запиту — а для сотень одночасних. Тестувати потрібно throughput (RPS) при зростаючому concurrency, а не latency одиночного запиту.</p>
 <p>Завжди використовуй локальний mock API замість публічного. Перевіряй що весь стек (middleware, ORM) async-сумісний. Не забувай про database connection pool — він може стати справжнім bottleneck раніше, ніж event loop.</p>
-<p>→ <a href="../async_09_async_use_cases_full/">09_async_use_cases.md</a></p>
+<p><strong>Далі →</strong> <a href="../async_09_async_use_cases_full/">Async Use Cases</a> — коли все це справді варто використовувати, а коли sync простіший.</p>
 
 
 

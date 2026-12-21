@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="notes_project/asgi.py розподіляє трафік за типом протоколу: HTTP обробляється Django стандартним чином. WebSocket — через AuthMiddlewareStack, який читає…">
+        <meta name="description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Архітектура - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="notes_project/asgi.py розподіляє трафік за типом протоколу: HTTP обробляється Django стандартним чином. WebSocket — через AuthMiddlewareStack, який читає…">
+<meta property="og:description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Архітектура - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="notes_project/asgi.py розподіляє трафік за типом протоколу: HTTP обробляється Django стандартним чином. WebSocket — через AuthMiddlewareStack, який читає…">
+<meta name="twitter:description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -1889,6 +1889,7 @@
 
 
 <h1 id="архітектура-notes-chat-app">Архітектура Notes Chat App<a class="headerlink" href="#архітектура-notes-chat-app" title="Permanent link">&para;</a></h1>
+<p>Що вже є: загальна картина проєкту. Що додає ця сторінка: <strong>компоненти й шари</strong> — settings, ASGI-маршрутизація, views, selectors, services, channel layer.</p>
 <hr />
 <h2 id="компоненти-і-відповідальність">Компоненти і відповідальність<a class="headerlink" href="#компоненти-і-відповідальність" title="Permanent link">&para;</a></h2>
 <table>
@@ -2077,6 +2078,8 @@ WebSocket — через <code>AuthMiddlewareStack</code>, який читає �
 </tbody>
 </table>
 <p><code>socket_timeout=None</code> у <code>RedisChannelLayer CONFIG</code> є обов'язковим — запобігає <code>TimeoutError</code> при idle WebSocket з'єднаннях.</p>
+<hr />
+<p><strong>Далі →</strong> <a href="../domain_model/">Domain Model</a> — під шарами лежать дані: моделі та їхні зв'язки.</p>
 
 
 

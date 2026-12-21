@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="WSGI достатній для sync HTTP Django. ASGI потрібний для WebSocket і async runtime. У notes_chat_app обидва протоколи існують паралельно в одному процесі…">
+        <meta name="description" content="Що вже є. Шлях запиту крізь Django починався з ASGI-застосунку. Тут — що таке ASGI, чим він відрізняється від WSGI і чому Дмитрові він знадобиться…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="WSGI vs ASGI - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="WSGI достатній для sync HTTP Django. ASGI потрібний для WebSocket і async runtime. У notes_chat_app обидва протоколи існують паралельно в одному процесі…">
+<meta property="og:description" content="Що вже є. Шлях запиту крізь Django починався з ASGI-застосунку. Тут — що таке ASGI, чим він відрізняється від WSGI і чому Дмитрові він знадобиться…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/02_django_core/wsgi_vs_asgi/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WSGI vs ASGI - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="WSGI достатній для sync HTTP Django. ASGI потрібний для WebSocket і async runtime. У notes_chat_app обидва протоколи існують паралельно в одному процесі…">
+<meta name="twitter:description" content="Що вже є. Шлях запиту крізь Django починався з ASGI-застосунку. Тут — що таке ASGI, чим він відрізняється від WSGI і чому Дмитрові він знадобиться…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -1439,10 +1439,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#далі" class="md-nav__link">
+  <a href="#детальніше-про-async" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        Детальніше про async
       </span>
     </span>
   </a>
@@ -4977,10 +4977,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#далі" class="md-nav__link">
+  <a href="#детальніше-про-async" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Далі
+        Детальніше про async
       </span>
     </span>
   </a>
@@ -5157,6 +5157,7 @@
 
 
 <h1 id="wsgi-vs-asgi--практичний-розбір">WSGI vs ASGI — практичний розбір<a class="headerlink" href="#wsgi-vs-asgi--практичний-розбір" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Шлях запиту крізь Django починався з ASGI-застосунку. Тут — що таке ASGI, чим він відрізняється від WSGI і чому Дмитрові він знадобиться пізніше: для групового чату, де Олена пише «я вже купила молоко».</p>
 <blockquote>
 <p>WSGI достатній для sync HTTP Django. ASGI потрібний для WebSocket і async runtime.
 У <code>notes_chat_app</code> обидва протоколи існують паралельно в одному процесі Uvicorn.</p>
@@ -5379,10 +5380,12 @@
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>cat<span class="w"> </span>notes_project/routing.py
 </code></pre></div>
 <hr />
-<h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
+<h2 id="детальніше-про-async">Детальніше про async<a class="headerlink" href="#детальніше-про-async" title="Permanent link">&para;</a></h2>
 <p>Детальніше про Channels, async consumers і WebSocket:
 - <a href="../../tutorials/07_async/">07 — Async та WebSocket чат</a>
 - <a href="../../09_async_and_realtime/">Async and Realtime</a></p>
+<hr />
+<p><strong>Далі →</strong> <a href="../project_structure_full/">Структура проєкту</a> — протоколи зрозумілі; тепер — які файли проєкту за що відповідають: <code>settings.py</code>, <code>urls.py</code>, <code>asgi.py</code>, app-и.</p>
 
 
 

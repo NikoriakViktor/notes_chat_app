@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="notes_project/asgi.py routes traffic by protocol type: HTTP is handled by Django in the standard way. WebSocket goes through AuthMiddlewareStack, which…">
+        <meta name="description" content="What you already have: the overall picture of the project. What this page adds: components and layers — settings, ASGI routing, views, selectors…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Architecture - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="notes_project/asgi.py routes traffic by protocol type: HTTP is handled by Django in the standard way. WebSocket goes through AuthMiddlewareStack, which…">
+<meta property="og:description" content="What you already have: the overall picture of the project. What this page adds: components and layers — settings, ASGI routing, views, selectors…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/12_final_project/architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="notes_project/asgi.py routes traffic by protocol type: HTTP is handled by Django in the standard way. WebSocket goes through AuthMiddlewareStack, which…">
+<meta name="twitter:description" content="What you already have: the overall picture of the project. What this page adds: components and layers — settings, ASGI routing, views, selectors…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -1889,6 +1889,7 @@
 
 
 <h1 id="notes-chat-app-architecture">Notes Chat App Architecture<a class="headerlink" href="#notes-chat-app-architecture" title="Permanent link">&para;</a></h1>
+<p>What you already have: the overall picture of the project. What this page adds: <strong>components and layers</strong> — settings, ASGI routing, views, selectors, services, the channel layer.</p>
 <hr />
 <h2 id="components-and-responsibilities">Components and responsibilities<a class="headerlink" href="#components-and-responsibilities" title="Permanent link">&para;</a></h2>
 <table>
@@ -2077,6 +2078,8 @@ WebSocket goes through <code>AuthMiddlewareStack</code>, which reads the session
 </tbody>
 </table>
 <p><code>socket_timeout=None</code> in the <code>RedisChannelLayer CONFIG</code> is required — it prevents <code>TimeoutError</code> on idle WebSocket connections.</p>
+<hr />
+<p><strong>Next →</strong> <a href="../domain_model/">Domain Model</a> — under the layers lies the data: the models and their relationships.</p>
 
 
 

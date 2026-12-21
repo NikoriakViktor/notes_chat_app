@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.">
+        <meta name="description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Migrations - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.">
+<meta property="og:description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/django_migrations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Migrations - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.">
+<meta name="twitter:description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5201,6 +5201,7 @@
 
 
 <h1 id="django-project-architecture-and-database-evolution">Django Project Architecture and Database Evolution<a class="headerlink" href="#django-project-architecture-and-database-evolution" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> The <code>Note</code>, <code>Notebook</code> and <code>Tag</code> models are described in <code>models.py</code>, but PostgreSQL has no tables for them yet. Migrations are the bridge between the Python description and the database schema.</p>
 <p>This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.</p>
 <h2 id="part-1-orchestrating-database-evolution-migrations-and-the-orm">Part 1: Orchestrating Database Evolution (Migrations and the ORM)<a class="headerlink" href="#part-1-orchestrating-database-evolution-migrations-and-the-orm" title="Permanent link">&para;</a></h2>
 <h3 id="1-the-core-mechanism-why-migrations-exist">1. The Core Mechanism: Why Migrations Exist<a class="headerlink" href="#1-the-core-mechanism-why-migrations-exist" title="Permanent link">&para;</a></h3>
@@ -5253,6 +5254,8 @@
 <h4 id="7-relevance-for-production-deployment">7. Relevance for Production Deployment<a class="headerlink" href="#7-relevance-for-production-deployment" title="Permanent link">&para;</a></h4>
 <p>Migration files are committed to your Git repository along with the Python code. When your code is deployed to a production server, the CI/CD pipeline automatically runs <code>python manage.py migrate</code>. Because the dependency graph is clearly defined in the files, the production database updates its schema in exactly the same sequence you used on your local machine.</p>
 <hr />
+<hr />
+<p><strong>Next →</strong> <a href="../postgresql_advanced_full/">PostgreSQL</a> — the schema is in the database; now the database itself where the notes live: how PostgreSQL works inside and what it offers beyond SQLite.</p>
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS…">
+        <meta name="description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Nginx + Gunicorn/Uvicorn - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS…">
+<meta property="og:description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nginx + Gunicorn/Uvicorn - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS…">
+<meta name="twitter:description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5461,6 +5461,7 @@
 
 
 <h1 id="12-nginx-gunicorn-і-uvicorn">12. Nginx, Gunicorn і Uvicorn<a class="headerlink" href="#12-nginx-gunicorn-і-uvicorn" title="Permanent link">&para;</a></h1>
+<p>Що вже є: Django, запущений на сервері. Що додає ця сторінка: <strong>Nginx + Gunicorn/Uvicorn</strong> — хто приймає запит, хто роздає статику і хто виконує Python. Для Notes Chat App важливий Uvicorn: він обслуговує і HTTP, і WebSocket чату.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS — потрібна зв'язка: <strong>Nginx + Gunicorn/Uvicorn</strong>.</p>
 <p>Розуміти цю архітектуру — значить розуміти, як твій сайт насправді працює на сервері.</p>
@@ -5685,6 +5686,8 @@
 <hr />
 <h2 id="короткий-підсумок">Короткий підсумок<a class="headerlink" href="#короткий-підсумок" title="Permanent link">&para;</a></h2>
 <p>Nginx — швейцар: приймає запити, роздає статику, проксує до Gunicorn. Gunicorn — команда workers: паралельно обробляє запити і запускає Django. Uvicorn — для async Django. Разом вони забезпечують production-готову роботу сайту.</p>
+<hr />
+<p><strong>Далі →</strong> <a href="../deploy_13_logs_monitoring_debugging_full/">Логи та моніторинг</a> — сайт працює; коли щось зламається, відповідь шукають у логах.</p>
 
 
 

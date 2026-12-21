@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Якщо вам потрібен лише проєкт…">
+        <meta name="description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Кожен крок — момент історії…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Learning Path - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Якщо вам потрібен лише проєкт…">
+<meta property="og:description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Кожен крок — момент історії…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/LEARNING_PATH/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Learning Path - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Якщо вам потрібен лише проєкт…">
+<meta name="twitter:description" content="Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Кожен крок — момент історії…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -1643,35 +1643,45 @@
 
 
 <h1 id="learning-path">Learning Path<a class="headerlink" href="#learning-path" title="Permanent link">&para;</a></h1>
-<p>Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Якщо вам потрібен лише проєкт, переходьте до <code>12_final_project</code>.</p>
+<p>Цей маршрут веде від базової web-моделі до фінального Django-проєкту. Читайте розділи послідовно, якщо ви початківець. Кожен крок — момент історії Дмитра, який пояснює, навіщо з'являється ця частина застосунку. Якщо вам потрібен лише проєкт, переходьте до <code>12_final_project</code>.</p>
 <h2 id="1-internet-і-http">1. Internet і HTTP<a class="headerlink" href="#1-internet-і-http" title="Permanent link">&para;</a></h2>
+<p>Історія: перш ніж писати Django, Дмитро хоче зрозуміти, що відбувається між браузером і сервером.</p>
 <p>Почніть з <a href="../01_web_foundations/">web foundations</a>. Мета - зрозуміти, що browser не викликає Python напряму. Він надсилає HTTP request до server.</p>
 <p>Контроль: поясніть різницю між URL, DNS, IP, TCP port і HTTP path.</p>
 <h2 id="2-django-architecture">2. Django architecture<a class="headerlink" href="#2-django-architecture" title="Permanent link">&para;</a></h2>
+<p>Історія: перша сторінка <code>/notes/</code> — і шлях запиту до функції Дмитра.</p>
 <p>Перейдіть до <a href="../02_django_core/">Django core</a>. Мета - побачити Django як конвеєр: middleware -&gt; URL dispatcher -&gt; view -&gt; template/response.</p>
 <p>Контроль: знайдіть route <code>/notes/</code> у <code>notes_app/urls.py</code>.</p>
 <h2 id="3-database-і-orm">3. Database і ORM<a class="headerlink" href="#3-database-і-orm" title="Permanent link">&para;</a></h2>
+<p>Історія: нотатки мають переживати перезапуск сервера.</p>
 <p>Читайте <a href="../03_database_and_orm/">database and ORM</a>. Мета - зрозуміти, чому <code>models.py</code> є схемою домену, а migrations є історією зміни БД.</p>
 <p>Контроль: поясніть зв'язки <code>Note</code>, <code>Notebook</code>, <code>Tag</code>, <code>Reminder</code>.</p>
 <h2 id="4-forms-і-templates">4. Forms і templates<a class="headerlink" href="#4-forms-і-templates" title="Permanent link">&para;</a></h2>
+<p>Історія: нотатки має бути зручно додавати з телефона, і форма не пропускає сміття.</p>
 <p>Читайте <a href="../04_forms_and_validation/">forms</a> і <a href="../05_frontend_and_templates/">frontend/templates</a>. Мета - зрозуміти trust boundary: browser input не можна довіряти, server має validate.</p>
 <p>Контроль: знайдіть <code>NoteForm.__init__</code> і поясніть, чому він приймає <code>user</code>.</p>
 <h2 id="5-application-architecture">5. Application architecture<a class="headerlink" href="#5-application-architecture" title="Permanent link">&para;</a></h2>
+<p>Історія: з'явилися справи й список покупок, views розпухли.</p>
 <p>Читайте <a href="../06_application_architecture/">services/selectors</a>. Мета - відділити HTTP, читання даних і зміну даних.</p>
 <p>Контроль: назвіть один selector і один service з поточного проєкту.</p>
 <h2 id="6-auth-і-security">6. Auth і security<a class="headerlink" href="#6-auth-і-security" title="Permanent link">&para;</a></h2>
+<p>Історія: застосунком користуються мама Олена й друг Тарас; кожен бачить своє, спільне — через групу.</p>
 <p>Читайте <a href="../07_auth_and_security/">auth and security</a>. Мета - відрізняти authentication від authorization і не допустити IDOR.</p>
 <p>Контроль: поясніть, чому <code>@login_required</code> не достатній для <code>note_detail</code>.</p>
 <h2 id="7-testing-і-ci">7. Testing і CI<a class="headerlink" href="#7-testing-і-ci" title="Permanent link">&para;</a></h2>
+<p>Історія: мамин список покупок не має зникнути через зміну Дмитра.</p>
 <p>Читайте <a href="../08_testing_and_quality/">testing</a>. Мета - вміти перевірити model, service, form, view, consumer і E2E flow.</p>
 <p>Контроль: запустіть один test module після встановлення dependencies.</p>
 <h2 id="8-async-і-websocket">8. Async і WebSocket<a class="headerlink" href="#8-async-і-websocket" title="Permanent link">&para;</a></h2>
+<p>Історія: «я вже купила молоко» має з'являтися в чаті одразу.</p>
 <p>Читайте <a href="../09_async_and_realtime/">async and realtime</a>. Мета - зрозуміти, чому chat використовує ASGI і Consumer.</p>
 <p>Контроль: намалюйте flow від <code>group_chat.js</code> до <code>GroupChatConsumer</code>.</p>
 <h2 id="9-linux-docker-deployment">9. Linux, Docker, deployment<a class="headerlink" href="#9-linux-docker-deployment" title="Permanent link">&para;</a></h2>
+<p>Історія: застосунок має працювати не лише на ноутбуці Дмитра.</p>
 <p>Читайте <a href="../10_linux_and_devops/">Linux and DevOps</a> і <a href="../11_deployment/">deployment</a>. Мета - відрізнити GitHub, CI, server і production runtime.</p>
 <p>Контроль: поясніть, чому <code>DEBUG=True</code> не можна залишати на server.</p>
 <h2 id="10-final-project">10. Final project<a class="headerlink" href="#10-final-project" title="Permanent link">&para;</a></h2>
+<p>Історія: Тарас просить JSON для свого мобільного застосунку — REST API і міст у книгу FastAPI.</p>
 <p>Читайте <a href="../12_final_project/">final project</a>. Мета - зібрати всі концепції в одному реальному codebase.</p>
 <p>Контроль: відкрийте <a href="../12_final_project/feature_map/">feature map</a> і перевірте кожну feature у коді.</p>
 

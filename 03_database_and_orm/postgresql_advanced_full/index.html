@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Продовження після django_orm_full.md. Тут: внутрішня механіка PostgreSQL, чому він такий швидкий, як підключити через Docker, специфічні PostgreSQL поля…">
+        <meta name="description" content="Що вже є. Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="PostgreSQL - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Продовження після django_orm_full.md. Тут: внутрішня механіка PostgreSQL, чому він такий швидкий, як підключити через Docker, специфічні PostgreSQL поля…">
+<meta property="og:description" content="Що вже є. Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/03_database_and_orm/postgresql_advanced_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PostgreSQL - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Продовження після django_orm_full.md. Тут: внутрішня механіка PostgreSQL, чому він такий швидкий, як підключити через Docker, специфічні PostgreSQL поля…">
+<meta name="twitter:description" content="Що вже є. Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5377,6 +5377,7 @@
 
 
 <h1 id="postgresql-advanced--архітектура-docker-та-production-патерни">PostgreSQL Advanced — Архітектура, Docker та Production патерни<a class="headerlink" href="#postgresql-advanced--архітектура-docker-та-production-патерни" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через Docker і які поля він дає Django.</p>
 <blockquote>
 <p>Продовження після <a href="../django_orm_full/"><code>django_orm_full.md</code></a>.
 Тут: внутрішня механіка PostgreSQL, чому він такий швидкий, як підключити через Docker,
@@ -6014,6 +6015,8 @@
 <li>Що означає <code>xmin</code> і <code>xmax</code> у внутрішньому представленні PostgreSQL?</li>
 <li>Чому <code>POSTGRES_HOST_AUTH_METHOD=trust</code> небезпечно на production?</li>
 </ol>
+<hr />
+<p><strong>Далі →</strong> <a href="../indexing_deep_full/">Індекси</a> — <code>EXPLAIN ANALYZE</code> уже показав <code>Seq Scan</code>; тепер — як індекси прибирають читання кожного рядка, коли нотаток стає багато.</p>
 
 
 

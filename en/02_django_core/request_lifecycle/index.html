@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="When an HTTP request reaches Django, it passes through several layers before coming back as a response. Understanding these layers means understanding…">
+        <meta name="description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Request Lifecycle - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="When an HTTP request reaches Django, it passes through several layers before coming back as a response. Understanding these layers means understanding…">
+<meta property="og:description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Request Lifecycle - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="When an HTTP request reaches Django, it passes through several layers before coming back as a response. Understanding these layers means understanding…">
+<meta name="twitter:description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5245,6 +5245,7 @@
 
 
 <h1 id="django-request-lifecycle">Django Request Lifecycle<a class="headerlink" href="#django-request-lifecycle" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware to the template, and you can see where it breaks most often.</p>
 <blockquote>
 <p>When an HTTP request reaches Django, it passes through several layers before coming back as a response.
 Understanding these layers means understanding where to look for bugs and how to organize your code.</p>
@@ -5515,6 +5516,8 @@ Understanding these layers means understanding where to look for bugs and how to
 <li><a href="https://docs.djangoproject.com/en/5.2/topics/http/urls/">Django: URL dispatcher</a> — path(), include(), re_path()</li>
 <li><a href="https://docs.djangoproject.com/en/5.2/topics/http/views/">Django: View functions</a> — shortcuts, errors</li>
 </ul>
+<hr />
+<p><strong>Next →</strong> <a href="../wsgi_vs_asgi/">WSGI vs ASGI</a> — the path inside Django is clear; the remaining question is which protocol the request enters through and why Notes Chat App chooses ASGI.</p>
 
 
 

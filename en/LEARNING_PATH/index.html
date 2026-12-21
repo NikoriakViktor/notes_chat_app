@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. If you only need the project…">
+        <meta name="description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. Each step is a moment in…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -80,7 +80,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Learning Path - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. If you only need the project…">
+<meta property="og:description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. Each step is a moment in…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/LEARNING_PATH/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Learning Path - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. If you only need the project…">
+<meta name="twitter:description" content="This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. Each step is a moment in…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -1643,35 +1643,45 @@
 
 
 <h1 id="learning-path">Learning Path<a class="headerlink" href="#learning-path" title="Permanent link">&para;</a></h1>
-<p>This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. If you only need the project, go straight to <code>12_final_project</code>.</p>
+<p>This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. Each step is a moment in Dmytro's story that explains why this part of the application appears. If you only need the project, go straight to <code>12_final_project</code>.</p>
 <h2 id="1-internet-and-http">1. Internet and HTTP<a class="headerlink" href="#1-internet-and-http" title="Permanent link">&para;</a></h2>
+<p>Story: before writing Django, Dmytro wants to understand what happens between the browser and the server.</p>
 <p>Start with <a href="../01_web_foundations/">web foundations</a>. The goal is to understand that the browser does not call Python directly. It sends an HTTP request to the server.</p>
 <p>Check: explain the difference between a URL, DNS, an IP address, a TCP port, and an HTTP path.</p>
 <h2 id="2-django-architecture">2. Django architecture<a class="headerlink" href="#2-django-architecture" title="Permanent link">&para;</a></h2>
+<p>Story: the first page, <code>/notes/</code>, and the path of a request to Dmytro's function.</p>
 <p>Move on to <a href="../02_django_core/">Django core</a>. The goal is to see Django as a pipeline: middleware -&gt; URL dispatcher -&gt; view -&gt; template/response.</p>
 <p>Check: find the <code>/notes/</code> route in <code>notes_app/urls.py</code>.</p>
 <h2 id="3-database-and-orm">3. Database and ORM<a class="headerlink" href="#3-database-and-orm" title="Permanent link">&para;</a></h2>
+<p>Story: the notes have to survive a server restart.</p>
 <p>Read <a href="../03_database_and_orm/">database and ORM</a>. The goal is to understand why <code>models.py</code> is the domain schema and migrations are the history of database changes.</p>
 <p>Check: explain the relationships between <code>Note</code>, <code>Notebook</code>, <code>Tag</code>, <code>Reminder</code>.</p>
 <h2 id="4-forms-and-templates">4. Forms and templates<a class="headerlink" href="#4-forms-and-templates" title="Permanent link">&para;</a></h2>
+<p>Story: notes should be easy to add from a phone, and the form must not let junk through.</p>
 <p>Read <a href="../04_forms_and_validation/">forms</a> and <a href="../05_frontend_and_templates/">frontend/templates</a>. The goal is to understand the trust boundary: browser input cannot be trusted, and the server must validate it.</p>
 <p>Check: find <code>NoteForm.__init__</code> and explain why it accepts <code>user</code>.</p>
 <h2 id="5-application-architecture">5. Application architecture<a class="headerlink" href="#5-application-architecture" title="Permanent link">&para;</a></h2>
+<p>Story: todos and a shopping list have appeared, and the views have swollen.</p>
 <p>Read <a href="../06_application_architecture/">services/selectors</a>. The goal is to separate HTTP, reading data, and changing data.</p>
 <p>Check: name one selector and one service from the current project.</p>
 <h2 id="6-auth-and-security">6. Auth and security<a class="headerlink" href="#6-auth-and-security" title="Permanent link">&para;</a></h2>
+<p>Story: his mother Olena and his friend Taras use the app; each sees their own data, shared data goes through a group.</p>
 <p>Read <a href="../07_auth_and_security/">auth and security</a>. The goal is to distinguish authentication from authorization and to prevent IDOR.</p>
 <p>Check: explain why <code>@login_required</code> is not enough for <code>note_detail</code>.</p>
 <h2 id="7-testing-and-ci">7. Testing and CI<a class="headerlink" href="#7-testing-and-ci" title="Permanent link">&para;</a></h2>
+<p>Story: his mother's shopping list must not disappear because of Dmytro's change.</p>
 <p>Read <a href="../08_testing_and_quality/">testing</a>. The goal is to be able to verify a model, service, form, view, consumer, and E2E flow.</p>
 <p>Check: run one test module after installing the dependencies.</p>
 <h2 id="8-async-and-websocket">8. Async and WebSocket<a class="headerlink" href="#8-async-and-websocket" title="Permanent link">&para;</a></h2>
+<p>Story: "I already bought the milk" has to appear in the chat at once.</p>
 <p>Read <a href="../09_async_and_realtime/">async and realtime</a>. The goal is to understand why the chat uses ASGI and a Consumer.</p>
 <p>Check: draw the flow from <code>group_chat.js</code> to <code>GroupChatConsumer</code>.</p>
 <h2 id="9-linux-docker-deployment">9. Linux, Docker, deployment<a class="headerlink" href="#9-linux-docker-deployment" title="Permanent link">&para;</a></h2>
+<p>Story: the app has to run somewhere other than Dmytro's laptop.</p>
 <p>Read <a href="../10_linux_and_devops/">Linux and DevOps</a> and <a href="../11_deployment/">deployment</a>. The goal is to tell apart GitHub, CI, the server, and the production runtime.</p>
 <p>Check: explain why <code>DEBUG=True</code> must not be left on the server.</p>
 <h2 id="10-final-project">10. Final project<a class="headerlink" href="#10-final-project" title="Permanent link">&para;</a></h2>
+<p>Story: Taras asks for JSON for his mobile app — a REST API and the bridge to the FastAPI book.</p>
 <p>Read <a href="../12_final_project/">final project</a>. The goal is to bring all the concepts together in one real codebase.</p>
 <p>Check: open the <a href="../12_final_project/feature_map/">feature map</a> and verify every feature in the code.</p>
 

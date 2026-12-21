@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Перш ніж вивчати Django, потрібно зрозуміти, де живе твій код. Django — це лише один шар у великому стеку. Цей документ описує всі шари нижче.">
+        <meta name="description" content="Що вже є. Стек Notes Chat App запущено, і сторінка /notes/ відкривається в браузері. Але що відбувається між натисканням Enter і першим рядком…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Мережевий фундамент - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Перш ніж вивчати Django, потрібно зрозуміти, де живе твій код. Django — це лише один шар у великому стеку. Цей документ описує всі шари нижче.">
+<meta property="og:description" content="Що вже є. Стек Notes Chat App запущено, і сторінка /notes/ відкривається в браузері. Але що відбувається між натисканням Enter і першим рядком…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/01_web_foundations/network_foundation_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Мережевий фундамент - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Перш ніж вивчати Django, потрібно зрозуміти, де живе твій код. Django — це лише один шар у великому стеку. Цей документ описує всі шари нижче.">
+<meta name="twitter:description" content="Що вже є. Стек Notes Chat App запущено, і сторінка /notes/ відкривається в браузері. Але що відбувається між натисканням Enter і першим рядком…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5967,6 +5967,7 @@
 
 
 <h1 id="мережевий-фундамент--від-проводу-до-python">Мережевий фундамент — від проводу до Python<a class="headerlink" href="#мережевий-фундамент--від-проводу-до-python" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Стек Notes Chat App запущено, і сторінка <code>/notes/</code> відкривається в браузері. Але що відбувається між натисканням Enter і першим рядком Python-коду Дмитра? Цей розділ іде знизу вгору: мережа, IP, DNS, порти, TCP — і лише потім HTTP.</p>
 <blockquote>
 <p><strong>Перш ніж вивчати Django, потрібно зрозуміти, де живе твій код.</strong>
 Django — це лише один шар у великому стеку. Цей документ описує всі шари нижче.</p>
@@ -6487,13 +6488,14 @@ Django — це лише один шар у великому стеку. Цей 
 <hr />
 <h2 id="типові-помилки--мережевий-рівень">Типові помилки — мережевий рівень<a class="headerlink" href="#типові-помилки--мережевий-рівень" title="Permanent link">&para;</a></h2>
 <h3 id="1-блокуючі-запити-в-синхронному-коді">1. Блокуючі запити в синхронному коді<a class="headerlink" href="#1-блокуючі-запити-в-синхронному-коді" title="Permanent link">&para;</a></h3>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># ПОГАНО: блокує весь процес на час HTTP-запиту</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># ПОГАНО: блокує весь процес на час HTTP-запиту</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_view</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://slow-api.example.com/data"</span><span class="p">)</span>  <span class="c1"># чекає 5 сек</span>
 <a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div>
+<p>Async view нижче — лише для порівняння; <code>async</code>/<code>await</code> детально — у <a href="../../09_async_and_realtime/">Частині IX</a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># ДОБРЕ: async view (Django 3.1+)</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
@@ -6501,7 +6503,7 @@ Django — це лише один шар у великому стеку. Цей 
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://slow-api.example.com/data"</span><span class="p">)</span>
 <a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
-</code></pre></div></p>
+</code></pre></div>
 <h3 id="2-неправильне-розуміння-stateless">2. Неправильне розуміння stateless<a class="headerlink" href="#2-неправильне-розуміння-stateless" title="Permanent link">&para;</a></h3>
 <p>Не зберігай стан у глобальних змінних Python — при кількох workers кожен має свою пам'ять. Стан повинен бути в БД або Redis.</p>
 <h3 id="3-відсутність-https">3. Відсутність HTTPS<a class="headerlink" href="#3-відсутність-https" title="Permanent link">&para;</a></h3>
@@ -6515,6 +6517,8 @@ Django — це лише один шар у великому стеку. Цей 
 <li>Як сервер дізнається, що ти залогінений, якщо HTTP stateless?</li>
 <li>Чому <code>python manage.py runserver</code> не підходить для продакшну?</li>
 </ol>
+<hr />
+<p><strong>Далі →</strong> <a href="../http_https/">HTTP та HTTPS</a> — шари під HTTP зрозумілі; тепер — сама мова, якою браузер розмовляє з Django: запит, відповідь, методи й статус-коди.</p>
 
 
 

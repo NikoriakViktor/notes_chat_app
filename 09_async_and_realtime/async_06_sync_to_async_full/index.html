@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Не весь код можна просто &quot;зробити async&quot;. Є бібліотеки, що працюють тільки синхронно. Є транзакції з БД. Є legacy-код.">
+        <meta name="description" content="Що вже є: async views і async-методи ORM (aget, acount…). Що додає ця сторінка: sync_to_async і async_to_sync — мости між синхронним і асинхронним кодом.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="sync_to_async - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Не весь код можна просто &quot;зробити async&quot;. Є бібліотеки, що працюють тільки синхронно. Є транзакції з БД. Є legacy-код.">
+<meta property="og:description" content="Що вже є: async views і async-методи ORM (aget, acount…). Що додає ця сторінка: sync_to_async і async_to_sync — мости між синхронним і асинхронним кодом.">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_06_sync_to_async_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sync_to_async - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Не весь код можна просто &quot;зробити async&quot;. Є бібліотеки, що працюють тільки синхронно. Є транзакції з БД. Є legacy-код.">
+<meta name="twitter:description" content="Що вже є: async views і async-методи ORM (aget, acount…). Що додає ця сторінка: sync_to_async і async_to_sync — мости між синхронним і асинхронним кодом.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5407,6 +5407,7 @@
 
 
 <h1 id="06--sync_to_async-міст-між-sync-і-async-кодом">06 — sync_to_async: міст між sync і async кодом<a class="headerlink" href="#06--sync_to_async-міст-між-sync-і-async-кодом" title="Permanent link">&para;</a></h1>
+<p>Що вже є: async views і async-методи ORM (<code>aget</code>, <code>acount</code>…). Що додає ця сторінка: <strong><code>sync_to_async</code> і <code>async_to_sync</code></strong> — мости між синхронним і асинхронним кодом.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Не весь код можна просто "зробити async". Є бібліотеки, що працюють тільки синхронно. Є транзакції з БД. Є legacy-код.</p>
 <p><code>sync_to_async</code> і <code>async_to_sync</code> — це два "мости", що дозволяють безпечно запускати sync-код у async-контексті (і навпаки) без блокування event loop'у.</p>
@@ -5637,7 +5638,7 @@
 <p><code>sync_to_async</code> — це міст: дозволяє безпечно виконувати sync-код (ORM, транзакції, legacy бібліотеки) з async-контексту без блокування event loop'у. Sync-код виконується у виділеному потоці.</p>
 <p><code>async_to_sync</code> — зворотній міст: для виклику async-функцій з sync-контексту.</p>
 <p>Головне правило: мінімізуй кількість перетинів межі sync/async. Збирай всю sync-роботу в одну функцію і роби один виклик — замість кількох.</p>
-<p>→ <a href="../async_07_async_http_clients_full/">07_async_http_clients.md</a></p>
+<p><strong>Далі →</strong> <a href="../async_07_async_http_clients_full/">Async HTTP Clients</a> — найчастіший реальний випадок: кілька зовнішніх HTTP-запитів одночасно.</p>
 
 
 

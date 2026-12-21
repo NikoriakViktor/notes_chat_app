@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="tasks.py — це транспортний шар для фонових операцій. Task не містить бізнес-логіки. Він лише ставить роботу у чергу і делегує виконання в Service.">
+        <meta name="description" content="Що вже є. Services уже викликаються з views і з API. Але деяку роботу не можна робити під час запиту: в історії це нагадування мамі про «прийом у лікаря…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Celery Tasks - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="tasks.py — це транспортний шар для фонових операцій. Task не містить бізнес-логіки. Він лише ставить роботу у чергу і делегує виконання в Service.">
+<meta property="og:description" content="Що вже є. Services уже викликаються з views і з API. Але деяку роботу не можна робити під час запиту: в історії це нагадування мамі про «прийом у лікаря…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/06_application_architecture/django_tasks_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Celery Tasks - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="tasks.py — це транспортний шар для фонових операцій. Task не містить бізнес-логіки. Він лише ставить роботу у чергу і делегує виконання в Service.">
+<meta name="twitter:description" content="Що вже є. Services уже викликаються з views і з API. Але деяку роботу не можна робити під час запиту: в історії це нагадування мамі про «прийом у лікаря…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -6045,6 +6045,7 @@
 
 
 <h1 id="django-tasks--celery-та-асинхронні-задачі">Django Tasks — Celery та Асинхронні Задачі<a class="headerlink" href="#django-tasks--celery-та-асинхронні-задачі" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Services уже викликаються з views і з API. Але деяку роботу не можна робити під час запиту: в історії це нагадування мамі про «прийом у лікаря о 10:00», яке має прийти в потрібний час, а не тоді, коли хтось відкрив сторінку. Тут — Celery: задача стає в чергу й делегує роботу service. Покроково з Redis і нагадуваннями — у <a href="../../tutorials/08_background_tasks/">кроці 8 Zero to Hero</a>.</p>
 <blockquote>
 <p><code>tasks.py</code> — це транспортний шар для фонових операцій.
 Task не містить бізнес-логіки. Він лише ставить роботу у чергу
@@ -6804,6 +6805,8 @@ Task не містить бізнес-логіки. Він лише ставит
 </tr>
 </tbody>
 </table>
+<hr />
+<p><strong>Далі →</strong> <a href="../django_cache_full/">Кешування</a> — services і selectors працюють з HTTP, API й фоновими задачами; тепер — як не повторювати ту саму важку роботу на кожному запиті.</p>
 
 
 

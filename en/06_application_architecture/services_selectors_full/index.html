@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This document describes the production architecture of the Django business layer: where logic lives, who reads data, who writes it, and how HTTP never…">
+        <meta name="description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Services and Selectors - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="This document describes the production architecture of the Django business layer: where logic lives, who reads data, who writes it, and how HTTP never…">
+<meta property="og:description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Services and Selectors - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="This document describes the production architecture of the Django business layer: where logic lives, who reads data, who writes it, and how HTTP never…">
+<meta name="twitter:description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5655,6 +5655,7 @@
 
 
 <h1 id="django-services-selectors--serializers--the-business-logic-layer">Django Services, Selectors &amp; Serializers — The Business Logic Layer<a class="headerlink" href="#django-services-selectors--serializers--the-business-logic-layer" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> Dmytro's views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here is the map of layers he splits them into: selectors read, services change, the view only coordinates.</p>
 <blockquote>
 <p>This document describes the production architecture of the Django business layer:
 where logic lives, who reads data, who writes it, and how HTTP never leaks into the domain.</p>
@@ -6287,6 +6288,8 @@ View → Service → Selector → ORM. No skipping layers.</p>
 </tr>
 </tbody>
 </table>
+<hr />
+<p><strong>Next →</strong> <a href="../django_services_full/">Services (in depth)</a> — you have the map of layers; now the layer that changes data in detail: signatures, transactions, what to return.</p>
 
 
 

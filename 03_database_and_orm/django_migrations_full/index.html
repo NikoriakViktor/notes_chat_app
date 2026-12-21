@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Цей посібник розкриває глибинні механізми роботи Django, зосереджуючись на тому, як Django керує еволюцією бази даних за допомогою міграцій.">
+        <meta name="description" content="Що вже є. Моделі Note, Notebook і Tag описано в models.py, але таблиць у PostgreSQL ще немає. Міграції — міст між Python-описом і схемою бази.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Міграції - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta property="og:description" content="Цей посібник розкриває глибинні механізми роботи Django, зосереджуючись на тому, як Django керує еволюцією бази даних за допомогою міграцій.">
+<meta property="og:description" content="Що вже є. Моделі Note, Notebook і Tag описано в models.py, але таблиць у PostgreSQL ще немає. Міграції — міст між Python-описом і схемою бази.">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/03_database_and_orm/django_migrations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Міграції - Notes Chat App — книга Django · Viktor Nikoriak">
-<meta name="twitter:description" content="Цей посібник розкриває глибинні механізми роботи Django, зосереджуючись на тому, як Django керує еволюцією бази даних за допомогою міграцій.">
+<meta name="twitter:description" content="Що вже є. Моделі Note, Notebook і Tag описано в models.py, але таблиць у PostgreSQL ще немає. Міграції — міст між Python-описом і схемою бази.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
   </head>
@@ -5201,6 +5201,7 @@
 
 
 <h1 id="архітектура-проєкту-django-та-еволюція-бази-даних">Архітектура проєкту Django та Еволюція бази даних<a class="headerlink" href="#архітектура-проєкту-django-та-еволюція-бази-даних" title="Permanent link">&para;</a></h1>
+<p><strong>Що вже є.</strong> Моделі <code>Note</code>, <code>Notebook</code> і <code>Tag</code> описано в <code>models.py</code>, але таблиць у PostgreSQL ще немає. Міграції — міст між Python-описом і схемою бази.</p>
 <p>Цей посібник розкриває глибинні механізми роботи Django, зосереджуючись на тому, як Django керує еволюцією бази даних за допомогою міграцій.</p>
 <h2 id="частина-1-оркестрування-еволюції-бази-даних-міграції-та-orm">Частина 1: Оркестрування еволюції бази даних (Міграції та ORM)<a class="headerlink" href="#частина-1-оркестрування-еволюції-бази-даних-міграції-та-orm" title="Permanent link">&para;</a></h2>
 <h3 id="1-основний-механізм-чому-існують-міграції">1. Основний механізм: Чому існують міграції<a class="headerlink" href="#1-основний-механізм-чому-існують-міграції" title="Permanent link">&para;</a></h3>
@@ -5253,6 +5254,8 @@
 <h4 id="7-релевантність-для-розгортання-у-продакшені">7. Релевантність для розгортання у продакшені<a class="headerlink" href="#7-релевантність-для-розгортання-у-продакшені" title="Permanent link">&para;</a></h4>
 <p>Файли міграцій фіксуються у вашому Git-репозиторії разом із Python-кодом. Коли ваш код розгортається на продакшен-сервері, CI/CD пайплайн автоматично запускає <code>python manage.py migrate</code>. Оскільки граф залежностей чітко визначений у файлах, продакшен-база оновлює свою схему в точно такій самій послідовності, яку ви використовували на локальній машині.</p>
 <hr />
+<hr />
+<p><strong>Далі →</strong> <a href="../postgresql_advanced_full/">PostgreSQL</a> — схема в базі є; тепер — сама база, у якій живуть нотатки: як PostgreSQL працює всередині і що він дає понад SQLite.</p>
 
 
 

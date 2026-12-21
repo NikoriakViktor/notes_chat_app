@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="WSGI is enough for sync HTTP Django. ASGI is needed for WebSocket and an async runtime. In notes_chat_app both protocols coexist in a single Uvicorn…">
+        <meta name="description" content="What you already have. The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="WSGI vs ASGI - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="WSGI is enough for sync HTTP Django. ASGI is needed for WebSocket and an async runtime. In notes_chat_app both protocols coexist in a single Uvicorn…">
+<meta property="og:description" content="What you already have. The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/02_django_core/wsgi_vs_asgi/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WSGI vs ASGI - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="WSGI is enough for sync HTTP Django. ASGI is needed for WebSocket and an async runtime. In notes_chat_app both protocols coexist in a single Uvicorn…">
+<meta name="twitter:description" content="What you already have. The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -1439,10 +1439,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#whats-next" class="md-nav__link">
+  <a href="#more-on-async" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What's next
+        More on async
       </span>
     </span>
   </a>
@@ -4977,10 +4977,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#whats-next" class="md-nav__link">
+  <a href="#more-on-async" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What's next
+        More on async
       </span>
     </span>
   </a>
@@ -5157,6 +5157,7 @@
 
 
 <h1 id="wsgi-vs-asgi--a-practical-breakdown">WSGI vs ASGI — a practical breakdown<a class="headerlink" href="#wsgi-vs-asgi--a-practical-breakdown" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why Dmytro will need it later: for the group chat where Olena writes "I already bought the milk".</p>
 <blockquote>
 <p>WSGI is enough for sync HTTP Django. ASGI is needed for WebSocket and an async runtime.
 In <code>notes_chat_app</code> both protocols coexist in a single Uvicorn process.</p>
@@ -5379,10 +5380,12 @@ It is a callable that accepts an <code>environ</code> dict and a <code>start_res
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>cat<span class="w"> </span>notes_project/routing.py
 </code></pre></div>
 <hr />
-<h2 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h2>
+<h2 id="more-on-async">More on async<a class="headerlink" href="#more-on-async" title="Permanent link">&para;</a></h2>
 <p>More about Channels, async consumers and WebSocket:
 - <a href="../../tutorials/07_async/">07 — Async and the WebSocket chat</a>
 - <a href="../../09_async_and_realtime/">Async and Realtime</a></p>
+<hr />
+<p><strong>Next →</strong> <a href="../project_structure_full/">Project structure</a> — the protocols are clear; now, which project files are responsible for what: <code>settings.py</code>, <code>urls.py</code>, <code>asgi.py</code>, the apps.</p>
 
 
 

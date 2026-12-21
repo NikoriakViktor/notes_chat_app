@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Indexes exist to avoid reading every row on disk. This document explains WHY indexes are so effective (B-Tree, GIN), when to add them, when not to, and…">
+        <meta name="description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Indexes - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="Indexes exist to avoid reading every row on disk. This document explains WHY indexes are so effective (B-Tree, GIN), when to add them, when not to, and…">
+<meta property="og:description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Indexes - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="Indexes exist to avoid reading every row on disk. This document explains WHY indexes are so effective (B-Tree, GIN), when to add them, when not to, and…">
+<meta name="twitter:description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -5221,6 +5221,7 @@
 
 
 <h1 id="postgresql-indexes--the-deep-mechanics">PostgreSQL Indexes — The Deep Mechanics<a class="headerlink" href="#postgresql-indexes--the-deep-mechanics" title="Permanent link">&para;</a></h1>
+<p><strong>What you already have.</strong> You can read a query plan with <code>EXPLAIN ANALYZE</code> and have seen a <code>Seq Scan</code>. With thousands of notes such a query slows down; here you can see how indexes fix that and when they hurt.</p>
 <blockquote>
 <p>Indexes exist to avoid reading every row on disk.
 This document explains WHY indexes are so effective (B-Tree, GIN),
@@ -5645,6 +5646,8 @@ when to add them, when not to, and how to check their effectiveness with EXPLAIN
 <li>Why use <code>include</code> in <code>models.Index</code>, and what is an Index-Only Scan?</li>
 <li>Why do too many indexes slow the system down?</li>
 </ol>
+<hr />
+<p><strong>Next →</strong> <a href="../transactions_concurrency_full/">Transactions</a> — reads are fast now; what is left is keeping writes consistent, even when two people change the same data at the same time.</p>
 
 
 
