@@ -4890,7 +4890,7 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  (кожного разу нове з'єднання — сервер мовчить між запитами)
 </code></pre></div>
 <p><strong>Проблема для чату:</strong> сервер не може ПЕРШИМ надіслати повідомлення браузеру.
-Якщо Оля пише "Привіт" — браузер Віктора дізнається про це лише при наступному
+Якщо Олена пише "Привіт" — браузер Дмитра дізнається про це лише при наступному
 запиті. Коли зробити наступний запит? Не знаємо.</p>
 <h3 id="два-костильних-вирішення-через-http">Два "костильних" вирішення через HTTP<a class="headerlink" href="#два-костильних-вирішення-через-http" title="Permanent link">&para;</a></h3>
 <table>
@@ -4948,13 +4948,13 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  Browser ════════════ PERSISTENT TCP ════════════ Server
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  ↑ Будь-яка сторона може надіслати дані в будь-який момент
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  Viktor: ws.send({content: "Привіт!"}) ──────────► consumer.receive()
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  Dmytro: ws.send({content: "Привіт!"}) ──────────► consumer.receive()
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>                                                          │
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>                                                     group_send()
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>                                                          │
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┤ Оля
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┤ Маша
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┘ Віктор
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┤ Олена
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┤ Тарас
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>          ws.onmessage ◄── consumer.send() ◄─────────────┘ Дмитро
 </code></pre></div>
 <h3 id="браузерний-websocket-api">Браузерний WebSocket API<a class="headerlink" href="#браузерний-websocket-api" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// Вбудований у браузер — жодних бібліотек не потрібно</span>

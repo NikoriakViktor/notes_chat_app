@@ -5274,24 +5274,24 @@
 <hr />
 <h2 id="повний-flow-від-натискання-enter-до-появи-повідомлення-у-всіх">Повний flow: від натискання Enter до появи повідомлення у всіх<a class="headerlink" href="#повний-flow-від-натискання-enter-до-появи-повідомлення-у-всіх" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
-    participant Viktor_JS as Браузер Віктора (JS)
-    participant Viktor_WS as Consumer Віктора
+    participant Dmytro_JS as Браузер Дмитра (JS)
+    participant Dmytro_WS as Consumer Дмитра
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Consumer Олі
-    participant Olya_JS as Браузер Олі (JS)
+    participant Olena_WS as Consumer Олени
+    participant Olena_JS as Браузер Олени (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS-&gt;&gt;Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS-&gt;&gt;DB: save_message() через database_sync_to_async
-    DB--&gt;&gt;Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS-&gt;&gt;Dmytro_WS: ws.send({content: "Привіт!"})
+    Dmytro_WS-&gt;&gt;DB: save_message() через database_sync_to_async
+    DB--&gt;&gt;Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer-&gt;&gt;Viktor_WS: chat_message(event)
-        ChannelLayer-&gt;&gt;Olya_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Dmytro_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Olena_WS: chat_message(event)
     end
-    Viktor_WS-&gt;&gt;Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS-&gt;&gt;Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Привіт!" з'являється одночасно в обох браузерах</code></pre>
+    Dmytro_WS-&gt;&gt;Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS-&gt;&gt;Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Привіт!" з'являється одночасно в обох браузерах</code></pre>
 <p>Весь цей шлях — <strong>без жодного HTTP запиту</strong>. Тільки WebSocket frames.</p>
 <hr />
 <h2 id="тестування-чату-в-браузері">Тестування чату в браузері<a class="headerlink" href="#тестування-чату-в-браузері" title="Permanent link">&para;</a></h2>

@@ -3479,7 +3479,7 @@ Async Django виправданий коли є <strong>реальний I/O bot
 <a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>  ...
 </code></pre></div>
 <p><strong>Проблема для чату:</strong> сервер не може ПЕРШИМ надіслати повідомлення браузеру.
-Якщо Оля пише "Привіт" — браузер Віктора дізнається про це лише при наступному
+Якщо Олена пише "Привіт" — браузер Дмитра дізнається про це лише при наступному
 запиті. Коли зробити наступний запит? Не знаємо.</p>
 <p>Два "костильних" вирішення через HTTP — і чому вони погані:</p>
 <table>
@@ -3517,9 +3517,9 @@ Async Django виправданий коли є <strong>реальний I/O bot
 <a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>  ↑ Будь-яка сторона може надіслати дані в будь-який момент
 <a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>  ↑ Одне з'єднання живе весь час поки відкрита вкладка
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>
-<a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>  Оля:    ws.send({content: "Привіт!"})  ──────────────► consumer.receive()
-<a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>  Сервер: consumer.send({author: "Оля"}) ──────────────► ws.onmessage (у браузері Віктора)
-<a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a>  Сервер: consumer.send({author: "Оля"}) ──────────────► ws.onmessage (у браузері Маші)
+<a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>  Олена:  ws.send({content: "Привіт!"})  ──────────────► consumer.receive()
+<a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>  Сервер: consumer.send({author: "Олена"}) ──────────────► ws.onmessage (у браузері Дмитра)
+<a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a>  Сервер: consumer.send({author: "Олена"}) ──────────────► ws.onmessage (у браузері Тараса)
 </code></pre></div>
 <p>Браузерний WebSocket API — вбудований, без бібліотек:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="c1">// Відкрити з'єднання</span>
@@ -3733,20 +3733,20 @@ WebSocket з'єднання: відкрилось → <strong>тримаєтьс
 <p><code>InMemoryChannelLayer</code> реалізує pub/sub (publish/subscribe) патерн.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>Стан channel layer коли 3 юзери відкрили чат групи 7:
 <a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
-<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>  channel_name Віктора: "specific.abc123"
-<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>  channel_name Олі:     "specific.def456"
-<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>  channel_name Маші:    "specific.ghi789"
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>  channel_name Дмитра:  "specific.abc123"
+<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>  channel_name Олени:   "specific.def456"
+<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>  channel_name Тараса:  "specific.ghi789"
 <a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a>
 <a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a>  group "chat_group_7" → підписники: ["specific.abc123", "specific.def456", "specific.ghi789"]
 <a id="__codelineno-50-8" name="__codelineno-50-8" href="#__codelineno-50-8"></a>
-<a id="__codelineno-50-9" name="__codelineno-50-9" href="#__codelineno-50-9"></a>Оля надсилає "Привіт":
-<a id="__codelineno-50-10" name="__codelineno-50-10" href="#__codelineno-50-10"></a>  consumer Олі: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
+<a id="__codelineno-50-9" name="__codelineno-50-9" href="#__codelineno-50-9"></a>Олена надсилає "Привіт":
+<a id="__codelineno-50-10" name="__codelineno-50-10" href="#__codelineno-50-10"></a>  consumer Олени: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
 <a id="__codelineno-50-11" name="__codelineno-50-11" href="#__codelineno-50-11"></a>                    │
 <a id="__codelineno-50-12" name="__codelineno-50-12" href="#__codelineno-50-12"></a>                    ├── channel layer знаходить усіх підписників chat_group_7
 <a id="__codelineno-50-13" name="__codelineno-50-13" href="#__codelineno-50-13"></a>                    │
-<a id="__codelineno-50-14" name="__codelineno-50-14" href="#__codelineno-50-14"></a>                    ├── доставляє event у consumer Віктора → chat_message() → send("Привіт")
-<a id="__codelineno-50-15" name="__codelineno-50-15" href="#__codelineno-50-15"></a>                    ├── доставляє event у consumer Олі    → chat_message() → send("Привіт")
-<a id="__codelineno-50-16" name="__codelineno-50-16" href="#__codelineno-50-16"></a>                    └── доставляє event у consumer Маші   → chat_message() → send("Привіт")
+<a id="__codelineno-50-14" name="__codelineno-50-14" href="#__codelineno-50-14"></a>                    ├── доставляє event у consumer Дмитра → chat_message() → send("Привіт")
+<a id="__codelineno-50-15" name="__codelineno-50-15" href="#__codelineno-50-15"></a>                    ├── доставляє event у consumer Олени  → chat_message() → send("Привіт")
+<a id="__codelineno-50-16" name="__codelineno-50-16" href="#__codelineno-50-16"></a>                    └── доставляє event у consumer Тараса → chat_message() → send("Привіт")
 <a id="__codelineno-50-17" name="__codelineno-50-17" href="#__codelineno-50-17"></a>
 <a id="__codelineno-50-18" name="__codelineno-50-18" href="#__codelineno-50-18"></a>Результат: "Привіт" з'являється одночасно у всіх трьох браузерах.
 </code></pre></div>
@@ -3853,24 +3853,24 @@ WebSocket з'єднання: відкрилось → <strong>тримаєтьс
 <hr />
 <h3 id="189-повний-flow-від-натискання-enter-до-появи-повідомлення-у-всіх">18.9. Повний flow: від натискання Enter до появи повідомлення у всіх<a class="headerlink" href="#189-повний-flow-від-натискання-enter-до-появи-повідомлення-у-всіх" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>sequenceDiagram
-    participant Viktor_JS as Браузер Віктора (JS)
-    participant Viktor_WS as Consumer Віктора
+    participant Dmytro_JS as Браузер Дмитра (JS)
+    participant Dmytro_WS as Consumer Дмитра
     participant ChannelLayer as InMemoryChannelLayer
-    participant Olya_WS as Consumer Олі
-    participant Olya_JS as Браузер Олі (JS)
+    participant Olena_WS as Consumer Олени
+    participant Olena_JS as Браузер Олени (JS)
     participant DB as SQLite
 
-    Viktor_JS-&gt;&gt;Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS-&gt;&gt;DB: save_message() через database_sync_to_async
-    DB--&gt;&gt;Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS-&gt;&gt;Dmytro_WS: ws.send({content: "Привіт!"})
+    Dmytro_WS-&gt;&gt;DB: save_message() через database_sync_to_async
+    DB--&gt;&gt;Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer-&gt;&gt;Viktor_WS: chat_message(event)
-        ChannelLayer-&gt;&gt;Olya_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Dmytro_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Olena_WS: chat_message(event)
     end
-    Viktor_WS-&gt;&gt;Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS-&gt;&gt;Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Привіт!" з'являється одночасно в обох браузерах</code></pre>
+    Dmytro_WS-&gt;&gt;Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS-&gt;&gt;Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Привіт!" з'являється одночасно в обох браузерах</code></pre>
 <p>Весь цей шлях — <strong>без жодного HTTP запиту</strong>. Тільки WebSocket frames.</p>
 <hr />
 <h3 id="1810-запуск-та-тестування-чату">18.10. Запуск та тестування чату<a class="headerlink" href="#1810-запуск-та-тестування-чату" title="Permanent link">&para;</a></h3>

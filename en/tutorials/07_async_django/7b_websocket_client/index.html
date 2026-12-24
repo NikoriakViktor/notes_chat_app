@@ -5275,24 +5275,24 @@
 <hr />
 <h2 id="the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone">The full flow: from pressing Enter to the message appearing for everyone<a class="headerlink" href="#the-full-flow-from-pressing-enter-to-the-message-appearing-for-everyone" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
-    participant Viktor_JS as Viktor's browser (JS)
-    participant Viktor_WS as Viktor's consumer
+    participant Dmytro_JS as Dmytro's browser (JS)
+    participant Dmytro_WS as Dmytro's consumer
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Olya's consumer
-    participant Olya_JS as Olya's browser (JS)
+    participant Olena_WS as Olena's consumer
+    participant Olena_JS as Olena's browser (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS-&gt;&gt;Viktor_WS: ws.send({content: "Hi!"})
-    Viktor_WS-&gt;&gt;DB: save_message() via database_sync_to_async
-    DB--&gt;&gt;Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS-&gt;&gt;Dmytro_WS: ws.send({content: "Hi!"})
+    Dmytro_WS-&gt;&gt;DB: save_message() via database_sync_to_async
+    DB--&gt;&gt;Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS-&gt;&gt;ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer-&gt;&gt;Viktor_WS: chat_message(event)
-        ChannelLayer-&gt;&gt;Olya_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Dmytro_WS: chat_message(event)
+        ChannelLayer-&gt;&gt;Olena_WS: chat_message(event)
     end
-    Viktor_WS-&gt;&gt;Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS-&gt;&gt;Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Hi!" appears simultaneously in both browsers</code></pre>
+    Dmytro_WS-&gt;&gt;Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS-&gt;&gt;Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Hi!" appears simultaneously in both browsers</code></pre>
 <p>This whole path happens <strong>without a single HTTP request</strong>. Only WebSocket frames.</p>
 <hr />
 <h2 id="testing-the-chat-in-the-browser">Testing the chat in the browser<a class="headerlink" href="#testing-the-chat-in-the-browser" title="Permanent link">&para;</a></h2>
