@@ -91,13 +91,13 @@ WebSocket (after handshake):
   Browser ════════════ PERSISTENT TCP ════════════ Server
   ↑ Either side can send data at any moment
 
-  Viktor: ws.send({content: "Hi!"}) ────────────► consumer.receive()
+  Dmytro: ws.send({content: "Hi!"}) ────────────► consumer.receive()
                                                           │
                                                      group_send()
                                                           │
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Olya
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Masha
-          ws.onmessage ◄── consumer.send() ◄─────────────┘ Viktor
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Olena
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Taras
+          ws.onmessage ◄── consumer.send() ◄─────────────┘ Dmytro
 ```
 
 ### The browser WebSocket API
@@ -484,11 +484,11 @@ The browser opens the chat tab:
 receive()      — the browser of THIS connection sent a message
 chat_message() — the channel layer delivered a broadcast from any participant
 
-When Olya sends "Hi":
-  Olya's consumer:   receive() → group_send("chat_group_7", {...})
-  Olya's consumer:   chat_message() ← channel layer → send() → Olya's browser
-  Masha's consumer:  chat_message() ← channel layer → send() → Masha's browser
-  Viktor's consumer: chat_message() ← channel layer → send() → Viktor's browser
+When Olena sends "Hi":
+  Olena's consumer:  receive() → group_send("chat_group_7", {...})
+  Olena's consumer:  chat_message() ← channel layer → send() → Olena's browser
+  Taras's consumer:  chat_message() ← channel layer → send() → Taras's browser
+  Dmytro's consumer: chat_message() ← channel layer → send() → Dmytro's browser
 ```
 
 ---
@@ -631,28 +631,28 @@ group_send() → delivers to ALL subscribers of the group.
 
 State of the channel layer for the chat of group 7:
   Group "chat_group_7":
-    ├── Viktor's consumer (channel_name: "specific.abc123")
-    ├── Olya's consumer   (channel_name: "specific.def456")
-    └── Masha's consumer  (channel_name: "specific.ghi789")
+    ├── Dmytro's consumer (channel_name: "specific.abc123")
+    ├── Olena's consumer  (channel_name: "specific.def456")
+    └── Taras's consumer  (channel_name: "specific.ghi789")
 ```
 
 ### group_send flow
 
 ```
-Viktor sends "Hi":
+Dmytro sends "Hi":
 
-1. Viktor's consumer: receive("Hi")
-2. Viktor's consumer: group_send("chat_group_7", {
+1. Dmytro's consumer: receive("Hi")
+2. Dmytro's consumer: group_send("chat_group_7", {
        'type': 'chat_message',
-       'author': 'Viktor',
+       'author': 'Dmytro',
        'content': 'Hi',
        'timestamp': '2025-01-01T12:00:00',
    })
 
 3. The channel layer finds the group "chat_group_7"
-   → Viktor's consumer: chat_message(event) → send() → Viktor's browser
-   → Olya's consumer:   chat_message(event) → send() → Olya's browser
-   → Masha's consumer:  chat_message(event) → send() → Masha's browser
+   → Dmytro's consumer: chat_message(event) → send() → Dmytro's browser
+   → Olena's consumer:  chat_message(event) → send() → Olena's browser
+   → Taras's consumer:  chat_message(event) → send() → Taras's browser
 
 Result: "Hi" appears in all three browsers at the same time.
 ```

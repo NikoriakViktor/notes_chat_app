@@ -423,24 +423,24 @@ wrapper.innerHTML = `<div class="chat-content">${escapeHtml(data.content)}</div>
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Браузер Віктора (JS)
-    participant Viktor_WS as Consumer Віктора
+    participant Dmytro_JS as Браузер Дмитра (JS)
+    participant Dmytro_WS as Consumer Дмитра
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Consumer Олі
-    participant Olya_JS as Браузер Олі (JS)
+    participant Olena_WS as Consumer Олени
+    participant Olena_JS as Браузер Олени (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS->>DB: save_message() через database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Привіт!"})
+    Dmytro_WS->>DB: save_message() через database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Привіт!" з'являється одночасно в обох браузерах
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Привіт!" з'являється одночасно в обох браузерах
 ```
 
 Весь цей шлях — **без жодного HTTP запиту**. Тільки WebSocket frames.

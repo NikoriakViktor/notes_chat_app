@@ -425,24 +425,24 @@ wrapper.innerHTML = `<div class="chat-content">${escapeHtml(data.content)}</div>
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Viktor's browser (JS)
-    participant Viktor_WS as Viktor's consumer
+    participant Dmytro_JS as Dmytro's browser (JS)
+    participant Dmytro_WS as Dmytro's consumer
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Olya's consumer
-    participant Olya_JS as Olya's browser (JS)
+    participant Olena_WS as Olena's consumer
+    participant Olena_JS as Olena's browser (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Hi!"})
-    Viktor_WS->>DB: save_message() via database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Hi!"})
+    Dmytro_WS->>DB: save_message() via database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Hi!" appears simultaneously in both browsers
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Hi!" appears simultaneously in both browsers
 ```
 
 This whole path happens **without a single HTTP request**. Only WebSocket frames.

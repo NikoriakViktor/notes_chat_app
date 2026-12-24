@@ -354,7 +354,7 @@ DATABASES = {
 ### How RedisChannelLayer implements broadcast
 
 ```
-Worker 1 (Viktor's Consumer)         Worker 2 (Olya's Consumer)
+Worker 1 (Dmytro's Consumer)         Worker 2 (Olena's Consumer)
 ┌────────────────────────┐           ┌────────────────────────┐
 │  group_send(            │           │                        │
 │    "chat_group_7", ... │──────────►│  Redis pub/sub         │
@@ -362,12 +362,12 @@ Worker 1 (Viktor's Consumer)         Worker 2 (Olya's Consumer)
 └────────────────────────┘           │         │              │
                                      │         ▼              │
                                      │  chat_message()        │
-                                     │  send() → Olya's browser│
+                                     │  send → Olena's browser│
                                      └────────────────────────┘
 
 Redis as a shared message broker:
-  Publish: Viktor's Consumer → Redis LPUSH chat_group_7_msgs ...
-  Subscribe: Olya's Consumer ← Redis BRPOP chat_group_7_msgs
+  Publish: Dmytro's Consumer → Redis LPUSH chat_group_7_msgs ...
+  Subscribe: Olena's Consumer ← Redis BRPOP chat_group_7_msgs
 ```
 
 ### Channel layer configuration
