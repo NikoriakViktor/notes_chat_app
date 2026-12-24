@@ -8,6 +8,9 @@ retaining the ordinary chapter-to-chapter links in the visible language menu.
 Untranslated English fallback pages remain accessible to readers, but their
 canonical is the Ukrainian original and they are excluded from the English
 sitemap. Do not claim an English alternate unless there is an English source.
+
+Service pages (planning documents, copies of old indexes and sources) stay open
+to readers, but are noindex and in neither sitemap: see SERVICE.
 """
 from __future__ import annotations
 
@@ -29,6 +32,10 @@ ET.register_namespace("xhtml", XHTML)
 
 HEAD = re.compile(r"(<head\b[^>]*>)(.*?)(</head\s*>)", re.I | re.S)
 LINK = re.compile(r"<link\b[^>]*>", re.I)
+# Paths from the root of the book. Do not close them in robots.txt: Google must read a page to see its noindex.
+SERVICE = re.compile(r"(?:en/)?(?:_internal|reference/legacy_indexes|reference/legacy_source)/")
+ROBOTS = '<meta name="robots" content="noindex, follow">'
+ANY_ROBOTS = re.compile(r'<meta\b[^>]*\bname="robots"[^>]*>\s*', re.I)
 
 
 class LinkAttrs(HTMLParser):
@@ -88,6 +95,24 @@ def rewrite_head(path: Path, expected: str | None = None, canonical: str | None 
         path.write_text(changed, encoding="utf-8")
 
 
+def withhold_service_pages(site: Path, base: str, entries: dict[str, ET.Element]) -> int:
+    """Mark every service page noindex and take its URL out of the sitemap entries; return the page count."""
+    for url in [url for url in entries if SERVICE.match(url.removeprefix(base))]:
+        del entries[url]
+    marked = 0
+    for path in site.rglob("*.html"):
+        if not SERVICE.match(path.relative_to(site).as_posix()):
+            continue
+        html = path.read_text(encoding="utf-8")
+        head = HEAD.search(html)
+        if not head:
+            raise ValueError(f"Missing head in service page: {path}")
+        inner = ANY_ROBOTS.sub("", head.group(2)) + ROBOTS + "\n"
+        path.write_text(html[:head.start(2)] + inner + html[head.end(2):], encoding="utf-8")
+        marked += 1
+    return marked
+
+
 def untranslated_routes(docs: Path, uk_urls: set[str], base: str) -> set[str]:
     """Resolve untranslated source pages to their built UK URL.
 
@@ -97,6 +122,8 @@ def untranslated_routes(docs: Path, uk_urls: set[str], base: str) -> set[str]:
     """
     routes: set[str] = set()
     for source in sorted(docs.rglob("*.md")):
+        if SERVICE.match(source.relative_to(docs).as_posix()):
+            continue
         if source.name.endswith(".en.md"):
             original = source.with_name(source.name.removesuffix(".en.md") + ".md")
             if not original.is_file():
@@ -151,6 +178,7 @@ def apply_language_seo(site: Path, docs: Path, site_url: str) -> tuple[int, int]
     base = site_url.rstrip("/") + "/"
     en_base = base + "en/"
     entries = read_entries(site, base)
+    service = withhold_service_pages(site, base, entries)
     uk_urls = {url for url in entries if not url.startswith(en_base)}
     en_urls = {url for url in entries if url.startswith(en_base)}
     if not uk_urls:
@@ -211,7 +239,8 @@ def apply_language_seo(site: Path, docs: Path, site_url: str) -> tuple[int, int]
     write_sitemap(site / "sitemap.xml", uk_rows)
     write_sitemap(site / "en/sitemap.xml", en_rows)
     print(f"language_seo: {len(en_rows)} reciprocal uk/en pairs; "
-          f"{len(untranslated)} untranslated pages kept only in the UK sitemap")
+          f"{len(untranslated)} untranslated pages kept only in the UK sitemap; "
+          f"{service} service pages noindex")
     return len(en_rows), len(untranslated)
 
 
