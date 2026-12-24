@@ -245,6 +245,246 @@ These tests together with the JWT tests from the chapter [JWT and API tokens](..
 
 ---
 
+## Story: Taras sees Olena's account { #story-levels }
+
+The counter cache works, and Dmytro gets a taste for it: "Why not cache the whole site?" The documentation offers two ready-made middleware for that. He adds them to `MIDDLEWARE`, the one that reads first and the one that writes last, because that sounds logical. He opens a page twice: the second time the view does not run. It works!
+
+In the evening Taras writes:
+
+"I opened my account page and it says 'Account: olena'. Am I your mum now?"
+
+To find out what happened, Dmytro builds a tiny project (Django 5.2.20, redis-py 8.2.1, Redis 7) and goes through every cache level in turn. The outputs below come from his runs, with the printed labels translated into English.
+
+### The whole site: why the writer comes first { #middleware-order }
+
+```python
+# settings.py — the correct order
+MIDDLEWARE = [
+    "django.middleware.cache.UpdateCacheMiddleware",      # first: WRITES to the cache
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.middleware.cache.FetchFromCacheMiddleware",   # last: READS from the cache
+]
+CACHE_MIDDLEWARE_SECONDS = 300
+CACHE_MIDDLEWARE_KEY_PREFIX = "pages"
+```
+
+Recall the [request lifecycle](../02_django_core/request_lifecycle.md): a request travels down the list, and the response comes back up. So `UpdateCacheMiddleware`, first in the list, sees the response **last**, once the other middleware have added their headers.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant U as UpdateCache
+    participant S as Session
+    participant F as FetchFromCache
+    participant V as view
+    C->>U: GET /me/ (Olena)
+    U->>S: request
+    S->>F: request
+    F->>V: not in the cache (MISS)
+    V-->>F: "Account: olena"
+    F-->>S: response
+    S-->>U: + Vary: Cookie
+    U-->>C: store separately for this cookie and return
+```
+
+??? question "Think: which header does `UpdateCacheMiddleware` see when it is first, and miss when it is last?"
+    `Vary: Cookie`. `SessionMiddleware` adds it when the view has touched the session. To a cache it means "this response depends on the cookie, keep a separate copy for each one". Whoever writes to the cache before `SessionMiddleware` does not know that and stores one copy for everybody.
+
+Dmytro runs both orders. Olena opens `/me/`, then Taras does:
+
+```text
+== correct: Update first, Fetch last
+  GET /me/ olena
+    view runs
+    Account: olena | Vary: Cookie
+  GET /me/ taras
+    view runs
+    Account: taras | Vary: Cookie
+
+== reversed: Fetch first, Update last
+  GET /me/ olena
+    view runs
+    Account: olena | Vary: Cookie
+  GET /me/ taras
+    Account: olena | Vary: None
+```
+
+There is Taras's message: the view never even ran for him. On a public page both orders behaved the same, which is why opening it twice revealed nothing.
+
+### One view: `@cache_page` is an ordinary decorator { #cache-page-decorator }
+
+"Fine, just one view then," Dmytro decides. `@cache_page(60)` is not magic, just a Python decorator:
+
+```python
+@cache_page(60)
+def public_status(request): ...
+
+# the same thing:
+public_status = cache_page(60)(public_status)
+```
+
+??? question "Think: if `@login_required` is on the outside, is it safe to cache a personal page under it?"
+    No. `login_required` checks **whether** you are logged in; the cache does not know **who** you are. Both decorator orders leak in the same way:
+
+    ```text
+    == cache_page outside login_required
+       olena
+        view runs
+       -> Account: olena
+       taras
+       -> Account: olena
+
+    == login_required outside cache_page
+       olena
+        view runs
+       -> Account: olena
+       taras
+       -> Account: olena
+    ```
+
+    `SessionMiddleware` adds `Vary: Cookie` **after** the decorator has finished, so `cache_page` never sees it.
+
+You can mention the cookie yourself, with `@vary_on_cookie` under `@cache_page`:
+
+```python
+@login_required
+@cache_page(60)
+@vary_on_cookie
+def me(request): ...
+```
+
+```text
+== + vary_on_cookie
+   olena
+    view runs
+   -> Account: olena
+   taras
+    view runs
+   -> Account: taras
+```
+
+No leak. But such a page is hard to clear by hand, and one forgotten line shows other people's data again. For personal content the next two levels are a better fit.
+
+### A template fragment: the key is visible in the tag { #template-fragment }
+
+On Olena's account page only the statistics block is expensive, so that is what we cache:
+
+```django
+{% load cache %}
+<h1>My account</h1>
+
+{% cache 300 user_statistics request.user.pk %}
+    <p>Number of notes: {{ count }}</p>
+{% endcache %}
+```
+
+300 is the lifetime, `user_statistics` is the fragment name, and the remaining arguments make the key unique. Three renders: user 1 with `count=42`, the same user with `count=43`, user 2 with `count=7`. The first number is the part outside the cache:
+
+```text
+1|42 2|42 3|7
+```
+
+The second render showed the old 42, while user 2 got their own 7. A service can delete the fragment by the same name:
+
+```python
+from django.core.cache import cache
+from django.core.cache.utils import make_template_fragment_key
+
+cache.delete(make_template_fragment_key("user_statistics", [user.pk]))
+```
+
+After the deletion the same template showed `43`.
+
+!!! note "A cached fragment does not cancel the query"
+    If the view computed `count` and passed it to the template, the database has already done the work: only the rendering was saved. To save the query too, pass a lazy QuerySet or a function that the template calls inside `{% cache %}`, or cache in the selector.
+
+### Data: Cache-Aside and `on_commit` { #on-commit }
+
+What `get_note_stats` does [above](#example) has a name, **Cache-Aside**: ask the cache first; if the value is missing, compute it and store it. One weak spot remains: when exactly to delete the key.
+
+??? question "Think: inside a transaction a service changed a note and deleted the key, but `COMMIT` has not happened yet. At that moment another request opens the account page. What ends up in the cache?"
+    The old value. The other request cannot see uncommitted changes: it computes the old numbers and puts them into the freshly emptied cache. Then `COMMIT` happens, and the old numbers live until the TTL runs out.
+
+`transaction.on_commit` postpones the deletion until a successful `COMMIT`:
+
+```python
+from django.db import transaction
+
+
+@transaction.atomic
+def create_note(*, user, title, is_pinned=False):
+    note = Note.objects.create(user=user, title=title, is_pinned=is_pinned)
+    transaction.on_commit(lambda: cache.delete(stats_key(user.pk)))
+    return note
+```
+
+```text
+immediately, before commit: None
+immediately, after commit: None
+on_commit, before commit: old
+on_commit, after commit: None
+rollback: old
+```
+
+The last line is right too: the transaction was rolled back, the data did not change, so there is nothing to delete. Outside a transaction `on_commit` runs the function at once.
+
+!!! warning "Tests"
+    `TestCase` wraps each test in a transaction that is never committed, so `on_commit` stays silent. Wrap the service call in `with self.captureOnCommitCallbacks(execute=True):`.
+
+### Sessions can live in Redis too { #cached-sessions }
+
+Every request from a logged-in user reads their session from the `django_session` table. One line in `settings.py` removes that `SELECT`:
+
+```python
+SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
+```
+
+`cached_db` writes the session to both the database and the cache, and reads from the cache first. Dmytro checks which tables `GET /me/` touches:
+
+```text
+cache is warm: ['auth_user']
+after cache.clear(): ['django_session', 'auth_user']
+once more: ['auth_user']
+```
+
+After `cache.clear()` nobody was logged out: the session was read from the database and cached again. With `backends.cache` (cache only) clearing it would have logged everyone out.
+
+### One interface, different stores { #cache-abstraction }
+
+The middleware, the decorator, the tag and the selector all talk to the same `django.core.cache`, and it talks to whichever backend `CACHES` names:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    M["middleware"] --> API["Django Cache API"]
+    D["@cache_page"] --> API
+    T["{% cache %}"] --> API
+    S["selector, service"] --> API
+    API --> R["Redis"]
+    API --> MC["Memcached"]
+    API --> L["process memory"]
+    class M,D,T,S step
+    class API success
+    class R,MC,L step
+```
+
+Redis is the store, the Cache API is the abstraction, and middleware and decorators are ways to apply it. That is why Dmytro can write code against `LocMemCache` and switch to Redis on the server without touching the selectors.
+
+| Idea | Where it is here |
+|---|---|
+| Decorator | `cache_page(60)(view)` adds behaviour without changing the view |
+| Chain of Responsibility | `FetchFromCacheMiddleware` can answer by itself and stop the request |
+| Strategy | the backend is chosen in `CACHES`, the code stays the same |
+| Dependency Inversion | the selector depends on `cache`, not on a Redis client |
+
+> **Rule.** Public and identical for everyone: `@cache_page`. Personal: a key with `user_id` in a selector, or a fragment with `request.user.pk`. The whole site: only with `UpdateCache` first and `FetchFromCache` last, and test it with **two different users**, not with two page refreshes.
+
+---
+
 ## Where a cache fits in Notes Chat App { #notes-chat-app }
 
 The candidates are places with many identical reads and rare changes:
@@ -282,7 +522,7 @@ The first user fills the cache, and everyone else sees **their** numbers for fiv
 
 ### 2. `@cache_page` on a personal page
 
-`@cache_page` on a `dashboard` with `@login_required` caches the first user's page and shows it to others. Personal pages are cached in fragments with `request.user.pk` in the key, or through the low-level API.
+`@cache_page` on a `dashboard` with `@login_required` caches the first user's page and shows it to others ([proven by a run](#cache-page-decorator)). Personal pages are cached in fragments with `request.user.pk` in the key, or through the low-level API.
 
 ### 3. Forgot to delete the key in one of the services
 

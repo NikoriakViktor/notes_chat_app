@@ -19,7 +19,7 @@ Fat view — це перший симптом того, що застосуно�
 | [REST API: Django REST Framework](drf_rest_api_full.md) | серіалізатори, ViewSet, роутер, права; API нотаток поверх наявних selectors/services, захист від IDOR, DRF vs Ninja vs FastAPI |
 | [Serializers](django_serializers_full.md) | DRF-сумісні серіалізатори для API-шару |
 | [Celery Tasks](django_tasks_full.md) | background tasks, broker, результати, retry |
-| [Кешування в Django](django_cache_full.md) | `CACHES`, рівні кешу, `cache.get_or_set` у selectors, видалення ключа в services, Redis як кеш |
+| [Кешування в Django](django_cache_full.md) | `CACHES`, рівні кешу на історії з чужим кабінетом, `cache.get_or_set` у selectors, видалення ключа в services, Redis як кеш |
 | [Django Ninja](django_ninja_templates_full.md) | API у стилі FastAPI поверх Django, HTML-відповіді через той самий rendering engine |
 
 Перші три розділи — ядро частини: саме selectors і services Дмитро використовує далі в кожній частині. Решта — **пізніше, коли знадобиться**. Ці розділи спираються на ті самі шари, але в історії з'являються пізніше: REST API й серіалізатори — коли Тарас попросить JSON для свого мобільного застосунку (права доступу й токени для API пояснено в [Частині VII](../07_auth_and_security/README.md)); Celery — коли мамі знадобляться нагадування про прийом у лікаря; кеш — коли ті самі запити почнуть повторюватися. Їх можна прочитати зараз або повернутися після частин VII–IX.

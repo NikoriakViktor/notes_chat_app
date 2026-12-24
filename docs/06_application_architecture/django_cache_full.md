@@ -245,6 +245,246 @@ test_service_invalidates (notes.tests.CacheTests.test_service_invalidates) ... o
 
 ---
 
+## Історія: Тарас бачить кабінет Олени { #story-levels }
+
+Кеш лічильників працює, і Дмитро входить у смак: «А чому б не закешувати одразу весь сайт?» У документації для цього є два готові middleware. Він додає їх у `MIDDLEWARE`, ставить першим той, що читає, останнім той, що пише, бо так звучить логічно. Відкриває сторінку двічі: другого разу view не виконується. Працює!
+
+Увечері пише Тарас:
+
+— Я зайшов у свій кабінет, а там написано «Кабінет: olena». Це я тепер твоя мама?
+
+Щоб зрозуміти, що сталося, Дмитро збирає маленький проєкт (Django 5.2.20, redis-py 8.2.1, Redis 7) і проходить усі рівні кешу по черзі. Виводи нижче — з його запусків.
+
+### Весь сайт: чому «той, що пише» стоїть першим { #middleware-order }
+
+```python
+# settings.py — правильний порядок
+MIDDLEWARE = [
+    "django.middleware.cache.UpdateCacheMiddleware",      # перший: ПИШЕ в кеш
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.middleware.cache.FetchFromCacheMiddleware",   # останній: ЧИТАЄ з кешу
+]
+CACHE_MIDDLEWARE_SECONDS = 300
+CACHE_MIDDLEWARE_KEY_PREFIX = "pages"
+```
+
+Згадай [життєвий цикл запиту](../02_django_core/request_lifecycle.md): запит іде списком згори вниз, а відповідь повертається знизу вгору. Тому `UpdateCacheMiddleware`, перший у списку, бачить відповідь **останнім** — коли решта middleware вже дописали свої заголовки.
+
+```mermaid
+sequenceDiagram
+    participant C as Клієнт
+    participant U as UpdateCache
+    participant S as Session
+    participant F as FetchFromCache
+    participant V as view
+    C->>U: GET /me/ (Олена)
+    U->>S: запит
+    S->>F: запит
+    F->>V: у кеші немає (MISS)
+    V-->>F: «Кабінет: olena»
+    F-->>S: відповідь
+    S-->>U: + Vary: Cookie
+    U-->>C: зберегти окремо для цієї cookie і віддати
+```
+
+??? question "Подумай: який саме заголовок побачить `UpdateCacheMiddleware`, якщо стоїть першим, і не побачить, якщо стоїть останнім?"
+    `Vary: Cookie`. Його дописує `SessionMiddleware`, коли view звертався до сесії. Для кешу це означає: «ця відповідь залежить від cookie, зберігай окрему копію для кожної». Хто пише в кеш раніше за `SessionMiddleware`, той цього не знає і зберігає одну копію на всіх.
+
+Дмитро запускає обидва порядки. Олена відкриває `/me/`, за нею Тарас:
+
+```text
+== правильно: Update перший, Fetch останній
+  GET /me/ olena
+    view виконується
+    Кабінет: olena | Vary: Cookie
+  GET /me/ taras
+    view виконується
+    Кабінет: taras | Vary: Cookie
+
+== навпаки: Fetch перший, Update останній
+  GET /me/ olena
+    view виконується
+    Кабінет: olena | Vary: Cookie
+  GET /me/ taras
+    Кабінет: olena | Vary: None
+```
+
+Ось і Тарасове повідомлення: view для нього навіть не виконався. А на публічній сторінці обидва порядки поводились однаково, тому перевірка «відкрив двічі» нічого не показала.
+
+### Одна view: `@cache_page` — звичайний декоратор { #cache-page-decorator }
+
+«Гаразд, тоді лише одну view», — вирішує Дмитро. `@cache_page(60)` — не магія, а той самий декоратор Python:
+
+```python
+@cache_page(60)
+def public_status(request): ...
+
+# те саме:
+public_status = cache_page(60)(public_status)
+```
+
+??? question "Подумай: якщо поставити `@login_required` зовні, чи безпечно кешувати під ним персональну сторінку?"
+    Ні. `login_required` перевіряє, **чи** ти увійшов, а кеш не знає, **хто** ти. Обидва порядки декораторів дають той самий витік:
+
+    ```text
+    == cache_page зовні login_required
+       olena
+        view виконується
+       -> Кабінет: olena
+       taras
+       -> Кабінет: olena
+
+    == login_required зовні cache_page
+       olena
+        view виконується
+       -> Кабінет: olena
+       taras
+       -> Кабінет: olena
+    ```
+
+    `SessionMiddleware` дописує `Vary: Cookie` вже **після** декоратора, тож `cache_page` його не бачить.
+
+Сказати про cookie можна самому — `@vary_on_cookie` під `@cache_page`:
+
+```python
+@login_required
+@cache_page(60)
+@vary_on_cookie
+def me(request): ...
+```
+
+```text
+== + vary_on_cookie
+   olena
+    view виконується
+   -> Кабінет: olena
+   taras
+    view виконується
+   -> Кабінет: taras
+```
+
+Витоку немає. Але сторінку важко очистити вручну, а забутий рядок знову покаже чужі дані. Для персонального краще наступні два рівні.
+
+### Фрагмент шаблону: ключ видно в тегу { #template-fragment }
+
+У кабінеті мами важкий лише блок статистики. Його й кешуємо:
+
+```django
+{% load cache %}
+<h1>Мій кабінет</h1>
+
+{% cache 300 user_statistics request.user.pk %}
+    <p>Кількість нотаток: {{ count }}</p>
+{% endcache %}
+```
+
+300 — час життя, `user_statistics` — ім'я фрагмента, решта аргументів робить ключ унікальним. Три рендери: користувач 1 з `count=42`, він же з `count=43`, користувач 2 з `count=7`. Перше число — частина поза кешем:
+
+```text
+1|42 2|42 3|7
+```
+
+Другий рендер показав старі 42, а користувач 2 отримав свої 7. Видалити фрагмент із service можна за тим самим ім'ям:
+
+```python
+from django.core.cache import cache
+from django.core.cache.utils import make_template_fragment_key
+
+cache.delete(make_template_fragment_key("user_statistics", [user.pk]))
+```
+
+Після видалення той самий шаблон показав `43`.
+
+!!! note "Кеш фрагмента не скасовує запит"
+    Якщо view порахувала `count` і передала в шаблон, база вже попрацювала: зекономлено лише рендер. Щоб зекономити й запит, передай лінивий QuerySet або функцію, яку шаблон викличе всередині `{% cache %}`, чи кешуй у selector.
+
+### Дані: Cache-Aside і `on_commit` { #on-commit }
+
+Те, що робить `get_note_stats` [вище](#example), має назву — **Cache-Aside**: спершу спитай кеш, немає — порахуй і поклади. Лишилося одне слабке місце: коли саме видаляти ключ.
+
+??? question "Подумай: service у транзакції змінив нотатку і видалив ключ, але `COMMIT` ще не було. У цю мить кабінет відкриває інший запит. Що потрапить у кеш?"
+    Старе значення. Інший запит не бачить незафіксованих змін: він рахує старі числа і кладе їх у щойно спорожнений кеш. Потім відбувається `COMMIT`, а старі числа живуть до кінця TTL.
+
+`transaction.on_commit` відкладає видалення до успішного `COMMIT`:
+
+```python
+from django.db import transaction
+
+
+@transaction.atomic
+def create_note(*, user, title, is_pinned=False):
+    note = Note.objects.create(user=user, title=title, is_pinned=is_pinned)
+    transaction.on_commit(lambda: cache.delete(stats_key(user.pk)))
+    return note
+```
+
+```text
+одразу до commit: None
+одразу після commit: None
+on_commit до commit: старе
+on_commit після commit: None
+rollback: старе
+```
+
+Останній рядок теж правильний: транзакцію відкочено, дані не змінились, і видаляти нічого. Поза транзакцією `on_commit` виконує функцію одразу.
+
+!!! warning "Тести"
+    `TestCase` загортає тест у транзакцію, якої ніколи не фіксує, тож `on_commit` мовчить. Загорни виклик service у `with self.captureOnCommitCallbacks(execute=True):`.
+
+### Сесії теж можуть жити в Redis { #cached-sessions }
+
+Кожен запит користувача, який увійшов, читає його сесію з таблиці `django_session`. Один рядок у `settings.py` прибирає цей `SELECT`:
+
+```python
+SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
+```
+
+`cached_db` пише сесію і в базу, і в кеш, а читає спершу з кешу. Дмитро дивиться, до яких таблиць іде `GET /me/`:
+
+```text
+кеш є: ['auth_user']
+після cache.clear(): ['django_session', 'auth_user']
+ще раз: ['auth_user']
+```
+
+Після `cache.clear()` ніхто не вийшов із системи: сесію прочитано з бази і знову покладено в кеш. З `backends.cache` (лише кеш) очищення розлогінило б усіх.
+
+### Один інтерфейс, різні сховища { #cache-abstraction }
+
+Middleware, декоратор, тег і selector звертаються до одного `django.core.cache`, а він — до того бекенда, який названо в `CACHES`:
+
+```mermaid
+flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    M["middleware"] --> API["Django Cache API"]
+    D["@cache_page"] --> API
+    T["{% cache %}"] --> API
+    S["selector, service"] --> API
+    API --> R["Redis"]
+    API --> MC["Memcached"]
+    API --> L["пам'ять процесу"]
+    class M,D,T,S step
+    class API success
+    class R,MC,L step
+```
+
+Redis — сховище, Cache API — абстракція, middleware і декоратор — способи її застосувати. Саме тому Дмитро пише код на `LocMemCache`, а на сервері вмикає Redis, не чіпаючи selectors.
+
+| Ідея | Де вона тут |
+|---|---|
+| Decorator | `cache_page(60)(view)` додає поведінку, не змінюючи view |
+| Chain of Responsibility | `FetchFromCacheMiddleware` може відповісти сам і не пустити запит далі |
+| Strategy | бекенд обирають у `CACHES`, код той самий |
+| Dependency Inversion | selector залежить від `cache`, а не від клієнта Redis |
+
+> **Правило.** Публічне й однакове для всіх — `@cache_page`. Персональне — ключ з `user_id` у selector або фрагмент з `request.user.pk`. Весь сайт — лише `UpdateCache` першим, `FetchFromCache` останнім, і перевіряй **двома різними користувачами**, а не двома оновленнями сторінки.
+
+---
+
 ## Де кеш доречний у Notes Chat App { #notes-chat-app }
 
 Кандидати — ті місця, де багато однакових читань і рідкі зміни:
@@ -282,7 +522,7 @@ cache.get_or_set("notes:stats", compute, 300)   # ❌ одне значення 
 
 ### 2. `@cache_page` на персональній сторінці
 
-`@cache_page` на `dashboard` з `@login_required` закешує сторінку першого користувача і покаже її іншим. Персональні сторінки кешують фрагментами з `request.user.pk` у ключі або через низькорівневий API.
+`@cache_page` на `dashboard` з `@login_required` закешує сторінку першого користувача і покаже її іншим — [доведено запуском](#cache-page-decorator). Персональні сторінки кешують фрагментами з `request.user.pk` у ключі або через низькорівневий API.
 
 ### 3. Забули видалити ключ в одному з service-ів
 
