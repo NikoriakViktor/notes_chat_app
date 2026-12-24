@@ -51,7 +51,7 @@ flowchart TB
 
 ---
 
-#  Django Security
+##  Django Security
 
 ```mermaid
 flowchart LR
@@ -79,7 +79,7 @@ flowchart LR
 ```
 
 ---
-## ARCHITECT INSIGHT
+### ARCHITECT INSIGHT
 ```text
 
 Confidentiality:
@@ -93,7 +93,7 @@ Availability:
 ```
 
 
-### Examples of violations and their consequences
+#### Examples of violations and their consequences
 
 | Violation | Attack example | Real-world consequence |
 |-----------|---------------|-------------------|
@@ -107,9 +107,9 @@ Availability:
 
 ---
 
-## 2. Trust Boundary
+### 2. Trust Boundary
 
-### Analogy — customs control at the airport
+#### Analogy — customs control at the airport
 
 When you fly in from another country, customs checks EVERY suitcase you have. They don't say
 "this passenger looks fine, let's skip the inspection". Everyone goes through the same check.
@@ -117,7 +117,7 @@ When you fly in from another country, customs checks EVERY suitcase you have. Th
 **The Trust Boundary in Django** is the place where Django checks every incoming request,
 regardless of who sent it.
 
-### The request path: from the browser to the DB
+#### The request path: from the browser to the DB
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 80}}}%%
@@ -171,7 +171,7 @@ flowchart TD
 
 **Green zone (trusted):** Inside Django, after the checks.
 
-### What Django checks when the boundary is crossed
+#### What Django checks when the boundary is crossed
 
 ```python
 # Every incoming request passes through this chain:
@@ -192,16 +192,16 @@ flowchart TD
 
 ---
 
-## 3. Attack Surface
+### 3. Attack Surface
 
-### Analogy — the number of doors in a house
+#### Analogy — the number of doors in a house
 
 A castle with 10 doors is harder to guard than a castle with 2 doors. Every additional
 door is one more point that needs protecting and that an attacker might find.
 
 **Attack Surface** is the total number of "doors" in your application.
 
-### All the entry points of a typical Django application
+#### All the entry points of a typical Django application
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 50, 'rankSpacing': 70}}}%%
@@ -233,7 +233,7 @@ flowchart LR
     class U,F,C,H,FI,Q,D warning;
 ```
 
-### How to reduce the Attack Surface in Django
+#### How to reduce the Attack Surface in Django
 
 ```python
 # settings.py — close everything you don't need:
@@ -260,9 +260,9 @@ INSTALLED_APPS = [
 
 ---
 
-## 4. The Defense-in-Depth principle
+### 4. The Defense-in-Depth principle
 
-### Analogy — a medieval castle
+#### Analogy — a medieval castle
 
 ```
 🏰 Medieval castle               ←→    Web application
@@ -278,7 +278,7 @@ INSTALLED_APPS = [
 **The main idea:** If an attacker crosses the moat (bypasses the Firewall), the walls (Nginx) stop them.
 If they get past the walls, the guards (Middleware) stop them. And so on.
 
-### Diagram of the 6 layers of protection
+#### Diagram of the 6 layers of protection
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 90}}}%%
@@ -318,7 +318,7 @@ flowchart TD
     class Data success;
 ```
 
-### What happens if one layer is breached
+#### What happens if one layer is breached
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 80}}}%%
@@ -382,9 +382,9 @@ With Defense-in-Depth:
 ```
 ___
 
-## 5. Authentication vs Authorization
+### 5. Authentication vs Authorization
 
-### Analogy — a passport and a concert ticket
+#### Analogy — a passport and a concert ticket
 
 - **Passport** = Authentication (AuthN): "Who are you?" — confirms identity
 - **Ticket** = Authorization (AuthZ): "Where are you allowed to go?" — defines rights
@@ -392,7 +392,7 @@ ___
 At the airport: security checks your passport (AuthN), then your boarding pass (AuthZ).
 A passport without a ticket won't get you in. A ticket without a passport won't either.
 
-### The full authentication flow in Django
+#### The full authentication flow in Django
 
 ```mermaid
 sequenceDiagram
@@ -414,7 +414,7 @@ sequenceDiagram
     end
 ```
 
-### Authorization decision tree
+#### Authorization decision tree
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 70, 'rankSpacing': 90}}}%%
@@ -460,7 +460,7 @@ flowchart TD
     class A3 error;
 ```
 
-### Django implementation
+#### Django implementation
 
 ```python
 # Authentication (who are you?):
@@ -489,15 +489,15 @@ def note_edit(request, pk):
 
 ---
 
-## 6. Password hashing — why MD5 is dangerous
+### 6. Password hashing — why MD5 is dangerous
 
-### Analogy — a meat grinder (a one-way function)
+#### Analogy — a meat grinder (a one-way function)
 
 Meat → meat grinder → ground meat. Turning ground meat back into a whole piece of meat is impossible.
 A hash function works the same way: password → hash function → hash. Recovering the password from the hash is
 mathematically infeasible (for a good algorithm).
 
-### Why MD5 is the wrong choice
+#### Why MD5 is the wrong choice
 
 MD5 was designed in 1991 as a checksum (not for passwords!). It is extremely fast.
 
@@ -517,7 +517,7 @@ Brute-forcing the password "Password1" (8 characters, A-z + 0-9):
 **Key principle:** For passwords, "slow = secure". The algorithm is intentionally slow,
 so that a brute-force attack would cost years of time even on a supercomputer.
 
-### Algorithm comparison table
+#### Algorithm comparison table
 
 | Algorithm | Speed | Salt | Secure? | Where it's used |
 |----------|-----------|------|------------|-------------------|
@@ -527,7 +527,7 @@ so that a brute-force attack would cost years of time even on a supercomputer.
 | PBKDF2 | ~10k/s | ✓ | ✅ YES | **Django's default** |
 | Argon2 | ~1k/s | ✓ | ✅ YES | The most modern (Django 3+) |
 
-### What Django stores in the DB
+#### What Django stores in the DB
 
 ```
 The User.password field in the database:
@@ -553,7 +553,7 @@ user = authenticate(request, username='alice', password='secret123')
 # → Returns the User if it matches, None if not
 ```
 
-### Why salt matters
+#### Why salt matters
 
 ```
 WITHOUT SALT — a Rainbow Table attack:
@@ -578,9 +578,9 @@ A precomputed table is useless: each account has to be brute-forced separately.
 
 ---
 
-## 7. CSRF — Cross-Site Request Forgery
+### 7. CSRF — Cross-Site Request Forgery
 
-### Analogy — a forged letter in your name
+#### Analogy — a forged letter in your name
 
 Imagine: a bank accepts transfers via letters bearing your signature. An attacker forges your signature
 and sends a letter: "transfer $1000 to my account". The bank doesn't know the letter is forged.
@@ -588,7 +588,7 @@ and sends a letter: "transfer $1000 to my account". The bank doesn't know the le
 CSRF is the same thing, but in the browser: the attacker forces **your browser** to send a request
 on your behalf (with your cookies), without you knowing.
 
-### A CSRF attack: step by step
+#### A CSRF attack: step by step
 
 ```mermaid
 sequenceDiagram
@@ -606,7 +606,7 @@ sequenceDiagram
     D-->>Б: Transfer completed (bank.com thought it was Alice)
 ```
 
-### CSRF protection: with a token
+#### CSRF protection: with a token
 
 ```mermaid
 sequenceDiagram
@@ -624,7 +624,7 @@ sequenceDiagram
     D-->>Б: 403 Forbidden — CSRF check failed ✓
 ```
 
-### Django implementation
+#### Django implementation
 
 ```html
 <!-- Every POST form MUST have {% csrf_token %}: -->
@@ -651,7 +651,7 @@ SESSION_COOKIE_SAMESITE = "Lax"
 # "None": always sent (DANGEROUS, requires the Secure flag).
 ```
 
-### SameSite: comparing the modes
+#### SameSite: comparing the modes
 
 | SameSite | Navigation (a → b) | Cross-site POST | OAuth redirects | Recommendation |
 |----------|-------------------|-----------------|-----------------|--------------|
@@ -661,16 +661,16 @@ SESSION_COOKIE_SAMESITE = "Lax"
 
 ---
 
-## 8. File upload security
+### 8. File upload security
 
-### Analogy — customs and an X-ray
+#### Analogy — customs and an X-ray
 
 A border guard can check a passport (the `.jpg` file extension) — but a name can be forged.
 An X-ray checks the CONTENTS of the suitcase (the file's magic bytes) — that's much harder to forge.
 
 **Rule:** Never trust a file extension. Always check the real type through its content.
 
-### Dangerous extensions and what attackers do with them
+#### Dangerous extensions and what attackers do with them
 
 | Extension | Danger | Attack |
 |------------|-----------|-------|
@@ -679,7 +679,7 @@ An X-ray checks the CONTENTS of the suitcase (the file's magic bytes) — that's
 | `.exe`, `.bat` | Infecting the client | Social engineering via a download |
 | `.zip` (Zip Bomb) | DoS | A 1 KB archive → 1 TB after extraction |
 
-### Step-by-step protection
+#### Step-by-step protection
 
 ```python
 # 1. Extension check (the first barrier):
@@ -732,9 +732,9 @@ def serve_avatar(request, filename):
 
 ---
 
-## 9. The Principle of Least Privilege
+### 9. The Principle of Least Privilege
 
-### Analogy — the key system in an office
+#### Analogy — the key system in an office
 
 The security guard has a key to the main entrance (they can open the office). But they DON'T have a key
 to the director's safe, to the server room, or to the accounting department. They have exactly as much access
@@ -742,7 +742,7 @@ as their job requires — and no more.
 
 **Least Privilege** = every component of the system has the minimum necessary rights.
 
-### Django components and their minimum rights
+#### Django components and their minimum rights
 
 | Component | Minimum rights | What NOT to grant |
 |-----------|------------------|--------------------|
@@ -752,7 +752,7 @@ as their job requires — and no more.
 | S3 bucket policy | `s3:PutObject`, `s3:GetObject` | `s3:DeleteBucket`, `s3:*` |
 | Nginx process | reading `/var/www/` | writing to `/etc/` |
 
-### Setting up a separate DB user (PostgreSQL)
+#### Setting up a separate DB user (PostgreSQL)
 
 ```sql
 -- Connect as the postgres superuser:
@@ -791,14 +791,14 @@ DATABASES = {
 
 ---
 
-## 10. Secrets and Environment Variables
+### 10. Secrets and Environment Variables
 
-### Analogy — a password on a sticky note vs a password in your head
+#### Analogy — a password on a sticky note vs a password in your head
 
 A password written on a sticky note stuck to the monitor is seen by everyone who walks by.
 The same happens with secrets in code: git commit → GitHub → PUBLIC repository → everyone sees them.
 
-### The problem: git keeps the ENTIRE HISTORY
+#### The problem: git keeps the ENTIRE HISTORY
 
 ```bash
 # Even if you removed SECRET_KEY from settings.py and made a commit —
@@ -811,7 +811,7 @@ git log --all --full-history -p -- "*.py" | grep "SECRET_KEY"
 # GitGuardian, TruffleHog — automatic scanners for secrets in git
 ```
 
-### The right solution: a .env file + python-decouple
+#### The right solution: a .env file + python-decouple
 
 ```bash
 # Step 1: the .env file (NEVER commit it to git!)
@@ -866,9 +866,9 @@ DEBUG=True
 
 ---
 
-## 11. Secure HTTP Headers
+### 11. Secure HTTP Headers
 
-### How it works: the browser reads the headers and applies the rules
+#### How it works: the browser reads the headers and applies the rules
 
 ```mermaid
 sequenceDiagram
@@ -882,7 +882,7 @@ sequenceDiagram
     Note over Б: The browser applies the rules:<br/>— Won't load this page in an iframe<br/>— Won't guess the MIME type of files<br/>— Will always use HTTPS<br/>— Won't send the Referer to external sites
 ```
 
-### A detailed breakdown of each header
+#### A detailed breakdown of each header
 
 **`X-Frame-Options: DENY`** — protection against Clickjacking
 
@@ -949,7 +949,7 @@ SECURE_REFERRER_POLICY = 'same-origin'      # the URL doesn't leak via the Refer
 # CSRF_COOKIE_SECURE = True                 # csrftoken over HTTPS only
 ```
 
-### Checking with the Django check command
+#### Checking with the Django check command
 
 ```bash
 python manage.py check --deploy
@@ -966,9 +966,9 @@ python manage.py check --deploy
 
 ---
 
-## 12. Pre-deployment checklist
+### 12. Pre-deployment checklist
 
-### Category 1: Core settings
+#### Category 1: Core settings
 
 ```python
 # settings.py:
@@ -981,7 +981,7 @@ SECRET_KEY = os.environ['SECRET_KEY']       # ❌ Not a hardcoded string
 ALLOWED_HOSTS = ['mysite.com', 'www.mysite.com']  # ❌ Not ['*']
 ```
 
-### Category 2: HTTPS
+#### Category 2: HTTPS
 
 ```python
 # Uncomment after installing the SSL certificate:
@@ -992,7 +992,7 @@ SECURE_HSTS_SECONDS = 31536000       # The browser remembers HTTPS for 1 year
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 ```
 
-### Category 3: Database
+#### Category 3: Database
 
 ```bash
 # A separate DB user with minimal rights (not postgres!):
@@ -1000,7 +1000,7 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 # GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO django_user;
 ```
 
-### Category 4: Secrets
+#### Category 4: Secrets
 
 ```bash
 # The .env file — NOT in git:
@@ -1011,7 +1011,7 @@ cat .gitignore | grep env    # → .env  (present!)
 git log --all --full-history -p -- settings.py | grep "SECRET_KEY ="
 ```
 
-### Category 5: Dependencies
+#### Category 5: Dependencies
 
 ```bash
 # Vulnerability check:
@@ -1025,7 +1025,7 @@ pip list --outdated
 # django-crispy-forms==2.3.3
 ```
 
-### Category 6: Django Security Check
+#### Category 6: Django Security Check
 
 ```bash
 python manage.py check --deploy
@@ -1033,7 +1033,7 @@ python manage.py check --deploy
 # If there are WARNINGS, these are real vulnerabilities!
 ```
 
-### Category 7: Logging
+#### Category 7: Logging
 
 ```python
 # settings.py — basic logging for production:

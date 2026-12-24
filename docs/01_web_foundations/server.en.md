@@ -4,7 +4,7 @@
 
 ---
 
-# The main idea
+## The main idea
 
 Most beginners think that:
 
@@ -28,7 +28,7 @@ But that is NOT the case.
 
 ---
 
-# Framework ≠ Server
+## Framework ≠ Server
 
 FastAPI, Flask, Django —
 are:
@@ -51,7 +51,7 @@ But they do NOT:
 
 ---
 
-# Who actually works with the network?
+## Who actually works with the network?
 
 The real networking is done by:
 
@@ -71,7 +71,7 @@ They are the ones that:
 
 ---
 
-# Architecturally
+## Architecturally
 
 ```text
 Python App
@@ -89,7 +89,7 @@ Network
 
 ---
 
-# What is WSGI?
+## What is WSGI?
 
 WSGI =
 ```text
@@ -100,7 +100,7 @@ The old synchronous standard for Python web.
 
 ---
 
-# The WSGI model
+## The WSGI model
 
 ```text
 HTTP Request
@@ -114,7 +114,7 @@ HTTP Response
 
 ---
 
-# Frameworks that work through WSGI
+## Frameworks that work through WSGI
 
 | Framework | Type |
 |---|---|
@@ -123,7 +123,7 @@ HTTP Response
 
 ---
 
-# What is ASGI?
+## What is ASGI?
 
 ASGI =
 ```text
@@ -134,7 +134,7 @@ The new async Python standard.
 
 ---
 
-# ASGI supports
+## ASGI supports
 
 - asyncio
 - WebSocket
@@ -145,7 +145,7 @@ The new async Python standard.
 
 ---
 
-# Frameworks that work through ASGI
+## Frameworks that work through ASGI
 
 | Framework | Type |
 |---|---|
@@ -157,7 +157,7 @@ The new async Python standard.
 
 ---
 
-# The most important systems-thinking point
+## The most important systems-thinking point
 
 The framework:
 ```text
@@ -171,7 +171,7 @@ defines the networking model
 
 ---
 
-# What does Gunicorn actually do?
+## What does Gunicorn actually do?
 
 Gunicorn:
 - socket()
@@ -184,7 +184,7 @@ Gunicorn:
 
 ---
 
-# Gunicorn lifecycle
+## Gunicorn lifecycle
 
 ```text
 socket()
@@ -206,7 +206,7 @@ response
 
 ---
 
-# What does Uvicorn actually do?
+## What does Uvicorn actually do?
 
 Uvicorn
 is an async ASGI server.
@@ -219,7 +219,7 @@ It:
 
 ---
 
-# Uvicorn lifecycle
+## Uvicorn lifecycle
 
 ```text
 socket()
@@ -237,7 +237,7 @@ await recv/send
 
 ---
 
-# Production Architecture
+## Production Architecture
 
 A typical production setup for FastAPI:
 
@@ -265,7 +265,7 @@ A typical production setup for FastAPI:
 
 ---
 
-# For Django
+## For Django
 
 ```text
 Browser
@@ -279,7 +279,7 @@ Django
 
 ---
 
-# What does Nginx do?
+## What does Nginx do?
 
 Nginx:
 - listens on 80/443,
@@ -292,7 +292,7 @@ Nginx:
 
 ---
 
-# Why NOT run FastAPI/Flask directly?
+## Why NOT run FastAPI/Flask directly?
 
 Because:
 
@@ -309,7 +309,7 @@ development server
 
 ---
 
-# A development server does NOT properly handle
+## A development server does NOT properly handle
 
 - multiprocessing
 - worker management
@@ -321,7 +321,7 @@ development server
 
 ---
 
-# The full Mental Model
+## The full Mental Model
 
 ```text
         USER SPACE
@@ -358,7 +358,7 @@ development server
 
 ---
 
-# What does recv() mean in a production server?
+## What does recv() mean in a production server?
 
 When Uvicorn or Gunicorn does:
 
@@ -374,7 +374,7 @@ crossing the syscall boundary into the kernel
 
 ---
 
-# Then the kernel:
+## Then the kernel:
 
 - checks the receive buffer,
 - if there are bytes → returns the data,
@@ -382,7 +382,7 @@ crossing the syscall boundary into the kernel
 
 ---
 
-# Blocking Model
+## Blocking Model
 
 ```text
 Python Process
@@ -404,7 +404,7 @@ recv() returns bytes
 
 ---
 
-# The most important conclusion
+## The most important conclusion
 
 A Python framework
 is only the application layer.
@@ -423,7 +423,7 @@ is done by:
 - Uvicorn,
 - the kernel networking stack.
 
-# 🔥 1. Flask / Django (WSGI) Architecture
+## 🔥 1. Flask / Django (WSGI) Architecture
 
 ```mermaid
 flowchart TB
@@ -459,7 +459,7 @@ flowchart TB
 
 ---
 
-# 🔥 2. FastAPI + Uvicorn (ASGI)
+## 🔥 2. FastAPI + Uvicorn (ASGI)
 
 ```mermaid
 flowchart TB
@@ -495,7 +495,7 @@ flowchart TB
 
 ---
 
-# 🔥 3. Full Production Networking Stack
+## 🔥 3. Full Production Networking Stack
 
 ```mermaid
 flowchart TB
@@ -539,7 +539,7 @@ flowchart TB
 
 ---
 
-# 🔥 4. Gunicorn Worker Model
+## 🔥 4. Gunicorn Worker Model
 
 ```mermaid
 flowchart TB
@@ -571,7 +571,7 @@ flowchart TB
 
 ---
 
-# 🔥 5. Uvicorn Event Loop Model
+## 🔥 5. Uvicorn Event Loop Model
 
 ```mermaid
 
@@ -604,7 +604,7 @@ flowchart LR
 
 ---
 
-# 🔥 6. recv() Through Kernel Boundary
+## 🔥 6. recv() Through Kernel Boundary
 
 ```mermaid
 sequenceDiagram
@@ -630,7 +630,7 @@ sequenceDiagram
 
 ---
 
-# 🔥 7. Development Server vs Production Server
+## 🔥 7. Development Server vs Production Server
 
 ```mermaid
 flowchart LR
@@ -664,7 +664,7 @@ flowchart LR
 
 ---
 
-# 🔥 8. Reverse Proxy Architecture
+## 🔥 8. Reverse Proxy Architecture
 
 ```mermaid
 flowchart LR
@@ -694,7 +694,7 @@ flowchart LR
 
 ---
 
-# 🔥 9. Socket Lifecycle in Production Server
+## 🔥 9. Socket Lifecycle in Production Server
 
 ```mermaid
 stateDiagram-v2

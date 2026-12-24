@@ -1,3 +1,7 @@
+---
+description: "Git cheat sheet for a Django project: status, commits, branches, merging, undoing changes and working with a remote repository."
+---
+
 # Git Cheatsheet
 
 ---

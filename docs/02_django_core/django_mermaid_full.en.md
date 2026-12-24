@@ -348,7 +348,7 @@ flowchart LR
 
 ---
 
-# Session + Cookie Architecture
+## Session + Cookie Architecture
 
 ```mermaid
 flowchart TB
@@ -379,7 +379,7 @@ flowchart TB
 
 ---
 
-#  What really happens on every request.
+##  What really happens on every request.
 
 ```mermaid
 sequenceDiagram
@@ -401,7 +401,7 @@ sequenceDiagram
 
 ---
 
-## 9. WSGI vs ASGI — concurrency model
+### 9. WSGI vs ASGI — concurrency model
 
 ```mermaid
 graph TD
@@ -436,7 +436,7 @@ graph TD
 
 ---
 
-## 10. Django + PostgreSQL connection
+### 10. Django + PostgreSQL connection
 
 ```mermaid
 graph TD
@@ -469,7 +469,7 @@ graph TD
 
 ---
 
-## 11. Django + Redis + Celery
+### 11. Django + Redis + Celery
 
 ```mermaid
 graph LR
@@ -497,7 +497,7 @@ graph LR
 
 ---
 
-## 12. Production Deployment Architecture (Nginx + Gunicorn + Docker)
+### 12. Production Deployment Architecture (Nginx + Gunicorn + Docker)
 
 ```mermaid
 graph TD
@@ -532,7 +532,7 @@ graph TD
 
 ---
 
-## 13. Django Request Lifecycle — detailed sequence
+### 13. Django Request Lifecycle — detailed sequence
 
 ```mermaid
 sequenceDiagram
@@ -566,7 +566,7 @@ sequenceDiagram
 
 ---
 
-## 14. Django Admin Panel — architecture
+### 14. Django Admin Panel — architecture
 
 ```mermaid
 graph TD
@@ -595,7 +595,7 @@ graph TD
 
 ---
 
-## 15. Scaling Django in production
+### 15. Scaling Django in production
 
 ```mermaid
 graph TD

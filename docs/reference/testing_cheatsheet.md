@@ -1,3 +1,7 @@
+---
+description: "Шпаргалка з тестування Django: запуск тестів у Docker, базові патерни, WebSocket consumer, Selenium, assert-методи, HTTP client і coverage."
+---
+
 # Testing Cheatsheet
 
 ---

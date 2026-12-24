@@ -239,21 +239,21 @@ Here is a learning section that explains the architectural difference between ha
 
 ---
 
-# Handling user data: GET filtering and POST forms
+## Handling user data: GET filtering and POST forms
 
 In web application architecture, the `GET` and `POST` methods play fundamentally different roles. `GET` is used exclusively for **reading and filtering** data (it does not change server state). `POST` is used for **writing or modifying** data (it changes server state).
 
-## Part 1: Filtering the database via GET parameters
+### Part 1: Filtering the database via GET parameters
 
 When a user applies filters on a site (for example, picks a category or a sort order), the URL looks like this: `/books/?category=fiction&sort=-price`. Django collects these parameters into the `request.GET` dictionary.
 
 Your task is to extract these parameters and safely pass them into ORM methods (`.filter()`, `.order_by()`).
 
-### Architectural pattern: query chaining
+#### Architectural pattern: query chaining
 
 A Django QuerySet is "lazy". This means you can apply filters one after another, and Django will not hit the database until you pass the final result to the template.
 
-### Code example: dynamic filtering and sorting
+#### Code example: dynamic filtering and sorting
 
 ```python
 from django.shortcuts import render
@@ -291,11 +291,11 @@ def book_list(request):
 
 ---
 
-## Part 2: Handling POST requests from HTML forms
+### Part 2: Handling POST requests from HTML forms
 
 When a user fills in a form (for example, registration or adding a product), the data is sent with the `POST` method. This data ends up in the `request.POST` dictionary.
 
-### Form handling lifecycle (the PRG pattern)
+#### Form handling lifecycle (the PRG pattern)
 
 Correct handling of a `POST` request requires following the **PRG** (Post/Redirect/Get) pattern. You should never return an HTML template directly after a successful `POST` request, because refreshing the page in the browser (F5) will resubmit the form (a double charge or a duplicate record).
 
@@ -315,7 +315,7 @@ The server receives `request.POST`, extracts the data, checks it for errors and 
 Instead of rendering a template, the server returns a `302 Redirect` status. This forces the browser to make a new, clean `GET` request to another page (for example, a success page).
 
 
-### Code example: handling "raw" POST data
+#### Code example: handling "raw" POST data
 
 The HTML form (note the mandatory `{% csrf_token %}`, which protects against cross-site request forgery):
 
@@ -360,7 +360,7 @@ def create_book(request):
 
 ```
 
-### Why is "raw" request.POST rarely used?
+#### Why is "raw" request.POST rarely used?
 
 Extracting data via `request.POST.get()` and writing checks by hand (is the price a number, is the title too long, is the email unique) takes a very long time and leads to bugs.
 
@@ -371,16 +371,16 @@ Handling "raw" data via `request.POST.get()` quickly becomes unmanageable when a
 
 **Django Forms** (specifically `ModelForm`) is a mechanism that takes your database model and automatically builds a validation and HTML generation system for it.
 
-## 1. Mental model: "The smart secretary"
+### 1. Mental model: "The smart secretary"
 
 Imagine that a `ModelForm` is a smart secretary at the front desk.
 When a client comes for the first time (a GET request), the secretary hands them a blank form. When the client returns the completed form (a POST request), the secretary picks up a pen, checks every line against the rules (is this really a date? is the password too short?), and only if everything is perfect passes the document on to the director (the database). If there are errors, the secretary returns the form to the client, underlining in red marker exactly what needs to be fixed.
 
 ---
 
-## 2. Step by step: dropping manual processing
+### 2. Step by step: dropping manual processing
 
-### Step 1: Creating the `forms.py` file
+#### Step 1: Creating the `forms.py` file
 
 Instead of describing the rules in `views.py`, you create a separate file where you link the form to your model.
 
@@ -398,7 +398,7 @@ class BookForm(forms.ModelForm):
 
 *Architectural benefit:* The form will automatically read your `Book` model. It will know that `title` is text (with a length limit) and `price` is a number, and will generate the corresponding checks and HTML tags (`<input type="text">`, `<input type="number">`).
 
-### Step 2: Optimizing `views.py`
+#### Step 2: Optimizing `views.py`
 
 Now we remove all the manual code that parses the `request.POST` dictionary.
 
@@ -427,7 +427,7 @@ def create_book(request):
 
 ```
 
-### Step 3: Simplifying the HTML template
+#### Step 3: Simplifying the HTML template
 
 Previously you had to write every `<input>` by hand. Now Django renders the form itself.
 
@@ -448,7 +448,7 @@ Previously you had to write every `<input>` by hand. Now Django renders the form
 
 ---
 
-## 3. What happens under the hood of `.is_valid()`?
+### 3. What happens under the hood of `.is_valid()`?
 
 Calling `form.is_valid()` starts a deep data-cleaning pipeline:
 
@@ -460,13 +460,13 @@ Calling `form.is_valid()` starts a deep data-cleaning pipeline:
 
 ---
 
-## 4. Maximum optimization: Class-Based Views (CreateView)
+### 4. Maximum optimization: Class-Based Views (CreateView)
 
 We have already seen how `ModelForm` takes over validation and HTML generation. But `views.py` still contains boilerplate code: checking `if request.method == 'POST'`, calling `form.is_valid()`, saving and redirecting.
 
 Django has a built-in tool, **`CreateView`**, which encapsulates this whole lifecycle (GET, POST, validation, saving and redirecting) in a few lines of code.
 
-### Code example: switching to classes
+#### Code example: switching to classes
 
 Instead of the `create_book` function, we create a class:
 
@@ -487,7 +487,7 @@ class BookCreateView(CreateView):
 
 ```
 
-### How does it work under the hood?
+#### How does it work under the hood?
 
 The `CreateView` class contains all the standard logic you used to write by hand. When a request arrives, this class runs the following algorithm:
 
@@ -499,7 +499,7 @@ The `CreateView` class contains all the standard logic you used to write by hand
 
 
 
-### Wiring it up in `urls.py`
+#### Wiring it up in `urls.py`
 
 For the URL dispatcher to understand this class, you need to call it via the `.as_view()` method:
 
@@ -527,7 +527,7 @@ urlpatterns = [
 
 ---
 
-## Official documentation
+### Official documentation
 
 - [Django: URL dispatcher](https://docs.djangoproject.com/en/5.2/topics/http/urls/) — path(), re_path(), include()
 - [Django: Reverse resolution of URLs](https://docs.djangoproject.com/en/5.2/topics/http/urls/#reverse-resolution-of-urls) — reverse(), {% url %}
