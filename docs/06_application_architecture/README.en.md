@@ -18,7 +18,7 @@ A fat view is the first sign that an application has outgrown its initial struct
 | [Selectors (in depth)](django_selectors_full.md) | scoped QuerySet, Q-filter, `select_related`, returning materialized data |
 | [Serializers](django_serializers_full.md) | DRF-compatible serializers for the API layer |
 | [Celery Tasks](django_tasks_full.md) | background tasks, broker, results, retry |
-| [Caching in Django](django_cache_full.md) | `CACHES`, cache levels, `cache.get_or_set` in selectors, key deletion in services, Redis as a cache |
+| [Caching in Django](django_cache_full.md) | `CACHES`, cache levels through the story of someone else's account page, `cache.get_or_set` in selectors, key deletion in services, Redis as a cache |
 | [Django Ninja](django_ninja_templates_full.md) | a FastAPI-style API on top of Django, HTML responses through the same rendering engine |
 
 The first three chapters are the core of the part: these selectors and services are what Dmytro uses in every part that follows. The rest are **for later, when you need them**. They build on the same layers but appear later in the story: the REST API and serializers when Taras asks for JSON for his mobile app (permissions and API tokens are explained in [Part VII](../07_auth_and_security/README.md)); Celery when his mother needs reminders about her doctor's appointment; the cache when the same queries start repeating. You can read them now or come back after Parts VII–IX.
