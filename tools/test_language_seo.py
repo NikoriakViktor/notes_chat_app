@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from language_seo import ALT, SM, apply_language_seo
+from language_seo import ALT, ROBOTS, SM, apply_language_seo
 
 BASE = "https://nikoriak.dev/notes_chat_app/"
 
@@ -84,7 +84,36 @@ class LanguageSEOTests(unittest.TestCase):
         fallback = (self.site / self.en_fallback.removeprefix(BASE) / "index.html").read_text()
         self.assertIn(f'rel="canonical" href="{self.fallback}"', fallback)
 
+    def add_service_pages(self):
+        """A planning document without a translation and a translated copy of an old index."""
+        for name in ("_internal/PLAN.md", "reference/legacy_indexes/README.md",
+                     "reference/legacy_indexes/README.en.md"):
+            source = self.docs / name
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text("# Service", encoding="utf-8")
+        routes = ("_internal/PLAN/", "reference/legacy_indexes/")
+        for route in routes:
+            self.page(BASE + route)
+            self.page(BASE + "en/" + route)
+        self.sitemap("sitemap.xml", self.uk, self.fallback, *(BASE + r for r in routes))
+        self.sitemap("en/sitemap.xml", self.en, self.en_fallback, *(BASE + "en/" + r for r in routes))
+        return [prefix + route for route in routes for prefix in ("", "en/")]
+
+    def test_service_pages_are_noindex_and_not_in_sitemaps(self):
+        service = self.add_service_pages()
+        self.assertEqual(apply_language_seo(self.site, self.docs, BASE), (1, 1))
+        self.assertEqual(set(self.entries("sitemap.xml")), {self.uk, self.fallback})
+        self.assertEqual(set(self.entries("en/sitemap.xml")), {self.en})
+        self.assertEqual(self.entries("sitemap.xml")[self.uk].findtext(SM + "lastmod"), "2026-12-20")
+        for route in service:
+            html = (self.site / route / "index.html").read_text()
+            self.assertEqual(html.partition("</head>")[0].count(ROBOTS), 1, route)
+            self.assertIn(f'<link href="{BASE}{route}" rel="canonical">', html)
+        for url in (self.uk, self.en, self.fallback, self.en_fallback):
+            self.assertNotIn("robots", (self.site / url.removeprefix(BASE) / "index.html").read_text())
+
     def test_idempotence(self):
+        self.add_service_pages()
         apply_language_seo(self.site, self.docs, BASE)
         snapshot = {p: p.read_bytes() for p in self.site.rglob("*") if p.is_file()}
         apply_language_seo(self.site, self.docs, BASE)
