@@ -77,6 +77,9 @@ jobs:
       - name: Give every page its own meta description
         run: python tools/page_descriptions.py site
 
+      - name: Date every page of the sitemap by its last commit
+        run: python tools/sitemap_dates.py site
+
       - name: Publish to GitHub Pages
         if: github.event_name != 'pull_request'
         run: |

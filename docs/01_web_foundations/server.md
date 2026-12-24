@@ -4,7 +4,7 @@
 
 ---
 
-# Головна ідея
+## Головна ідея
 
 Більшість початківців думають:
 
@@ -28,7 +28,7 @@ web server
 
 ---
 
-# Framework ≠ Server
+## Framework ≠ Server
 
 FastAPI, Flask, Django —
 це:
@@ -51,7 +51,7 @@ application frameworks
 
 ---
 
-# Хто реально працює з мережею?
+## Хто реально працює з мережею?
 
 Реальний networking робить:
 
@@ -71,7 +71,7 @@ application frameworks
 
 ---
 
-# Архітектурно
+## Архітектурно
 
 ```text
 Python App
@@ -89,7 +89,7 @@ Network
 
 ---
 
-# Що таке WSGI?
+## Що таке WSGI?
 
 WSGI =
 ```text
@@ -100,7 +100,7 @@ Web Server Gateway Interface
 
 ---
 
-# WSGI модель
+## WSGI модель
 
 ```text
 HTTP Request
@@ -114,7 +114,7 @@ HTTP Response
 
 ---
 
-# Frameworks які працюють через WSGI
+## Frameworks які працюють через WSGI
 
 | Framework | Тип |
 |---|---|
@@ -123,7 +123,7 @@ HTTP Response
 
 ---
 
-# Що таке ASGI?
+## Що таке ASGI?
 
 ASGI =
 ```text
@@ -134,7 +134,7 @@ Asynchronous Server Gateway Interface
 
 ---
 
-# ASGI підтримує
+## ASGI підтримує
 
 - asyncio
 - WebSocket
@@ -145,7 +145,7 @@ Asynchronous Server Gateway Interface
 
 ---
 
-# Frameworks які працюють через ASGI
+## Frameworks які працюють через ASGI
 
 | Framework | Тип |
 |---|---|
@@ -157,7 +157,7 @@ Asynchronous Server Gateway Interface
 
 ---
 
-# Найважливіший systems-thinking момент
+## Найважливіший systems-thinking момент
 
 Framework:
 ```text
@@ -171,7 +171,7 @@ Server:
 
 ---
 
-# Що реально робить Gunicorn?
+## Що реально робить Gunicorn?
 
 Gunicorn:
 - socket()
@@ -184,7 +184,7 @@ Gunicorn:
 
 ---
 
-# Gunicorn lifecycle
+## Gunicorn lifecycle
 
 ```text
 socket()
@@ -206,7 +206,7 @@ response
 
 ---
 
-# Що реально робить Uvicorn?
+## Що реально робить Uvicorn?
 
 Uvicorn —
 це async ASGI server.
@@ -219,7 +219,7 @@ Uvicorn —
 
 ---
 
-# Uvicorn lifecycle
+## Uvicorn lifecycle
 
 ```text
 socket()
@@ -237,7 +237,7 @@ await recv/send
 
 ---
 
-# Production Architecture
+## Production Architecture
 
 Типова production схема для FastAPI:
 
@@ -265,7 +265,7 @@ await recv/send
 
 ---
 
-# Для Django
+## Для Django
 
 ```text
 Browser
@@ -279,7 +279,7 @@ Django
 
 ---
 
-# Що робить Nginx?
+## Що робить Nginx?
 
 Nginx:
 - слухає 80/443,
@@ -292,7 +292,7 @@ Nginx:
 
 ---
 
-# Чому НЕ запускати FastAPI/Flask напряму?
+## Чому НЕ запускати FastAPI/Flask напряму?
 
 Бо:
 
@@ -309,7 +309,7 @@ development server
 
 ---
 
-# Development server НЕ вміє нормально
+## Development server НЕ вміє нормально
 
 - multiprocessing
 - worker management
@@ -321,7 +321,7 @@ development server
 
 ---
 
-# Повна Mental Model
+## Повна Mental Model
 
 ```text
         USER SPACE
@@ -358,7 +358,7 @@ development server
 
 ---
 
-# Що означає recv() у production server?
+## Що означає recv() у production server?
 
 Коли Uvicorn або Gunicorn робить:
 
@@ -374,7 +374,7 @@ sock.recv(1024)
 
 ---
 
-# Далі kernel:
+## Далі kernel:
 
 - перевіряє receive buffer,
 - якщо bytes є → повертає data,
@@ -382,7 +382,7 @@ sock.recv(1024)
 
 ---
 
-# Blocking Model
+## Blocking Model
 
 ```text
 Python Process
@@ -404,7 +404,7 @@ recv() returns bytes
 
 ---
 
-# Найважливіший висновок
+## Найважливіший висновок
 
 Python framework —
 це лише application layer.
@@ -423,7 +423,7 @@ Python framework —
 - Uvicorn,
 - kernel networking stack.
 
-# 🔥 1. Flask / Django (WSGI) Architecture
+## 🔥 1. Flask / Django (WSGI) Architecture
 
 ```mermaid
 flowchart TB
@@ -459,7 +459,7 @@ flowchart TB
 
 ---
 
-# 🔥 2. FastAPI + Uvicorn (ASGI)
+## 🔥 2. FastAPI + Uvicorn (ASGI)
 
 ```mermaid
 flowchart TB
@@ -495,7 +495,7 @@ flowchart TB
 
 ---
 
-# 🔥 3. Full Production Networking Stack
+## 🔥 3. Full Production Networking Stack
 
 ```mermaid
 flowchart TB
@@ -539,7 +539,7 @@ flowchart TB
 
 ---
 
-# 🔥 4. Gunicorn Worker Model
+## 🔥 4. Gunicorn Worker Model
 
 ```mermaid
 flowchart TB
@@ -571,7 +571,7 @@ flowchart TB
 
 ---
 
-# 🔥 5. Uvicorn Event Loop Model
+## 🔥 5. Uvicorn Event Loop Model
 
 ```mermaid
 
@@ -604,7 +604,7 @@ flowchart LR
 
 ---
 
-# 🔥 6. recv() Through Kernel Boundary
+## 🔥 6. recv() Through Kernel Boundary
 
 ```mermaid
 sequenceDiagram
@@ -630,7 +630,7 @@ sequenceDiagram
 
 ---
 
-# 🔥 7. Development Server vs Production Server
+## 🔥 7. Development Server vs Production Server
 
 ```mermaid
 flowchart LR
@@ -664,7 +664,7 @@ flowchart LR
 
 ---
 
-# 🔥 8. Reverse Proxy Architecture
+## 🔥 8. Reverse Proxy Architecture
 
 ```mermaid
 flowchart LR
@@ -694,7 +694,7 @@ flowchart LR
 
 ---
 
-# 🔥 9. Socket Lifecycle in Production Server
+## 🔥 9. Socket Lifecycle in Production Server
 
 ```mermaid
 stateDiagram-v2

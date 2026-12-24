@@ -1,3 +1,7 @@
+---
+description: "Django testing cheat sheet: running tests in Docker, basic patterns, WebSocket consumers, Selenium, assert methods, the HTTP client and coverage."
+---
+
 # Testing Cheatsheet
 
 ---

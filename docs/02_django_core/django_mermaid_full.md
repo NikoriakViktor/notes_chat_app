@@ -348,7 +348,7 @@ flowchart LR
 
 ---
 
-# Session + Cookie Architecture
+## Session + Cookie Architecture
 
 ```mermaid
 flowchart TB
@@ -379,7 +379,7 @@ flowchart TB
 
 ---
 
-#  Що реально відбувається на кожному request.
+##  Що реально відбувається на кожному request.
 
 ```mermaid
 sequenceDiagram
@@ -401,7 +401,7 @@ sequenceDiagram
 
 ---
 
-## 9. WSGI vs ASGI — модель конкурентності
+### 9. WSGI vs ASGI — модель конкурентності
 
 ```mermaid
 graph TD
@@ -436,7 +436,7 @@ graph TD
 
 ---
 
-## 10. Django + PostgreSQL з'єднання
+### 10. Django + PostgreSQL з'єднання
 
 ```mermaid
 graph TD
@@ -469,7 +469,7 @@ graph TD
 
 ---
 
-## 11. Django + Redis + Celery
+### 11. Django + Redis + Celery
 
 ```mermaid
 graph LR
@@ -497,7 +497,7 @@ graph LR
 
 ---
 
-## 12. Production Deployment Architecture (Nginx + Gunicorn + Docker)
+### 12. Production Deployment Architecture (Nginx + Gunicorn + Docker)
 
 ```mermaid
 graph TD
@@ -532,7 +532,7 @@ graph TD
 
 ---
 
-## 13. Django Request Lifecycle — детальний sequence
+### 13. Django Request Lifecycle — детальний sequence
 
 ```mermaid
 sequenceDiagram
@@ -566,7 +566,7 @@ sequenceDiagram
 
 ---
 
-## 14. Django Admin Panel — архітектура
+### 14. Django Admin Panel — архітектура
 
 ```mermaid
 graph TD
@@ -595,7 +595,7 @@ graph TD
 
 ---
 
-## 15. Масштабування Django у продакшні
+### 15. Масштабування Django у продакшні
 
 ```mermaid
 graph TD
