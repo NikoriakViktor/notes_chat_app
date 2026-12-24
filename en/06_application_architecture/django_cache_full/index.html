@@ -2596,6 +2596,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#story-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story: Taras sees Olena's account
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Story: Taras sees Olena&#x27;s account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The whole site: why the writer comes first
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-page-decorator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One view: <code>@cache_page</code> is an ordinary decorator
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A template fragment: the key is visible in the tag
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data: Cache-Aside and <code>on_commit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cached-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions can live in Redis too
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-abstraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One interface, different stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5115,6 +5198,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#story-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Story: Taras sees Olena's account
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Story: Taras sees Olena&#x27;s account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The whole site: why the writer comes first
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-page-decorator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One view: <code>@cache_page</code> is an ordinary decorator
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A template fragment: the key is visible in the tag
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data: Cache-Aside and <code>on_commit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cached-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions can live in Redis too
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-abstraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One interface, different stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5713,6 +5879,208 @@
 </code></pre></div>
 <p>These tests together with the JWT tests from the chapter <a href="../../07_auth_and_security/jwt_tokens_full/">JWT and API tokens</a> are one run: <code>Ran 8 tests ... OK</code> (Django 5.2.20, DRF 3.18.3, SQLite).</p>
 <hr />
+<h2 id="story-levels">Story: Taras sees Olena's account<a class="headerlink" href="#story-levels" title="Permanent link">&para;</a></h2>
+<p>The counter cache works, and Dmytro gets a taste for it: "Why not cache the whole site?" The documentation offers two ready-made middleware for that. He adds them to <code>MIDDLEWARE</code>, the one that reads first and the one that writes last, because that sounds logical. He opens a page twice: the second time the view does not run. It works!</p>
+<p>In the evening Taras writes:</p>
+<p>"I opened my account page and it says 'Account: olena'. Am I your mum now?"</p>
+<p>To find out what happened, Dmytro builds a tiny project (Django 5.2.20, redis-py 8.2.1, Redis 7) and goes through every cache level in turn. The outputs below come from his runs, with the printed labels translated into English.</p>
+<h3 id="middleware-order">The whole site: why the writer comes first<a class="headerlink" href="#middleware-order" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># settings.py — the correct order</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="s2">"django.middleware.cache.UpdateCacheMiddleware"</span><span class="p">,</span>      <span class="c1"># first: WRITES to the cache</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="s2">"django.middleware.security.SecurityMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="s2">"django.contrib.sessions.middleware.SessionMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">"django.middleware.common.CommonMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="s2">"django.contrib.auth.middleware.AuthenticationMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="s2">"django.middleware.cache.FetchFromCacheMiddleware"</span><span class="p">,</span>   <span class="c1"># last: READS from the cache</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">]</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">CACHE_MIDDLEWARE_SECONDS</span> <span class="o">=</span> <span class="mi">300</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">CACHE_MIDDLEWARE_KEY_PREFIX</span> <span class="o">=</span> <span class="s2">"pages"</span>
+</code></pre></div>
+<p>Recall the <a href="../../02_django_core/request_lifecycle/">request lifecycle</a>: a request travels down the list, and the response comes back up. So <code>UpdateCacheMiddleware</code>, first in the list, sees the response <strong>last</strong>, once the other middleware have added their headers.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant U as UpdateCache
+    participant S as Session
+    participant F as FetchFromCache
+    participant V as view
+    C-&gt;&gt;U: GET /me/ (Olena)
+    U-&gt;&gt;S: request
+    S-&gt;&gt;F: request
+    F-&gt;&gt;V: not in the cache (MISS)
+    V--&gt;&gt;F: "Account: olena"
+    F--&gt;&gt;S: response
+    S--&gt;&gt;U: + Vary: Cookie
+    U--&gt;&gt;C: store separately for this cookie and return</code></pre>
+<details class="question">
+<summary>Think: which header does <code>UpdateCacheMiddleware</code> see when it is first, and miss when it is last?</summary>
+<p><code>Vary: Cookie</code>. <code>SessionMiddleware</code> adds it when the view has touched the session. To a cache it means "this response depends on the cookie, keep a separate copy for each one". Whoever writes to the cache before <code>SessionMiddleware</code> does not know that and stores one copy for everybody.</p>
+</details>
+<p>Dmytro runs both orders. Olena opens <code>/me/</code>, then Taras does:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>== correct: Update first, Fetch last
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  GET /me/ olena
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    view runs
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    Account: olena | Vary: Cookie
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  GET /me/ taras
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    view runs
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    Account: taras | Vary: Cookie
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>== reversed: Fetch first, Update last
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  GET /me/ olena
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    view runs
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    Account: olena | Vary: Cookie
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>  GET /me/ taras
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    Account: olena | Vary: None
+</code></pre></div>
+<p>There is Taras's message: the view never even ran for him. On a public page both orders behaved the same, which is why opening it twice revealed nothing.</p>
+<h3 id="cache-page-decorator">One view: <code>@cache_page</code> is an ordinary decorator<a class="headerlink" href="#cache-page-decorator" title="Permanent link">&para;</a></h3>
+<p>"Fine, just one view then," Dmytro decides. <code>@cache_page(60)</code> is not magic, just a Python decorator:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nd">@cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">public_status</span><span class="p">(</span><span class="n">request</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># the same thing:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">public_status</span> <span class="o">=</span> <span class="n">cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)(</span><span class="n">public_status</span><span class="p">)</span>
+</code></pre></div>
+<details class="question">
+<summary>Think: if <code>@login_required</code> is on the outside, is it safe to cache a personal page under it?</summary>
+<p>No. <code>login_required</code> checks <strong>whether</strong> you are logged in; the cache does not know <strong>who</strong> you are. Both decorator orders leak in the same way:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>== cache_page outside login_required
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>   olena
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    view runs
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>   -&gt; Account: olena
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>   taras
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>   -&gt; Account: olena
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>== login_required outside cache_page
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>   olena
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    view runs
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>   -&gt; Account: olena
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>   taras
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>   -&gt; Account: olena
+</code></pre></div>
+<p><code>SessionMiddleware</code> adds <code>Vary: Cookie</code> <strong>after</strong> the decorator has finished, so <code>cache_page</code> never sees it.</p>
+</details>
+<p>You can mention the cookie yourself, with <code>@vary_on_cookie</code> under <code>@cache_page</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nd">@login_required</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nd">@cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nd">@vary_on_cookie</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">me</span><span class="p">(</span><span class="n">request</span><span class="p">):</span> <span class="o">...</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>== + vary_on_cookie
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>   olena
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    view runs
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>   -&gt; Account: olena
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>   taras
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    view runs
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>   -&gt; Account: taras
+</code></pre></div>
+<p>No leak. But such a page is hard to clear by hand, and one forgotten line shows other people's data again. For personal content the next two levels are a better fit.</p>
+<h3 id="template-fragment">A template fragment: the key is visible in the tag<a class="headerlink" href="#template-fragment" title="Permanent link">&para;</a></h3>
+<p>On Olena's account page only the statistics block is expensive, so that is what we cache:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cp">{%</span> <span class="k">load</span> <span class="nv">cache</span> <span class="cp">%}</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="x">&lt;h1&gt;My account&lt;/h1&gt;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="cp">{%</span> <span class="k">cache</span> <span class="m">300</span> <span class="nv">user_statistics</span> <span class="nv">request.user.pk</span> <span class="cp">%}</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="x">    &lt;p&gt;Number of notes: </span><span class="cp">{{</span> <span class="nv">count</span> <span class="cp">}}</span><span class="x">&lt;/p&gt;</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="cp">{%</span> <span class="k">endcache</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>300 is the lifetime, <code>user_statistics</code> is the fragment name, and the remaining arguments make the key unique. Three renders: user 1 with <code>count=42</code>, the same user with <code>count=43</code>, user 2 with <code>count=7</code>. The first number is the part outside the cache:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>1|42 2|42 3|7
+</code></pre></div>
+<p>The second render showed the old 42, while user 2 got their own 7. A service can delete the fragment by the same name:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_template_fragment_key</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">make_template_fragment_key</span><span class="p">(</span><span class="s2">"user_statistics"</span><span class="p">,</span> <span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">]))</span>
+</code></pre></div>
+<p>After the deletion the same template showed <code>43</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">A cached fragment does not cancel the query</p>
+<p>If the view computed <code>count</code> and passed it to the template, the database has already done the work: only the rendering was saved. To save the query too, pass a lazy QuerySet or a function that the template calls inside <code>{% cache %}</code>, or cache in the selector.</p>
+</div>
+<h3 id="on-commit">Data: Cache-Aside and <code>on_commit</code><a class="headerlink" href="#on-commit" title="Permanent link">&para;</a></h3>
+<p>What <code>get_note_stats</code> does <a href="#example">above</a> has a name, <strong>Cache-Aside</strong>: ask the cache first; if the value is missing, compute it and store it. One weak spot remains: when exactly to delete the key.</p>
+<details class="question">
+<summary>Think: inside a transaction a service changed a note and deleted the key, but <code>COMMIT</code> has not happened yet. At that moment another request opens the account page. What ends up in the cache?</summary>
+<p>The old value. The other request cannot see uncommitted changes: it computes the old numbers and puts them into the freshly emptied cache. Then <code>COMMIT</code> happens, and the old numbers live until the TTL runs out.</p>
+</details>
+<p><code>transaction.on_commit</code> postpones the deletion until a successful <code>COMMIT</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nd">@transaction</span><span class="o">.</span><span class="n">atomic</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_note</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="n">is_pinned</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">transaction</span><span class="o">.</span><span class="n">on_commit</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">stats_key</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">)))</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="k">return</span> <span class="n">note</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>immediately, before commit: None
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>immediately, after commit: None
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>on_commit, before commit: old
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>on_commit, after commit: None
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>rollback: old
+</code></pre></div>
+<p>The last line is right too: the transaction was rolled back, the data did not change, so there is nothing to delete. Outside a transaction <code>on_commit</code> runs the function at once.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tests</p>
+<p><code>TestCase</code> wraps each test in a transaction that is never committed, so <code>on_commit</code> stays silent. Wrap the service call in <code>with self.captureOnCommitCallbacks(execute=True):</code>.</p>
+</div>
+<h3 id="cached-sessions">Sessions can live in Redis too<a class="headerlink" href="#cached-sessions" title="Permanent link">&para;</a></h3>
+<p>Every request from a logged-in user reads their session from the <code>django_session</code> table. One line in <code>settings.py</code> removes that <code>SELECT</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">SESSION_ENGINE</span> <span class="o">=</span> <span class="s2">"django.contrib.sessions.backends.cached_db"</span>
+</code></pre></div>
+<p><code>cached_db</code> writes the session to both the database and the cache, and reads from the cache first. Dmytro checks which tables <code>GET /me/</code> touches:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cache is warm: ['auth_user']
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>after cache.clear(): ['django_session', 'auth_user']
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>once more: ['auth_user']
+</code></pre></div>
+<p>After <code>cache.clear()</code> nobody was logged out: the session was read from the database and cached again. With <code>backends.cache</code> (cache only) clearing it would have logged everyone out.</p>
+<h3 id="cache-abstraction">One interface, different stores<a class="headerlink" href="#cache-abstraction" title="Permanent link">&para;</a></h3>
+<p>The middleware, the decorator, the tag and the selector all talk to the same <code>django.core.cache</code>, and it talks to whichever backend <code>CACHES</code> names:</p>
+<pre class="mermaid"><code>flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    M["middleware"] --&gt; API["Django Cache API"]
+    D["@cache_page"] --&gt; API
+    T["{% cache %}"] --&gt; API
+    S["selector, service"] --&gt; API
+    API --&gt; R["Redis"]
+    API --&gt; MC["Memcached"]
+    API --&gt; L["process memory"]
+    class M,D,T,S step
+    class API success
+    class R,MC,L step</code></pre>
+<p>Redis is the store, the Cache API is the abstraction, and middleware and decorators are ways to apply it. That is why Dmytro can write code against <code>LocMemCache</code> and switch to Redis on the server without touching the selectors.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Where it is here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decorator</td>
+<td><code>cache_page(60)(view)</code> adds behaviour without changing the view</td>
+</tr>
+<tr>
+<td>Chain of Responsibility</td>
+<td><code>FetchFromCacheMiddleware</code> can answer by itself and stop the request</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>the backend is chosen in <code>CACHES</code>, the code stays the same</td>
+</tr>
+<tr>
+<td>Dependency Inversion</td>
+<td>the selector depends on <code>cache</code>, not on a Redis client</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule.</strong> Public and identical for everyone: <code>@cache_page</code>. Personal: a key with <code>user_id</code> in a selector, or a fragment with <code>request.user.pk</code>. The whole site: only with <code>UpdateCache</code> first and <code>FetchFromCache</code> last, and test it with <strong>two different users</strong>, not with two page refreshes.</p>
+</blockquote>
+<hr />
 <h2 id="notes-chat-app">Where a cache fits in Notes Chat App<a class="headerlink" href="#notes-chat-app" title="Permanent link">&para;</a></h2>
 <p>The candidates are places with many identical reads and rare changes:</p>
 <table>
@@ -5761,11 +6129,11 @@
 <hr />
 <h2 id="mistakes">Common mistakes<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
 <h3 id="1-a-key-without-user_id">1. A key without <code>user_id</code><a class="headerlink" href="#1-a-key-without-user_id" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">cache</span><span class="o">.</span><span class="n">get_or_set</span><span class="p">(</span><span class="s2">"notes:stats"</span><span class="p">,</span> <span class="n">compute</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>   <span class="c1"># ❌ одне значення на всіх</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">cache</span><span class="o">.</span><span class="n">get_or_set</span><span class="p">(</span><span class="s2">"notes:stats"</span><span class="p">,</span> <span class="n">compute</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>   <span class="c1"># ❌ одне значення на всіх</span>
 </code></pre></div>
 <p>The first user fills the cache, and everyone else sees <strong>their</strong> numbers for five minutes. For personal data, the key always contains the owner's identifier.</p>
 <h3 id="2-cache_page-on-a-personal-page">2. <code>@cache_page</code> on a personal page<a class="headerlink" href="#2-cache_page-on-a-personal-page" title="Permanent link">&para;</a></h3>
-<p><code>@cache_page</code> on a <code>dashboard</code> with <code>@login_required</code> caches the first user's page and shows it to others. Personal pages are cached in fragments with <code>request.user.pk</code> in the key, or through the low-level API.</p>
+<p><code>@cache_page</code> on a <code>dashboard</code> with <code>@login_required</code> caches the first user's page and shows it to others (<a href="#cache-page-decorator">proven by a run</a>). Personal pages are cached in fragments with <code>request.user.pk</code> in the key, or through the low-level API.</p>
 <h3 id="3-forgot-to-delete-the-key-in-one-of-the-services">3. Forgot to delete the key in one of the services<a class="headerlink" href="#3-forgot-to-delete-the-key-in-one-of-the-services" title="Permanent link">&para;</a></h3>
 <p>Creating deletes the cache, but archiving does not. The counter "gets stuck" until the TTL ends. That is why one function (<code>stats_key</code>) builds the key, and searching the code for <code>stats_key(</code> shows every place where it must be.</p>
 <h3 id="4-locmemcache-with-several-workers">4. <code>LocMemCache</code> with several workers<a class="headerlink" href="#4-locmemcache-with-several-workers" title="Permanent link">&para;</a></h3>
@@ -5776,10 +6144,10 @@
 <p>The cache is not reset between tests like the DB is. Without <code>cache.clear()</code> in <code>setUp</code>, a test sees a value put there by the previous test.</p>
 <hr />
 <h2 id="debugging">Debugging<a class="headerlink" href="#debugging" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>          <span class="c1"># що зараз у кеші</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>       <span class="c1"># видалити один ключ</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>                        <span class="c1"># видалити все в цьому кеші</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>          <span class="c1"># що зараз у кеші</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>       <span class="c1"># видалити один ключ</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>                        <span class="c1"># видалити все в цьому кеші</span>
 </code></pre></div>
 <ul>
 <li><strong>Django Debug Toolbar</strong> (already enabled in Notes Chat App) has a <strong>Cache</strong> panel: how many cache calls, hit or miss, which keys.</li>

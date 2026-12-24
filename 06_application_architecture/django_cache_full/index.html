@@ -2596,6 +2596,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#story-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Історія: Тарас бачить кабінет Олени
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Історія: Тарас бачить кабінет Олени">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Весь сайт: чому «той, що пише» стоїть першим
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-page-decorator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Одна view: <code>@cache_page</code> — звичайний декоратор
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Фрагмент шаблону: ключ видно в тегу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані: Cache-Aside і <code>on_commit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cached-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Сесії теж можуть жити в Redis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-abstraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Один інтерфейс, різні сховища
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5115,6 +5198,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#story-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Історія: Тарас бачить кабінет Олени
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Історія: Тарас бачить кабінет Олени">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Весь сайт: чому «той, що пише» стоїть першим
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-page-decorator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Одна view: <code>@cache_page</code> — звичайний декоратор
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-fragment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Фрагмент шаблону: ключ видно в тегу
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Дані: Cache-Aside і <code>on_commit</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cached-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Сесії теж можуть жити в Redis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache-abstraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Один інтерфейс, різні сховища
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5713,6 +5879,208 @@
 </code></pre></div>
 <p>Ці тести разом із тестами JWT з глави <a href="../../07_auth_and_security/jwt_tokens_full/">JWT і токени для API</a> — один прогін: <code>Ran 8 tests ... OK</code> (Django 5.2.20, DRF 3.18.3, SQLite).</p>
 <hr />
+<h2 id="story-levels">Історія: Тарас бачить кабінет Олени<a class="headerlink" href="#story-levels" title="Permanent link">&para;</a></h2>
+<p>Кеш лічильників працює, і Дмитро входить у смак: «А чому б не закешувати одразу весь сайт?» У документації для цього є два готові middleware. Він додає їх у <code>MIDDLEWARE</code>, ставить першим той, що читає, останнім той, що пише, бо так звучить логічно. Відкриває сторінку двічі: другого разу view не виконується. Працює!</p>
+<p>Увечері пише Тарас:</p>
+<p>— Я зайшов у свій кабінет, а там написано «Кабінет: olena». Це я тепер твоя мама?</p>
+<p>Щоб зрозуміти, що сталося, Дмитро збирає маленький проєкт (Django 5.2.20, redis-py 8.2.1, Redis 7) і проходить усі рівні кешу по черзі. Виводи нижче — з його запусків.</p>
+<h3 id="middleware-order">Весь сайт: чому «той, що пише» стоїть першим<a class="headerlink" href="#middleware-order" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># settings.py — правильний порядок</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="s2">"django.middleware.cache.UpdateCacheMiddleware"</span><span class="p">,</span>      <span class="c1"># перший: ПИШЕ в кеш</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="s2">"django.middleware.security.SecurityMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="s2">"django.contrib.sessions.middleware.SessionMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="s2">"django.middleware.common.CommonMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="s2">"django.contrib.auth.middleware.AuthenticationMiddleware"</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="s2">"django.middleware.cache.FetchFromCacheMiddleware"</span><span class="p">,</span>   <span class="c1"># останній: ЧИТАЄ з кешу</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">]</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">CACHE_MIDDLEWARE_SECONDS</span> <span class="o">=</span> <span class="mi">300</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="n">CACHE_MIDDLEWARE_KEY_PREFIX</span> <span class="o">=</span> <span class="s2">"pages"</span>
+</code></pre></div>
+<p>Згадай <a href="../../02_django_core/request_lifecycle/">життєвий цикл запиту</a>: запит іде списком згори вниз, а відповідь повертається знизу вгору. Тому <code>UpdateCacheMiddleware</code>, перший у списку, бачить відповідь <strong>останнім</strong> — коли решта middleware вже дописали свої заголовки.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Клієнт
+    participant U as UpdateCache
+    participant S as Session
+    participant F as FetchFromCache
+    participant V as view
+    C-&gt;&gt;U: GET /me/ (Олена)
+    U-&gt;&gt;S: запит
+    S-&gt;&gt;F: запит
+    F-&gt;&gt;V: у кеші немає (MISS)
+    V--&gt;&gt;F: «Кабінет: olena»
+    F--&gt;&gt;S: відповідь
+    S--&gt;&gt;U: + Vary: Cookie
+    U--&gt;&gt;C: зберегти окремо для цієї cookie і віддати</code></pre>
+<details class="question">
+<summary>Подумай: який саме заголовок побачить <code>UpdateCacheMiddleware</code>, якщо стоїть першим, і не побачить, якщо стоїть останнім?</summary>
+<p><code>Vary: Cookie</code>. Його дописує <code>SessionMiddleware</code>, коли view звертався до сесії. Для кешу це означає: «ця відповідь залежить від cookie, зберігай окрему копію для кожної». Хто пише в кеш раніше за <code>SessionMiddleware</code>, той цього не знає і зберігає одну копію на всіх.</p>
+</details>
+<p>Дмитро запускає обидва порядки. Олена відкриває <code>/me/</code>, за нею Тарас:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>== правильно: Update перший, Fetch останній
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  GET /me/ olena
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    view виконується
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    Кабінет: olena | Vary: Cookie
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  GET /me/ taras
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    view виконується
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    Кабінет: taras | Vary: Cookie
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>== навпаки: Fetch перший, Update останній
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  GET /me/ olena
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    view виконується
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    Кабінет: olena | Vary: Cookie
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>  GET /me/ taras
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    Кабінет: olena | Vary: None
+</code></pre></div>
+<p>Ось і Тарасове повідомлення: view для нього навіть не виконався. А на публічній сторінці обидва порядки поводились однаково, тому перевірка «відкрив двічі» нічого не показала.</p>
+<h3 id="cache-page-decorator">Одна view: <code>@cache_page</code> — звичайний декоратор<a class="headerlink" href="#cache-page-decorator" title="Permanent link">&para;</a></h3>
+<p>«Гаразд, тоді лише одну view», — вирішує Дмитро. <code>@cache_page(60)</code> — не магія, а той самий декоратор Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nd">@cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">public_status</span><span class="p">(</span><span class="n">request</span><span class="p">):</span> <span class="o">...</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># те саме:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">public_status</span> <span class="o">=</span> <span class="n">cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)(</span><span class="n">public_status</span><span class="p">)</span>
+</code></pre></div>
+<details class="question">
+<summary>Подумай: якщо поставити <code>@login_required</code> зовні, чи безпечно кешувати під ним персональну сторінку?</summary>
+<p>Ні. <code>login_required</code> перевіряє, <strong>чи</strong> ти увійшов, а кеш не знає, <strong>хто</strong> ти. Обидва порядки декораторів дають той самий витік:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>== cache_page зовні login_required
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>   olena
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    view виконується
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>   -&gt; Кабінет: olena
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>   taras
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>   -&gt; Кабінет: olena
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>== login_required зовні cache_page
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>   olena
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    view виконується
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>   -&gt; Кабінет: olena
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>   taras
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>   -&gt; Кабінет: olena
+</code></pre></div>
+<p><code>SessionMiddleware</code> дописує <code>Vary: Cookie</code> вже <strong>після</strong> декоратора, тож <code>cache_page</code> його не бачить.</p>
+</details>
+<p>Сказати про cookie можна самому — <code>@vary_on_cookie</code> під <code>@cache_page</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nd">@login_required</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nd">@cache_page</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nd">@vary_on_cookie</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">me</span><span class="p">(</span><span class="n">request</span><span class="p">):</span> <span class="o">...</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>== + vary_on_cookie
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>   olena
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    view виконується
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>   -&gt; Кабінет: olena
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>   taras
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    view виконується
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>   -&gt; Кабінет: taras
+</code></pre></div>
+<p>Витоку немає. Але сторінку важко очистити вручну, а забутий рядок знову покаже чужі дані. Для персонального краще наступні два рівні.</p>
+<h3 id="template-fragment">Фрагмент шаблону: ключ видно в тегу<a class="headerlink" href="#template-fragment" title="Permanent link">&para;</a></h3>
+<p>У кабінеті мами важкий лише блок статистики. Його й кешуємо:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cp">{%</span> <span class="k">load</span> <span class="nv">cache</span> <span class="cp">%}</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="x">&lt;h1&gt;Мій кабінет&lt;/h1&gt;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="cp">{%</span> <span class="k">cache</span> <span class="m">300</span> <span class="nv">user_statistics</span> <span class="nv">request.user.pk</span> <span class="cp">%}</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="x">    &lt;p&gt;Кількість нотаток: </span><span class="cp">{{</span> <span class="nv">count</span> <span class="cp">}}</span><span class="x">&lt;/p&gt;</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="cp">{%</span> <span class="k">endcache</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>300 — час життя, <code>user_statistics</code> — ім'я фрагмента, решта аргументів робить ключ унікальним. Три рендери: користувач 1 з <code>count=42</code>, він же з <code>count=43</code>, користувач 2 з <code>count=7</code>. Перше число — частина поза кешем:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>1|42 2|42 3|7
+</code></pre></div>
+<p>Другий рендер показав старі 42, а користувач 2 отримав свої 7. Видалити фрагмент із service можна за тим самим ім'ям:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_template_fragment_key</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">make_template_fragment_key</span><span class="p">(</span><span class="s2">"user_statistics"</span><span class="p">,</span> <span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">]))</span>
+</code></pre></div>
+<p>Після видалення той самий шаблон показав <code>43</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Кеш фрагмента не скасовує запит</p>
+<p>Якщо view порахувала <code>count</code> і передала в шаблон, база вже попрацювала: зекономлено лише рендер. Щоб зекономити й запит, передай лінивий QuerySet або функцію, яку шаблон викличе всередині <code>{% cache %}</code>, чи кешуй у selector.</p>
+</div>
+<h3 id="on-commit">Дані: Cache-Aside і <code>on_commit</code><a class="headerlink" href="#on-commit" title="Permanent link">&para;</a></h3>
+<p>Те, що робить <code>get_note_stats</code> <a href="#example">вище</a>, має назву — <strong>Cache-Aside</strong>: спершу спитай кеш, немає — порахуй і поклади. Лишилося одне слабке місце: коли саме видаляти ключ.</p>
+<details class="question">
+<summary>Подумай: service у транзакції змінив нотатку і видалив ключ, але <code>COMMIT</code> ще не було. У цю мить кабінет відкриває інший запит. Що потрапить у кеш?</summary>
+<p>Старе значення. Інший запит не бачить незафіксованих змін: він рахує старі числа і кладе їх у щойно спорожнений кеш. Потім відбувається <code>COMMIT</code>, а старі числа живуть до кінця TTL.</p>
+</details>
+<p><code>transaction.on_commit</code> відкладає видалення до успішного <code>COMMIT</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nd">@transaction</span><span class="o">.</span><span class="n">atomic</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_note</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">is_pinned</span><span class="o">=</span><span class="n">is_pinned</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">transaction</span><span class="o">.</span><span class="n">on_commit</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">stats_key</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="p">)))</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="k">return</span> <span class="n">note</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>одразу до commit: None
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>одразу після commit: None
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>on_commit до commit: старе
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>on_commit після commit: None
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>rollback: старе
+</code></pre></div>
+<p>Останній рядок теж правильний: транзакцію відкочено, дані не змінились, і видаляти нічого. Поза транзакцією <code>on_commit</code> виконує функцію одразу.</p>
+<div class="admonition warning">
+<p class="admonition-title">Тести</p>
+<p><code>TestCase</code> загортає тест у транзакцію, якої ніколи не фіксує, тож <code>on_commit</code> мовчить. Загорни виклик service у <code>with self.captureOnCommitCallbacks(execute=True):</code>.</p>
+</div>
+<h3 id="cached-sessions">Сесії теж можуть жити в Redis<a class="headerlink" href="#cached-sessions" title="Permanent link">&para;</a></h3>
+<p>Кожен запит користувача, який увійшов, читає його сесію з таблиці <code>django_session</code>. Один рядок у <code>settings.py</code> прибирає цей <code>SELECT</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">SESSION_ENGINE</span> <span class="o">=</span> <span class="s2">"django.contrib.sessions.backends.cached_db"</span>
+</code></pre></div>
+<p><code>cached_db</code> пише сесію і в базу, і в кеш, а читає спершу з кешу. Дмитро дивиться, до яких таблиць іде <code>GET /me/</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>кеш є: ['auth_user']
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>після cache.clear(): ['django_session', 'auth_user']
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>ще раз: ['auth_user']
+</code></pre></div>
+<p>Після <code>cache.clear()</code> ніхто не вийшов із системи: сесію прочитано з бази і знову покладено в кеш. З <code>backends.cache</code> (лише кеш) очищення розлогінило б усіх.</p>
+<h3 id="cache-abstraction">Один інтерфейс, різні сховища<a class="headerlink" href="#cache-abstraction" title="Permanent link">&para;</a></h3>
+<p>Middleware, декоратор, тег і selector звертаються до одного <code>django.core.cache</code>, а він — до того бекенда, який названо в <code>CACHES</code>:</p>
+<pre class="mermaid"><code>flowchart TD
+    classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
+    classDef success  fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1a1a1a;
+    M["middleware"] --&gt; API["Django Cache API"]
+    D["@cache_page"] --&gt; API
+    T["{% cache %}"] --&gt; API
+    S["selector, service"] --&gt; API
+    API --&gt; R["Redis"]
+    API --&gt; MC["Memcached"]
+    API --&gt; L["пам'ять процесу"]
+    class M,D,T,S step
+    class API success
+    class R,MC,L step</code></pre>
+<p>Redis — сховище, Cache API — абстракція, middleware і декоратор — способи її застосувати. Саме тому Дмитро пише код на <code>LocMemCache</code>, а на сервері вмикає Redis, не чіпаючи selectors.</p>
+<table>
+<thead>
+<tr>
+<th>Ідея</th>
+<th>Де вона тут</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decorator</td>
+<td><code>cache_page(60)(view)</code> додає поведінку, не змінюючи view</td>
+</tr>
+<tr>
+<td>Chain of Responsibility</td>
+<td><code>FetchFromCacheMiddleware</code> може відповісти сам і не пустити запит далі</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>бекенд обирають у <code>CACHES</code>, код той самий</td>
+</tr>
+<tr>
+<td>Dependency Inversion</td>
+<td>selector залежить від <code>cache</code>, а не від клієнта Redis</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Правило.</strong> Публічне й однакове для всіх — <code>@cache_page</code>. Персональне — ключ з <code>user_id</code> у selector або фрагмент з <code>request.user.pk</code>. Весь сайт — лише <code>UpdateCache</code> першим, <code>FetchFromCache</code> останнім, і перевіряй <strong>двома різними користувачами</strong>, а не двома оновленнями сторінки.</p>
+</blockquote>
+<hr />
 <h2 id="notes-chat-app">Де кеш доречний у Notes Chat App<a class="headerlink" href="#notes-chat-app" title="Permanent link">&para;</a></h2>
 <p>Кандидати — ті місця, де багато однакових читань і рідкі зміни:</p>
 <table>
@@ -5761,11 +6129,11 @@
 <hr />
 <h2 id="mistakes">Типові помилки<a class="headerlink" href="#mistakes" title="Permanent link">&para;</a></h2>
 <h3 id="1-ключ-без-user_id">1. Ключ без <code>user_id</code><a class="headerlink" href="#1-ключ-без-user_id" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">cache</span><span class="o">.</span><span class="n">get_or_set</span><span class="p">(</span><span class="s2">"notes:stats"</span><span class="p">,</span> <span class="n">compute</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>   <span class="c1"># ❌ одне значення на всіх</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">cache</span><span class="o">.</span><span class="n">get_or_set</span><span class="p">(</span><span class="s2">"notes:stats"</span><span class="p">,</span> <span class="n">compute</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>   <span class="c1"># ❌ одне значення на всіх</span>
 </code></pre></div>
 <p>Перший користувач заповнює кеш, решта п'ять хвилин бачать <strong>його</strong> числа. Для персональних даних ключ завжди містить ідентифікатор власника.</p>
 <h3 id="2-cache_page-на-персональній-сторінці">2. <code>@cache_page</code> на персональній сторінці<a class="headerlink" href="#2-cache_page-на-персональній-сторінці" title="Permanent link">&para;</a></h3>
-<p><code>@cache_page</code> на <code>dashboard</code> з <code>@login_required</code> закешує сторінку першого користувача і покаже її іншим. Персональні сторінки кешують фрагментами з <code>request.user.pk</code> у ключі або через низькорівневий API.</p>
+<p><code>@cache_page</code> на <code>dashboard</code> з <code>@login_required</code> закешує сторінку першого користувача і покаже її іншим — <a href="#cache-page-decorator">доведено запуском</a>. Персональні сторінки кешують фрагментами з <code>request.user.pk</code> у ключі або через низькорівневий API.</p>
 <h3 id="3-забули-видалити-ключ-в-одному-з-service-ів">3. Забули видалити ключ в одному з service-ів<a class="headerlink" href="#3-забули-видалити-ключ-в-одному-з-service-ів" title="Permanent link">&para;</a></h3>
 <p>Створення видаляє кеш, а архівування — ні. Лічильник «застрягає» до кінця TTL. Тому ключ будує одна функція (<code>stats_key</code>), і пошук по коду <code>stats_key(</code> показує всі місця, де вона має бути.</p>
 <h3 id="4-locmemcache-з-кількома-воркерами">4. <code>LocMemCache</code> з кількома воркерами<a class="headerlink" href="#4-locmemcache-з-кількома-воркерами" title="Permanent link">&para;</a></h3>
@@ -5776,10 +6144,10 @@
 <p>Кеш не очищується між тестами, як БД. Без <code>cache.clear()</code> у <code>setUp</code> тест бачить значення, покладене попереднім тестом.</p>
 <hr />
 <h2 id="debugging">Debugging<a class="headerlink" href="#debugging" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>          <span class="c1"># що зараз у кеші</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>       <span class="c1"># видалити один ключ</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>                        <span class="c1"># видалити все в цьому кеші</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>          <span class="c1"># що зараз у кеші</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"notes:stats:1"</span><span class="p">)</span>       <span class="c1"># видалити один ключ</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>                        <span class="c1"># видалити все в цьому кеші</span>
 </code></pre></div>
 <ul>
 <li><strong>Django Debug Toolbar</strong> (у Notes Chat App уже підключений) має панель <strong>Cache</strong>: скільки звернень до кешу, hit чи miss, які ключі.</li>
