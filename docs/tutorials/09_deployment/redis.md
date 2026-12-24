@@ -11,7 +11,7 @@
 ## Як RedisChannelLayer реалізує broadcast
 
 ```
-Worker 1 (Consumer Віктора)          Worker 2 (Consumer Олі)
+Worker 1 (Consumer Дмитра)           Worker 2 (Consumer Олени)
 ┌────────────────────────┐           ┌────────────────────────┐
 │  group_send(            │           │                        │
 │    "chat_group_7", ... │──────────►│  Redis pub/sub         │
@@ -19,15 +19,15 @@ Worker 1 (Consumer Віктора)          Worker 2 (Consumer Олі)
 └────────────────────────┘           │         │              │
                                      │         ▼              │
                                      │  chat_message()        │
-                                     │  send() → браузер Олі  │
+                                     │  send → браузер Олени  │
                                      └────────────────────────┘
 
 Redis як shared message broker:
-  Publish: Consumer Віктора → Redis LPUSH chat_group_7_msgs ...
-  Subscribe: Consumer Олі  ← Redis BRPOP chat_group_7_msgs
+  Publish: Consumer Дмитра → Redis LPUSH chat_group_7_msgs ...
+  Subscribe: Consumer Олени  ← Redis BRPOP chat_group_7_msgs
 ```
 
-Коли Віктор надсилає повідомлення, його Consumer викликає `group_send()` — публікує подію в Redis. Всі Consumer-и підписані на канал групи отримують подію і надсилають повідомлення до своїх браузерів. Оля бачить повідомлення Віктора в реальному часі навіть якщо їхні Consumer-и запущені на різних uvicorn processes.
+Коли Дмитро надсилає повідомлення, його Consumer викликає `group_send()` — публікує подію в Redis. Всі Consumer-и підписані на канал групи отримують подію і надсилають повідомлення до своїх браузерів. Олена бачить повідомлення Дмитра в реальному часі навіть якщо їхні Consumer-и запущені на різних uvicorn processes.
 
 ---
 

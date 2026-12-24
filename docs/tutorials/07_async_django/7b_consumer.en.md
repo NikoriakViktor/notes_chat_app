@@ -49,11 +49,11 @@ The browser opens the chat tab:
 receive()      — the browser of THIS connection sent a message
 chat_message() — the channel layer delivered a broadcast from any participant
 
-When Olya sends "Hi":
-  Olya's consumer:   receive() → group_send("chat_group_7", {...})
-  Olya's consumer:   chat_message() ← channel layer → send() → Olya's browser
-  Masha's consumer:  chat_message() ← channel layer → send() → Masha's browser
-  Viktor's consumer: chat_message() ← channel layer → send() → Viktor's browser
+When Olena sends "Hi":
+  Olena's consumer:  receive() → group_send("chat_group_7", {...})
+  Olena's consumer:  chat_message() ← channel layer → send() → Olena's browser
+  Taras's consumer:  chat_message() ← channel layer → send() → Taras's browser
+  Dmytro's consumer: chat_message() ← channel layer → send() → Dmytro's browser
 ```
 
 ---
@@ -348,29 +348,29 @@ group_send() → delivers to ALL subscribers of the group.
 
 Channel layer state for the chat of group 7:
   Group "chat_group_7":
-    ├── Viktor's consumer (channel_name: "specific.abc123")
-    ├── Olya's consumer   (channel_name: "specific.def456")
-    └── Masha's consumer  (channel_name: "specific.ghi789")
+    ├── Dmytro's consumer (channel_name: "specific.abc123")
+    ├── Olena's consumer  (channel_name: "specific.def456")
+    └── Taras's consumer  (channel_name: "specific.ghi789")
 ```
 
 ### The group_send flow
 
 ```
-Viktor sends "Hi":
+Dmytro sends "Hi":
 
-1. Viktor's consumer: receive("Hi")
-2. Viktor's consumer: group_send("chat_group_7", {
+1. Dmytro's consumer: receive("Hi")
+2. Dmytro's consumer: group_send("chat_group_7", {
        'type': 'chat_message',
        'message_id': 42,
-       'author': 'Viktor',
+       'author': 'Dmytro',
        'content': 'Hi',
        'timestamp': '2025-01-01T12:00:00',
    })
 
 3. The channel layer finds the group "chat_group_7"
-   → Viktor's consumer: chat_message(event) → send() → Viktor's browser
-   → Olya's consumer:   chat_message(event) → send() → Olya's browser
-   → Masha's consumer:  chat_message(event) → send() → Masha's browser
+   → Dmytro's consumer: chat_message(event) → send() → Dmytro's browser
+   → Olena's consumer:  chat_message(event) → send() → Olena's browser
+   → Taras's consumer:  chat_message(event) → send() → Taras's browser
 
 Result: "Hi" appears simultaneously in all three browsers.
 ```
@@ -395,20 +395,20 @@ automatically looks for the `chat_message()` method on the Consumer. A dot in th
 ```
 Channel layer state when 3 users have opened the chat of group 7:
 
-  Viktor's channel_name: "specific.abc123"
-  Olya's channel_name:   "specific.def456"
-  Masha's channel_name:  "specific.ghi789"
+  Dmytro's channel_name: "specific.abc123"
+  Olena's channel_name:  "specific.def456"
+  Taras's channel_name:  "specific.ghi789"
 
   group "chat_group_7" → subscribers: ["specific.abc123", "specific.def456", "specific.ghi789"]
 
-Olya sends "Hi":
-  Olya's consumer: group_send("chat_group_7", {type: "chat_message", content: "Hi"})
+Olena sends "Hi":
+  Olena's consumer: group_send("chat_group_7", {type: "chat_message", content: "Hi"})
                     │
                     ├── the channel layer finds all subscribers of chat_group_7
                     │
-                    ├── delivers the event to Viktor's consumer → chat_message() → send("Hi")
-                    ├── delivers the event to Olya's consumer   → chat_message() → send("Hi")
-                    └── delivers the event to Masha's consumer  → chat_message() → send("Hi")
+                    ├── delivers the event to Dmytro's consumer → chat_message() → send("Hi")
+                    ├── delivers the event to Olena's consumer  → chat_message() → send("Hi")
+                    └── delivers the event to Taras's consumer  → chat_message() → send("Hi")
 
 Result: "Hi" appears simultaneously in all three browsers.
 ```
@@ -511,7 +511,7 @@ sequenceDiagram
     participant DB as PostgreSQL
     participant L as Channel layer
     participant CM as Mark's consumer
-    participant CO as Olya's consumer
+    participant CO as Olena's consumer
     S->>DB: user_set.remove(Mark)
     DB-->>S: COMMIT
     S->>L: on_commit → group_send("chat_group_7",<br>member.removed, user_id=Mark)
@@ -533,26 +533,26 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Viktor's browser (JS)
-    participant Viktor_WS as Viktor's consumer
+    participant Dmytro_JS as Dmytro's browser (JS)
+    participant Dmytro_WS as Dmytro's consumer
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Olya's consumer
-    participant Olya_JS as Olya's browser (JS)
+    participant Olena_WS as Olena's consumer
+    participant Olena_JS as Olena's browser (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Hi!"})
-    Viktor_WS->>DB: check_access(): still allowed?
-    DB-->>Viktor_WS: 'ok'
-    Viktor_WS->>DB: save_message() via database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Hi!"})
+    Dmytro_WS->>DB: check_access(): still allowed?
+    DB-->>Dmytro_WS: 'ok'
+    Dmytro_WS->>DB: save_message() via database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Hi!" appears simultaneously in both browsers
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Hi!" appears simultaneously in both browsers
 ```
 
 This whole path happens **without a single HTTP request**. Only WebSocket frames.

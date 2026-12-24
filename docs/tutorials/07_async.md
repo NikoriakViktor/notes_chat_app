@@ -91,13 +91,13 @@ WebSocket (після handshake):
   Browser ════════════ PERSISTENT TCP ════════════ Server
   ↑ Будь-яка сторона може надіслати дані в будь-який момент
 
-  Viktor: ws.send({content: "Привіт!"}) ──────────► consumer.receive()
+  Dmytro: ws.send({content: "Привіт!"}) ──────────► consumer.receive()
                                                           │
                                                      group_send()
                                                           │
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Оля
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Маша
-          ws.onmessage ◄── consumer.send() ◄─────────────┘ Віктор
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Олена
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Тарас
+          ws.onmessage ◄── consumer.send() ◄─────────────┘ Дмитро
 ```
 
 ### Браузерний WebSocket API
@@ -484,11 +484,11 @@ Consumer — аналог view, але:
 receive()      — браузер ЦЬОГО з'єднання надіслав повідомлення
 chat_message() — channel layer доставив broadcast від будь-якого учасника
 
-Коли Оля надсилає "Привіт":
-  Consumer Олі:     receive() → group_send("chat_group_7", {...})
-  Consumer Олі:     chat_message() ← channel layer → send() → браузер Олі
-  Consumer Маші:    chat_message() ← channel layer → send() → браузер Маші
-  Consumer Віктора: chat_message() ← channel layer → send() → браузер Віктора
+Коли Олена надсилає "Привіт":
+  Consumer Олени:   receive() → group_send("chat_group_7", {...})
+  Consumer Олени:   chat_message() ← channel layer → send() → браузер Олени
+  Consumer Тараса:  chat_message() ← channel layer → send() → браузер Тараса
+  Consumer Дмитра:  chat_message() ← channel layer → send() → браузер Дмитра
 ```
 
 ---
@@ -631,28 +631,28 @@ group_send() → доставляє до ВСІХ підписників гру�
 
 Стан channel layer для чату групи 7:
   Group "chat_group_7":
-    ├── Consumer Віктора (channel_name: "specific.abc123")
-    ├── Consumer Олі     (channel_name: "specific.def456")
-    └── Consumer Маші    (channel_name: "specific.ghi789")
+    ├── Consumer Дмитра  (channel_name: "specific.abc123")
+    ├── Consumer Олени   (channel_name: "specific.def456")
+    └── Consumer Тараса  (channel_name: "specific.ghi789")
 ```
 
 ### group_send flow
 
 ```
-Віктор надсилає "Привіт":
+Дмитро надсилає "Привіт":
 
-1. Consumer Віктора: receive("Привіт")
-2. Consumer Віктора: group_send("chat_group_7", {
+1. Consumer Дмитра: receive("Привіт")
+2. Consumer Дмитра: group_send("chat_group_7", {
        'type': 'chat_message',
-       'author': 'Viktor',
+       'author': 'Dmytro',
        'content': 'Привіт',
        'timestamp': '2025-01-01T12:00:00',
    })
 
 3. Channel layer знаходить групу "chat_group_7"
-   → Consumer Віктора: chat_message(event) → send() → браузер Віктора
-   → Consumer Олі:     chat_message(event) → send() → браузер Олі
-   → Consumer Маші:    chat_message(event) → send() → браузер Маші
+   → Consumer Дмитра:  chat_message(event) → send() → браузер Дмитра
+   → Consumer Олени:   chat_message(event) → send() → браузер Олени
+   → Consumer Тараса:  chat_message(event) → send() → браузер Тараса
 
 Результат: "Привіт" з'являється одночасно у всіх трьох браузерах.
 ```

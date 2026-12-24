@@ -11,7 +11,7 @@ What you already have: Django and PostgreSQL in Compose. What this page adds: **
 ## How RedisChannelLayer implements broadcast
 
 ```
-Worker 1 (Viktor's Consumer)         Worker 2 (Olia's Consumer)
+Worker 1 (Dmytro's Consumer)         Worker 2 (Olena's Consumer)
 ┌────────────────────────┐           ┌────────────────────────┐
 │  group_send(            │           │                        │
 │    "chat_group_7", ... │──────────►│  Redis pub/sub         │
@@ -19,15 +19,15 @@ Worker 1 (Viktor's Consumer)         Worker 2 (Olia's Consumer)
 └────────────────────────┘           │         │              │
                                      │         ▼              │
                                      │  chat_message()        │
-                                     │  send() → Olia's browser│
+                                     │  send → Olena's browser│
                                      └────────────────────────┘
 
 Redis as a shared message broker:
-  Publish: Viktor's Consumer → Redis LPUSH chat_group_7_msgs ...
-  Subscribe: Olia's Consumer ← Redis BRPOP chat_group_7_msgs
+  Publish: Dmytro's Consumer → Redis LPUSH chat_group_7_msgs ...
+  Subscribe: Olena's Consumer ← Redis BRPOP chat_group_7_msgs
 ```
 
-When Viktor sends a message, his Consumer calls `group_send()`, which publishes an event to Redis. All Consumers subscribed to the group's channel receive the event and send the message to their browsers. Olia sees Viktor's message in real time even if their Consumers are running in different uvicorn processes.
+When Dmytro sends a message, his Consumer calls `group_send()`, which publishes an event to Redis. All Consumers subscribed to the group's channel receive the event and send the message to their browsers. Olena sees Dmytro's message in real time even if their Consumers are running in different uvicorn processes.
 
 ---
 

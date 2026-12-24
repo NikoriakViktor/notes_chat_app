@@ -17,7 +17,7 @@ HTTP (classic):
 ```
 
 **The problem for chat:** the server cannot send a message to the browser FIRST.
-If Olya writes "Hi", Viktor's browser only learns about it on its next
+If Olena writes "Hi", Dmytro's browser only learns about it on its next
 request. When should that next request happen? We don't know.
 
 ### Two "hacky" workarounds over HTTP
@@ -68,13 +68,13 @@ WebSocket (after the handshake):
   Browser ════════════ PERSISTENT TCP ════════════ Server
   ↑ Either side can send data at any moment
 
-  Viktor: ws.send({content: "Hi!"}) ──────────────► consumer.receive()
+  Dmytro: ws.send({content: "Hi!"}) ──────────────► consumer.receive()
                                                           │
                                                      group_send()
                                                           │
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Olya
-          ws.onmessage ◄── consumer.send() ◄─────────────┤ Masha
-          ws.onmessage ◄── consumer.send() ◄─────────────┘ Viktor
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Olena
+          ws.onmessage ◄── consumer.send() ◄─────────────┤ Taras
+          ws.onmessage ◄── consumer.send() ◄─────────────┘ Dmytro
 ```
 
 ### The browser WebSocket API

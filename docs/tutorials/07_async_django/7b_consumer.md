@@ -49,11 +49,11 @@ Consumer — аналог view, але:
 receive()      — браузер ЦЬОГО з'єднання надіслав повідомлення
 chat_message() — channel layer доставив broadcast від будь-якого учасника
 
-Коли Оля надсилає "Привіт":
-  Consumer Олі:     receive() → group_send("chat_group_7", {...})
-  Consumer Олі:     chat_message() ← channel layer → send() → браузер Олі
-  Consumer Маші:    chat_message() ← channel layer → send() → браузер Маші
-  Consumer Віктора: chat_message() ← channel layer → send() → браузер Віктора
+Коли Олена надсилає "Привіт":
+  Consumer Олени:   receive() → group_send("chat_group_7", {...})
+  Consumer Олени:   chat_message() ← channel layer → send() → браузер Олени
+  Consumer Тараса:  chat_message() ← channel layer → send() → браузер Тараса
+  Consumer Дмитра:  chat_message() ← channel layer → send() → браузер Дмитра
 ```
 
 ---
@@ -348,29 +348,29 @@ group_send() → доставляє до ВСІХ підписників гру�
 
 Стан channel layer для чату групи 7:
   Group "chat_group_7":
-    ├── Consumer Віктора (channel_name: "specific.abc123")
-    ├── Consumer Олі     (channel_name: "specific.def456")
-    └── Consumer Маші    (channel_name: "specific.ghi789")
+    ├── Consumer Дмитра  (channel_name: "specific.abc123")
+    ├── Consumer Олени   (channel_name: "specific.def456")
+    └── Consumer Тараса  (channel_name: "specific.ghi789")
 ```
 
 ### group_send flow
 
 ```
-Віктор надсилає "Привіт":
+Дмитро надсилає "Привіт":
 
-1. Consumer Віктора: receive("Привіт")
-2. Consumer Віктора: group_send("chat_group_7", {
+1. Consumer Дмитра: receive("Привіт")
+2. Consumer Дмитра: group_send("chat_group_7", {
        'type': 'chat_message',
        'message_id': 42,
-       'author': 'Viktor',
+       'author': 'Dmytro',
        'content': 'Привіт',
        'timestamp': '2025-01-01T12:00:00',
    })
 
 3. Channel layer знаходить групу "chat_group_7"
-   → Consumer Віктора: chat_message(event) → send() → браузер Віктора
-   → Consumer Олі:     chat_message(event) → send() → браузер Олі
-   → Consumer Маші:    chat_message(event) → send() → браузер Маші
+   → Consumer Дмитра:  chat_message(event) → send() → браузер Дмитра
+   → Consumer Олени:   chat_message(event) → send() → браузер Олени
+   → Consumer Тараса:  chat_message(event) → send() → браузер Тараса
 
 Результат: "Привіт" з'являється одночасно у всіх трьох браузерах.
 ```
@@ -395,20 +395,20 @@ group_send(room, {'type': 'typing.indicator', ...}) → Consumer.typing_indicato
 ```
 Стан channel layer коли 3 юзери відкрили чат групи 7:
 
-  channel_name Віктора: "specific.abc123"
-  channel_name Олі:     "specific.def456"
-  channel_name Маші:    "specific.ghi789"
+  channel_name Дмитра:  "specific.abc123"
+  channel_name Олени:   "specific.def456"
+  channel_name Тараса:  "specific.ghi789"
 
   group "chat_group_7" → підписники: ["specific.abc123", "specific.def456", "specific.ghi789"]
 
-Оля надсилає "Привіт":
-  consumer Олі: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
+Олена надсилає "Привіт":
+  consumer Олени: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
                     │
                     ├── channel layer знаходить усіх підписників chat_group_7
                     │
-                    ├── доставляє event у consumer Віктора → chat_message() → send("Привіт")
-                    ├── доставляє event у consumer Олі    → chat_message() → send("Привіт")
-                    └── доставляє event у consumer Маші   → chat_message() → send("Привіт")
+                    ├── доставляє event у consumer Дмитра → chat_message() → send("Привіт")
+                    ├── доставляє event у consumer Олени  → chat_message() → send("Привіт")
+                    └── доставляє event у consumer Тараса → chat_message() → send("Привіт")
 
 Результат: "Привіт" з'являється одночасно у всіх трьох браузерах.
 ```
@@ -511,7 +511,7 @@ sequenceDiagram
     participant DB as PostgreSQL
     participant L as Channel layer
     participant CM as Consumer Марка
-    participant CO as Consumer Олі
+    participant CO as Consumer Олени
     S->>DB: user_set.remove(Марко)
     DB-->>S: COMMIT
     S->>L: on_commit → group_send("chat_group_7",<br>member.removed, user_id=Марко)
@@ -533,26 +533,26 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Браузер Віктора (JS)
-    participant Viktor_WS as Consumer Віктора
+    participant Dmytro_JS as Браузер Дмитра (JS)
+    participant Dmytro_WS as Consumer Дмитра
     participant ChannelLayer as Channel layer
-    participant Olya_WS as Consumer Олі
-    participant Olya_JS as Браузер Олі (JS)
+    participant Olena_WS as Consumer Олени
+    participant Olena_JS as Браузер Олени (JS)
     participant DB as PostgreSQL
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS->>DB: check_access() — доступ ще є?
-    DB-->>Viktor_WS: 'ok'
-    Viktor_WS->>DB: save_message() через database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Привіт!"})
+    Dmytro_WS->>DB: check_access() — доступ ще є?
+    DB-->>Dmytro_WS: 'ok'
+    Dmytro_WS->>DB: save_message() через database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Привіт!" з'являється одночасно в обох браузерах
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Привіт!" з'являється одночасно в обох браузерах
 ```
 
 Весь цей шлях — **без жодного HTTP запиту**. Тільки WebSocket frames.

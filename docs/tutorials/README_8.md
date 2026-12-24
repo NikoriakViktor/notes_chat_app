@@ -961,7 +961,7 @@ HTTP flow (класичний):
 ```
 
 **Проблема для чату:** сервер не може ПЕРШИМ надіслати повідомлення браузеру.
-Якщо Оля пише "Привіт" — браузер Віктора дізнається про це лише при наступному
+Якщо Олена пише "Привіт" — браузер Дмитра дізнається про це лише при наступному
 запиті. Коли зробити наступний запит? Не знаємо.
 
 Два "костильних" вирішення через HTTP — і чому вони погані:
@@ -992,9 +992,9 @@ WebSocket flow:
   ↑ Будь-яка сторона може надіслати дані в будь-який момент
   ↑ Одне з'єднання живе весь час поки відкрита вкладка
 
-  Оля:    ws.send({content: "Привіт!"})  ──────────────► consumer.receive()
-  Сервер: consumer.send({author: "Оля"}) ──────────────► ws.onmessage (у браузері Віктора)
-  Сервер: consumer.send({author: "Оля"}) ──────────────► ws.onmessage (у браузері Маші)
+  Олена:  ws.send({content: "Привіт!"})  ──────────────► consumer.receive()
+  Сервер: consumer.send({author: "Олена"}) ──────────────► ws.onmessage (у браузері Дмитра)
+  Сервер: consumer.send({author: "Олена"}) ──────────────► ws.onmessage (у браузері Тараса)
 ```
 
 Браузерний WebSocket API — вбудований, без бібліотек:
@@ -1196,20 +1196,20 @@ async def chat_message(self, event):
 ```
 Стан channel layer коли 3 юзери відкрили чат групи 7:
 
-  channel_name Віктора: "specific.abc123"
-  channel_name Олі:     "specific.def456"
-  channel_name Маші:    "specific.ghi789"
+  channel_name Дмитра:  "specific.abc123"
+  channel_name Олени:   "specific.def456"
+  channel_name Тараса:  "specific.ghi789"
 
   group "chat_group_7" → підписники: ["specific.abc123", "specific.def456", "specific.ghi789"]
 
-Оля надсилає "Привіт":
-  consumer Олі: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
+Олена надсилає "Привіт":
+  consumer Олени: group_send("chat_group_7", {type: "chat_message", content: "Привіт"})
                     │
                     ├── channel layer знаходить усіх підписників chat_group_7
                     │
-                    ├── доставляє event у consumer Віктора → chat_message() → send("Привіт")
-                    ├── доставляє event у consumer Олі    → chat_message() → send("Привіт")
-                    └── доставляє event у consumer Маші   → chat_message() → send("Привіт")
+                    ├── доставляє event у consumer Дмитра → chat_message() → send("Привіт")
+                    ├── доставляє event у consumer Олени  → chat_message() → send("Привіт")
+                    └── доставляє event у consumer Тараса → chat_message() → send("Привіт")
 
 Результат: "Привіт" з'являється одночасно у всіх трьох браузерах.
 ```
@@ -1308,24 +1308,24 @@ wrapper.innerHTML = `<div class="chat-content">${escapeHtml(data.content)}</div>
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Браузер Віктора (JS)
-    participant Viktor_WS as Consumer Віктора
+    participant Dmytro_JS as Браузер Дмитра (JS)
+    participant Dmytro_WS as Consumer Дмитра
     participant ChannelLayer as InMemoryChannelLayer
-    participant Olya_WS as Consumer Олі
-    participant Olya_JS as Браузер Олі (JS)
+    participant Olena_WS as Consumer Олени
+    participant Olena_JS as Браузер Олени (JS)
     participant DB as SQLite
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Привіт!"})
-    Viktor_WS->>DB: save_message() через database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Привіт!"})
+    Dmytro_WS->>DB: save_message() через database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Привіт!" з'являється одночасно в обох браузерах
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Привіт!" з'являється одночасно в обох браузерах
 ```
 
 Весь цей шлях — **без жодного HTTP запиту**. Тільки WebSocket frames.

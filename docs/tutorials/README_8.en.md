@@ -961,7 +961,7 @@ HTTP flow (classic):
 ```
 
 **The problem for a chat:** the server can't send a message to the browser FIRST.
-If Olya writes "Hi", Viktor's browser learns about it only on the next
+If Olena writes "Hi", Dmytro's browser learns about it only on the next
 request. When should the next request be made? We don't know.
 
 Two "hacky" HTTP-based workarounds — and why they're bad:
@@ -992,9 +992,9 @@ WebSocket flow:
   ↑ Either side can send data at any moment
   ↑ One connection lives the whole time the tab is open
 
-  Olya:   ws.send({content: "Hi!"})       ──────────────► consumer.receive()
-  Server: consumer.send({author: "Olya"}) ──────────────► ws.onmessage (in Viktor's browser)
-  Server: consumer.send({author: "Olya"}) ──────────────► ws.onmessage (in Masha's browser)
+  Olena:  ws.send({content: "Hi!"})       ──────────────► consumer.receive()
+  Server: consumer.send({author: "Olena"}) ──────────────► ws.onmessage (in Dmytro's browser)
+  Server: consumer.send({author: "Olena"}) ──────────────► ws.onmessage (in Taras's browser)
 ```
 
 The browser WebSocket API is built in, no libraries needed:
@@ -1196,20 +1196,20 @@ automatically looks for the `chat_message()` method in the Consumer. A dot in th
 ```
 Channel layer state when 3 users have opened the chat of group 7:
 
-  Viktor's channel_name: "specific.abc123"
-  Olya's channel_name:   "specific.def456"
-  Masha's channel_name:  "specific.ghi789"
+  Dmytro's channel_name: "specific.abc123"
+  Olena's channel_name:  "specific.def456"
+  Taras's channel_name:  "specific.ghi789"
 
   group "chat_group_7" → subscribers: ["specific.abc123", "specific.def456", "specific.ghi789"]
 
-Olya sends "Hi":
-  Olya's consumer: group_send("chat_group_7", {type: "chat_message", content: "Hi"})
+Olena sends "Hi":
+  Olena's consumer: group_send("chat_group_7", {type: "chat_message", content: "Hi"})
                     │
                     ├── the channel layer finds all subscribers of chat_group_7
                     │
-                    ├── delivers the event to Viktor's consumer → chat_message() → send("Hi")
-                    ├── delivers the event to Olya's consumer   → chat_message() → send("Hi")
-                    └── delivers the event to Masha's consumer  → chat_message() → send("Hi")
+                    ├── delivers the event to Dmytro's consumer → chat_message() → send("Hi")
+                    ├── delivers the event to Olena's consumer  → chat_message() → send("Hi")
+                    └── delivers the event to Taras's consumer  → chat_message() → send("Hi")
 
 Result: "Hi" appears simultaneously in all three browsers.
 ```
@@ -1308,24 +1308,24 @@ and obtain the cookies of all chat participants (Session Hijacking).
 
 ```mermaid
 sequenceDiagram
-    participant Viktor_JS as Viktor's browser (JS)
-    participant Viktor_WS as Viktor's Consumer
+    participant Dmytro_JS as Dmytro's browser (JS)
+    participant Dmytro_WS as Dmytro's Consumer
     participant ChannelLayer as InMemoryChannelLayer
-    participant Olya_WS as Olya's Consumer
-    participant Olya_JS as Olya's browser (JS)
+    participant Olena_WS as Olena's Consumer
+    participant Olena_JS as Olena's browser (JS)
     participant DB as SQLite
 
-    Viktor_JS->>Viktor_WS: ws.send({content: "Hi!"})
-    Viktor_WS->>DB: save_message() via database_sync_to_async
-    DB-->>Viktor_WS: ChatMessage(id=42, timestamp=...)
-    Viktor_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
+    Dmytro_JS->>Dmytro_WS: ws.send({content: "Hi!"})
+    Dmytro_WS->>DB: save_message() via database_sync_to_async
+    DB-->>Dmytro_WS: ChatMessage(id=42, timestamp=...)
+    Dmytro_WS->>ChannelLayer: group_send("chat_group_7", {type:"chat_message", ...})
     par channel layer broadcast
-        ChannelLayer->>Viktor_WS: chat_message(event)
-        ChannelLayer->>Olya_WS: chat_message(event)
+        ChannelLayer->>Dmytro_WS: chat_message(event)
+        ChannelLayer->>Olena_WS: chat_message(event)
     end
-    Viktor_WS->>Viktor_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Olya_WS->>Olya_JS: ws.onmessage({type:"message", author:"Viktor", ...})
-    Note over Viktor_JS,Olya_JS: "Hi!" appears simultaneously in both browsers
+    Dmytro_WS->>Dmytro_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Olena_WS->>Olena_JS: ws.onmessage({type:"message", author:"Dmytro", ...})
+    Note over Dmytro_JS,Olena_JS: "Hi!" appears simultaneously in both browsers
 ```
 
 This whole path happens **without a single HTTP request**. Only WebSocket frames.

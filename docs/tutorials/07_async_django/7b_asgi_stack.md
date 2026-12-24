@@ -159,7 +159,7 @@ Consumer:
     'url_route': {
         'kwargs': {'group_pk': '7'}   # ← з URL pattern
     },
-    'user': <User: viktor>,           # ← AuthMiddlewareStack завантажив
+    'user': <User: dmytro>,           # ← AuthMiddlewareStack завантажив
     'headers': [...],                 # ← заголовки handshake request
     'session': <Session>,             # ← Django session
 }

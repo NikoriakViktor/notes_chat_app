@@ -22,8 +22,8 @@ Async event loop обслуговує ТИСЯЧІ таких з'єднань о
 
 ЯК CHANNEL LAYER ДОСТАВЛЯЄ ПОВІДОМЛЕННЯ?
 ─────────────────────────────────────────
-  Consumer Viktor:              Consumer Оля:
-    scope['user'] = Viktor       scope['user'] = Оля
+  Consumer Дмитро:              Consumer Олена:
+    scope['user'] = Дмитро       scope['user'] = Олена
 
     connect():                   connect():
       group_add(                   group_add(
@@ -43,7 +43,7 @@ Async event loop обслуговує ТИСЯЧІ таких з'єднань о
           │                 │
       send("Привіт")   send("Привіт")
           │                 │
-      Browser Viktor   Browser Оля
+      Browser Дмитро   Browser Олена
 
 ЧОМУ database_sync_to_async?
 ─────────────────────────────

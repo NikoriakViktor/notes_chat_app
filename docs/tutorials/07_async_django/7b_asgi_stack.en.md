@@ -159,7 +159,7 @@ In ASGI, `scope` is a dictionary with the connection's metadata. It is the equiv
     'url_route': {
         'kwargs': {'group_pk': '7'}   # ← from the URL pattern
     },
-    'user': <User: viktor>,           # ← loaded by AuthMiddlewareStack
+    'user': <User: dmytro>,           # ← loaded by AuthMiddlewareStack
     'headers': [...],                 # ← handshake request headers
     'session': <Session>,             # ← Django session
 }
