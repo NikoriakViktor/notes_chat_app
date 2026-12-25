@@ -1,5 +1,7 @@
 # Notes Chat App — Django book
 
+![The Python and Django logos with the line Web development, perfected](assets/img/django-web-development.webp){ width="1536" height="1024" style="height:auto;border-radius:12px" }
+
 **Author:** Viktor Nikoriak · text — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code — MIT
 
 An educational project: from HTTP to a production-ready Django application with a WebSocket chat.

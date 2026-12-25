@@ -1,5 +1,7 @@
 # Notes Chat App — книга Django
 
+![Логотипи Python і Django, підпис Web development, perfected](assets/img/django-web-development.webp){ width="1536" height="1024" style="height:auto;border-radius:12px" }
+
 **Автор:** Viktor Nikoriak · текст — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.uk), код — MIT
 
 Навчальний проєкт: від HTTP до production-ready Django застосунку з WebSocket чатом.
