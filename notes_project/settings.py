@@ -8,8 +8,11 @@ Django settings — notes_chat_app
 """
 
 import os
-import re
 from pathlib import Path
+
+from django.urls import reverse_lazy
+
+from notes_project.database_url import database_from_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -48,11 +51,20 @@ if _ngrok_domain:
     CSRF_TRUSTED_ORIGINS.append(f'https://{_ngrok_domain}')
     ALLOWED_HOSTS.append(_ngrok_domain)
 
+# Render сам передає адресу сервісу: https://render.com/docs/environment-variables
+_render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+if _render_host:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{_render_host}")
+    ALLOWED_HOSTS.append(_render_host)
+
 INSTALLED_APPS = [
     # ── daphne ПЕРШИМ — перевизначає runserver щоб він запускався через ASGI.
     # Без цього python manage.py runserver використовує WSGI і WebSocket не працює.
     # pip install daphne>=4.0
     "daphne",
+    # ── Unfold — оформлення адмінки. Має стояти ДО django.contrib.admin: шаблони
+    # шукаються за порядком застосунків, і перемагає перший знайдений.
+    "unfold",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -143,6 +155,46 @@ ASGI_APPLICATION = "notes_project.asgi.application"
 #   Terminal 1: python manage.py runserver          → http://127.0.0.1:8000
 #   Terminal 2: uvicorn ... --port 8001             → http://127.0.0.1:8001
 
+# ── Адмінка (django-unfold) ──────────────────────────────────────────────────────
+def _admin_link(title, icon, model, app="notes_app"):
+    return {
+        "title": title,
+        "icon": icon,       # https://fonts.google.com/icons
+        "link": reverse_lazy(f"admin:{app}_{model}_changelist"),
+        # пункт меню бачить лише той, хто має право переглядати цю модель
+        "permission": lambda request: request.user.has_perm(f"{app}.view_{model}"),
+    }
+
+
+UNFOLD = {
+    "SITE_TITLE": "CrispyNotes",
+    "SITE_HEADER": "CrispyNotes",
+    "SITE_SUBHEADER": "Адмінка",
+    "SITE_SYMBOL": "edit_note",
+    "SITE_URL": "/notes/",
+    "SIDEBAR": {
+        "show_search": True,
+        "navigation": [
+            {"title": "Нотатки", "items": [
+                _admin_link("Нотатки", "description", "note"),
+                _admin_link("Записники", "book", "notebook"),
+                _admin_link("Теги", "sell", "tag"),
+                _admin_link("Нагадування", "notifications", "reminder"),
+            ]},
+            {"title": "Списки", "items": [
+                _admin_link("Справи", "checklist", "todolist"),
+                _admin_link("Покупки", "shopping_cart", "shoppinglist"),
+            ]},
+            {"title": "Люди", "items": [
+                _admin_link("Чат", "chat", "chatmessage"),
+                _admin_link("Власники груп", "shield_person", "groupownership"),
+                _admin_link("Користувачі", "person", "user", app="auth"),
+                _admin_link("Групи", "group", "group", app="auth"),
+            ]},
+        ],
+    },
+}
+
 # ── Messages → Bootstrap alert variants ─────────────────────────────────────────
 from django.contrib.messages import constants as messages_constants
 MESSAGE_TAGS = {
@@ -157,21 +209,7 @@ _DATABASE_URL = os.environ.get("DATABASE_URL")
 if not _DATABASE_URL:
     raise Exception("DATABASE_URL не встановлено. Запускай через docker compose.")
 
-_m = re.match(r"postgres://([^:]+):([^@]+)@([^:]+):(\d+)/(.+)", _DATABASE_URL)
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": _m.group(5),
-        "USER": _m.group(1),
-        "PASSWORD": _m.group(2),
-        "HOST": _m.group(3),
-        "PORT": _m.group(4),
-        # CONN_MAX_AGE = 0: вимикаємо persistent DB connections.
-        # В async-режимі одне з'єднання може бути використане одночасно
-        # кількома coroutines, що призводить до race conditions.
-        "CONN_MAX_AGE": 0,
-    }
-}
+DATABASES = {"default": database_from_url(_DATABASE_URL)}
 
 # ── Channel Layers (Django Channels pub/sub) ──────────────────────────────────
 #
@@ -270,6 +308,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/notes/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
+# Демо-стенд: сторінка входу показує логіни демо-користувачів (seed_demo_data).
+DEMO_LOGIN = os.environ.get("DEMO_LOGIN", "0") == "1"
 
 # ── Email (password reset) ────────────────────────────────────────────────────
 # console → лист виводиться в термінал, не надсилається реально.

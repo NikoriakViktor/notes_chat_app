@@ -17,6 +17,7 @@ Deployment — це запуск application stack на сервері з produc
 | [Логи та моніторинг](deploy_13_logs_monitoring_debugging_full.md) | `LOGGING` в Django, `journalctl`, `docker logs`, Sentry |
 | [Docker основи](deploy_14_docker_basics_full.md) | layers, registry, multi-stage build, `ENTRYPOINT` vs `CMD` |
 | [Docker Compose](deploy_15_docker_compose_full.md) | сервіси, volumes, networks, `depends_on`, health checks |
+| [Безкоштовно у хмару](deploy_15b_render_neon.md) | Render і Neon: адреса з HTTPS без власного сервера |
 | [DevOps workflow](deploy_16_devops_workflow_full.md) | CI/CD, blue-green deploy, rollback стратегія |
 | [Kubernetes огляд](deploy_17_kubernetes_overview_full.md) | Pod, Deployment, Service, Ingress — концептуально |
 | [Roadmap](deploy_18_roadmap_next_steps_full.md) | що вивчати далі: k8s, Terraform, observability, SRE |

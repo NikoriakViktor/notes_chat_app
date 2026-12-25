@@ -126,7 +126,7 @@ Password: (мінімум 8 символів)
 
 | Файл | Що є |
 |------|------|
-| `notes_app/admin.py` | Реєстрація моделей через `admin.site.register()` (Note, Notebook, Tag тощо) |
+| `notes_app/admin.py` | Класи адмінки для нотаток, списків, груп і чату; оформлення — [Unfold](django_admin_unfold_full.md) |
 | `notes_project/urls.py` | `path('admin/', admin.site.urls)` |
 | `notes_project/settings.py` | `django.contrib.admin` у INSTALLED_APPS |
 

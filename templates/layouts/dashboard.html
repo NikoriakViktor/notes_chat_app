@@ -22,6 +22,9 @@
        sidebar_context (notebooks, tags) надходить з
        notes_app/context_processors.py → автоматично у всіх вью
   ════════════════════════════════════════════════════════ -->
+  {# offcanvas-md: до 768px меню сховане й виїжджає кнопкою ☰, від 768px стоїть на місці #}
+  <div id="sidebar-panel" class="offcanvas-md offcanvas-start flex-shrink-0 overflow-y-auto" tabindex="-1"
+       aria-label="Меню" style="--bs-offcanvas-width: 260px;">
   <nav id="sidebar" class="sidebar d-flex flex-column p-3" style="width: 260px; min-height: 100vh;">
 
     <!-- Бренд -->
@@ -154,21 +157,27 @@
 
 
   </nav>
+  </div>
   <!-- /SIDEBAR -->
 
   <!-- ════════════════════════════════════════════════════════
        MAIN: Topbar + Content
   ════════════════════════════════════════════════════════ -->
-  <div class="d-flex flex-column flex-grow-1 overflow-auto">
+  <div class="d-flex flex-column flex-grow-1 overflow-auto" style="min-width: 0;">
 
     <!-- TOPBAR -->
-    <header class="topbar d-flex align-items-center px-4 py-2">
-      <h6 class="mb-0 me-auto fw-semibold" style="color: var(--text-primary);">
+    <header class="topbar d-flex align-items-center px-3 px-md-4 py-2">
+      <button class="btn btn-sm btn-outline-secondary d-md-none me-2" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#sidebar-panel"
+              aria-controls="sidebar-panel" aria-label="Відкрити меню">
+        <i class="bi bi-list"></i>
+      </button>
+      <h6 class="mb-0 me-auto pe-2 fw-semibold" style="color: var(--text-primary);">
         {% block topbar_title %}Нотатки{% endblock %}
       </h6>
 
       <!-- Пошук -->
-      <form class="d-flex me-3" method="get" action="{% url 'notes_app:note_list' %}">
+      <form class="d-flex me-3 topbar-search" method="get" action="{% url 'notes_app:note_list' %}">
         <div class="input-group input-group-sm">
           <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
                  class="form-control" placeholder="Пошук нотаток...">
@@ -187,7 +196,7 @@
            style="color: var(--text-primary);"
            data-bs-toggle="dropdown">
           <i class="bi bi-person-circle fs-5 me-1"></i>
-          <span class="small fw-semibold">{{ request.user.username }}</span>
+          <span class="small fw-semibold d-none d-md-inline">{{ request.user.username }}</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end text-small shadow">
           <li><a class="dropdown-item" href="{% url 'notes_app:notebook_list' %}">Мої записники</a></li>
@@ -225,7 +234,7 @@
     {% endif %}
 
     <!-- PAGE CONTENT -->
-    <main class="flex-grow-1 p-4 overflow-auto">
+    <main class="flex-grow-1 p-3 p-md-4 overflow-auto">
       {% block content %}{% endblock %}
     </main>
     <!-- /PAGE CONTENT -->

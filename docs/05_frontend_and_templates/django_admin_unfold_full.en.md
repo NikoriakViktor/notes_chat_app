@@ -1,6 +1,11 @@
 # Django Admin + Unfold — Internal Tools Architecture
 
-**What you already have.** The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth chapter: the standard admin is enough for Dmytro's application, so you can read it later, when you need a more convenient interface.
+**What you already have.** The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat App admin already runs on it. To repeat this in your own project, § 7 is enough; the rest of the chapter can wait.
+
+!!! tip "See the finished version"
+    The code is in [`notes_app/admin.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/admin.py) and in the `UNFOLD` dictionary in `settings.py`. The move took three changes: `unfold` stands before `django.contrib.admin`, the classes inherit from `unfold.admin.ModelAdmin`, and the built-in `User` and `Group` are registered again with the same class. Data, permissions and addresses stayed the same.
+
+    On the [demo site](../11_deployment/deploy_15b_render_neon.md) `demo_admin` / `demo1234` can look inside, read-only.
 
 > Django Admin is the built-in admin interface for managing models.
 > Unfold is a modern UI layer on top of it, built with Tailwind CSS.

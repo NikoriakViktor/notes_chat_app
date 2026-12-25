@@ -126,7 +126,7 @@ Password: (at least 8 characters)
 
 | File | What's there |
 |------|------|
-| `notes_app/admin.py` | Model registration via `admin.site.register()` (Note, Notebook, Tag, etc.) |
+| `notes_app/admin.py` | Admin classes for notes, lists, groups and chat; the look comes from [Unfold](django_admin_unfold_full.md) |
 | `notes_project/urls.py` | `path('admin/', admin.site.urls)` |
 | `notes_project/settings.py` | `django.contrib.admin` in INSTALLED_APPS |
 

@@ -1,0 +1,35 @@
+# Опис застосунку для Render: https://render.com/docs/blueprint-spec
+# Покрокова інструкція: https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/
+# База PostgreSQL живе окремо, у Neon: безкоштовна база Render зникає через 30 днів.
+services:
+  - type: web
+    name: notes-chat-app
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /accounts/login/
+    # Правки книги не перезбирають застосунок.
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - mkdocs.yml
+        - README*.md
+    envVars:
+      - key: DATABASE_URL
+        sync: false            # Render запитає адресу бази під час створення
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DJANGO_SECURE     # cookie лише через HTTPS + HSTS
+        value: "1"
+      - key: UVICORN_RELOAD    # --reload потрібен тільки під час розробки
+        value: "0"
+      - key: CELERY_TASK_ALWAYS_EAGER   # воркера немає: задачі виконує сам web
+        value: "1"
+      # Демо-стенд: при кожному старті демо-користувачі повертаються до початкового стану.
+      # Для власних нотаток постав "0" у всіх трьох.
+      - key: SEED_DEMO_DATA
+        value: "1"
+      - key: SEED_DEMO_RESET
+        value: "1"
+      - key: DEMO_LOGIN        # показати демо-логіни на сторінці входу
+        value: "1"

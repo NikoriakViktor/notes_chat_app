@@ -85,6 +85,7 @@ jobs:
             notes_app.tests.test_views \
             notes_app.tests.test_consumers \
             notes_app.tests.test_api \
+            notes_app.tests.test_deploy \
             -v 2
 
       - name: Generate coverage report
@@ -95,7 +96,8 @@ jobs:
             notes_app.tests.test_forms \
             notes_app.tests.test_views \
             notes_app.tests.test_consumers \
-            notes_app.tests.test_api
+            notes_app.tests.test_api \
+            notes_app.tests.test_deploy
           coverage report --show-missing
           coverage xml -o coverage.xml
 

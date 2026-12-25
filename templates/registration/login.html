@@ -48,6 +48,16 @@
         </button>
       </form>
 
+      {% if demo_login %}
+      <div class="alert alert-info small mt-3 mb-0">
+        <strong>Це демо.</strong> Увійди як <code>demo_dmytro</code>, <code>demo_olena</code>
+        або <code>demo_taras</code>, пароль <code>demo1234</code>.
+        Зміни в цих акаунтах час від часу скидаються, тож особистого тут не пиши.
+        Можна й зареєструватися: у новому акаунті вже є кілька записів.
+        <a href="{% url 'admin:index' %}">Адмінка</a>, лише перегляд: <code>demo_admin</code>, той самий пароль.
+      </div>
+      {% endif %}
+
       <hr class="my-3">
       <p class="text-center text-muted small mb-1">
         Немає акаунту?

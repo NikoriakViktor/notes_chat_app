@@ -40,6 +40,12 @@ The project UI uses the name `CrispyNotes`. The Django project package is `notes
 - PostgreSQL and Redis via environment variables.
 - Selenium, coverage, GitHub Actions.
 
+## Try it in the cloud
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NikoriakViktor/notes_chat_app)
+
+You need the address of a free Neon database. Step by step: [Render and Neon](docs/11_deployment/deploy_15b_render_neon.en.md). Demo logins: `demo_dmytro`, `demo_olena`, `demo_taras`, password `demo1234`.
+
 ## Quick start
 
 ```bash

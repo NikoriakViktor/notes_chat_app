@@ -5,6 +5,7 @@ views.py — HTTP шар (тільки request/response).
 Деталі архітектурних патернів: https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/views_fundamentals/
 """
 from django.shortcuts import render, redirect, get_object_or_404
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, JsonResponse
@@ -58,6 +59,8 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
+            if settings.DEMO_LOGIN:
+                services.create_starter_content(user)
             login(request, user)
             messages.success(request, f'✅ Акаунт «{user.username}» створено!')
             return redirect('notes_app:note_list')

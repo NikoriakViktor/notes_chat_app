@@ -318,4 +318,4 @@ Docker Compose lets you describe the whole stack in YAML and start it with one c
 
 ---
 
-**Next →** [DevOps workflow](deploy_16_devops_workflow_full.md) — the stack starts; now, how to ship changes without manual SSH.
+**Next →** [Free in the cloud](deploy_15b_render_neon.md) — the stack starts on a laptop; now, how to give it an address on the internet.

@@ -329,3 +329,34 @@ def delete_group(group):
     with transaction.atomic():
         group.delete()
         transaction.on_commit(lambda: _notify_group_chat(group_pk, {'type': 'group.deleted'}))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DEMO
+# ─────────────────────────────────────────────────────────────────────────────
+
+@transaction.atomic
+def create_starter_content(user):
+    """Перші записи для гостя демо-стенда: після реєстрації він бачить не порожній екран."""
+    notebook = create_notebook(user=user, title='Мої нотатки', is_default=True)
+    tag, _ = create_or_get_tag(user=user, name='перші кроки', color='#7c6efa')
+    guide = create_note(
+        user=user, notebook=notebook, priority=3, tag_ids=[tag.pk],
+        title='Що тут спробувати',
+        content='1. Створи групу: меню → «Нова група».\n'
+                '2. На сторінці групи додай учасника demo_olena.\n'
+                '3. Відкрий чат групи, а в іншому браузері увійди як demo_olena '
+                '(пароль demo1234) і напиши звідти.',
+    )
+    toggle_pin_note(guide)
+    create_note(
+        user=user, notebook=notebook, tag_ids=[tag.pk],
+        title='Рецепт сирників',
+        content='Сир, яйце, дві ложки борошна. Цю нотатку можна змінити або видалити.',
+    )
+    todo = create_todo_list(user=user, title='На сьогодні')
+    for text in ('Створити групу', 'Написати в чат', 'Додати свою нотатку'):
+        add_todo_item(todo, text=text)
+    shopping = create_shopping_list(user=user, title='Продукти', store_name='АТБ')
+    add_shop_item(shopping, name='Молоко', quantity=2, unit='л', estimated_price=45)
+    add_shop_item(shopping, name='Хліб', quantity=1, unit='шт', estimated_price=38)

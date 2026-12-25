@@ -17,6 +17,7 @@ This section is part of [Part X. Linux, DevOps and Deployment](../10_linux_and_d
 | [Logs and monitoring](deploy_13_logs_monitoring_debugging_full.md) | `LOGGING` in Django, `journalctl`, `docker logs`, Sentry |
 | [Docker basics](deploy_14_docker_basics_full.md) | layers, registry, multi-stage build, `ENTRYPOINT` vs `CMD` |
 | [Docker Compose](deploy_15_docker_compose_full.md) | services, volumes, networks, `depends_on`, health checks |
+| [Free in the cloud](deploy_15b_render_neon.md) | Render and Neon: an HTTPS address without your own server |
 | [DevOps workflow](deploy_16_devops_workflow_full.md) | CI/CD, blue-green deploy, rollback strategy |
 | [Kubernetes overview](deploy_17_kubernetes_overview_full.md) | Pod, Deployment, Service, Ingress — conceptually |
 | [Roadmap](deploy_18_roadmap_next_steps_full.md) | what to learn next: k8s, Terraform, observability, SRE |

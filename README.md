@@ -69,6 +69,12 @@ UI проєкту використовує назву `CrispyNotes`. Django proj
 - PostgreSQL і Redis через environment variables.
 - Selenium, coverage, GitHub Actions.
 
+## Спробувати у хмарі
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NikoriakViktor/notes_chat_app)
+
+Потрібна адреса безкоштовної бази Neon. Покроково: [Render і Neon](docs/11_deployment/deploy_15b_render_neon.md). Демо-логіни: `demo_dmytro`, `demo_olena`, `demo_taras`, пароль `demo1234`.
+
 ## Швидкий запуск
 
 ```bash

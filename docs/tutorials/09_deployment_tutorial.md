@@ -402,28 +402,30 @@ test: ["CMD-SHELL", "curl -sf http://localhost/accounts/login/ || exit 1"]
 ```python
 # notes_project/settings.py
 import os
-import re
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 _DATABASE_URL = os.environ.get('DATABASE_URL')
 if not _DATABASE_URL:
     raise Exception("DATABASE_URL не встановлено. Запускай через docker compose.")
 
-# Парсимо URL вручну — dj-database-url не використовується у цьому проєкті
-_m = re.match(r'postgres://([^:]+):([^@]+)@([^:]+):(\d+)/(.+)', _DATABASE_URL)
+_db = urlsplit(_DATABASE_URL)   # адреса — це URL, тож розбирає її стандартна бібліотека
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME':     _m.group(5),
-        'USER':     _m.group(1),
-        'PASSWORD': _m.group(2),
-        'HOST':     _m.group(3),   # ← Docker DNS: "db" → IP контейнера
-        'PORT':     _m.group(4),
-        # CONN_MAX_AGE=0: вимикаємо persistent connections для async-режиму.
-        # В async один connection міг би обслуговувати кілька coroutines → race condition.
+        'NAME':     _db.path.lstrip('/'),
+        'USER':     unquote(_db.username),
+        'PASSWORD': unquote(_db.password),       # p%40ss → p@ss
+        'HOST':     _db.hostname,                # ← Docker DNS: "db" → IP контейнера
+        'PORT':     _db.port or 5432,
+        'OPTIONS':  dict(parse_qsl(_db.query)),  # ?sslmode=require для бази у хмарі
+        # без persistent connections: в async одне з'єднання
+        # могло б обслуговувати кілька coroutines → race condition
         'CONN_MAX_AGE': 0,
     }
 }
 ```
+
+У репозиторії цей код лежить у `notes_project/database_url.py`. Чому не регулярний вираз: [Безкоштовно у хмару](../11_deployment/deploy_15b_render_neon.md).
 
 !!! warning "Без DATABASE_URL — Exception, не SQLite"
     `settings.py` **не** має SQLite fallback. Якщо `DATABASE_URL` не встановлено,
