@@ -17,7 +17,7 @@
 - [04 · NORMALIZATION — one truth for one fact](#04--normalization)
 - [05 · MIGRATIONS — Git for the DB schema](#05--migrations)
 
-🔬 **[ORM laboratory](../reference/legacy_source/orm_laboratory_reference.md)** — an interactive lab: run each cell and look at the SQL
+🔬 **[ORM laboratory](../labs/orm_lab.md)** — find the N+1 in real code, turn on the SQL log and compare the queries
 
 **Step-by-step implementation**
 1. [Step 0 — From domain to schema (the right start)](#step-0--from-domain-to-schema)

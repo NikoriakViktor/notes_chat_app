@@ -8,15 +8,14 @@
 
 ---
 
-> 🔬 **Live transaction examples:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **Live transaction examples.** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.db import connection, transaction; from django.db.models import F`.
 >
-> | Concept | Notebook section |
-> |-----------|-----------------|
-> | `transaction.atomic()` — BEGIN / COMMIT / ROLLBACK | `## 13. 🔒 Транзакції` |
-> | `F()` expressions — race-condition safe | `## 6. 📐 F() Expressions` |
-> | `select_for_update()` — row locking | `## 13. 🔒 Транзакції` |
-> | Duplicate query detection | `## 11. 🔬 SQL Inspection` — `connection.queries` |
+> | Concept | Run it yourself |
+> |---|---|
+> | `transaction.atomic()` — BEGIN / COMMIT / ROLLBACK | the rows of `connection.queries` after a `with transaction.atomic():` block show `BEGIN` and `COMMIT` |
+> | `F()` expressions — race-condition safe | `Note.objects.filter(pk=1).update(priority=F("priority") + 0)` |
+> | `select_for_update()` — row locking | `Note.objects.select_for_update().get(pk=1)` — only inside `atomic()` |
+> | Duplicate query detection | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
 
 
 

@@ -1,6 +1,6 @@
-# Lesson: Django Testing — Testing Django applications
+# Chapter: Django Testing — Testing Django applications
 
-> **Lesson project:** `crispy_notes_chat_app/` — a personal notes manager with authentication,  
+> **Chapter project:** `crispy_notes_chat_app/` — a personal notes manager with authentication,  
 > groups, and crispy forms. We will learn to test every layer of this application.
 
 ---
@@ -39,7 +39,7 @@ WITH TESTS:
 
 ---
 
-## Lesson structure
+## Chapter structure
 
 ```
 testing/
@@ -64,7 +64,7 @@ testing/
 │
 └── crispy_notes_chat_app/         ← A real Django project for practice
     └── notes_app/
-        └── tests/                ← Our tests (written in this lesson)
+        └── tests/                ← Our tests (written in this chapter)
             ├── test_models.py    # Unit: models, constraints, relationships
             ├── test_services.py  # Unit: business logic, transactions
             └── test_forms.py     # Unit: validation, security filtering

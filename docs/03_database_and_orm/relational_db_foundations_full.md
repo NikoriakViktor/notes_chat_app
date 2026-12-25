@@ -8,18 +8,15 @@
 
 ---
 
-> 🔬 **Від теорії до практики:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **Від теорії до практики.** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.db.models import Count`.
 >
-> Після читання цього файлу відкрий ноутбук і запусти:
->
-> | Концепція з цього файлу | Розділ ноутбука |
-> |------------------------|-----------------|
-> | Primary Key, Foreign Key, SELECT | `## 2. 🔍 Lazy Methods` → filter/get |
-> | JOIN через `__` lookup | `## 4. 🔗 Relationship Traversal` |
-> | GROUP BY / агрегація | `## 7. 📊 Aggregation & Annotation` |
-> | SQL Injection захист | `## 14. 🧪 Raw SQL` |
-> | Query Execution Plan | `## 11. 🔬 SQL Inspection` → `queryset.explain(analyze=True)` |
+> | Концепція з цього файлу | Запусти сам |
+> |---|---|
+> | Primary Key, Foreign Key, SELECT | `Note.objects.first().pk`, `Note.objects.first().notebook_id`, `Note.objects.filter(is_pinned=True)` |
+> | JOIN через `__` lookup | `print(Note.objects.filter(notebook__title="Робота").query)` |
+> | GROUP BY / агрегація | `Notebook.objects.annotate(n=Count("notes")).values_list("title", "n")` |
+> | SQL Injection захист | `list(Note.objects.raw("SELECT * FROM notes_app_note WHERE title = %s", ["x' OR 1=1 --"]))` → `[]` |
+> | Query Execution Plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
 
 
 

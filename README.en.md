@@ -2,7 +2,7 @@
 
 [Українська](README.md) · **English**
 
-An educational Django repository that takes a student from web foundations to a finished Django application with notes, lists, group access, and a WebSocket chat.
+An educational Django repository that takes a reader from web foundations to a finished Django application with notes, lists, group access, and a WebSocket chat.
 
 ## About the project
 

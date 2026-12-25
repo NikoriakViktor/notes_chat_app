@@ -268,7 +268,7 @@ form = NoteForm(user=request.user)  ← an empty form
     ▼
 render(note_form.html, {'form': form})  ← 200 OK
 
-The student fills it in and clicks Submit:
+The user fills it in and clicks Submit:
 
 POST /notes/new/
     │

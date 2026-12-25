@@ -1,6 +1,6 @@
 # Testing in Python and Django: a beginner's guide
 
-> After this file you will understand how to go through the lesson, which files to read first, what exactly you need to be able to do by hand, and how tests relate to a real Django project.
+> After this file you will understand how to go through the chapter, which files to read first, what exactly you need to be able to do by hand, and how tests relate to a real Django project.
 
 ---
 
@@ -23,7 +23,7 @@ An important thought:
 
 > Tests do not prove that a program is perfect. They give you enough confidence to change code without being afraid of every line.
 
-This lesson is for a student who already knows a bit of Python/Django and wants to move from "I just run the site and look at it with my eyes" to "I write checks that can be run many times".
+This chapter is for a reader who already knows a bit of Python/Django and wants to move from "I just run the site and look at it with my eyes" to "I write checks that can be run many times".
 
 ---
 
@@ -50,9 +50,9 @@ After that, the test can be run after every change. If the behavior breaks, the 
 
 ---
 
-## 3. What the student should be able to do after the lesson
+## 3. What the reader should be able to do after the chapter
 
-After going through the whole lesson, you should be able to:
+After going through the whole chapter, you should be able to:
 
 | Skill | What it means in practice |
 |---|---|
@@ -117,7 +117,7 @@ the test will fail. And that's good. The test shows: "the behavior is no longer 
 
 ---
 
-## 5. How to read this lesson
+## 5. How to read this chapter
 
 Don't read it all like a dry book. Every file has to be worked through by hand.
 
@@ -163,7 +163,7 @@ Why it is like this:
 
 ## 7. Three levels of understanding
 
-| Level | Name | What the student should understand |
+| Level | Name | What the reader should understand |
 |---:|---|---|
 | 1 | What it is and how to use it | How to write a simple test and run it |
 | 2 | How it works inside | How the test runner finds tests, creates the test database, executes assertions |
@@ -192,7 +192,7 @@ The second option is easier to test: you can test the service separately, the vi
 
 ---
 
-## 8. Lesson file map
+## 8. Chapter file map
 
 | File | Level | What's inside | What to do by hand |
 |---|---:|---|---|
@@ -208,7 +208,7 @@ The second option is easier to test: you can test the service separately, the vi
 
 ---
 
-## 9. Mermaid diagram of the student's path
+## 9. Mermaid diagram of the reader's path
 
 ```mermaid
 flowchart TD

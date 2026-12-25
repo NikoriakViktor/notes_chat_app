@@ -1,8 +1,8 @@
-# Lesson: Django Authentication and Security — Navigation
+# Chapter: Django Authentication and Security — Navigation
 
 > **Project:** `crispy_notes_chat_app` — a notes application with a full auth stack and group access
 >
-> **Level:** For students who are already familiar with Django basics (models, views, templates, forms)
+> **Level:** For readers who are already familiar with Django basics (models, views, templates, forms)
 >
 > **What we study:**
 > - Authentication and authorization in Django

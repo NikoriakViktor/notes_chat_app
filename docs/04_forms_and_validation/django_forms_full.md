@@ -7,16 +7,13 @@
 
 ---
 
-> 🔬 **QuerySet у формах — у ноутбуку:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **QuerySet у формах — власноруч.** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.contrib.auth.models import User; from notes_app.forms import NoteForm; u = User.objects.first()`.
 >
-> ⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в `python manage.py shell` або в [ORM-лабораторії](../labs/orm_lab.md).
->
-> | Концепція форм | Розділ ноутбука |
-> |---------------|-----------------|
-> | ModelForm + FK choices (queryset для вибору) | `## 2. 🔍 Lazy Methods` → filter() |
-> | `form.cleaned_data` → ORM (Trust Boundary) | `## 14. 🧪 Raw SQL` — безпечні параметри |
-> | PRG pattern після POST | `README.md` → секція `03 · WRITE flow` |
+> | Концепція форм | Запусти сам |
+> |---|---|
+> | ModelForm + FK choices (queryset для вибору) | `NoteForm(user=u).fields["notebook"].queryset` |
+> | `form.cleaned_data` → ORM (Trust Boundary) | `f = NoteForm({"title": "T", "priority": "2"}, user=u)` → `f.is_valid()` → `f.cleaned_data` |
+> | PRG pattern після POST | [WRITE flow](../tutorials/README_3.md#write-flow--трасування-post-notescreate) |
 
 
 !!! tip "Інтерактивна схема"

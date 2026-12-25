@@ -8,21 +8,17 @@
 
 ---
 
-> 🔬 **Want to see these diagrams in action?**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md) —
-> every mermaid diagram has a corresponding code cell where real SQL is executed.
+> 🔬 **Want to see these diagrams in action?** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.db import connection`.
 >
-> ⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in `python manage.py shell` or in the [ORM lab](../labs/orm_lab.md).
->
-> | Mermaid diagram in this file | Notebook section |
-> |-----------------------------|-----------------|
-> | ER diagram / table schema | `## 0. 🧱 Що таке object в Django ORM?` |
-> | ORM → SQL Lifecycle | `## 1. 🧠 ORM Mental Model` |
-> | Lazy Evaluation flow | `## 1. 🧠 ORM Mental Model` |
-> | N+1 vs select_related | `## 8. ⚡ N+1 Problem & Optimization` |
-> | select_related vs prefetch_related | `## 8. ⚡ N+1 Problem & Optimization` |
-> | transaction.atomic() SQL lifecycle | `## 13. 🔒 Транзакції` |
-> | Services/Selectors architecture | `README.md` → section `03 · APPLICATION LAYERS` |
+> | Mermaid diagram in this file | Run it yourself |
+> |---|---|
+> | ER diagram / table schema | `Note._meta.db_table`, `[f.name for f in Note._meta.get_fields()]` |
+> | ORM → SQL Lifecycle | `print(Note.objects.filter(is_pinned=True).query)` |
+> | Lazy Evaluation flow | `qs = Note.objects.all()` — no query yet; `list(qs)` — here it is |
+> | N+1 vs select_related | [ORM lab](../labs/orm_lab.md#part-2--find-the-n1) |
+> | select_related vs prefetch_related | [ORM lab](../labs/orm_lab.md#q2-select_related-vs-prefetch_related-where-is-the-line) |
+> | transaction.atomic() SQL lifecycle | [Transactions and concurrency](transactions_concurrency_full.md) |
+> | Services/Selectors architecture | [03 · APPLICATION LAYERS](../tutorials/README_3.md#03--application-layers) |
 
 
 

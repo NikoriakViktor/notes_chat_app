@@ -1,12 +1,12 @@
 # Linux and DevOps basics for a Python/Django developer
 
-> This module is for students who already know basic Python and want to understand how their code lives on a real server. You will learn to find your way around the Linux terminal, deploy Django projects, understand Docker, and read the basic DevOps map.
+> This module is for readers who already know basic Python and want to understand how their code lives on a real server. You will learn to find your way around the Linux terminal, deploy Django projects, understand Docker, and read the basic DevOps map.
 
 ---
 
-## Who this lesson is for
+## Who this chapter is for
 
-This lesson is for you if:
+This chapter is for you if:
 
 - you know basic Python and Django;
 - you have already written simple web applications, but still run them only locally;
@@ -29,7 +29,7 @@ This lesson is for you if:
 
 ## Table of all files
 
-| No. | File | Topic | What the student will understand |
+| No. | File | Topic | What the reader will understand |
 |---|------|------|---------------------|
 | 1 | [`01_linux_mental_model.md`](../../10_linux_and_devops/linux_01_mental_model_full.md) | The Linux mental model | Why a web developer needs Linux, what a server is |
 | 2 | [`02_terminal_and_shell.md`](../../10_linux_and_devops/linux_02_terminal_and_shell_full.md) | Terminal and shell | How to read commands, stdin/stdout, exit codes |
@@ -48,11 +48,11 @@ This lesson is for you if:
 | 15 | [`15_docker_compose.md`](../../11_deployment/deploy_15_docker_compose_full.md) | Docker Compose | Running Django + PostgreSQL with a single command |
 | 16 | [`16_devops_workflow.md`](../../11_deployment/deploy_16_devops_workflow_full.md) | DevOps workflow | CI/CD, pipeline, staging, production |
 | 17 | [`17_kubernetes_overview.md`](../../11_deployment/deploy_17_kubernetes_overview_full.md) | Kubernetes overview | Cluster, pod, deployment — an overview without going deep |
-| 18 | [`18_roadmap_next_steps.md`](../../11_deployment/deploy_18_roadmap_next_steps_full.md) | Roadmap and next steps | Where to go next after this lesson |
+| 18 | [`18_roadmap_next_steps.md`](../../11_deployment/deploy_18_roadmap_next_steps_full.md) | Roadmap and next steps | Where to go next after this chapter |
 
 ---
 
-## Mermaid map of the lesson
+## Mermaid map of the chapter
 
 ```mermaid
 flowchart TD
@@ -83,7 +83,7 @@ flowchart TD
 
 ---
 
-## How to go through the lesson
+## How to go through the chapter
 
 **Recommended order:** read the files by number — from 01 to 18. The structure goes from simple to complex. Each file builds on the previous one.
 
@@ -108,7 +108,7 @@ flowchart TD
 
 ---
 
-## What the student will be able to do afterwards
+## What the reader will be able to do afterwards
 
 After this module you will be able to:
 
@@ -125,4 +125,4 @@ After this module you will be able to:
 
 ---
 
-> The main idea: Linux is the environment where most backend applications live. After this lesson you will stop being afraid of it and understand how your Python code lives on a real server.
+> The main idea: Linux is the environment where most backend applications live. After this chapter you will stop being afraid of it and understand how your Python code lives on a real server.

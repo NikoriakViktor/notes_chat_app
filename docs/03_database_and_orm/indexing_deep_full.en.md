@@ -8,17 +8,14 @@
 
 ---
 
-> 🔬 **See EXPLAIN ANALYZE in action:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **See EXPLAIN ANALYZE in action.** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.db import connection`.
 >
-> ⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in `python manage.py shell` or in the [ORM lab](../labs/orm_lab.md).
->
-> | Concept | Notebook section |
-> |-----------|-----------------|
-> | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `## 11. 🔬 SQL Inspection` |
-> | `.query` — viewing the generated SQL | `## 11. 🔬 SQL Inspection` |
-> | `connection.queries` — all SQL queries of the session | `## 11. 🔬 SQL Inspection` |
-> | N+1 → indexes solve part of the problem | `## 8. ⚡ N+1 Problem` |
+> | Concept | Run it yourself |
+> |---|---|
+> | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
+> | `.query` — viewing the generated SQL | `print(Note.objects.filter(is_pinned=True).query)` |
+> | `connection.queries` — all SQL queries of the session | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
+> | N+1 → indexes solve part of the problem | [ORM lab](../labs/orm_lab.md#part-2--find-the-n1) |
 
 
 

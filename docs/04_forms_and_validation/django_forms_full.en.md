@@ -7,16 +7,13 @@
 
 ---
 
-> 🔬 **QuerySets in forms — in the notebook:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **QuerySets in forms, with your own hands.** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.contrib.auth.models import User; from notes_app.forms import NoteForm; u = User.objects.first()`.
 >
-> ⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in `python manage.py shell` or in the [ORM lab](../labs/orm_lab.md).
->
-> | Forms concept | Notebook section |
-> |---------------|-----------------|
-> | ModelForm + FK choices (queryset for the choices) | `## 2. 🔍 Lazy Methods` → filter() |
-> | `form.cleaned_data` → ORM (Trust Boundary) | `## 14. 🧪 Raw SQL` — safe parameters |
-> | PRG pattern after POST | `README.md` → section `03 · WRITE flow` |
+> | Forms concept | Run it yourself |
+> |---|---|
+> | ModelForm + FK choices (queryset for the choices) | `NoteForm(user=u).fields["notebook"].queryset` |
+> | `form.cleaned_data` → ORM (Trust Boundary) | `f = NoteForm({"title": "T", "priority": "2"}, user=u)` → `f.is_valid()` → `f.cleaned_data` |
+> | PRG pattern after POST | [WRITE flow](../tutorials/README_3.md#write-flow--tracing-post-notescreate) |
 
 
 !!! tip "Interactive diagram"

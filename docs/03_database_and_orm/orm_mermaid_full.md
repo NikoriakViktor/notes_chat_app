@@ -8,21 +8,17 @@
 
 ---
 
-> 🔬 **Хочеш побачити ці схеми у дії?**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md) —
-> кожна mermaid-діаграма має відповідний code cell де виконується реальний SQL.
+> 🔬 **Хочеш побачити ці схеми у дії?** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.db import connection`.
 >
-> ⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в `python manage.py shell` або в [ORM-лабораторії](../labs/orm_lab.md).
->
-> | Mermaid-схема в цьому файлі | Розділ ноутбука |
-> |-----------------------------|-----------------|
-> | ER-діаграма / схема таблиць | `## 0. 🧱 Що таке object в Django ORM?` |
-> | ORM → SQL Lifecycle | `## 1. 🧠 ORM Mental Model` |
-> | Lazy Evaluation flow | `## 1. 🧠 ORM Mental Model` |
-> | N+1 vs select_related | `## 8. ⚡ N+1 Problem & Optimization` |
-> | select_related vs prefetch_related | `## 8. ⚡ N+1 Problem & Optimization` |
-> | transaction.atomic() SQL lifecycle | `## 13. 🔒 Транзакції` |
-> | Services/Selectors архітектура | `README.md` → секція `03 · APPLICATION LAYERS` |
+> | Mermaid-схема в цьому файлі | Запусти сам |
+> |---|---|
+> | ER-діаграма / схема таблиць | `Note._meta.db_table`, `[f.name for f in Note._meta.get_fields()]` |
+> | ORM → SQL Lifecycle | `print(Note.objects.filter(is_pinned=True).query)` |
+> | Lazy Evaluation flow | `qs = Note.objects.all()` — запиту ще немає; `list(qs)` — ось він |
+> | N+1 vs select_related | [ORM-лабораторія](../labs/orm_lab.md#частина-2--знайдіть-n1) |
+> | select_related vs prefetch_related | [ORM-лабораторія](../labs/orm_lab.md#в2-select_related-vs-prefetch_related--де-межа) |
+> | transaction.atomic() SQL lifecycle | [Транзакції і конкурентність](transactions_concurrency_full.md) |
+> | Services/Selectors архітектура | [03 · APPLICATION LAYERS](../tutorials/README_3.md#03--application-layers) |
 
 
 

@@ -319,7 +319,7 @@ python manage.py collectstatic
 
 ---
 
-## The student's path — recommended reading order
+## The reader's path — recommended reading order
 
 ```
 1. network_foundation.md          ← You understand the Internet

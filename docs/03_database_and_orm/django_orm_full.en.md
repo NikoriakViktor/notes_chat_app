@@ -515,9 +515,9 @@ for note in Note.objects.filter(user=user).iterator(chunk_size=1000):
 **Scenario:** `Order` → `Product` via a ForeignKey, and the price is taken from `Product.current_price`.
 
 ```
-May 1: A student bought a book for $20. Order → Product (current_price=20)
+May 1: A customer bought a book for $20. Order → Product (current_price=20)
 May 10: The price was raised to $25
-May 15: The student views the order → order.product.current_price = $25 (WRONG!)
+May 15: The customer views the order → order.product.current_price = $25 (WRONG!)
 ```
 
 **The solution is denormalization: store the price directly in the order:**

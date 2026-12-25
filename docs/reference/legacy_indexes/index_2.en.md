@@ -254,7 +254,7 @@ You see the page! 🎉
 
 ---
 
-## 🗺️ The student's path — A detailed guide
+## 🗺️ The reader's path — A detailed guide
 
 > **How to use this path:**
 > - Go through the steps in order — each step builds on the previous one
@@ -275,7 +275,7 @@ Before moving on, ask yourself:
 
 **Advanced level (steps 15-22):** Do I understand when to use HTMX instead of JavaScript, and why?
 
-## The student's path
+## The reader's path
 
 ```
 1.  HTML_BASICS.md §0         ← DOM pipeline: bytes → parser → DOM → CSSOM → paint
@@ -326,7 +326,7 @@ If your time is limited:
 After this you will be able to build basic Django web pages.
 
 ### Full path (3-4 weeks):
-All 23 steps of "The student's path" above.
+All 23 steps of "The reader's path" above.
 
 After this you will be able to build production-ready Django applications with a modern UI.
 

@@ -8,16 +8,13 @@
 
 ---
 
-> 🔬 **SQL інспекція в ноутбуку:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **SQL-інспекція власноруч.** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.db import connection`.
 >
-> ⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в `python manage.py shell` або в [ORM-лабораторії](../labs/orm_lab.md).
->
-> | Концепція | Розділ ноутбука |
-> |-----------|-----------------|
-> | `queryset.explain(analyze=True)` — query plan | `## 11. 🔬 SQL Inspection` |
-> | `connection.queries` — логування SQL | `## 11. 🔬 SQL Inspection` |
-> | Raw SQL через `cursor.execute()` | `## 14. 🧪 Raw SQL` |
+> | Концепція | Запусти сам |
+> |---|---|
+> | `queryset.explain(analyze=True)` — query plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
+> | `connection.queries` — логування SQL | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` або [ORM-лабораторія](../labs/orm_lab.md#увімкнення-sql-логування) |
+> | Raw SQL через `cursor.execute()` | `cur = connection.cursor()` → `cur.execute("SELECT count(*) FROM notes_app_note WHERE user_id = %s", [1])` → `cur.fetchone()` |
 
 
 

@@ -5,19 +5,19 @@
 
 ---
 
-## Who this lesson is for
+## Who this chapter is for
 
-This lesson is for you if:
+This chapter is for you if:
 
 - you already know basic Python (functions, classes, loops);
 - you have started learning Django and understand what a view, the ORM, and request/response are;
 - you have heard the word "async" but don't yet fully understand why it exists and how it works.
 
-After this lesson you will understand not just the syntax, but **why** async exists and **when** it is really worth using.
+After this chapter you will understand not just the syntax, but **why** async exists and **when** it is really worth using.
 
 ---
 
-## Lesson map
+## Chapter map
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
 
 ## File table
 
-| No. | File | Topic | What the student will understand |
+| No. | File | Topic | What the reader will understand |
 |---|------|------|---------------------|
 | 1 | [01_sync_vs_async.md](../../09_async_and_realtime/async_01_sync_vs_async_full.md) | Synchronous vs asynchronous execution | Why async exists and what blocking is |
 | 2 | [02_asyncio.md](../../09_async_and_realtime/async_02_asyncio_full.md) | Python asyncio | How a coroutine, await, and the event loop work together |
@@ -90,4 +90,4 @@ If you only want the Django practice, skip the deep asyncio part and read:
 >
 > Asynchrony is a tool for specific tasks. If you add `async def` everywhere without understanding it, you are not improving the code — you are adding complexity.
 >
-> This lesson will explain **when** this tool is really needed.
+> This chapter will explain **when** this tool is really needed.

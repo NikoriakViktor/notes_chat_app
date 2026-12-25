@@ -30,7 +30,7 @@ class NoteForm(forms.ModelForm):
 2. Why `Notebook.objects.none()` instead of an empty list?
 3. Why is `user` passed as a keyword-only argument (`*args, user=None`)?
 
-**Answer to question 1:** without filtering, a student can put the `notebook_id` of someone else's notebook into the HTML request. By default Django accepts any existing pk, so without a scoped queryset this is IDOR through a form.
+**Answer to question 1:** without filtering, a user can put the `notebook_id` of someone else's notebook into the HTML request. By default Django accepts any existing pk, so without a scoped queryset this is IDOR through a form.
 
 ---
 
