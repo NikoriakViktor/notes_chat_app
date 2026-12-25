@@ -1383,7 +1383,7 @@ print(form3.cleaned_data)  # before is_valid()!
 # → ___?
 ```
 
-<details>
+<details markdown="1">
 <summary>Answers</summary>
 
 1. `False` — title is empty (required), priority=999 is not in the choices

@@ -619,7 +619,7 @@ with indentation</code></pre>
     <figcaption>Sales chart for 2026</figcaption>
 </figure>
 
-<details>
+<details markdown="1">
     <summary>Click to expand</summary>
     <p>Hidden content</p>
 </details>

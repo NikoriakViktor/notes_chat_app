@@ -1,3 +1,8 @@
+---
+title: "How Django migrations work: makemigrations vs migrate"
+description: "Django migrations in depth: what makemigrations and migrate do, how dependencies order the files, common problems and debugging before production."
+---
+
 # Django Project Architecture and Database Evolution
 
 **What you already have.** The `Note`, `Notebook` and `Tag` models are described in `models.py`, but PostgreSQL has no tables for them yet. Migrations are the bridge between the Python description and the database schema.

@@ -1,3 +1,8 @@
+---
+title: "Міграції Django: makemigrations, migrate і відкат"
+description: "Міграції Django крок за кроком: зміна моделі, makemigrations і migrate, що у файлі міграції та як повернутися до попередньої схеми."
+---
+
 # Міграції
 
 > Migration — це версійний файл змін схеми бази даних.
