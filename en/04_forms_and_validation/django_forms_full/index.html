@@ -7896,14 +7896,13 @@ This lets you safely add <code>user</code> or any other server-side data before 
 </code></pre></div>
 <details>
 <summary>Answers</summary>
-
-1. `False` — title is empty (required), priority=999 is not in the choices
-2. `{'title': ['Це поле обов\'язкове.'], 'priority': ['Значення 999 не є допустимим вибором.']}`
-3. `<class 'int'>` — cleaned_data['priority'] is a Python int, not a str!
-4. `AttributeError` — cleaned_data does not exist before is_valid() is called
-
+<ol>
+<li><code>False</code> — title is empty (required), priority=999 is not in the choices</li>
+<li><code>{'title': ['Це поле обов\'язкове.'], 'priority': ['Значення 999 не є допустимим вибором.']}</code></li>
+<li><code>&lt;class 'int'&gt;</code> — cleaned_data['priority'] is a Python int, not a str!</li>
+<li><code>AttributeError</code> — cleaned_data does not exist before is_valid() is called</li>
+</ol>
 </details>
-
 <hr />
 <blockquote>
 <p><strong>Key takeaway:</strong>

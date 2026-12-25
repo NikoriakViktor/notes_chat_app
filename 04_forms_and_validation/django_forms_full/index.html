@@ -7896,14 +7896,13 @@ SQL <code>INSERT</code> відбувається лише коли ти сам �
 </code></pre></div>
 <details>
 <summary>Відповіді</summary>
-
-1. `False` — title порожній (required), priority=999 не в choices
-2. `{'title': ['Це поле обов\'язкове.'], 'priority': ['Значення 999 не є допустимим вибором.']}`
-3. `<class 'int'>` — cleaned_data['priority'] це Python int, не str!
-4. `AttributeError` — cleaned_data не існує до виклику is_valid()
-
+<ol>
+<li><code>False</code> — title порожній (required), priority=999 не в choices</li>
+<li><code>{'title': ['Це поле обов\'язкове.'], 'priority': ['Значення 999 не є допустимим вибором.']}</code></li>
+<li><code>&lt;class 'int'&gt;</code> — cleaned_data['priority'] це Python int, не str!</li>
+<li><code>AttributeError</code> — cleaned_data не існує до виклику is_valid()</li>
+</ol>
 </details>
-
 <hr />
 <blockquote>
 <p><strong>Ключовий висновок:</strong>

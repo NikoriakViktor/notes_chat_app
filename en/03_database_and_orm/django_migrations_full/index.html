@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
+        <meta name="description" content="Django migrations in depth: what makemigrations and migrate do, how dependencies order the files, common problems and debugging before production.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Project Architecture and Database Evolution - Notes Chat App — Django book · Viktor Nikoriak</title>
+        <title>How Django migrations work: makemigrations vs migrate - Notes Chat App — Django book · Viktor Nikoriak</title>
       
     
     
@@ -81,16 +81,16 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Project Architecture and Database Evolution - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
+<meta property="og:title" content="Migrations - Notes Chat App — Django book · Viktor Nikoriak">
+<meta property="og:description" content="Django migrations in depth: what makemigrations and migrate do, how dependencies order the files, common problems and debugging before production.">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/django_migrations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Project Architecture and Database Evolution - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="What you already have. The Note, Notebook and Tag models are described in models.py, but PostgreSQL has no tables for them yet. Migrations are the bridge…">
+<meta name="twitter:title" content="Migrations - Notes Chat App — Django book · Viktor Nikoriak">
+<meta name="twitter:description" content="Django migrations in depth: what makemigrations and migrate do, how dependencies order the files, common problems and debugging before production.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -159,7 +159,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Migrations
+              How Django migrations work: makemigrations vs migrate
             
           </span>
         </div>
@@ -5264,6 +5264,9 @@
 
 
 
+
+  
+  
 
 
 
