@@ -1,3 +1,8 @@
+---
+title: "Що таке ASGI: як Django виконує async-код"
+description: "Що таке ASGI і як він працює в Django: шлях запиту, async-view, asgi.py, Uvicorn і Daphne та чому самого Gunicorn замало."
+---
+
 # 03 — WSGI та ASGI: як Django отримав async-підтримку
 
 ## Навіщо це потрібно

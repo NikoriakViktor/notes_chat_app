@@ -1,3 +1,8 @@
+---
+title: "Django Channels і Redis: channel layer та Daphne"
+description: "Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам'яті чи в Redis і socket_timeout."
+---
+
 # 7B. Channel Layers і Daphne
 
 Що вже є: маршрут WebSocket в `asgi.py`. Що додає ця сторінка: **налаштування Channels** — Daphne, channel layer (in-memory чи Redis) і `socket_timeout=None`.

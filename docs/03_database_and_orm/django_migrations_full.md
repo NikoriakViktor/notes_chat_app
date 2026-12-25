@@ -1,3 +1,8 @@
+---
+title: "Як працюють міграції Django: makemigrations і migrate"
+description: "Міграції Django докладно: що роблять makemigrations і migrate, залежності між файлами, типові проблеми й налагодження перед production."
+---
+
 # Архітектура проєкту Django та Еволюція бази даних
 
 **Що вже є.** Моделі `Note`, `Notebook` і `Tag` описано в `models.py`, але таблиць у PostgreSQL ще немає. Міграції — міст між Python-описом і схемою бази.

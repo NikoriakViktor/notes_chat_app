@@ -619,7 +619,7 @@ Document
     <figcaption>Графік продажів за 2026 рік</figcaption>
 </figure>
 
-<details>
+<details markdown="1">
     <summary>Натисни щоб розгорнути</summary>
     <p>Прихований вміст</p>
 </details>

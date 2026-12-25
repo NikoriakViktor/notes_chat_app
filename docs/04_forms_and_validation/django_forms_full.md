@@ -1383,7 +1383,7 @@ print(form3.cleaned_data)  # до is_valid()!
 # → ___?
 ```
 
-<details>
+<details markdown="1">
 <summary>Відповіді</summary>
 
 1. `False` — title порожній (required), priority=999 не в choices

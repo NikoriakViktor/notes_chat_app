@@ -1,3 +1,8 @@
+---
+title: "Django migrations: makemigrations, migrate and rollback"
+description: "Django migrations step by step: change a model, run makemigrations and migrate, read the migration file and return to an earlier database schema."
+---
+
 # Migrations
 
 > A migration is a versioned file of database schema changes.

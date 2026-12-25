@@ -1,3 +1,8 @@
+---
+title: "Django service layer: move business logic to services.py"
+description: "What a service is in Django and why business logic leaves the views: services.py, transactions, errors, tests and reuse in API and tasks."
+---
+
 # Django Services — the business logic layer
 
 **What you already have.** You have seen the overall map: view → selector / service. Here is the layer of changes: how Dmytro moves creating and updating notes out of the views into `services.py`.

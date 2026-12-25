@@ -1,3 +1,8 @@
+---
+title: "WSGI vs ASGI in Django: differences and when to use each"
+description: "WSGI vs ASGI in Django explained: what each interface does, which servers run them, and when WebSocket or async views make ASGI necessary."
+---
+
 # WSGI vs ASGI — a practical breakdown
 
 **What you already have.** The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why Dmytro will need it later: for the group chat where Olena writes "I already bought the milk".
