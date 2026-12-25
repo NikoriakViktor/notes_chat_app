@@ -544,6 +544,8 @@ def <model>_delete(*, obj: <Model>) -> None:
 | ORM: `full_clean`, `save`, транзакції | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: як передати дані у Service | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Крок 8 |
 
+**Ширше за Django.** У книзі «Архітектура і патерни на Python»: [сервісний шар](https://nikoriak.dev/python-architecture-patterns/architecture/service_layer/) без прив'язки до фреймворку, [класи і таблиці: Active Record чи Data Mapper](https://nikoriak.dev/python-architecture-patterns/architecture/classes_and_tables/) і [Django, FastAPI чи Flask](https://nikoriak.dev/python-architecture-patterns/architecture/choose_framework/).
+
 ---
 
 **Далі →** [Selectors (поглиблено)](django_selectors_full.md) — зміни мають свій шар; тепер — шар читання, де живуть усі запити до нотаток і де вирішується N+1.
