@@ -83,6 +83,7 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Архітектура Celery - Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:description" content="Що вже є: notes_chat_app з чатом; модель Reminder для нотаток спроєктована ще в Кроці 3. Що додає ця сторінка: чому нагадування не можна надсилати у view…">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/celery_architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -4683,7 +4684,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -4691,6 +4691,8 @@
 
 
 <h1 id="архітектура-celery">Архітектура Celery<a class="headerlink" href="#архітектура-celery" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
+
 <p>Що вже є: <code>notes_chat_app</code> з чатом; модель <code>Reminder</code> для нотаток спроєктована ще в <a href="../../03_crud_and_architecture/domain_design/">Кроці 3</a>. Що додає ця сторінка: <strong>чому нагадування не можна надсилати у view</strong> і як Celery виконує цю роботу у фоні.</p>
 <h2 id="проблема-чому-django-view-не-може-відправляти-email">Проблема: чому Django-view не може відправляти email<a class="headerlink" href="#проблема-чому-django-view-не-може-відправляти-email" title="Permanent link">&para;</a></h2>
 <p>Django побудований за моделлю <strong>Request → Response</strong>. Кожен HTTP-запит займає один потік (thread) виконання. Поки view не поверне відповідь — браузер чекає. Тому всі операції всередині view мають завершитись якнайшвидше.</p>

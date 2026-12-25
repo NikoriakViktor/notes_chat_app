@@ -83,6 +83,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Part IX. Async and Real-Time - Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:description" content="Where we are in the story. His mother adds &quot;milk&quot; to the shared list, and an hour later she calls Dmytro: &quot;I&#x27;ve already bought the milk, cross it out.&quot;…">
+<meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -4953,7 +4954,6 @@
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
-
                   
 
   
@@ -4961,6 +4961,8 @@
 
 
 <h1 id="part-ix-async-and-real-time">Part IX. Async and Real-Time<a class="headerlink" href="#part-ix-async-and-real-time" title="Permanent link">&para;</a></h1>
+<div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
+
 <p><strong>Where we are in the story.</strong> His mother adds "milk" to the shared list, and an hour later she calls Dmytro: "I've already bought the milk, cross it out." Dmytro needs a group chat where a message shows up for everyone at once, without reloading the page. Plain HTTP can't do that, so this part brings in asyncio, ASGI, WebSocket and Django Channels.</p>
 <p>HTTP polling for a chat means 100 requests/sec for 100 clients. WebSocket gives you one long-lived connection. Django Channels implements WebSocket on top of ASGI, and Redis handles broadcast between processes.</p>
 <p><strong>Prerequisites:</strong> Parts II, III, VIII.
