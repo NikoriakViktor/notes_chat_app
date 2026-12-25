@@ -639,6 +639,8 @@ CORS_ALLOWED_ORIGINS = ['http://localhost:5173', 'https://my-app.com']
 | Час до MVP | Швидко | Повільніше |
 | Коли обирати | Один складний компонент | Повноцінний SPA |
 
+Між шаблонами й окремим SPA є ще дві сходинки: фрагменти з HTMX і один віджет на сторінці. Коли якої досить, показано на прикладах у розділі [Шаблони Django, HTMX, Vue чи React](https://nikoriak.dev/python-architecture-patterns/architecture/choose_frontend/) книги «Архітектура і патерни на Python».
+
 ---
 
 ## 13. Детальна Архітектура Django-шаблонів

@@ -639,6 +639,8 @@ CORS_ALLOWED_ORIGINS = ['http://localhost:5173', 'https://my-app.com']
 | Time to MVP | Fast | Slower |
 | When to choose | One complex component | A full-fledged SPA |
 
+There are two more steps between templates and a separate SPA: fragments with HTMX and a single widget on the page. The chapter [Django templates, HTMX, Vue or React](https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_frontend/) of the book "Architecture and Patterns in Python" shows with examples when each is enough.
+
 ---
 
 ## 13. Detailed Django Template Architecture

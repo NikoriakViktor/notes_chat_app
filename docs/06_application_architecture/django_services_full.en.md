@@ -544,6 +544,8 @@ def <model>_delete(*, obj: <Model>) -> None:
 | ORM: `full_clean`, `save`, transactions | [DJANGO_ORM_DEEP.md](../03_database_and_orm/django_orm_full.md) |
 | Views: how to pass data to a Service | [notes_chat_app/README.md](https://github.com/NikoriakViktor/notes_chat_app/blob/main/README.md) — Step 8 |
 
+**Beyond Django.** In the book "Architecture and Patterns in Python": the [service layer](https://nikoriak.dev/python-architecture-patterns/en/architecture/service_layer/) without ties to a framework, [classes and tables: Active Record or Data Mapper](https://nikoriak.dev/python-architecture-patterns/en/architecture/classes_and_tables/) and [Django, FastAPI or Flask](https://nikoriak.dev/python-architecture-patterns/en/architecture/choose_framework/).
+
 ---
 
 **Next →** [Selectors (in depth)](django_selectors_full.md) — changes have their own layer; now the read layer, where all the queries for notes live and where N+1 gets solved.
