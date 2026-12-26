@@ -4567,6 +4567,8 @@
       
         
       
+        
+      
     
     
     
@@ -5099,6 +5101,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -6654,28 +6683,26 @@ into typed Python objects that are ready to be written to the database.</p>
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>QuerySets in forms — in the notebook:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
-<p>⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in <code>python manage.py shell</code> or in the <a href="../../labs/orm_lab/">ORM lab</a>.</p>
+<p>🔬 <strong>QuerySets in forms, with your own hands.</strong> Start the project, load the demo data (<code>python manage.py seed_demo_data --force</code>) and open <code>python manage.py shell</code>: Django 5.2 imports the models itself. Also run <code>from django.contrib.auth.models import User; from notes_app.forms import NoteForm; u = User.objects.first()</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Forms concept</th>
-<th>Notebook section</th>
+<th>Run it yourself</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ModelForm + FK choices (queryset for the choices)</td>
-<td><code>## 2. 🔍 Lazy Methods</code> → filter()</td>
+<td><code>NoteForm(user=u).fields["notebook"].queryset</code></td>
 </tr>
 <tr>
 <td><code>form.cleaned_data</code> → ORM (Trust Boundary)</td>
-<td><code>## 14. 🧪 Raw SQL</code> — safe parameters</td>
+<td><code>f = NoteForm({"title": "T", "priority": "2"}, user=u)</code> → <code>f.is_valid()</code> → <code>f.cleaned_data</code></td>
 </tr>
 <tr>
 <td>PRG pattern after POST</td>
-<td><code>README.md</code> → section <code>03 · WRITE flow</code></td>
+<td><a href="../../tutorials/README_3/#write-flow--tracing-post-notescreate">WRITE flow</a></td>
 </tr>
 </tbody>
 </table>

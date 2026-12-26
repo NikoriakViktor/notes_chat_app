@@ -3850,6 +3850,8 @@
       
         
       
+        
+      
     
     
     
@@ -4382,6 +4384,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Безкоштовно у хмару: Render і Neon
 
     
   </span>
@@ -5231,32 +5260,30 @@
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>Побачити EXPLAIN ANALYZE у дії:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
-<p>⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в <code>python manage.py shell</code> або в <a href="../../labs/orm_lab/">ORM-лабораторії</a>.</p>
+<p>🔬 <strong>Побачити EXPLAIN ANALYZE у дії.</strong> Запусти проєкт, завантаж демо-дані (<code>python manage.py seed_demo_data --force</code>) і відкрий <code>python manage.py shell</code>: моделі Django 5.2 імпортує сам. Ще виконай <code>from django.db import connection</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Концепція</th>
-<th>Розділ ноутбука</th>
+<th>Запусти сам</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>queryset.explain(analyze=True)</code> — Index Scan vs Seq Scan</td>
-<td><code>## 11. 🔬 SQL Inspection</code></td>
+<td><code>print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))</code></td>
 </tr>
 <tr>
 <td><code>.query</code> — перегляд згенерованого SQL</td>
-<td><code>## 11. 🔬 SQL Inspection</code></td>
+<td><code>print(Note.objects.filter(is_pinned=True).query)</code></td>
 </tr>
 <tr>
 <td><code>connection.queries</code> — всі SQL запити сесії</td>
-<td><code>## 11. 🔬 SQL Inspection</code></td>
+<td><code>connection.force_debug_cursor = True</code> → <code>list(Note.objects.all())</code> → <code>connection.queries</code></td>
 </tr>
 <tr>
 <td>N+1 → індекси вирішують частину проблеми</td>
-<td><code>## 8. ⚡ N+1 Problem</code></td>
+<td><a href="../../labs/orm_lab/#частина-2--знайдіть-n1">ORM-лабораторія</a></td>
 </tr>
 </tbody>
 </table>

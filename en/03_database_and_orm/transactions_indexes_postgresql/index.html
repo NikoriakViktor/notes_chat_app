@@ -1440,7 +1440,7 @@ PostgreSQL is the project's production DB: it supports constraints, JSONB, spati
 </blockquote>
 <hr />
 <h2 id="transactions--why">Transactions — why<a class="headerlink" href="#transactions--why" title="Permanent link">&para;</a></h2>
-<p><strong>Scenario:</strong> A student creates a note with tags. Without a transaction:</p>
+<p><strong>Scenario:</strong> A user creates a note with tags. Without a transaction:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. Note.objects.create(...)   ✓  ← note is in the DB
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>2. Server crash!              ✗  ← tags were not added
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>→ The note exists, but without tags. Inconsistent state.

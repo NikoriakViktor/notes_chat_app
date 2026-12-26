@@ -3906,6 +3906,8 @@
       
         
       
+        
+      
     
     
     
@@ -4438,6 +4440,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Безкоштовно у хмару: Render і Neon
 
     
   </span>
@@ -5343,31 +5372,30 @@
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>Живі приклади транзакцій:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
+<p>🔬 <strong>Живі приклади транзакцій.</strong> Запусти проєкт, завантаж демо-дані (<code>python manage.py seed_demo_data --force</code>) і відкрий <code>python manage.py shell</code>: моделі Django 5.2 імпортує сам. Ще виконай <code>from django.db import connection, transaction; from django.db.models import F</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Концепція</th>
-<th>Розділ ноутбука</th>
+<th>Запусти сам</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>transaction.atomic()</code> — BEGIN / COMMIT / ROLLBACK</td>
-<td><code>## 13. 🔒 Транзакції</code></td>
+<td>рядки з <code>connection.queries</code> після блоку <code>with transaction.atomic():</code> — там видно <code>BEGIN</code> і <code>COMMIT</code></td>
 </tr>
 <tr>
 <td><code>F()</code> expressions — race-condition safe</td>
-<td><code>## 6. 📐 F() Expressions</code></td>
+<td><code>Note.objects.filter(pk=1).update(priority=F("priority") + 0)</code></td>
 </tr>
 <tr>
 <td><code>select_for_update()</code> — row locking</td>
-<td><code>## 13. 🔒 Транзакції</code></td>
+<td><code>Note.objects.select_for_update().get(pk=1)</code> — лише всередині <code>atomic()</code></td>
 </tr>
 <tr>
 <td>Duplicate query detection</td>
-<td><code>## 11. 🔬 SQL Inspection</code> — <code>connection.queries</code></td>
+<td><code>connection.force_debug_cursor = True</code> → <code>list(Note.objects.all())</code> → <code>connection.queries</code></td>
 </tr>
 </tbody>
 </table>

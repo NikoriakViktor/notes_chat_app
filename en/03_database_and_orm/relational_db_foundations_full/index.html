@@ -4228,6 +4228,8 @@
       
         
       
+        
+      
     
     
     
@@ -4760,6 +4762,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -5987,36 +6016,34 @@ Don't understand it → you write queries by "trial and error", without knowing 
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>From theory to practice:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
-<p>After reading this file, open the notebook and run:</p>
+<p>🔬 <strong>From theory to practice.</strong> Start the project, load the demo data (<code>python manage.py seed_demo_data --force</code>) and open <code>python manage.py shell</code>: Django 5.2 imports the models itself. Also run <code>from django.db.models import Count</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Concept from this file</th>
-<th>Notebook section</th>
+<th>Run it yourself</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Primary Key, Foreign Key, SELECT</td>
-<td><code>## 2. 🔍 Lazy Methods</code> → filter/get</td>
+<td><code>Note.objects.first().pk</code>, <code>Note.objects.first().notebook_id</code>, <code>Note.objects.filter(is_pinned=True)</code></td>
 </tr>
 <tr>
 <td>JOIN via <code>__</code> lookup</td>
-<td><code>## 4. 🔗 Relationship Traversal</code></td>
+<td><code>print(Note.objects.filter(notebook__title="Робота").query)</code></td>
 </tr>
 <tr>
 <td>GROUP BY / aggregation</td>
-<td><code>## 7. 📊 Aggregation &amp; Annotation</code></td>
+<td><code>Notebook.objects.annotate(n=Count("notes")).values_list("title", "n")</code></td>
 </tr>
 <tr>
 <td>SQL Injection protection</td>
-<td><code>## 14. 🧪 Raw SQL</code></td>
+<td><code>list(Note.objects.raw("SELECT * FROM notes_app_note WHERE title = %s", ["x' OR 1=1 --"]))</code> → <code>[]</code></td>
 </tr>
 <tr>
 <td>Query Execution Plan</td>
-<td><code>## 11. 🔬 SQL Inspection</code> → <code>queryset.explain(analyze=True)</code></td>
+<td><code>print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))</code></td>
 </tr>
 </tbody>
 </table>

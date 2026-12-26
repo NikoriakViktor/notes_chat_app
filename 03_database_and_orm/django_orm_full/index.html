@@ -4000,6 +4000,8 @@
       
         
       
+        
+      
     
     
     
@@ -4532,6 +4534,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Безкоштовно у хмару: Render і Neon
 
     
   </span>
@@ -6002,9 +6031,9 @@
 <p>Класичне питання на співбесіді. Розкриває розуміння незмінності транзакційних даних.</p>
 </blockquote>
 <p><strong>Сценарій:</strong> <code>Order</code> → <code>Product</code> через ForeignKey, ціна береться з <code>Product.current_price</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>1 травня: Студент купив книгу за $20. Order → Product (current_price=20)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>1 травня: Покупець купив книгу за $20. Order → Product (current_price=20)
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>10 травня: Ціну підняли до $25
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>15 травня: Студент дивиться замовлення → order.product.current_price = $25 (НЕПРАВИЛЬНО!)
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>15 травня: Покупець дивиться замовлення → order.product.current_price = $25 (НЕПРАВИЛЬНО!)
 </code></pre></div>
 <p><strong>Рішення — денормалізація: зберігати ціну безпосередньо в замовленні:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderItem</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>

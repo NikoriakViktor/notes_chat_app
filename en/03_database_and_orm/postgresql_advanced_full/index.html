@@ -3928,6 +3928,8 @@
       
         
       
+        
+      
     
     
     
@@ -4460,6 +4462,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -5387,28 +5416,26 @@ PostgreSQL-specific fields, and production optimization.</p>
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>SQL inspection in the notebook:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
-<p>⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in <code>python manage.py shell</code> or in the <a href="../../labs/orm_lab/">ORM lab</a>.</p>
+<p>🔬 <strong>SQL inspection with your own hands.</strong> Start the project, load the demo data (<code>python manage.py seed_demo_data --force</code>) and open <code>python manage.py shell</code>: Django 5.2 imports the models itself. Also run <code>from django.db import connection</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Concept</th>
-<th>Notebook section</th>
+<th>Run it yourself</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>queryset.explain(analyze=True)</code> — query plan</td>
-<td><code>## 11. 🔬 SQL Inspection</code></td>
+<td><code>print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))</code></td>
 </tr>
 <tr>
 <td><code>connection.queries</code> — SQL logging</td>
-<td><code>## 11. 🔬 SQL Inspection</code></td>
+<td><code>connection.force_debug_cursor = True</code> → <code>list(Note.objects.all())</code> → <code>connection.queries</code> or <a href="../../labs/orm_lab/#enabling-sql-logging">ORM lab</a></td>
 </tr>
 <tr>
 <td>Raw SQL via <code>cursor.execute()</code></td>
-<td><code>## 14. 🧪 Raw SQL</code></td>
+<td><code>cur = connection.cursor()</code> → <code>cur.execute("SELECT count(*) FROM notes_app_note WHERE user_id = %s", [1])</code> → <code>cur.fetchone()</code></td>
 </tr>
 </tbody>
 </table>

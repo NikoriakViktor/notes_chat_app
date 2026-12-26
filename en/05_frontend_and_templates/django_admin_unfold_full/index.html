@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth…">
+        <meta name="description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Django Admin Unfold - Notes Chat App — Django book · Viktor Nikoriak">
-<meta property="og:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth…">
+<meta property="og:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -91,7 +91,7 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Django Admin Unfold - Notes Chat App — Django book · Viktor Nikoriak">
-<meta name="twitter:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth…">
+<meta name="twitter:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
   </head>
@@ -4806,6 +4806,8 @@
       
         
       
+        
+      
     
     
     
@@ -5338,6 +5340,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -7141,7 +7170,12 @@
 <h1 id="django-admin--unfold--internal-tools-architecture">Django Admin + Unfold — Internal Tools Architecture<a class="headerlink" href="#django-admin--unfold--internal-tools-architecture" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p><strong>What you already have.</strong> The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS. This is an in-depth chapter: the standard admin is enough for Dmytro's application, so you can read it later, when you need a more convenient interface.</p>
+<p><strong>What you already have.</strong> The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat App admin already runs on it. To repeat this in your own project, § 7 is enough; the rest of the chapter can wait.</p>
+<div class="admonition tip">
+<p class="admonition-title">See the finished version</p>
+<p>The code is in <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/admin.py"><code>notes_app/admin.py</code></a> and in the <code>UNFOLD</code> dictionary in <code>settings.py</code>. The move took three changes: <code>unfold</code> stands before <code>django.contrib.admin</code>, the classes inherit from <code>unfold.admin.ModelAdmin</code>, and the built-in <code>User</code> and <code>Group</code> are registered again with the same class. Data, permissions and addresses stayed the same.</p>
+<p>On the <a href="../../11_deployment/deploy_15b_render_neon/">demo site</a> <code>demo_admin</code> / <code>demo1234</code> can look inside, read-only.</p>
+</div>
 <blockquote>
 <p>Django Admin is the built-in admin interface for managing models.
 Unfold is a modern UI layer on top of it, built with Tailwind CSS.

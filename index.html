@@ -727,6 +727,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спершу спробуй
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#історія-книги" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1363,6 +1374,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Спершу спробуй
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#історія-книги" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1461,6 +1483,38 @@
 <p><strong>Автор:</strong> Viktor Nikoriak · текст — <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, код — MIT</p>
 <p>Навчальний проєкт: від HTTP до production-ready Django застосунку з WebSocket чатом.</p>
 <hr />
+<h2 id="try">Спершу спробуй<a class="headerlink" href="#try" title="Permanent link">&para;</a></h2>
+<p><img alt="Чат родини у браузері Дмитра і список покупок на телефоні Олени" height="1160" src="assets/img/notes-chat-demo.webp" style="height:auto;border-radius:12px" width="1760" /></p>
+<p>Це застосунок, який ти збереш. Відкрий його до того, як читати: далі кожен розділ пояснюватиме річ, яку ти вже бачив.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NikoriakViktor/notes_chat_app.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>notes_chat_app
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>web
+</code></pre></div>
+<p>Потім відкрий <a href="http://localhost:8001">http://localhost:8001</a>. Нотатки, списки й листування там уже є. Немає Docker – <a href="11_deployment/deploy_15b_render_neon/">розгорни власну копію у хмарі</a>, це безкоштовно.</p>
+<table>
+<thead>
+<tr>
+<th>Увійди як</th>
+<th>Спробуй</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo_olena</code> / <code>demo1234</code></td>
+<td>познач куплене у списку «Продукти на тиждень»</td>
+</tr>
+<tr>
+<td><code>demo_dmytro</code> / <code>demo1234</code> в іншому браузері</td>
+<td>відкрий чат <code>demo_сім'я</code> і напиши мамі: повідомлення з'явиться в неї одразу</td>
+</tr>
+<tr>
+<td>«Зареєструватись»</td>
+<td>створи групу, додай туди <code>demo_olena</code> і напиши в її чат</td>
+</tr>
+</tbody>
+</table>
+<p>🤔 <strong>Як думаєш:</strong> звідки браузер Олени дізнався про нове повідомлення, якщо сторінку ніхто не оновлював? Відповідь – у <a href="09_async_and_realtime/">Частині IX</a>.</p>
+<hr />
 <h2 id="історія-книги">Історія книги<a class="headerlink" href="#історія-книги" title="Permanent link">&para;</a></h2>
 <p>2021 рік. Дмитро знає Python, але Django ще не пробував, а його нотатки розкидані всюди: папірці на холодильнику, «Збережене» в месенджері, три різні застосунки. Список покупок для мами, Олени, живе в листуванні, яке ніхто не перечитує. Тож Дмитро вирішує зробити власне місце для нотаток і заодно вивчити Django, бо в ньому вже є все потрібне: ORM, форми, автентифікація, адмінка. Застосунок росте разом із книгою: спершу нотатки з блокнотами й тегами, потім справи й спільний список покупок з мамою, далі груповий чат, де Олена пише «я вже купила молоко», і нагадування про «прийом у лікаря о 10:00». Коли ним користуються мама й друг Тарас, з'являються тести, а потім сервер, Docker і nginx, щоб усе працювало не лише на ноутбуці Дмитра. Наприкінці Тарас, мобільний розробник, просить: «Дай мені JSON», і Дмитро робить REST API. Далі історія продовжується в <a href="https://nikoriak.dev/news_hub/notes_tutorial/">книзі FastAPI</a>: там Дмитро будує той самий API нотаток на FastAPI.</p>
 <hr />
@@ -1552,7 +1606,7 @@
 <p><strong>Далі →</strong> <a href="00_getting_started/">Вступ: де починається Django</a> — що Дмитро будуватиме і як підготувати для цього робоче місце.</p>
 <h2 id="ліцензія-і-цитування">Ліцензія і цитування<a class="headerlink" href="#ліцензія-і-цитування" title="Permanent link">&para;</a></h2>
 <p>Текст — за ліцензією <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>: можна використовувати з посиланням на автора (Viktor Nikoriak) і книгу. Код — MIT.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
 </code></pre></div>
 
 

@@ -728,6 +728,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try it first
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-story-of-the-book" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1364,6 +1375,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#try" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try it first
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-story-of-the-book" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1462,6 +1484,38 @@
 <p><strong>Author:</strong> Viktor Nikoriak · text — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code — MIT</p>
 <p>An educational project: from HTTP to a production-ready Django application with a WebSocket chat.</p>
 <hr />
+<h2 id="try">Try it first<a class="headerlink" href="#try" title="Permanent link">&para;</a></h2>
+<p><img alt="The family chat in Dmytro's browser and the shopping list on Olena's phone" height="1160" src="assets/img/notes-chat-demo.webp" style="height:auto;border-radius:12px" width="1760" /></p>
+<p>This is the application you will build. Open it before you read: every chapter will then explain something you have already seen. The interface is in Ukrainian.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NikoriakViktor/notes_chat_app.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>notes_chat_app
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>web
+</code></pre></div>
+<p>Then open <a href="http://localhost:8001">http://localhost:8001</a>. Notes, lists and messages are already there. No Docker? <a href="11_deployment/deploy_15b_render_neon/">Put your own copy in the cloud</a>, it is free.</p>
+<table>
+<thead>
+<tr>
+<th>Log in as</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo_olena</code> / <code>demo1234</code></td>
+<td>tick off an item in the shopping list for the week ("Покупки")</td>
+</tr>
+<tr>
+<td><code>demo_dmytro</code> / <code>demo1234</code> in another browser</td>
+<td>open the family chat (<code>demo_сім'я</code>) and write to mum: she sees the message at once</td>
+</tr>
+<tr>
+<td>"Зареєструватись" (register)</td>
+<td>create a group, add <code>demo_olena</code> to it and write in its chat</td>
+</tr>
+</tbody>
+</table>
+<p>🤔 <strong>Predict first:</strong> how did Olena's browser learn about the new message if nobody reloaded the page? The answer is in <a href="09_async_and_realtime/">Part IX</a>.</p>
+<hr />
 <h2 id="the-story-of-the-book">The story of the book<a class="headerlink" href="#the-story-of-the-book" title="Permanent link">&para;</a></h2>
 <p>It is 2021. Dmytro knows Python but has never tried Django, and his notes are scattered everywhere: scraps of paper on the fridge, "Saved Messages" in a messenger, three different apps. The shopping list for his mum, Olena, lives in a chat thread nobody rereads. So Dmytro decides to build his own place for notes and learn Django along the way, because it already has everything he needs: the ORM, forms, authentication, the admin. The application grows with the book: first notes with notebooks and tags, then todos and a shared shopping list with his mum, then a group chat where Olena writes "I already bought the milk", and reminders about the "doctor's appointment at 10:00". Once his mum and his friend Taras use it, tests appear, and then a server, Docker and nginx, so that everything runs not only on Dmytro's laptop. At the end Taras, a mobile developer, asks: "Give me JSON", and Dmytro builds a REST API. The story continues in the <a href="https://nikoriak.dev/news_hub/notes_tutorial/">FastAPI book</a>: there Dmytro builds the same notes API with FastAPI.</p>
 <hr />
@@ -1553,7 +1607,7 @@
 <p><strong>Next →</strong> <a href="00_getting_started/">Introduction: where Django begins</a> — what Dmytro is going to build and how to set up a workspace for it.</p>
 <h2 id="licence-and-citation">Licence and citation<a class="headerlink" href="#licence-and-citation" title="Permanent link">&para;</a></h2>
 <p>The text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse it with attribution to Viktor Nikoriak and a link to the book. The code is MIT.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Nikoriak, V. (2026). Notes Chat App — книга Django. https://nikoriak.dev/notes_chat_app/
 </code></pre></div>
 
 

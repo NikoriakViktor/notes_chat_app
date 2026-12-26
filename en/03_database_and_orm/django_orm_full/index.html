@@ -4000,6 +4000,8 @@
       
         
       
+        
+      
     
     
     
@@ -4532,6 +4534,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -6002,9 +6031,9 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
 <p>A classic interview question. It reveals an understanding of the immutability of transactional data.</p>
 </blockquote>
 <p><strong>Scenario:</strong> <code>Order</code> → <code>Product</code> via a ForeignKey, and the price is taken from <code>Product.current_price</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>May 1: A student bought a book for $20. Order → Product (current_price=20)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>May 1: A customer bought a book for $20. Order → Product (current_price=20)
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>May 10: The price was raised to $25
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>May 15: The student views the order → order.product.current_price = $25 (WRONG!)
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>May 15: The customer views the order → order.product.current_price = $25 (WRONG!)
 </code></pre></div>
 <p><strong>The solution is denormalization: store the price directly in the order:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderItem</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>

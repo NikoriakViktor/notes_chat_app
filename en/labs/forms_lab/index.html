@@ -1753,7 +1753,7 @@
 <li>Why <code>Notebook.objects.none()</code> instead of an empty list?</li>
 <li>Why is <code>user</code> passed as a keyword-only argument (<code>*args, user=None</code>)?</li>
 </ol>
-<p><strong>Answer to question 1:</strong> without filtering, a student can put the <code>notebook_id</code> of someone else's notebook into the HTML request. By default Django accepts any existing pk, so without a scoped queryset this is IDOR through a form.</p>
+<p><strong>Answer to question 1:</strong> without filtering, a user can put the <code>notebook_id</code> of someone else's notebook into the HTML request. By default Django accepts any existing pk, so without a scoped queryset this is IDOR through a form.</p>
 <hr />
 <h2 id="part-2--take-apart-tagformclean_name">Part 2 — Take apart <code>TagForm.clean_name()</code><a class="headerlink" href="#part-2--take-apart-tagformclean_name" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TagForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>

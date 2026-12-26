@@ -3921,6 +3921,8 @@
       
         
       
+        
+      
     
     
     
@@ -4453,6 +4455,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Безкоштовно у хмару: Render і Neon
 
     
   </span>
@@ -5373,45 +5402,42 @@
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>Хочеш побачити ці схеми у дії?</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a> —
-кожна mermaid-діаграма має відповідний code cell де виконується реальний SQL.</p>
-<p>⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в <code>python manage.py shell</code> або в <a href="../../labs/orm_lab/">ORM-лабораторії</a>.</p>
+<p>🔬 <strong>Хочеш побачити ці схеми у дії?</strong> Запусти проєкт, завантаж демо-дані (<code>python manage.py seed_demo_data --force</code>) і відкрий <code>python manage.py shell</code>: моделі Django 5.2 імпортує сам. Ще виконай <code>from django.db import connection</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Mermaid-схема в цьому файлі</th>
-<th>Розділ ноутбука</th>
+<th>Запусти сам</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ER-діаграма / схема таблиць</td>
-<td><code>## 0. 🧱 Що таке object в Django ORM?</code></td>
+<td><code>Note._meta.db_table</code>, <code>[f.name for f in Note._meta.get_fields()]</code></td>
 </tr>
 <tr>
 <td>ORM → SQL Lifecycle</td>
-<td><code>## 1. 🧠 ORM Mental Model</code></td>
+<td><code>print(Note.objects.filter(is_pinned=True).query)</code></td>
 </tr>
 <tr>
 <td>Lazy Evaluation flow</td>
-<td><code>## 1. 🧠 ORM Mental Model</code></td>
+<td><code>qs = Note.objects.all()</code> — запиту ще немає; <code>list(qs)</code> — ось він</td>
 </tr>
 <tr>
 <td>N+1 vs select_related</td>
-<td><code>## 8. ⚡ N+1 Problem &amp; Optimization</code></td>
+<td><a href="../../labs/orm_lab/#частина-2--знайдіть-n1">ORM-лабораторія</a></td>
 </tr>
 <tr>
 <td>select_related vs prefetch_related</td>
-<td><code>## 8. ⚡ N+1 Problem &amp; Optimization</code></td>
+<td><a href="../../labs/orm_lab/#в2-select_related-vs-prefetch_related--де-межа">ORM-лабораторія</a></td>
 </tr>
 <tr>
 <td>transaction.atomic() SQL lifecycle</td>
-<td><code>## 13. 🔒 Транзакції</code></td>
+<td><a href="../transactions_concurrency_full/">Транзакції і конкурентність</a></td>
 </tr>
 <tr>
 <td>Services/Selectors архітектура</td>
-<td><code>README.md</code> → секція <code>03 · APPLICATION LAYERS</code></td>
+<td><a href="../../tutorials/README_3/#03--application-layers">03 · APPLICATION LAYERS</a></td>
 </tr>
 </tbody>
 </table>

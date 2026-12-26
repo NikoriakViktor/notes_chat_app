@@ -3921,6 +3921,8 @@
       
         
       
+        
+      
     
     
     
@@ -4453,6 +4455,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Free in the cloud: Render and Neon
 
     
   </span>
@@ -5373,45 +5402,42 @@ Order: ER → Relationships → ORM Flow → Query Lifecycle → Transactions �
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>Want to see these diagrams in action?</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a> —
-every mermaid diagram has a corresponding code cell where real SQL is executed.</p>
-<p>⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in <code>python manage.py shell</code> or in the <a href="../../labs/orm_lab/">ORM lab</a>.</p>
+<p>🔬 <strong>Want to see these diagrams in action?</strong> Start the project, load the demo data (<code>python manage.py seed_demo_data --force</code>) and open <code>python manage.py shell</code>: Django 5.2 imports the models itself. Also run <code>from django.db import connection</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Mermaid diagram in this file</th>
-<th>Notebook section</th>
+<th>Run it yourself</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ER diagram / table schema</td>
-<td><code>## 0. 🧱 Що таке object в Django ORM?</code></td>
+<td><code>Note._meta.db_table</code>, <code>[f.name for f in Note._meta.get_fields()]</code></td>
 </tr>
 <tr>
 <td>ORM → SQL Lifecycle</td>
-<td><code>## 1. 🧠 ORM Mental Model</code></td>
+<td><code>print(Note.objects.filter(is_pinned=True).query)</code></td>
 </tr>
 <tr>
 <td>Lazy Evaluation flow</td>
-<td><code>## 1. 🧠 ORM Mental Model</code></td>
+<td><code>qs = Note.objects.all()</code> — no query yet; <code>list(qs)</code> — here it is</td>
 </tr>
 <tr>
 <td>N+1 vs select_related</td>
-<td><code>## 8. ⚡ N+1 Problem &amp; Optimization</code></td>
+<td><a href="../../labs/orm_lab/#part-2--find-the-n1">ORM lab</a></td>
 </tr>
 <tr>
 <td>select_related vs prefetch_related</td>
-<td><code>## 8. ⚡ N+1 Problem &amp; Optimization</code></td>
+<td><a href="../../labs/orm_lab/#q2-select_related-vs-prefetch_related-where-is-the-line">ORM lab</a></td>
 </tr>
 <tr>
 <td>transaction.atomic() SQL lifecycle</td>
-<td><code>## 13. 🔒 Транзакції</code></td>
+<td><a href="../transactions_concurrency_full/">Transactions and concurrency</a></td>
 </tr>
 <tr>
 <td>Services/Selectors architecture</td>
-<td><code>README.md</code> → section <code>03 · APPLICATION LAYERS</code></td>
+<td><a href="../../tutorials/README_3/#03--application-layers">03 · APPLICATION LAYERS</a></td>
 </tr>
 </tbody>
 </table>

@@ -4567,6 +4567,8 @@
       
         
       
+        
+      
     
     
     
@@ -5099,6 +5101,33 @@
     
   
   Docker Compose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11_deployment/deploy_15b_render_neon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Безкоштовно у хмару: Render і Neon
 
     
   </span>
@@ -6654,28 +6683,26 @@
 </blockquote>
 <hr />
 <blockquote>
-<p>🔬 <strong>QuerySet у формах — у ноутбуку:</strong>
-<a href="../../reference/legacy_source/orm_laboratory_reference/"><code>docs/reference/legacy_source/orm_laboratory_reference.md</code></a></p>
-<p>⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в <code>python manage.py shell</code> або в <a href="../../labs/orm_lab/">ORM-лабораторії</a>.</p>
+<p>🔬 <strong>QuerySet у формах — власноруч.</strong> Запусти проєкт, завантаж демо-дані (<code>python manage.py seed_demo_data --force</code>) і відкрий <code>python manage.py shell</code>: моделі Django 5.2 імпортує сам. Ще виконай <code>from django.contrib.auth.models import User; from notes_app.forms import NoteForm; u = User.objects.first()</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Концепція форм</th>
-<th>Розділ ноутбука</th>
+<th>Запусти сам</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ModelForm + FK choices (queryset для вибору)</td>
-<td><code>## 2. 🔍 Lazy Methods</code> → filter()</td>
+<td><code>NoteForm(user=u).fields["notebook"].queryset</code></td>
 </tr>
 <tr>
 <td><code>form.cleaned_data</code> → ORM (Trust Boundary)</td>
-<td><code>## 14. 🧪 Raw SQL</code> — безпечні параметри</td>
+<td><code>f = NoteForm({"title": "T", "priority": "2"}, user=u)</code> → <code>f.is_valid()</code> → <code>f.cleaned_data</code></td>
 </tr>
 <tr>
 <td>PRG pattern після POST</td>
-<td><code>README.md</code> → секція <code>03 · WRITE flow</code></td>
+<td><a href="../../tutorials/README_3/#write-flow--трасування-post-notescreate">WRITE flow</a></td>
 </tr>
 </tbody>
 </table>
