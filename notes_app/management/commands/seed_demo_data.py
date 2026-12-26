@@ -16,7 +16,7 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
-from django.contrib.auth.models import Group as DjangoGroup, User
+from django.contrib.auth.models import Group as DjangoGroup, Permission, User
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
@@ -405,7 +405,7 @@ SHOPPING_DATA = {
             [
                 ("Молоко",              Decimal("2"),   "л",  Decimal("45.00")),
                 ("Хліб",                Decimal("1"),   "шт", Decimal("38.00")),
-                ("Сир кисломолочний",   Decimal("500"), "г",  Decimal("95.00")),
+                ("Сир кисломолочний",   Decimal("0.5"), "кг", Decimal("190.00")),
                 ("Яйця",                Decimal("10"),  "шт", Decimal("6.00")),
                 ("Гречка",              Decimal("1"),   "кг", Decimal("62.00")),
                 ("Буряк",               Decimal("1"),   "кг", Decimal("18.00")),
@@ -514,6 +514,8 @@ class Command(BaseCommand):
                 self._reset()
 
             users = self._create_users()
+            if settings.DEMO_LOGIN:
+                self._create_demo_admin()
             groups = self._create_groups(users)
             tags = self._create_tags(users)
             notebooks = self._create_notebooks(users)
@@ -568,6 +570,17 @@ class Command(BaseCommand):
             )
             users[data["username"]] = user
         return users
+
+    def _create_demo_admin(self):
+        """Гість адмінки на демо-стенді: переглядає, але не змінює. Чужих записів не бачить (admin.py)."""
+        user, _ = User.objects.update_or_create(
+            username="demo_admin", defaults={"is_staff": True, "is_superuser": False, "is_active": True},
+        )
+        user.set_password(DEMO_PASSWORD)
+        user.save()
+        user.user_permissions.set(
+            Permission.objects.filter(content_type__app_label="notes_app", codename__startswith="view_")
+        )
 
     # ── Groups ─────────────────────────────────────────────────────────────────
 

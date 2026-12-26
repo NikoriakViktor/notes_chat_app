@@ -8,6 +8,30 @@ An educational project: from HTTP to a production-ready Django application with 
 
 ---
 
+## Try it first { #try }
+
+![The family chat in Dmytro's browser and the shopping list on Olena's phone](assets/img/notes-chat-demo.webp){ width="1760" height="1160" style="height:auto;border-radius:12px" }
+
+This is the application you will build. Open it before you read: every chapter will then explain something you have already seen. The interface is in Ukrainian.
+
+```bash
+git clone https://github.com/NikoriakViktor/notes_chat_app.git
+cd notes_chat_app
+docker compose up --build web
+```
+
+Then open <http://localhost:8001>. Notes, lists and messages are already there. No Docker? [Put your own copy in the cloud](11_deployment/deploy_15b_render_neon.md), it is free.
+
+| Log in as | Try |
+|---|---|
+| `demo_olena` / `demo1234` | tick off an item in the shopping list for the week ("Покупки") |
+| `demo_dmytro` / `demo1234` in another browser | open the family chat (`demo_сім'я`) and write to mum: she sees the message at once |
+| "Зареєструватись" (register) | create a group, add `demo_olena` to it and write in its chat |
+
+🤔 **Predict first:** how did Olena's browser learn about the new message if nobody reloaded the page? The answer is in [Part IX](09_async_and_realtime/README.md).
+
+---
+
 ## The story of the book
 
 It is 2021. Dmytro knows Python but has never tried Django, and his notes are scattered everywhere: scraps of paper on the fridge, "Saved Messages" in a messenger, three different apps. The shopping list for his mum, Olena, lives in a chat thread nobody rereads. So Dmytro decides to build his own place for notes and learn Django along the way, because it already has everything he needs: the ORM, forms, authentication, the admin. The application grows with the book: first notes with notebooks and tags, then todos and a shared shopping list with his mum, then a group chat where Olena writes "I already bought the milk", and reminders about the "doctor's appointment at 10:00". Once his mum and his friend Taras use it, tests appear, and then a server, Docker and nginx, so that everything runs not only on Dmytro's laptop. At the end Taras, a mobile developer, asks: "Give me JSON", and Dmytro builds a REST API. The story continues in the [FastAPI book](https://nikoriak.dev/news_hub/notes_tutorial/): there Dmytro builds the same notes API with FastAPI.
