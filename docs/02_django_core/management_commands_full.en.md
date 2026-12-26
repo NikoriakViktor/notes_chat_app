@@ -1,4 +1,11 @@
-# Django — The Command System
+---
+title: "Django manage.py commands: list and custom commands"
+description: "The most used commands: runserver starts the server, makemigrations and migrate update the database, createsuperuser adds an admin, shell opens Python with your models."
+---
+
+# Django manage.py commands: list and custom commands
+
+**In short.** The most used commands: `runserver` starts the server, `makemigrations` and `migrate` update the database, `createsuperuser` adds an admin, `shell` opens Python with your models. A custom command is a file in `management/commands/` with a `BaseCommand` class.
 
 **What you already have.** So far everything in Django started with an HTTP request. But migrations, seeding demo data (`seed_demo_data`) or cleaning up old records are run from the terminal: these are `manage.py` commands.
 

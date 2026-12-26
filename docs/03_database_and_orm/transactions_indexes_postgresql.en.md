@@ -1,4 +1,11 @@
-# Transactions, Indexes and PostgreSQL
+---
+title: "Django transactions, indexes and constraints: short examples"
+description: "transaction.atomic() saves a note together with its tags, an index speeds up the list, and a CheckConstraint rejects a wrong value: short examples."
+---
+
+# Django transactions, indexes and constraints: short examples
+
+**In short.** In the notes app `transaction.atomic()` saves a note together with its tags, the `(user, updated_at)` index speeds up its list, and a `CheckConstraint` rejects a wrong priority. Here are short examples of all three and a query plan before and after the index.
 
 > Transactions protect data integrity when failures happen.
 > Indexes speed up lookups in tables with millions of rows.

@@ -1,4 +1,11 @@
-# Django Architecture — Mermaid Diagrams
+---
+title: "Django architecture diagrams: MVT, middleware, ORM, login"
+description: "The diagrams show Django at a glance: MVT, the middleware chain, URL matching, how the ORM becomes SQL, user login and the session cookie."
+---
+
+# Django architecture diagrams: MVT, middleware, ORM, login
+
+**In short.** The diagrams show Django at a glance: MVT, the middleware chain, URL matching, how the ORM becomes SQL, user login and the session cookie. Open them after the chapters on architecture and views to check that the whole picture has come together.
 
 **What you already have.** The Django pipeline has been taken apart layer by layer. This page shows the same concepts as diagrams; some of them (ORM, Celery, scaling) run ahead and will be useful later.
 

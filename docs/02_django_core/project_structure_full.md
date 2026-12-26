@@ -1,4 +1,11 @@
-# Структура проєкту Django
+---
+title: "Структура проєкту Django: settings.py, urls.py, apps"
+description: "Проєкт Django складається з manage.py, пакета налаштувань із settings.py та urls.py і одного або кількох застосунків."
+---
+
+# Структура проєкту Django: settings.py, urls.py, apps
+
+**Коротко.** Проєкт Django складається з `manage.py`, пакета налаштувань із `settings.py` та `urls.py` і одного або кількох застосунків. Застосунок тримає моделі, views, форми й міграції однієї теми. Спільні шаблони лежать у `templates/`, CSS і JS – у `static/`.
 
 **Що вже є.** Ти бачив, як запит проходить крізь `asgi.py`, `urls.py` і `views.py`. Тут — уся структура Django-проєкту: які файли створює Django, навіщо кожен, і як виглядає production-структура, до якої Дмитро прийде в [Частині VI](../06_application_architecture/README.md).
 

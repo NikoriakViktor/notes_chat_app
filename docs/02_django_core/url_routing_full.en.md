@@ -1,4 +1,11 @@
-# Django URL Routing
+---
+title: "Django URL patterns: path(), include(), reverse() and names"
+description: "In urls.py, path() connects an address to a view, include() adds an app's routes, and reverse() builds an address from a name."
+---
+
+# Django URL patterns: path(), include(), reverse() and names
+
+**In short.** In `urls.py`, `path()` connects an address to a view, `include()` adds an app's routes, and `reverse()` builds an address from a name. Django checks patterns from top to bottom and takes the first match, so put `notes/new/` above more general paths.
 
 **What you already have.** The map of Django is familiar: request → middleware → URL dispatcher → view. Here is the first step of that chain in detail: how Django finds the right function of Dmytro's for the address `/notes/42/`.
 

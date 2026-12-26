@@ -1,4 +1,11 @@
-# Part II. Django Core
+---
+title: "How Django works: urls, views, middleware and manage.py"
+description: "Django passes an HTTP request through middleware, finds a function by its address in urls.py, calls the view and returns its response."
+---
+
+# How Django works: urls, views, middleware and manage.py
+
+**In short.** Django passes an HTTP request through middleware, finds a function by its address in `urls.py`, calls the view and returns its response. This part covers each link on its own: routes, views, ASGI, the project structure and the `manage.py` commands.
 
 **Where we are in the story.** Dmytro opens his first page, `/notes/`, and wants to know what path the request takes before it reaches his function. In this part he takes apart the Django pipeline: middleware, the URL dispatcher, the view and the response.
 

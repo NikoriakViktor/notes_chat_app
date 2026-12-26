@@ -1,4 +1,11 @@
-# PostgreSQL Advanced — Architecture, Docker, and Production Patterns
+---
+title: "Django with PostgreSQL: Docker setup, JSONField and MVCC"
+description: "To connect Django to PostgreSQL, start the database with Docker Compose, install psycopg2-binary and set the address in DATABASES."
+---
+
+# Django with PostgreSQL: Docker setup, JSONField and MVCC
+
+**In short.** To connect Django to PostgreSQL, start the database with Docker Compose, install `psycopg2-binary` and set the address in `DATABASES`. PostgreSQL gives Django `JSONField`, `ArrayField` and parallel writes through MVCC, and `EXPLAIN ANALYZE` shows a slow query.
 
 **What you already have.** The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how to connect it through Docker and which fields it gives Django.
 

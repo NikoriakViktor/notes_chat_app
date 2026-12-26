@@ -1,4 +1,11 @@
-# Repository Structure
+---
+title: "Django repository structure by example: what lives where"
+description: "In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in templates/."
+---
+
+# Django repository structure by example: what lives where
+
+**In short.** In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in `templates/`. In this book's example these are `notes_project/`, `notes_app/` and `templates/`, next to the Docker files, nginx and tests.
 
 **What you already have.** The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the models, where the views are, where the templates and the Docker configuration are.
 

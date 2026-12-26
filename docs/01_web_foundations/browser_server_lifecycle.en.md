@@ -1,4 +1,11 @@
-# Lifecycle: From URL to Page
+---
+title: "What happens when you type a URL in the browser: 8 steps"
+description: "After Enter the browser finds the IP through DNS, opens a TCP connection, agrees on TLS and sends an HTTP request. nginx passes it to Django, which returns HTML."
+---
+
+# What happens when you type a URL in the browser: 8 steps
+
+**In short.** After Enter the browser finds the IP through DNS, opens a TCP connection, agrees on TLS and sends an HTTP request. nginx accepts it and passes it to Django, Django returns HTML, and the browser draws the page. You can watch the steps in the Network tab.
 
 **What you already have.** DNS, TCP, TLS and HTTP have been taken apart one by one. Here they become a single chain: what happens to Dmytro's request to `/notes/` from Enter to the rendered page.
 

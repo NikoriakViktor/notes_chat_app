@@ -1,4 +1,11 @@
-# Django ORM and the DB — Mermaid Diagrams
+---
+title: "Django ORM diagrams: ER model, N+1, migrations, transactions"
+description: "Django ORM diagrams: how tables are connected, when a QuerySet runs SQL, how select_related differs from prefetch_related and what a deadlock is."
+---
+
+# Django ORM diagrams: ER model, N+1, migrations, transactions
+
+**In short.** The diagrams show how the app's tables are connected, when a QuerySet runs SQL, how `select_related` differs from `prefetch_related` and how two queries get in each other's way in a transaction. Open them after the chapters on the ORM, indexes and transactions.
 
 **What you already have.** The relational model, the ORM, migrations, indexes and transactions have been explained in text. This page gathers them into diagrams for review.
 

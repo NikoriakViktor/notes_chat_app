@@ -1,4 +1,11 @@
-# Setting Up the Environment
+---
+title: "How to run a Django project locally: Docker Compose and .env"
+description: "To run an existing Django project, clone the repository, copy .env.example to .env and run docker compose up --build. Docker starts PostgreSQL and Redis for you."
+---
+
+# How to run a Django project locally: Docker Compose and .env
+
+**In short.** To run an existing Django project, clone the repository, copy `.env.example` to `.env` and run `docker compose up --build`. Docker starts PostgreSQL and Redis for you. Without Docker you have to install and start both services yourself.
 
 **What you already have.** Your basics are checked and Docker is installed. Now Dmytro starts the whole application stack on his laptop: here are the two ways to run it, the `.env` file and the usual first-run problems.
 

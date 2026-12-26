@@ -1,4 +1,11 @@
-# Django Architecture — from request to response
+---
+title: "Django MVT architecture: models, views, templates, middleware"
+description: "Django's architecture is called MVT: a Model describes data, a View handles the request, a Template shows HTML."
+---
+
+# Django MVT architecture: models, views, templates, middleware
+
+**In short.** Django's architecture is called MVT: a Model describes data, a View handles the request, a Template shows HTML. A Django View plays the role of the MVC controller, and a Template plays the view. Before the view, a request passes middleware and the routes in `urls.py`.
 
 **What you already have.** The request has passed through the network and the web server and reached Python. Here is the map of what Django does with it: middleware, URL, view, template, ORM. This is an overview: models, authentication, migrations and Celery are mentioned briefly, and each topic is covered in detail in its own part.
 

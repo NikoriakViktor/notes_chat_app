@@ -1,4 +1,11 @@
-# Частина III. Models, Database та ORM
+---
+title: "База даних у Django: моделі, міграції, ORM і PostgreSQL"
+description: "У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL."
+---
+
+# База даних у Django: моделі, міграції, ORM і PostgreSQL
+
+**Коротко.** У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL. Частина веде від таблиць і ключів до моделей, міграцій, запитів, індексів і транзакцій у PostgreSQL.
 
 **Де ми в історії.** Нотатки мають переживати перезапуск сервера, а не жити лише в пам'яті. Дмитро описує їх моделями `Note`, `Notebook` і `Tag`, зберігає в PostgreSQL і вчиться читати їх через ORM так, щоб не робити зайвих запитів.
 
@@ -14,9 +21,11 @@ Models — це Python-опис домену. ORM перетворює Python-в
 | Документ | Що вивчимо |
 |----------|-----------|
 | [Реляційні БД](relational_db_foundations_full.md) | таблиці, ключі, JOIN, ACID, SQL основи |
-| [Django Models](django_orm_full.md) | `models.Model`, поля, зв'язки, `Meta`, `__str__`, constraints |
+| [Моделі Django](django_models.md) | `models.Model`, поля, зв'язки, `Meta`, `__str__`, constraints |
+| [Міграції](migrations.md) | `makemigrations`, `migrate`, data migrations, відкат |
+| [Як працюють міграції](django_migrations_full.md) | граф залежностей, `django_migrations`, `sqlmigrate` |
 | [ORM поглиблено](django_orm_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
-| [Міграції](django_migrations_full.md) | `makemigrations`, `migrate`, squash, data migrations |
+| [Проблема N+1](query_optimization.md) | `select_related`, `prefetch_related`, підрахунок запитів, `values()` |
 | [PostgreSQL](postgresql_advanced_full.md) | типи даних, `jsonb`, повнотекстовий пошук, `EXPLAIN ANALYZE` |
 | [Індекси](indexing_deep_full.md) | B-tree, частковий індекс, composite index, `db_index=True` |
 | [Транзакції](transactions_concurrency_full.md) | `atomic()`, isolation levels, `select_for_update()`, race conditions |

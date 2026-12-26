@@ -1,9 +1,11 @@
 ---
-title: "Free Django Book: from the Basics to a WebSocket Chat"
-description: "A free Django book: models and migrations, forms, login and permissions, tests, a WebSocket chat, Docker and deployment to a server."
+title: "Django tutorial for beginners: build a notes app"
+description: "This free book teaches Django from scratch: from the first page to models, forms, login, tests, a REST API and a server."
 ---
 
-# Notes Chat App — Django book
+# Django tutorial for beginners: build a notes app
+
+**In short.** This free book teaches Django from scratch: from the first page to models, forms, login, tests, a REST API and a server. Every chapter builds one application: notes with a group chat. The code is open, and you can run the finished app before you start reading.
 
 ![The Python and Django logos with the line Web development, perfected](assets/img/django-web-development.webp){ width="1536" height="1024" style="height:auto;border-radius:12px" }
 

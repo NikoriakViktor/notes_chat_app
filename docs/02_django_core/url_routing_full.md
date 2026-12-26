@@ -1,4 +1,11 @@
-# Django URL Routing
+---
+title: "Маршрути Django: urls.py, path(), include() і reverse()"
+description: "У urls.py функція path() зв'язує адресу з view, include() підключає маршрути застосунку, а reverse() будує адресу за іменем."
+---
+
+# Маршрути Django: urls.py, path(), include() і reverse()
+
+**Коротко.** У `urls.py` функція `path()` зв'язує адресу з view, `include()` підключає маршрути застосунку, а `reverse()` будує адресу за іменем. Django перевіряє маршрути згори донизу й бере перший збіг, тому `notes/new/` варто писати вище за загальніші шляхи.
 
 **Що вже є.** Карта Django знайома: запит → middleware → URL dispatcher → view. Тут — перший крок цього ланцюжка в деталях: як Django за адресою `/notes/42/` знаходить потрібну функцію Дмитра.
 

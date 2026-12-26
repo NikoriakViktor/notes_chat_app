@@ -1,4 +1,13 @@
-# Django Models
+---
+title: "Django models: field types, ForeignKey and on_delete options"
+description: "A Django model is a class that describes a table. Field types, null vs blank, ForeignKey, ManyToMany, OneToOne and on_delete options with examples."
+---
+
+# Django models: field types, ForeignKey and on_delete options
+
+**In short.** A Django model is a class that describes a table: each attribute becomes a column. `ForeignKey` gives a one-to-many relationship, `ManyToManyField` gives many-to-many. `on_delete` decides what happens to a row when the record it points to is deleted.
+
+**What you already have.** Dmytro knows that notes will live in tables and that a `FOREIGN KEY` will connect a note to its owner. Here he describes those tables as Python classes and decides what happens to the notes when their notebook is deleted.
 
 > A model is both a Python class and a database table.
 > Each class attribute → a column in the table. The Django ORM turns Python into SQL.
@@ -276,12 +285,12 @@ note.priority == Note.PRIORITY_MEDIUM  # True (constants instead of magic number
 ```python
 created_at = models.DateTimeField(auto_now_add=True)
 # Set ONCE on the first save
-# Cannot be overwritten from code — the field is read-only
-# SQL: DEFAULT CURRENT_TIMESTAMP on INSERT
+# Not editable in forms and in the admin
+# Python sets the time during save(), not the database
 
 updated_at = models.DateTimeField(auto_now=True)
 # Updated on EVERY .save()
-# SQL: UPDATE SET updated_at = NOW() on every UPDATE
+# QuerySet.update() bypasses save(), so it leaves updated_at unchanged
 ```
 
 ---
@@ -342,3 +351,7 @@ Notebook.objects.filter(user=user).annotate(n=Count('notes')).values('title', 'n
 - [Django: Field types](https://docs.djangoproject.com/en/5.2/ref/models/fields/) — all field types with options
 - [Django: Relationships](https://docs.djangoproject.com/en/5.2/topics/db/examples/) — examples of all relationships
 - [Django: Meta options](https://docs.djangoproject.com/en/5.2/ref/models/options/) — ordering, constraints, indexes
+
+---
+
+**Next →** [Migrations](migrations.md) — the models are described in Python, but the database has no tables yet; now, how to create them and change them safely.

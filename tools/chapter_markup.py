@@ -3,7 +3,7 @@
 Runs after page_descriptions.py, because the markup repeats the page's final description.
 
 Title: "<page> - <name of the book>" is longer than search results show, so the book's name is dropped and TOPIC
-is added when the page does not mention it. A very short or repeated title gives way to the page's heading.
+is added to a short title that does not mention it. A very short or repeated title gives way to the page's heading.
 Breadcrumbs: the folders above the page that have an index page of their own, named by its heading.
 
 Usage:  python tools/chapter_markup.py site
@@ -20,6 +20,7 @@ from pathlib import Path
 
 TOPIC = "Django"
 LONGEST, SHORT = 65, 25
+ENOUGH = 40  # a longer title is a whole search phrase and needs no topic after it
 TITLE = re.compile(r"<title>(.*?)</title>", re.S)
 H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.S)
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]*)"')
@@ -48,7 +49,7 @@ def book_of(home: str) -> dict:
 
 
 def with_topic(title: str) -> str:
-    return title if TOPIC.lower() in title.lower() or len(title) > LONGEST - len(TOPIC) else f"{title} — {TOPIC}"
+    return title if TOPIC.lower() in title.lower() or len(title) > ENOUGH else f"{title} — {TOPIC}"
 
 
 def titles_of(pages: dict[Path, str], homes: set[Path]) -> dict[Path, str]:

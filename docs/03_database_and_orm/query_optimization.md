@@ -1,4 +1,13 @@
-# Оптимізація QuerySet
+---
+title: "Проблема N+1 у Django: select_related і prefetch_related"
+description: "N+1 – це коли список робить один запит, а потім ще по одному на кожен рядок: 50 нотаток дають 51 запит."
+---
+
+# Проблема N+1 у Django: select_related і prefetch_related
+
+**Коротко.** N+1 – це коли список робить один запит, а потім ще по одному на кожен рядок: 50 нотаток дають 51 запит. Для `ForeignKey` додай `select_related()` і матимеш один запит із JOIN. Для `ManyToMany` додай `prefetch_related()` і матимеш два.
+
+**Що вже є.** ORM уміє вибрати потрібні нотатки. Дмитро виводить їх списком разом із назвою блокнота, і сторінка раптом робить 51 запит замість одного. Тут видно, звідки вони беруться і як їх прибрати.
 
 > QuerySet у Django — ледачий (lazy): SQL виконується тільки коли ти просиш дані.
 > N+1 problem — найпоширеніша помилка продуктивності у Django.
@@ -289,3 +298,7 @@ return list(
 - [Django: prefetch_related](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#prefetch-related) — prefetch
 - [Django: Database access optimization](https://docs.djangoproject.com/en/5.2/topics/db/optimization/) — повний гайд по оптимізації
 - [Django: annotate](https://docs.djangoproject.com/en/5.2/topics/db/aggregation/) — агрегація і annotate
+
+---
+
+**Далі →** [PostgreSQL](postgresql_advanced_full.md) — зайвих запитів немає; тепер — сама база, у якій живуть нотатки: як PostgreSQL працює всередині і що він дає понад SQLite.

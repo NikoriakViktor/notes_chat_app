@@ -1,4 +1,11 @@
-# How to Read the Book
+---
+title: "How to read this Django book: practice or theory first"
+description: "Start with practice if you want results at once, and return to the theory when something is unclear."
+---
+
+# How to read this Django book: practice or theory first
+
+**In short.** Start with practice if you want results at once, and return to the theory when something is unclear. The practical path builds the app step by step, and the theory path explains each Django topic separately. Both use the same code.
 
 **What you already have.** The workspace is ready and the map of the repository is in front of you. What is left is deciding how to go on: the book has two parallel paths, and this page shows how they connect.
 

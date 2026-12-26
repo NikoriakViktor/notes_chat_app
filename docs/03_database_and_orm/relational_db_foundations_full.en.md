@@ -1,4 +1,11 @@
-# Relational Foundations and SQL
+---
+title: "Relational databases explained: keys, normalization, JOINs"
+description: "A relational database stores data in tables connected by keys. Primary and foreign keys, three normal forms, SQL queries and JOINs with examples."
+---
+
+# Relational databases explained: keys, normalization, JOINs
+
+**In short.** A relational database stores data in tables connected by keys. A primary key identifies a row, a foreign key points to a row in another table, and a `JOIN` brings them together in one query. Normalization removes repeated data.
 
 **What you already have.** Django accepts a request and returns a page, but Dmytro's notes are not stored anywhere yet. Before describing them as models, it is worth understanding what lies under the ORM: tables, keys, relationships and SQL.
 
@@ -1110,4 +1117,4 @@ def note_create(request):
 
 ---
 
-**Next →** [Django ORM](django_orm_full.md) — tables and SQL are clear; now Dmytro describes `Note`, `Notebook` and `Tag` as Python classes and lets the ORM write the SQL for him.
+**Next →** [Django models](django_models.md) — tables and keys are clear, but Dmytro does not want to write `CREATE TABLE` by hand; now he describes `Note`, `Notebook` and `Tag` as Python classes.

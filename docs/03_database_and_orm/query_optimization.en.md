@@ -1,4 +1,13 @@
-# QuerySet Optimization
+---
+title: "Django select_related vs prefetch_related: fix N+1 queries"
+description: "N+1 means a list runs one query and then one more for every row: 50 notes give 51 queries. For a ForeignKey add select_related() and get one query with a JOIN."
+---
+
+# Django select_related vs prefetch_related: fix N+1 queries
+
+**In short.** N+1 means a list runs one query and then one more for every row: 50 notes give 51 queries. For a `ForeignKey` add `select_related()` and get one query with a JOIN. For `ManyToMany` add `prefetch_related()` and get two.
+
+**What you already have.** The ORM can select the notes you need. Dmytro lists them together with the notebook title, and the page suddenly runs 51 queries instead of one. Here you see where they come from and how to remove them.
 
 > A Django QuerySet is lazy: SQL runs only when you ask for the data.
 > The N+1 problem is the most common performance mistake in Django.
@@ -289,3 +298,7 @@ return list(
 - [Django: prefetch_related](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#prefetch-related) — prefetch
 - [Django: Database access optimization](https://docs.djangoproject.com/en/5.2/topics/db/optimization/) — a complete optimization guide
 - [Django: annotate](https://docs.djangoproject.com/en/5.2/topics/db/aggregation/) — aggregation and annotate
+
+---
+
+**Next →** [PostgreSQL](postgresql_advanced_full.md) — the extra queries are gone; now the database itself where the notes live: how PostgreSQL works inside and what it offers beyond SQLite.
