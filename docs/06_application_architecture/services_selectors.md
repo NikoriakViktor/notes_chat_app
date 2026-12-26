@@ -1,4 +1,11 @@
-# Services and Selectors
+---
+title: "View, service, selector у Django за одну сторінку"
+description: "Правило просте: selector читає дані, service змінює їх, view координує HTTP. Якщо не знаєш, куди покласти код, спитай, чи змінює він базу."
+---
+
+# View, service, selector у Django за одну сторінку
+
+**Коротко.** Правило просте: selector читає дані, service змінює їх, view координує HTTP. Якщо не знаєш, куди покласти код, спитай, чи змінює він базу. Ця сторінка дає правило й завдання, а приклади з кодом є в главі про services і selectors.
 
 > Selector читає дані, service змінює дані, view координує HTTP.
 

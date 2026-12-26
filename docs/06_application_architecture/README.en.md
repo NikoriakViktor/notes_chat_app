@@ -1,4 +1,11 @@
-# Part VI. Application architecture
+---
+title: "Django application architecture: services, selectors, API"
+description: "When views grow, the logic is split into layers: selectors read data, services change it, and a view only takes the request and returns a response."
+---
+
+# Django application architecture: services, selectors, API
+
+**In short.** When views grow, the logic is split into layers: selectors read data, services change it, and a view only takes the request and returns a response. The same layers are then reused by a REST API with DRF, Celery tasks and the cache.
 
 **Where we are in the story.** The application is growing: besides notes there are now todo lists and shopping lists, and the views are swelling with queries and logic. Dmytro moves reads into `selectors.py` and changes into `services.py`, so the views stay thin. He will need this soon, when his mum and his friend Taras start using the app.
 

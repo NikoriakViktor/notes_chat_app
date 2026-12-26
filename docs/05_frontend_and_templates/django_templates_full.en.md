@@ -1,4 +1,11 @@
-# Django Templates
+---
+title: "Django templates: extends, loops, filters and static files"
+description: "A Django template is HTML with {% %} tags and {{ }} variables that the view fills in."
+---
+
+# Django templates: extends, loops, filters and static files
+
+**In short.** A Django template is HTML with `{% %}` tags and `{{ }}` variables that the view fills in. Put the shared page in `base.html` and use it with `{% extends 'base.html' %}`, and load CSS and JS with `{% load static %}`. Django escapes data itself, which protects from XSS.
 
 **What you already have.** You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template receives the context from a view and turns it into HTML.
 

@@ -1,4 +1,11 @@
-# Services and Selectors
+---
+title: "Django view, service or selector: the rule on one page"
+description: "The rule is simple: a selector reads data, a service changes it, a view coordinates HTTP. If you do not know where code belongs, ask whether it changes the database."
+---
+
+# Django view, service or selector: the rule on one page
+
+**In short.** The rule is simple: a selector reads data, a service changes it, a view coordinates HTTP. If you do not know where code belongs, ask whether it changes the database. This page gives the rule and a task, and the chapter on services and selectors has the code.
 
 > A selector reads data, a service changes data, a view coordinates HTTP.
 

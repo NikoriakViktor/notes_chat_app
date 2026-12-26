@@ -1,4 +1,11 @@
-# Django Services, Selectors & Serializers — The Business Logic Layer
+---
+title: "Django services and selectors: move logic out of views"
+description: "A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates."
+---
+
+# Django services and selectors: move logic out of views
+
+**In short.** A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates. One `create_note()` function then works for a page, an API and a background task, and you can test it without HTTP.
 
 **What you already have.** Dmytro's views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here is the map of layers he splits them into: selectors read, services change, the view only coordinates.
 

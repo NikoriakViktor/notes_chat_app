@@ -1,4 +1,11 @@
-# Authentication vs Authorization — The Basics
+---
+title: "Authentication vs authorization in Django: login_required"
+description: "Authentication answers who you are, and authorization answers what you may do. In Django authenticate() checks the login and login() remembers the user in a session."
+---
+
+# Authentication vs authorization in Django: login_required
+
+**In short.** Authentication answers who you are, and authorization answers what you may do. In Django `authenticate()` checks the login and `login()` remembers the user in a session. The `@login_required` decorator lets in only logged-in users but does not check whose note it is.
 
 What you already have: Dmytro's notes in the database, forms, selectors and services — but anyone who opens the site sees everything. What this page adds: **two questions, "who are you?" and "what may you do?"**, and the places in Django where each one is answered.
 

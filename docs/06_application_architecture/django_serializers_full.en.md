@@ -1,4 +1,11 @@
-# Django Serializers — Transport Layer
+---
+title: "Django serializers explained: validation, input and output"
+description: "A serializer checks incoming JSON and turns Django objects into JSON for the response."
+---
+
+# Django serializers explained: validation, input and output
+
+**In short.** A serializer checks incoming JSON and turns Django objects into JSON for the response. It is better to have two, one for input and one for output, so that you do not expose extra fields by accident. Check several fields together in `validate()`.
 
 **What you already have.** In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output serializers that know no business logic and hand the work over to services.
 

@@ -1,4 +1,11 @@
-# HTML — Markup Language Basics
+---
+title: "HTML basics for beginners: tags, page structure and forms"
+description: "HTML describes the structure of a page with tags. Basic tags, links, images, tables, semantic markup and forms: how fields get into request.POST."
+---
+
+# HTML basics for beginners: tags, page structure and forms
+
+**In short.** HTML describes the structure of a page with tags: `<h1>` is a heading, `<p>` a paragraph, `<a>` a link, `<form>` a form. For Django, forms matter most: the `name` of a field becomes a key in `request.POST`, and `method` and `action` say how and where to send data.
 
 **What you already have.** Django can return an HTML response, and forms can validate input. But for Dmytro's templates to be comfortable on a phone, you need to read the markup itself with confidence: tags, page structure, forms.
 

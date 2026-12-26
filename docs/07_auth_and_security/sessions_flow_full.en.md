@@ -1,4 +1,11 @@
-# Sessions, Login/Logout and Data Ownership
+---
+title: "Django sessions: cookies, login, logout and password reset"
+description: "HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key."
+---
+
+# Django sessions: cookies, login, logout and password reset
+
+**In short.** HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key. One line, `include('django.contrib.auth.urls')`, adds ready views for login, logout and password reset. You add the templates yourself.
 
 What you already have: the difference between authentication and authorization, and `@login_required`. What this page adds: **the session and the cookie** — how, after one login, Django recognises the user in every request; plus login, logout and password reset.
 

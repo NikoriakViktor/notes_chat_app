@@ -1,4 +1,11 @@
-# Django Admin + Unfold — Internal Tools Architecture
+---
+title: "Django admin customization with Unfold: sidebar and inlines"
+description: "Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard."
+---
+
+# Django admin customization with Unfold: sidebar and inlines
+
+**In short.** Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard. Install `django-unfold`, put `unfold` before `django.contrib.admin` in `INSTALLED_APPS` and inherit your classes from `unfold.admin.ModelAdmin`.
 
 **What you already have.** The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat App admin already runs on it. To repeat this in your own project, § 7 is enough; the rest of the chapter can wait.
 

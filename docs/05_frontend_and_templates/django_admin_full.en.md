@@ -1,4 +1,11 @@
-# Django Admin — Administration
+---
+title: "Django admin tutorial: createsuperuser, list_display, filters"
+description: "The Django admin is a ready panel for your data at /admin/. How to create a superuser, register a model and set up columns, filters and search."
+---
+
+# Django admin tutorial: createsuperuser, list_display, filters
+
+**In short.** The Django admin is a ready panel for working with data at `/admin/`. Create an administrator with `python manage.py createsuperuser` and register a model in `admin.py`. `list_display` sets the list columns, `list_filter` the filters and `search_fields` the search.
 
 **What you already have.** Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write anything: Django generates the admin from the models.
 

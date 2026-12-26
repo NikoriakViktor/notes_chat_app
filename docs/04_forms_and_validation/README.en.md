@@ -1,4 +1,11 @@
-# Part IV. Forms and Validation
+---
+title: "Django forms guide: Form, ModelForm, validation and crispy"
+description: "A Django form takes strings from the browser, checks them on the server and returns safe data in cleaned_data."
+---
+
+# Django forms guide: Form, ModelForm, validation and crispy
+
+**In short.** A Django form takes strings from the browser, checks them on the server and returns safe data in `cleaned_data`. This part covers how `Form` and `ModelForm` work, where to write your own checks and how to style a form with crispy-forms.
 
 **Where we are in the story.** Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage: empty fields, malformed dates, other people's notebooks. So in this part he builds forms with server-side validation.
 

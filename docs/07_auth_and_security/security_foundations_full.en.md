@@ -1,4 +1,11 @@
-# Web Application Security Foundations — Security Foundations
+---
+title: "What is CSRF, XSS and password hashing: web security basics"
+description: "The basis of web security is to distrust data from outside and to have several layers of defence."
+---
+
+# What is CSRF, XSS and password hashing: web security basics
+
+**In short.** The basis of web security is to distrust data from outside and to have several layers of defence. CSRF makes a browser send a request on the user's behalf, and XSS runs someone else's script on the page. Passwords are stored only as a slow hash, not MD5.
 
 What you already have: the list of Django's protections and the settings that turn them on. What this page adds: **the attacker's mindset** — CIA, the trust boundary, the attack surface, defence in depth, and the attacks these settings save you from.
 

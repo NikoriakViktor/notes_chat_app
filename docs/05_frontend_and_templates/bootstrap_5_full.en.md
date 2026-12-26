@@ -1,4 +1,11 @@
-# Bootstrap 5 — grid, responsiveness and components
+---
+title: "Django with Bootstrap 5: grid, responsive layout and forms"
+description: "Bootstrap 5 divides a row into 12 columns: col-md-6 takes half the width on a tablet and all of it on a phone. To start, add the CSS and JS from a CDN to base.html."
+---
+
+# Django with Bootstrap 5: grid, responsive layout and forms
+
+**In short.** Bootstrap 5 divides a row into 12 columns: `col-md-6` takes half the width on a tablet and all of it on a phone. To start, add the CSS and JS from a CDN to `base.html`. Then build the page from ready cards, forms, menus and modals.
 
 **What you already have.** Dmytro's templates extend `base.html` and receive data from the database, and Bootstrap classes have already appeared in the examples. Here is how to read them and how to build a responsive page that is comfortable on a phone.
 

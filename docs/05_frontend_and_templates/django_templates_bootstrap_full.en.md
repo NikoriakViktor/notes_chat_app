@@ -1,4 +1,11 @@
-# Django Template Architecture + Bootstrap 5
+---
+title: "Django render(), context and static files not loading"
+description: "render(request, 'page.html', context) takes a template, fills it with data from context and returns ready HTML. The browser never sees Django tags."
+---
+
+# Django render(), context and static files not loading
+
+**In short.** `render(request, 'page.html', context)` takes a template, fills it with data from `context` and returns ready HTML. The browser never sees Django tags. If CSS does not load, check `{% load static %}`, `STATICFILES_DIRS` and `collectstatic` on the server.
 
 > The Django Template System is the presentation layer of MVT.
 > This is where Python objects "die" and turn into a plain HTML string.

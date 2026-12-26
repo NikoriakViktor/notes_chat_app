@@ -1,4 +1,11 @@
-# Django Tasks — Celery and Asynchronous Tasks
+---
+title: "Django Celery tutorial: tasks, retry and on_commit"
+description: "Celery runs long work in the background: a view puts a task in a queue with .delay(), and a separate worker runs it."
+---
+
+# Django Celery tutorial: tasks, retry and on_commit
+
+**In short.** Celery runs long work in the background: a view puts a task in a queue with `.delay()`, and a separate worker runs it. After saving, start the task through `transaction.on_commit()`, or the worker may not find the record. `autoretry_for` sets up retries.
 
 **What you already have.** Services are already called from views and from the API. But some work cannot be done during a request: in the story it is the reminder to his mother about the "doctor's appointment at 10:00", which has to arrive at the right time, not when someone happens to open a page. Here is Celery: a task goes into a queue and delegates the work to a service. Step by step with Redis and reminders: [Zero to Hero step 8](../tutorials/08_background_tasks/index.md).
 

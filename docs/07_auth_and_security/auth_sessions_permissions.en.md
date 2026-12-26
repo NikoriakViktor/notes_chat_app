@@ -1,4 +1,11 @@
-# Authentication, Sessions and Permissions
+---
+title: "Django login, session and permissions on one page"
+description: "After login Django saves a session, the browser keeps a cookie, and middleware sets request.user. Then the view has to select only the allowed records."
+---
+
+# Django login, session and permissions on one page
+
+**In short.** After login Django saves a session, the browser keeps a cookie, and middleware sets `request.user`. Then the view has to select only the allowed records. A `pk` in the URL is not enough: check the owner or the group, or someone can open another user's note.
 
 > Authentication answers the question "who are you", authorization answers "what are you allowed to do".
 

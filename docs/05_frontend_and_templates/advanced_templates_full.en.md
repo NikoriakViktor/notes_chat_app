@@ -1,4 +1,11 @@
-# Advanced Django Templates — Production-Grade Architecture
+---
+title: "Django custom template tags, context processors and HTMX"
+description: "How to write a custom template tag in templatetags/, add a variable to every template with a context processor and update a page with HTMX."
+---
+
+# Django custom template tags, context processors and HTMX
+
+**In short.** Write a custom template tag in `templatetags/` when many pages need the same logic. A context processor adds a variable to every template, and HTMX updates a part of the page without a reload. This chapter has full examples of all three.
 
 **What you already have.** Dmytro's templates already show notes from the database and extend `base.html`. Here is the production level: shared data in every template, custom tags, crispy-forms and static asset building. The Bootstrap classes in the examples are explained in the next chapter, [Bootstrap 5](bootstrap_5_full.md), and the sections on Vite, HTMX and the SaaS dashboard can wait until you need them.
 

@@ -1,4 +1,11 @@
-# Django Ninja + Rendering Architecture
+---
+title: "Django Ninja: порівняння з DRF, JSON API та HTML-сторінки"
+description: "Django Ninja додає до Django API у стилі FastAPI: типи Python, Pydantic і готовий Swagger."
+---
+
+# Django Ninja: порівняння з DRF, JSON API та HTML-сторінки
+
+**Коротко.** Django Ninja додає до Django API у стилі FastAPI: типи Python, Pydantic і готовий Swagger. DRF має більше готових ViewSet, фільтрів і розширень, а Ninja коротший і підтримує async. Обирай Ninja для нового API з типами, DRF – для великого типового CRUD.
 
 **Що вже є.** Ти бачив API на DRF поверх selectors і services. Django Ninja — інший спосіб зробити те саме, у стилі FastAPI: type hints і Pydantic. Це теж розділ «на потім»: він знадобиться, якщо обиратимеш між DRF і Ninja. Той самий API нотаток на FastAPI Дмитро будує в [книзі FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/).
 

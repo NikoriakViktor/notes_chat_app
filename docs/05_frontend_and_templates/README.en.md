@@ -1,4 +1,11 @@
-# Part V. Templates and Frontend
+---
+title: "Django frontend guide: templates, HTML, CSS and Bootstrap 5"
+description: "Django builds HTML on the server from templates, and Bootstrap 5 gives a ready look, so a first application does not need React."
+---
+
+# Django frontend guide: templates, HTML, CSS and Bootstrap 5
+
+**In short.** Django builds HTML on the server from templates, and Bootstrap 5 gives a ready look, so a first application does not need React. This part goes from HTML and CSS to template inheritance, a responsive grid, the admin site and design.
 
 **Where we are in the story.** Notes are already being saved, but the pages are raw and awkward on a phone. Dmytro builds his templates around `base.html` and Bootstrap 5, so that the app is comfortable to use not only for him but, later, for his mum too.
 

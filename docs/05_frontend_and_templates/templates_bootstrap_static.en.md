@@ -1,4 +1,11 @@
-# Templates, Bootstrap and Static Files
+---
+title: "Django template inheritance on one page: base.html and blocks"
+description: "The shared menu, styles and scripts live in base.html, and each page fills in only its own blocks. HTML is not repeated, and changing the menu takes one file."
+---
+
+# Django template inheritance on one page: base.html and blocks
+
+**In short.** The shared menu, styles and scripts live in `base.html`, and each page fills in only its own blocks. HTML is not repeated, and changing the menu takes one file. This page shows the template hierarchy of the app, and the details are in the nearby chapters.
 
 > Template inheritance removes HTML duplication and creates a single UI structure.
 

@@ -1,4 +1,11 @@
-# Zero Trust Architecture
+---
+title: "What is Zero Trust and how to apply it in Django"
+description: "Zero Trust means 'never trust, always verify': even a request from the internal network has to prove who it is and what it may do."
+---
+
+# What is Zero Trust and how to apply it in Django
+
+**In short.** Zero Trust means "never trust, always verify": even a request from the internal network has to prove who it is and what it may do. In Django this is a check of the login, the record's owner and the data in every view, and a second factor for important actions.
 
 What you already have: individual protections and the OWASP list. What this page adds: **Zero Trust** — the "never trust, always verify" principle, which explains why `@login_required` and the owner check belong in every view.
 

@@ -1,8 +1,15 @@
-# OWASP Top 10 — The 10 Most Dangerous Vulnerabilities
+---
+title: "OWASP Top 10 with Django examples: 2021 vs 2025 list"
+description: "The OWASP Top 10 is a list of the ten most important security risks for web applications. Broken access control is first in both 2021 and 2025."
+---
+
+# OWASP Top 10 with Django examples: 2021 vs 2025 list
+
+**In short.** The OWASP Top 10 is a list of the ten most important security risks for web applications. Broken access control is first in both 2021 and 2025. Each risk is explained here with a Django example, and the end of the page compares the 2021 and 2025 lists.
 
 What you already have: the main attacks and common mistakes. What this page adds: **OWASP Top 10** — the widely accepted list of web application risks and how Django closes each one.
 
-> **OWASP** (Open Web Application Security Project) is a non-profit organization that regularly publishes a list
+> **OWASP** (Open Worldwide Application Security Project) is a non-profit organization that publishes, once every few years, a list
 > of the 10 most common vulnerabilities in web applications. It's a "blacklist" of attacks you **must** know.
 >
 > **Analogy:** The OWASP Top 10 is like a TOP-10 of ways to rob a bank. Bank guards must know
@@ -317,6 +324,30 @@ def upload_avatar(request):
 | A08 | Integrity Failures | SRI for CDN resources |
 | A09 | Logging Failures | `django.security` logger, structured logs |
 | A10 | SSRF | A whitelist of allowed URLs for outgoing requests |
+
+---
+
+## What changed in the OWASP Top 10 for 2025
+
+The sections above follow the 2021 list. In the newer 2025 list the same risks stand in a different order, and two of them changed substantially:
+
+| 2021 | 2025 | What changed |
+|------|------|--------------|
+| A01 Broken Access Control | A01 Broken Access Control | unchanged; it now includes SSRF |
+| A05 Security Misconfiguration | A02 Security Misconfiguration | up from fifth place to second |
+| A06 Vulnerable and Outdated Components | A03 Software Supply Chain Failures | broader: not only old packages but also builds and distribution |
+| A02 Cryptographic Failures | A04 Cryptographic Failures | down two places |
+| A03 Injection | A05 Injection | down two places |
+| A04 Insecure Design | A06 Insecure Design | down two places |
+| A07 Identification and Authentication Failures | A07 Authentication Failures | a shorter name |
+| A08 Software and Data Integrity Failures | A08 Software or Data Integrity Failures | the same place |
+| A09 Security Logging and Monitoring Failures | A09 Security Logging and Alerting Failures | the focus is on alerts |
+| A10 SSRF | A01 Broken Access Control | no longer a category of its own |
+| — | A10 Mishandling of Exceptional Conditions | new: improper error handling |
+
+🤔 **Predict first:** why did improper error handling become a separate risk? Think of `try: … except Exception: pass` around a permission check. If the check fails with an error and the code goes on, access is open. In Django it is safer for such a request to end with a `500` error than to get through.
+
+Source: [OWASP Top 10:2025](https://top10.owasp.org/2025/).
 
 ---
 

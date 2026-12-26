@@ -1,4 +1,11 @@
-# Django Forms and Crispy Forms
+---
+title: "Django form on one page: from POST to saved data"
+description: "The path of a form is short: the browser sends a POST, a Django Form checks the data, and a service saves it. Crispy Forms is only responsible for the look."
+---
+
+# Django form on one page: from POST to saved data
+
+**In short.** The path of a form is short: the browser sends a POST, a Django Form checks the data, and a service saves it. Crispy Forms is only responsible for the look. This page shows the whole picture, and the details are in the chapters on forms and Crispy Forms.
 
 > A Django Form validates data; Crispy Forms describes the Bootstrap layout without duplicating HTML.
 

@@ -1,8 +1,15 @@
-# OWASP Top 10 — 10 Найнебезпечніших Вразливостей
+---
+title: "OWASP Top 10 українською: вразливості та захист у Django"
+description: "OWASP Top 10 – це список десяти найважливіших ризиків безпеки вебзастосунків. Перше місце і в 2021, і в 2025 році займає порушений контроль доступу."
+---
+
+# OWASP Top 10 українською: вразливості та захист у Django
+
+**Коротко.** OWASP Top 10 – це список десяти найважливіших ризиків безпеки вебзастосунків. Перше місце і в 2021, і в 2025 році займає порушений контроль доступу. Тут кожен ризик пояснено на прикладі Django, а наприкінці порівняно списки 2021 і 2025 років.
 
 Що вже є: основні атаки й типові помилки. Що додає ця сторінка: **OWASP Top 10** — загальновизнаний список ризиків вебзастосунків і те, чим Django закриває кожен.
 
-> **OWASP** (Open Web Application Security Project) — некомерційна організація, що щороку публікує список
+> **OWASP** (Open Worldwide Application Security Project) — некомерційна організація, що раз на кілька років публікує список
 > 10 найпоширеніших вразливостей у вебзастосунках. Це "чорний список" атак, які ти **зобов'язаний** знати.
 >
 > **Аналогія:** OWASP Top 10 — це як ТОП-10 способів пограбування банку. Охоронці банку зобов'язані знати
@@ -317,6 +324,30 @@ def upload_avatar(request):
 | A08 | Integrity Failures | SRI для CDN ресурсів |
 | A09 | Logging Failures | `django.security` logger, структуровані логи |
 | A10 | SSRF | Whitelist дозволених URL для зовнішніх запитів |
+
+---
+
+## Що змінилося в OWASP Top 10 2025 року
+
+Розділи вище йдуть за списком 2021 року. У новішому списку, 2025 року, ті самі ризики стоять в іншому порядку, а два змінилися суттєво:
+
+| 2021 | 2025 | Що змінилося |
+|------|------|--------------|
+| A01 Broken Access Control | A01 Broken Access Control | без змін; сюди ж увійшов SSRF |
+| A05 Security Misconfiguration | A02 Security Misconfiguration | піднялася з п'ятого місця на друге |
+| A06 Vulnerable and Outdated Components | A03 Software Supply Chain Failures | ширше: не лише старі пакети, а й збірка та поширення |
+| A02 Cryptographic Failures | A04 Cryptographic Failures | опустилася на два місця |
+| A03 Injection | A05 Injection | опустилася на два місця |
+| A04 Insecure Design | A06 Insecure Design | опустилася на два місця |
+| A07 Identification and Authentication Failures | A07 Authentication Failures | коротша назва |
+| A08 Software and Data Integrity Failures | A08 Software or Data Integrity Failures | місце те саме |
+| A09 Security Logging and Monitoring Failures | A09 Security Logging and Alerting Failures | акцент на сповіщеннях |
+| A10 SSRF | A01 Broken Access Control | окремої категорії більше немає |
+| — | A10 Mishandling of Exceptional Conditions | нова: неправильна обробка помилок |
+
+🤔 **Як думаєш:** чому неправильна обробка помилок стала окремим ризиком? Згадай `try: … except Exception: pass` навколо перевірки прав. Якщо перевірка впала з помилкою, а код пішов далі, доступ відкрито. У Django безпечніше, коли такий запит завершується помилкою `500`, ніж коли він проходить.
+
+Джерело: [OWASP Top 10:2025](https://top10.owasp.org/2025/).
 
 ---
 
