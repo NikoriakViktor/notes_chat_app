@@ -1,3 +1,8 @@
+---
+title: "Free Django Book: from the Basics to a WebSocket Chat"
+description: "A free Django book: models and migrations, forms, login and permissions, tests, a WebSocket chat, Docker and deployment to a server."
+---
+
 # Notes Chat App — Django book
 
 ![The Python and Django logos with the line Web development, perfected](assets/img/django-web-development.webp){ width="1536" height="1024" style="height:auto;border-radius:12px" }
