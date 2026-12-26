@@ -1088,14 +1088,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./01_hello_django/templates/" class="md-nav__link">
+      <a href="./01_hello_django/admin/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Шаблони
+  Django Admin
 
     
   </span>
@@ -1115,14 +1115,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./01_hello_django/admin/" class="md-nav__link">
+      <a href="./01_hello_django/templates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Django Admin
+  Шаблони
 
     
   </span>
@@ -4189,6 +4189,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Сходи складності
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#крок-0-середовище" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4470,8 +4481,8 @@
 Кроки 5–10 — розвиток <strong>notes_chat_app</strong> (фінальний production-застосунок).</p>
 <hr />
 <h2 id="проєкти-маршруту">Проєкти маршруту<a class="headerlink" href="#проєкти-маршруту" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hello_project        ← Крок 1  — один view, SQLite, без моделей
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bootstrap_notes      ← Крок 2  — перша модель, Django Admin
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hello_project        ← Крок 1  — views, перша модель, Django Admin, SQLite
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bootstrap_notes      ← Крок 2  — ModelForm, CRUD, Bootstrap 5
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>notes_project        ← Крок 3  — CRUD, selectors/services, PostgreSQL
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>crispy_notes         ← Крок 4  — ModelForm, Bootstrap 5, template inheritance
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
@@ -4514,11 +4525,11 @@
 <tr>
 <td style="text-align: right;">2</td>
 <td><a href="#крок-2-перша-модель">Перша модель</a></td>
-<td>записане зникає після перезапуску сервера</td>
+<td>додати нотатку можна лише в адмінці</td>
 <td>bootstrap_notes</td>
-<td>ORM, migration, Admin</td>
-<td>III</td>
-<td>запис у БД через Admin</td>
+<td>модель і міграції докладно, ModelForm, CRUD, PRG</td>
+<td>III, IV</td>
+<td>нотатка, створена через <code>/notes/new/</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
@@ -4532,7 +4543,7 @@
 <tr>
 <td style="text-align: right;">4</td>
 <td><a href="#крок-4-форми-та-bootstrap">Forms + UI</a></td>
-<td>з телефона форму заповнювати незручно, в базу йде сміття</td>
+<td>з телефона форму заповнювати незручно, а дані для меню передає кожен view</td>
 <td>crispy_notes</td>
 <td>ModelForm, Bootstrap 5</td>
 <td>IV, V</td>
@@ -4595,6 +4606,70 @@
 </tbody>
 </table>
 <hr />
+<h2 id="growth">Сходи складності<a class="headerlink" href="#growth" title="Permanent link">&para;</a></h2>
+<p>Кожен крок додає одне вміння й лишає одну нестачу. Саме з неї починається наступний крок.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Крок</th>
+<th>Що застосунок уже вміє</th>
+<th>Точка росту: чого бракує</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>сторінка, таблиця з нотатками, адмінка</td>
+<td>нотатку додає лише адміністратор</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>форма, створення, зміна, видалення</td>
+<td>одна таблиця: блокнотів і тегів немає</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>блокноти, теги, зв'язки; читання й запис окремо від views</td>
+<td>кожен view сам збирає дані для меню, форма незручна з телефона</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>спільний каркас, меню, зручні форми</td>
+<td>нотатку відкриє будь-хто, хто знає адресу</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>вхід, власник, групи</td>
+<td>правила доступу перевірено руками, один раз</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>тести бережуть кожне правило</td>
+<td>нове видно лише після оновлення сторінки</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>чат групи наживо</td>
+<td>код працює, лише коли хтось відкрив сайт</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>нагадування спрацьовують самі</td>
+<td>усе живе на ноутбуці</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>сервер працює без ноутбука</td>
+<td>сервер віддає лише HTML, застосунку потрібен JSON</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>JSON за тими самими правилами доступу</td>
+<td>токени й кеш для API: дві вправи наприкінці</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="крок-0-середовище">Крок 0. Середовище<a class="headerlink" href="#крок-0-середовище" title="Permanent link">&para;</a></h2>
 <p><strong>Проблема:</strong> нічого не запускається.</p>
 <p><strong>Що встановлюємо:</strong> Python (через pyenv), Git, Docker Desktop, VS Code + Python extension.</p>
@@ -4628,8 +4703,8 @@
 <blockquote>
 <p><strong>Туторіал:</strong> <a href="02_first_model_tutorial/">02 — Перша модель</a> · <strong>Детально:</strong> <a href="README_2/">README_2</a></p>
 </blockquote>
-<p><strong>Проблема:</strong> дані зникають після перезавантаження сервера.</p>
-<p><strong>Що будуємо:</strong> <code>bootstrap_notes</code> — проєкт з моделлю <code>Note</code>, міграціями, Django Admin.</p>
+<p><strong>Проблема:</strong> нотатки є в базі, але додати чи змінити їх можна лише в адмінці.</p>
+<p><strong>Що будуємо:</strong> <code>bootstrap_notes</code> — модель <code>Note</code> з міграціями, форма <code>NoteForm</code>, сторінки створення, зміни й видалення.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">title</span>   <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">()</span>
@@ -4681,7 +4756,7 @@
 <blockquote>
 <p><strong>Туторіал:</strong> <a href="04_templates_bootstrap/">04 — Шаблони + Bootstrap</a> · <strong>Детально:</strong> <a href="README_5/">README_5</a></p>
 </blockquote>
-<p><strong>Проблема:</strong> HTML-форми виглядають погано, validation дублюється у view і template.</p>
+<p><strong>Проблема:</strong> форму незручно заповнювати з телефона, а дані для меню передає кожен view.</p>
 <p><strong>Що будуємо:</strong> <code>crispy_notes</code> — <code>ModelForm</code>, crispy-forms, Bootstrap 5, SaaS dashboard.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>

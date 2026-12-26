@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: / і /about/ відповідають через HttpResponse. Що додає ця сторінка: шаблон — HTML-файл, у який render() підставляє дані, і сторінку /notes/.…">
+        <meta name="description" content="Що вже є: / і /about/ відповідають через HttpResponse, а нотатки лежать у таблиці й видні в адмінці. Що додає ця сторінка: шаблон — HTML-файл, у який…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../urls_and_views/">
+        <link rel="prev" href="../admin/">
       
       
-        <link rel="next" href="../admin/">
+        <link rel="next" href="../checkpoint/">
       
       
         
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Шаблони — Django">
-<meta property="og:description" content="Що вже є: / і /about/ відповідають через HttpResponse. Що додає ця сторінка: шаблон — HTML-файл, у який render() підставляє дані, і сторінку /notes/.…">
+<meta property="og:description" content="Що вже є: / і /about/ відповідають через HttpResponse, а нотатки лежать у таблиці й видні в адмінці. Що додає ця сторінка: шаблон — HTML-файл, у який…">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -91,10 +91,10 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Шаблони — Django">
-<meta name="twitter:description" content="Що вже є: / і /about/ відповідають через HttpResponse. Що додає ця сторінка: шаблон — HTML-файл, у який render() підставляє дані, і сторінку /notes/.…">
+<meta name="twitter:description" content="Що вже є: / і /about/ відповідають через HttpResponse, а нотатки лежать у таблиці й видні в адмінці. Що додає ця сторінка: шаблон — HTML-файл, у який…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/#chapter", "headline": "Шаблони", "name": "Шаблони", "description": "Що вже є: / і /about/ відповідають через HttpResponse. Що додає ця сторінка: шаблон — HTML-файл, у який render() підставляє дані, і сторінку /notes/.…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 1. Hello Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "Шаблони", "item": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/#chapter", "headline": "Шаблони", "name": "Шаблони", "description": "Що вже є: / і /about/ відповідають через HttpResponse, а нотатки лежать у таблиці й видні в адмінці. Що додає ця сторінка: шаблон — HTML-файл, у який…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 1. Hello Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "Шаблони", "item": "https://nikoriak.dev/notes_chat_app/tutorials/01_hello_django/templates/"}]}]}</script>
 </head>
   
   
@@ -1087,6 +1087,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Django Admin
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1251,33 +1278,6 @@
   
 </nav>
       
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../admin/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Django Admin
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -4535,7 +4535,7 @@
 <h1 id="шаблони">Шаблони<a class="headerlink" href="#шаблони" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
-<p>Що вже є: <code>/</code> і <code>/about/</code> відповідають через <code>HttpResponse</code>. Що додає ця сторінка: <strong>шаблон</strong> — HTML-файл, у який <code>render()</code> підставляє дані, і сторінку <code>/notes/</code>. Вона читає модель <code>Note</code>, яку створюють на наступній сторінці, <a href="../admin/">Django Admin</a>, у кроках Б1–Б4: зроби їх перед кроком В3 цієї сторінки, інакше <code>/notes/</code> впаде з <code>OperationalError</code> (таблиці ще немає).</p>
+<p>Що вже є: <code>/</code> і <code>/about/</code> відповідають через <code>HttpResponse</code>, а нотатки лежать у таблиці й видні в адмінці. Що додає ця сторінка: <strong>шаблон</strong> — HTML-файл, у який <code>render()</code> підставляє дані, і сторінку <code>/notes/</code>. Вона читає модель <code>Note</code> з попередньої сторінки, <a href="../admin/">Django Admin</a> (кроки Б1–Б4). Якщо <code>/notes/</code> падає з <code>OperationalError</code>, таблиці ще немає: повернися до кроку Б4.</p>
 <blockquote>
 <p><code>HttpResponse("текст")</code> — найпростіша відповідь.
 Але реальний Django-проєкт використовує <strong>шаблони</strong> (HTML-файли):
@@ -4750,7 +4750,7 @@
 </code></pre></div>
 <p>Crispy Forms, Bootstrap 5, Context Processors — все там.</p>
 <hr />
-<p><strong>Далі →</strong> <a href="../admin/">Django Admin</a> — модель <code>Note</code> і перші записи: адмінка дає їх створити без жодної форми.</p>
+<p><strong>Далі →</strong> <a href="../checkpoint/">Контрольна точка</a> — перевір, що все з кроку працює, і відповідай на питання.</p>
 
 
 
@@ -4795,7 +4795,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Футер" >
         
           
-          <a href="../urls_and_views/" class="md-footer__link md-footer__link--prev" aria-label="Назад: URLs та Views">
+          <a href="../admin/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Django Admin">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -4805,20 +4805,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                URLs та Views
+                Django Admin
               </div>
             </div>
           </a>
         
         
           
-          <a href="../admin/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Django Admin">
+          <a href="../checkpoint/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Контрольна точка">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Django Admin
+                Контрольна точка
               </div>
             </div>
             <div class="md-footer__button md-icon">

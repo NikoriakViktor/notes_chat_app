@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a…">
+        <meta name="description" content="Where we are in the story. The notes are in the database, and /notes/ shows them. But a note can be added only in the admin, with the administrator&#x27;s…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Step 2. Bootstrap Notes — Django">
-<meta property="og:description" content="Where we are in the story. The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a…">
+<meta property="og:description" content="Where we are in the story. The notes are in the database, and /notes/ shows them. But a note can be added only in the admin, with the administrator&#x27;s…">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -91,10 +91,10 @@
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Step 2. Bootstrap Notes — Django">
-<meta name="twitter:description" content="Where we are in the story. The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a…">
+<meta name="twitter:description" content="Where we are in the story. The notes are in the database, and /notes/ shows them. But a note can be added only in the admin, with the administrator&#x27;s…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/#chapter", "headline": "Step 2. Bootstrap Notes", "name": "Step 2. Bootstrap Notes", "description": "Where we are in the story. The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/#chapter", "headline": "Step 2. Bootstrap Notes", "name": "Step 2. Bootstrap Notes", "description": "Where we are in the story. The notes are in the database, and /notes/ shows them. But a note can be added only in the admin, with the administrator's…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/"}]}]}</script>
 </head>
   
   
@@ -1088,14 +1088,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01_hello_django/templates/" class="md-nav__link">
+      <a href="../01_hello_django/admin/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Templates
+  Django Admin
 
     
   </span>
@@ -1115,14 +1115,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01_hello_django/admin/" class="md-nav__link">
+      <a href="../01_hello_django/templates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Django Admin
+  Templates
 
     
   </span>
@@ -4341,7 +4341,7 @@
 <h1 id="step-2-bootstrap-notes">Step 2. Bootstrap Notes<a class="headerlink" href="#step-2-bootstrap-notes" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p><strong>Where we are in the story.</strong> The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a database. In the learning project <code>bootstrap_notes</code> Dmytro creates the <code>Note</code> model, and with it a list, a form and Bootstrap cards.</p>
+<p><strong>Where we are in the story.</strong> The notes are in the database, and <code>/notes/</code> shows them. But a note can be added only in the admin, with the administrator's password: the site itself has no form and no "Edit" button. In the learning project <code>bootstrap_notes</code> Dmytro takes the <code>Note</code> model apart and adds a form, pages to create, change and delete a note, and Bootstrap cards.</p>
 <blockquote>
 <p><strong>Learning project:</strong> <code>bootstrap_notes</code> — a standalone application (SQLite, no PostgreSQL).
 This is the second step of the evolution. You move from <code>HttpResponse("text")</code> to full CRUD with a Bootstrap UI.</p>

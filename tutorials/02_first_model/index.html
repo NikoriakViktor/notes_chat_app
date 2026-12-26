@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Перша сторінка працює, але все, що Дмитро записує, зникає після перезапуску сервера. Нотаткам потрібне постійне місце — база даних. На…">
+        <meta name="description" content="Де ми в історії. Нотатки лежать у базі, а /notes/ їх показує. Але додати нотатку можна лише в адмінці, з паролем адміністратора: на самому сайті немає ні…">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Крок 2. Bootstrap Notes — Django">
-<meta property="og:description" content="Де ми в історії. Перша сторінка працює, але все, що Дмитро записує, зникає після перезапуску сервера. Нотаткам потрібне постійне місце — база даних. На…">
+<meta property="og:description" content="Де ми в історії. Нотатки лежать у базі, а /notes/ їх показує. Але додати нотатку можна лише в адмінці, з паролем адміністратора: на самому сайті немає ні…">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -91,10 +91,10 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Крок 2. Bootstrap Notes — Django">
-<meta name="twitter:description" content="Де ми в історії. Перша сторінка працює, але все, що Дмитро записує, зникає після перезапуску сервера. Нотаткам потрібне постійне місце — база даних. На…">
+<meta name="twitter:description" content="Де ми в історії. Нотатки лежать у базі, а /notes/ їх показує. Але додати нотатку можна лише в адмінці, з паролем адміністратора: на самому сайті немає ні…">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/#chapter", "headline": "Крок 2. Bootstrap Notes", "name": "Крок 2. Bootstrap Notes", "description": "Де ми в історії. Перша сторінка працює, але все, що Дмитро записує, зникає після перезапуску сервера. Нотаткам потрібне постійне місце — база даних. На…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/#chapter", "headline": "Крок 2. Bootstrap Notes", "name": "Крок 2. Bootstrap Notes", "description": "Де ми в історії. Нотатки лежать у базі, а /notes/ їх показує. Але додати нотатку можна лише в адмінці, з паролем адміністратора: на самому сайті немає ні…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/"}]}]}</script>
 </head>
   
   
@@ -1088,14 +1088,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01_hello_django/templates/" class="md-nav__link">
+      <a href="../01_hello_django/admin/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Шаблони
+  Django Admin
 
     
   </span>
@@ -1115,14 +1115,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01_hello_django/admin/" class="md-nav__link">
+      <a href="../01_hello_django/templates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Django Admin
+  Шаблони
 
     
   </span>
@@ -4341,7 +4341,7 @@
 <h1 id="крок-2-bootstrap-notes">Крок 2. Bootstrap Notes<a class="headerlink" href="#крок-2-bootstrap-notes" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
-<p><strong>Де ми в історії.</strong> Перша сторінка працює, але все, що Дмитро записує, зникає після перезапуску сервера. Нотаткам потрібне постійне місце — база даних. На навчальному проєкті <code>bootstrap_notes</code> Дмитро створює модель <code>Note</code>, а з нею — список, форму і картки на Bootstrap.</p>
+<p><strong>Де ми в історії.</strong> Нотатки лежать у базі, а <code>/notes/</code> їх показує. Але додати нотатку можна лише в адмінці, з паролем адміністратора: на самому сайті немає ні форми, ні кнопки «Змінити». На навчальному проєкті <code>bootstrap_notes</code> Дмитро розбирає модель <code>Note</code> до кінця й додає до неї форму, сторінки створення, зміни й видалення та картки на Bootstrap.</p>
 <blockquote>
 <p><strong>Навчальний проєкт:</strong> <code>bootstrap_notes</code> — standalone застосунок (SQLite, без PostgreSQL).
 Це другий крок еволюції. Ти переходиш від <code>HttpResponse("текст")</code> до повноцінного CRUD з Bootstrap UI.</p>

@@ -1088,14 +1088,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./01_hello_django/templates/" class="md-nav__link">
+      <a href="./01_hello_django/admin/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Templates
+  Django Admin
 
     
   </span>
@@ -1115,14 +1115,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./01_hello_django/admin/" class="md-nav__link">
+      <a href="./01_hello_django/templates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Django Admin
+  Templates
 
     
   </span>
@@ -4189,6 +4189,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The ladder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-0-environment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4470,8 +4481,8 @@
 Steps 5–10 develop <strong>notes_chat_app</strong> (the final production application).</p>
 <hr />
 <h2 id="route-projects">Route projects<a class="headerlink" href="#route-projects" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hello_project        ← Step 1  — one view, SQLite, no models
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bootstrap_notes      ← Step 2  — the first model, Django Admin
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>hello_project        ← Step 1  — views, the first model, Django Admin, SQLite
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bootstrap_notes      ← Step 2  — ModelForm, CRUD, Bootstrap 5
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>notes_project        ← Step 3  — CRUD, selectors/services, PostgreSQL
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>crispy_notes         ← Step 4  — ModelForm, Bootstrap 5, template inheritance
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>notes_chat_app       ← Steps 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
@@ -4514,11 +4525,11 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">2</td>
 <td><a href="#step-2-the-first-model">First model</a></td>
-<td>what he writes disappears when the server restarts</td>
+<td>a note can be added only in the admin</td>
 <td>bootstrap_notes</td>
-<td>ORM, migration, Admin</td>
-<td>III</td>
-<td>a DB record through Admin</td>
+<td>the model and migrations in detail, ModelForm, CRUD, PRG</td>
+<td>III, IV</td>
+<td>a note created through <code>/notes/new/</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
@@ -4532,7 +4543,7 @@ It shows only the concept needed at that step.</p>
 <tr>
 <td style="text-align: right;">4</td>
 <td><a href="#step-4-forms-and-bootstrap">Forms + UI</a></td>
-<td>filling in the form on a phone is awkward, junk goes into the DB</td>
+<td>filling in the form on a phone is awkward, and every view passes the data for the menu</td>
 <td>crispy_notes</td>
 <td>ModelForm, Bootstrap 5</td>
 <td>IV, V</td>
@@ -4595,6 +4606,70 @@ It shows only the concept needed at that step.</p>
 </tbody>
 </table>
 <hr />
+<h2 id="growth">The ladder<a class="headerlink" href="#growth" title="Permanent link">&para;</a></h2>
+<p>Every step adds one ability and leaves one thing missing. The next step starts from it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Step</th>
+<th>What the application can already do</th>
+<th>Growth point: what is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>a page, a table of notes, the admin</td>
+<td>only the administrator adds a note</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>a form; create, change, delete</td>
+<td>one table: no notebooks, no tags</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>notebooks, tags, relations; reading and writing apart from the views</td>
+<td>every view collects the data for the menu itself, the form is awkward on a phone</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>a shared layout, a menu, convenient forms</td>
+<td>anyone who knows the address opens the note</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>login, an owner, groups</td>
+<td>the access rules were checked by hand, once</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>tests guard every rule</td>
+<td>new things show up only after a page refresh</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>a live group chat</td>
+<td>the code runs only when someone opens the site</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>reminders fire on their own</td>
+<td>everything lives on a laptop</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>the server works without the laptop</td>
+<td>the server returns only HTML, and the app needs JSON</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>JSON under the same access rules</td>
+<td>tokens and a cache for the API: two exercises at the end</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="step-0-environment">Step 0. Environment<a class="headerlink" href="#step-0-environment" title="Permanent link">&para;</a></h2>
 <p><strong>Problem:</strong> nothing runs.</p>
 <p><strong>What we install:</strong> Python (through pyenv), Git, Docker Desktop, VS Code + the Python extension.</p>
@@ -4628,8 +4703,8 @@ It shows only the concept needed at that step.</p>
 <blockquote>
 <p><strong>Tutorial:</strong> <a href="02_first_model_tutorial/">02: The first model</a> · <strong>In detail:</strong> <a href="README_2/">README_2</a></p>
 </blockquote>
-<p><strong>Problem:</strong> data disappears after the server restarts.</p>
-<p><strong>What we build:</strong> <code>bootstrap_notes</code>, a project with a <code>Note</code> model, migrations and Django Admin.</p>
+<p><strong>Problem:</strong> the notes are in the database, but only the admin can add or change them.</p>
+<p><strong>What we build:</strong> <code>bootstrap_notes</code>: the <code>Note</code> model with migrations, the <code>NoteForm</code> form, pages to create, change and delete a note.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">title</span>   <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">()</span>
@@ -4681,7 +4756,7 @@ It shows only the concept needed at that step.</p>
 <blockquote>
 <p><strong>Tutorial:</strong> <a href="04_templates_bootstrap/">04: Templates + Bootstrap</a> · <strong>In detail:</strong> <a href="README_5/">README_5</a></p>
 </blockquote>
-<p><strong>Problem:</strong> HTML forms look bad, and validation is duplicated in the view and the template.</p>
+<p><strong>Problem:</strong> the form is awkward to fill in on a phone, and every view passes the data for the menu.</p>
 <p><strong>What we build:</strong> <code>crispy_notes</code>: <code>ModelForm</code>, crispy-forms, Bootstrap 5, a SaaS dashboard.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
