@@ -250,4 +250,6 @@ Task: the list page shows the notebook title and the tags for every note. How ma
 
 ## What's next { #next }
 
+**Growth point.** The data is in order, the views are thin. But the menu with notebooks and tags is needed on every page, and so far every view would have to pass the data for it. The note form has grown to several fields, and filling it in on a phone is awkward.
+
 [Step 4. Templates and Forms](../04_templates_and_forms/index.md) — 3-level Template Inheritance, Crispy Forms, a Context Processor for the Sidebar.

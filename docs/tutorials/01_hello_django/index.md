@@ -76,8 +76,8 @@ hello_django/
 1. **[Середовище та запуск](environment.md)** — venv, Django, startproject, перший запуск
 2. **[Структура проєкту](project_structure.md)** — анатомія Request/Response, manage.py, settings.py
 3. **[URLs та Views](urls_and_views.md)** — view-функції, url patterns, reverse()
-4. **[Шаблони](templates.md)** — перший HTML-шаблон, render(), MVT архітектура
-5. **[Django Admin](admin.md)** — адмін-панель, перша модель, ORM shell
+4. **[Django Admin](admin.md)** — адмін-панель, перша модель, ORM shell
+5. **[Шаблони](templates.md)** — перший HTML-шаблон, render(), MVT архітектура
 6. **[Контрольна точка](checkpoint.md)** — чеклист, часті помилки, практичні завдання
 
 ---

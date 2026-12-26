@@ -49,8 +49,8 @@ Steps 5–10 develop **notes_chat_app** (the final production application).
 ## Route projects
 
 ```text
-hello_project        ← Step 1  — one view, SQLite, no models
-bootstrap_notes      ← Step 2  — the first model, Django Admin
+hello_project        ← Step 1  — views, the first model, Django Admin, SQLite
+bootstrap_notes      ← Step 2  — ModelForm, CRUD, Bootstrap 5
 notes_project        ← Step 3  — CRUD, selectors/services, PostgreSQL
 crispy_notes         ← Step 4  — ModelForm, Bootstrap 5, template inheritance
 notes_chat_app       ← Steps 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
@@ -67,15 +67,34 @@ It shows only the concept needed at that step.
 |--:|-------|-------------------|--------|---------------|-----------|---------------------|
 | 0 | [Environment](#step-0-environment) | wants to learn Django: where to start? | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
 | 1 | [Hello Django](#step-1-hello-django) | doesn't understand how a browser talks to a server | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
-| 2 | [First model](#step-2-the-first-model) | what he writes disappears when the server restarts | bootstrap_notes | ORM, migration, Admin | III | a DB record through Admin |
+| 2 | [First model](#step-2-the-first-model) | a note can be added only in the admin | bootstrap_notes | the model and migrations in detail, ModelForm, CRUD, PRG | III, IV | a note created through `/notes/new/` |
 | 3 | [CRUD + arch](#step-3-crud-and-architecture) | notebooks and tags, and the views are bloated with logic | notes_project | selectors/services, PostgreSQL | VI | a unit TestCase passes |
-| 4 | [Forms + UI](#step-4-forms-and-bootstrap) | filling in the form on a phone is awkward, junk goes into the DB | crispy_notes | ModelForm, Bootstrap 5 | IV, V | a crispy form in the browser |
+| 4 | [Forms + UI](#step-4-forms-and-bootstrap) | filling in the form on a phone is awkward, and every view passes the data for the menu | crispy_notes | ModelForm, Bootstrap 5 | IV, V | a crispy form in the browser |
 | 5 | [Auth + security](#step-5-authentication-and-security) | his mother and Taras want in too: each must see only their own | notes_chat_app | IDOR, Q-filter, Groups | VII | the IDOR test fails without the fix and passes after it |
 | 6 | [Testing](#step-6-testing) | his change may break his mother's shopping list | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ tests green |
 | 7 | [WebSocket](#step-7-async-and-websocket) | "I've already bought the milk!": calls instead of chat messages | notes_chat_app | Channels, Redis, ASGI | IX | the consumer test passes |
 | 8 | [Celery](#step-8-celery-and-background-tasks) | his mother forgot the "doctor's appointment at 10:00" | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | VI | reminders arrive by email + toast in the browser |
 | 9 | [Deployment](#step-9-deployment-and-ci) | the app lives only on his laptop | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
 | 10 | [REST API](#step-10-rest-api) | Taras: "Give me JSON" for his mobile app | notes_chat_app | DRF: serializers, ViewSet, router; then JWT and cache | VI, VII | `test_api`: 4 tests green |
+
+---
+
+## The ladder { #growth }
+
+Every step adds one ability and leaves one thing missing. The next step starts from it.
+
+| Step | What the application can already do | Growth point: what is missing |
+|--:|---|---|
+| 1 | a page, a table of notes, the admin | only the administrator adds a note |
+| 2 | a form; create, change, delete | one table: no notebooks, no tags |
+| 3 | notebooks, tags, relations; reading and writing apart from the views | every view collects the data for the menu itself, the form is awkward on a phone |
+| 4 | a shared layout, a menu, convenient forms | anyone who knows the address opens the note |
+| 5 | login, an owner, groups | the access rules were checked by hand, once |
+| 6 | tests guard every rule | new things show up only after a page refresh |
+| 7 | a live group chat | the code runs only when someone opens the site |
+| 8 | reminders fire on their own | everything lives on a laptop |
+| 9 | the server works without the laptop | the server returns only HTML, and the app needs JSON |
+| 10 | JSON under the same access rules | tokens and a cache for the API: two exercises at the end |
 
 ---
 
@@ -131,9 +150,9 @@ Browser → urls.py → view function → HttpResponse
 
 > **Tutorial:** [02: The first model](02_first_model_tutorial.md) · **In detail:** [README_2](README_2.md)
 
-**Problem:** data disappears after the server restarts.
+**Problem:** the notes are in the database, but only the admin can add or change them.
 
-**What we build:** `bootstrap_notes`, a project with a `Note` model, migrations and Django Admin.
+**What we build:** `bootstrap_notes`: the `Note` model with migrations, the `NoteForm` form, pages to create, change and delete a note.
 
 ```python
 class Note(models.Model):
@@ -206,7 +225,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 
 > **Tutorial:** [04: Templates + Bootstrap](04_templates_bootstrap.md) · **In detail:** [README_5](README_5.md)
 
-**Problem:** HTML forms look bad, and validation is duplicated in the view and the template.
+**Problem:** the form is awkward to fill in on a phone, and every view passes the data for the menu.
 
 **What we build:** `crispy_notes`: `ModelForm`, crispy-forms, Bootstrap 5, a SaaS dashboard.
 

@@ -49,8 +49,8 @@ flowchart LR
 ## Проєкти маршруту
 
 ```text
-hello_project        ← Крок 1  — один view, SQLite, без моделей
-bootstrap_notes      ← Крок 2  — перша модель, Django Admin
+hello_project        ← Крок 1  — views, перша модель, Django Admin, SQLite
+bootstrap_notes      ← Крок 2  — ModelForm, CRUD, Bootstrap 5
 notes_project        ← Крок 3  — CRUD, selectors/services, PostgreSQL
 crispy_notes         ← Крок 4  — ModelForm, Bootstrap 5, template inheritance
 notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery, Docker, CI, REST API
@@ -67,15 +67,34 @@ notes_chat_app       ← Кроки 5–10 — auth, testing, WebSocket, Celery,
 |--:|-------|--------------------|--------|---------------|-----------|---------------------|
 | 0 | [Середовище](#крок-0-середовище) | хоче вивчити Django — з чого почати? | — | Python, pyenv, Docker | — | `python -c "import django; print(django.__version__)"` |
 | 1 | [Hello Django](#крок-1-hello-django) | не розуміє, як браузер говорить із сервером | hello_project | MTV, URLconf, HttpResponse | I, II | `curl http://127.0.0.1:8000/` → 200 |
-| 2 | [Перша модель](#крок-2-перша-модель) | записане зникає після перезапуску сервера | bootstrap_notes | ORM, migration, Admin | III | запис у БД через Admin |
+| 2 | [Перша модель](#крок-2-перша-модель) | додати нотатку можна лише в адмінці | bootstrap_notes | модель і міграції докладно, ModelForm, CRUD, PRG | III, IV | нотатка, створена через `/notes/new/` |
 | 3 | [CRUD + arch](#крок-3-crud-і-архітектура) | блокноти й теги, а views розпухли від логіки | notes_project | selectors/services, PostgreSQL | VI | unit TestCase проходить |
-| 4 | [Forms + UI](#крок-4-форми-та-bootstrap) | з телефона форму заповнювати незручно, в базу йде сміття | crispy_notes | ModelForm, Bootstrap 5 | IV, V | crispy форма у браузері |
+| 4 | [Forms + UI](#крок-4-форми-та-bootstrap) | з телефона форму заповнювати незручно, а дані для меню передає кожен view | crispy_notes | ModelForm, Bootstrap 5 | IV, V | crispy форма у браузері |
 | 5 | [Auth + безпека](#крок-5-автентифікація-та-безпека) | мама й Тарас теж хочуть користуватися — кожен має бачити своє | notes_chat_app | IDOR, Q-filter, Groups | VII | IDOR-тест падає без fix, проходить після |
 | 6 | [Тестування](#крок-6-тестування) | його зміна може зламати мамин список покупок | notes_chat_app | TransactionTestCase, Selenium | VIII | 200+ тестів зелені |
 | 7 | [WebSocket](#крок-7-async-та-websocket) | «Я вже купила молоко!» — дзвінки замість повідомлень у чаті | notes_chat_app | Channels, Redis, ASGI | IX | consumer-тест проходить |
 | 8 | [Celery](#крок-8-celery-та-фонові-задачі) | мама забула про «прийом у лікаря о 10:00» | notes_chat_app | Celery Worker, Beat, Redis broker, HTTP polling | VI | нагадування надходять по email + toast у браузері |
 | 9 | [Deployment](#крок-9-deployment-та-ci) | застосунок живе лише на ноутбуці | notes_chat_app | Docker Compose, Nginx, CI | X | GitHub Actions: green |
 | 10 | [REST API](#крок-10-rest-api) | Тарас: «Дай мені JSON» для мобільного застосунку | notes_chat_app | DRF: серіалізатори, ViewSet, роутер; далі JWT і кеш | VI, VII | `test_api` — 4 тести зелені |
+
+---
+
+## Сходи складності { #growth }
+
+Кожен крок додає одне вміння й лишає одну нестачу. Саме з неї починається наступний крок.
+
+| Крок | Що застосунок уже вміє | Точка росту: чого бракує |
+|--:|---|---|
+| 1 | сторінка, таблиця з нотатками, адмінка | нотатку додає лише адміністратор |
+| 2 | форма, створення, зміна, видалення | одна таблиця: блокнотів і тегів немає |
+| 3 | блокноти, теги, зв'язки; читання й запис окремо від views | кожен view сам збирає дані для меню, форма незручна з телефона |
+| 4 | спільний каркас, меню, зручні форми | нотатку відкриє будь-хто, хто знає адресу |
+| 5 | вхід, власник, групи | правила доступу перевірено руками, один раз |
+| 6 | тести бережуть кожне правило | нове видно лише після оновлення сторінки |
+| 7 | чат групи наживо | код працює, лише коли хтось відкрив сайт |
+| 8 | нагадування спрацьовують самі | усе живе на ноутбуці |
+| 9 | сервер працює без ноутбука | сервер віддає лише HTML, застосунку потрібен JSON |
+| 10 | JSON за тими самими правилами доступу | токени й кеш для API: дві вправи наприкінці |
 
 ---
 
@@ -131,9 +150,9 @@ Browser → urls.py → view function → HttpResponse
 
 > **Туторіал:** [02 — Перша модель](02_first_model_tutorial.md) · **Детально:** [README_2](README_2.md)
 
-**Проблема:** дані зникають після перезавантаження сервера.
+**Проблема:** нотатки є в базі, але додати чи змінити їх можна лише в адмінці.
 
-**Що будуємо:** `bootstrap_notes` — проєкт з моделлю `Note`, міграціями, Django Admin.
+**Що будуємо:** `bootstrap_notes` — модель `Note` з міграціями, форма `NoteForm`, сторінки створення, зміни й видалення.
 
 ```python
 class Note(models.Model):
@@ -206,7 +225,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 
 > **Туторіал:** [04 — Шаблони + Bootstrap](04_templates_bootstrap.md) · **Детально:** [README_5](README_5.md)
 
-**Проблема:** HTML-форми виглядають погано, validation дублюється у view і template.
+**Проблема:** форму незручно заповнювати з телефона, а дані для меню передає кожен view.
 
 **Що будуємо:** `crispy_notes` — `ModelForm`, crispy-forms, Bootstrap 5, SaaS dashboard.
 

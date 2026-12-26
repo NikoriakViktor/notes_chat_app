@@ -250,4 +250,6 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 
 ## Що далі { #next }
 
+**Точка росту.** Дані розкладено, views тонкі. Але меню з блокнотами й тегами потрібне на кожній сторінці, і поки що кожен view мусив би сам передавати для нього дані. А форма нотатки виросла до кількох полів, і з телефона її заповнювати незручно.
+
 [Крок 4. Templates і Forms](../04_templates_and_forms/index.md) — 3-рівнева Template Inheritance, Crispy Forms, Context Processor для Sidebar.

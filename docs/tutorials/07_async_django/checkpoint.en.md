@@ -441,6 +441,8 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
 
 ## What's next { #next }
 
+**Growth point.** The chat is alive while the window is open. But "Doctor's appointment at 10:00" must fire when nobody has opened the site. A view runs in answer to a request, a consumer in answer to a message. At 10:00 there is neither: who starts the code?
+
 [Step 8. Celery and background tasks](../08_background_tasks/index.md): the Celery worker and Beat, reminders, a browser toast.
 
 The theory for this step in the book: [Async and Realtime](../../09_async_and_realtime/README.md).

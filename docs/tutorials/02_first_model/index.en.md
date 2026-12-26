@@ -1,6 +1,6 @@
 # Step 2. Bootstrap Notes
 
-**Where we are in the story.** The first page works, but everything Dmytro writes down disappears when the server restarts. Notes need a permanent home: a database. In the learning project `bootstrap_notes` Dmytro creates the `Note` model, and with it a list, a form and Bootstrap cards.
+**Where we are in the story.** The notes are in the database, and `/notes/` shows them. But a note can be added only in the admin, with the administrator's password: the site itself has no form and no "Edit" button. In the learning project `bootstrap_notes` Dmytro takes the `Note` model apart and adds a form, pages to create, change and delete a note, and Bootstrap cards.
 
 > **Learning project:** `bootstrap_notes` — a standalone application (SQLite, no PostgreSQL).
 > This is the second step of the evolution. You move from `HttpResponse("text")` to full CRUD with a Bootstrap UI.

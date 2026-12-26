@@ -441,6 +441,8 @@ async def test_message_broadcast_to_other_member(self):
 
 ## Що далі { #next }
 
+**Точка росту.** Чат живий, доки вікно відкрите. А «Прийом у лікаря о 10:00» має спрацювати, коли сайт не відкрив ніхто. View виконується у відповідь на запит, consumer – на повідомлення. О 10:00 немає ні того, ні іншого: хто запустить код?
+
 [Крок 8. Celery та фонові задачі](../08_background_tasks/index.md) — Celery worker і Beat, нагадування, browser toast.
 
 Теорія до цього кроку в книзі: [Async and Realtime](../../09_async_and_realtime/README.md).

@@ -201,4 +201,6 @@ Add a `sidebar_today_count` key to `sidebar_context`: the number of the current 
 
 ## What's next { #next }
 
+**Growth point.** The site is pleasant to use, and Dmytro's mum Olena asks for a shopping list. Check what a stranger sees: open the address of a `crispy_notes` note in a private browser window. The page opens, because this project has no login. For Dmytro alone that was fine; for three people it is a leak.
+
 [Step 5. Auth and security](../05_auth_and_security/index.md): Login/Logout, sessions, Password Reset, IDOR, groups.

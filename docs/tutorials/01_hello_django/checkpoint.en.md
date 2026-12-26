@@ -219,4 +219,6 @@ What changed in the files:
 
 ## What's next { #next }
 
+**Growth point.** Open `/notes/` and try to add a note. You cannot: the page only shows them, and a record can be created only in the admin. You cannot give the administrator's password to everyone who wants to write something down.
+
 [Step 2. Bootstrap Notes](../02_first_model/index.md) — Bootstrap 5, ModelForm, full CRUD with the PRG pattern.

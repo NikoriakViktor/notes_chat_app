@@ -259,4 +259,4 @@ python manage.py runserver
 
 ---
 
-**Next →** [Templates](templates.md) — answering with a line of text is awkward; real pages are HTML templates.
+**Next →** [Django Admin](admin.md) — the pages answer, but they have nothing to show: there are no notes yet. We will create a model and a table for them.

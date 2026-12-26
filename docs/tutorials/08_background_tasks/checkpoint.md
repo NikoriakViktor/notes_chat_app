@@ -209,4 +209,6 @@ return sent
 
 ## Що далі { #next }
 
+**Точка росту.** Нагадування спрацьовує саме, але ціною нових процесів: вебсервер, Redis, база, Celery worker і Beat. Усі вони на ноутбуці Дмитра. Закрий кришку, і о 10:00 мамі ніхто не напише.
+
 [Крок 9. Deployment](../09_deployment/index.md) — Docker Compose стек, nginx, ngrok, production checklist.

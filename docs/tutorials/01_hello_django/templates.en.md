@@ -1,6 +1,6 @@
 # Templates
 
-What you already have: `/` and `/about/` answer with `HttpResponse`. What this page adds: **a template**, an HTML file that `render()` fills with data, and the `/notes/` page. It reads the `Note` model, which is created on the next page, [Django Admin](admin.md), in steps B1–B4: do them before step C3 of this page, otherwise `/notes/` fails with `OperationalError` (there is no table yet).
+What you already have: `/` and `/about/` answer with `HttpResponse`, and the notes are in a table and visible in the admin. What this page adds: **a template**, an HTML file that `render()` fills with data, and the `/notes/` page. It reads the `Note` model from the previous page, [Django Admin](admin.md) (steps B1–B4). If `/notes/` fails with `OperationalError`, there is no table yet: go back to step B4.
 
 > `HttpResponse("text")` is the simplest response.
 > But a real Django project uses **templates** (HTML files):
@@ -250,4 +250,4 @@ Crispy Forms, Bootstrap 5, Context Processors — it is all there.
 
 ---
 
-**Next →** [Django Admin](admin.md) — the `Note` model and the first records: the admin lets you create them without writing a form.
+**Next →** [Checkpoint](checkpoint.md) — check that everything in the step works and answer the questions.

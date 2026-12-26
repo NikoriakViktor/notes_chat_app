@@ -230,4 +230,6 @@ async def test_nonexistent_group_rejects_connection(self):
 
 ## What's next { #next }
 
+**Growth point.** The tests guard the rules. But none of them will tell Olena that the milk is already bought: Taras has added a record, and she has an old page on the screen until she refreshes it. HTTP answers only when it is asked.
+
 [Step 7. Async Django](../07_async_django/index.md): ASGI, Django Channels, `GroupChatConsumer`, channel layer.

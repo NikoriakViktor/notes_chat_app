@@ -66,5 +66,7 @@ bob   POST /api/notes/2/pin/      200   is_pinned: true
 
 ## What's next { #next }
 
+**Growth point.** The API follows the same access rules, but it recognises a person by a browser session. A token suits a mobile app better, and a list requested every minute asks for a cache. You can now take both of these steps on your own.
+
 - [Notes Chat App: project overview](../../12_final_project/README.md): the next page, the whole application in one picture.
 - [JWT and API tokens](../../07_auth_and_security/jwt_tokens_full.md) and [Caching in Django](../../06_application_architecture/django_cache_full.md): two exercises for the API.

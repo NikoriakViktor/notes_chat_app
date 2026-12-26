@@ -76,8 +76,8 @@ hello_django/
 1. **[Environment and first run](environment.md)** — venv, Django, startproject, the first run
 2. **[Project structure](project_structure.md)** — anatomy of Request/Response, manage.py, settings.py
 3. **[URLs and Views](urls_and_views.md)** — view functions, URL patterns, reverse()
-4. **[Templates](templates.md)** — your first HTML template, render(), the MVT architecture
-5. **[Django Admin](admin.md)** — the admin panel, your first model, the ORM shell
+4. **[Django Admin](admin.md)** — the admin panel, your first model, the ORM shell
+5. **[Templates](templates.md)** — your first HTML template, render(), the MVT architecture
 6. **[Checkpoint](checkpoint.md)** — checklist, common mistakes, practical exercises
 
 ---
