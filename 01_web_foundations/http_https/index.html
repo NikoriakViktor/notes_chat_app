@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з&#x27;єднання. Тепер — що саме передається цим з&#x27;єднанням і як це бачить…">
+        <meta name="description" content="HTTP-запит складається з методу, шляху, заголовків і тіла, а відповідь – зі статус-коду, заголовків і вмісту. GET читає дані, POST створює, PUT замінює, DELETE видаляє.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>HTTP та HTTPS — Django</title>
+        <title>HTTP запити: методи, статус-коди й різниця HTTP та HTTPS</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="HTTP та HTTPS — Django">
-<meta property="og:description" content="Що вже є. Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з&#x27;єднання. Тепер — що саме передається цим з&#x27;єднанням і як це бачить…">
+<meta property="og:title" content="HTTP запити: методи, статус-коди й різниця HTTP та HTTPS">
+<meta property="og:description" content="HTTP-запит складається з методу, шляху, заголовків і тіла, а відповідь – зі статус-коду, заголовків і вмісту. GET читає дані, POST створює, PUT замінює, DELETE видаляє.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTP та HTTPS — Django">
-<meta name="twitter:description" content="Що вже є. Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з&#x27;єднання. Тепер — що саме передається цим з&#x27;єднанням і як це бачить…">
+<meta name="twitter:title" content="HTTP запити: методи, статус-коди й різниця HTTP та HTTPS">
+<meta name="twitter:description" content="HTTP-запит складається з методу, шляху, заголовків і тіла, а відповідь – зі статус-коду, заголовків і вмісту. GET читає дані, POST створює, PUT замінює, DELETE видаляє.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/#chapter", "headline": "HTTP та HTTPS", "name": "HTTP та HTTPS", "description": "Що вже є. Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з'єднання. Тепер — що саме передається цим з'єднанням і як це бачить…", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина I. Web Foundation", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP та HTTPS", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/#chapter", "headline": "HTTP запити: методи, статус-коди й різниця HTTP та HTTPS", "name": "HTTP запити: методи, статус-коди й різниця HTTP та HTTPS", "description": "HTTP-запит складається з методу, шляху, заголовків і тіла, а відповідь – зі статус-коду, заголовків і вмісту. GET читає дані, POST створює, PUT замінює, DELETE видаляє.", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Як працює веб: HTTP, DNS, TCP і сервери перед Django", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP запити: методи, статус-коди й різниця HTTP та HTTPS", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_https/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              HTTP та HTTPS
+              HTTP запити: методи, статус-коди й різниця HTTP та HTTPS
             
           </span>
         </div>
@@ -1569,6 +1569,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1661,6 +1667,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1688,14 +1775,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -5131,9 +5218,10 @@
   
 
 
-<h1 id="http-та-https">HTTP та HTTPS<a class="headerlink" href="#http-та-https" title="Permanent link">&para;</a></h1>
+<h1 id="http-запити-методи-статус-коди-й-різниця-http-та-https">HTTP запити: методи, статус-коди й різниця HTTP та HTTPS<a class="headerlink" href="#http-запити-методи-статус-коди-й-різниця-http-та-https" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> HTTP-запит складається з методу, шляху, заголовків і тіла, а відповідь – зі статус-коду, заголовків і вмісту. GET читає дані, POST створює, PUT замінює, DELETE видаляє. HTTPS – це той самий HTTP, зашифрований через TLS.</p>
 <p><strong>Що вже є.</strong> Ти знаєш, як запит доходить до сервера: DNS знаходить IP, TCP відкриває з'єднання. Тепер — що саме передається цим з'єднанням і як це бачить view Дмитра <code>note_create</code>.</p>
 <blockquote>
 <p>HTTP — це мова якою браузер розмовляє із сервером.
@@ -5412,6 +5500,9 @@ Django — це "перекладач" на стороні сервера: ві�
 
 
 
+
+  
+  
 
 
 

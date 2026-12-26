@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Django accepts a request and returns a page, but Dmytro&#x27;s notes are not stored anywhere yet. Before describing them as models, it…">
+        <meta name="description" content="A relational database stores data in tables connected by keys. Primary and foreign keys, three normal forms, SQL queries and JOINs with examples.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -22,7 +22,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../django_orm_full/">
+        <link rel="next" href="../django_models/">
       
       
         
@@ -37,7 +37,7 @@
     
     
       
-        <title>Relational Foundations and SQL — Django</title>
+        <title>Relational databases explained: keys, normalization, JOINs</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Relational Foundations and SQL — Django">
-<meta property="og:description" content="What you already have. Django accepts a request and returns a page, but Dmytro&#x27;s notes are not stored anywhere yet. Before describing them as models, it…">
+<meta property="og:title" content="Relational databases explained: keys, normalization, JOINs">
+<meta property="og:description" content="A relational database stores data in tables connected by keys. Primary and foreign keys, three normal forms, SQL queries and JOINs with examples.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Relational Foundations and SQL — Django">
-<meta name="twitter:description" content="What you already have. Django accepts a request and returns a page, but Dmytro&#x27;s notes are not stored anywhere yet. Before describing them as models, it…">
+<meta name="twitter:title" content="Relational databases explained: keys, normalization, JOINs">
+<meta name="twitter:description" content="A relational database stores data in tables connected by keys. Primary and foreign keys, three normal forms, SQL queries and JOINs with examples.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/#chapter", "headline": "Relational Foundations and SQL", "name": "Relational Foundations and SQL", "description": "What you already have. Django accepts a request and returns a page, but Dmytro's notes are not stored anywhere yet. Before describing them as models, it…", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part III. Models, Database and ORM", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Relational Foundations and SQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/#chapter", "headline": "Relational databases explained: keys, normalization, JOINs", "name": "Relational databases explained: keys, normalization, JOINs", "description": "A relational database stores data in tables connected by keys. Primary and foreign keys, three normal forms, SQL queries and JOINs with examples.", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django database guide: models, migrations, ORM, PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Relational databases explained: keys, normalization, JOINs", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/relational_db_foundations_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Relational Databases
+              Relational databases explained: keys, normalization, JOINs
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2056,6 +2062,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../django_orm_full/" class="md-nav__link">
         
   
@@ -2083,14 +2170,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../django_migrations_full/" class="md-nav__link">
+      <a href="../query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5892,6 +5979,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5923,9 +6016,10 @@
   
 
 
-<h1 id="relational-foundations-and-sql">Relational Foundations and SQL<a class="headerlink" href="#relational-foundations-and-sql" title="Permanent link">&para;</a></h1>
+<h1 id="relational-databases-explained-keys-normalization-joins">Relational databases explained: keys, normalization, JOINs<a class="headerlink" href="#relational-databases-explained-keys-normalization-joins" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A relational database stores data in tables connected by keys. A primary key identifies a row, a foreign key points to a row in another table, and a <code>JOIN</code> brings them together in one query. Normalization removes repeated data.</p>
 <p><strong>What you already have.</strong> Django accepts a request and returns a page, but Dmytro's notes are not stored anywhere yet. Before describing them as models, it is worth understanding what lies under the ORM: tables, keys, relationships and SQL.</p>
 <blockquote>
 <p>This document is the theoretical foundation you need before working with any ORM.
@@ -7006,7 +7100,7 @@ In total the schema has <strong>3 tables</strong>: <code>notes_app_note</code> (
 <li>What is the Principle of Least Privilege and how does it relate to databases?</li>
 </ol>
 <hr />
-<p><strong>Next →</strong> <a href="../django_orm_full/">Django ORM</a> — tables and SQL are clear; now Dmytro describes <code>Note</code>, <code>Notebook</code> and <code>Tag</code> as Python classes and lets the ORM write the SQL for him.</p>
+<p><strong>Next →</strong> <a href="../django_models/">Django models</a> — tables and keys are clear, but Dmytro does not want to write <code>CREATE TABLE</code> by hand; now he describes <code>Note</code>, <code>Notebook</code> and <code>Tag</code> as Python classes.</p>
 
 
 
@@ -7015,6 +7109,9 @@ In total the schema has <strong>3 tables</strong>: <code>notes_app_note</code> (
 
 
 
+
+  
+  
 
 
 
@@ -7073,13 +7170,13 @@ In total the schema has <strong>3 tables</strong>: <code>notes_app_note</code> (
         
         
           
-          <a href="../django_orm_full/" class="md-footer__link md-footer__link--next" aria-label="Next: Django ORM">
+          <a href="../django_models/" class="md-footer__link md-footer__link--next" aria-label="Next: Models: Fields and Relationships">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Django ORM
+                Models: Fields and Relationships
               </div>
             </div>
             <div class="md-footer__button md-icon">

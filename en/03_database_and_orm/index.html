@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the Note, Notebook and Tag…">
+        <meta name="description" content="In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Part III. Models, Database and ORM — Django</title>
+        <title>Django database guide: models, migrations, ORM, PostgreSQL</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Part III. Models, Database and ORM — Django">
-<meta property="og:description" content="Where we are in the story. Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the Note, Notebook and Tag…">
+<meta property="og:title" content="Django database guide: models, migrations, ORM, PostgreSQL">
+<meta property="og:description" content="In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part III. Models, Database and ORM — Django">
-<meta name="twitter:description" content="Where we are in the story. Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the Note, Notebook and Tag…">
+<meta name="twitter:title" content="Django database guide: models, migrations, ORM, PostgreSQL">
+<meta name="twitter:description" content="In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/#chapter", "headline": "Part III. Models, Database and ORM", "name": "Part III. Models, Database and ORM", "description": "Where we are in the story. Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the Note, Notebook and Tag…", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part III. Models, Database and ORM", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/#chapter", "headline": "Django database guide: models, migrations, ORM, PostgreSQL", "name": "Django database guide: models, migrations, ORM, PostgreSQL", "description": "In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL.", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django database guide: models, migrations, ORM, PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django database guide: models, migrations, ORM, PostgreSQL
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="./django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./django_migrations_full/" class="md-nav__link">
+      <a href="./query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -4885,6 +4972,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -4916,9 +5009,10 @@
   
 
 
-<h1 id="part-iii-models-database-and-orm">Part III. Models, Database and ORM<a class="headerlink" href="#part-iii-models-database-and-orm" title="Permanent link">&para;</a></h1>
+<h1 id="django-database-guide-models-migrations-orm-postgresql">Django database guide: models, migrations, ORM, PostgreSQL<a class="headerlink" href="#django-database-guide-models-migrations-orm-postgresql" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL. This part goes from tables and keys to models, migrations, queries, indexes and transactions in PostgreSQL.</p>
 <p><strong>Where we are in the story.</strong> Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the <code>Note</code>, <code>Notebook</code> and <code>Tag</code> models, stores them in PostgreSQL and learns to read them through the ORM without extra queries.</p>
 <p>Models are a Python description of the domain. The ORM turns Python calls into SQL. This part covers the whole stack: relational DBs → Django models → migrations → QuerySet API → PostgreSQL specifics → optimization.</p>
 <p><strong>Prerequisites:</strong> Part II (Django Core).
@@ -4938,16 +5032,24 @@
 <td>tables, keys, JOIN, ACID, SQL basics</td>
 </tr>
 <tr>
-<td><a href="django_orm_full/">Django Models</a></td>
+<td><a href="django_models/">Django models</a></td>
 <td><code>models.Model</code>, fields, relationships, <code>Meta</code>, <code>__str__</code>, constraints</td>
+</tr>
+<tr>
+<td><a href="migrations/">Migrations</a></td>
+<td><code>makemigrations</code>, <code>migrate</code>, data migrations, rollback</td>
+</tr>
+<tr>
+<td><a href="django_migrations_full/">How migrations work</a></td>
+<td>the dependency graph, <code>django_migrations</code>, <code>sqlmigrate</code></td>
 </tr>
 <tr>
 <td><a href="django_orm_full/">ORM in depth</a></td>
 <td><code>Q</code>, <code>F</code>, <code>annotate</code>, <code>values()</code>, <code>only()</code>, <code>defer()</code>, N+1</td>
 </tr>
 <tr>
-<td><a href="django_migrations_full/">Migrations</a></td>
-<td><code>makemigrations</code>, <code>migrate</code>, squash, data migrations</td>
+<td><a href="query_optimization/">The N+1 problem</a></td>
+<td><code>select_related</code>, <code>prefetch_related</code>, counting queries, <code>values()</code></td>
 </tr>
 <tr>
 <td><a href="postgresql_advanced_full/">PostgreSQL</a></td>
@@ -5213,6 +5315,9 @@
 
 
 
+
+  
+  
 
 
 

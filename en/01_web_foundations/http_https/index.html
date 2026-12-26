@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that…">
+        <meta name="description" content="An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>HTTP and HTTPS — Django</title>
+        <title>HTTP requests: methods, status codes and HTTP vs HTTPS</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="HTTP and HTTPS — Django">
-<meta property="og:description" content="What you already have. You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that…">
+<meta property="og:title" content="HTTP requests: methods, status codes and HTTP vs HTTPS">
+<meta property="og:description" content="An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTP and HTTPS — Django">
-<meta name="twitter:description" content="What you already have. You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that…">
+<meta name="twitter:title" content="HTTP requests: methods, status codes and HTTP vs HTTPS">
+<meta name="twitter:description" content="An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/#chapter", "headline": "HTTP and HTTPS", "name": "HTTP and HTTPS", "description": "What you already have. You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that…", "url": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part I. Web Foundation", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP and HTTPS", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/#chapter", "headline": "HTTP requests: methods, status codes and HTTP vs HTTPS", "name": "HTTP requests: methods, status codes and HTTP vs HTTPS", "description": "An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content.", "url": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "How the web works: HTTP, DNS, TCP and servers before Django", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP requests: methods, status codes and HTTP vs HTTPS", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/http_https/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              HTTP and HTTPS
+              HTTP requests: methods, status codes and HTTP vs HTTPS
             
           </span>
         </div>
@@ -1569,6 +1569,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1661,6 +1667,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1688,14 +1775,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5131,9 +5218,10 @@
   
 
 
-<h1 id="http-and-https">HTTP and HTTPS<a class="headerlink" href="#http-and-https" title="Permanent link">&para;</a></h1>
+<h1 id="http-requests-methods-status-codes-and-http-vs-https">HTTP requests: methods, status codes and HTTP vs HTTPS<a class="headerlink" href="#http-requests-methods-status-codes-and-http-vs-https" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content. GET reads data, POST creates it, PUT replaces it, DELETE removes it. HTTPS is the same HTTP encrypted with TLS.</p>
 <p><strong>What you already have.</strong> You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that connection and how Dmytro's <code>note_create</code> view sees it.</p>
 <blockquote>
 <p>HTTP is the language the browser uses to talk to the server.
@@ -5412,6 +5500,9 @@ Django is the "translator" on the server side: it understands HTTP and replies i
 
 
 
+
+  
+  
 
 
 

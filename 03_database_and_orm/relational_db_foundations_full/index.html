@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Django приймає запит і повертає сторінку, але нотатки Дмитра ще ніде не зберігаються. Перш ніж описувати їх моделями, варто зрозуміти, що…">
+        <meta name="description" content="Реляційна база даних зберігає дані в таблицях, пов&#x27;язаних ключами. Первинний і зовнішній ключ, три нормальні форми, SQL-запити й JOIN на прикладах.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -22,7 +22,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../django_orm_full/">
+        <link rel="next" href="../django_models/">
       
       
         
@@ -37,7 +37,7 @@
     
     
       
-        <title>Реляційний фундамент та SQL — Django</title>
+        <title>Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Реляційний фундамент та SQL — Django">
-<meta property="og:description" content="Що вже є. Django приймає запит і повертає сторінку, але нотатки Дмитра ще ніде не зберігаються. Перш ніж описувати їх моделями, варто зрозуміти, що…">
+<meta property="og:title" content="Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN">
+<meta property="og:description" content="Реляційна база даних зберігає дані в таблицях, пов'язаних ключами. Первинний і зовнішній ключ, три нормальні форми, SQL-запити й JOIN на прикладах.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Реляційний фундамент та SQL — Django">
-<meta name="twitter:description" content="Що вже є. Django приймає запит і повертає сторінку, але нотатки Дмитра ще ніде не зберігаються. Перш ніж описувати їх моделями, варто зрозуміти, що…">
+<meta name="twitter:title" content="Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN">
+<meta name="twitter:description" content="Реляційна база даних зберігає дані в таблицях, пов'язаних ключами. Первинний і зовнішній ключ, три нормальні форми, SQL-запити й JOIN на прикладах.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/#chapter", "headline": "Реляційний фундамент та SQL", "name": "Реляційний фундамент та SQL", "description": "Що вже є. Django приймає запит і повертає сторінку, але нотатки Дмитра ще ніде не зберігаються. Перш ніж описувати їх моделями, варто зрозуміти, що…", "url": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина III. Models, Database та ORM", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Реляційний фундамент та SQL", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/#chapter", "headline": "Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN", "name": "Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN", "description": "Реляційна база даних зберігає дані в таблицях, пов'язаних ключами. Первинний і зовнішній ключ, три нормальні форми, SQL-запити й JOIN на прикладах.", "url": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "База даних у Django: моделі, міграції, ORM і PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/relational_db_foundations_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Реляційні БД
+              Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2056,6 +2062,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../django_orm_full/" class="md-nav__link">
         
   
@@ -2083,14 +2170,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../django_migrations_full/" class="md-nav__link">
+      <a href="../query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -5892,6 +5979,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5923,9 +6016,10 @@
   
 
 
-<h1 id="реляційний-фундамент-та-sql">Реляційний фундамент та SQL<a class="headerlink" href="#реляційний-фундамент-та-sql" title="Permanent link">&para;</a></h1>
+<h1 id="реляційна-база-даних-ключі-нормалізація-sql-запити-join">Реляційна база даних: ключі, нормалізація, SQL-запити, JOIN<a class="headerlink" href="#реляційна-база-даних-ключі-нормалізація-sql-запити-join" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Реляційна база даних зберігає дані в таблицях, які пов'язані ключами. Первинний ключ однозначно визначає рядок, зовнішній посилається на рядок іншої таблиці, а <code>JOIN</code> збирає їх в одному запиті. Нормалізація прибирає повтори даних.</p>
 <p><strong>Що вже є.</strong> Django приймає запит і повертає сторінку, але нотатки Дмитра ще ніде не зберігаються. Перш ніж описувати їх моделями, варто зрозуміти, що лежить під ORM: таблиці, ключі, зв'язки й SQL.</p>
 <blockquote>
 <p>Цей документ — теоретичний фундамент перед роботою з будь-яким ORM.
@@ -7006,7 +7100,7 @@ Django завжди додає <code>id BIGSERIAL PRIMARY KEY</code> якщо т
 <li>Що таке Principle of Least Privilege і як він стосується БД?</li>
 </ol>
 <hr />
-<p><strong>Далі →</strong> <a href="../django_orm_full/">Django ORM</a> — таблиці й SQL зрозумілі; тепер Дмитро описує <code>Note</code>, <code>Notebook</code> і <code>Tag</code> Python-класами і дає ORM писати SQL за нього.</p>
+<p><strong>Далі →</strong> <a href="../django_models/">Моделі Django</a> — таблиці й ключі зрозумілі, але писати <code>CREATE TABLE</code> руками Дмитро не хоче; тепер він описує <code>Note</code>, <code>Notebook</code> і <code>Tag</code> Python-класами.</p>
 
 
 
@@ -7015,6 +7109,9 @@ Django завжди додає <code>id BIGSERIAL PRIMARY KEY</code> якщо т
 
 
 
+
+  
+  
 
 
 
@@ -7073,13 +7170,13 @@ Django завжди додає <code>id BIGSERIAL PRIMARY KEY</code> якщо т
         
         
           
-          <a href="../django_orm_full/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Django ORM">
+          <a href="../django_models/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Моделі: поля і зв&#x27;язки">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Django ORM
+                Моделі: поля і зв'язки
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Перш ніж писати перший рядок Django, Дмитро хоче зрозуміти, що насправді відбувається між браузером і сервером, коли він відкриває…">
+        <meta name="description" content="Браузер знаходить сервер через DNS, відкриває TCP-з&#x27;єднання й надсилає HTTP-запит, а Django отримує його від вебсервера й повертає відповідь.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Частина I. Web Foundation — Django</title>
+        <title>Як працює веб: HTTP, DNS, TCP і сервери перед Django</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Частина I. Web Foundation — Django">
-<meta property="og:description" content="Де ми в історії. Перш ніж писати перший рядок Django, Дмитро хоче зрозуміти, що насправді відбувається між браузером і сервером, коли він відкриває…">
+<meta property="og:title" content="Як працює веб: HTTP, DNS, TCP і сервери перед Django">
+<meta property="og:description" content="Браузер знаходить сервер через DNS, відкриває TCP-з'єднання й надсилає HTTP-запит, а Django отримує його від вебсервера й повертає відповідь.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/01_web_foundations/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Частина I. Web Foundation — Django">
-<meta name="twitter:description" content="Де ми в історії. Перш ніж писати перший рядок Django, Дмитро хоче зрозуміти, що насправді відбувається між браузером і сервером, коли він відкриває…">
+<meta name="twitter:title" content="Як працює веб: HTTP, DNS, TCP і сервери перед Django">
+<meta name="twitter:description" content="Браузер знаходить сервер через DNS, відкриває TCP-з'єднання й надсилає HTTP-запит, а Django отримує його від вебсервера й повертає відповідь.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/#chapter", "headline": "Частина I. Web Foundation", "name": "Частина I. Web Foundation", "description": "Де ми в історії. Перш ніж писати перший рядок Django, Дмитро хоче зрозуміти, що насправді відбувається між браузером і сервером, коли він відкриває…", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина I. Web Foundation", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/#chapter", "headline": "Як працює веб: HTTP, DNS, TCP і сервери перед Django", "name": "Як працює веб: HTTP, DNS, TCP і сервери перед Django", "description": "Браузер знаходить сервер через DNS, відкриває TCP-з'єднання й надсилає HTTP-запит, а Django отримує його від вебсервера й повертає відповідь.", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Як працює веб: HTTP, DNS, TCP і сервери перед Django", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              Як працює веб: HTTP, DNS, TCP і сервери перед Django
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -4886,9 +4973,10 @@
   
 
 
-<h1 id="частина-i-web-foundation">Частина I. Web Foundation<a class="headerlink" href="#частина-i-web-foundation" title="Permanent link">&para;</a></h1>
+<h1 id="як-працює-веб-http-dns-tcp-і-сервери-перед-django">Як працює веб: HTTP, DNS, TCP і сервери перед Django<a class="headerlink" href="#як-працює-веб-http-dns-tcp-і-сервери-перед-django" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Браузер знаходить сервер через DNS, відкриває TCP-з'єднання й надсилає HTTP-запит, а Django отримує його від вебсервера й повертає відповідь. У цій частині кожен шар розібрано окремо, щоб далі Django не здавався магією.</p>
 <p><strong>Де ми в історії.</strong> Перш ніж писати перший рядок Django, Дмитро хоче зрозуміти, що насправді відбувається між браузером і сервером, коли він відкриває сторінку зі своїми нотатками. Без цього Django здаватиметься магією. Тому він починає з HTTP, DNS і TCP.</p>
 <p>Django — це бібліотека поверх HTTP. Без розуміння HTTP Django виглядає як магія. Ця частина будує фундамент: TCP/IP, DNS, HTTP request/response, браузер і сервер.</p>
 <p><strong>Передумови:</strong> базовий Python.
@@ -5045,6 +5133,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
+        <meta name="description" content="A Django request passes middleware, finds a view by its URL, and the response returns in reverse order. Why the 403 CSRF error appears before the view.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Request Lifecycle</title>
+        <title>Django request response lifecycle: middleware, view, CSRF</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Request Lifecycle">
-<meta property="og:description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
+<meta property="og:title" content="Django request response lifecycle: middleware, view, CSRF">
+<meta property="og:description" content="A Django request passes middleware, finds a view by its URL, and the response returns in reverse order. Why the 403 CSRF error appears before the view.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Request Lifecycle">
-<meta name="twitter:description" content="What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…">
+<meta name="twitter:title" content="Django request response lifecycle: middleware, view, CSRF">
+<meta name="twitter:description" content="A Django request passes middleware, finds a view by its URL, and the response returns in reverse order. Why the 403 CSRF error appears before the view.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/#chapter", "headline": "Django Request Lifecycle", "name": "Django Request Lifecycle", "description": "What you already have. You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware…", "url": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part II. Django Core", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django Request Lifecycle", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/#chapter", "headline": "Django request response lifecycle: middleware, view, CSRF", "name": "Django request response lifecycle: middleware, view, CSRF", "description": "A Django request passes middleware, finds a view by its URL, and the response returns in reverse order. Why the 403 CSRF error appears before the view.", "url": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "How Django works: urls, views, middleware and manage.py", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django request response lifecycle: middleware, view, CSRF", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/request_lifecycle/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Request Lifecycle
+              Django request response lifecycle: middleware, view, CSRF
             
           </span>
         </div>
@@ -1597,6 +1597,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1689,6 +1695,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1716,14 +1803,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5191,9 +5278,10 @@
   
 
 
-<h1 id="django-request-lifecycle">Django Request Lifecycle<a class="headerlink" href="#django-request-lifecycle" title="Permanent link">&para;</a></h1>
+<h1 id="django-request-response-lifecycle-middleware-view-csrf">Django request response lifecycle: middleware, view, CSRF<a class="headerlink" href="#django-request-response-lifecycle-middleware-view-csrf" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A request enters through ASGI or WSGI, passes middleware from top to bottom and finds a view by its address, and the response goes back through middleware in reverse order. The 403 CSRF error happens before the view, most often because of a missing <code>{% csrf_token %}</code>.</p>
 <p><strong>What you already have.</strong> You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware to the template, and you can see where it breaks most often.</p>
 <blockquote>
 <p>When an HTTP request reaches Django, it passes through several layers before coming back as a response.
@@ -5475,6 +5563,9 @@ Understanding these layers means understanding where to look for bugs and how to
 
 
 
+
+  
+  
 
 
 

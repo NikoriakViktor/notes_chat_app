@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Нотатки мають переживати перезапуск сервера, а не жити лише в пам&#x27;яті. Дмитро описує їх моделями Note, Notebook і Tag, зберігає в…">
+        <meta name="description" content="У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Частина III. Models, Database та ORM — Django</title>
+        <title>База даних у Django: моделі, міграції, ORM і PostgreSQL</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Частина III. Models, Database та ORM — Django">
-<meta property="og:description" content="Де ми в історії. Нотатки мають переживати перезапуск сервера, а не жити лише в пам&#x27;яті. Дмитро описує їх моделями Note, Notebook і Tag, зберігає в…">
+<meta property="og:title" content="База даних у Django: моделі, міграції, ORM і PostgreSQL">
+<meta property="og:description" content="У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/03_database_and_orm/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Частина III. Models, Database та ORM — Django">
-<meta name="twitter:description" content="Де ми в історії. Нотатки мають переживати перезапуск сервера, а не жити лише в пам&#x27;яті. Дмитро описує їх моделями Note, Notebook і Tag, зберігає в…">
+<meta name="twitter:title" content="База даних у Django: моделі, міграції, ORM і PostgreSQL">
+<meta name="twitter:description" content="У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/#chapter", "headline": "Частина III. Models, Database та ORM", "name": "Частина III. Models, Database та ORM", "description": "Де ми в історії. Нотатки мають переживати перезапуск сервера, а не жити лише в пам'яті. Дмитро описує їх моделями Note, Notebook і Tag, зберігає в…", "url": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина III. Models, Database та ORM", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/#chapter", "headline": "База даних у Django: моделі, міграції, ORM і PostgreSQL", "name": "База даних у Django: моделі, міграції, ORM і PostgreSQL", "description": "У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL.", "url": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "База даних у Django: моделі, міграції, ORM і PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/03_database_and_orm/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              База даних у Django: моделі, міграції, ORM і PostgreSQL
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="./django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./django_migrations_full/" class="md-nav__link">
+      <a href="./query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -4885,6 +4972,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -4916,9 +5009,10 @@
   
 
 
-<h1 id="частина-iii-models-database-та-orm">Частина III. Models, Database та ORM<a class="headerlink" href="#частина-iii-models-database-та-orm" title="Permanent link">&para;</a></h1>
+<h1 id="база-даних-у-django-моделі-міграції-orm-і-postgresql">База даних у Django: моделі, міграції, ORM і PostgreSQL<a class="headerlink" href="#база-даних-у-django-моделі-міграції-orm-і-postgresql" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У Django таблицю описує клас-модель, міграція створює цю таблицю в базі, а ORM читає й змінює дані без ручного SQL. Частина веде від таблиць і ключів до моделей, міграцій, запитів, індексів і транзакцій у PostgreSQL.</p>
 <p><strong>Де ми в історії.</strong> Нотатки мають переживати перезапуск сервера, а не жити лише в пам'яті. Дмитро описує їх моделями <code>Note</code>, <code>Notebook</code> і <code>Tag</code>, зберігає в PostgreSQL і вчиться читати їх через ORM так, щоб не робити зайвих запитів.</p>
 <p>Models — це Python-опис домену. ORM перетворює Python-виклики на SQL. Ця частина охоплює весь стек: реляційні БД → Django models → міграції → QuerySet API → PostgreSQL-специфіка → оптимізація.</p>
 <p><strong>Передумови:</strong> Частина II (Django Core).
@@ -4938,16 +5032,24 @@
 <td>таблиці, ключі, JOIN, ACID, SQL основи</td>
 </tr>
 <tr>
-<td><a href="django_orm_full/">Django Models</a></td>
+<td><a href="django_models/">Моделі Django</a></td>
 <td><code>models.Model</code>, поля, зв'язки, <code>Meta</code>, <code>__str__</code>, constraints</td>
+</tr>
+<tr>
+<td><a href="migrations/">Міграції</a></td>
+<td><code>makemigrations</code>, <code>migrate</code>, data migrations, відкат</td>
+</tr>
+<tr>
+<td><a href="django_migrations_full/">Як працюють міграції</a></td>
+<td>граф залежностей, <code>django_migrations</code>, <code>sqlmigrate</code></td>
 </tr>
 <tr>
 <td><a href="django_orm_full/">ORM поглиблено</a></td>
 <td><code>Q</code>, <code>F</code>, <code>annotate</code>, <code>values()</code>, <code>only()</code>, <code>defer()</code>, N+1</td>
 </tr>
 <tr>
-<td><a href="django_migrations_full/">Міграції</a></td>
-<td><code>makemigrations</code>, <code>migrate</code>, squash, data migrations</td>
+<td><a href="query_optimization/">Проблема N+1</a></td>
+<td><code>select_related</code>, <code>prefetch_related</code>, підрахунок запитів, <code>values()</code></td>
 </tr>
 <tr>
 <td><a href="postgresql_advanced_full/">PostgreSQL</a></td>
@@ -5213,6 +5315,9 @@
 
 
 
+
+  
+  
 
 
 

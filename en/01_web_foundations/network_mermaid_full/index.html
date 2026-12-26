@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a…">
+        <meta name="description" content="Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Network Foundation — Mermaid Diagrams — Django</title>
+        <title>HTTP, TCP, DNS and TLS diagrams: how a request travels</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Network Foundation — Mermaid Diagrams — Django">
-<meta property="og:description" content="What you already have. The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a…">
+<meta property="og:title" content="HTTP, TCP, DNS and TLS diagrams: how a request travels">
+<meta property="og:description" content="Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Network Foundation — Mermaid Diagrams — Django">
-<meta name="twitter:description" content="What you already have. The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a…">
+<meta name="twitter:title" content="HTTP, TCP, DNS and TLS diagrams: how a request travels">
+<meta name="twitter:description" content="Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/#chapter", "headline": "Network Foundation — Mermaid Diagrams", "name": "Network Foundation — Mermaid Diagrams", "description": "What you already have. The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a…", "url": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part I. Web Foundation", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "Network Foundation — Mermaid Diagrams", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/#chapter", "headline": "HTTP, TCP, DNS and TLS diagrams: how a request travels", "name": "HTTP, TCP, DNS and TLS diagrams: how a request travels", "description": "Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database.", "url": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "How the web works: HTTP, DNS, TCP and servers before Django", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP, TCP, DNS and TLS diagrams: how a request travels", "item": "https://nikoriak.dev/notes_chat_app/en/01_web_foundations/network_mermaid_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Network Diagrams
+              HTTP, TCP, DNS and TLS diagrams: how a request travels
             
           </span>
         </div>
@@ -1569,6 +1569,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1661,6 +1667,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1688,14 +1775,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5131,9 +5218,10 @@
   
 
 
-<h1 id="network-foundation--mermaid-diagrams">Network Foundation — Mermaid Diagrams<a class="headerlink" href="#network-foundation--mermaid-diagrams" title="Permanent link">&para;</a></h1>
+<h1 id="http-tcp-dns-and-tls-diagrams-how-a-request-travels">HTTP, TCP, DNS and TLS diagrams: how a request travels<a class="headerlink" href="#http-tcp-dns-and-tls-diagrams-how-a-request-travels" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database. Use the page for revision: look at a diagram, then explain it in your own words.</p>
 <p><strong>What you already have.</strong> The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a handy place to come back to when something slips your mind.</p>
 <blockquote>
 <p>All diagrams in this file visualize concepts from <a href="../network_foundation_full/"><code>network_foundation_full.md</code></a>.
@@ -5448,6 +5536,9 @@ They render in any Markdown viewer with Mermaid support (GitHub, Obsidian, VSCod
 
 
 
+
+  
+  
 
 
 

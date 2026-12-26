@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Конвеєр Django розібрано по шарах. Ця сторінка — ті самі концепції схемами; частина схем (ORM, Celery, масштабування) забігає вперед і…">
+        <meta name="description" content="Схеми показують Django одним поглядом: MVT, ланцюжок middleware, пошук маршруту, перетворення ORM на SQL, вхід користувача й сесію з cookie.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Architecture — Mermaid-схеми</title>
+        <title>Схеми Django: MVT, middleware, ORM і вхід користувача</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Django Architecture — Mermaid-схеми">
-<meta property="og:description" content="Що вже є. Конвеєр Django розібрано по шарах. Ця сторінка — ті самі концепції схемами; частина схем (ORM, Celery, масштабування) забігає вперед і…">
+<meta property="og:title" content="Схеми Django: MVT, middleware, ORM і вхід користувача">
+<meta property="og:description" content="Схеми показують Django одним поглядом: MVT, ланцюжок middleware, пошук маршруту, перетворення ORM на SQL, вхід користувача й сесію з cookie.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Architecture — Mermaid-схеми">
-<meta name="twitter:description" content="Що вже є. Конвеєр Django розібрано по шарах. Ця сторінка — ті самі концепції схемами; частина схем (ORM, Celery, масштабування) забігає вперед і…">
+<meta name="twitter:title" content="Схеми Django: MVT, middleware, ORM і вхід користувача">
+<meta name="twitter:description" content="Схеми показують Django одним поглядом: MVT, ланцюжок middleware, пошук маршруту, перетворення ORM на SQL, вхід користувача й сесію з cookie.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/#chapter", "headline": "Django Architecture — Mermaid-схеми", "name": "Django Architecture — Mermaid-схеми", "description": "Що вже є. Конвеєр Django розібрано по шарах. Ця сторінка — ті самі концепції схемами; частина схем (ORM, Celery, масштабування) забігає вперед і…", "url": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина II. Django Core", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django Architecture — Mermaid-схеми", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/#chapter", "headline": "Схеми Django: MVT, middleware, ORM і вхід користувача", "name": "Схеми Django: MVT, middleware, ORM і вхід користувача", "description": "Схеми показують Django одним поглядом: MVT, ланцюжок middleware, пошук маршруту, перетворення ORM на SQL, вхід користувача й сесію з cookie.", "url": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Як працює Django: urls, views, middleware і manage.py", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Схеми Django: MVT, middleware, ORM і вхід користувача", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/django_mermaid_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Діаграми
+              Схеми Django: MVT, middleware, ORM і вхід користувача
             
           </span>
         </div>
@@ -1630,6 +1630,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1722,6 +1728,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1749,14 +1836,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -5257,9 +5344,10 @@
   
 
 
-<h1 id="django-architecture--mermaid-схеми">Django Architecture — Mermaid-схеми<a class="headerlink" href="#django-architecture--mermaid-схеми" title="Permanent link">&para;</a></h1>
+<h1 id="схеми-django-mvt-middleware-orm-і-вхід-користувача">Схеми Django: MVT, middleware, ORM і вхід користувача<a class="headerlink" href="#схеми-django-mvt-middleware-orm-і-вхід-користувача" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Схеми показують Django одним поглядом: MVT, ланцюжок middleware, пошук маршруту, перетворення ORM на SQL, вхід користувача й сесію з cookie. Відкрий їх після глав про архітектуру й views, щоб перевірити, чи склалася цілісна картина.</p>
 <p><strong>Що вже є.</strong> Конвеєр Django розібрано по шарах. Ця сторінка — ті самі концепції схемами; частина схем (ORM, Celery, масштабування) забігає вперед і знадобиться пізніше.</p>
 <blockquote>
 <p>Усі схеми — візуалізація концепцій із <code>django_architecture.md</code>.</p>
@@ -5796,6 +5884,9 @@
 
 
 
+
+  
+  
 
 
 

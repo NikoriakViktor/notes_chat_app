@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
+        <meta name="description" content="To connect Django to PostgreSQL, start the database with Docker Compose, install psycopg2-binary and set the address in DATABASES.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../django_migrations_full/">
+        <link rel="prev" href="../query_optimization/">
       
       
         <link rel="next" href="../indexing_deep_full/">
@@ -37,7 +37,7 @@
     
     
       
-        <title>PostgreSQL Advanced — Architecture, Docker, and Production Patterns</title>
+        <title>Django with PostgreSQL: Docker setup, JSONField and MVCC</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="PostgreSQL Advanced — Architecture, Docker, and Production Patterns">
-<meta property="og:description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
+<meta property="og:title" content="Django with PostgreSQL: Docker setup, JSONField and MVCC">
+<meta property="og:description" content="To connect Django to PostgreSQL, start the database with Docker Compose, install psycopg2-binary and set the address in DATABASES.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PostgreSQL Advanced — Architecture, Docker, and Production Patterns">
-<meta name="twitter:description" content="What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…">
+<meta name="twitter:title" content="Django with PostgreSQL: Docker setup, JSONField and MVCC">
+<meta name="twitter:description" content="To connect Django to PostgreSQL, start the database with Docker Compose, install psycopg2-binary and set the address in DATABASES.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/#chapter", "headline": "PostgreSQL Advanced — Architecture, Docker, and Production Patterns", "name": "PostgreSQL Advanced — Architecture, Docker, and Production Patterns", "description": "What you already have. The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how…", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part III. Models, Database and ORM", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "PostgreSQL Advanced — Architecture, Docker, and Production Patterns", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/#chapter", "headline": "Django with PostgreSQL: Docker setup, JSONField and MVCC", "name": "Django with PostgreSQL: Docker setup, JSONField and MVCC", "description": "To connect Django to PostgreSQL, start the database with Docker Compose, install psycopg2-binary and set the address in DATABASES.", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django database guide: models, migrations, ORM, PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Django with PostgreSQL: Docker setup, JSONField and MVCC", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/postgresql_advanced_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PostgreSQL
+              Django with PostgreSQL: Docker setup, JSONField and MVCC
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../django_migrations_full/" class="md-nav__link">
+      <a href="../query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5292,6 +5379,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5323,9 +5416,10 @@
   
 
 
-<h1 id="postgresql-advanced--architecture-docker-and-production-patterns">PostgreSQL Advanced — Architecture, Docker, and Production Patterns<a class="headerlink" href="#postgresql-advanced--architecture-docker-and-production-patterns" title="Permanent link">&para;</a></h1>
+<h1 id="django-with-postgresql-docker-setup-jsonfield-and-mvcc">Django with PostgreSQL: Docker setup, JSONField and MVCC<a class="headerlink" href="#django-with-postgresql-docker-setup-jsonfield-and-mvcc" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> To connect Django to PostgreSQL, start the database with Docker Compose, install <code>psycopg2-binary</code> and set the address in <code>DATABASES</code>. PostgreSQL gives Django <code>JSONField</code>, <code>ArrayField</code> and parallel writes through MVCC, and <code>EXPLAIN ANALYZE</code> shows a slow query.</p>
 <p><strong>What you already have.</strong> The notes are stored and migrations have created the tables. Here Dmytro looks inside PostgreSQL: why it does not block reads, how to connect it through Docker and which fields it gives Django.</p>
 <blockquote>
 <p>A continuation after <a href="../django_orm_full/"><code>django_orm_full.md</code></a>.
@@ -5973,6 +6067,9 @@ PostgreSQL-specific fields, and production optimization.</p>
 
 
 
+  
+  
+
 
 
 
@@ -6013,7 +6110,7 @@ PostgreSQL-specific fields, and production optimization.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../django_migrations_full/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Migrations">
+          <a href="../query_optimization/" class="md-footer__link md-footer__link--prev" aria-label="Previous: The N+1 Problem">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -6023,7 +6120,7 @@ PostgreSQL-specific fields, and production optimization.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Migrations
+                The N+1 Problem
               </div>
             </div>
           </a>

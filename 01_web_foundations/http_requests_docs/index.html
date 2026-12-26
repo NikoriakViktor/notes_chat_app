@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Анатомія HTTP-запиту й відповіді знайома з попереднього розділу. Тут — той самий HTTP з боку клієнта на Python: бібліотека requests, фази…">
+        <meta name="description" content="Бібліотека requests надсилає HTTP-запити з Python: requests.get(url, timeout=5). Завжди вказуй timeout, бо без нього запит може чекати нескінченно.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>HTTP Requests: архітектура — Django</title>
+        <title>Бібліотека requests у Python: timeout, retry, Session, помилки</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="HTTP Requests: архітектура — Django">
-<meta property="og:description" content="Що вже є. Анатомія HTTP-запиту й відповіді знайома з попереднього розділу. Тут — той самий HTTP з боку клієнта на Python: бібліотека requests, фази…">
+<meta property="og:title" content="Бібліотека requests у Python: timeout, retry, Session, помилки">
+<meta property="og:description" content="Бібліотека requests надсилає HTTP-запити з Python: requests.get(url, timeout=5). Завжди вказуй timeout, бо без нього запит може чекати нескінченно.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTP Requests: архітектура — Django">
-<meta name="twitter:description" content="Що вже є. Анатомія HTTP-запиту й відповіді знайома з попереднього розділу. Тут — той самий HTTP з боку клієнта на Python: бібліотека requests, фази…">
+<meta name="twitter:title" content="Бібліотека requests у Python: timeout, retry, Session, помилки">
+<meta name="twitter:description" content="Бібліотека requests надсилає HTTP-запити з Python: requests.get(url, timeout=5). Завжди вказуй timeout, бо без нього запит може чекати нескінченно.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/#chapter", "headline": "HTTP Requests: Документація та Архітектурні Схеми", "name": "HTTP Requests: Документація та Архітектурні Схеми", "description": "Що вже є. Анатомія HTTP-запиту й відповіді знайома з попереднього розділу. Тут — той самий HTTP з боку клієнта на Python: бібліотека requests, фази…", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина I. Web Foundation", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "HTTP Requests: Документація та Архітектурні Схеми", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/#chapter", "headline": "Бібліотека requests у Python: timeout, retry, Session, помилки", "name": "Бібліотека requests у Python: timeout, retry, Session, помилки", "description": "Бібліотека requests надсилає HTTP-запити з Python: requests.get(url, timeout=5). Завжди вказуй timeout, бо без нього запит може чекати нескінченно.", "url": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Як працює веб: HTTP, DNS, TCP і сервери перед Django", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/"}, {"@type": "ListItem", "position": 3, "name": "Бібліотека requests у Python: timeout, retry, Session, помилки", "item": "https://nikoriak.dev/notes_chat_app/01_web_foundations/http_requests_docs/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              HTTP Requests: архітектура
+              Бібліотека requests у Python: timeout, retry, Session, помилки
             
           </span>
         </div>
@@ -1760,6 +1760,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1852,6 +1858,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1879,14 +1966,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -5513,9 +5600,10 @@
   
 
 
-<h1 id="http-requests-документація-та-архітектурні-схеми">HTTP Requests: Документація та Архітектурні Схеми<a class="headerlink" href="#http-requests-документація-та-архітектурні-схеми" title="Permanent link">&para;</a></h1>
+<h1 id="бібліотека-requests-у-python-timeout-retry-session-помилки">Бібліотека requests у Python: timeout, retry, Session, помилки<a class="headerlink" href="#бібліотека-requests-у-python-timeout-retry-session-помилки" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Бібліотека <code>requests</code> надсилає HTTP-запити з Python: <code>requests.get(url, timeout=5)</code>. Завжди вказуй <code>timeout</code>, бо без нього запит може чекати нескінченно. Для кількох запитів до одного сервера бери <code>Session</code>, для повторів – <code>Retry</code> з <code>HTTPAdapter</code>.</p>
 <p><strong>Що вже є.</strong> Анатомія HTTP-запиту й відповіді знайома з попереднього розділу. Тут — той самий HTTP з боку клієнта на Python: бібліотека <code>requests</code>, фази запиту, помилки, тайм-аути й повтори. Це довідник: при першому читанні достатньо розділів 1–3 і 6, решта знадобиться, коли застосунок сам звертатиметься до чужих API.</p>
 <blockquote>
 <p>Цей файл — довідник та архітектурний компаньйон до практики з HTTP-запитами в Python.
@@ -6362,6 +6450,9 @@
 
 
 
+
+  
+  
 
 
 

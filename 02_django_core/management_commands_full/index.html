@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (seed_demo_data) чи очищення старих записів запускаються з…">
+        <meta name="description" content="Найчастіші команди: runserver запускає сервер, makemigrations і migrate оновлюють базу, createsuperuser створює адміністратора, shell відкриває Python з моделями.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django — Система команд</title>
+        <title>Команди Django manage.py: список і власна команда</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Django — Система команд">
-<meta property="og:description" content="Що вже є. Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (seed_demo_data) чи очищення старих записів запускаються з…">
+<meta property="og:title" content="Команди Django manage.py: список і власна команда">
+<meta property="og:description" content="Найчастіші команди: runserver запускає сервер, makemigrations і migrate оновлюють базу, createsuperuser створює адміністратора, shell відкриває Python з моделями.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django — Система команд">
-<meta name="twitter:description" content="Що вже є. Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (seed_demo_data) чи очищення старих записів запускаються з…">
+<meta name="twitter:title" content="Команди Django manage.py: список і власна команда">
+<meta name="twitter:description" content="Найчастіші команди: runserver запускає сервер, makemigrations і migrate оновлюють базу, createsuperuser створює адміністратора, shell відкриває Python з моделями.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/#chapter", "headline": "Django — Система команд", "name": "Django — Система команд", "description": "Що вже є. Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (seed_demo_data) чи очищення старих записів запускаються з…", "url": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина II. Django Core", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django — Система команд", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/#chapter", "headline": "Команди Django manage.py: список і власна команда", "name": "Команди Django manage.py: список і власна команда", "description": "Найчастіші команди: runserver запускає сервер, makemigrations і migrate оновлюють базу, createsuperuser створює адміністратора, shell відкриває Python з моделями.", "url": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Як працює Django: urls, views, middleware і manage.py", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Команди Django manage.py: список і власна команда", "item": "https://nikoriak.dev/notes_chat_app/02_django_core/management_commands_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Management Commands
+              Команди Django manage.py: список і власна команда
             
           </span>
         </div>
@@ -1630,6 +1630,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1722,6 +1728,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Моделі: поля і зв'язки
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Міграції: створити й відкотити
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Як працюють міграції
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1749,14 +1836,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Міграції
+  Проблема N+1
 
     
   </span>
@@ -5257,9 +5344,10 @@
   
 
 
-<h1 id="django--система-команд">Django — Система команд<a class="headerlink" href="#django--система-команд" title="Permanent link">&para;</a></h1>
+<h1 id="команди-django-managepy-список-і-власна-команда">Команди Django manage.py: список і власна команда<a class="headerlink" href="#команди-django-managepy-список-і-власна-команда" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Найчастіші команди: <code>runserver</code> запускає сервер, <code>makemigrations</code> і <code>migrate</code> оновлюють базу, <code>createsuperuser</code> створює адміністратора, <code>shell</code> відкриває Python з моделями. Власна команда – це файл у <code>management/commands/</code> з класом <code>BaseCommand</code>.</p>
 <p><strong>Що вже є.</strong> Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (<code>seed_demo_data</code>) чи очищення старих записів запускаються з терміналу: це команди <code>manage.py</code>.</p>
 <blockquote>
 <p><code>python manage.py</code> — командний рядок Django.
@@ -5609,6 +5697,9 @@
 
 
 
+
+  
+  
 
 
 

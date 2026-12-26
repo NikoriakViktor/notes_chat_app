@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
+        <meta name="description" content="A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in filter() and order_by().">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>PostgreSQL Indexes — The Deep Mechanics — Django</title>
+        <title>PostgreSQL indexes in Django: B-tree, composite and GIN</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="PostgreSQL Indexes — The Deep Mechanics — Django">
-<meta property="og:description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
+<meta property="og:title" content="PostgreSQL indexes in Django: B-tree, composite and GIN">
+<meta property="og:description" content="A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in filter() and order_by().">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PostgreSQL Indexes — The Deep Mechanics — Django">
-<meta name="twitter:description" content="What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…">
+<meta name="twitter:title" content="PostgreSQL indexes in Django: B-tree, composite and GIN">
+<meta name="twitter:description" content="A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in filter() and order_by().">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/#chapter", "headline": "PostgreSQL Indexes — The Deep Mechanics", "name": "PostgreSQL Indexes — The Deep Mechanics", "description": "What you already have. You can read a query plan with EXPLAIN ANALYZE and have seen a Seq Scan. With thousands of notes such a query slows down; here you…", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part III. Models, Database and ORM", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "PostgreSQL Indexes — The Deep Mechanics", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/#chapter", "headline": "PostgreSQL indexes in Django: B-tree, composite and GIN", "name": "PostgreSQL indexes in Django: B-tree, composite and GIN", "description": "A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in filter() and order_by().", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django database guide: models, migrations, ORM, PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "PostgreSQL indexes in Django: B-tree, composite and GIN", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/indexing_deep_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Indexes
+              PostgreSQL indexes in Django: B-tree, composite and GIN
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../django_migrations_full/" class="md-nav__link">
+      <a href="../query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5136,6 +5223,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5167,9 +5260,10 @@
   
 
 
-<h1 id="postgresql-indexes--the-deep-mechanics">PostgreSQL Indexes — The Deep Mechanics<a class="headerlink" href="#postgresql-indexes--the-deep-mechanics" title="Permanent link">&para;</a></h1>
+<h1 id="postgresql-indexes-in-django-b-tree-composite-and-gin">PostgreSQL indexes in Django: B-tree, composite and GIN<a class="headerlink" href="#postgresql-indexes-in-django-b-tree-composite-and-gin" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in <code>filter()</code> and <code>order_by()</code>. On small tables and fields with two values it is useless and only slows down writes.</p>
 <p><strong>What you already have.</strong> You can read a query plan with <code>EXPLAIN ANALYZE</code> and have seen a <code>Seq Scan</code>. With thousands of notes such a query slows down; here you can see how indexes fix that and when they hurt.</p>
 <blockquote>
 <p>Indexes exist to avoid reading every row on disk.
@@ -5603,6 +5697,9 @@ when to add them, when not to, and how to check their effectiveness with EXPLAIN
 
 
 
+
+  
+  
 
 
 

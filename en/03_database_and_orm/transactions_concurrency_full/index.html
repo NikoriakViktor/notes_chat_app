@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data…">
+        <meta name="description" content="A database transaction is a group of changes that are saved all together or not at all. In Django transaction.atomic() opens one.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Transactions, Locking and Concurrency in Django + PostgreSQL</title>
+        <title>Django transaction.atomic and select_for_update explained</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Transactions, Locking and Concurrency in Django + PostgreSQL">
-<meta property="og:description" content="What you already have. The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data…">
+<meta property="og:title" content="Django transaction.atomic and select_for_update explained">
+<meta property="og:description" content="A database transaction is a group of changes that are saved all together or not at all. In Django transaction.atomic() opens one.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Transactions, Locking and Concurrency in Django + PostgreSQL">
-<meta name="twitter:description" content="What you already have. The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data…">
+<meta name="twitter:title" content="Django transaction.atomic and select_for_update explained">
+<meta name="twitter:description" content="A database transaction is a group of changes that are saved all together or not at all. In Django transaction.atomic() opens one.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/#chapter", "headline": "Transactions, Locking and Concurrency in Django + PostgreSQL", "name": "Transactions, Locking and Concurrency in Django + PostgreSQL", "description": "What you already have. The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data…", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part III. Models, Database and ORM", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Transactions, Locking and Concurrency in Django + PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/#chapter", "headline": "Django transaction.atomic and select_for_update explained", "name": "Django transaction.atomic and select_for_update explained", "description": "A database transaction is a group of changes that are saved all together or not at all. In Django transaction.atomic() opens one.", "url": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django database guide: models, migrations, ORM, PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/"}, {"@type": "ListItem", "position": 3, "name": "Django transaction.atomic and select_for_update explained", "item": "https://nikoriak.dev/notes_chat_app/en/03_database_and_orm/transactions_concurrency_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Transactions
+              Django transaction.atomic and select_for_update explained
             
           </span>
         </div>
@@ -1390,6 +1390,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1482,6 +1488,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../django_orm_full/" class="md-nav__link">
         
   
@@ -1509,14 +1596,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../django_migrations_full/" class="md-nav__link">
+      <a href="../query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5248,6 +5335,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5279,9 +5372,10 @@
   
 
 
-<h1 id="transactions-locking-and-concurrency-in-django--postgresql">Transactions, Locking and Concurrency in Django + PostgreSQL<a class="headerlink" href="#transactions-locking-and-concurrency-in-django--postgresql" title="Permanent link">&para;</a></h1>
+<h1 id="django-transactionatomic-and-select_for_update-explained">Django transaction.atomic and select_for_update explained<a class="headerlink" href="#django-transactionatomic-and-select_for_update-explained" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A database transaction is a group of changes that are saved all together or not at all. In Django <code>transaction.atomic()</code> opens one. When two people change the same row, <code>select_for_update()</code> locks it until the transaction ends.</p>
 <p><strong>What you already have.</strong> The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data must not spoil each other. Here are transactions, locking and concurrency.</p>
 <blockquote>
 <p>This document is for backend developers who want to understand
@@ -6039,6 +6133,9 @@ Inside: an MVCC deep dive, select_for_update(), race conditions, deadlocks and h
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the…">
+        <meta name="description" content="In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in templates&#x2f;.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Repository Structure — Django</title>
+        <title>Django repository structure by example: what lives where</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Repository Structure — Django">
-<meta property="og:description" content="What you already have. The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the…">
+<meta property="og:title" content="Django repository structure by example: what lives where">
+<meta property="og:description" content="In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in templates/.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Repository Structure — Django">
-<meta name="twitter:description" content="What you already have. The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the…">
+<meta name="twitter:title" content="Django repository structure by example: what lives where">
+<meta name="twitter:description" content="In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in templates/.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/#chapter", "headline": "Repository Structure", "name": "Repository Structure", "description": "What you already have. The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the…", "url": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "00. Getting Started — Where Django Begins", "item": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/"}, {"@type": "ListItem", "position": 3, "name": "Repository Structure", "item": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/#chapter", "headline": "Django repository structure by example: what lives where", "name": "Django repository structure by example: what lives where", "description": "In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in templates/.", "url": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "What is Django used for? The Python web framework explained", "item": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/"}, {"@type": "ListItem", "position": 3, "name": "Django repository structure by example: what lives where", "item": "https://nikoriak.dev/notes_chat_app/en/00_getting_started/repository_structure/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Repository Structure
+              Django repository structure by example: what lives where
             
           </span>
         </div>
@@ -1674,9 +1674,10 @@
   
 
 
-<h1 id="repository-structure">Repository Structure<a class="headerlink" href="#repository-structure" title="Permanent link">&para;</a></h1>
+<h1 id="django-repository-structure-by-example-what-lives-where">Django repository structure by example: what lives where<a class="headerlink" href="#django-repository-structure-by-example-what-lives-where" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In a Django repository the settings live in the project package, models, views and forms in the app, and HTML in <code>templates/</code>. In this book's example these are <code>notes_project/</code>, <code>notes_app/</code> and <code>templates/</code>, next to the Docker files, nginx and tests.</p>
 <p><strong>What you already have.</strong> The stack is running and the application opens in the browser. Now Dmytro works out where everything lives: which file holds the models, where the views are, where the templates and the Docker configuration are.</p>
 <blockquote>
 <p>Knowing where everything lives is a basic skill for working with any Django project.
@@ -1867,6 +1868,9 @@ Here is a map of <code>notes_chat_app</code>: every directory and the most impor
 
 
 
+
+  
+  
 
 
 

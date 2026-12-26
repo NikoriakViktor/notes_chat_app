@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. So far everything in Django started with an HTTP request. But migrations, seeding demo data (seed_demo_data) or cleaning up old…">
+        <meta name="description" content="The most used commands: runserver starts the server, makemigrations and migrate update the database, createsuperuser adds an admin, shell opens Python with your models.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django — The Command System</title>
+        <title>Django manage.py commands: list and custom commands</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django — The Command System">
-<meta property="og:description" content="What you already have. So far everything in Django started with an HTTP request. But migrations, seeding demo data (seed_demo_data) or cleaning up old…">
+<meta property="og:title" content="Django manage.py commands: list and custom commands">
+<meta property="og:description" content="The most used commands: runserver starts the server, makemigrations and migrate update the database, createsuperuser adds an admin, shell opens Python with your models.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django — The Command System">
-<meta name="twitter:description" content="What you already have. So far everything in Django started with an HTTP request. But migrations, seeding demo data (seed_demo_data) or cleaning up old…">
+<meta name="twitter:title" content="Django manage.py commands: list and custom commands">
+<meta name="twitter:description" content="The most used commands: runserver starts the server, makemigrations and migrate update the database, createsuperuser adds an admin, shell opens Python with your models.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/#chapter", "headline": "Django — The Command System", "name": "Django — The Command System", "description": "What you already have. So far everything in Django started with an HTTP request. But migrations, seeding demo data (seed_demo_data) or cleaning up old…", "url": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part II. Django Core", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django — The Command System", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/#chapter", "headline": "Django manage.py commands: list and custom commands", "name": "Django manage.py commands: list and custom commands", "description": "The most used commands: runserver starts the server, makemigrations and migrate update the database, createsuperuser adds an admin, shell opens Python with your models.", "url": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "How Django works: urls, views, middleware and manage.py", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/"}, {"@type": "ListItem", "position": 3, "name": "Django manage.py commands: list and custom commands", "item": "https://nikoriak.dev/notes_chat_app/en/02_django_core/management_commands_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Management Commands
+              Django manage.py commands: list and custom commands
             
           </span>
         </div>
@@ -1630,6 +1630,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1722,6 +1728,87 @@
   
   
     <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models: Fields and Relationships
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/migrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migrations: Create and Roll Back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Migrations Work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../03_database_and_orm/django_orm_full/" class="md-nav__link">
         
   
@@ -1749,14 +1836,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03_database_and_orm/django_migrations_full/" class="md-nav__link">
+      <a href="../../03_database_and_orm/query_optimization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Migrations
+  The N+1 Problem
 
     
   </span>
@@ -5257,9 +5344,10 @@
   
 
 
-<h1 id="django--the-command-system">Django — The Command System<a class="headerlink" href="#django--the-command-system" title="Permanent link">&para;</a></h1>
+<h1 id="django-managepy-commands-list-and-custom-commands">Django manage.py commands: list and custom commands<a class="headerlink" href="#django-managepy-commands-list-and-custom-commands" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The most used commands: <code>runserver</code> starts the server, <code>makemigrations</code> and <code>migrate</code> update the database, <code>createsuperuser</code> adds an admin, <code>shell</code> opens Python with your models. A custom command is a file in <code>management/commands/</code> with a <code>BaseCommand</code> class.</p>
 <p><strong>What you already have.</strong> So far everything in Django started with an HTTP request. But migrations, seeding demo data (<code>seed_demo_data</code>) or cleaning up old records are run from the terminal: these are <code>manage.py</code> commands.</p>
 <blockquote>
 <p><code>python manage.py</code> is Django's command line.
@@ -5609,6 +5697,9 @@ Every command is a Python class with access to all of Django (ORM, settings, sig
 
 
 
+
+  
+  
 
 
 
