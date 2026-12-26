@@ -5846,18 +5846,22 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Напиши async view, який:
-1. Фільтрує <code>Article.objects.filter(published=True)</code> (lazy — безпечно)
-2. Рахує кількість через <code>acount()</code>
-3. Отримує перші 5 статей через <code>async for</code>
-4. Повертає <code>JsonResponse</code> з кількістю та списком</p>
+<p>Напиши async view, який:</p>
+<ol>
+<li>Фільтрує <code>Article.objects.filter(published=True)</code> (lazy — безпечно)</li>
+<li>Рахує кількість через <code>acount()</code></li>
+<li>Отримує перші 5 статей через <code>async for</code></li>
+<li>Повертає <code>JsonResponse</code> з кількістю та списком</li>
+</ol>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
 <p>Спробуй навмисно зробити <code>User.objects.get(id=1)</code> в async view і прочитай повний текст помилки <code>SynchronousOnlyOperation</code>. Зрозумій, що Django пропонує зробити натомість.</p>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
-<p>Напиши функцію <code>create_article_async(title, content)</code>, яка:
-- Створює <code>Article</code> об'єкт
-- Зберігає його через <code>asave()</code>
-- Повертає <code>article.id</code></p>
+<p>Напиши функцію <code>create_article_async(title, content)</code>, яка:</p>
+<ul>
+<li>Створює <code>Article</code> об'єкт</li>
+<li>Зберігає його через <code>asave()</code></li>
+<li>Повертає <code>article.id</code></li>
+</ul>
 <h3 id="самоперевірка">Самоперевірка<a class="headerlink" href="#самоперевірка" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Я розумію, чому sync ORM блокує async event loop</li>

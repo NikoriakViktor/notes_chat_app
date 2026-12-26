@@ -5271,16 +5271,20 @@
 </blockquote>
 <hr />
 <h2 id="what-is-a-siem-and-why-do-you-need-it">What is a SIEM and why do you need it?<a class="headerlink" href="#what-is-a-siem-and-why-do-you-need-it" title="Permanent link">&para;</a></h2>
-<p><strong>Security Information and Event Management (SIEM) systems</strong> are designed for:
-- <strong>Collecting</strong> logs from various sources (Django, nginx, PostgreSQL, system logs)
-- <strong>Storing</strong> and indexing large volumes of data
-- <strong>Analysis and correlation</strong> — searching for suspicious patterns
-- <strong>Threat detection</strong> in real time</p>
-<p><strong>Popular SIEM platforms:</strong>
-- <strong>Splunk</strong> — the most popular commercial SIEM
-- <strong>ELK Stack (Elasticsearch + Logstash + Kibana)</strong> — free and open-source
-- <strong>IBM QRadar</strong> — enterprise level
-- <strong>LogRhythm</strong> — for SOC teams (Security Operations Center)</p>
+<p><strong>Security Information and Event Management (SIEM) systems</strong> are designed for:</p>
+<ul>
+<li><strong>Collecting</strong> logs from various sources (Django, nginx, PostgreSQL, system logs)</li>
+<li><strong>Storing</strong> and indexing large volumes of data</li>
+<li><strong>Analysis and correlation</strong> — searching for suspicious patterns</li>
+<li><strong>Threat detection</strong> in real time</li>
+</ul>
+<p><strong>Popular SIEM platforms:</strong></p>
+<ul>
+<li><strong>Splunk</strong> — the most popular commercial SIEM</li>
+<li><strong>ELK Stack (Elasticsearch + Logstash + Kibana)</strong> — free and open-source</li>
+<li><strong>IBM QRadar</strong> — enterprise level</li>
+<li><strong>LogRhythm</strong> — for SOC teams (Security Operations Center)</li>
+</ul>
 <hr />
 <h2 id="why-isnt-simply-storing-logs-locally-enough">Why isn't simply storing logs locally enough?<a class="headerlink" href="#why-isnt-simply-storing-logs-locally-enough" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Problem 1: An attacker breached the server → deleted the log files → no evidence
@@ -5493,10 +5497,12 @@
 <p><strong>ELK</strong> = <strong>E</strong>lasticsearch + <strong>L</strong>ogstash + <strong>K</strong>ibana</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Django → rsyslog → Logstash (parsing) → Elasticsearch (storage) → Kibana (dashboards)
 </code></pre></div>
-<p>Kibana lets you build dashboards:
-- A chart of login attempts over time
-- A map of attackers' IP addresses
-- The top 10 most frequent authorization errors</p>
+<p>Kibana lets you build dashboards:</p>
+<ul>
+<li>A chart of login attempts over time</li>
+<li>A map of attackers' IP addresses</li>
+<li>The top 10 most frequent authorization errors</li>
+</ul>
 <hr />
 <h2 id="where-is-this-in-our-project">Where is this in our project?<a class="headerlink" href="#where-is-this-in-our-project" title="Permanent link">&para;</a></h2>
 <p>In <code>crispy_notes_chat_app</code> a SIEM isn't connected yet. For a learning project this is enough:</p>

@@ -1992,27 +1992,31 @@ You will see how security is "woven" into real code rather than existing separat
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Architectural foundation</strong> <em>(read before the code)</em>
-- <a href="#01--auth-basics">01 · AUTH BASICS — Authentication vs Authorization</a>
-- <a href="#02--sessions">02 · SESSIONS — How Django remembers the user</a>
-- <a href="#03--password-security">03 · PASSWORD SECURITY — Resetting and changing the password</a>
-- <a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Protection against IDOR</a>
-- <a href="#05--group-sharing">05 · GROUP SHARING — Shared access through Django Groups</a>
-- <a href="#06--security-settings">06 · SECURITY SETTINGS — What and why</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--launch">Step 0 — Launching the project (Docker)</a>
-2. <a href="#step-1--settings">Step 1 — Settings: auth + security</a>
-3. <a href="#step-2--urls">Step 2 — URLs: connecting the built-in auth views</a>
-4. <a href="#step-3--login--register">Step 3 — Login / Register templates</a>
-5. <a href="#step-4--password-reset">Step 4 — Password Reset Flow (5 templates)</a>
-6. <a href="#step-5--password-change">Step 5 — Password Change</a>
-7. <a href="#step-6--object-level-permissions">Step 6 — Object-Level Permissions in views.py</a>
-8. <a href="#step-7--models-group-fk">Step 7 — Models: Group FK</a>
-9. <a href="#step-8--selectors">Step 8 — Selectors: Q-filter for group access</a>
-10. <a href="#step-9--services">Step 9 — Services: Group CRUD</a>
-11. <a href="#step-10--group-views">Step 10 — Group Views + URLs</a>
-12. <a href="#step-11--group-templates">Step 11 — Group Templates</a>
-13. <a href="#file-structure">Project file structure</a></p>
+<p><strong>Architectural foundation</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--auth-basics">01 · AUTH BASICS — Authentication vs Authorization</a></li>
+<li><a href="#02--sessions">02 · SESSIONS — How Django remembers the user</a></li>
+<li><a href="#03--password-security">03 · PASSWORD SECURITY — Resetting and changing the password</a></li>
+<li><a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Protection against IDOR</a></li>
+<li><a href="#05--group-sharing">05 · GROUP SHARING — Shared access through Django Groups</a></li>
+<li><a href="#06--security-settings">06 · SECURITY SETTINGS — What and why</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--launch">Step 0 — Launching the project (Docker)</a></li>
+<li><a href="#step-1--settings">Step 1 — Settings: auth + security</a></li>
+<li><a href="#step-2--urls">Step 2 — URLs: connecting the built-in auth views</a></li>
+<li><a href="#step-3--login--register">Step 3 — Login / Register templates</a></li>
+<li><a href="#step-4--password-reset">Step 4 — Password Reset Flow (5 templates)</a></li>
+<li><a href="#step-5--password-change">Step 5 — Password Change</a></li>
+<li><a href="#step-6--object-level-permissions">Step 6 — Object-Level Permissions in views.py</a></li>
+<li><a href="#step-7--models-group-fk">Step 7 — Models: Group FK</a></li>
+<li><a href="#step-8--selectors">Step 8 — Selectors: Q-filter for group access</a></li>
+<li><a href="#step-9--services">Step 9 — Services: Group CRUD</a></li>
+<li><a href="#step-10--group-views">Step 10 — Group Views + URLs</a></li>
+<li><a href="#step-11--group-templates">Step 11 — Group Templates</a></li>
+<li><a href="#file-structure">Project file structure</a></li>
+</ol>
 <hr />
 <h2 id="01--auth-basics">01 · AUTH BASICS<a class="headerlink" href="#01--auth-basics" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2103,10 +2107,12 @@ A passport without a ticket — you won't be let through. A ticket without a pas
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>   ▼
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>View function (request.user is already set!)
 </code></pre></div>
-<p><strong>Middleware order matters:</strong>
-- <code>SessionMiddleware</code> must come before <code>AuthenticationMiddleware</code> — Auth reads the session
-- <code>CsrfViewMiddleware</code> before the View — it checks CSRF before any view is called
-- <code>SessionMiddleware</code> before <code>CsrfViewMiddleware</code> — CSRF uses the session</p>
+<p><strong>Middleware order matters:</strong></p>
+<ul>
+<li><code>SessionMiddleware</code> must come before <code>AuthenticationMiddleware</code> — Auth reads the session</li>
+<li><code>CsrfViewMiddleware</code> before the View — it checks CSRF before any view is called</li>
+<li><code>SessionMiddleware</code> before <code>CsrfViewMiddleware</code> — CSRF uses the session</li>
+</ul>
 <h3 id="login_required--what-it-does-and-where-it-lives"><code>@login_required</code> — what it does and where it lives<a class="headerlink" href="#login_required--what-it-does-and-where-it-lives" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># notes_app/views.py</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_required</span>
@@ -3200,11 +3206,13 @@ so as not to break localhost development. In production they need to be turned o
 <a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>
 <a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>— Notes Chat App
 </code></pre></div>
-<p><strong>Variables in the email:</strong>
-- <code>{{ protocol }}</code> — <code>http</code> or <code>https</code>
-- <code>{{ domain }}</code> — <code>localhost:8001</code> or <code>mysite.com</code>
-- <code>{{ uid }}</code> — base64-encoded user PK
-- <code>{{ token }}</code> — an HMAC-signed single-use token</p>
+<p><strong>Variables in the email:</strong></p>
+<ul>
+<li><code>{{ protocol }}</code> — <code>http</code> or <code>https</code></li>
+<li><code>{{ domain }}</code> — <code>localhost:8001</code> or <code>mysite.com</code></li>
+<li><code>{{ uid }}</code> — base64-encoded user PK</li>
+<li><code>{{ token }}</code> — an HMAC-signed single-use token</li>
+</ul>
 <hr />
 <h2 id="step-5--password-change">Step 5 — Password Change<a class="headerlink" href="#step-5--password-change" title="Permanent link">&para;</a></h2>
 <p>Password change requires that the user is <strong>already logged in</strong> (unlike password reset).
@@ -4176,10 +4184,12 @@ POST requires a CSRF token → impossible to perform from another site.</p>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next step: <a href="../06_testing_tutorial/">06 — Testing</a> — TestCase, the AAA pattern, service/view tests, Selenium E2E.</p>
-<p>Documentation modules:
-- <a href="../README_6/">README_6.md</a> — Auth &amp; Security: a detailed tutorial with full code (crispy_notes_project)
-- <a href="../README_9/">README_9.md</a> — Production Stack: Docker+nginx+ngrok+Redis for notes_chat_app
-- <a href="../../07_auth_and_security/">docs/07_auth_and_security/</a> — theoretical materials: OWASP, Zero Trust, SIEM</p>
+<p>Documentation modules:</p>
+<ul>
+<li><a href="../README_6/">README_6.md</a> — Auth &amp; Security: a detailed tutorial with full code (crispy_notes_project)</li>
+<li><a href="../README_9/">README_9.md</a> — Production Stack: Docker+nginx+ngrok+Redis for notes_chat_app</li>
+<li><a href="../../07_auth_and_security/">docs/07_auth_and_security/</a> — theoretical materials: OWASP, Zero Trust, SIEM</li>
+</ul>
 
 
 

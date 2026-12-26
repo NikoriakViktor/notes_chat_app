@@ -5398,10 +5398,12 @@ HTTP 404 for all WS requests. Async views work, but <strong>the chat will not</s
 uvicorn logs a WARNING and keeps running. This is normal. The chat and async views work
 fully. Ignore this message.</p>
 <p>Open the browser: <strong>http://127.0.0.1:8001/</strong></p>
-<p>Now you can compare:
-- <strong>http://127.0.0.1:8000/notes/</strong>: sync view (WSGI)
-- <strong>http://127.0.0.1:8001/async/notes/</strong>: async view (ASGI)
-- <strong>http://127.0.0.1:8001/groups/</strong>: group chat (WebSocket)</p>
+<p>Now you can compare:</p>
+<ul>
+<li><strong>http://127.0.0.1:8000/notes/</strong>: sync view (WSGI)</li>
+<li><strong>http://127.0.0.1:8001/async/notes/</strong>: async view (ASGI)</li>
+<li><strong>http://127.0.0.1:8001/groups/</strong>: group chat (WebSocket)</li>
+</ul>
 <blockquote>
 <p><strong>Important:</strong> Both servers connect to ONE <code>db.sqlite3</code>.
 The data is the same. The execution architecture is different.</p>

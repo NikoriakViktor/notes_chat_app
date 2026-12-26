@@ -6113,13 +6113,15 @@
 <h2 id="1-що-таке-django-і-чому-це-framework">1. Що таке Django і чому це framework<a class="headerlink" href="#1-що-таке-django-і-чому-це-framework" title="Permanent link">&para;</a></h2>
 <p><strong>Framework</strong> — це не бібліотека. Бібліотека дає тобі інструменти, які ти викликаєш.
 Framework <strong>викликає твій код</strong> за встановленими правилами (Inversion of Control).</p>
-<p>Django надає:
-- готову обробку HTTP-запитів
-- ORM для роботи з базою даних
-- систему аутентифікації
-- адмін-панель з коробки
-- захист від XSS, CSRF, SQL injection
-- систему міграцій</p>
+<p>Django надає:</p>
+<ul>
+<li>готову обробку HTTP-запитів</li>
+<li>ORM для роботи з базою даних</li>
+<li>систему аутентифікації</li>
+<li>адмін-панель з коробки</li>
+<li>захист від XSS, CSRF, SQL injection</li>
+<li>систему міграцій</li>
+</ul>
 <p>Ти пишеш: <strong>models</strong> (схема БД), <strong>views</strong> (HTTP-оркестрація), <strong>templates</strong> (HTML), <strong>services</strong> (бізнес-логіка), <strong>selectors</strong> (читання даних). Всю решту Django робить сам.</p>
 <h3 id="django-vs-flask-vs-fastapi">Django vs Flask vs FastAPI<a class="headerlink" href="#django-vs-flask-vs-fastapi" title="Permanent link">&para;</a></h3>
 <table>
@@ -6244,9 +6246,11 @@ Framework <strong>викликає твій код</strong> за встанов�
 <h3 id="крок-2-middleware-вхідний-шлях--зверху-вниз">Крок 2: Middleware (вхідний шлях — зверху вниз)<a class="headerlink" href="#крок-2-middleware-вхідний-шлях--зверху-вниз" title="Permanent link">&para;</a></h3>
 <p>Уявіть, що міделвер (middleware) — це <strong>серія пропускних пунктів</strong> (або шарів), які послідовно проходить кожен запит від користувача перед тим, як потрапити до вашої основної програми.</p>
 <p>Порядок цих пунктів має критичне значення, оскільки один пункт зазвичай залежить від результатів роботи попереднього.</p>
-<p>Ось як це працює:
-1. <strong><code>SessionMiddleware</code></strong> — це ніби охоронець, який перевіряє користувача і дістає його "ідентифікаційний номерок" (дані сесії).
-2. <strong><code>AuthenticationMiddleware</code></strong> — це адміністратор, який бере цей номерок, шукає його в базі і визначає, <strong>хто саме</strong> до нас прийшов (авторизує користувача).</p>
+<p>Ось як це працює:</p>
+<ol>
+<li><strong><code>SessionMiddleware</code></strong> — це ніби охоронець, який перевіряє користувача і дістає його "ідентифікаційний номерок" (дані сесії).</li>
+<li><strong><code>AuthenticationMiddleware</code></strong> — це адміністратор, який бере цей номерок, шукає його в базі і визначає, <strong>хто саме</strong> до нас прийшов (авторизує користувача).</li>
+</ol>
 <p>Якщо адміністратор (<code>AuthenticationMiddleware</code>) спробує розпізнати користувача <em>до того</em>, як охоронець (<code>SessionMiddleware</code>) видасть йому номерок, він просто не знатиме, кого шукати. Тому робота з сесіями завжди має стояти вище у списку.</p>
 <p>Це налаштовується у головному файлі конфігурації вашого проєкту — <code>settings.py</code>. У цьому файлі є спеціальний список під назвою <code>MIDDLEWARE</code>. Щоб додати, видалити або змінити порядок міделверів, ви просто редагуєте цей список, розміщуючи текстові шляхи до них у потрібній послідовності зверху вниз.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># settings.py</span>
@@ -6317,10 +6321,12 @@ Framework <strong>викликає твій код</strong> за встанов�
 <h3 id="крок-5-orm--база-даних">Крок 5: ORM → База даних<a class="headerlink" href="#крок-5-orm--база-даних" title="Permanent link">&para;</a></h3>
 <p>Уявіть, що <strong>ORM</strong> — це ваш особистий <strong>перекладач-асистент</strong>.</p>
 <p>Ви даєте йому вказівку простою мовою Python (<code>Book.objects.get(pk=42)</code>), а він миттєво перекладає її на мову бази даних — SQL.</p>
-<p>Ось як це працює зсередини:
-1. <strong><code>Book.objects</code></strong> — ви звертаєтесь до бази даних, саме до таблиці з книгами.
-2. <strong><code>get(...)</code></strong> — ви даєте команду знайти суворо <em>тільки один</em> конкретний запис.
-3. <strong><code>pk=42</code></strong> — <code>pk</code> означає "primary key" (первинний ключ). ORM розуміє, що треба шукати книгу, у якої унікальний ідентифікатор (<code>id</code>) дорівнює 42.</p>
+<p>Ось як це працює зсередини:</p>
+<ol>
+<li><strong><code>Book.objects</code></strong> — ви звертаєтесь до бази даних, саме до таблиці з книгами.</li>
+<li><strong><code>get(...)</code></strong> — ви даєте команду знайти суворо <em>тільки один</em> конкретний запис.</li>
+<li><strong><code>pk=42</code></strong> — <code>pk</code> означає "primary key" (первинний ключ). ORM розуміє, що треба шукати книгу, у якої унікальний ідентифікатор (<code>id</code>) дорівнює 42.</li>
+</ol>
 <p>База даних знаходить потрібний рядок і віддає його назад. Далі ORM автоматично запаковує цей рядок у зручний Python-об'єкт <code>book</code>. Тепер ваш View має всі дані про книгу і може передати їх для відображення на сторінці.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">book</span> <span class="o">=</span> <span class="n">Book</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># Генерує: SELECT "books_book"."id", "books_book"."title", ... </span>
@@ -6362,18 +6368,24 @@ Framework <strong>викликає твій код</strong> за встанов�
 <p>Уявіть, що <strong>Модель (Model)</strong> — це креслення таблиці бази даних, а <strong>ORM</strong> — ваш особистий перекладач, який перетворює код Python на SQL-запити. Один клас дорівнює одній таблиці.</p>
 <p>Ось що насправді відбувається під капотом вашого коду:</p>
 <p><strong>1. Типи полів (Fields)</strong>
-Кожен атрибут класу — це колонка в таблиці бази даних.
-*   <code>CharField</code> та <code>EmailField</code>: Створюють текстові колонки. <code>EmailField</code> додатково перевіряє, чи є текст валідною електронною поштою, а <code>unique=True</code> гарантує, що в базі не буде двох авторів з однаковим email.
-*   <code>DateTimeField(auto_now_add=True)</code>: Django автоматично запише точний час і дату в момент створення запису, цей параметр не потрібно передавати вручну.
-*   <code>DecimalField</code>: Спеціальне поле для фінансових даних (цін), яке зберігає точність математичних операцій, на відміну від звичайних дробів.</p>
+Кожен атрибут класу — це колонка в таблиці бази даних.</p>
+<ul>
+<li><code>CharField</code> та <code>EmailField</code>: Створюють текстові колонки. <code>EmailField</code> додатково перевіряє, чи є текст валідною електронною поштою, а <code>unique=True</code> гарантує, що в базі не буде двох авторів з однаковим email.</li>
+<li><code>DateTimeField(auto_now_add=True)</code>: Django автоматично запише точний час і дату в момент створення запису, цей параметр не потрібно передавати вручну.</li>
+<li><code>DecimalField</code>: Спеціальне поле для фінансових даних (цін), яке зберігає точність математичних операцій, на відміну від звичайних дробів.</li>
+</ul>
 <p><strong>2. Зв'язки між таблицями (ForeignKey)</strong>
-Рядок <code>author = models.ForeignKey(...)</code> створює зв'язок "один до багатьох" — один автор може мати багато книг.
-*   <code>on_delete=models.CASCADE</code>: Захищає цілісність бази даних. Якщо ви видалите автора, Django автоматично (каскадно) видалить усі його книги, щоб вони не "зависли" без власника.
-*   <code>related_name='books'</code>: Це магія зворотного пошуку. Завдяки цьому ви можете взяти об'єкт автора і написати <code>author.books.all()</code>, щоб миттєво отримати список усіх його творів.</p>
+Рядок <code>author = models.ForeignKey(...)</code> створює зв'язок "один до багатьох" — один автор може мати багато книг.</p>
+<ul>
+<li><code>on_delete=models.CASCADE</code>: Захищає цілісність бази даних. Якщо ви видалите автора, Django автоматично (каскадно) видалить усі його книги, щоб вони не "зависли" без власника.</li>
+<li><code>related_name='books'</code>: Це магія зворотного пошуку. Завдяки цьому ви можете взяти об'єкт автора і написати <code>author.books.all()</code>, щоб миттєво отримати список усіх його творів.</li>
+</ul>
 <p><strong>3. Метадані (Клас Meta)</strong>
-Клас <code>Meta</code> містить налаштування моделі, які не є полями таблиці.
-*   <code>ordering = ['name']</code>: Вказує базі даних за замовчуванням завжди повертати список авторів відсортованим за алфавітом.
-*   <code>db_table = 'library_authors'</code>: За замовчуванням Django назвав би таблицю <code>назвадодатку_author</code>. Цей параметр дозволяє жорстко задати власну назву таблиці безпосередньо в СУБД.</p>
+Клас <code>Meta</code> містить налаштування моделі, які не є полями таблиці.</p>
+<ul>
+<li><code>ordering = ['name']</code>: Вказує базі даних за замовчуванням завжди повертати список авторів відсортованим за алфавітом.</li>
+<li><code>db_table = 'library_authors'</code>: За замовчуванням Django назвав би таблицю <code>назвадодатку_author</code>. Цей параметр дозволяє жорстко задати власну назву таблиці безпосередньо в СУБД.</li>
+</ul>
 <p><strong>4. Метод <code>__str__</code></strong>
 Замість того, щоб в панелі адміністратора показувати системне та незрозуміле <code>&lt;Author object (1)&gt;</code>, цей метод вказує Django відображати об'єкт у зручному для людини вигляді — просто виводячи ім'я автора.</p>
 <h3 id="визначення-моделі">Визначення моделі<a class="headerlink" href="#визначення-моделі" title="Permanent link">&para;</a></h3>

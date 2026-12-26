@@ -5826,24 +5826,30 @@
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Концепції</strong>
-- <a href="#1-проблема-яку-вирішує-cicd">1. Проблема, яку вирішує CI/CD</a>
-- <a href="#2-що-таке-cicd">2. Що таке CI/CD</a>
-- <a href="#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment">3. Continuous Integration vs Continuous Delivery vs Continuous Deployment</a></p>
-<p><strong>GitHub Actions</strong>
-- <a href="#4-компоненти-github-actions">4. Компоненти GitHub Actions</a>
-- <a href="#5-як-читати-yaml-workflow">5. Як читати YAML workflow</a>
-- <a href="#6-наш-django-testsyml--рядок-за-рядком">6. Наш django-tests.yml — рядок за рядком</a>
-- <a href="#7-events--коли-запускати">7. Events — коли запускати</a>
-- <a href="#8-jobs-і-steps--що-і-як-виконується">8. Jobs і Steps — що і як виконується</a>
-- <a href="#9-actions--готові-блоки">9. Actions — готові блоки</a>
-- <a href="#10-runners--де-виконується-код">10. Runners — де виконується код</a></p>
-<p><strong>Практика</strong>
-- <a href="#11-як-переглянути-результати-в-github">11. Як переглянути результати в GitHub</a>
-- <a href="#12-cicd-і-піраміда-тестування">12. CI/CD і піраміда тестування</a>
-- <a href="#13-github-pages--публікація-статичного-сайту">13. GitHub Pages — публікація статичного сайту</a>
-- <a href="#14-типові-помилки-та-як-їх-читати">14. Типові помилки та як їх читати</a>
-- <a href="#15-питання-для-самоперевірки">15. Питання для самоперевірки</a></p>
+<p><strong>Концепції</strong></p>
+<ul>
+<li><a href="#1-проблема-яку-вирішує-cicd">1. Проблема, яку вирішує CI/CD</a></li>
+<li><a href="#2-що-таке-cicd">2. Що таке CI/CD</a></li>
+<li><a href="#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment">3. Continuous Integration vs Continuous Delivery vs Continuous Deployment</a></li>
+</ul>
+<p><strong>GitHub Actions</strong></p>
+<ul>
+<li><a href="#4-компоненти-github-actions">4. Компоненти GitHub Actions</a></li>
+<li><a href="#5-як-читати-yaml-workflow">5. Як читати YAML workflow</a></li>
+<li><a href="#6-наш-django-testsyml--рядок-за-рядком">6. Наш django-tests.yml — рядок за рядком</a></li>
+<li><a href="#7-events--коли-запускати">7. Events — коли запускати</a></li>
+<li><a href="#8-jobs-і-steps--що-і-як-виконується">8. Jobs і Steps — що і як виконується</a></li>
+<li><a href="#9-actions--готові-блоки">9. Actions — готові блоки</a></li>
+<li><a href="#10-runners--де-виконується-код">10. Runners — де виконується код</a></li>
+</ul>
+<p><strong>Практика</strong></p>
+<ul>
+<li><a href="#11-як-переглянути-результати-в-github">11. Як переглянути результати в GitHub</a></li>
+<li><a href="#12-cicd-і-піраміда-тестування">12. CI/CD і піраміда тестування</a></li>
+<li><a href="#13-github-pages--публікація-статичного-сайту">13. GitHub Pages — публікація статичного сайту</a></li>
+<li><a href="#14-типові-помилки-та-як-їх-читати">14. Типові помилки та як їх читати</a></li>
+<li><a href="#15-питання-для-самоперевірки">15. Питання для самоперевірки</a></li>
+</ul>
 <hr />
 <h2 id="1-проблема-яку-вирішує-cicd">1. Проблема, яку вирішує CI/CD<a class="headerlink" href="#1-проблема-яку-вирішує-cicd" title="Permanent link">&para;</a></h2>
 <p>Уяви ситуацію. Ти написав функцію <code>create_note_for_user</code>. Вона пройшла локальні тести. Ти зробив <code>git push</code>. Через дві години виявляється, що форма на сторінці реєстрації більше не зберігає дані.</p>
@@ -6023,12 +6029,14 @@
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install -r requirements.txt</span><span class="w">   </span><span class="c1"># Shell команда</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python manage.py test</span><span class="w">             </span><span class="c1"># Запустити тести</span>
 </code></pre></div>
-<p>Правила читання:
-- <code>uses:</code> — взяти готовий action (з marketplace)
-- <code>run:</code> — виконати shell команду
-- <code>with:</code> — параметри для action
-- <code>needs:</code> — цей job чекає іншого
-- <code>env:</code> — змінні середовища</p>
+<p>Правила читання:</p>
+<ul>
+<li><code>uses:</code> — взяти готовий action (з marketplace)</li>
+<li><code>run:</code> — виконати shell команду</li>
+<li><code>with:</code> — параметри для action</li>
+<li><code>needs:</code> — цей job чекає іншого</li>
+<li><code>env:</code> — змінні середовища</li>
+</ul>
 <hr />
 <h2 id="6-наш-django-testsyml--рядок-за-рядком">6. Наш django-tests.yml — рядок за рядком<a class="headerlink" href="#6-наш-django-testsyml--рядок-за-рядком" title="Permanent link">&para;</a></h2>
 <p>У нашому проєкті вже є workflow:</p>
@@ -6352,10 +6360,12 @@
 </tbody>
 </table>
 <h3 id="live-logs--твій-найкращий-інструмент-дебагінгу">Live logs — твій найкращий інструмент дебагінгу<a class="headerlink" href="#live-logs--твій-найкращий-інструмент-дебагінгу" title="Permanent link">&para;</a></h3>
-<p>Кожен step розгортається у повний лог з:
-- Timestamp кожного рядка
-- Stdout і stderr процесу
-- Кнопка "Download log archive"</p>
+<p>Кожен step розгортається у повний лог з:</p>
+<ul>
+<li>Timestamp кожного рядка</li>
+<li>Stdout і stderr процесу</li>
+<li>Кнопка "Download log archive"</li>
+</ul>
 <p>Якщо тест впав — розгорни step з тестами і читай вивід так само, як читаєш його локально.</p>
 <hr />
 <h2 id="12-cicd-і-піраміда-тестування">12. CI/CD і піраміда тестування<a class="headerlink" href="#12-cicd-і-піраміда-тестування" title="Permanent link">&para;</a></h2>

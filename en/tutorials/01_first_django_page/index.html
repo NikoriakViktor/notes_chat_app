@@ -1774,23 +1774,27 @@ with view functions, URL routing, an admin panel, and your first model.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Theory</strong> <em>(read before the code)</em>
-- <a href="#01--how-django-handles-a-request">01 · HOW DJANGO HANDLES A REQUEST — from the browser to the response</a>
-- <a href="#02--project-structure">02 · PROJECT STRUCTURE — what each file means</a>
-- <a href="#03--managepy">03 · MANAGE.PY — Django's command center</a>
-- <a href="#04--settingspy">04 · SETTINGS.PY — anatomy of the configuration</a>
-- <a href="#05--url-patterns">05 · URL PATTERNS — how Django finds a view</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-1--virtual-environment">Step 1 — Virtual environment</a>
-2. <a href="#step-2--install-django">Step 2 — Install Django</a>
-3. <a href="#step-3--create-the-project">Step 3 — Create the project</a>
-4. <a href="#step-4--apply-migrations">Step 4 — Apply migrations</a>
-5. <a href="#step-5--create-a-superuser">Step 5 — Create a superuser</a>
-6. <a href="#step-6--create-an-app">Step 6 — Create an app</a>
-7. <a href="#step-7--write-view-functions">Step 7 — Write view functions</a>
-8. <a href="#step-8--url-routes">Step 8 — URL routes</a>
-9. <a href="#step-9--check-in-the-browser">Step 9 — Check in the browser</a>
-10. <a href="#bonus--first-model">Bonus — Your first model and the Django shell</a></p>
+<p><strong>Theory</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--how-django-handles-a-request">01 · HOW DJANGO HANDLES A REQUEST — from the browser to the response</a></li>
+<li><a href="#02--project-structure">02 · PROJECT STRUCTURE — what each file means</a></li>
+<li><a href="#03--managepy">03 · MANAGE.PY — Django's command center</a></li>
+<li><a href="#04--settingspy">04 · SETTINGS.PY — anatomy of the configuration</a></li>
+<li><a href="#05--url-patterns">05 · URL PATTERNS — how Django finds a view</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-1--virtual-environment">Step 1 — Virtual environment</a></li>
+<li><a href="#step-2--install-django">Step 2 — Install Django</a></li>
+<li><a href="#step-3--create-the-project">Step 3 — Create the project</a></li>
+<li><a href="#step-4--apply-migrations">Step 4 — Apply migrations</a></li>
+<li><a href="#step-5--create-a-superuser">Step 5 — Create a superuser</a></li>
+<li><a href="#step-6--create-an-app">Step 6 — Create an app</a></li>
+<li><a href="#step-7--write-view-functions">Step 7 — Write view functions</a></li>
+<li><a href="#step-8--url-routes">Step 8 — URL routes</a></li>
+<li><a href="#step-9--check-in-the-browser">Step 9 — Check in the browser</a></li>
+<li><a href="#bonus--first-model">Bonus — Your first model and the Django shell</a></li>
+</ol>
 <hr />
 <h2 id="01--how-django-handles-a-request">01 · How Django handles a request<a class="headerlink" href="#01--how-django-handles-a-request" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1828,10 +1832,12 @@ with view functions, URL routing, an admin panel, and your first model.</p>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>VIEWS.PY           → "What to respond?"    return HttpResponse("...")
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>TEMPLATE/RESPONSE  → "What will it look like?"   a string or HTML
 </code></pre></div>
-<p><strong>A restaurant analogy:</strong>
-- <code>urls.py</code> = the host: "Table 5 — your waiter is Marko"
-- <code>views.py</code> = the cook: receives the order and prepares the dish
-- <code>HttpResponse</code> = the plate that goes back to the guest</p>
+<p><strong>A restaurant analogy:</strong></p>
+<ul>
+<li><code>urls.py</code> = the host: "Table 5 — your waiter is Marko"</li>
+<li><code>views.py</code> = the cook: receives the order and prepares the dish</li>
+<li><code>HttpResponse</code> = the plate that goes back to the guest</li>
+</ul>
 <hr />
 <h2 id="02--project-structure">02 · Project structure<a class="headerlink" href="#02--project-structure" title="Permanent link">&para;</a></h2>
 <p>After <code>django-admin startproject hello_project .</code> and <code>startapp hello_app</code> you will have:</p>
@@ -2383,11 +2389,13 @@ Each of them has tables in the database. <code>migrate</code> creates these tabl
 <blockquote>
 <p><strong>Why do you need to register it?</strong>
 Django knows about an app only if it is in <code>INSTALLED_APPS</code>.
-Without that:
-- Django does not look for templates in <code>hello_app/templates/</code>
-- <code>python manage.py makemigrations</code> ignores <code>hello_app/models.py</code>
-- The Django Admin does not know about the models from <code>hello_app/</code>
-- management commands from <code>hello_app/management/</code> are not available</p>
+Without that:</p>
+<ul>
+<li>Django does not look for templates in <code>hello_app/templates/</code></li>
+<li><code>python manage.py makemigrations</code> ignores <code>hello_app/models.py</code></li>
+<li>The Django Admin does not know about the models from <code>hello_app/</code></li>
+<li>management commands from <code>hello_app/management/</code> are not available</li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="step-7--write-view-functions">Step 7 — Write view functions<a class="headerlink" href="#step-7--write-view-functions" title="Permanent link">&para;</a></h2>
@@ -2825,9 +2833,11 @@ It is built into Django: <code>django.contrib.admin</code> in <code>INSTALLED_AP
 <hr />
 <h2 id="whats-next">What's next<a class="headerlink" href="#whats-next" title="Permanent link">&para;</a></h2>
 <p>Next step: <a href="../02_first_model_tutorial/">02 — Bootstrap Notes</a> — Bootstrap 5, ModelForm, full CRUD with the PRG pattern.</p>
-<p>Documentation modules:
-- <a href="../../02_django_core/">Django Core</a>
-- <a href="../../03_database_and_orm/">Database and ORM</a></p>
+<p>Documentation modules:</p>
+<ul>
+<li><a href="../../02_django_core/">Django Core</a></li>
+<li><a href="../../03_database_and_orm/">Database and ORM</a></li>
+</ul>
 
 
 

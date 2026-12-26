@@ -6803,10 +6803,12 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 </ul>
 <hr />
 <h2 id="4-vite--manifeststaticfilesstorage--сучасний-asset-pipeline">§4. Vite + ManifestStaticFilesStorage — сучасний asset pipeline<a class="headerlink" href="#4-vite--manifeststaticfilesstorage--сучасний-asset-pipeline" title="Permanent link">&para;</a></h2>
-<p>Чому не просто <code>{% load static %}</code> і посилання на файли напряму? Ось чому:
-- Сучасний CSS: Sass/SCSS треба компілювати у звичайний CSS
-- Сучасний JS: TypeScript треба компілювати, ES-модулі треба bundlувати
-- Production оптимізація: мінімізація, code splitting, content hashing (cache busting)</p>
+<p>Чому не просто <code>{% load static %}</code> і посилання на файли напряму? Ось чому:</p>
+<ul>
+<li>Сучасний CSS: Sass/SCSS треба компілювати у звичайний CSS</li>
+<li>Сучасний JS: TypeScript треба компілювати, ES-модулі треба bundlувати</li>
+<li>Production оптимізація: мінімізація, code splitting, content hashing (cache busting)</li>
+</ul>
 <p>Asset pipeline виглядає так:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Development:
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>  Vite dev сервер на порту 5173
@@ -7038,10 +7040,12 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 <hr />
 <h2 id="5-saas-dashboard-architecture">§5. SaaS Dashboard Architecture<a class="headerlink" href="#5-saas-dashboard-architecture" title="Permanent link">&para;</a></h2>
 <p>Три рівні ієрархії шаблонів — це як inheritance tree. Корінний рівень визначає скелет, проміжні рівні визначають секції, листові шаблони визначають контент.</p>
-<p>Чому ця архітектура масштабується:
-- Додати нову сторінку: просто створи новий leaf шаблон, extend <code>layouts/dashboard.html</code>
-- Змінити sidebar: відредагуй <code>layouts/dashboard.html</code> один раз — ВСІ сторінки оновляться
-- Змінити HTML-скелет: відредагуй <code>base.html</code> один раз — КОЖНА сторінка оновиться</p>
+<p>Чому ця архітектура масштабується:</p>
+<ul>
+<li>Додати нову сторінку: просто створи новий leaf шаблон, extend <code>layouts/dashboard.html</code></li>
+<li>Змінити sidebar: відредагуй <code>layouts/dashboard.html</code> один раз — ВСІ сторінки оновляться</li>
+<li>Змінити HTML-скелет: відредагуй <code>base.html</code> один раз — КОЖНА сторінка оновиться</li>
+</ul>
 <p>Компонентна філософія: sidebar, topbar, pagination, empty_state, confirm_modal — це КОМПОНЕНТИ, винесені у include-файли. Кожен має єдину відповідальність.</p>
 <h3 id="типова-ієрархія-шаблонів-saas">Типова ієрархія шаблонів SaaS<a class="headerlink" href="#типова-ієрархія-шаблонів-saas" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>templates/
@@ -7485,11 +7489,13 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 </ul>
 <hr />
 <h2 id="6-jinja2-deep-dive">§6. Jinja2 Deep Dive<a class="headerlink" href="#6-jinja2-deep-dive" title="Permanent link">&para;</a></h2>
-<p>Ключові концепції перед кодом:
-- <code>environment()</code> фабрика — еквівалент Django template engine конфігурації. Реєструй globals (функції доступні у всіх шаблонах) і filters тут.
-- Макроси — потужна функція Jinja2. Macro — це реюзабельна HTML-функція з параметрами, визначена прямо у шаблоні. Схожа на <code>inclusion_tag</code>, але без Python коду.
-- Bytecode cache — Jinja2 компілює шаблони у Python bytecode. Кешування цього bytecode економить повторну компіляцію на кожен запит — значний performance gain у production.
-- Streaming — для дуже великих HTML документів (звіти, exports) streaming відправляє перші байти у браузер поки Python ще генерує решту. Користувач бачить контент швидше.</p>
+<p>Ключові концепції перед кодом:</p>
+<ul>
+<li><code>environment()</code> фабрика — еквівалент Django template engine конфігурації. Реєструй globals (функції доступні у всіх шаблонах) і filters тут.</li>
+<li>Макроси — потужна функція Jinja2. Macro — це реюзабельна HTML-функція з параметрами, визначена прямо у шаблоні. Схожа на <code>inclusion_tag</code>, але без Python коду.</li>
+<li>Bytecode cache — Jinja2 компілює шаблони у Python bytecode. Кешування цього bytecode економить повторну компіляцію на кожен запит — значний performance gain у production.</li>
+<li>Streaming — для дуже великих HTML документів (звіти, exports) streaming відправляє перші байти у браузер поки Python ще генерує решту. Користувач бачить контент швидше.</li>
+</ul>
 <h3 id="jinja2-environment--конфігурація-рушія">Jinja2 Environment — конфігурація рушія<a class="headerlink" href="#jinja2-environment--конфігурація-рушія" title="Permanent link">&para;</a></h3>
 <p><code>environment()</code> — це фабрична функція, що конфігурує Jinja2 для Django. <code>env.globals.update()</code> реєструє Python-функції як глобальні змінні шаблону — вони доступні у ВСІХ шаблонах без import. Зверни: у Jinja2 можна викликати <code>len(notes)</code> і <code>range(10)</code> — це недоступно у DTL:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1"># notes_app/jinja2_env.py</span>
@@ -7666,10 +7672,12 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 <div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>Традиційний підхід: HTML СТАТИЧНИЙ, JavaScript робить його ДИНАМІЧНИМ
 <a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>HTMX підхід: HTML сам IS API. HTML фрагменти IS зміни стану.
 </code></pre></div>
-<p>Чому це революційно для Django розробників:
-- Ти залишаєшся у Python/Django шаблонах — без context-switching у JavaScript
-- Твої Django view повертають HTML фрагменти замість JSON
-- Ніякого JavaScript фреймворку вчити, ніякої build системи не потрібно</p>
+<p>Чому це революційно для Django розробників:</p>
+<ul>
+<li>Ти залишаєшся у Python/Django шаблонах — без context-switching у JavaScript</li>
+<li>Твої Django view повертають HTML фрагменти замість JSON</li>
+<li>Ніякого JavaScript фреймворку вчити, ніякої build системи не потрібно</li>
+</ul>
 <p>Повний HTMX request lifecycle:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>1. Користувач взаємодіє з елементом що має hx-* атрибути
 <a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>2. HTMX перехоплює подію (click, submit, keyup, etc.)
@@ -7792,10 +7800,12 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 <a id="__codelineno-58-6" name="__codelineno-58-6" href="#__codelineno-58-6"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'notes/list.html'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'notes'</span><span class="p">:</span> <span class="n">notes</span><span class="p">})</span>
 </code></pre></div>
 <h3 id="живий-пошук--повний-приклад">Живий пошук — повний приклад<a class="headerlink" href="#живий-пошук--повний-приклад" title="Permanent link">&para;</a></h3>
-<p><code>hx-trigger="keyup changed delay:300ms"</code> — розберемо кожну частину:
-- <code>keyup</code> — подія яка тригерує запит
-- <code>changed</code> — тільки якщо значення ЗМІНИЛОСЬ (без цього запит надсилається навіть при натисканні Shift)
-- <code>delay:300ms</code> — debounce: чекає 300мс після останнього натискання. Без цього — кожна літера = окремий запит. З debounce — запит надсилається лише коли користувач перестав друкувати</p>
+<p><code>hx-trigger="keyup changed delay:300ms"</code> — розберемо кожну частину:</p>
+<ul>
+<li><code>keyup</code> — подія яка тригерує запит</li>
+<li><code>changed</code> — тільки якщо значення ЗМІНИЛОСЬ (без цього запит надсилається навіть при натисканні Shift)</li>
+<li><code>delay:300ms</code> — debounce: чекає 300мс після останнього натискання. Без цього — кожна літера = окремий запит. З debounce — запит надсилається лише коли користувач перестав друкувати</li>
+</ul>
 <p><code>hx-target="#note-list-container"</code> — вказує який елемент оновити. Значення — CSS selector.
 <code>hx-swap="innerHTML"</code> — замінити тільки ВМІСТ target (не сам контейнер). <code>htmx-indicator</code> — Bootstrap spinner, видимий автоматично під час HTMX запиту:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>{# notes/list.html — пошуковий input #}

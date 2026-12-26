@@ -6573,15 +6573,19 @@ Ninja використовує Python type hints напряму. Немає <cod
 <h2 id="6-jinja2--альтернативний-шаблонізатор">6. Jinja2 — альтернативний шаблонізатор<a class="headerlink" href="#6-jinja2--альтернативний-шаблонізатор" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Перш ніж обирати між DTL і Jinja2, запитайте себе: "Чи вимагає мій шаблон складної логіки?" Якщо відповідь "так" — це сигнал, що логіка знаходиться не в тому місці. Правильне рішення — перенести логіку у View, а не перейти на Jinja2. Якщо ж вам дійсно потрібні макроси, groupby-фільтри, або продуктивність має критичне значення — тоді Jinja2 виправданий.</p>
-<p>Коли обирати <strong>Jinja2</strong>:
-- Складна логіка шаблонів (макроси, loops з Python-функціями, <code>{{ items|groupby('category') }}</code>)
-- Критична продуктивність (Jinja2 компілює у Python bytecode — швидший рендеринг складних шаблонів)
-- Команда вже знайома з Jinja2 (Flask, FastAPI background)</p>
-<p>Коли залишатися на <strong>DTL</strong>:
-- django-admin (ЗАВЖДИ DTL — ніколи не використовуйте Jinja2 для admin templates)
-- Прості застосунки, де обмеження DTL не заважають
-- Коли важливі гарантії "без бізнес-логіки в шаблонах"
-- Коли ви хочете максимальну сумісність з django сторонніми пакетами (більшість пишуть DTL templates)</p>
+<p>Коли обирати <strong>Jinja2</strong>:</p>
+<ul>
+<li>Складна логіка шаблонів (макроси, loops з Python-функціями, <code>{{ items|groupby('category') }}</code>)</li>
+<li>Критична продуктивність (Jinja2 компілює у Python bytecode — швидший рендеринг складних шаблонів)</li>
+<li>Команда вже знайома з Jinja2 (Flask, FastAPI background)</li>
+</ul>
+<p>Коли залишатися на <strong>DTL</strong>:</p>
+<ul>
+<li>django-admin (ЗАВЖДИ DTL — ніколи не використовуйте Jinja2 для admin templates)</li>
+<li>Прості застосунки, де обмеження DTL не заважають</li>
+<li>Коли важливі гарантії "без бізнес-логіки в шаблонах"</li>
+<li>Коли ви хочете максимальну сумісність з django сторонніми пакетами (більшість пишуть DTL templates)</li>
+</ul>
 </blockquote>
 <h3 id="dtl-vs-jinja2--порівняння">DTL vs Jinja2 — порівняння<a class="headerlink" href="#dtl-vs-jinja2--порівняння" title="Permanent link">&para;</a></h3>
 <table>
@@ -7098,11 +7102,13 @@ Ninja використовує Python type hints напряму. Немає <cod
 <h2 id="10-swagger-ui--автоматична-документація">10. Swagger UI — автоматична документація<a class="headerlink" href="#10-swagger-ui--автоматична-документація" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Два URL, які Ninja генерує автоматично, вирішують різні проблеми: <code>/api/docs/</code> — для розробників (інтерактивний тест), <code>/api/openapi.json</code> — для інструментів (Postman, мобільні SDK генератори, API Gateway). Жоден рядок конфігурації не потрібен — тільки type hints і Pydantic schemas.</p>
-<p>Захист Swagger у production — не опціональна рекомендація, а вимога безпеки. Варіанти захисту:
-1. <code>docs_url=None</code> — повністю вимкнути
-2. Nginx <code>allow 192.168.1.0/24; deny all;</code> перед <code>/api/docs/</code> — тільки для офісної мережі
-3. Django <code>@login_required</code> декоратор на docs URL — тільки для авторизованих
-4. Custom <code>auth</code> в NinjaAPI — документація тільки після API-авторизації</p>
+<p>Захист Swagger у production — не опціональна рекомендація, а вимога безпеки. Варіанти захисту:</p>
+<ol>
+<li><code>docs_url=None</code> — повністю вимкнути</li>
+<li>Nginx <code>allow 192.168.1.0/24; deny all;</code> перед <code>/api/docs/</code> — тільки для офісної мережі</li>
+<li>Django <code>@login_required</code> декоратор на docs URL — тільки для авторизованих</li>
+<li>Custom <code>auth</code> в NinjaAPI — документація тільки після API-авторизації</li>
+</ol>
 </blockquote>
 <p><strong>Як читати автоматичну документацію:</strong> Ninja збирає інформацію про кожен endpoint з трьох джерел: (1) HTTP метод і шлях (<code>@router.get("/{note_id}/")</code>), (2) Pydantic schemas (<code>response=NoteOutSchema</code>, <code>data: NoteCreateSchema</code>), (3) Python docstring і <code>summary=</code> параметр. З цього генерується OpenAPI специфікація — стандартний JSON-формат опису API.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>Як Swagger UI з'являється автоматично:

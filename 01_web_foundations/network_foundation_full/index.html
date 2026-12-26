@@ -6207,14 +6207,18 @@ Django — це лише один шар у великому стеку. Цей 
 <h2 id="5-tcp--надійна-доставка">5. TCP — надійна доставка<a class="headerlink" href="#5-tcp--надійна-доставка" title="Permanent link">&para;</a></h2>
 <p>TCP (Transmission Control Protocol) забезпечує <strong>гарантовану та впорядковану</strong> доставку даних.</p>
 <h3 id="як-це-працює">Як це працює<a class="headerlink" href="#як-це-працює" title="Permanent link">&para;</a></h3>
-<p>Дані розбиваються на <strong>пакети</strong> (chunks). Кожен пакет:
-- має порядковий номер
-- може йти різними маршрутами через Інтернет
-- може прийти не в тому порядку</p>
-<p>TCP на стороні отримувача:
-- перевіряє порядкові номери
-- запитує повторну відправку втрачених пакетів
-- збирає пакети у правильному порядку</p>
+<p>Дані розбиваються на <strong>пакети</strong> (chunks). Кожен пакет:</p>
+<ul>
+<li>має порядковий номер</li>
+<li>може йти різними маршрутами через Інтернет</li>
+<li>може прийти не в тому порядку</li>
+</ul>
+<p>TCP на стороні отримувача:</p>
+<ul>
+<li>перевіряє порядкові номери</li>
+<li>запитує повторну відправку втрачених пакетів</li>
+<li>збирає пакети у правильному порядку</li>
+</ul>
 <h3 id="tcp-three-way-handshake">TCP Three-Way Handshake<a class="headerlink" href="#tcp-three-way-handshake" title="Permanent link">&para;</a></h3>
 <p>Перш ніж відправити будь-які дані, TCP встановлює з'єднання:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Клієнт → Сервер: SYN         (Привіт, можемо поговорити?)
@@ -6393,12 +6397,14 @@ Django — це лише один шар у великому стеку. Цей 
 <p>HTTP за своєю природою <strong>stateless</strong> — без пам'яті. Кожен запит повністю незалежний. Сервер не пам'ятає, що ти вже робив запит секунду тому.</p>
 <h3 id="як-тоді-сайт-знає-що-ти-залогінений">Як тоді сайт знає, що ти залогінений?<a class="headerlink" href="#як-тоді-сайт-знає-що-ти-залогінений" title="Permanent link">&para;</a></h3>
 <p>Через <strong>cookies</strong> і <strong>sessions</strong>:</p>
-<p><strong>Схема:</strong>
-1. Ти відправляєш <code>POST /login/</code> з логіном/паролем
-2. Сервер перевіряє дані, створює <strong>session</strong> в базі даних з унікальним ID
-3. Сервер відправляє відповідь із заголовком <code>Set-Cookie: sessionid=abc123</code>
-4. Браузер зберігає cookie і <strong>автоматично</strong> додає його до кожного наступного запиту: <code>Cookie: sessionid=abc123</code>
-5. Сервер читає <code>sessionid</code>, знаходить сесію в БД і знає, хто ти</p>
+<p><strong>Схема:</strong></p>
+<ol>
+<li>Ти відправляєш <code>POST /login/</code> з логіном/паролем</li>
+<li>Сервер перевіряє дані, створює <strong>session</strong> в базі даних з унікальним ID</li>
+<li>Сервер відправляє відповідь із заголовком <code>Set-Cookie: sessionid=abc123</code></li>
+<li>Браузер зберігає cookie і <strong>автоматично</strong> додає його до кожного наступного запиту: <code>Cookie: sessionid=abc123</code></li>
+<li>Сервер читає <code>sessionid</code>, знаходить сесію в БД і знає, хто ти</li>
+</ol>
 <h3 id="cookie-атрибути">Cookie-атрибути<a class="headerlink" href="#cookie-атрибути" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

@@ -6207,14 +6207,18 @@ Django is just one layer in a large stack. This document describes all the layer
 <h2 id="5-tcp--reliable-delivery">5. TCP — reliable delivery<a class="headerlink" href="#5-tcp--reliable-delivery" title="Permanent link">&para;</a></h2>
 <p>TCP (Transmission Control Protocol) provides <strong>guaranteed and ordered</strong> delivery of data.</p>
 <h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
-<p>Data is split into <strong>packets</strong> (chunks). Each packet:
-- has a sequence number
-- may travel along different routes across the Internet
-- may arrive out of order</p>
-<p>TCP on the receiving side:
-- checks the sequence numbers
-- requests retransmission of lost packets
-- reassembles the packets in the correct order</p>
+<p>Data is split into <strong>packets</strong> (chunks). Each packet:</p>
+<ul>
+<li>has a sequence number</li>
+<li>may travel along different routes across the Internet</li>
+<li>may arrive out of order</li>
+</ul>
+<p>TCP on the receiving side:</p>
+<ul>
+<li>checks the sequence numbers</li>
+<li>requests retransmission of lost packets</li>
+<li>reassembles the packets in the correct order</li>
+</ul>
 <h3 id="tcp-three-way-handshake">TCP Three-Way Handshake<a class="headerlink" href="#tcp-three-way-handshake" title="Permanent link">&para;</a></h3>
 <p>Before sending any data, TCP establishes a connection:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Client → Server: SYN         (Hi, can we talk?)
@@ -6393,12 +6397,14 @@ Django is just one layer in a large stack. This document describes all the layer
 <p>HTTP is <strong>stateless</strong> by nature — it has no memory. Every request is completely independent. The server does not remember that you already made a request a second ago.</p>
 <h3 id="then-how-does-a-site-know-you-are-logged-in">Then how does a site know you are logged in?<a class="headerlink" href="#then-how-does-a-site-know-you-are-logged-in" title="Permanent link">&para;</a></h3>
 <p>Through <strong>cookies</strong> and <strong>sessions</strong>:</p>
-<p><strong>The flow:</strong>
-1. You send <code>POST /login/</code> with your username/password
-2. The server checks the data and creates a <strong>session</strong> in the database with a unique ID
-3. The server sends a response with the header <code>Set-Cookie: sessionid=abc123</code>
-4. The browser stores the cookie and <strong>automatically</strong> adds it to every subsequent request: <code>Cookie: sessionid=abc123</code>
-5. The server reads <code>sessionid</code>, finds the session in the DB and knows who you are</p>
+<p><strong>The flow:</strong></p>
+<ol>
+<li>You send <code>POST /login/</code> with your username/password</li>
+<li>The server checks the data and creates a <strong>session</strong> in the database with a unique ID</li>
+<li>The server sends a response with the header <code>Set-Cookie: sessionid=abc123</code></li>
+<li>The browser stores the cookie and <strong>automatically</strong> adds it to every subsequent request: <code>Cookie: sessionid=abc123</code></li>
+<li>The server reads <code>sessionid</code>, finds the session in the DB and knows who you are</li>
+</ol>
 <h3 id="cookie-attributes">Cookie attributes<a class="headerlink" href="#cookie-attributes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

@@ -1787,11 +1787,13 @@
 <h2 id="evaluate-and-choose-analysis-and-evaluation-level">Evaluate and choose (analysis and evaluation level)<a class="headerlink" href="#evaluate-and-choose-analysis-and-evaluation-level" title="Permanent link">&para;</a></h2>
 <h3 id="q1-testcase-vs-transactiontestcase-which-one-to-choose-and-when">Q.1. <code>TestCase</code> vs <code>TransactionTestCase</code>: which one to choose and when?<a class="headerlink" href="#q1-testcase-vs-transactiontestcase-which-one-to-choose-and-when" title="Permanent link">&para;</a></h3>
 <p><strong>Scenario:</strong> you are writing a test for a new feature, reminders (Reminder). A reminder is created through a service, and then a Celery task (hypothetically) saves the result to the DB in a separate worker process.</p>
-<p><strong>Evaluate:</strong>
-- Why might <code>TestCase</code> fail to work for this scenario?
-- Find a comment or pattern in <code>test_consumers.py</code> that explains the difference.
-- If you were testing the <code>create_reminder</code> service without a Celery worker, which class would you choose? Why?
-- Is there a performance trade-off between <code>TestCase</code> and <code>TransactionTestCase</code>? Where is it noticeable?</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Why might <code>TestCase</code> fail to work for this scenario?</li>
+<li>Find a comment or pattern in <code>test_consumers.py</code> that explains the difference.</li>
+<li>If you were testing the <code>create_reminder</code> service without a Celery worker, which class would you choose? Why?</li>
+<li>Is there a performance trade-off between <code>TestCase</code> and <code>TransactionTestCase</code>? Where is it noticeable?</li>
+</ul>
 <hr />
 <h3 id="q2-mock-vs-a-real-db-in-service-tests">Q.2. Mock vs a real DB in service tests<a class="headerlink" href="#q2-mock-vs-a-real-db-in-service-tests" title="Permanent link">&para;</a></h3>
 <p>Two approaches to testing <code>create_note</code>:</p>
@@ -1810,19 +1812,23 @@
 <a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">services</span><span class="o">.</span><span class="n">create_note</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 <a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">mock_create</span><span class="o">.</span><span class="n">assert_called_once</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- What does each approach actually test? What does each miss?
-- Approach B will pass even if <code>create_note</code> is broken (saves to the wrong table). Why?
-- Find in <code>test_services.py</code> which approach was chosen. Why is it the right decision for Django?
-- Formulate a rule: "I mock when..., and I do not mock when..."</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>What does each approach actually test? What does each miss?</li>
+<li>Approach B will pass even if <code>create_note</code> is broken (saves to the wrong table). Why?</li>
+<li>Find in <code>test_services.py</code> which approach was chosen. Why is it the right decision for Django?</li>
+<li>Formulate a rule: "I mock when..., and I do not mock when..."</li>
+</ul>
 <hr />
 <h3 id="q3-where-does-test-coverage-matter-most">Q.3. Where does test coverage matter most?<a class="headerlink" href="#q3-where-does-test-coverage-matter-most" title="Permanent link">&para;</a></h3>
 <p>Notes Chat App has 200+ tests in 7 files. Imagine you have 10 hours to write new tests.</p>
-<p><strong>Evaluate:</strong>
-- Which two files/modules need tests the most? Justify through the risk of failure and its cost.
-- In which situations does 100% code coverage not guarantee security? Give a concrete example from the project.
-- Compare the value of one IDOR test (<code>test_views.py</code>) and one <code>__str__</code> test (<code>test_models.py</code>). Which is more critical?
-- Write a list of 5 tests you would add first, and explain the priority of each.</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Which two files/modules need tests the most? Justify through the risk of failure and its cost.</li>
+<li>In which situations does 100% code coverage not guarantee security? Give a concrete example from the project.</li>
+<li>Compare the value of one IDOR test (<code>test_views.py</code>) and one <code>__str__</code> test (<code>test_models.py</code>). Which is more critical?</li>
+<li>Write a list of 5 tests you would add first, and explain the priority of each.</li>
+</ul>
 
 
 

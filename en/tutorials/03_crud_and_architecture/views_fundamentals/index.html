@@ -4987,12 +4987,14 @@ It is the single entry point for every URL in Django.</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>GET /hello/  →  Django → hello(request)  →  200 OK "Hello, Django!"
 </code></pre></div>
-<p>But in real applications, a view does more:
-- Checks authentication (<code>@login_required</code>)
-- Reads GET/POST parameters
-- Calls selectors (reading from the DB) and services (changes in the DB)
-- Renders an HTML template or returns JSON
-- Redirects after a successful POST (the PRG pattern)</p>
+<p>But in real applications, a view does more:</p>
+<ul>
+<li>Checks authentication (<code>@login_required</code>)</li>
+<li>Reads GET/POST parameters</li>
+<li>Calls selectors (reading from the DB) and services (changes in the DB)</li>
+<li>Renders an HTML template or returns JSON</li>
+<li>Redirects after a successful POST (the PRG pattern)</li>
+</ul>
 <hr />
 <h2 id="the-request-object--everything-that-came-from-the-browser">The <code>request</code> object — everything that came from the browser<a class="headerlink" href="#the-request-object--everything-that-came-from-the-browser" title="Permanent link">&para;</a></h2>
 <p><code>request</code> is an instance of <code>HttpRequest</code>. It contains everything the browser sent:</p>

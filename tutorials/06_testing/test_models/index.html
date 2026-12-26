@@ -4592,10 +4592,12 @@
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    test_consumers.py ← WebSocket
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    test_selenium.py  ← E2E
 </code></pre></div>
-<p>Переваги:
-- Запускаємо окремо: <code>manage.py test notes_app.tests.test_services</code>
-- Кожен файл = один шар системи → легко знайти тест
-- CI може паралельно запускати різні файли</p>
+<p>Переваги:</p>
+<ul>
+<li>Запускаємо окремо: <code>manage.py test notes_app.tests.test_services</code></li>
+<li>Кожен файл = один шар системи → легко знайти тест</li>
+<li>CI може паралельно запускати різні файли</li>
+</ul>
 <hr />
 <h2 id="як-тестувати-validators-через-full_clean">Як тестувати validators через <code>full_clean()</code><a class="headerlink" href="#як-тестувати-validators-через-full_clean" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ВАЖЛИВО: validators не запускаються при .save() або .objects.create()!</span>

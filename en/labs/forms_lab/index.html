@@ -1783,19 +1783,23 @@
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        <span class="n">unique_together</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'user'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">)]</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- What happens with Option A if someone bypasses the form and calls <code>Tag.objects.create(...)</code> directly with a duplicate?
-- What happens with Option B if the form has no <code>try/except IntegrityError</code>?
-- Find in <code>notes_app/models.py</code> which option (or both) is implemented.
-- Formulate a rule: where should validation live, in the model or in the form? When do you need both?</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>What happens with Option A if someone bypasses the form and calls <code>Tag.objects.create(...)</code> directly with a duplicate?</li>
+<li>What happens with Option B if the form has no <code>try/except IntegrityError</code>?</li>
+<li>Find in <code>notes_app/models.py</code> which option (or both) is implemented.</li>
+<li>Formulate a rule: where should validation live, in the model or in the form? When do you need both?</li>
+</ul>
 <hr />
 <h3 id="q2-modelform-vs-form-when-to-choose-which">Q.2. <code>ModelForm</code> vs <code>Form</code>: when to choose which?<a class="headerlink" href="#q2-modelform-vs-form-when-to-choose-which" title="Permanent link">&para;</a></h3>
 <p>Notes Chat App uses <code>ModelForm</code> for most forms.</p>
-<p><strong>Evaluate:</strong>
-- Find a form in <code>forms.py</code> that is <strong>not</strong> a <code>ModelForm</code>. Why is it not a ModelForm?
-- When is <code>Form</code> (without a Model) the right choice?
-- What would it cost to rewrite <code>ShareForm</code> as a <code>ModelForm</code>? What would get more complicated?
-- Formulate a criterion: "I choose <code>ModelForm</code> when..., and <code>Form</code> when..."</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Find a form in <code>forms.py</code> that is <strong>not</strong> a <code>ModelForm</code>. Why is it not a ModelForm?</li>
+<li>When is <code>Form</code> (without a Model) the right choice?</li>
+<li>What would it cost to rewrite <code>ShareForm</code> as a <code>ModelForm</code>? What would get more complicated?</li>
+<li>Formulate a criterion: "I choose <code>ModelForm</code> when..., and <code>Form</code> when..."</li>
+</ul>
 <hr />
 <h3 id="q3-validation-in-the-form-vs-validation-in-the-service">Q.3. Validation in the form vs validation in the service<a class="headerlink" href="#q3-validation-in-the-form-vs-validation-in-the-service" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Approach A: validation in the form's clean_title()</span>
@@ -1812,11 +1816,13 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Title is too short."</span><span class="p">)</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="o">...</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- What happens if an API endpoint or a management command calls <code>create_note</code> directly (without the form)?
-- Where is <code>title</code> validation implemented in Notes Chat App? Find it in <code>forms.py</code>.
-- When is validation in the service <strong>mandatory</strong>?
-- Does Notes Chat App need validation duplicated in both the form and the service?</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>What happens if an API endpoint or a management command calls <code>create_note</code> directly (without the form)?</li>
+<li>Where is <code>title</code> validation implemented in Notes Chat App? Find it in <code>forms.py</code>.</li>
+<li>When is validation in the service <strong>mandatory</strong>?</li>
+<li>Does Notes Chat App need validation duplicated in both the form and the service?</li>
+</ul>
 
 
 

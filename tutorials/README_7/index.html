@@ -2416,30 +2416,36 @@ unit тести → сервіси → форми → integration (views) → E2
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Теорія</strong> <em>(читати перед кодом)</em>
-- <a href="#01--навіщо-тести">01 · НАВІЩО ТЕСТИ — сигналізація замість ручної перевірки</a>
-- <a href="#02--піраміда-тестування">02 · ПІРАМІДА — unit vs integration vs E2E</a>
-- <a href="#03--django-testcase">03 · DJANGO TESTCASE — як це працює під капотом</a>
-- <a href="#04--тестова-бд">04 · ТЕСТОВА БД — ізоляція і rollback</a>
-- <a href="#05--aaa-паттерн">05 · AAA ПАТТЕРН — структура кожного тесту</a>
-- <a href="#06--читання-виводу">06 · ЧИТАННЯ ВИВОДУ — PASSED / FAILED / ERROR</a></p>
-<p><strong>Що ми тестуємо і навіщо</strong>
-- <a href="#07--тестування-моделей">07 · МОДЕЛІ — constraints, defaults, SET_NULL</a>
-- <a href="#08--тестування-сервісів">08 · СЕРВІСИ — бізнес-логіка і security</a>
-- <a href="#09--тестування-форм">09 · ФОРМИ — валідація і queryset filtering</a>
-- <a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration тести</a>
-- <a href="#11--selenium">11 · SELENIUM — тести через браузер</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a>
-2. <a href="#крок-1--структура-tests">Крок 1 — Структура tests/ пакету</a>
-3. <a href="#крок-2--test_modelspy">Крок 2 — test_models.py</a>
-4. <a href="#крок-3--test_servicespy">Крок 3 — test_services.py</a>
-5. <a href="#крок-4--test_formspy">Крок 4 — test_forms.py</a>
-6. <a href="#крок-5--test_viewspy">Крок 5 — test_views.py</a>
-7. <a href="#крок-6--test_seleniumpy">Крок 6 — test_selenium.py</a>
-8. <a href="#крок-7--запуск">Крок 7 — Запуск і розуміння результатів</a>
-9. <a href="#крок-8--github-actions-ci">Крок 8 — GitHub Actions CI</a>
-10. <a href="#крок-1--структура-tests">Структура файлів</a></p>
+<p><strong>Теорія</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--навіщо-тести">01 · НАВІЩО ТЕСТИ — сигналізація замість ручної перевірки</a></li>
+<li><a href="#02--піраміда-тестування">02 · ПІРАМІДА — unit vs integration vs E2E</a></li>
+<li><a href="#03--django-testcase">03 · DJANGO TESTCASE — як це працює під капотом</a></li>
+<li><a href="#04--тестова-бд">04 · ТЕСТОВА БД — ізоляція і rollback</a></li>
+<li><a href="#05--aaa-паттерн">05 · AAA ПАТТЕРН — структура кожного тесту</a></li>
+<li><a href="#06--читання-виводу">06 · ЧИТАННЯ ВИВОДУ — PASSED / FAILED / ERROR</a></li>
+</ul>
+<p><strong>Що ми тестуємо і навіщо</strong></p>
+<ul>
+<li><a href="#07--тестування-моделей">07 · МОДЕЛІ — constraints, defaults, SET_NULL</a></li>
+<li><a href="#08--тестування-сервісів">08 · СЕРВІСИ — бізнес-логіка і security</a></li>
+<li><a href="#09--тестування-форм">09 · ФОРМИ — валідація і queryset filtering</a></li>
+<li><a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration тести</a></li>
+<li><a href="#11--selenium">11 · SELENIUM — тести через браузер</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a></li>
+<li><a href="#крок-1--структура-tests">Крок 1 — Структура tests/ пакету</a></li>
+<li><a href="#крок-2--test_modelspy">Крок 2 — test_models.py</a></li>
+<li><a href="#крок-3--test_servicespy">Крок 3 — test_services.py</a></li>
+<li><a href="#крок-4--test_formspy">Крок 4 — test_forms.py</a></li>
+<li><a href="#крок-5--test_viewspy">Крок 5 — test_views.py</a></li>
+<li><a href="#крок-6--test_seleniumpy">Крок 6 — test_selenium.py</a></li>
+<li><a href="#крок-7--запуск">Крок 7 — Запуск і розуміння результатів</a></li>
+<li><a href="#крок-8--github-actions-ci">Крок 8 — GitHub Actions CI</a></li>
+<li><a href="#крок-1--структура-tests">Структура файлів</a></li>
+</ol>
 <hr />
 <h2 id="01--навіщо-тести">01 · НАВІЩО ТЕСТИ<a class="headerlink" href="#01--навіщо-тести" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2651,9 +2657,11 @@ unit тести → сервіси → форми → integration (views) → E2
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="c1"># alice НЕ існує — кожен тест починає з чистого стану</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># ← 0, не 1!</span>
 </code></pre></div>
-<p><strong>Без rollback</strong> тести б впливали один на одного:
-- тест 1 створює alice → тест 2 бачить alice → результати непередбачувані
-- Порядок виконання тестів впливав би на результат</p>
+<p><strong>Без rollback</strong> тести б впливали один на одного:</p>
+<ul>
+<li>тест 1 створює alice → тест 2 бачить alice → результати непередбачувані</li>
+<li>Порядок виконання тестів впливав би на результат</li>
+</ul>
 <p><strong>З rollback</strong> кожен тест ізольований → результат не залежить від порядку.</p>
 <h3 id="setup--підготовка-перед-кожним-тестом">setUp — підготовка перед кожним тестом<a class="headerlink" href="#setup--підготовка-перед-кожним-тестом" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
@@ -3351,9 +3359,11 @@ unit тести → сервіси → форми → integration (views) → E2
 <a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="n">options</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--headless'</span><span class="p">)</span>  <span class="c1"># без GUI вікна</span>
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Firefox</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>headless</strong> = браузер запускається без графічного інтерфейсу. Потрібно для:
-- CI/CD серверів (GitHub Actions, Jenkins, Docker) — там немає дисплею
-- Швидкість — не треба рендерити піксели на екран</p>
+<p><strong>headless</strong> = браузер запускається без графічного інтерфейсу. Потрібно для:</p>
+<ul>
+<li>CI/CD серверів (GitHub Actions, Jenkins, Docker) — там немає дисплею</li>
+<li>Швидкість — не треба рендерити піксели на екран</li>
+</ul>
 <h3 id="unittestskipunless--graceful-skip">@unittest.skipUnless — graceful skip<a class="headerlink" href="#unittestskipunless--graceful-skip" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
@@ -3947,10 +3957,12 @@ CI-воркфлоу цього репозиторію слідкує за шля
 <a id="__codelineno-78-7" name="__codelineno-78-7" href="#__codelineno-78-7"></a><span class="w">            </span><span class="no">${{ runner.os }}-pip-</span>
 </code></pre></div>
 <p>Кешує папку <code>~/.cache/pip</code> між запусками workflow.</p>
-<p><strong>Як це працює:</strong>
-1. При першому run — кешу немає, pip завантажує пакети (~60 секунд), кеш зберігається
-2. При наступних runs — якщо <code>requirements.txt</code> не змінився, <code>key</code> збігається → pip завантажує пакети з кешу (~5 секунд)
-3. Якщо <code>requirements.txt</code> змінився → <code>key</code> новий → кеш не знайдений → <code>restore-keys</code> дає частковий match → оновлення кешу</p>
+<p><strong>Як це працює:</strong></p>
+<ol>
+<li>При першому run — кешу немає, pip завантажує пакети (~60 секунд), кеш зберігається</li>
+<li>При наступних runs — якщо <code>requirements.txt</code> не змінився, <code>key</code> збігається → pip завантажує пакети з кешу (~5 секунд)</li>
+<li>Якщо <code>requirements.txt</code> змінився → <code>key</code> новий → кеш не знайдений → <code>restore-keys</code> дає частковий match → оновлення кешу</li>
+</ol>
 <p><code>${{ hashFiles(...) }}</code> — вираз GitHub Actions. Повертає SHA-256 хеш файлу. Якщо файл не змінився — хеш той самий → кеш влучний.</p>
 <p>📖 <a href="https://github.com/marketplace/actions/cache">actions/cache на GitHub Marketplace</a>
 📖 <a href="https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows">Документація: Caching dependencies</a></p>
@@ -3965,11 +3977,13 @@ CI-воркфлоу цього репозиторію слідкує за шля
 <div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Django system check</span>
 <a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python manage.py check</span>
 </code></pre></div>
-<p><code>manage.py check</code> — вбудована Django команда. Перевіряє:
-- Правильність <code>settings.py</code>
-- Синтаксис моделей
-- Конфігурацію middleware
-- URL patterns</p>
+<p><code>manage.py check</code> — вбудована Django команда. Перевіряє:</p>
+<ul>
+<li>Правильність <code>settings.py</code></li>
+<li>Синтаксис моделей</li>
+<li>Конфігурацію middleware</li>
+<li>URL patterns</li>
+</ul>
 <p>Якщо є помилка у конфігурації — дізнаєшся тут за 3 секунди, а не після 2 хвилин тестів.</p>
 <p>📖 <a href="https://docs.djangoproject.com/en/5.2/topics/checks/">Документація: Django system check framework</a></p>
 <hr />
@@ -4101,10 +4115,12 @@ CI-воркфлоу цього репозиторію слідкує за шля
 <p><strong>4. Download artifacts</strong></p>
 <p>Actions run → Artifacts (внизу сторінки) → <code>coverage-xml</code> → завантажити <code>coverage.xml</code>.</p>
 <p><strong>5. Статус на коміті</strong></p>
-<p>Кожен коміт у списку комітів отримує значок:
-- <code>✅</code> — всі workflow пройшли
-- <code>❌</code> — хтось впав
-- <code>🟡</code> — виконується</p>
+<p>Кожен коміт у списку комітів отримує значок:</p>
+<ul>
+<li><code>✅</code> — всі workflow пройшли</li>
+<li><code>❌</code> — хтось впав</li>
+<li><code>🟡</code> — виконується</li>
+</ul>
 <hr />
 <h3 id="що-значить-кожен-рядок-у-лозі-при-помилці">Що значить кожен рядок у лозі при помилці<a class="headerlink" href="#що-значить-кожен-рядок-у-лозі-при-помилці" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-92-1" name="__codelineno-92-1" href="#__codelineno-92-1"></a>FAIL: test_note_list_excludes_other_user_notes

@@ -2144,26 +2144,30 @@
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em>
-- <a href="#01--domain--schema">01 · DOMAIN → SCHEMA — метод проектування</a>
-- <a href="#02--relationship-types">02 · RELATIONSHIP TYPES — де живе FK</a>
-- <a href="#03--application-layers">03 · APPLICATION LAYERS — архітектура шарів</a>
-- <a href="#04--normalization">04 · NORMALIZATION — одна правда для одного факту</a>
-- <a href="#05--migrations">05 · MIGRATIONS — Git для схеми БД</a></p>
+<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--domain--schema">01 · DOMAIN → SCHEMA — метод проектування</a></li>
+<li><a href="#02--relationship-types">02 · RELATIONSHIP TYPES — де живе FK</a></li>
+<li><a href="#03--application-layers">03 · APPLICATION LAYERS — архітектура шарів</a></li>
+<li><a href="#04--normalization">04 · NORMALIZATION — одна правда для одного факту</a></li>
+<li><a href="#05--migrations">05 · MIGRATIONS — Git для схеми БД</a></li>
+</ul>
 <p>🔬 <strong><a href="../../labs/orm_lab/">ORM laboratory</a></strong> — знайди N+1 у справжньому коді, увімкни журнал SQL і порівняй запити</p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--від-домену-до-схеми">Крок 0 — Від домену до схеми (правильний початок)</a>
-2. <a href="#крок-1--проектуємо-домен">Крок 1 — Проектуємо домен: що ми будуємо</a>
-3. <a href="#крок-2--сутності-та-звязки">Крок 2 — Ідентифікуємо сутності та зв'язки</a>
-4. <a href="#крок-3--er-діаграми">Крок 3 — ER-діаграми (схеми таблиць)</a>
-5. <a href="#крок-4--django-моделі">Крок 4 — Пишемо Django моделі</a>
-6. <a href="#крок-5--міграції">Крок 5 — Міграції: схема → база даних</a>
-7. <a href="#крок-6--sqlite-запуск">Крок 6 — Перший запуск з SQLite</a>
-8. <a href="#крок-7--архітектура-services--selectors">Крок 7 — Архітектура: Services &amp; Selectors</a>
-9. <a href="#крок-8--views-та-шаблони">Крок 8 — Views та шаблони</a>
-10. <a href="#крок-9--querysets">Крок 9 — QuerySet API: основні запити</a>
-11. <a href="#крок-10--postgresql">Крок 10 — Перехід з SQLite на PostgreSQL</a>
-12. <a href="#структура-файлів">Структура файлів проекту</a></p>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--від-домену-до-схеми">Крок 0 — Від домену до схеми (правильний початок)</a></li>
+<li><a href="#крок-1--проектуємо-домен">Крок 1 — Проектуємо домен: що ми будуємо</a></li>
+<li><a href="#крок-2--сутності-та-звязки">Крок 2 — Ідентифікуємо сутності та зв'язки</a></li>
+<li><a href="#крок-3--er-діаграми">Крок 3 — ER-діаграми (схеми таблиць)</a></li>
+<li><a href="#крок-4--django-моделі">Крок 4 — Пишемо Django моделі</a></li>
+<li><a href="#крок-5--міграції">Крок 5 — Міграції: схема → база даних</a></li>
+<li><a href="#крок-6--sqlite-запуск">Крок 6 — Перший запуск з SQLite</a></li>
+<li><a href="#крок-7--архітектура-services--selectors">Крок 7 — Архітектура: Services &amp; Selectors</a></li>
+<li><a href="#крок-8--views-та-шаблони">Крок 8 — Views та шаблони</a></li>
+<li><a href="#крок-9--querysets">Крок 9 — QuerySet API: основні запити</a></li>
+<li><a href="#крок-10--postgresql">Крок 10 — Перехід з SQLite на PostgreSQL</a></li>
+<li><a href="#структура-файлів">Структура файлів проекту</a></li>
+</ol>
 <hr />
 <h2 id="01--domain--schema">01 · DOMAIN → SCHEMA<a class="headerlink" href="#01--domain--schema" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -3254,19 +3258,23 @@ F5 повторює GET — безпечно. Без PRG: F5 = дубль зап
 <hr />
 <h2 id="крок-7--архітектура-services--selectors">Крок 7 — Архітектура: Services &amp; Selectors<a class="headerlink" href="#крок-7--архітектура-services--selectors" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Детальна документація (читати окремо):</strong>
-- <a href="../../06_application_architecture/services_selectors_full/">Services та Selectors</a> — повна архітектура: View→Service→Selector→ORM, data flow, антипатерни, таблиця відповідальностей
-- <a href="../../06_application_architecture/django_selectors_full/">Selectors (поглиблено)</a> — глибоко про Selector: CQRS-light, naming convention, QuerySet vs evaluated list, централізація N+1
-- <a href="../../06_application_architecture/django_services_full/">Services (поглиблено)</a> — глибоко про Service: stateless функції, <code>@transaction.atomic</code>, <code>on_commit()</code>, Celery як transport layer</p>
+<p><strong>Детальна документація (читати окремо):</strong></p>
+<ul>
+<li><a href="../../06_application_architecture/services_selectors_full/">Services та Selectors</a> — повна архітектура: View→Service→Selector→ORM, data flow, антипатерни, таблиця відповідальностей</li>
+<li><a href="../../06_application_architecture/django_selectors_full/">Selectors (поглиблено)</a> — глибоко про Selector: CQRS-light, naming convention, QuerySet vs evaluated list, централізація N+1</li>
+<li><a href="../../06_application_architecture/django_services_full/">Services (поглиблено)</a> — глибоко про Service: stateless функції, <code>@transaction.atomic</code>, <code>on_commit()</code>, Celery як transport layer</li>
+</ul>
 </blockquote>
 <hr />
 <blockquote>
 <p><strong>🧠 Ментальна модель:</strong> View — це <strong>контролер трафіку</strong>, не виконавець. Він приймає HTTP-запит, делегує роботу і повертає відповідь. Якщо View сам виконує всі запити до БД — це "fat view" і через місяць код стає нечитабельним. Selector = читання. Service = запис/зміна.</p>
 <p><strong>📚 Чому Services/Selectors:</strong> Один і той самий запит до БД потрібен у View, в Celery task, в API, в тесті. Без Selector — копіюєш QuerySet у 10 місцях. Зміниш бізнес-логіку → 10 місць оновлювати. З Selector → 1 функція.</p>
-<p><strong>🌐 Архітектурний поділ:</strong>
-- <code>selectors.py</code> — ТІЛЬКИ читання (SELECT). Немає INSERT/UPDATE/DELETE.
-- <code>services.py</code> — ТІЛЬКИ запис (CREATE/UPDATE/DELETE). Немає прямих SELECT в View.
-- <code>views.py</code> — ТІЛЬКИ HTTP логіка. Викликає selectors і services.</p>
+<p><strong>🌐 Архітектурний поділ:</strong></p>
+<ul>
+<li><code>selectors.py</code> — ТІЛЬКИ читання (SELECT). Немає INSERT/UPDATE/DELETE.</li>
+<li><code>services.py</code> — ТІЛЬКИ запис (CREATE/UPDATE/DELETE). Немає прямих SELECT в View.</li>
+<li><code>views.py</code> — ТІЛЬКИ HTTP логіка. Викликає selectors і services.</li>
+</ul>
 <p><strong>❌ Типова помилка:</strong> <code>Note.objects.filter(user=user)</code> прямо у View — це порушення. Всі QuerySets → у selectors.</p>
 </blockquote>
 <hr />

@@ -2144,26 +2144,30 @@ Different data types were chosen on purpose to show every type of relationship b
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Architectural foundation</strong> <em>(read before the code)</em>
-- <a href="#01--domain--schema">01 · DOMAIN → SCHEMA — the design method</a>
-- <a href="#02--relationship-types">02 · RELATIONSHIP TYPES — where the FK lives</a>
-- <a href="#03--application-layers">03 · APPLICATION LAYERS — layered architecture</a>
-- <a href="#04--normalization">04 · NORMALIZATION — one truth for one fact</a>
-- <a href="#05--migrations">05 · MIGRATIONS — Git for the DB schema</a></p>
+<p><strong>Architectural foundation</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--domain--schema">01 · DOMAIN → SCHEMA — the design method</a></li>
+<li><a href="#02--relationship-types">02 · RELATIONSHIP TYPES — where the FK lives</a></li>
+<li><a href="#03--application-layers">03 · APPLICATION LAYERS — layered architecture</a></li>
+<li><a href="#04--normalization">04 · NORMALIZATION — one truth for one fact</a></li>
+<li><a href="#05--migrations">05 · MIGRATIONS — Git for the DB schema</a></li>
+</ul>
 <p>🔬 <strong><a href="../../labs/orm_lab/">ORM laboratory</a></strong> — find the N+1 in real code, turn on the SQL log and compare the queries</p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--from-domain-to-schema">Step 0 — From domain to schema (the right start)</a>
-2. <a href="#step-1--designing-the-domain">Step 1 — Designing the domain: what we are building</a>
-3. <a href="#step-2--entities-and-relationships">Step 2 — Identifying entities and relationships</a>
-4. <a href="#step-3--er-diagrams">Step 3 — ER diagrams (table schemas)</a>
-5. <a href="#step-4--django-models">Step 4 — Writing Django models</a>
-6. <a href="#step-5--migrations">Step 5 — Migrations: schema → database</a>
-7. <a href="#step-6--running-with-sqlite">Step 6 — First run with SQLite</a>
-8. <a href="#step-7--architecture-services--selectors">Step 7 — Architecture: Services &amp; Selectors</a>
-9. <a href="#step-8--views-and-templates">Step 8 — Views and templates</a>
-10. <a href="#step-9--querysets">Step 9 — QuerySet API: basic queries</a>
-11. <a href="#step-10--postgresql">Step 10 — Switching from SQLite to PostgreSQL</a>
-12. <a href="#file-structure">Project file structure</a></p>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--from-domain-to-schema">Step 0 — From domain to schema (the right start)</a></li>
+<li><a href="#step-1--designing-the-domain">Step 1 — Designing the domain: what we are building</a></li>
+<li><a href="#step-2--entities-and-relationships">Step 2 — Identifying entities and relationships</a></li>
+<li><a href="#step-3--er-diagrams">Step 3 — ER diagrams (table schemas)</a></li>
+<li><a href="#step-4--django-models">Step 4 — Writing Django models</a></li>
+<li><a href="#step-5--migrations">Step 5 — Migrations: schema → database</a></li>
+<li><a href="#step-6--running-with-sqlite">Step 6 — First run with SQLite</a></li>
+<li><a href="#step-7--architecture-services--selectors">Step 7 — Architecture: Services &amp; Selectors</a></li>
+<li><a href="#step-8--views-and-templates">Step 8 — Views and templates</a></li>
+<li><a href="#step-9--querysets">Step 9 — QuerySet API: basic queries</a></li>
+<li><a href="#step-10--postgresql">Step 10 — Switching from SQLite to PostgreSQL</a></li>
+<li><a href="#file-structure">Project file structure</a></li>
+</ol>
 <hr />
 <h2 id="01--domain--schema">01 · DOMAIN → SCHEMA<a class="headerlink" href="#01--domain--schema" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -3255,19 +3259,23 @@ that are not there yet, in the <strong>topological order</strong> of dependencie
 <hr />
 <h2 id="step-7--architecture-services--selectors">Step 7 — Architecture: Services &amp; Selectors<a class="headerlink" href="#step-7--architecture-services--selectors" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Detailed documentation (read separately):</strong>
-- <a href="../../06_application_architecture/services_selectors_full/">Services and Selectors</a> — the full architecture: View→Service→Selector→ORM, data flow, anti-patterns, a responsibility table
-- <a href="../../06_application_architecture/django_selectors_full/">Selectors (in depth)</a> — an in-depth look at Selectors: CQRS-light, naming convention, QuerySet vs evaluated list, centralizing N+1
-- <a href="../../06_application_architecture/django_services_full/">Services (in depth)</a> — an in-depth look at Services: stateless functions, <code>@transaction.atomic</code>, <code>on_commit()</code>, Celery as a transport layer</p>
+<p><strong>Detailed documentation (read separately):</strong></p>
+<ul>
+<li><a href="../../06_application_architecture/services_selectors_full/">Services and Selectors</a> — the full architecture: View→Service→Selector→ORM, data flow, anti-patterns, a responsibility table</li>
+<li><a href="../../06_application_architecture/django_selectors_full/">Selectors (in depth)</a> — an in-depth look at Selectors: CQRS-light, naming convention, QuerySet vs evaluated list, centralizing N+1</li>
+<li><a href="../../06_application_architecture/django_services_full/">Services (in depth)</a> — an in-depth look at Services: stateless functions, <code>@transaction.atomic</code>, <code>on_commit()</code>, Celery as a transport layer</li>
+</ul>
 </blockquote>
 <hr />
 <blockquote>
 <p><strong>🧠 Mental model:</strong> A View is a <strong>traffic controller</strong>, not a worker. It accepts an HTTP request, delegates the work and returns a response. If a View runs all the DB queries itself, it is a "fat view", and a month later the code becomes unreadable. Selector = reading. Service = writing/changing.</p>
 <p><strong>📚 Why Services/Selectors:</strong> The same DB query is needed in a View, in a Celery task, in an API, in a test. Without a Selector you copy the QuerySet into 10 places. Change the business logic → 10 places to update. With a Selector → 1 function.</p>
-<p><strong>🌐 Architectural split:</strong>
-- <code>selectors.py</code> — ONLY reading (SELECT). No INSERT/UPDATE/DELETE.
-- <code>services.py</code> — ONLY writing (CREATE/UPDATE/DELETE). No direct SELECTs in the View.
-- <code>views.py</code> — ONLY HTTP logic. Calls selectors and services.</p>
+<p><strong>🌐 Architectural split:</strong></p>
+<ul>
+<li><code>selectors.py</code> — ONLY reading (SELECT). No INSERT/UPDATE/DELETE.</li>
+<li><code>services.py</code> — ONLY writing (CREATE/UPDATE/DELETE). No direct SELECTs in the View.</li>
+<li><code>views.py</code> — ONLY HTTP logic. Calls selectors and services.</li>
+</ul>
 <p><strong>❌ Common mistake:</strong> <code>Note.objects.filter(user=user)</code> directly in a View is a violation. All QuerySets → into selectors.</p>
 </blockquote>
 <hr />

@@ -6312,10 +6312,12 @@ and delegates execution to a Service.</p>
 <a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="n">recipient_list</span><span class="o">=</span><span class="p">[</span><span class="n">event</span><span class="o">.</span><span class="n">created_by</span><span class="o">.</span><span class="n">email</span><span class="p">],</span>
 <a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    <span class="p">)</span>
 </code></pre></div>
-<p><strong>Problems:</strong>
-- The logic cannot be called from a View or the CLI without Celery
-- It cannot be tested without starting a worker
-- On retry, the whole pipeline runs again</p>
+<p><strong>Problems:</strong></p>
+<ul>
+<li>The logic cannot be called from a View or the CLI without Celery</li>
+<li>It cannot be tested without starting a worker</li>
+<li>On retry, the whole pipeline runs again</li>
+</ul>
 <h3 id="correct-the-task-delegates-to-a-service">Correct: the task delegates to a service<a class="headerlink" href="#correct-the-task-delegates-to-a-service" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># GOOD — the task only transports the call</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nd">@shared_task</span>

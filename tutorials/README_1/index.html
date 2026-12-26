@@ -2346,9 +2346,11 @@ Django включає вбудовані додатки (<code>django.contrib.au
 <h3 id="крок-8--перевір-що-сервер-і-адмін-запускаються">Крок 8 — Перевір що сервер і адмін запускаються<a class="headerlink" href="#крок-8--перевір-що-сервер-і-адмін-запускаються" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
 </code></pre></div>
-<p>Відкрий браузер:
-- <strong>http://localhost:8000/</strong> → стартова сторінка Django (ракета)
-- <strong>http://localhost:8000/admin/</strong> → адмін-панель, введи логін з Кроку 7</p>
+<p>Відкрий браузер:</p>
+<ul>
+<li><strong>http://localhost:8000/</strong> → стартова сторінка Django (ракета)</li>
+<li><strong>http://localhost:8000/admin/</strong> → адмін-панель, введи логін з Кроку 7</li>
+</ul>
 <p>якщо є проблеми перевр чи не зайняти 8000 порт на твоїй машині іншими додатками.</p>
 <p>Зупини сервер: <code>Ctrl + C</code></p>
 <hr />
@@ -2394,10 +2396,12 @@ Django знає про додаток тільки якщо він є в <code>I
 <a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="s2">"Це моя перша сторінка на Django!"</span><span class="p">)</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Що таке view-функція?</strong>
-- Приймає <code>request</code> (HTTP-запит від браузера)
-- Виконує якусь логіку
-- Повертає <code>HttpResponse</code> (відповідь браузеру)</p>
+<p><strong>Що таке view-функція?</strong></p>
+<ul>
+<li>Приймає <code>request</code> (HTTP-запит від браузера)</li>
+<li>Виконує якусь логіку</li>
+<li>Повертає <code>HttpResponse</code> (відповідь браузеру)</li>
+</ul>
 <p><code>HttpResponse("текст")</code> — найпростіша відповідь: просто текст.</p>
 </blockquote>
 <hr />
@@ -2416,11 +2420,13 @@ Django знає про додаток тільки якщо він є в <code>I
 <a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="p">]</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Що тут відбувається?</strong>
-- <code>app_name = "hello_app"</code> — ім'я простору імен (namespace) цього додатку
-- <code>path('', views.index)</code> — запит на <code>/</code> → виклик <code>views.index</code>
-- <code>path('about/', views.about)</code> — запит на <code>/about/</code> → виклик <code>views.about</code>
-- <code>name='index'</code> — ім'я маршруту всередині namespace</p>
+<p><strong>Що тут відбувається?</strong></p>
+<ul>
+<li><code>app_name = "hello_app"</code> — ім'я простору імен (namespace) цього додатку</li>
+<li><code>path('', views.index)</code> — запит на <code>/</code> → виклик <code>views.index</code></li>
+<li><code>path('about/', views.about)</code> — запит на <code>/about/</code> → виклик <code>views.about</code></li>
+<li><code>name='index'</code> — ім'я маршруту всередині namespace</li>
+</ul>
 </blockquote>
 <hr />
 <h3 id="крок-13--підключи-маршрути-до-головного-urlspy">Крок 13 — Підключи маршрути до головного urls.py<a class="headerlink" href="#крок-13--підключи-маршрути-до-головного-urlspy" title="Permanent link">&para;</a></h3>
@@ -2630,11 +2636,13 @@ Django знає про додаток тільки якщо він є в <code>I
 <p>Кожна дія в адмін-панелі автоматично логується:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>http://127.0.0.1:8000/admin/ → Recent actions (права колонка)
 </code></pre></div>
-<p>Зберігається в таблиці <code>django_admin_log</code>:
-- хто зробив дію (user)
-- що зробив (added / changed / deleted)
-- який об'єкт (content_type + object_id)
-- коли (action_time)</p>
+<p>Зберігається в таблиці <code>django_admin_log</code>:</p>
+<ul>
+<li>хто зробив дію (user)</li>
+<li>що зробив (added / changed / deleted)</li>
+<li>який об'єкт (content_type + object_id)</li>
+<li>коли (action_time)</li>
+</ul>
 <hr />
 <h3 id="як-додати-свої-моделі-в-адмін">Як додати свої моделі в адмін<a class="headerlink" href="#як-додати-свої-моделі-в-адмін" title="Permanent link">&para;</a></h3>
 <p>Щоб твої моделі (наприклад <code>Article</code>) з'явились в адмін-панелі,
@@ -3184,10 +3192,12 @@ Python-клас з таблицею в базі даних.</p>
 <a id="__codelineno-61-15" name="__codelineno-61-15" href="#__codelineno-61-15"></a>
 <a id="__codelineno-61-16" name="__codelineno-61-16" href="#__codelineno-61-16"></a>5. HttpResponse(HTML) → браузер рендерить сторінку
 </code></pre></div>
-<p>Це і є <strong>MVT архітектура</strong> Django:
-- <strong>M</strong> (Model) — <code>Note</code> у <code>models.py</code> — зберігає дані
-- <strong>V</strong> (View) — <code>note_list</code> у <code>views.py</code> — отримує дані, вирішує що показати
-- <strong>T</strong> (Template) — <code>note_list.html</code> — рендерить HTML</p>
+<p>Це і є <strong>MVT архітектура</strong> Django:</p>
+<ul>
+<li><strong>M</strong> (Model) — <code>Note</code> у <code>models.py</code> — зберігає дані</li>
+<li><strong>V</strong> (View) — <code>note_list</code> у <code>views.py</code> — отримує дані, вирішує що показати</li>
+<li><strong>T</strong> (Template) — <code>note_list.html</code> — рендерить HTML</li>
+</ul>
 <hr />
 <h2 id="бонус-3-django-debug-toolbar--runtime-introspection-для-django-orm">Бонус 3:  Django Debug Toolbar — Runtime Introspection для Django ORM<a class="headerlink" href="#бонус-3-django-debug-toolbar--runtime-introspection-для-django-orm" title="Permanent link">&para;</a></h2>
 <h3 id="що-таке-django-debug-toolbar">Що таке Django Debug Toolbar<a class="headerlink" href="#що-таке-django-debug-toolbar" title="Permanent link">&para;</a></h3>

@@ -5284,12 +5284,16 @@ It is a callable that accepts an <code>environ</code> dict and a <code>start_res
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="p">),</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">})</span>
 </code></pre></div>
-<p><strong>What to change here:</strong>
-- Add a new protocol (for example, <code>"lifespan"</code>) — very rarely
-- Replace <code>AuthMiddlewareStack</code> with your own middleware — if you need custom WS authentication</p>
-<p><strong>What NOT to change:</strong>
-- The order: <code>get_asgi_application()</code> always comes first
-- <code>ProtocolTypeRouter</code> — this structure is mandatory for Channels</p>
+<p><strong>What to change here:</strong></p>
+<ul>
+<li>Add a new protocol (for example, <code>"lifespan"</code>) — very rarely</li>
+<li>Replace <code>AuthMiddlewareStack</code> with your own middleware — if you need custom WS authentication</li>
+</ul>
+<p><strong>What NOT to change:</strong></p>
+<ul>
+<li>The order: <code>get_asgi_application()</code> always comes first</li>
+<li><code>ProtocolTypeRouter</code> — this structure is mandatory for Channels</li>
+</ul>
 <h3 id="notes_projectroutingpy"><code>notes_project/routing.py</code><a class="headerlink" href="#notes_projectroutingpy" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># notes_project/routing.py</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">re_path</span>
@@ -5302,10 +5306,12 @@ It is a callable that accepts an <code>environ</code> dict and a <code>start_res
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="p">),</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">]</span>
 </code></pre></div>
-<p><strong>What to change here:</strong>
-- Add a new WebSocket URL → a new line in <code>websocket_urlpatterns</code>
-- Change a URL pattern → edit the regex
-- Hook up a new Consumer → <code>consumers.NewConsumer.as_asgi()</code></p>
+<p><strong>What to change here:</strong></p>
+<ul>
+<li>Add a new WebSocket URL → a new line in <code>websocket_urlpatterns</code></li>
+<li>Change a URL pattern → edit the regex</li>
+<li>Hook up a new Consumer → <code>consumers.NewConsumer.as_asgi()</code></li>
+</ul>
 <p><strong>Do not confuse it with <code>notes_app/urls.py</code></strong> — that one is for HTTP URLs, this one is for WebSocket URLs.</p>
 <h3 id="notes_projectsettingspy--key-parameters"><code>notes_project/settings.py</code> — key parameters<a class="headerlink" href="#notes_projectsettingspy--key-parameters" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># settings.py — what relates to ASGI:</span>
@@ -5418,9 +5424,11 @@ It is a callable that accepts an <code>environ</code> dict and a <code>start_res
 </code></pre></div>
 <hr />
 <h2 id="more-on-async">More on async<a class="headerlink" href="#more-on-async" title="Permanent link">&para;</a></h2>
-<p>More about Channels, async consumers and WebSocket:
-- <a href="../../tutorials/07_async/">07 — Async and the WebSocket chat</a>
-- <a href="../../09_async_and_realtime/">Async and Realtime</a></p>
+<p>More about Channels, async consumers and WebSocket:</p>
+<ul>
+<li><a href="../../tutorials/07_async/">07 — Async and the WebSocket chat</a></li>
+<li><a href="../../09_async_and_realtime/">Async and Realtime</a></li>
+</ul>
 <hr />
 <p><strong>Next →</strong> <a href="../project_structure_full/">Project structure</a> — the protocols are clear; now, which project files are responsible for what: <code>settings.py</code>, <code>urls.py</code>, <code>asgi.py</code>, the apps.</p>
 

@@ -1842,11 +1842,13 @@
 <p>Restore the async HTTP demo or fix the Docker production blockers.</p>
 <h3 id="option-a-async-http-demo">Option A: Async HTTP demo<a class="headerlink" href="#option-a-async-http-demo" title="Permanent link">&para;</a></h3>
 <p>Current state: <code>async_views.py</code>, <code>async_selectors.py</code>, <code>async_services.py</code> are absent from the working tree.</p>
-<p>Implement an async view for the note list:
-- Use <code>async def note_list_async(request)</code>.
-- Wrap the ORM calls with <code>database_sync_to_async</code>.
-- Register the URL.
-- Write a test.</p>
+<p>Implement an async view for the note list:</p>
+<ul>
+<li>Use <code>async def note_list_async(request)</code>.</li>
+<li>Wrap the ORM calls with <code>database_sync_to_async</code>.</li>
+<li>Register the URL.</li>
+<li>Write a test.</li>
+</ul>
 <h3 id="option-b-production-docker">Option B: Production Docker<a class="headerlink" href="#option-b-production-docker" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Move <code>SECRET_KEY</code> into an environment variable.</li>

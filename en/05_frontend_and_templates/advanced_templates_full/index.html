@@ -6803,10 +6803,12 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 </ul>
 <hr />
 <h2 id="4-vite--manifeststaticfilesstorage--a-modern-asset-pipeline">§4. Vite + ManifestStaticFilesStorage — A Modern Asset Pipeline<a class="headerlink" href="#4-vite--manifeststaticfilesstorage--a-modern-asset-pipeline" title="Permanent link">&para;</a></h2>
-<p>Why not just <code>{% load static %}</code> and link the files directly? Here is why:
-- Modern CSS: Sass/SCSS has to be compiled into plain CSS
-- Modern JS: TypeScript has to be compiled, ES modules have to be bundled
-- Production optimization: minification, code splitting, content hashing (cache busting)</p>
+<p>Why not just <code>{% load static %}</code> and link the files directly? Here is why:</p>
+<ul>
+<li>Modern CSS: Sass/SCSS has to be compiled into plain CSS</li>
+<li>Modern JS: TypeScript has to be compiled, ES modules have to be bundled</li>
+<li>Production optimization: minification, code splitting, content hashing (cache busting)</li>
+</ul>
 <p>The asset pipeline looks like this:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Development:
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>  Vite dev server on port 5173
@@ -7038,10 +7040,12 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 <hr />
 <h2 id="5-saas-dashboard-architecture">§5. SaaS Dashboard Architecture<a class="headerlink" href="#5-saas-dashboard-architecture" title="Permanent link">&para;</a></h2>
 <p>Three levels of template hierarchy work like an inheritance tree. The root level defines the skeleton, intermediate levels define the sections, and leaf templates define the content.</p>
-<p>Why this architecture scales:
-- Add a new page: just create a new leaf template that extends <code>layouts/dashboard.html</code>
-- Change the sidebar: edit <code>layouts/dashboard.html</code> once — ALL pages are updated
-- Change the HTML skeleton: edit <code>base.html</code> once — EVERY page is updated</p>
+<p>Why this architecture scales:</p>
+<ul>
+<li>Add a new page: just create a new leaf template that extends <code>layouts/dashboard.html</code></li>
+<li>Change the sidebar: edit <code>layouts/dashboard.html</code> once — ALL pages are updated</li>
+<li>Change the HTML skeleton: edit <code>base.html</code> once — EVERY page is updated</li>
+</ul>
 <p>The component philosophy: sidebar, topbar, pagination, empty_state, confirm_modal are COMPONENTS moved out into include files. Each has a single responsibility.</p>
 <h3 id="a-typical-saas-template-hierarchy">A typical SaaS template hierarchy<a class="headerlink" href="#a-typical-saas-template-hierarchy" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>templates/
@@ -7485,11 +7489,13 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 </ul>
 <hr />
 <h2 id="6-jinja2-deep-dive">§6. Jinja2 Deep Dive<a class="headerlink" href="#6-jinja2-deep-dive" title="Permanent link">&para;</a></h2>
-<p>Key concepts before the code:
-- The <code>environment()</code> factory is the equivalent of the Django template engine configuration. Register globals (functions available in all templates) and filters here.
-- Macros are a powerful Jinja2 feature. A macro is a reusable HTML function with parameters, defined right in the template. It is similar to <code>inclusion_tag</code>, but without Python code.
-- Bytecode cache — Jinja2 compiles templates into Python bytecode. Caching this bytecode saves recompiling on every request — a significant performance gain in production.
-- Streaming — for very large HTML documents (reports, exports), streaming sends the first bytes to the browser while Python is still generating the rest. The user sees content sooner.</p>
+<p>Key concepts before the code:</p>
+<ul>
+<li>The <code>environment()</code> factory is the equivalent of the Django template engine configuration. Register globals (functions available in all templates) and filters here.</li>
+<li>Macros are a powerful Jinja2 feature. A macro is a reusable HTML function with parameters, defined right in the template. It is similar to <code>inclusion_tag</code>, but without Python code.</li>
+<li>Bytecode cache — Jinja2 compiles templates into Python bytecode. Caching this bytecode saves recompiling on every request — a significant performance gain in production.</li>
+<li>Streaming — for very large HTML documents (reports, exports), streaming sends the first bytes to the browser while Python is still generating the rest. The user sees content sooner.</li>
+</ul>
 <h3 id="jinja2-environment--configuring-the-engine">Jinja2 Environment — configuring the engine<a class="headerlink" href="#jinja2-environment--configuring-the-engine" title="Permanent link">&para;</a></h3>
 <p><code>environment()</code> is a factory function that configures Jinja2 for Django. <code>env.globals.update()</code> registers Python functions as global template variables — they are available in ALL templates without importing. Note: in Jinja2 you can call <code>len(notes)</code> and <code>range(10)</code> — this is not possible in DTL:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1"># notes_app/jinja2_env.py</span>
@@ -7666,10 +7672,12 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 <div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>Traditional approach: HTML is STATIC, JavaScript makes it DYNAMIC
 <a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>HTMX approach: HTML itself IS the API. HTML fragments ARE state changes.
 </code></pre></div>
-<p>Why this is revolutionary for Django developers:
-- You stay in Python/Django templates — without context-switching into JavaScript
-- Your Django views return HTML fragments instead of JSON
-- No JavaScript framework to learn, no build system needed</p>
+<p>Why this is revolutionary for Django developers:</p>
+<ul>
+<li>You stay in Python/Django templates — without context-switching into JavaScript</li>
+<li>Your Django views return HTML fragments instead of JSON</li>
+<li>No JavaScript framework to learn, no build system needed</li>
+</ul>
 <p>The full HTMX request lifecycle:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>1. The user interacts with an element that has hx-* attributes
 <a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>2. HTMX intercepts the event (click, submit, keyup, etc.)
@@ -7792,10 +7800,12 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 <a id="__codelineno-58-6" name="__codelineno-58-6" href="#__codelineno-58-6"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'notes/list.html'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'notes'</span><span class="p">:</span> <span class="n">notes</span><span class="p">})</span>
 </code></pre></div>
 <h3 id="live-search--a-complete-example">Live search — a complete example<a class="headerlink" href="#live-search--a-complete-example" title="Permanent link">&para;</a></h3>
-<p><code>hx-trigger="keyup changed delay:300ms"</code> — let's break down each part:
-- <code>keyup</code> — the event that triggers the request
-- <code>changed</code> — only if the value has CHANGED (without it, a request is sent even when you press Shift)
-- <code>delay:300ms</code> — debounce: waits 300 ms after the last keystroke. Without it, every letter = a separate request. With debounce, the request is sent only once the user has stopped typing</p>
+<p><code>hx-trigger="keyup changed delay:300ms"</code> — let's break down each part:</p>
+<ul>
+<li><code>keyup</code> — the event that triggers the request</li>
+<li><code>changed</code> — only if the value has CHANGED (without it, a request is sent even when you press Shift)</li>
+<li><code>delay:300ms</code> — debounce: waits 300 ms after the last keystroke. Without it, every letter = a separate request. With debounce, the request is sent only once the user has stopped typing</li>
+</ul>
 <p><code>hx-target="#note-list-container"</code> specifies which element to update. The value is a CSS selector.
 <code>hx-swap="innerHTML"</code> replaces only the CONTENT of the target (not the container itself). <code>htmx-indicator</code> is a Bootstrap spinner that becomes visible automatically during an HTMX request:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>{# notes/list.html — the search input #}

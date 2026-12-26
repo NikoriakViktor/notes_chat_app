@@ -5812,10 +5812,12 @@ Print Working Directory. Показує повний поточний шлях.<
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>/<span class="w">            </span><span class="c1"># НІКОЛИ НЕ РОБИ ЦЕ</span>
 </code></pre></div>
 <p><code>-r</code> — рекурсивно (всі файли і підпапки), <code>-f</code> — без підтвердження (force). Якщо це виконати в корені файлової системи — ти знищиш всю систему без попередження.</p>
-<p><strong>Правила безпеки:</strong>
-- Завжди перевіряй шлях перед <code>rm -rf</code>
-- Використовуй <code>ls</code> спочатку, щоб побачити що буде видалено
-- На production-серверах ніколи не запускай <code>rm -rf</code> без бекапу</p>
+<p><strong>Правила безпеки:</strong></p>
+<ul>
+<li>Завжди перевіряй шлях перед <code>rm -rf</code></li>
+<li>Використовуй <code>ls</code> спочатку, щоб побачити що буде видалено</li>
+<li>На production-серверах ніколи не запускай <code>rm -rf</code> без бекапу</li>
+</ul>
 <hr />
 <h2 id="пошук-файлів">Пошук файлів<a class="headerlink" href="#пошук-файлів" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">"settings.py"</span><span class="w">              </span><span class="c1"># знайти файл по імені</span>
@@ -5850,9 +5852,11 @@ Print Working Directory. Показує повний поточний шлях.<
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>  projects/my_app/settings.py
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>  або ./projects/my_app/settings.py
 </code></pre></div>
-<p><strong>Коли використовувати:</strong>
-- Абсолютний — у скриптах і конфігурах (надійно, незалежно від cd)
-- Відносний — у терміналі для швидкої навігації</p>
+<p><strong>Коли використовувати:</strong></p>
+<ul>
+<li>Абсолютний — у скриптах і конфігурах (надійно, незалежно від cd)</li>
+<li>Відносний — у терміналі для швидкої навігації</li>
+</ul>
 <hr />
 <h2 id="типові-помилки-початківців">Типові помилки початківців<a class="headerlink" href="#типові-помилки-початківців" title="Permanent link">&para;</a></h2>
 <p><strong>Помилка 1:</strong> <code>No such file or directory</code></p>

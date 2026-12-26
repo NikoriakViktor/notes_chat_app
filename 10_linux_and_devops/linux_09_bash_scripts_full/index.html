@@ -5441,10 +5441,12 @@
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Проєкт: </span><span class="nv">$PROJECT_DIR</span><span class="s2">"</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Virtualenv: </span><span class="nv">$VENV_DIR</span><span class="s2">"</span>
 </code></pre></div>
-<p>Правила змінних у Bash:
-- Без пробілів: <code>NAME="value"</code> ✓, <code>NAME = "value"</code> ✗
-- Читати через <code>$</code>: <code>$NAME</code> або <code>${NAME}</code>
-- Лапки важливі: <code>"$NAME"</code> збереже пробіли</p>
+<p>Правила змінних у Bash:</p>
+<ul>
+<li>Без пробілів: <code>NAME="value"</code> ✓, <code>NAME = "value"</code> ✗</li>
+<li>Читати через <code>$</code>: <code>$NAME</code> або <code>${NAME}</code></li>
+<li>Лапки важливі: <code>"$NAME"</code> збереже пробіли</li>
+</ul>
 <hr />
 <h2 id="умови-ifelse">Умови (if/else)<a class="headerlink" href="#умови-ifelse" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="ch">#!/usr/bin/env bash</span>
@@ -5593,18 +5595,22 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Напиши <code>setup.sh</code> для Django-проєкту:
-1. Перевіряє наявність <code>.env</code>
-2. Створює virtualenv (якщо не існує)
-3. Встановлює залежності
-4. Виконує міграції</p>
+<p>Напиши <code>setup.sh</code> для Django-проєкту:</p>
+<ol>
+<li>Перевіряє наявність <code>.env</code></li>
+<li>Створює virtualenv (якщо не існує)</li>
+<li>Встановлює залежності</li>
+<li>Виконує міграції</li>
+</ol>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
-<p>Напиши <code>deploy.sh</code>:
-1. <code>git pull</code>
-2. <code>pip install -r requirements.txt</code>
-3. <code>python manage.py migrate</code>
-4. <code>python manage.py collectstatic --noinput</code>
-5. Перевіряє exit code кожного кроку</p>
+<p>Напиши <code>deploy.sh</code>:</p>
+<ol>
+<li><code>git pull</code></li>
+<li><code>pip install -r requirements.txt</code></li>
+<li><code>python manage.py migrate</code></li>
+<li><code>python manage.py collectstatic --noinput</code></li>
+<li>Перевіряє exit code кожного кроку</li>
+</ol>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bash<span class="w"> </span>-x<span class="w"> </span>setup.sh<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-30
 </code></pre></div>

@@ -1853,11 +1853,13 @@
 <h2 id="evaluate-and-choose-analysis-and-evaluation-level">Evaluate and choose (analysis and evaluation level)<a class="headerlink" href="#evaluate-and-choose-analysis-and-evaluation-level" title="Permanent link">&para;</a></h2>
 <h3 id="q1-websocket-vs-http-polling-where-is-the-line">Q.1. WebSocket vs HTTP Polling: where is the line?<a class="headerlink" href="#q1-websocket-vs-http-polling-where-is-the-line" title="Permanent link">&para;</a></h3>
 <p>Notes Chat App uses WebSocket for the group chat.</p>
-<p><strong>Evaluate:</strong>
-- Which feature in Notes Chat App could be implemented with polling, and would that be acceptable? (Reminders? The note list? Todo updates?)
-- With 1000 active users, how many HTTP requests/sec does polling at a 2-second interval generate? How many with WebSocket?
-- Name two scenarios where polling is <strong>better than WebSocket</strong>. Justify your answer.
-- Find where the WS connection is established in <code>group_chat.js</code>. What happens on disconnect? Is there reconnect logic?</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Which feature in Notes Chat App could be implemented with polling, and would that be acceptable? (Reminders? The note list? Todo updates?)</li>
+<li>With 1000 active users, how many HTTP requests/sec does polling at a 2-second interval generate? How many with WebSocket?</li>
+<li>Name two scenarios where polling is <strong>better than WebSocket</strong>. Justify your answer.</li>
+<li>Find where the WS connection is established in <code>group_chat.js</code>. What happens on disconnect? Is there reconnect logic?</li>
+</ul>
 <hr />
 <h3 id="q2-inmemorychannellayer-vs-redischannellayer-what-to-choose-and-when">Q.2. <code>InMemoryChannelLayer</code> vs <code>RedisChannelLayer</code>: what to choose and when?<a class="headerlink" href="#q2-inmemorychannellayer-vs-redischannellayer-what-to-choose-and-when" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Option A: In-Memory (no Redis)</span>
@@ -1875,11 +1877,13 @@
 <a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="p">}</span>
 <a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- Imagine the production server runs 3 Uvicorn workers. What happens to the chat with Option A?
-- With Option B, if Redis is unavailable, what happens to the chat?
-- Find in <code>settings.py</code> which option is active when <code>REDIS_URL</code> is present and when it is not.
-- Draw a conclusion: "Option A is appropriate when..., Option B is mandatory when..."</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Imagine the production server runs 3 Uvicorn workers. What happens to the chat with Option A?</li>
+<li>With Option B, if Redis is unavailable, what happens to the chat?</li>
+<li>Find in <code>settings.py</code> which option is active when <code>REDIS_URL</code> is present and when it is not.</li>
+<li>Draw a conclusion: "Option A is appropriate when..., Option B is mandatory when..."</li>
+</ul>
 <hr />
 <h3 id="q3-async-def-view-vs-def-view-where-is-async-justified">Q.3. <code>async def view</code> vs <code>def view</code>: where is async justified?<a class="headerlink" href="#q3-async-def-view-vs-def-view-where-is-async-justified" title="Permanent link">&para;</a></h3>
 <p>Django 5.2 supports <code>async def</code> views.</p>
@@ -1896,11 +1900,13 @@
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="p">)()</span>
 <a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'note_list.html'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'notes'</span><span class="p">:</span> <span class="n">notes</span><span class="p">})</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- Why does Notes Chat App use sync views instead of async for most views?
-- In which scenario does an async view give a real benefit for this project?
-- What makes debugging async views harder compared to sync ones?
-- Look through <code>views.py</code>: is there at least one async view? If not, why?</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Why does Notes Chat App use sync views instead of async for most views?</li>
+<li>In which scenario does an async view give a real benefit for this project?</li>
+<li>What makes debugging async views harder compared to sync ones?</li>
+<li>Look through <code>views.py</code>: is there at least one async view? If not, why?</li>
+</ul>
 
 
 

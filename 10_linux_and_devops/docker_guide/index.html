@@ -6802,11 +6802,13 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>login<span class="w">               </span><span class="c1"># увійти в Docker Hub з термінала</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span><span class="nb">logout</span><span class="w">              </span><span class="c1"># вийти</span>
 </code></pre></div>
-<p>Docker Hub містить офіційні образи для:
-- <strong>Мов</strong>: <code>python</code>, <code>node</code>, <code>golang</code>, <code>java</code>
-- <strong>БД</strong>: <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>mongodb</code>
-- <strong>Веб-серверів</strong>: <code>nginx</code>, <code>traefik</code>, <code>caddy</code>
-- <strong>Ваших власних додатків</strong>: завантаженних командою <code>docker push</code></p>
+<p>Docker Hub містить офіційні образи для:</p>
+<ul>
+<li><strong>Мов</strong>: <code>python</code>, <code>node</code>, <code>golang</code>, <code>java</code></li>
+<li><strong>БД</strong>: <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>mongodb</code></li>
+<li><strong>Веб-серверів</strong>: <code>nginx</code>, <code>traefik</code>, <code>caddy</code></li>
+<li><strong>Ваших власних додатків</strong>: завантаженних командою <code>docker push</code></li>
+</ul>
 <hr />
 <h2 id="1-що-таке-docker-ментальна-модель">1. Що таке Docker (ментальна модель)<a class="headerlink" href="#1-що-таке-docker-ментальна-модель" title="Permanent link">&para;</a></h2>
 <h3 id="проблема-яку-вирішує-docker">Проблема, яку вирішує Docker<a class="headerlink" href="#проблема-яку-вирішує-docker" title="Permanent link">&para;</a></h3>
@@ -6818,10 +6820,12 @@
 <p>Docker вирішує це, пакуючи не тільки ваш код — але й <strong>усе виконавче середовище</strong>, від якого залежить ваш код.</p>
 <h3 id="правильна-ментальна-модель-вантажний-контейнер">Правильна ментальна модель: Вантажний контейнер<a class="headerlink" href="#правильна-ментальна-модель-вантажний-контейнер" title="Permanent link">&para;</a></h3>
 <p>До контейнерних перевезень вантаж завантажували на кораблі як окремі предмети. Завантаження та розвантаження було повільним, ненадійним і різним у кожному порту.</p>
-<p>Винахід <strong>стандартизованого вантажного контейнера</strong> змінив все:
-- <strong>Один і той самий контейнер</strong> підходить для будь-якого корабля, вантажівки або крана
-- Вміст не залежить від транспортного засобу
-- Транспортний засіб не залежить від вмісту</p>
+<p>Винахід <strong>стандартизованого вантажного контейнера</strong> змінив все:</p>
+<ul>
+<li><strong>Один і той самий контейнер</strong> підходить для будь-якого корабля, вантажівки або крана</li>
+<li>Вміст не залежить від транспортного засобу</li>
+<li>Транспортний засіб не залежить від вмісту</li>
+</ul>
 <p>Docker — це саме так, але для програмного забезпечення:</p>
 <table>
 <thead>
@@ -6906,14 +6910,18 @@
 <h3 id="21-image-образ">2.1 Image (Образ)<a class="headerlink" href="#21-image-образ" title="Permanent link">&para;</a></h3>
 <p><strong>Визначення:</strong> Docker-образ — це <strong>незмінний, шарований знімок файлової системи</strong>, що містить усе необхідне для запуску додатку: бібліотеки ОС, runtime, залежності, код додатку та команду запуску.</p>
 <p><strong>Ментальна модель:</strong> Образ — це <strong>рецепт</strong> (або клас в ООП). Він визначає, як виглядатиме контейнер, але сам нічого не запускає.</p>
-<p><strong>Роль у системі:</strong>
-- Будується один раз, запускається багато разів
-- Зберігається у реєстрах (Docker Hub, AWS ECR, GitHub Container Registry)
-- Ідентифікується назвою + тегом: <code>python:3.11-slim</code>, <code>nginx:1.25</code>, <code>myapp:v2.3</code></p>
-<p><strong>Зв'язок з іншими:</strong>
-- <code>Dockerfile</code> → збирає → <code>Image</code>
-- <code>Image</code> → інстанціюється у → <code>Container</code>
-- Образи складаються з <strong>шарів</strong> — кожна інструкція <code>RUN</code>, <code>COPY</code>, <code>ADD</code> у Dockerfile створює новий шар</p>
+<p><strong>Роль у системі:</strong></p>
+<ul>
+<li>Будується один раз, запускається багато разів</li>
+<li>Зберігається у реєстрах (Docker Hub, AWS ECR, GitHub Container Registry)</li>
+<li>Ідентифікується назвою + тегом: <code>python:3.11-slim</code>, <code>nginx:1.25</code>, <code>myapp:v2.3</code></li>
+</ul>
+<p><strong>Зв'язок з іншими:</strong></p>
+<ul>
+<li><code>Dockerfile</code> → збирає → <code>Image</code></li>
+<li><code>Image</code> → інстанціюється у → <code>Container</code></li>
+<li>Образи складаються з <strong>шарів</strong> — кожна інструкція <code>RUN</code>, <code>COPY</code>, <code>ADD</code> у Dockerfile створює новий шар</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Архітектура шарів образу:
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Шар 4: COPY app/ /app          ← ваш код (змінюється часто)
@@ -6926,11 +6934,13 @@
 <h3 id="22-container-контейнер">2.2 Container (Контейнер)<a class="headerlink" href="#22-container-контейнер" title="Permanent link">&para;</a></h3>
 <p><strong>Визначення:</strong> Контейнер — це <strong>запущений екземпляр образу</strong>. Це ізольований процес на ОС хоста з власною файловою системою, мережевим інтерфейсом і простором процесів.</p>
 <p><strong>Ментальна модель:</strong> Якщо образ — це клас, то контейнер — це <strong>об'єкт</strong> — екземпляр, створений з цього класу. З одного образу можна створити багато контейнерів.</p>
-<p><strong>Роль у системі:</strong>
-- Виконує реальне навантаження
-- Має <strong>шар запису</strong> поверх незмінних шарів образу
-- За замовчуванням <strong>ефемерний</strong> — після зупинки та видалення всі записані дані втрачаються
-- Має lifecycle: <code>created → running → paused → stopped → removed</code></p>
+<p><strong>Роль у системі:</strong></p>
+<ul>
+<li>Виконує реальне навантаження</li>
+<li>Має <strong>шар запису</strong> поверх незмінних шарів образу</li>
+<li>За замовчуванням <strong>ефемерний</strong> — після зупинки та видалення всі записані дані втрачаються</li>
+<li>Має lifecycle: <code>created → running → paused → stopped → removed</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Контейнер = Шари образу (незмінні) + Шар запису (ефемерний)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>┌──────────────────────────────────┐
@@ -6946,10 +6956,12 @@
 <h3 id="23-volume-том">2.3 Volume (Том)<a class="headerlink" href="#23-volume-том" title="Permanent link">&para;</a></h3>
 <p><strong>Визначення:</strong> Docker volume — це <strong>керований механізм зберігання</strong>, що існує поза шаром запису контейнера. Дані у volume зберігаються навіть після видалення контейнера.</p>
 <p><strong>Ментальна модель:</strong> Volume — це <strong>USB-флешка</strong>, яку ви підключаєте до контейнера. Контейнер можна видалити, але USB-флешка — і її дані — залишаються.</p>
-<p><strong>Роль у системі:</strong>
-- Зберігає постійні дані: бази даних, завантажені файли, логи
-- Може бути спільним для кількох контейнерів
-- Управляється Docker (зберігається у <code>/var/lib/docker/volumes/</code> на Linux)</p>
+<p><strong>Роль у системі:</strong></p>
+<ul>
+<li>Зберігає постійні дані: бази даних, завантажені файли, логи</li>
+<li>Може бути спільним для кількох контейнерів</li>
+<li>Управляється Docker (зберігається у <code>/var/lib/docker/volumes/</code> на Linux)</li>
+</ul>
 <p><strong>Типи:</strong></p>
 <table>
 <thead>
@@ -6981,10 +6993,12 @@
 <h3 id="24-network-мережа">2.4 Network (Мережа)<a class="headerlink" href="#24-network-мережа" title="Permanent link">&para;</a></h3>
 <p><strong>Визначення:</strong> Docker network — це <strong>шар віртуальної мережі</strong>, що дозволяє контейнерам спілкуватися між собою та із зовнішнім світом.</p>
 <p><strong>Ментальна модель:</strong> Мережа — це <strong>приватна офісна LAN</strong>. Контейнери в одній мережі можуть звертатися один до одного за іменем сервісу (як за hostname). Контейнери в різних мережах ізольовані.</p>
-<p><strong>Роль у системі:</strong>
-- Забезпечує комунікацію між сервісами (API → База даних)
-- Ізолює середовища (продакшн і стейджинг-контейнери не бачать один одного)
-- Контролює, що доступно з хост-машини (опубліковані порти)</p>
+<p><strong>Роль у системі:</strong></p>
+<ul>
+<li>Забезпечує комунікацію між сервісами (API → База даних)</li>
+<li>Ізолює середовища (продакшн і стейджинг-контейнери не бачать один одного)</li>
+<li>Контролює, що доступно з хост-машини (опубліковані порти)</li>
+</ul>
 <p><strong>Вбудовані драйвери мереж:</strong></p>
 <table>
 <thead>
@@ -7049,9 +7063,11 @@ CLI спілкується з <strong>Docker Daemon</strong> (<code>dockerd</cod
 <p><strong>4. Images → Containers</strong><br />
 Daemon використовує образи як незмінні базові шари. Під час запуску контейнера Docker додає тонкий шар запису поверх шарів образу.</p>
 <p><strong>5. Containers → Volumes &amp; Networks</strong><br />
-Запущені контейнери взаємодіють із зовнішнім світом через:
-- <strong>Volumes</strong> — для читання/запису постійних даних
-- <strong>Networks</strong> — для спілкування з іншими контейнерами або публікації портів на хості</p>
+Запущені контейнери взаємодіють із зовнішнім світом через:</p>
+<ul>
+<li><strong>Volumes</strong> — для читання/запису постійних даних</li>
+<li><strong>Networks</strong> — для спілкування з іншими контейнерами або публікації портів на хості</li>
+</ul>
 <hr />
 <h2 id="4-робочий-процес-docker-реальний-lifecycle">4. Робочий процес Docker (реальний lifecycle)<a class="headerlink" href="#4-робочий-процес-docker-реальний-lifecycle" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -7289,11 +7305,13 @@ Daemon використовує образи як незмінні базові 
 <a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    + Celery worker
 <a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    + Nginx reverse proxy
 </code></pre></div>
-<p>Управління цим за допомогою окремих команд <code>docker run</code> — болісне:
-- Потрібно пам'ятати точні прапори для кожного сервісу
-- Потрібно вручну створювати мережі та volumes
-- Запуск/зупинка вимагають виконання 5+ команд у правильному порядку
-- Змінні середовища та секрети потрібно передавати вручну кожного разу</p>
+<p>Управління цим за допомогою окремих команд <code>docker run</code> — болісне:</p>
+<ul>
+<li>Потрібно пам'ятати точні прапори для кожного сервісу</li>
+<li>Потрібно вручну створювати мережі та volumes</li>
+<li>Запуск/зупинка вимагають виконання 5+ команд у правильному порядку</li>
+<li>Змінні середовища та секрети потрібно передавати вручну кожного разу</li>
+</ul>
 <p>Docker Compose вирішує це за допомогою <strong>єдиного <code>docker-compose.yml</code></strong>, що декларативно визначає всі сервіси, їх конфігурацію та спосіб з'єднання.</p>
 <pre class="mermaid"><code>flowchart TD
     Nginx["Nginx&lt;br&gt;Порт 80/443"]
@@ -7578,11 +7596,13 @@ Daemon використовує образи як незмінні базові 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1"># Після тижнів розробки перевірте використання диска:</span>
 <a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>docker<span class="w"> </span>system<span class="w"> </span>df
 </code></pre></div>
-<p>Поширені причини роздування диска:
-- <strong>Зупинені контейнери</strong>, що накопичуються з кожного <code>docker run</code> без <code>--rm</code>
-- <strong>Dangling образи</strong> — проміжні шари від повторних збірок (з іменем <code>&lt;none&gt;:&lt;none&gt;</code>)
-- <strong>Старі named volumes</strong> від видалених проектів
-- <strong>Кеш збірки</strong> від <code>docker build</code></p>
+<p>Поширені причини роздування диска:</p>
+<ul>
+<li><strong>Зупинені контейнери</strong>, що накопичуються з кожного <code>docker run</code> без <code>--rm</code></li>
+<li><strong>Dangling образи</strong> — проміжні шари від повторних збірок (з іменем <code>&lt;none&gt;:&lt;none&gt;</code>)</li>
+<li><strong>Старі named volumes</strong> від видалених проектів</li>
+<li><strong>Кеш збірки</strong> від <code>docker build</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="c1"># Команди регулярного технічного обслуговування:</span>
 <a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>docker<span class="w"> </span>container<span class="w"> </span>prune<span class="w">          </span><span class="c1"># видалити зупинені контейнери</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>docker<span class="w"> </span>image<span class="w"> </span>prune<span class="w">              </span><span class="c1"># видалити dangling образи</span>

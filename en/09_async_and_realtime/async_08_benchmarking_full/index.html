@@ -5727,10 +5727,12 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>locust<span class="w"> </span>-f<span class="w"> </span>locustfile.py<span class="w"> </span>--host<span class="o">=</span>http://localhost:8000
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Open http://localhost:8089 and start the test</span>
 </code></pre></div>
-<p>Test parameters:
-- Users: 100–500
-- Spawn rate: 10 users/sec
-- Duration: 60 seconds</p>
+<p>Test parameters:</p>
+<ul>
+<li>Users: 100–500</li>
+<li>Spawn rate: 10 users/sec</li>
+<li>Duration: 60 seconds</li>
+</ul>
 <hr />
 <h2 id="sync-vs-async-a-typical-timeline">Sync vs Async: a typical timeline<a class="headerlink" href="#sync-vs-async-a-typical-timeline" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
@@ -5809,9 +5811,11 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Spin up a simple mock API (you can use <code>python -m http.server</code> or FastAPI). Write two Django endpoints:
-- <code>/sync/</code> — a sync view with <code>requests.get()</code> to the mock API
-- <code>/async/</code> — an async view with <code>httpx.AsyncClient()</code></p>
+<p>Spin up a simple mock API (you can use <code>python -m http.server</code> or FastAPI). Write two Django endpoints:</p>
+<ul>
+<li><code>/sync/</code> — a sync view with <code>requests.get()</code> to the mock API</li>
+<li><code>/async/</code> — an async view with <code>httpx.AsyncClient()</code></li>
+</ul>
 <p>Run both under <code>uvicorn</code>. Test them with Apache Bench or locust.</p>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
 <p>Write two Django views, one with <code>asyncio.sleep(0.5)</code> and one with <code>time.sleep(0.5)</code>. Run a load test and compare RPS. Explain the result.</p>

@@ -6802,11 +6802,13 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>login<span class="w">               </span><span class="c1"># log in to Docker Hub from the terminal</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span><span class="nb">logout</span><span class="w">              </span><span class="c1"># log out</span>
 </code></pre></div>
-<p>Docker Hub contains official images for:
-- <strong>Languages</strong>: <code>python</code>, <code>node</code>, <code>golang</code>, <code>java</code>
-- <strong>Databases</strong>: <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>mongodb</code>
-- <strong>Web servers</strong>: <code>nginx</code>, <code>traefik</code>, <code>caddy</code>
-- <strong>Your own applications</strong>: uploaded with the <code>docker push</code> command</p>
+<p>Docker Hub contains official images for:</p>
+<ul>
+<li><strong>Languages</strong>: <code>python</code>, <code>node</code>, <code>golang</code>, <code>java</code></li>
+<li><strong>Databases</strong>: <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>mongodb</code></li>
+<li><strong>Web servers</strong>: <code>nginx</code>, <code>traefik</code>, <code>caddy</code></li>
+<li><strong>Your own applications</strong>: uploaded with the <code>docker push</code> command</li>
+</ul>
 <hr />
 <h2 id="1-what-docker-is-the-mental-model">1. What Docker Is (the mental model)<a class="headerlink" href="#1-what-docker-is-the-mental-model" title="Permanent link">&para;</a></h2>
 <h3 id="the-problem-docker-solves">The problem Docker solves<a class="headerlink" href="#the-problem-docker-solves" title="Permanent link">&para;</a></h3>
@@ -6818,10 +6820,12 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <p>Docker solves this by packaging not just your code — but <strong>the entire runtime environment</strong> your code depends on.</p>
 <h3 id="the-right-mental-model-the-shipping-container">The right mental model: the shipping container<a class="headerlink" href="#the-right-mental-model-the-shipping-container" title="Permanent link">&para;</a></h3>
 <p>Before containerized shipping, cargo was loaded onto ships as individual items. Loading and unloading was slow, unreliable, and different in every port.</p>
-<p>The invention of the <strong>standardized shipping container</strong> changed everything:
-- <strong>The same container</strong> fits any ship, truck, or crane
-- The contents don't depend on the vehicle
-- The vehicle doesn't depend on the contents</p>
+<p>The invention of the <strong>standardized shipping container</strong> changed everything:</p>
+<ul>
+<li><strong>The same container</strong> fits any ship, truck, or crane</li>
+<li>The contents don't depend on the vehicle</li>
+<li>The vehicle doesn't depend on the contents</li>
+</ul>
 <p>Docker is exactly that, but for software:</p>
 <table>
 <thead>
@@ -6906,14 +6910,18 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <h3 id="21-image">2.1 Image<a class="headerlink" href="#21-image" title="Permanent link">&para;</a></h3>
 <p><strong>Definition:</strong> A Docker image is an <strong>immutable, layered filesystem snapshot</strong> that contains everything needed to run an application: OS libraries, the runtime, dependencies, application code, and the startup command.</p>
 <p><strong>Mental model:</strong> An image is a <strong>recipe</strong> (or a class in OOP). It defines what a container will look like, but doesn't run anything by itself.</p>
-<p><strong>Role in the system:</strong>
-- Built once, run many times
-- Stored in registries (Docker Hub, AWS ECR, GitHub Container Registry)
-- Identified by name + tag: <code>python:3.11-slim</code>, <code>nginx:1.25</code>, <code>myapp:v2.3</code></p>
-<p><strong>Relationship to the others:</strong>
-- <code>Dockerfile</code> → builds → <code>Image</code>
-- <code>Image</code> → is instantiated into → <code>Container</code>
-- Images consist of <strong>layers</strong> — every <code>RUN</code>, <code>COPY</code>, <code>ADD</code> instruction in a Dockerfile creates a new layer</p>
+<p><strong>Role in the system:</strong></p>
+<ul>
+<li>Built once, run many times</li>
+<li>Stored in registries (Docker Hub, AWS ECR, GitHub Container Registry)</li>
+<li>Identified by name + tag: <code>python:3.11-slim</code>, <code>nginx:1.25</code>, <code>myapp:v2.3</code></li>
+</ul>
+<p><strong>Relationship to the others:</strong></p>
+<ul>
+<li><code>Dockerfile</code> → builds → <code>Image</code></li>
+<li><code>Image</code> → is instantiated into → <code>Container</code></li>
+<li>Images consist of <strong>layers</strong> — every <code>RUN</code>, <code>COPY</code>, <code>ADD</code> instruction in a Dockerfile creates a new layer</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Image layer architecture:
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Layer 4: COPY app/ /app          ← your code (changes often)
@@ -6926,11 +6934,13 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <h3 id="22-container">2.2 Container<a class="headerlink" href="#22-container" title="Permanent link">&para;</a></h3>
 <p><strong>Definition:</strong> A container is a <strong>running instance of an image</strong>. It is an isolated process on the host OS with its own filesystem, network interface, and process space.</p>
 <p><strong>Mental model:</strong> If an image is a class, then a container is an <strong>object</strong> — an instance created from that class. You can create many containers from one image.</p>
-<p><strong>Role in the system:</strong>
-- Runs the actual workload
-- Has a <strong>writable layer</strong> on top of the immutable image layers
-- Is <strong>ephemeral</strong> by default — after it is stopped and removed, all written data is lost
-- Has a lifecycle: <code>created → running → paused → stopped → removed</code></p>
+<p><strong>Role in the system:</strong></p>
+<ul>
+<li>Runs the actual workload</li>
+<li>Has a <strong>writable layer</strong> on top of the immutable image layers</li>
+<li>Is <strong>ephemeral</strong> by default — after it is stopped and removed, all written data is lost</li>
+<li>Has a lifecycle: <code>created → running → paused → stopped → removed</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Container = Image layers (immutable) + Writable layer (ephemeral)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>┌──────────────────────────────────┐
@@ -6946,10 +6956,12 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <h3 id="23-volume">2.3 Volume<a class="headerlink" href="#23-volume" title="Permanent link">&para;</a></h3>
 <p><strong>Definition:</strong> A Docker volume is a <strong>managed storage mechanism</strong> that lives outside the container's writable layer. Data in a volume persists even after the container is removed.</p>
 <p><strong>Mental model:</strong> A volume is a <strong>USB flash drive</strong> that you plug into a container. The container can be deleted, but the USB drive — and its data — remains.</p>
-<p><strong>Role in the system:</strong>
-- Stores persistent data: databases, uploaded files, logs
-- Can be shared between several containers
-- Managed by Docker (stored in <code>/var/lib/docker/volumes/</code> on Linux)</p>
+<p><strong>Role in the system:</strong></p>
+<ul>
+<li>Stores persistent data: databases, uploaded files, logs</li>
+<li>Can be shared between several containers</li>
+<li>Managed by Docker (stored in <code>/var/lib/docker/volumes/</code> on Linux)</li>
+</ul>
 <p><strong>Types:</strong></p>
 <table>
 <thead>
@@ -6981,10 +6993,12 @@ An experienced engineer's guide to Docker: mental models, architecture, real-wor
 <h3 id="24-network">2.4 Network<a class="headerlink" href="#24-network" title="Permanent link">&para;</a></h3>
 <p><strong>Definition:</strong> A Docker network is a <strong>virtual networking layer</strong> that lets containers communicate with each other and with the outside world.</p>
 <p><strong>Mental model:</strong> A network is a <strong>private office LAN</strong>. Containers on the same network can reach each other by service name (like a hostname). Containers on different networks are isolated.</p>
-<p><strong>Role in the system:</strong>
-- Enables communication between services (API → Database)
-- Isolates environments (production and staging containers don't see each other)
-- Controls what is reachable from the host machine (published ports)</p>
+<p><strong>Role in the system:</strong></p>
+<ul>
+<li>Enables communication between services (API → Database)</li>
+<li>Isolates environments (production and staging containers don't see each other)</li>
+<li>Controls what is reachable from the host machine (published ports)</li>
+</ul>
 <p><strong>Built-in network drivers:</strong></p>
 <table>
 <thead>
@@ -7049,9 +7063,11 @@ When you run <code>docker pull python:3.11</code> or <code>docker push myapp:v2<
 <p><strong>4. Images → Containers</strong><br />
 The daemon uses images as immutable base layers. When a container starts, Docker adds a thin writable layer on top of the image layers.</p>
 <p><strong>5. Containers → Volumes &amp; Networks</strong><br />
-Running containers interact with the outside world through:
-- <strong>Volumes</strong> — for reading/writing persistent data
-- <strong>Networks</strong> — for talking to other containers or publishing ports on the host</p>
+Running containers interact with the outside world through:</p>
+<ul>
+<li><strong>Volumes</strong> — for reading/writing persistent data</li>
+<li><strong>Networks</strong> — for talking to other containers or publishing ports on the host</li>
+</ul>
 <hr />
 <h2 id="4-the-docker-workflow-the-real-lifecycle">4. The Docker Workflow (the real lifecycle)<a class="headerlink" href="#4-the-docker-workflow-the-real-lifecycle" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -7289,11 +7305,13 @@ Running containers interact with the outside world through:
 <a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    + Celery worker
 <a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    + Nginx reverse proxy
 </code></pre></div>
-<p>Managing this with separate <code>docker run</code> commands is painful:
-- You have to remember the exact flags for each service
-- You have to create networks and volumes manually
-- Starting/stopping requires running 5+ commands in the right order
-- Environment variables and secrets have to be passed manually every time</p>
+<p>Managing this with separate <code>docker run</code> commands is painful:</p>
+<ul>
+<li>You have to remember the exact flags for each service</li>
+<li>You have to create networks and volumes manually</li>
+<li>Starting/stopping requires running 5+ commands in the right order</li>
+<li>Environment variables and secrets have to be passed manually every time</li>
+</ul>
 <p>Docker Compose solves this with a <strong>single <code>docker-compose.yml</code></strong> that declaratively defines all services, their configuration, and how they are connected.</p>
 <pre class="mermaid"><code>flowchart TD
     Nginx["Nginx&lt;br&gt;Port 80/443"]
@@ -7578,11 +7596,13 @@ Running containers interact with the outside world through:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1"># After weeks of development, check disk usage:</span>
 <a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>docker<span class="w"> </span>system<span class="w"> </span>df
 </code></pre></div>
-<p>Common causes of disk bloat:
-- <strong>Stopped containers</strong> piling up from every <code>docker run</code> without <code>--rm</code>
-- <strong>Dangling images</strong> — intermediate layers from repeated builds (named <code>&lt;none&gt;:&lt;none&gt;</code>)
-- <strong>Old named volumes</strong> from deleted projects
-- <strong>Build cache</strong> from <code>docker build</code></p>
+<p>Common causes of disk bloat:</p>
+<ul>
+<li><strong>Stopped containers</strong> piling up from every <code>docker run</code> without <code>--rm</code></li>
+<li><strong>Dangling images</strong> — intermediate layers from repeated builds (named <code>&lt;none&gt;:&lt;none&gt;</code>)</li>
+<li><strong>Old named volumes</strong> from deleted projects</li>
+<li><strong>Build cache</strong> from <code>docker build</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="c1"># Regular maintenance commands:</span>
 <a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>docker<span class="w"> </span>container<span class="w"> </span>prune<span class="w">          </span><span class="c1"># remove stopped containers</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>docker<span class="w"> </span>image<span class="w"> </span>prune<span class="w">              </span><span class="c1"># remove dangling images</span>

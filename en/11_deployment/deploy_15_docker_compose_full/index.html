@@ -5455,12 +5455,14 @@
 
 <p>What you already have: one container with Django. What this page adds: <strong>Docker Compose</strong> — the whole stack (Django, PostgreSQL, Redis, Celery) with one command.</p>
 <h2 id="why-you-need-this">Why you need this<a class="headerlink" href="#why-you-need-this" title="Permanent link">&para;</a></h2>
-<p>A Django project is not a single container. It usually consists of:
-- Django app (Gunicorn)
-- PostgreSQL
-- Redis (for Celery or caching)
-- Celery worker
-- Nginx</p>
+<p>A Django project is not a single container. It usually consists of:</p>
+<ul>
+<li>Django app (Gunicorn)</li>
+<li>PostgreSQL</li>
+<li>Redis (for Celery or caching)</li>
+<li>Celery worker</li>
+<li>Nginx</li>
+</ul>
 <p>Starting each one manually via <code>docker run</code> with long parameters is complicated and inconvenient. <strong>Docker Compose</strong> lets you describe the whole stack in one file and start everything with a single command.</p>
 <hr />
 <h2 id="a-simple-explanation">A simple explanation<a class="headerlink" href="#a-simple-explanation" title="Permanent link">&para;</a></h2>

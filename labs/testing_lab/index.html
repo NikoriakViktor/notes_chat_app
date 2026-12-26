@@ -1787,11 +1787,13 @@
 <h2 id="оціни-та-обери-рівень-аналізу-і-оцінювання">Оціни та обери (рівень аналізу і оцінювання)<a class="headerlink" href="#оціни-та-обери-рівень-аналізу-і-оцінювання" title="Permanent link">&para;</a></h2>
 <h3 id="в1-testcase-vs-transactiontestcase--у-якому-випадку-що-обрати">В.1. <code>TestCase</code> vs <code>TransactionTestCase</code> — у якому випадку що обрати?<a class="headerlink" href="#в1-testcase-vs-transactiontestcase--у-якому-випадку-що-обрати" title="Permanent link">&para;</a></h3>
 <p><strong>Сценарій:</strong> ти пишеш тест для нової фічі — нагадування (Reminder). Нагадування створюється через service, далі Celery task (гіпотетично) зберігає результат у БД у окремому worker-процесі.</p>
-<p><strong>Оціни:</strong>
-- Чому для такого сценарію <code>TestCase</code> міг би не спрацювати?
-- Знайди у <code>test_consumers.py</code> коментар або патерн, що пояснює різницю.
-- Якщо б ти тестував <code>create_reminder</code> service без Celery worker — який клас обрав би? Чому?
-- Чи є performance trade-off між <code>TestCase</code> і <code>TransactionTestCase</code>? Де він помітний?</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Чому для такого сценарію <code>TestCase</code> міг би не спрацювати?</li>
+<li>Знайди у <code>test_consumers.py</code> коментар або патерн, що пояснює різницю.</li>
+<li>Якщо б ти тестував <code>create_reminder</code> service без Celery worker — який клас обрав би? Чому?</li>
+<li>Чи є performance trade-off між <code>TestCase</code> і <code>TransactionTestCase</code>? Де він помітний?</li>
+</ul>
 <hr />
 <h3 id="в2-mock-vs-реальна-бд-у-service-тестах">В.2. Mock vs реальна БД у service-тестах<a class="headerlink" href="#в2-mock-vs-реальна-бд-у-service-тестах" title="Permanent link">&para;</a></h3>
 <p>Два підходи до тесту <code>create_note</code>:</p>
@@ -1810,19 +1812,23 @@
 <a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">services</span><span class="o">.</span><span class="n">create_note</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 <a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">mock_create</span><span class="o">.</span><span class="n">assert_called_once</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Оціни:</strong>
-- Що кожен підхід тестує насправді? Що кожен пропускає?
-- Підхід B пройде навіть якщо <code>create_note</code> зламаний (збереже у неправильну таблицю). Чому?
-- Знайди у <code>test_services.py</code> — який підхід обраний? Чому це правильне рішення для Django?
-- Сформулюй правило: «я мокую коли..., і не мокую коли...»</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Що кожен підхід тестує насправді? Що кожен пропускає?</li>
+<li>Підхід B пройде навіть якщо <code>create_note</code> зламаний (збереже у неправильну таблицю). Чому?</li>
+<li>Знайди у <code>test_services.py</code> — який підхід обраний? Чому це правильне рішення для Django?</li>
+<li>Сформулюй правило: «я мокую коли..., і не мокую коли...»</li>
+</ul>
 <hr />
 <h3 id="в3-де-тестовий-охоплення-найважливіше">В.3. Де тестовий охоплення найважливіше?<a class="headerlink" href="#в3-де-тестовий-охоплення-найважливіше" title="Permanent link">&para;</a></h3>
 <p>Notes Chat App має 200+ тестів у 7 файлах. Уявімо, що є 10 годин на написання нових тестів.</p>
-<p><strong>Оціни:</strong>
-- Які два файли/модулі потребують тестів найбільше? Аргументуй через ризик помилки і вартість.
-- В яких ситуаціях 100% code coverage не гарантує безпеку? Наведи конкретний приклад з проєкту.
-- Порівняй цінність одного IDOR-тесту (<code>test_views.py</code>) і одного <code>__str__</code> тесту (<code>test_models.py</code>). Що критичніше?
-- Напиши список із 5 тестів, яких ти б додав першими, і поясни пріоритет кожного.</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Які два файли/модулі потребують тестів найбільше? Аргументуй через ризик помилки і вартість.</li>
+<li>В яких ситуаціях 100% code coverage не гарантує безпеку? Наведи конкретний приклад з проєкту.</li>
+<li>Порівняй цінність одного IDOR-тесту (<code>test_views.py</code>) і одного <code>__str__</code> тесту (<code>test_models.py</code>). Що критичніше?</li>
+<li>Напиши список із 5 тестів, яких ти б додав першими, і поясни пріоритет кожного.</li>
+</ul>
 
 
 

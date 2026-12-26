@@ -4646,10 +4646,12 @@ It runs the preparation steps and then starts uvicorn.</p>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>  admin/css/base.css
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>  ...
 </code></pre></div>
-<p><code>collectstatic</code> runs on <strong>every</strong> <code>docker compose up</code> because:
-1. When CSS/JS changes in the code → the new files must get into the volume
-2. On the first run the staticfiles volume is empty
-3. It is an idempotent operation (always safe to run)</p>
+<p><code>collectstatic</code> runs on <strong>every</strong> <code>docker compose up</code> because:</p>
+<ol>
+<li>When CSS/JS changes in the code → the new files must get into the volume</li>
+<li>On the first run the staticfiles volume is empty</li>
+<li>It is an idempotent operation (always safe to run)</li>
+</ol>
 <hr />
 <h2 id="exec--why-not-just-uvicorn"><code>exec</code> — why not just uvicorn<a class="headerlink" href="#exec--why-not-just-uvicorn" title="Permanent link">&para;</a></h2>
 <p><strong>Without <code>exec</code>:</strong></p>
@@ -4690,10 +4692,12 @@ It runs the preparation steps and then starts uvicorn.</p>
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="c1"># Without --reload: a static launch, higher performance</span>
 </code></pre></div>
 <p>In the real <code>entrypoint.sh</code>, <code>--reload</code> is added only when <code>UVICORN_RELOAD=1</code> (the default), so for production it is enough to set <code>UVICORN_RELOAD=0</code>. The script has no <code>--workers</code> flag; you add it yourself.</p>
-<p><code>--reload</code> in production is an anti-pattern:
-- Uvicorn watches the file system → unnecessary load
-- Every write of a temp file or log → a possible restart
-- A single worker process (you cannot use <code>--workers</code> together with <code>--reload</code>)</p>
+<p><code>--reload</code> in production is an anti-pattern:</p>
+<ul>
+<li>Uvicorn watches the file system → unnecessary load</li>
+<li>Every write of a temp file or log → a possible restart</li>
+<li>A single worker process (you cannot use <code>--workers</code> together with <code>--reload</code>)</li>
+</ul>
 <hr />
 <h2 id="in-the-book">In the book<a class="headerlink" href="#in-the-book" title="Permanent link">&para;</a></h2>
 <ul>

@@ -5589,11 +5589,13 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://api.example.com/weather"</span><span class="p">)</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div>
-<p><strong>What happens:</strong>
-1. <code>requests.get()</code> is a synchronous function
-2. It blocks the OS thread until it gets a response
-3. But that OS thread is our event loop!
-4. All other async requests "hang" for the entire wait</p>
+<p><strong>What happens:</strong></p>
+<ol>
+<li><code>requests.get()</code> is a synchronous function</li>
+<li>It blocks the OS thread until it gets a response</li>
+<li>But that OS thread is our event loop!</li>
+<li>All other async requests "hang" for the entire wait</li>
+</ol>
 <p>If the external API takes 3 seconds to respond, your whole server is frozen for 3 seconds for all users.</p>
 <hr />
 <h2 id="table-requests-vs-httpx-vs-aiohttp">Table: requests vs httpx vs aiohttp<a class="headerlink" href="#table-requests-vs-httpx-vs-aiohttp" title="Permanent link">&para;</a></h2>
@@ -5679,10 +5681,12 @@
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="s2">"description"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"desc"</span><span class="p">)</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="p">})</span>
 </code></pre></div>
-<p><code>async with httpx.AsyncClient() as client</code> is the right way. The client:
-- automatically reuses connections (connection pooling)
-- is closed after the <code>async with</code> block
-- does not keep resources open</p>
+<p><code>async with httpx.AsyncClient() as client</code> is the right way. The client:</p>
+<ul>
+<li>automatically reuses connections (connection pooling)</li>
+<li>is closed after the <code>async with</code> block</li>
+<li>does not keep resources open</li>
+</ul>
 <hr />
 <h2 id="several-parallel-requests-via-gather">Several parallel requests via gather<a class="headerlink" href="#several-parallel-requests-via-gather" title="Permanent link">&para;</a></h2>
 <p>The biggest advantage of async HTTP is parallel requests:</p>
@@ -5816,14 +5820,18 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Install <code>httpx</code> (<code>pip install httpx</code>) and write an async view that:
-1. Makes a GET request to <code>https://httpbin.org/get</code>
-2. Returns a <code>JsonResponse</code> with the <code>url</code> and <code>headers</code> fields from the response</p>
+<p>Install <code>httpx</code> (<code>pip install httpx</code>) and write an async view that:</p>
+<ol>
+<li>Makes a GET request to <code>https://httpbin.org/get</code></li>
+<li>Returns a <code>JsonResponse</code> with the <code>url</code> and <code>headers</code> fields from the response</li>
+</ol>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
-<p>Write a <code>dashboard_view</code> that requests three URLs in parallel via <code>asyncio.gather()</code>:
-- <code>https://httpbin.org/delay/1</code>
-- <code>https://httpbin.org/delay/1</code>
-- <code>https://httpbin.org/delay/1</code></p>
+<p>Write a <code>dashboard_view</code> that requests three URLs in parallel via <code>asyncio.gather()</code>:</p>
+<ul>
+<li><code>https://httpbin.org/delay/1</code></li>
+<li><code>https://httpbin.org/delay/1</code></li>
+<li><code>https://httpbin.org/delay/1</code></li>
+</ul>
 <p>Measure the execution time. It should be ~1 second, not 3.</p>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
 <p>Explain: why is <code>return_exceptions=True</code> in <code>asyncio.gather()</code> important for production code? What happens without this flag if one of the three APIs is unavailable?</p>

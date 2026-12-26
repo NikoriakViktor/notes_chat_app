@@ -5522,11 +5522,13 @@
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Cookie: sessionid=abc123; csrftoken=xyz456
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Cache-Control: max-age=0
 </code></pre></div>
-<p><strong>Кожен заголовок щось означає:</strong>
-- <code>Accept:</code> — браузер каже "я розумію HTML і ще кілька форматів"
-- <code>Accept-Encoding: gzip</code> — "стискай відповідь, я розпакую"
-- <code>Cookie:</code> — session cookie і CSRF token для кожного запиту
-- <code>Cache-Control: max-age=0</code> — "не кешуй, дай свіже"</p>
+<p><strong>Кожен заголовок щось означає:</strong></p>
+<ul>
+<li><code>Accept:</code> — браузер каже "я розумію HTML і ще кілька форматів"</li>
+<li><code>Accept-Encoding: gzip</code> — "стискай відповідь, я розпакую"</li>
+<li><code>Cookie:</code> — session cookie і CSRF token для кожного запиту</li>
+<li><code>Cache-Control: max-age=0</code> — "не кешуй, дай свіже"</li>
+</ul>
 <hr />
 <h2 id="крок-5-nginx-отримує-запит">Крок 5: nginx отримує запит<a class="headerlink" href="#крок-5-nginx-отримує-запит" title="Permanent link">&para;</a></h2>
 <p>У production nginx (або в Docker стеку) стоїть між браузером і Django:</p>
@@ -5545,11 +5547,13 @@
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="kn">alias</span><span class="w"> </span><span class="s">/staticfiles/</span><span class="p">;</span><span class="w">  </span><span class="c1"># nginx сам, без Django</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>Навіщо nginx перед Django?</strong>
-- Статичні файли без навантаження на Python
-- SSL термінація (TLS decryption) — Django не знає про TLS
-- Буферизація запитів від повільних клієнтів
-- Rate limiting і security headers</p>
+<p><strong>Навіщо nginx перед Django?</strong></p>
+<ul>
+<li>Статичні файли без навантаження на Python</li>
+<li>SSL термінація (TLS decryption) — Django не знає про TLS</li>
+<li>Буферизація запитів від повільних клієнтів</li>
+<li>Rate limiting і security headers</li>
+</ul>
 <hr />
 <h2 id="крок-6-django-asgi-stack">Крок 6: Django ASGI stack<a class="headerlink" href="#крок-6-django-asgi-stack" title="Permanent link">&para;</a></h2>
 <p>Тут лише огляд шарів Django; кожен розбирається окремо: URL і views — у <a href="../../02_django_core/">Частині II</a>, selectors — у <a href="../../06_application_architecture/">Частині VI</a>.</p>

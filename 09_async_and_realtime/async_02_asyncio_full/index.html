@@ -5597,9 +5597,11 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">fetch_from_database</span><span class="p">()</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">data</span>
 </code></pre></div>
-<p><code>await</code> робить дві речі:
-1. Передає управління event loop'у
-2. Відновлює виконання, коли операція завершена — з того самого місця</p>
+<p><code>await</code> робить дві речі:</p>
+<ol>
+<li>Передає управління event loop'у</li>
+<li>Відновлює виконання, коли операція завершена — з того самого місця</li>
+</ol>
 <h3 id="3-event-loop--серце-asyncio">3. Event loop — серце asyncio<a class="headerlink" href="#3-event-loop--серце-asyncio" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TD
     A[Event Loop запускається] --&gt; B{Є задачі в черзі?}
@@ -5792,15 +5794,19 @@
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
 <p>Напиши три async-функції: <code>fetch_weather()</code>, <code>fetch_news()</code>, <code>fetch_stock_price()</code> — кожна "чекає" 1 секунду через <code>asyncio.sleep(1)</code>.</p>
-<p>Запусти їх:
-- послідовно (через три окремих <code>await</code>) — заміряй час
-- паралельно (через <code>asyncio.gather</code>) — заміряй час</p>
+<p>Запусти їх:</p>
+<ul>
+<li>послідовно (через три окремих <code>await</code>) — заміряй час</li>
+<li>паралельно (через <code>asyncio.gather</code>) — заміряй час</li>
+</ul>
 <p>Порівняй результати.</p>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
-<p>Напиши функцію <code>run_with_tasks()</code>, яка:
-1. Планує три задачі через <code>asyncio.create_task()</code>
-2. Виводить "Задачі заплановані" після планування (до їх завершення)
-3. Дочікується результатів кожної задачі</p>
+<p>Напиши функцію <code>run_with_tasks()</code>, яка:</p>
+<ol>
+<li>Планує три задачі через <code>asyncio.create_task()</code></li>
+<li>Виводить "Задачі заплановані" після планування (до їх завершення)</li>
+<li>Дочікується результатів кожної задачі</li>
+</ol>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
 <p>Поясни: що станеться, якщо написати <code>time.sleep(5)</code> всередині async-функції? Чому це погано? Як виправити?</p>
 <h3 id="самоперевірка">Самоперевірка<a class="headerlink" href="#самоперевірка" title="Permanent link">&para;</a></h3>

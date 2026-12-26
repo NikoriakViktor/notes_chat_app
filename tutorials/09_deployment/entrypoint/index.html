@@ -4646,10 +4646,12 @@
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>  admin/css/base.css
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>  ...
 </code></pre></div>
-<p><code>collectstatic</code> виконується при <strong>кожному</strong> <code>docker compose up</code> тому що:
-1. При зміні CSS/JS у code → нові файли мають потрапити у volume
-2. При першому запуску staticfiles volume порожній
-3. Це ідемпотентна операція (завжди безпечно виконати)</p>
+<p><code>collectstatic</code> виконується при <strong>кожному</strong> <code>docker compose up</code> тому що:</p>
+<ol>
+<li>При зміні CSS/JS у code → нові файли мають потрапити у volume</li>
+<li>При першому запуску staticfiles volume порожній</li>
+<li>Це ідемпотентна операція (завжди безпечно виконати)</li>
+</ol>
 <hr />
 <h2 id="exec--чому-не-просто-uvicorn"><code>exec</code> — чому не просто uvicorn<a class="headerlink" href="#exec--чому-не-просто-uvicorn" title="Permanent link">&para;</a></h2>
 <p><strong>Без <code>exec</code>:</strong></p>
@@ -4690,10 +4692,12 @@
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="c1"># Без --reload: статичний запуск, вища продуктивність</span>
 </code></pre></div>
 <p>У реальному <code>entrypoint.sh</code> <code>--reload</code> додається лише коли <code>UVICORN_RELOAD=1</code> (значення за замовчуванням), тому для production достатньо задати <code>UVICORN_RELOAD=0</code>. <code>--workers</code> у скрипті немає — його треба додати самостійно.</p>
-<p><code>--reload</code> у production — антипатерн:
-- Uvicorn стежить за файловою системою → зайве навантаження
-- При кожному записі temp файлу або логу → можливий перезапуск
-- Один worker process (не можна використовувати <code>--workers</code> з <code>--reload</code>)</p>
+<p><code>--reload</code> у production — антипатерн:</p>
+<ul>
+<li>Uvicorn стежить за файловою системою → зайве навантаження</li>
+<li>При кожному записі temp файлу або логу → можливий перезапуск</li>
+<li>Один worker process (не можна використовувати <code>--workers</code> з <code>--reload</code>)</li>
+</ul>
 <hr />
 <h2 id="у-книзі">У книзі<a class="headerlink" href="#у-книзі" title="Permanent link">&para;</a></h2>
 <ul>

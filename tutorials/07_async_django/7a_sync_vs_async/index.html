@@ -5398,10 +5398,12 @@ HTTP 404 на всі WS-запити. Async views працюють, але <stro
 uvicorn логує WARNING і продовжує роботу. Це нормально. Чат і async views працюють
 повністю. Ігноруй це повідомлення.</p>
 <p>Відкрий браузер: <strong>http://127.0.0.1:8001/</strong></p>
-<p>Тепер ти можеш порівняти:
-- <strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)
-- <strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)
-- <strong>http://127.0.0.1:8001/groups/</strong> — груповий чат (WebSocket)</p>
+<p>Тепер ти можеш порівняти:</p>
+<ul>
+<li><strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)</li>
+<li><strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)</li>
+<li><strong>http://127.0.0.1:8001/groups/</strong> — груповий чат (WebSocket)</li>
+</ul>
 <blockquote>
 <p><strong>Важливо:</strong> Обидва сервери підключаються до ОДНОГО <code>db.sqlite3</code>.
 Дані — ті самі. Архітектура виконання — різна.</p>

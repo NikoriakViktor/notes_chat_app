@@ -5271,16 +5271,20 @@
 </blockquote>
 <hr />
 <h2 id="що-таке-siem-і-навіщо-він-потрібен">Що таке SIEM і навіщо він потрібен?<a class="headerlink" href="#що-таке-siem-і-навіщо-він-потрібен" title="Permanent link">&para;</a></h2>
-<p><strong>Системи управління інформацією та подіями безпеки (SIEM)</strong> призначені для:
-- <strong>Збору</strong> логів з різних джерел (Django, nginx, PostgreSQL, системні логи)
-- <strong>Зберігання</strong> та індексування великих обсягів даних
-- <strong>Аналізу та кореляції</strong> — пошук підозрілих патернів
-- <strong>Виявлення загроз</strong> у режимі реального часу</p>
-<p><strong>Популярні SIEM-платформи:</strong>
-- <strong>Splunk</strong> — найпопулярніший комерційний SIEM
-- <strong>ELK Stack (Elasticsearch + Logstash + Kibana)</strong> — безкоштовний open-source
-- <strong>IBM QRadar</strong> — корпоративний рівень
-- <strong>LogRhythm</strong> — для SOC-команд (Security Operations Center)</p>
+<p><strong>Системи управління інформацією та подіями безпеки (SIEM)</strong> призначені для:</p>
+<ul>
+<li><strong>Збору</strong> логів з різних джерел (Django, nginx, PostgreSQL, системні логи)</li>
+<li><strong>Зберігання</strong> та індексування великих обсягів даних</li>
+<li><strong>Аналізу та кореляції</strong> — пошук підозрілих патернів</li>
+<li><strong>Виявлення загроз</strong> у режимі реального часу</li>
+</ul>
+<p><strong>Популярні SIEM-платформи:</strong></p>
+<ul>
+<li><strong>Splunk</strong> — найпопулярніший комерційний SIEM</li>
+<li><strong>ELK Stack (Elasticsearch + Logstash + Kibana)</strong> — безкоштовний open-source</li>
+<li><strong>IBM QRadar</strong> — корпоративний рівень</li>
+<li><strong>LogRhythm</strong> — для SOC-команд (Security Operations Center)</li>
+</ul>
 <hr />
 <h2 id="чому-просто-зберігати-логи-локально-недостатньо">Чому просто зберігати логи локально недостатньо?<a class="headerlink" href="#чому-просто-зберігати-логи-локально-недостатньо" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Проблема 1: Атакер зламав сервер → видалив лог-файли → немає доказів
@@ -5493,10 +5497,12 @@
 <p><strong>ELK</strong> = <strong>E</strong>lasticsearch + <strong>L</strong>ogstash + <strong>K</strong>ibana</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Django → rsyslog → Logstash (парсинг) → Elasticsearch (зберігання) → Kibana (дашборди)
 </code></pre></div>
-<p>Kibana дозволяє будувати дашборди:
-- Графік спроб входу за часом
-- Карта IP-адрес атакерів
-- Топ-10 найчастіших помилок авторизації</p>
+<p>Kibana дозволяє будувати дашборди:</p>
+<ul>
+<li>Графік спроб входу за часом</li>
+<li>Карта IP-адрес атакерів</li>
+<li>Топ-10 найчастіших помилок авторизації</li>
+</ul>
 <hr />
 <h2 id="де-це-в-нашому-проєкті">Де це в нашому проєкті?<a class="headerlink" href="#де-це-в-нашому-проєкті" title="Permanent link">&para;</a></h2>
 <p>У <code>crispy_notes_chat_app</code> SIEM поки не підключений. Для навчального проєкту достатньо:</p>

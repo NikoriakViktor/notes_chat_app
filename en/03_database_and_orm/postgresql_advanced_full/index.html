@@ -6038,9 +6038,11 @@ PostgreSQL-specific fields, and production optimization.</p>
 </code></pre></div>
 <p><strong>Question:</strong> Does T1 see T2's new row?</p>
 <blockquote>
-<p>Answer (depends on the isolation level):
-- <code>READ COMMITTED</code> (the default in PostgreSQL) → <strong>YES</strong>, it sees it. Each query in T1 sees fresh committed data.
-- <code>REPEATABLE READ</code> or <code>SERIALIZABLE</code> → <strong>does NOT see it</strong>. T1's snapshot is taken at the first query in the transaction (not at BEGIN/START TRANSACTION). So T1 does not see the row if it already ran at least one query before T2's COMMIT at 10:00:01; if the SELECT at 10:00:02 is its first query, it will see it.</p>
+<p>Answer (depends on the isolation level):</p>
+<ul>
+<li><code>READ COMMITTED</code> (the default in PostgreSQL) → <strong>YES</strong>, it sees it. Each query in T1 sees fresh committed data.</li>
+<li><code>REPEATABLE READ</code> or <code>SERIALIZABLE</code> → <strong>does NOT see it</strong>. T1's snapshot is taken at the first query in the transaction (not at BEGIN/START TRANSACTION). So T1 does not see the row if it already ran at least one query before T2's COMMIT at 10:00:01; if the SELECT at 10:00:02 is its first query, it will see it.</li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="self-check-questions">Self-Check Questions<a class="headerlink" href="#self-check-questions" title="Permanent link">&para;</a></h2>

@@ -5463,10 +5463,12 @@
 <p>Термінал — це вікно, через яке ти спілкуєшся з операційною системою. Shell — це мова, якою ти говориш.</p>
 </blockquote>
 <p>Аналогія: уяви, що ти дзвониш в службу підтримки. Термінал — це телефон (пристрій). Shell — це мова розмови (наприклад, українська або англійська).</p>
-<p><strong>Terminal</strong> (термінал, консоль) — це програма, яка відображає текстовий інтерфейс. На твоєму ноутбуці це може бути:
-- Windows Terminal (для WSL)
-- iTerm2 (macOS)
-- GNOME Terminal (Ubuntu)</p>
+<p><strong>Terminal</strong> (термінал, консоль) — це програма, яка відображає текстовий інтерфейс. На твоєму ноутбуці це може бути:</p>
+<ul>
+<li>Windows Terminal (для WSL)</li>
+<li>iTerm2 (macOS)</li>
+<li>GNOME Terminal (Ubuntu)</li>
+</ul>
 <p><strong>Shell</strong> — це програма-інтерпретатор, яка читає твої команди і виконує їх. Найпопулярніший shell — <strong>Bash</strong> (Bourne Again Shell).</p>
 <hr />
 <h2 id="ключові-терміни">Ключові терміни<a class="headerlink" href="#ключові-терміни" title="Permanent link">&para;</a></h2>
@@ -5529,12 +5531,14 @@
 <p>Коли ти відкриваєш термінал, бачиш щось подібне:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>student@ubuntu:~$
 </code></pre></div>
-<p>Це означає:
-- <code>student</code> — твоє ім'я користувача
-- <code>ubuntu</code> — ім'я сервера (hostname)
-- <code>~</code> — поточна директорія (тильда = домашня директорія)
-- <code>$</code> — звичайний користувач
-- <code>#</code> — root-користувач (суперкористувач)</p>
+<p>Це означає:</p>
+<ul>
+<li><code>student</code> — твоє ім'я користувача</li>
+<li><code>ubuntu</code> — ім'я сервера (hostname)</li>
+<li><code>~</code> — поточна директорія (тильда = домашня директорія)</li>
+<li><code>$</code> — звичайний користувач</li>
+<li><code>#</code> — root-користувач (суперкористувач)</li>
+</ul>
 <blockquote>
 <p>Якщо бачиш <code>#</code> замість <code>$</code> — ти працюєш як root. Це небезпечно для повсякденної роботи. Виходь з root через <code>exit</code>.</p>
 </blockquote>
@@ -5613,10 +5617,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ls<span class="w"> </span>-la<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">".py"</span>
 </code></pre></div>
 <p><code>|</code> (pipe) — бере stdout однієї команди і передає як stdin в іншу.</p>
-<p>Ця команда:
-1. <code>ls -la</code> — виводить список файлів
-2. <code>|</code> — передає цей список далі
-3. <code>grep ".py"</code> — фільтрує рядки, що містять <code>.py</code></p>
+<p>Ця команда:</p>
+<ol>
+<li><code>ls -la</code> — виводить список файлів</li>
+<li><code>|</code> — передає цей список далі</li>
+<li><code>grep ".py"</code> — фільтрує рядки, що містять <code>.py</code></li>
+</ol>
 <hr />
 <h2 id="що-таке-exit-code">Що таке exit code<a class="headerlink" href="#що-таке-exit-code" title="Permanent link">&para;</a></h2>
 <p>Кожна команда після виконання повертає <strong>exit code</strong> — числовий результат:</p>
@@ -5691,9 +5697,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Запустити і одразу побачити вивід</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>server.log
 </code></pre></div>
-<p>Ця команда:
-- <code>2&gt;&amp;1</code> — перенаправляє stderr в stdout
-- <code>| tee server.log</code> — зберігає вивід у файл і одночасно показує на екрані</p>
+<p>Ця команда:</p>
+<ul>
+<li><code>2&gt;&amp;1</code> — перенаправляє stderr в stdout</li>
+<li><code>| tee server.log</code> — зберігає вивід у файл і одночасно показує на екрані</li>
+</ul>
 <hr />
 <h2 id="типові-помилки-початківців">Типові помилки початківців<a class="headerlink" href="#типові-помилки-початківців" title="Permanent link">&para;</a></h2>
 <p><strong>Помилка 1:</strong> <code>command not found</code></p>

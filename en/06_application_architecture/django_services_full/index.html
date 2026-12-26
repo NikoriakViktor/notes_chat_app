@@ -5548,11 +5548,13 @@ A service is a <strong>transport-agnostic function that describes what the syste
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="c1"># response</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="mi">201</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>What breaks:</strong>
-- This logic cannot be reused from a Celery task
-- It cannot be called from a management command
-- It cannot be tested without an HTTP request
-- The logic is duplicated if registration is needed in two places</p>
+<p><strong>What breaks:</strong></p>
+<ul>
+<li>This logic cannot be reused from a Celery task</li>
+<li>It cannot be called from a management command</li>
+<li>It cannot be tested without an HTTP request</li>
+<li>The logic is duplicated if registration is needed in two places</li>
+</ul>
 <hr />
 <h2 id="the-solution-a-service">The solution: a Service<a class="headerlink" href="#the-solution-a-service" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># apps/users/services.py</span>

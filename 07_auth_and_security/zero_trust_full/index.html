@@ -5308,9 +5308,11 @@
 </blockquote>
 <hr />
 <h2 id="що-таке-zero-trust">Що таке Zero Trust?<a class="headerlink" href="#що-таке-zero-trust" title="Permanent link">&para;</a></h2>
-<p><strong>Архітектура нульової довіри (Zero Trust Architecture)</strong> — це філософія та шаблон проєктування безпеки, яка відмовляється від поняття "неявної довіри" на основі:
-- Перебування користувача чи пристрою у внутрішній мережі
-- Попередньої успішної автентифікації</p>
+<p><strong>Архітектура нульової довіри (Zero Trust Architecture)</strong> — це філософія та шаблон проєктування безпеки, яка відмовляється від поняття "неявної довіри" на основі:</p>
+<ul>
+<li>Перебування користувача чи пристрою у внутрішній мережі</li>
+<li>Попередньої успішної автентифікації</li>
+</ul>
 <p>Принцип: <strong>"ніколи не довіряй, завжди перевіряй"</strong> — явне підтвердження особи та дозволів для <strong>кожного запиту</strong> до системи.</p>
 <blockquote>
 <p><strong>Важливо:</strong> Архітектура Zero Trust — це не продукт, який можна "купити і встановити".
@@ -5322,9 +5324,11 @@
 <p><strong>2. Принцип найменших привілеїв (Least Privilege)</strong></p>
 <p>Кожен користувач, пристрій або скрипт отримує доступ лише до того, що йому абсолютно необхідно. Якщо менеджеру потрібен доступ до меню кафетерію — він не повинен бачити корпоративну базу даних клієнтів.</p>
 <p><strong>3. Суворе управління ідентифікацією (IAM)</strong></p>
-<p>Система має чітко знати ВСІХ: людей, пристрої, програми. Тактики:
-- <strong>MFA (Багатофакторна автентифікація):</strong> пароль + смартфон + біометрія
-- <strong>SSO (Single Sign-On):</strong> один надійний провайдер автентифікації</p>
+<p>Система має чітко знати ВСІХ: людей, пристрої, програми. Тактики:</p>
+<ul>
+<li><strong>MFA (Багатофакторна автентифікація):</strong> пароль + смартфон + біометрія</li>
+<li><strong>SSO (Single Sign-On):</strong> один надійний провайдер автентифікації</li>
+</ul>
 <p><strong>4. Мікросегментація (Micro-segmentation)</strong></p>
 <p>Замість загального доступу до всього середовища — суворі правила для кожного відділу, юзера, пристрою. Якщо зловмисник отримає доступ до одного ресурсу — він не може автоматично дістатися до інших.</p>
 <p><strong>5. Постійний моніторинг (Continuous Monitoring)</strong></p>
@@ -5413,10 +5417,12 @@
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">two_factor.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlpatterns</span> <span class="k">as</span> <span class="n">tf_urls</span>
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span><span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="n">tf_urls</span><span class="p">)),</span> <span class="o">...</span><span class="p">]</span>
 </code></pre></div>
-<p><strong>Фактори:</strong>
-- <strong>Знання</strong> — пароль
-- <strong>Посідання</strong> — OTP-код (Google Authenticator, SMS)
-- <strong>Притаманне</strong> — біометрія (FaceID, відбиток)</p>
+<p><strong>Фактори:</strong></p>
+<ul>
+<li><strong>Знання</strong> — пароль</li>
+<li><strong>Посідання</strong> — OTP-код (Google Authenticator, SMS)</li>
+<li><strong>Притаманне</strong> — біометрія (FaceID, відбиток)</li>
+</ul>
 <hr />
 <h2 id="5-мікросегментація-та-моніторинг">5. Мікросегментація та Моніторинг<a class="headerlink" href="#5-мікросегментація-та-моніторинг" title="Permanent link">&para;</a></h2>
 <p>Zero Trust використовує постійний моніторинг для виявлення аномалій.</p>

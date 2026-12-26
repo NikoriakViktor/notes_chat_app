@@ -5297,10 +5297,12 @@ all of these methods in order to prevent them.</p>
 <h2 id="a01--broken-access-control">A01 — Broken Access Control<a class="headerlink" href="#a01--broken-access-control" title="Permanent link">&para;</a></h2>
 <p><strong>The most widespread vulnerability</strong> in 2021-2023.</p>
 <p><strong>What it is:</strong> A user can perform actions or access data they shouldn't have access to.</p>
-<p><strong>Examples:</strong>
-- Alice changes the URL <code>/notes/42/edit/</code> to <code>/notes/43/edit/</code> and edits Bob's note
-- The <code>/admin/</code> URL is accessible without an <code>is_staff</code> check
-- An API returns the list of all users instead of only the user's own profile</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Alice changes the URL <code>/notes/42/edit/</code> to <code>/notes/43/edit/</code> and edits Bob's note</li>
+<li>The <code>/admin/</code> URL is accessible without an <code>is_staff</code> check</li>
+<li>An API returns the list of all users instead of only the user's own profile</li>
+</ul>
 <p><strong>Django protection:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># BAD:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># anyone can get any note</span>
@@ -5308,17 +5310,21 @@ all of these methods in order to prevent them.</p>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># GOOD:</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>  <span class="c1"># only your own</span>
 </code></pre></div></p>
-<p><strong>In our project:</strong>
-- <code>@login_required</code> on all views
-- <code>get_object_or_404(..., user=request.user)</code> in note_edit, note_delete, etc.
-- Groups: <code>Q(user=user) | Q(group__in=user_groups)</code> — you see only your own and group items</p>
+<p><strong>In our project:</strong></p>
+<ul>
+<li><code>@login_required</code> on all views</li>
+<li><code>get_object_or_404(..., user=request.user)</code> in note_edit, note_delete, etc.</li>
+<li>Groups: <code>Q(user=user) | Q(group__in=user_groups)</code> — you see only your own and group items</li>
+</ul>
 <hr />
 <h2 id="a02--cryptographic-failures">A02 — Cryptographic Failures<a class="headerlink" href="#a02--cryptographic-failures" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Storing or transmitting sensitive data without proper encryption.</p>
-<p><strong>Examples:</strong>
-- A password stored in plain text: <code>password = "secret123"</code> in the DB
-- HTTP instead of HTTPS → passwords are sent in plain text
-- A weak hashing algorithm (MD5, SHA-1) for passwords</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>A password stored in plain text: <code>password = "secret123"</code> in the DB</li>
+<li>HTTP instead of HTTPS → passwords are sent in plain text</li>
+<li>A weak hashing algorithm (MD5, SHA-1) for passwords</li>
+</ul>
 <p><strong>Django protection:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Django automatically hashes passwords with PBKDF2:</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">user</span><span class="o">.</span><span class="n">set_password</span><span class="p">(</span><span class="s2">"new_password"</span><span class="p">)</span>
@@ -5337,10 +5343,12 @@ all of these methods in order to prevent them.</p>
 <hr />
 <h2 id="a03--injection">A03 — Injection<a class="headerlink" href="#a03--injection" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> An attacker inserts malicious code into a request, and it is executed on the server.</p>
-<p><strong>Types:</strong>
-- <strong>SQL Injection</strong> — malicious SQL in a query
-- <strong>XSS</strong> — malicious JavaScript in HTML
-- <strong>Command Injection</strong> — execution of system commands</p>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>SQL Injection</strong> — malicious SQL in a query</li>
+<li><strong>XSS</strong> — malicious JavaScript in HTML</li>
+<li><strong>Command Injection</strong> — execution of system commands</li>
+</ul>
 <h3 id="sql-injection">SQL Injection<a class="headerlink" href="#sql-injection" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># DANGEROUS — string concatenation:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">user_input</span> <span class="o">=</span> <span class="s2">"'; DROP TABLE notes; --"</span>
@@ -5360,16 +5368,20 @@ all of these methods in order to prevent them.</p>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>{{ note.content }}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cm">&lt;!-- Outputs: &amp;lt;script&amp;gt;document.cookie&amp;lt;/script&amp;gt; (safe) --&gt;</span>
 </code></pre></div>
-<p><strong>Django protection against XSS:</strong>
-- The template engine's <code>{{ variable }}</code> escapes everything automatically
-- Use <code>|safe</code> <strong>only</strong> when you are SURE the content is safe (not user input!)</p>
+<p><strong>Django protection against XSS:</strong></p>
+<ul>
+<li>The template engine's <code>{{ variable }}</code> escapes everything automatically</li>
+<li>Use <code>|safe</code> <strong>only</strong> when you are SURE the content is safe (not user input!)</li>
+</ul>
 <hr />
 <h2 id="a04--insecure-design">A04 — Insecure Design<a class="headerlink" href="#a04--insecure-design" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Architectural decisions with built-in vulnerabilities.</p>
-<p><strong>Examples:</strong>
-- A registration form with no protection against bot sign-ups (needs a CAPTCHA or rate limiting)
-- Password reset sends the password in plain text in an email (instead of a token)
-- No limit on the number of login attempts (brute force is possible)</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>A registration form with no protection against bot sign-ups (needs a CAPTCHA or rate limiting)</li>
+<li>Password reset sends the password in plain text in an email (instead of a token)</li>
+<li>No limit on the number of login attempts (brute force is possible)</li>
+</ul>
 <p><strong>Django solution:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Rate limiting (limiting the number of requests):</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># pip install django-axes</span>
@@ -5389,10 +5401,12 @@ all of these methods in order to prevent them.</p>
 <hr />
 <h2 id="a05--security-misconfiguration">A05 — Security Misconfiguration<a class="headerlink" href="#a05--security-misconfiguration" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Unsafe settings left at their defaults or set incorrectly.</p>
-<p><strong>Examples:</strong>
-- <code>DEBUG = True</code> in production → leaks of SECRET_KEY, stack traces, SQL queries
-- The admin panel at the standard <code>/admin/</code> URL (easy to find)
-- Default DB passwords (admin/admin)</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><code>DEBUG = True</code> in production → leaks of SECRET_KEY, stack traces, SQL queries</li>
+<li>The admin panel at the standard <code>/admin/</code> URL (easy to find)</li>
+<li>Default DB passwords (admin/admin)</li>
+</ul>
 <p><strong>Django settings:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># settings.py — mandatory in production:</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">DEBUG</span> <span class="o">=</span> <span class="kc">False</span>                          <span class="c1"># ← NEVER True in production!</span>
@@ -5426,10 +5440,12 @@ all of these methods in order to prevent them.</p>
 <hr />
 <h2 id="a07--identification-and-authentication-failures">A07 — Identification and Authentication Failures<a class="headerlink" href="#a07--identification-and-authentication-failures" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Weak authentication — easy passwords, no MFA, an unprotected password reset.</p>
-<p><strong>Examples:</strong>
-- The password "123456" or "password" is allowed
-- No limit on login attempts → a brute-force attack
-- A password reset token that never expires</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>The password "123456" or "password" is allowed</li>
+<li>No limit on login attempts → a brute-force attack</li>
+<li>A password reset token that never expires</li>
+</ul>
 <p><strong>Django protection:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># settings.py — password validators:</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">AUTH_PASSWORD_VALIDATORS</span> <span class="o">=</span> <span class="p">[</span>
@@ -5441,15 +5457,19 @@ all of these methods in order to prevent them.</p>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="p">]</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># ↑ Django already has all these validators — just don't remove them!</span>
 </code></pre></div></p>
-<p><strong>The password reset token in Django:</strong>
-- The token is single-use (it's invalidated after the first use)
-- It's valid for 72 hours by default (<code>PASSWORD_RESET_TIMEOUT = 259200</code>)</p>
+<p><strong>The password reset token in Django:</strong></p>
+<ul>
+<li>The token is single-use (it's invalidated after the first use)</li>
+<li>It's valid for 72 hours by default (<code>PASSWORD_RESET_TIMEOUT = 259200</code>)</li>
+</ul>
 <hr />
 <h2 id="a08--software-and-data-integrity-failures">A08 — Software and Data Integrity Failures<a class="headerlink" href="#a08--software-and-data-integrity-failures" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Trusting data or code without verifying its integrity.</p>
-<p><strong>Examples:</strong>
-- Loading JavaScript libraries without a hash check (CDN tampering)
-- Django <code>pickle</code> serialization in sessions (vulnerable to RCE)</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Loading JavaScript libraries without a hash check (CDN tampering)</li>
+<li>Django <code>pickle</code> serialization in sessions (vulnerable to RCE)</li>
+</ul>
 <p><strong>Django protection:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cm">&lt;!-- SRI (Subresource Integrity) — hash check when loading from a CDN: --&gt;</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"</span>
@@ -5459,11 +5479,13 @@ all of these methods in order to prevent them.</p>
 <hr />
 <h2 id="a09--security-logging-and-monitoring-failures">A09 — Security Logging and Monitoring Failures<a class="headerlink" href="#a09--security-logging-and-monitoring-failures" title="Permanent link">&para;</a></h2>
 <p><strong>What it is:</strong> Missing logs or monitoring of security events.</p>
-<p><strong>What you need to log:</strong>
-- Failed login attempts (brute-force detection)
-- Attempts to access other users' objects (IDOR attempts)
-- Permission changes (who granted permissions to whom)
-- Data deletion (who deleted what)</p>
+<p><strong>What you need to log:</strong></p>
+<ul>
+<li>Failed login attempts (brute-force detection)</li>
+<li>Attempts to access other users' objects (IDOR attempts)</li>
+<li>Permission changes (who granted permissions to whom)</li>
+<li>Data deletion (who deleted what)</li>
+</ul>
 <p><strong>Django logging:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># settings.py:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>

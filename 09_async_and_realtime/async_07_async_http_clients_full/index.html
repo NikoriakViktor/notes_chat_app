@@ -5589,11 +5589,13 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://api.example.com/weather"</span><span class="p">)</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div>
-<p><strong>Що відбувається:</strong>
-1. <code>requests.get()</code> — синхронна функція
-2. Вона блокує OS-потік до отримання відповіді
-3. Але OS-потік — це наш event loop!
-4. Всі інші async-запити "підвисають" на весь час очікування</p>
+<p><strong>Що відбувається:</strong></p>
+<ol>
+<li><code>requests.get()</code> — синхронна функція</li>
+<li>Вона блокує OS-потік до отримання відповіді</li>
+<li>Але OS-потік — це наш event loop!</li>
+<li>Всі інші async-запити "підвисають" на весь час очікування</li>
+</ol>
 <p>Якщо зовнішній API відповідає за 3 секунди — весь твій сервер заморожений на 3 секунди для всіх користувачів.</p>
 <hr />
 <h2 id="таблиця-requests-vs-httpx-vs-aiohttp">Таблиця: requests vs httpx vs aiohttp<a class="headerlink" href="#таблиця-requests-vs-httpx-vs-aiohttp" title="Permanent link">&para;</a></h2>
@@ -5679,10 +5681,12 @@
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="s2">"description"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"desc"</span><span class="p">)</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="p">})</span>
 </code></pre></div>
-<p><code>async with httpx.AsyncClient() as client</code> — правильний спосіб. Клієнт:
-- автоматично переробляє з'єднання (connection pooling)
-- закривається після <code>async with</code> блоку
-- не тримає ресурси відкритими</p>
+<p><code>async with httpx.AsyncClient() as client</code> — правильний спосіб. Клієнт:</p>
+<ul>
+<li>автоматично переробляє з'єднання (connection pooling)</li>
+<li>закривається після <code>async with</code> блоку</li>
+<li>не тримає ресурси відкритими</li>
+</ul>
 <hr />
 <h2 id="кілька-паралельних-запитів-через-gather">Кілька паралельних запитів через gather<a class="headerlink" href="#кілька-паралельних-запитів-через-gather" title="Permanent link">&para;</a></h2>
 <p>Найбільша перевага async HTTP — паралельні запити:</p>
@@ -5816,14 +5820,18 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Встанови <code>httpx</code> (<code>pip install httpx</code>) і напиши async view, який:
-1. Робить GET-запит до <code>https://httpbin.org/get</code>
-2. Повертає <code>JsonResponse</code> з полями <code>url</code> і <code>headers</code> з відповіді</p>
+<p>Встанови <code>httpx</code> (<code>pip install httpx</code>) і напиши async view, який:</p>
+<ol>
+<li>Робить GET-запит до <code>https://httpbin.org/get</code></li>
+<li>Повертає <code>JsonResponse</code> з полями <code>url</code> і <code>headers</code> з відповіді</li>
+</ol>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
-<p>Напиши <code>dashboard_view</code>, який паралельно запитує три URL через <code>asyncio.gather()</code>:
-- <code>https://httpbin.org/delay/1</code>
-- <code>https://httpbin.org/delay/1</code>
-- <code>https://httpbin.org/delay/1</code></p>
+<p>Напиши <code>dashboard_view</code>, який паралельно запитує три URL через <code>asyncio.gather()</code>:</p>
+<ul>
+<li><code>https://httpbin.org/delay/1</code></li>
+<li><code>https://httpbin.org/delay/1</code></li>
+<li><code>https://httpbin.org/delay/1</code></li>
+</ul>
 <p>Заміряй час виконання. Має бути ~1 секунда, а не 3.</p>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
 <p>Поясни: чому <code>return_exceptions=True</code> важливий у <code>asyncio.gather()</code> для продакшн-коду? Що відбудеться без цього прапорця, якщо один з трьох API недоступний?</p>

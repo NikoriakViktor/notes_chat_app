@@ -6817,31 +6817,43 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 📖 GitHub: https://github.com/SeleniumHQ/Selenium</p>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Concepts</strong>
-- <a href="#1-why-selenium">1. Why Selenium — what it does that the Test Client can't</a>
-- <a href="#2-mental-model">2. Mental model — WebDriver, Driver, Browser</a>
-- <a href="#3-selenium-manager">3. Selenium Manager — automatic driver management</a></p>
-<p><strong>First steps</strong>
-- <a href="#4-installation">4. Installation</a>
-- <a href="#5-your-first-script--8-basic-components">5. Your first script — 8 basic components</a>
-- <a href="#6-browsers-and-headless-mode">6. Browsers and headless mode</a></p>
-<p><strong>Finding and interacting</strong>
-- <a href="#7-finding-elements--by-strategies">7. Finding elements — By strategies</a>
-- <a href="#8-interacting-with-elements">8. Interacting with elements</a>
-- <a href="#9-waits--implicitly_wait-and-webdriverwait">9. Waits — implicitly_wait and WebDriverWait</a></p>
-<p><strong>Selenium in tests</strong>
-- <a href="#10-selenium--unittest">10. Selenium + unittest</a>
-- <a href="#11-selenium--pytest">11. Selenium + pytest</a>
-- <a href="#12-django--selenium--staticliveservertestcase">12. Django + Selenium — StaticLiveServerTestCase</a>
-- <a href="#13-session-cookie-trick--logging-in-without-a-form">13. Session Cookie Trick — logging in without a form</a>
-- <a href="#14-remote-webdriver-and-selenium-grid">14. Remote WebDriver and Selenium Grid</a></p>
-<p><strong>Our project</strong>
-- <a href="#15-_make_headless_driver--how-it-works-in-our-project">15. _make_headless_driver() — how it works in our project</a>
-- <a href="#16-walking-through-test_seleniumpy-class-by-class">16. Walking through test_selenium.py class by class</a></p>
-<p><strong>Reference</strong>
-- <a href="#17-common-errors-and-how-to-read-them">17. Common errors and how to read them</a>
-- <a href="#18-anti-patterns">18. Anti-patterns</a>
-- <a href="#19-self-check-questions">19. Self-check questions</a></p>
+<p><strong>Concepts</strong></p>
+<ul>
+<li><a href="#1-why-selenium">1. Why Selenium — what it does that the Test Client can't</a></li>
+<li><a href="#2-mental-model">2. Mental model — WebDriver, Driver, Browser</a></li>
+<li><a href="#3-selenium-manager">3. Selenium Manager — automatic driver management</a></li>
+</ul>
+<p><strong>First steps</strong></p>
+<ul>
+<li><a href="#4-installation">4. Installation</a></li>
+<li><a href="#5-your-first-script--8-basic-components">5. Your first script — 8 basic components</a></li>
+<li><a href="#6-browsers-and-headless-mode">6. Browsers and headless mode</a></li>
+</ul>
+<p><strong>Finding and interacting</strong></p>
+<ul>
+<li><a href="#7-finding-elements--by-strategies">7. Finding elements — By strategies</a></li>
+<li><a href="#8-interacting-with-elements">8. Interacting with elements</a></li>
+<li><a href="#9-waits--implicitly_wait-and-webdriverwait">9. Waits — implicitly_wait and WebDriverWait</a></li>
+</ul>
+<p><strong>Selenium in tests</strong></p>
+<ul>
+<li><a href="#10-selenium--unittest">10. Selenium + unittest</a></li>
+<li><a href="#11-selenium--pytest">11. Selenium + pytest</a></li>
+<li><a href="#12-django--selenium--staticliveservertestcase">12. Django + Selenium — StaticLiveServerTestCase</a></li>
+<li><a href="#13-session-cookie-trick--logging-in-without-a-form">13. Session Cookie Trick — logging in without a form</a></li>
+<li><a href="#14-remote-webdriver-and-selenium-grid">14. Remote WebDriver and Selenium Grid</a></li>
+</ul>
+<p><strong>Our project</strong></p>
+<ul>
+<li><a href="#15-_make_headless_driver--how-it-works-in-our-project">15. _make_headless_driver() — how it works in our project</a></li>
+<li><a href="#16-walking-through-test_seleniumpy-class-by-class">16. Walking through test_selenium.py class by class</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="#17-common-errors-and-how-to-read-them">17. Common errors and how to read them</a></li>
+<li><a href="#18-anti-patterns">18. Anti-patterns</a></li>
+<li><a href="#19-self-check-questions">19. Self-check questions</a></li>
+</ul>
 <hr />
 <h2 id="1-why-selenium">1. Why Selenium<a class="headerlink" href="#1-why-selenium" title="Permanent link">&para;</a></h2>
 <h3 id="the-problem-it-solves">The problem it solves<a class="headerlink" href="#the-problem-it-solves" title="Permanent link">&para;</a></h3>
@@ -6919,15 +6931,19 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 </tbody>
 </table>
 <h3 id="when-selenium-is-needed-and-when-it-is-overkill">When Selenium is needed and when it is overkill<a class="headerlink" href="#when-selenium-is-needed-and-when-it-is-overkill" title="Permanent link">&para;</a></h3>
-<p>Selenium is needed for:
-- A critical user flow (login → create → see result)
-- Forms with JavaScript validation
-- Single Page Applications (React, Vue)
-- Checking that CSS doesn't break the layout</p>
-<p>Selenium is overkill for:
-- Checking business logic (that's for unit tests)
-- Checking <code>status_code</code> and <code>redirect</code> (that's for integration tests)
-- Anything that can be checked without a browser</p>
+<p>Selenium is needed for:</p>
+<ul>
+<li>A critical user flow (login → create → see result)</li>
+<li>Forms with JavaScript validation</li>
+<li>Single Page Applications (React, Vue)</li>
+<li>Checking that CSS doesn't break the layout</li>
+</ul>
+<p>Selenium is overkill for:</p>
+<ul>
+<li>Checking business logic (that's for unit tests)</li>
+<li>Checking <code>status_code</code> and <code>redirect</code> (that's for integration tests)</li>
+<li>Anything that can be checked without a browser</li>
+</ul>
 <p>The rule: if a test can be written with <code>self.client</code>, write it with <code>self.client</code>. Selenium is only for what requires a real browser.</p>
 <hr />
 <h2 id="2-mental-model">2. Mental model<a class="headerlink" href="#2-mental-model" title="Permanent link">&para;</a></h2>
@@ -6962,10 +6978,12 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <p>That is exactly why Selenium is slower than the Test Client — every action is a real HTTP round-trip to the driver.</p>
 <hr />
 <h2 id="3-selenium-manager">3. Selenium Manager<a class="headerlink" href="#3-selenium-manager" title="Permanent link">&para;</a></h2>
-<p>In older versions of Selenium (before 4.6), you had to manually:
-1. Download <code>chromedriver.exe</code> / <code>geckodriver</code>
-2. Put it on the PATH or specify the path in the code
-3. Keep track of versions — Chrome version ≠ chromedriver version → error</p>
+<p>In older versions of Selenium (before 4.6), you had to manually:</p>
+<ol>
+<li>Download <code>chromedriver.exe</code> / <code>geckodriver</code></li>
+<li>Put it on the PATH or specify the path in the code</li>
+<li>Keep track of versions — Chrome version ≠ chromedriver version → error</li>
+</ol>
 <p>Starting with Selenium 4.6, there is <strong>Selenium Manager</strong> — a built-in driver manager:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># OLD WAY (before Selenium 4.6):</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.chrome.service</span><span class="w"> </span><span class="kn">import</span> <span class="n">Service</span>
@@ -6974,10 +6992,12 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># NEW WAY (Selenium 4.6+):</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">()</span>   <span class="c1"># Selenium Manager finds and downloads chromedriver by itself</span>
 </code></pre></div>
-<p>Selenium Manager:
-1. Detects the installed Chrome version
-2. Finds the matching chromedriver in the cache or downloads it
-3. Starts chromedriver automatically</p>
+<p>Selenium Manager:</p>
+<ol>
+<li>Detects the installed Chrome version</li>
+<li>Finds the matching chromedriver in the cache or downloads it</li>
+<li>Starts chromedriver automatically</li>
+</ol>
 <p>This is especially convenient for GitHub Actions: <code>ubuntu-latest</code> includes Chrome, and Selenium Manager downloads the matching chromedriver without any extra steps in the workflow.</p>
 <p>📖 <a href="https://www.selenium.dev/documentation/selenium_manager/">Selenium Manager documentation</a></p>
 <hr />
@@ -7096,10 +7116,12 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Safari</span><span class="p">()</span>    <span class="c1"># Safari (macOS only)</span>
 </code></pre></div>
 <h3 id="headless-mode--no-gui-window">Headless mode — no GUI window<a class="headerlink" href="#headless-mode--no-gui-window" title="Permanent link">&para;</a></h3>
-<p>Headless = the browser performs all actions without a graphical interface. It is needed for:
-- CI/CD servers (GitHub Actions, Jenkins) — there is no display there
-- Speed — no resources spent on rendering pixels
-- Docker containers — there is usually no display server</p>
+<p>Headless = the browser performs all actions without a graphical interface. It is needed for:</p>
+<ul>
+<li>CI/CD servers (GitHub Actions, Jenkins) — there is no display there</li>
+<li>Speed — no resources spent on rendering pixels</li>
+<li>Docker containers — there is usually no display server</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.chrome.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
@@ -7299,10 +7321,12 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="c1"># Now every find_element waits up to 5 seconds before raising NoSuchElementException</span>
 </code></pre></div>
-<p>It is set once per session (usually in <code>setUpClass</code>). On every <code>find_element</code>:
-- If the element is there, it returns immediately
-- If not, it waits and checks again, up to the timeout
-- If it still hasn't found it within 5 seconds — <code>NoSuchElementException</code></p>
+<p>It is set once per session (usually in <code>setUpClass</code>). On every <code>find_element</code>:</p>
+<ul>
+<li>If the element is there, it returns immediately</li>
+<li>If not, it waits and checks again, up to the timeout</li>
+<li>If it still hasn't found it within 5 seconds — <code>NoSuchElementException</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Our project: test_selenium.py</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nd">@classmethod</span>
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">setUpClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
@@ -7492,12 +7516,14 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <h3 id="staticliveservertestcase--a-real-http-server">StaticLiveServerTestCase — a real HTTP server<a class="headerlink" href="#staticliveservertestcase--a-real-http-server" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.staticfiles.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticLiveServerTestCase</span>
 </code></pre></div>
-<p><code>StaticLiveServerTestCase</code>:
-1. Starts a real Django HTTP server in a separate thread
-2. The server runs on a random port: <code>http://127.0.0.1:XXXXX</code>
-3. <code>self.live_server_url</code> contains this address
-4. Each test has an isolated test DB (with rollback — like in <code>TestCase</code>)
-5. Additionally: it serves static files (CSS, JS) — hence "Static" in the name</p>
+<p><code>StaticLiveServerTestCase</code>:</p>
+<ol>
+<li>Starts a real Django HTTP server in a separate thread</li>
+<li>The server runs on a random port: <code>http://127.0.0.1:XXXXX</code></li>
+<li><code>self.live_server_url</code> contains this address</li>
+<li>Each test has an isolated test DB (with rollback — like in <code>TestCase</code>)</li>
+<li>Additionally: it serves static files (CSS, JS) — hence "Static" in the name</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.staticfiles.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticLiveServerTestCase</span>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
@@ -7546,11 +7572,13 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>    <span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">NAME</span><span class="p">,</span> <span class="s1">'password'</span><span class="p">)</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
 <a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>    <span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">CSS_SELECTOR</span><span class="p">,</span> <span class="s1">'[type="submit"]'</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Problems:</strong>
-- If the form has a CSRF check involving JavaScript, the test may depend on the loading order
-- If the form layout changes (renamed CSS classes), the test fails for reasons unrelated to the logic
-- If you add reCAPTCHA, the test breaks completely
-- It's slow: every test does a full round-trip through the form</p>
+<p><strong>Problems:</strong></p>
+<ul>
+<li>If the form has a CSRF check involving JavaScript, the test may depend on the loading order</li>
+<li>If the form layout changes (renamed CSS classes), the test fails for reasons unrelated to the logic</li>
+<li>If you add reCAPTCHA, the test breaks completely</li>
+<li>It's slow: every test does a full round-trip through the form</li>
+</ul>
 <h3 id="the-solution-a-session-cookie">The solution: a session cookie<a class="headerlink" href="#the-solution-a-session-cookie" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_login_via_cookie</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="sd">"""</span>
@@ -7624,10 +7652,12 @@ All the code is tied to the real <code>test_selenium.py</code> in our project.</
 <h3 id="when-you-need-remote-webdriver">When you need Remote WebDriver<a class="headerlink" href="#when-you-need-remote-webdriver" title="Permanent link">&para;</a></h3>
 <p>Local WebDriver: the driver and the browser are on the same machine.</p>
 <p>Remote WebDriver: the driver is on one machine, the browser on another (in Docker, in the cloud).</p>
-<p>Uses:
-- Selenium Grid — run tests in parallel on several browsers
-- Docker — run Chrome in a container
-- BrowserStack, Sauce Labs — cloud testing on real devices</p>
+<p>Uses:</p>
+<ul>
+<li>Selenium Grid — run tests in parallel on several browsers</li>
+<li>Docker — run Chrome in a container</li>
+<li>BrowserStack, Sauce Labs — cloud testing on real devices</li>
+</ul>
 <h3 id="selenium-grid--docker">Selenium Grid + Docker<a class="headerlink" href="#selenium-grid--docker" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="c1"># Start Selenium standalone-chrome in Docker</span>
 <a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">4444</span>:4444<span class="w"> </span>selenium/standalone-chrome:latest

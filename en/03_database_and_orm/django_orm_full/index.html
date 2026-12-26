@@ -6109,10 +6109,12 @@ Consequences: <code>.get()</code> and <code>get_object_or_404()</code> → <code
 <a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>Transaction B finishes COMMIT:
 <a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>New reader: ← sees row_v2
 </code></pre></div>
-<p><strong>Isolation levels:</strong>
-- <strong>Read Committed</strong> (the default in PostgreSQL and Django): protects against dirty reads, but allows non-repeatable reads
-- <strong>Repeatable Read</strong>: freezes the snapshot for the whole transaction
-- <strong>Serializable</strong>: maximum isolation, lowers throughput</p>
+<p><strong>Isolation levels:</strong></p>
+<ul>
+<li><strong>Read Committed</strong> (the default in PostgreSQL and Django): protects against dirty reads, but allows non-repeatable reads</li>
+<li><strong>Repeatable Read</strong>: freezes the snapshot for the whole transaction</li>
+<li><strong>Serializable</strong>: maximum isolation, lowers throughput</li>
+</ul>
 <p><strong><code>select_for_update()</code> — explicit row locking:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    <span class="n">note</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>

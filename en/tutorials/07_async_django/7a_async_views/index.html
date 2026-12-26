@@ -5417,10 +5417,12 @@ Add its async counterpart <code>async_get_pinned_notes(user, limit=5)</code> to 
 <p>In <code>async_services.py</code> find:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">async_create_note</span> <span class="o">=</span> <span class="n">sync_to_async</span><span class="p">(</span><span class="n">create_note</span><span class="p">,</span> <span class="n">thread_sensitive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<p>Answer the questions:
-1. Why can't <code>create_note</code> be made native async (without sync_to_async)?
-2. What does <code>thread_sensitive=True</code> mean?
-3. What happens to the event loop while sync_to_async is running?</p>
+<p>Answer the questions:</p>
+<ol>
+<li>Why can't <code>create_note</code> be made native async (without sync_to_async)?</li>
+<li>What does <code>thread_sensitive=True</code> mean?</li>
+<li>What happens to the event loop while sync_to_async is running?</li>
+</ol>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next chapter: <strong><a href="../7a_benchmark/">7A. Benchmark and testing</a></strong>: <code>AsyncClient</code>, sync vs async tests, Postman, benchmark, Docker Compose.</p>

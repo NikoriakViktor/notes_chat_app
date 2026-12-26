@@ -1645,9 +1645,11 @@ where the logic lives, who reads data, who writes it, and how HTTP never gets in
 <hr />
 <h2 id="serializers--transport-layer">Serializers — Transport Layer<a class="headerlink" href="#serializers--transport-layer" title="Permanent link">&para;</a></h2>
 <h3 id="the-core-principle">The core principle<a class="headerlink" href="#the-core-principle" title="Permanent link">&para;</a></h3>
-<p>A serializer is the <strong>boundary between HTTP and the domain</strong>. It knows nothing about business logic. It only:
-- takes raw HTTP data → validates it → returns <code>validated_data</code>
-- takes domain objects → formats them → returns JSON</p>
+<p>A serializer is the <strong>boundary between HTTP and the domain</strong>. It knows nothing about business logic. It only:</p>
+<ul>
+<li>takes raw HTTP data → validates it → returns <code>validated_data</code></li>
+<li>takes domain objects → formats them → returns JSON</li>
+</ul>
 <h3 id="anti-pattern-modelserializer-as-the-only-entry-point">Anti-pattern: ModelSerializer as the only entry point<a class="headerlink" href="#anti-pattern-modelserializer-as-the-only-entry-point" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># BAD — ModelSerializer tightly couples HTTP to the DB schema</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">FloodEventSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>

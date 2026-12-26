@@ -5107,11 +5107,13 @@
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="p">}],</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>Чому це безпечно:</strong>
-- <code>socket_timeout=None</code> — aioredis не має socket timeout для операцій читання
-- BRPOP може чекати необмежено без помилки
-- <code>health_check_interval=30</code> — ping кожні 30 сек щоб з'єднання з Redis не "померло" тихо
-- nginx <code>proxy_read_timeout=300s</code> — nginx не закриє WS раніше 5 хвилин</p>
+<p><strong>Чому це безпечно:</strong></p>
+<ul>
+<li><code>socket_timeout=None</code> — aioredis не має socket timeout для операцій читання</li>
+<li>BRPOP може чекати необмежено без помилки</li>
+<li><code>health_check_interval=30</code> — ping кожні 30 сек щоб з'єднання з Redis не "померло" тихо</li>
+<li>nginx <code>proxy_read_timeout=300s</code> — nginx не закриє WS раніше 5 хвилин</li>
+</ul>
 <h3 id="детальне-пояснення">Детальне пояснення<a class="headerlink" href="#детальне-пояснення" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>З socket_timeout=5 (за замовчуванням):
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  channels_redis відкриває aioredis з'єднання

@@ -5522,11 +5522,13 @@ These 8 steps are the foundation for every web developer.</p>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Cookie: sessionid=abc123; csrftoken=xyz456
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Cache-Control: max-age=0
 </code></pre></div>
-<p><strong>Every header means something:</strong>
-- <code>Accept:</code> — the browser says "I understand HTML and a few other formats"
-- <code>Accept-Encoding: gzip</code> — "compress the response, I'll unpack it"
-- <code>Cookie:</code> — the session cookie and CSRF token for every request
-- <code>Cache-Control: max-age=0</code> — "don't serve from cache, give me a fresh one"</p>
+<p><strong>Every header means something:</strong></p>
+<ul>
+<li><code>Accept:</code> — the browser says "I understand HTML and a few other formats"</li>
+<li><code>Accept-Encoding: gzip</code> — "compress the response, I'll unpack it"</li>
+<li><code>Cookie:</code> — the session cookie and CSRF token for every request</li>
+<li><code>Cache-Control: max-age=0</code> — "don't serve from cache, give me a fresh one"</li>
+</ul>
 <hr />
 <h2 id="step-5-nginx-receives-the-request">Step 5: nginx receives the request<a class="headerlink" href="#step-5-nginx-receives-the-request" title="Permanent link">&para;</a></h2>
 <p>In production (or in the Docker stack), nginx sits between the browser and Django:</p>
@@ -5545,11 +5547,13 @@ These 8 steps are the foundation for every web developer.</p>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="kn">alias</span><span class="w"> </span><span class="s">/staticfiles/</span><span class="p">;</span><span class="w">  </span><span class="c1"># nginx by itself, without Django</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>Why put nginx in front of Django?</strong>
-- Static files without loading Python
-- SSL termination (TLS decryption) — Django does not know about TLS
-- Buffering requests from slow clients
-- Rate limiting and security headers</p>
+<p><strong>Why put nginx in front of Django?</strong></p>
+<ul>
+<li>Static files without loading Python</li>
+<li>SSL termination (TLS decryption) — Django does not know about TLS</li>
+<li>Buffering requests from slow clients</li>
+<li>Rate limiting and security headers</li>
+</ul>
 <hr />
 <h2 id="step-6-the-django-asgi-stack">Step 6: The Django ASGI stack<a class="headerlink" href="#step-6-the-django-asgi-stack" title="Permanent link">&para;</a></h2>
 <p>This is only an overview of Django's layers; each one is covered separately: URLs and views in <a href="../../02_django_core/">Part II</a>, selectors in <a href="../../06_application_architecture/">Part VI</a>.</p>

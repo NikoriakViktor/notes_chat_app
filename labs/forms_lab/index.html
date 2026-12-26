@@ -1783,19 +1783,23 @@
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        <span class="n">unique_together</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'user'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">)]</span>
 </code></pre></div>
-<p><strong>Оціни:</strong>
-- Що трапиться якщо хтось обійде форму і зробить прямий <code>Tag.objects.create(...)</code> з дублем при Варіанті A?
-- Що трапиться при Варіанті B, якщо у формі немає <code>try/except IntegrityError</code>?
-- Знайди у <code>notes_app/models.py</code>, який варіант (або обидва) реалізовано.
-- Сформулюй правило: де має жити validation — у моделі чи формі? Коли потрібні обидва?</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Що трапиться якщо хтось обійде форму і зробить прямий <code>Tag.objects.create(...)</code> з дублем при Варіанті A?</li>
+<li>Що трапиться при Варіанті B, якщо у формі немає <code>try/except IntegrityError</code>?</li>
+<li>Знайди у <code>notes_app/models.py</code>, який варіант (або обидва) реалізовано.</li>
+<li>Сформулюй правило: де має жити validation — у моделі чи формі? Коли потрібні обидва?</li>
+</ul>
 <hr />
 <h3 id="в2-modelform-vs-form--коли-обирати-що">В.2. <code>ModelForm</code> vs <code>Form</code> — коли обирати що?<a class="headerlink" href="#в2-modelform-vs-form--коли-обирати-що" title="Permanent link">&para;</a></h3>
 <p>Notes Chat App використовує <code>ModelForm</code> для більшості форм.</p>
-<p><strong>Оціни:</strong>
-- Знайди у <code>forms.py</code> форму, яка <strong>не</strong> є <code>ModelForm</code>. Чому вона не ModelForm?
-- Коли <code>Form</code> (без Model) є правильним вибором?
-- Яка б ціна переписати <code>ShareForm</code> як <code>ModelForm</code>? Що би ускладнилося?
-- Сформулюй критерій: «я обираю <code>ModelForm</code> коли..., і <code>Form</code> коли...»</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Знайди у <code>forms.py</code> форму, яка <strong>не</strong> є <code>ModelForm</code>. Чому вона не ModelForm?</li>
+<li>Коли <code>Form</code> (без Model) є правильним вибором?</li>
+<li>Яка б ціна переписати <code>ShareForm</code> як <code>ModelForm</code>? Що би ускладнилося?</li>
+<li>Сформулюй критерій: «я обираю <code>ModelForm</code> коли..., і <code>Form</code> коли...»</li>
+</ul>
 <hr />
 <h3 id="в3-validation-у-формі-vs-validation-у-service">В.3. Validation у формі vs validation у service<a class="headerlink" href="#в3-validation-у-формі-vs-validation-у-service" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Підхід A: validation у clean_title() форми</span>
@@ -1812,11 +1816,13 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Замалий заголовок."</span><span class="p">)</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="o">...</span>
 </code></pre></div>
-<p><strong>Оціни:</strong>
-- Що станеться якщо API endpoint або management command викликає <code>create_note</code> напряму (без форми)?
-- Де у Notes Chat App реалізована валідація <code>title</code>? Знайди у <code>forms.py</code>.
-- Коли validation у service є <strong>обов'язковою</strong>?
-- Чи потрібне дублювання validation у формі і в service для Notes Chat App?</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Що станеться якщо API endpoint або management command викликає <code>create_note</code> напряму (без форми)?</li>
+<li>Де у Notes Chat App реалізована валідація <code>title</code>? Знайди у <code>forms.py</code>.</li>
+<li>Коли validation у service є <strong>обов'язковою</strong>?</li>
+<li>Чи потрібне дублювання validation у формі і в service для Notes Chat App?</li>
+</ul>
 
 
 

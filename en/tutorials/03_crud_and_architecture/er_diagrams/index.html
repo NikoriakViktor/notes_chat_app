@@ -4639,10 +4639,12 @@
 The reverse is an <strong>attribute</strong> (not a QuerySet): <code>user.profile</code>.
 Useful for <strong>vertical partitioning</strong>: 5 basic fields in User, 20 optional ones in Profile — we do not clutter the main table.</p>
 </blockquote>
-<p><strong>When to use 1:1?</strong>
-- "Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile
-- Different access patterns: User changes often, Profile rarely → a separate QuerySet
-- Different permissions: <code>view_user</code> without <code>view_userprofile</code></p>
+<p><strong>When to use 1:1?</strong></p>
+<ul>
+<li>"Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile</li>
+<li>Different access patterns: User changes often, Profile rarely → a separate QuerySet</li>
+<li>Different permissions: <code>view_user</code> without <code>view_userprofile</code></li>
+</ul>
 <hr />
 <h3 id="1n--foreignkey">1:N — ForeignKey<a class="headerlink" href="#1n--foreignkey" title="Permanent link">&para;</a></h3>
 <blockquote>

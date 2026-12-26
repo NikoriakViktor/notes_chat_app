@@ -6573,15 +6573,19 @@ Imagine a notes application: the web browser receives full HTML pages via Django
 <h2 id="6-jinja2--an-alternative-template-engine">6. Jinja2 — an alternative template engine<a class="headerlink" href="#6-jinja2--an-alternative-template-engine" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Before choosing between DTL and Jinja2, ask yourself: "Does my template require complex logic?" If the answer is "yes", that is a signal the logic is in the wrong place. The right solution is to move the logic into the View, not to switch to Jinja2. If you really need macros, groupby filters, or performance is critical — then Jinja2 is justified.</p>
-<p>When to choose <strong>Jinja2</strong>:
-- Complex template logic (macros, loops with Python functions, <code>{{ items|groupby('category') }}</code>)
-- Critical performance (Jinja2 compiles to Python bytecode — faster rendering of complex templates)
-- The team is already familiar with Jinja2 (Flask, FastAPI background)</p>
-<p>When to stay with <strong>DTL</strong>:
-- django-admin (ALWAYS DTL — never use Jinja2 for admin templates)
-- Simple applications where DTL's restrictions do not get in the way
-- When "no business logic in templates" guarantees matter
-- When you want maximum compatibility with third-party Django packages (most of them ship DTL templates)</p>
+<p>When to choose <strong>Jinja2</strong>:</p>
+<ul>
+<li>Complex template logic (macros, loops with Python functions, <code>{{ items|groupby('category') }}</code>)</li>
+<li>Critical performance (Jinja2 compiles to Python bytecode — faster rendering of complex templates)</li>
+<li>The team is already familiar with Jinja2 (Flask, FastAPI background)</li>
+</ul>
+<p>When to stay with <strong>DTL</strong>:</p>
+<ul>
+<li>django-admin (ALWAYS DTL — never use Jinja2 for admin templates)</li>
+<li>Simple applications where DTL's restrictions do not get in the way</li>
+<li>When "no business logic in templates" guarantees matter</li>
+<li>When you want maximum compatibility with third-party Django packages (most of them ship DTL templates)</li>
+</ul>
 </blockquote>
 <h3 id="dtl-vs-jinja2--comparison">DTL vs Jinja2 — comparison<a class="headerlink" href="#dtl-vs-jinja2--comparison" title="Permanent link">&para;</a></h3>
 <table>
@@ -7098,11 +7102,13 @@ This is not a Python bug — it is the correct behavior of the Django ORM. A Que
 <h2 id="10-swagger-ui--automatic-documentation">10. Swagger UI — automatic documentation<a class="headerlink" href="#10-swagger-ui--automatic-documentation" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>The two URLs Ninja generates automatically solve different problems: <code>/api/docs/</code> is for developers (interactive testing), <code>/api/openapi.json</code> is for tools (Postman, mobile SDK generators, API Gateway). Not a single line of configuration is needed — only type hints and Pydantic schemas.</p>
-<p>Protecting Swagger in production is not an optional recommendation but a security requirement. Protection options:
-1. <code>docs_url=None</code> — disable it completely
-2. Nginx <code>allow 192.168.1.0/24; deny all;</code> in front of <code>/api/docs/</code> — office network only
-3. The Django <code>@login_required</code> decorator on the docs URL — authenticated users only
-4. Custom <code>auth</code> in NinjaAPI — documentation only after API authorization</p>
+<p>Protecting Swagger in production is not an optional recommendation but a security requirement. Protection options:</p>
+<ol>
+<li><code>docs_url=None</code> — disable it completely</li>
+<li>Nginx <code>allow 192.168.1.0/24; deny all;</code> in front of <code>/api/docs/</code> — office network only</li>
+<li>The Django <code>@login_required</code> decorator on the docs URL — authenticated users only</li>
+<li>Custom <code>auth</code> in NinjaAPI — documentation only after API authorization</li>
+</ol>
 </blockquote>
 <p><strong>How to read the automatic documentation:</strong> Ninja collects information about each endpoint from three sources: (1) the HTTP method and path (<code>@router.get("/{note_id}/")</code>), (2) Pydantic schemas (<code>response=NoteOutSchema</code>, <code>data: NoteCreateSchema</code>), (3) the Python docstring and the <code>summary=</code> parameter. From these it generates the OpenAPI specification — a standard JSON format for describing APIs.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>How Swagger UI appears automatically:

@@ -5104,10 +5104,12 @@
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">name</span><span class="o">=</span><span class="s">"title"</span> <span class="err">...</span><span class="p">&gt;</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>Коли використовувати Tier 1:</strong>
-- Debug і тестування форми
-- Адміністративні внутрішні інструменти де зовнішній вигляд неважливий
-- <strong>Ніколи</strong> у production для кінцевих користувачів</p>
+<p><strong>Коли використовувати Tier 1:</strong></p>
+<ul>
+<li>Debug і тестування форми</li>
+<li>Адміністративні внутрішні інструменти де зовнішній вигляд неважливий</li>
+<li><strong>Ніколи</strong> у production для кінцевих користувачів</li>
+</ul>
 <hr />
 <h2 id="tier-2-manual-bootstrap-html">Tier 2: Manual Bootstrap HTML<a class="headerlink" href="#tier-2-manual-bootstrap-html" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -5287,11 +5289,13 @@
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><code>novalidate</code> <strong>вимикає браузерну HTML5 валідацію</strong> (<code>required</code>, <code>minlength</code>, <code>type="email"</code>).</p>
-<p><strong>Чому це правильно для Django:</strong>
-- Браузерна валідація виглядає по-різному у Chrome, Firefox, Safari — немає єдиного стилю
-- Вона не знає про Django-специфічні правила (<code>clean_title()</code>, кастомні валідатори)
-- Django валідує на сервері: завжди однаково, з вашими повідомленнями про помилки
-- Після POST з помилками → шаблон рендериться знову з <code>form.errors</code> → єдиний стиль помилок</p>
+<p><strong>Чому це правильно для Django:</strong></p>
+<ul>
+<li>Браузерна валідація виглядає по-різному у Chrome, Firefox, Safari — немає єдиного стилю</li>
+<li>Вона не знає про Django-специфічні правила (<code>clean_title()</code>, кастомні валідатори)</li>
+<li>Django валідує на сервері: завжди однаково, з вашими повідомленнями про помилки</li>
+<li>Після POST з помилками → шаблон рендериться знову з <code>form.errors</code> → єдиний стиль помилок</li>
+</ul>
 <p><strong><code>{% csrf_token %}</code></strong> вставляє прихований input:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrfmiddlewaretoken"</span> <span class="na">value</span><span class="o">=</span><span class="s">"abc123XYZ..."</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -5307,11 +5311,13 @@ Django відхиляє POST без цього токена з <code>403 Forbidd
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>─────────────────
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>ВСЬОГО:   ~80 рядків HTML тільки для форми
 </code></pre></div>
-<p><strong>Проблеми Tier 2:</strong>
-- 80 рядків HTML тільки для одної форми
-- При додаванні поля у <code>models.py</code> → вручну дописати у кожен шаблон форми
-- При зміні Bootstrap-версії → правити кожен шаблон
-- 10 форм у застосунку = 800 рядків дублювання</p>
+<p><strong>Проблеми Tier 2:</strong></p>
+<ul>
+<li>80 рядків HTML тільки для одної форми</li>
+<li>При додаванні поля у <code>models.py</code> → вручну дописати у кожен шаблон форми</li>
+<li>При зміні Bootstrap-версії → правити кожен шаблон</li>
+<li>10 форм у застосунку = 800 рядків дублювання</li>
+</ul>
 <hr />
 <h2 id="tier-3-crispy-forms---crispy-form-">Tier 3: Crispy Forms — <code>{% crispy form %}</code><a class="headerlink" href="#tier-3-crispy-forms---crispy-form-" title="Permanent link">&para;</a></h2>
 <blockquote>

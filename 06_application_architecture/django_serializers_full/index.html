@@ -5726,11 +5726,13 @@ Serializer не знає бізнес-логіки. Він лише:
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">FloodEvent</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="s1">'__all__'</span>
 </code></pre></div>
-<p><strong>Що ламається:</strong>
-- Зміна моделі → автоматична зміна API (несподівано для клієнтів)
-- Один серіалайзер для читання І запису → неявний контракт
-- Бізнес-поля (наприклад, <code>created_by</code> як ForeignKey) протікають у відповідь як ID
-- Логіка в <code>serializer.save()</code> — бізнес-логіка у transport layer</p>
+<p><strong>Що ламається:</strong></p>
+<ul>
+<li>Зміна моделі → автоматична зміна API (несподівано для клієнтів)</li>
+<li>Один серіалайзер для читання І запису → неявний контракт</li>
+<li>Бізнес-поля (наприклад, <code>created_by</code> як ForeignKey) протікають у відповідь як ID</li>
+<li>Логіка в <code>serializer.save()</code> — бізнес-логіка у transport layer</li>
+</ul>
 <h3 id="коли-modelserializer-прийнятний">Коли ModelSerializer прийнятний<a class="headerlink" href="#коли-modelserializer-прийнятний" title="Permanent link">&para;</a></h3>
 <p><code>ModelSerializer</code> підходить для простих CRUD-ендпоінтів де модель і API збігаються. Для складних workflow — явні <code>InputSerializer</code> і <code>OutputSerializer</code>.</p>
 <hr />
@@ -5743,10 +5745,12 @@ Serializer не знає бізнес-логіки. Він лише:
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">severity_level</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ChoiceField</span><span class="p">(</span><span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'high'</span><span class="p">])</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">detected_at</span>    <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">()</span>
 </code></pre></div>
-<p>Базовий <code>Serializer</code> (не <code>ModelSerializer</code>) дає явний контракт:
-- Поля не залежать від схеми БД
-- Зміна моделі не змінює API автоматично
-- Одразу зрозуміло що очікується від клієнта</p>
+<p>Базовий <code>Serializer</code> (не <code>ModelSerializer</code>) дає явний контракт:</p>
+<ul>
+<li>Поля не залежать від схеми БД</li>
+<li>Зміна моделі не змінює API автоматично</li>
+<li>Одразу зрозуміло що очікується від клієнта</li>
+</ul>
 <h3 id="використання-у-view">Використання у View<a class="headerlink" href="#використання-у-view" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># apps/flood/views.py</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
@@ -5885,10 +5889,12 @@ Serializer не знає бізнес-логіки. Він лише:
 </code></pre></div>
 <hr />
 <h2 id="validate--крос-польова-валідація">validate() — Крос-польова валідація<a class="headerlink" href="#validate--крос-польова-валідація" title="Permanent link">&para;</a></h2>
-<p><code>validate(self, data)</code> виконується після того як всі окремі поля перевірено. Це точка для:
-- валідації залежностей між полями
-- автогенерації значень (slug, token)
-- трансформації даних перед <code>validated_data</code></p>
+<p><code>validate(self, data)</code> виконується після того як всі окремі поля перевірено. Це точка для:</p>
+<ul>
+<li>валідації залежностей між полями</li>
+<li>автогенерації значень (slug, token)</li>
+<li>трансформації даних перед <code>validated_data</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">EventRangeInputSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">Serializer</span><span class="p">):</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">end_date</span>   <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>

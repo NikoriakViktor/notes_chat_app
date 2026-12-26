@@ -4951,9 +4951,11 @@
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>hello_app<span class="w"> </span>--failfast<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <h3 id="ключові-відмінності-async-тестів">Ключові відмінності async тестів<a class="headerlink" href="#ключові-відмінності-async-тестів" title="Permanent link">&para;</a></h3>
-<p>Відкрий поруч:
-- <code>hello_app/tests/test_views.py</code> — sync тести (NoteListViewTest)
-- <code>hello_app/tests/test_async_views.py</code> — async тести (AsyncNoteListViewTest)</p>
+<p>Відкрий поруч:</p>
+<ul>
+<li><code>hello_app/tests/test_views.py</code> — sync тести (NoteListViewTest)</li>
+<li><code>hello_app/tests/test_async_views.py</code> — async тести (AsyncNoteListViewTest)</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># test_views.py — sync тест</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteListViewTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -5077,12 +5079,16 @@ Django перевіряє спеціальний токен у кожному PO
 <p>Django встановлює <code>csrftoken</code> cookie при першому GET-запиті до будь-якої сторінки.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET http://127.0.0.1:8000/
 </code></pre></div>
-<p>У відповіді Postman покаже вкладку <strong>Cookies</strong>:
-- Знайди cookie з назвою <code>csrftoken</code>
-- Скопіюй її значення (довгий рядок із букв та цифр)</p>
-<p>Або через браузер (якщо вже відкрито):
-- F12 → Application → Cookies → http://127.0.0.1:8000
-- Скопіюй значення <code>csrftoken</code></p>
+<p>У відповіді Postman покаже вкладку <strong>Cookies</strong>:</p>
+<ul>
+<li>Знайди cookie з назвою <code>csrftoken</code></li>
+<li>Скопіюй її значення (довгий рядок із букв та цифр)</li>
+</ul>
+<p>Або через браузер (якщо вже відкрито):</p>
+<ul>
+<li>F12 → Application → Cookies → http://127.0.0.1:8000</li>
+<li>Скопіюй значення <code>csrftoken</code></li>
+</ul>
 <blockquote>
 <p>Django автоматично включає cookie manager в Postman (Settings → Cookies).
 Після першого GET запиту, cookie <code>csrftoken</code> з'явиться у Cookie Jar Postman.</p>
@@ -5095,9 +5101,11 @@ Django перевіряє спеціальний токен у кожному PO
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  password      pass123
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  csrfmiddlewaretoken   &lt;значення csrftoken з кроку 1&gt;
 </code></pre></div>
-<p>Після успішного логіну:
-- Postman збереже cookie <code>sessionid</code> автоматично (через Cookie Jar)
-- Статус відповіді: 302 Redirect (до головної сторінки)</p>
+<p>Після успішного логіну:</p>
+<ul>
+<li>Postman збереже cookie <code>sessionid</code> автоматично (через Cookie Jar)</li>
+<li>Статус відповіді: 302 Redirect (до головної сторінки)</li>
+</ul>
 <p><strong>Крок 3:</strong> GET список async нотаток</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>GET http://127.0.0.1:8001/async/notes/
 </code></pre></div>
@@ -5210,10 +5218,12 @@ Python може завантажити <strong>не той проєкт</strong>
 <a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c"># Або у фоні</span>
 <a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
 </code></pre></div>
-<p>При першому старті <code>entrypoint.sh</code> автоматично виконує:
-1. <code>python manage.py migrate</code> — застосовує всі міграції
-2. <code>python manage.py collectstatic --noinput</code> — збирає статичні файли
-3. Запускає <code>uvicorn</code> на порту <code>8001</code></p>
+<p>При першому старті <code>entrypoint.sh</code> автоматично виконує:</p>
+<ol>
+<li><code>python manage.py migrate</code> — застосовує всі міграції</li>
+<li><code>python manage.py collectstatic --noinput</code> — збирає статичні файли</li>
+<li>Запускає <code>uvicorn</code> на порту <code>8001</code></li>
+</ol>
 <h3 id="корисні-команди">Корисні команди<a class="headerlink" href="#корисні-команди" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c"># Переглянути логи</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">logs</span> <span class="o">-f</span> <span class="n">web</span>
@@ -5255,9 +5265,11 @@ Python може завантажити <strong>не той проєкт</strong>
 <a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>env: WEB_HOST=web          ← _DockerLiveServerMixin підставляє в live_server_url
 <a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 </code></pre></div>
-<p><code>_DockerLiveServerMixin</code> у <code>test_selenium.py</code> автоматично:
-- Bind-ить test server на <code>0.0.0.0</code> (доступний з selenium container)
-- Замінює <code>0.0.0.0</code> на <code>web</code> у <code>live_server_url</code> якщо <code>WEB_HOST</code> встановлено</p>
+<p><code>_DockerLiveServerMixin</code> у <code>test_selenium.py</code> автоматично:</p>
+<ul>
+<li>Bind-ить test server на <code>0.0.0.0</code> (доступний з selenium container)</li>
+<li>Замінює <code>0.0.0.0</code> на <code>web</code> у <code>live_server_url</code> якщо <code>WEB_HOST</code> встановлено</li>
+</ul>
 <h3 id="нові-файли-docker">Нові файли Docker<a class="headerlink" href="#нові-файли-docker" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5441,9 +5453,11 @@ Async Django виправданий коли є <strong>реальний I/O bot
 <li>Перевір що вона зникла через <code>/notes/</code></li>
 </ol>
 <h3 id="практичне-завдання-написати-async-тест">Практичне завдання: написати async тест<a class="headerlink" href="#практичне-завдання-написати-async-тест" title="Permanent link">&para;</a></h3>
-<p>У <code>test_async_views.py</code> додай тест, що перевіряє:
-- POST на <code>/async/notes/create/</code> без <code>title</code> → 200 (форма з помилками)
-- POST на <code>/async/notes/create/</code> з <code>title</code> → 302 (redirect)</p>
+<p>У <code>test_async_views.py</code> додай тест, що перевіряє:</p>
+<ul>
+<li>POST на <code>/async/notes/create/</code> без <code>title</code> → 200 (форма з помилками)</li>
+<li>POST на <code>/async/notes/create/</code> з <code>title</code> → 302 (redirect)</li>
+</ul>
 <hr />
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Наступна глава: <strong><a href="../7b_websocket_protocol/">7B. WebSocket протокол</a></strong> — чому HTTP не підходить для чату, WebSocket handshake, asyncio event loop.</p>

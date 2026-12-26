@@ -1965,9 +1965,11 @@
 </code></pre></div>
 <hr />
 <h2 id="nginx">Nginx<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h2>
-<p>Nginx (<code>nginx:1.27-alpine</code>) proxies:
-- HTTP → <code>web:8001</code>
-- WebSocket → <code>web:8001</code> (with <code>proxy_http_version 1.1</code> + <code>Upgrade/Connection</code> headers, <code>proxy_read_timeout 300s</code>)</p>
+<p>Nginx (<code>nginx:1.27-alpine</code>) proxies:</p>
+<ul>
+<li>HTTP → <code>web:8001</code></li>
+<li>WebSocket → <code>web:8001</code> (with <code>proxy_http_version 1.1</code> + <code>Upgrade/Connection</code> headers, <code>proxy_read_timeout 300s</code>)</li>
+</ul>
 <p><code>CSRF_TRUSTED_ORIGINS</code> must contain the domain the requests come from (the ngrok URL or the production domain).</p>
 <hr />
 <h2 id="ci-github-actions">CI (GitHub Actions)<a class="headerlink" href="#ci-github-actions" title="Permanent link">&para;</a></h2>

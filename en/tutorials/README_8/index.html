@@ -2205,22 +2205,26 @@ The group chat shows <strong>why</strong> async is needed — sync simply doesn'
 <hr />
 <h2 id="01-what-you-will-learn">01. What you will learn<a class="headerlink" href="#01-what-you-will-learn" title="Permanent link">&para;</a></h2>
 <p>After completing this project you will understand:</p>
-<p><strong>Async views and the ORM:</strong>
-- [ ] Why <code>async def view</code> doesn't become useful just because you wrote <code>async</code>
-- [ ] What a lazy QuerySet is and where the SQL actually runs
-- [ ] How <code>async for</code> replaces <code>for</code> when iterating over a QuerySet
-- [ ] When and why <code>sync_to_async</code> is needed for <code>transaction.atomic()</code>
-- [ ] How to run Django under ASGI with Uvicorn
-- [ ] How to write tests for async views with <code>AsyncClient</code>
-- [ ] That <code>aupdate()</code> + <code>F()</code> is an atomic SQL UPDATE without loading the object</p>
-<p><strong>Real-time chat (Django Channels + WebSocket):</strong>
-- [ ] Why HTTP doesn't fit real-time and where async becomes a necessity
-- [ ] What WebSocket is and how it differs from HTTP
-- [ ] What a Consumer is and how it differs from a View
-- [ ] How the channel layer delivers messages to all participants (pub/sub)
-- [ ] How <code>ProtocolTypeRouter</code> combines HTTP and WebSocket in one ASGI process
-- [ ] How <code>AuthMiddlewareStack</code> authenticates WebSocket connections
-- [ ] What <code>database_sync_to_async</code> is and why it's needed in a Consumer</p>
+<p><strong>Async views and the ORM:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Why <code>async def view</code> doesn't become useful just because you wrote <code>async</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> What a lazy QuerySet is and where the SQL actually runs</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How <code>async for</code> replaces <code>for</code> when iterating over a QuerySet</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> When and why <code>sync_to_async</code> is needed for <code>transaction.atomic()</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How to run Django under ASGI with Uvicorn</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How to write tests for async views with <code>AsyncClient</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> That <code>aupdate()</code> + <code>F()</code> is an atomic SQL UPDATE without loading the object</li>
+</ul>
+<p><strong>Real-time chat (Django Channels + WebSocket):</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Why HTTP doesn't fit real-time and where async becomes a necessity</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> What WebSocket is and how it differs from HTTP</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> What a Consumer is and how it differs from a View</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How the channel layer delivers messages to all participants (pub/sub)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How <code>ProtocolTypeRouter</code> combines HTTP and WebSocket in one ASGI process</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> How <code>AuthMiddlewareStack</code> authenticates WebSocket connections</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> What <code>database_sync_to_async</code> is and why it's needed in a Consumer</li>
+</ul>
 <hr />
 <h2 id="02-project-architecture">02. Project architecture<a class="headerlink" href="#02-project-architecture" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
@@ -2638,10 +2642,12 @@ HTTP 404 for all WS requests. Async views work, but <strong>the chat won't</stro
 uvicorn logs a WARNING and keeps running. This is normal. The chat and async views work
 fully. Ignore this message.</p>
 <p>Open your browser: <strong>http://127.0.0.1:8001/</strong></p>
-<p>Now you can compare:
-- <strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)
-- <strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)
-- <strong>http://127.0.0.1:8001/groups/</strong> — group chat (WebSocket)</p>
+<p>Now you can compare:</p>
+<ul>
+<li><strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)</li>
+<li><strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)</li>
+<li><strong>http://127.0.0.1:8001/groups/</strong> — group chat (WebSocket)</li>
+</ul>
 <blockquote>
 <p><strong>Important:</strong> Both servers connect to the SAME <code>db.sqlite3</code>.
 The data is the same. The execution architecture is different.</p>
@@ -2948,9 +2954,11 @@ The data is the same. The execution architecture is different.</p>
 <a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>hello_app<span class="w"> </span>--failfast<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <h3 id="key-differences-in-async-tests">Key differences in async tests<a class="headerlink" href="#key-differences-in-async-tests" title="Permanent link">&para;</a></h3>
-<p>Open side by side:
-- <code>hello_app/tests/test_views.py</code> — sync tests (NoteListViewTest)
-- <code>hello_app/tests/test_async_views.py</code> — async tests (AsyncNoteListViewTest)</p>
+<p>Open side by side:</p>
+<ul>
+<li><code>hello_app/tests/test_views.py</code> — sync tests (NoteListViewTest)</li>
+<li><code>hello_app/tests/test_async_views.py</code> — async tests (AsyncNoteListViewTest)</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># test_views.py — sync test</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteListViewTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
@@ -3074,12 +3082,16 @@ The browser receives the token automatically via a cookie. In Postman you have t
 <p>Django sets the <code>csrftoken</code> cookie on the first GET request to any page.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>GET http://127.0.0.1:8000/
 </code></pre></div>
-<p>In the response, Postman will show a <strong>Cookies</strong> tab:
-- Find the cookie named <code>csrftoken</code>
-- Copy its value (a long string of letters and digits)</p>
-<p>Or through the browser (if it's already open):
-- F12 → Application → Cookies → http://127.0.0.1:8000
-- Copy the <code>csrftoken</code> value</p>
+<p>In the response, Postman will show a <strong>Cookies</strong> tab:</p>
+<ul>
+<li>Find the cookie named <code>csrftoken</code></li>
+<li>Copy its value (a long string of letters and digits)</li>
+</ul>
+<p>Or through the browser (if it's already open):</p>
+<ul>
+<li>F12 → Application → Cookies → http://127.0.0.1:8000</li>
+<li>Copy the <code>csrftoken</code> value</li>
+</ul>
 <blockquote>
 <p>Django automatically enables the cookie manager in Postman (Settings → Cookies).
 After the first GET request, the <code>csrftoken</code> cookie will appear in the Postman Cookie Jar.</p>
@@ -3093,9 +3105,11 @@ After the first GET request, the <code>csrftoken</code> cookie will appear in th
 <a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>  password      pass123
 <a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>  csrfmiddlewaretoken   &lt;csrftoken value from step 1&gt;
 </code></pre></div>
-<p>After a successful login:
-- Postman will save the <code>sessionid</code> cookie automatically (via the Cookie Jar)
-- Response status: 302 Redirect (to the home page)</p>
+<p>After a successful login:</p>
+<ul>
+<li>Postman will save the <code>sessionid</code> cookie automatically (via the Cookie Jar)</li>
+<li>Response status: 302 Redirect (to the home page)</li>
+</ul>
 <hr />
 <p><strong>Step 3:</strong> GET the list of async notes</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>GET http://127.0.0.1:8001/async/notes/
@@ -3271,17 +3285,21 @@ Add its async counterpart <code>async_get_pinned_notes(user, limit=5)</code> to 
 <li>Check that it disappeared via <code>/notes/</code></li>
 </ol>
 <h3 id="exercise-4-write-an-async-test">Exercise 4: Write an async test<a class="headerlink" href="#exercise-4-write-an-async-test" title="Permanent link">&para;</a></h3>
-<p>In <code>test_async_views.py</code> add a test that checks:
-- POST to <code>/async/notes/create/</code> without <code>title</code> → 200 (form with errors)
-- POST to <code>/async/notes/create/</code> with <code>title</code> → 302 (redirect)</p>
+<p>In <code>test_async_views.py</code> add a test that checks:</p>
+<ul>
+<li>POST to <code>/async/notes/create/</code> without <code>title</code> → 200 (form with errors)</li>
+<li>POST to <code>/async/notes/create/</code> with <code>title</code> → 302 (redirect)</li>
+</ul>
 <h3 id="exercise-5-understand-sync_to_async">Exercise 5: Understand sync_to_async<a class="headerlink" href="#exercise-5-understand-sync_to_async" title="Permanent link">&para;</a></h3>
 <p>In <code>async_services.py</code> find:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">async_create_note</span> <span class="o">=</span> <span class="n">sync_to_async</span><span class="p">(</span><span class="n">create_note</span><span class="p">,</span> <span class="n">thread_sensitive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<p>Answer the questions:
-1. Why can't <code>create_note</code> be made native async (without sync_to_async)?
-2. What does <code>thread_sensitive=True</code> mean?
-3. What happens to the event loop while sync_to_async is running?</p>
+<p>Answer the questions:</p>
+<ol>
+<li>Why can't <code>create_note</code> be made native async (without sync_to_async)?</li>
+<li>What does <code>thread_sensitive=True</code> mean?</li>
+<li>What happens to the event loop while sync_to_async is running?</li>
+</ol>
 <hr />
 <h2 id="17-summary--documentation">17. Summary + documentation<a class="headerlink" href="#17-summary--documentation" title="Permanent link">&para;</a></h2>
 <h3 id="what-we-did">What we did<a class="headerlink" href="#what-we-did" title="Permanent link">&para;</a></h3>
@@ -3895,10 +3913,12 @@ the container has only <code>/app</code> in <code>sys.path</code>, no third-part
 <a id="__codelineno-60-7" name="__codelineno-60-7" href="#__codelineno-60-7"></a><span class="c"># Or in the background</span>
 <a id="__codelineno-60-8" name="__codelineno-60-8" href="#__codelineno-60-8"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
 </code></pre></div>
-<p>On the first start, <code>entrypoint.sh</code> automatically runs:
-1. <code>python manage.py migrate</code> — applies all migrations
-2. <code>python manage.py collectstatic --noinput</code> — collects static files
-3. Starts <code>uvicorn</code> on port <code>8001</code></p>
+<p>On the first start, <code>entrypoint.sh</code> automatically runs:</p>
+<ol>
+<li><code>python manage.py migrate</code> — applies all migrations</li>
+<li><code>python manage.py collectstatic --noinput</code> — collects static files</li>
+<li>Starts <code>uvicorn</code> on port <code>8001</code></li>
+</ol>
 <h3 id="194-useful-commands">19.4. Useful commands<a class="headerlink" href="#194-useful-commands" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="c"># View logs</span>
 <a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">logs</span> <span class="o">-f</span> <span class="n">web</span>
@@ -3940,9 +3960,11 @@ the container has only <code>/app</code> in <code>sys.path</code>, no third-part
 <a id="__codelineno-63-7" name="__codelineno-63-7" href="#__codelineno-63-7"></a>env: WEB_HOST=web          ← _DockerLiveServerMixin substitutes it into live_server_url
 <a id="__codelineno-63-8" name="__codelineno-63-8" href="#__codelineno-63-8"></a>env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 </code></pre></div>
-<p><code>_DockerLiveServerMixin</code> in <code>test_selenium.py</code> automatically:
-- Binds the test server to <code>0.0.0.0</code> (reachable from the selenium container)
-- Replaces <code>0.0.0.0</code> with <code>web</code> in <code>live_server_url</code> if <code>WEB_HOST</code> is set</p>
+<p><code>_DockerLiveServerMixin</code> in <code>test_selenium.py</code> automatically:</p>
+<ul>
+<li>Binds the test server to <code>0.0.0.0</code> (reachable from the selenium container)</li>
+<li>Replaces <code>0.0.0.0</code> with <code>web</code> in <code>live_server_url</code> if <code>WEB_HOST</code> is set</li>
+</ul>
 <h3 id="196-new-docker-files">19.6. New Docker files<a class="headerlink" href="#196-new-docker-files" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

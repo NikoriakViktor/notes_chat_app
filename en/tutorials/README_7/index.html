@@ -2416,30 +2416,36 @@ You will see how each level of tests protects a different layer of the system.</
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Theory</strong> <em>(read before the code)</em>
-- <a href="#01--why-tests">01 · WHY TESTS — an alarm system instead of manual checking</a>
-- <a href="#02--the-testing-pyramid">02 · THE PYRAMID — unit vs integration vs E2E</a>
-- <a href="#03--django-testcase">03 · DJANGO TESTCASE — how it works under the hood</a>
-- <a href="#04--the-test-database">04 · THE TEST DATABASE — isolation and rollback</a>
-- <a href="#05--the-aaa-pattern">05 · THE AAA PATTERN — the structure of every test</a>
-- <a href="#06--reading-the-output">06 · READING THE OUTPUT — PASSED / FAILED / ERROR</a></p>
-<p><strong>What we test and why</strong>
-- <a href="#07--testing-models">07 · MODELS — constraints, defaults, SET_NULL</a>
-- <a href="#08--testing-services">08 · SERVICES — business logic and security</a>
-- <a href="#09--testing-forms">09 · FORMS — validation and queryset filtering</a>
-- <a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration tests</a>
-- <a href="#11--selenium">11 · SELENIUM — tests through the browser</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--running-the-project">Step 0 — Running the project</a>
-2. <a href="#step-1--structure-of-tests">Step 1 — Structure of the tests/ package</a>
-3. <a href="#step-2--test_modelspy">Step 2 — test_models.py</a>
-4. <a href="#step-3--test_servicespy">Step 3 — test_services.py</a>
-5. <a href="#step-4--test_formspy">Step 4 — test_forms.py</a>
-6. <a href="#step-5--test_viewspy">Step 5 — test_views.py</a>
-7. <a href="#step-6--test_seleniumpy">Step 6 — test_selenium.py</a>
-8. <a href="#step-7--running-the-tests">Step 7 — Running and understanding the results</a>
-9. <a href="#step-8--github-actions-ci">Step 8 — GitHub Actions CI</a>
-10. <a href="#step-1--structure-of-tests">File structure</a></p>
+<p><strong>Theory</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--why-tests">01 · WHY TESTS — an alarm system instead of manual checking</a></li>
+<li><a href="#02--the-testing-pyramid">02 · THE PYRAMID — unit vs integration vs E2E</a></li>
+<li><a href="#03--django-testcase">03 · DJANGO TESTCASE — how it works under the hood</a></li>
+<li><a href="#04--the-test-database">04 · THE TEST DATABASE — isolation and rollback</a></li>
+<li><a href="#05--the-aaa-pattern">05 · THE AAA PATTERN — the structure of every test</a></li>
+<li><a href="#06--reading-the-output">06 · READING THE OUTPUT — PASSED / FAILED / ERROR</a></li>
+</ul>
+<p><strong>What we test and why</strong></p>
+<ul>
+<li><a href="#07--testing-models">07 · MODELS — constraints, defaults, SET_NULL</a></li>
+<li><a href="#08--testing-services">08 · SERVICES — business logic and security</a></li>
+<li><a href="#09--testing-forms">09 · FORMS — validation and queryset filtering</a></li>
+<li><a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration tests</a></li>
+<li><a href="#11--selenium">11 · SELENIUM — tests through the browser</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--running-the-project">Step 0 — Running the project</a></li>
+<li><a href="#step-1--structure-of-tests">Step 1 — Structure of the tests/ package</a></li>
+<li><a href="#step-2--test_modelspy">Step 2 — test_models.py</a></li>
+<li><a href="#step-3--test_servicespy">Step 3 — test_services.py</a></li>
+<li><a href="#step-4--test_formspy">Step 4 — test_forms.py</a></li>
+<li><a href="#step-5--test_viewspy">Step 5 — test_views.py</a></li>
+<li><a href="#step-6--test_seleniumpy">Step 6 — test_selenium.py</a></li>
+<li><a href="#step-7--running-the-tests">Step 7 — Running and understanding the results</a></li>
+<li><a href="#step-8--github-actions-ci">Step 8 — GitHub Actions CI</a></li>
+<li><a href="#step-1--structure-of-tests">File structure</a></li>
+</ol>
 <hr />
 <h2 id="01--why-tests">01 · WHY TESTS<a class="headerlink" href="#01--why-tests" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2651,9 +2657,11 @@ You fix it in 2 minutes before committing.</p>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="c1"># alice does NOT exist — every test starts from a clean state</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># ← 0, not 1!</span>
 </code></pre></div>
-<p><strong>Without rollback</strong> tests would affect each other:
-- test 1 creates alice → test 2 sees alice → results are unpredictable
-- The order in which tests run would affect the result</p>
+<p><strong>Without rollback</strong> tests would affect each other:</p>
+<ul>
+<li>test 1 creates alice → test 2 sees alice → results are unpredictable</li>
+<li>The order in which tests run would affect the result</li>
+</ul>
 <p><strong>With rollback</strong> every test is isolated → the result does not depend on the order.</p>
 <h3 id="setup--preparation-before-each-test">setUp — preparation before each test<a class="headerlink" href="#setup--preparation-before-each-test" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
@@ -3351,9 +3359,11 @@ still holds the old reference. <code>refresh_from_db()</code> re-reads it from t
 <a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="n">options</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--headless'</span><span class="p">)</span>  <span class="c1"># no GUI window</span>
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Firefox</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>headless</strong> = the browser starts without a graphical interface. Needed for:
-- CI/CD servers (GitHub Actions, Jenkins, Docker) — there is no display there
-- Speed — no need to render pixels to a screen</p>
+<p><strong>headless</strong> = the browser starts without a graphical interface. Needed for:</p>
+<ul>
+<li>CI/CD servers (GitHub Actions, Jenkins, Docker) — there is no display there</li>
+<li>Speed — no need to render pixels to a screen</li>
+</ul>
 <h3 id="unittestskipunless--graceful-skip">@unittest.skipUnless — graceful skip<a class="headerlink" href="#unittestskipunless--graceful-skip" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
@@ -3947,10 +3957,12 @@ The project itself (<code>manage.py</code>, <code>notes_app/</code>, <code>notes
 <a id="__codelineno-78-7" name="__codelineno-78-7" href="#__codelineno-78-7"></a><span class="w">            </span><span class="no">${{ runner.os }}-pip-</span>
 </code></pre></div>
 <p>Caches the <code>~/.cache/pip</code> folder between workflow runs.</p>
-<p><strong>How it works:</strong>
-1. On the first run there is no cache, pip downloads the packages (~60 seconds), the cache is saved
-2. On later runs, if <code>requirements.txt</code> has not changed, the <code>key</code> matches → pip installs the packages from the cache (~5 seconds)
-3. If <code>requirements.txt</code> changed → a new <code>key</code> → no cache found → <code>restore-keys</code> gives a partial match → the cache is updated</p>
+<p><strong>How it works:</strong></p>
+<ol>
+<li>On the first run there is no cache, pip downloads the packages (~60 seconds), the cache is saved</li>
+<li>On later runs, if <code>requirements.txt</code> has not changed, the <code>key</code> matches → pip installs the packages from the cache (~5 seconds)</li>
+<li>If <code>requirements.txt</code> changed → a new <code>key</code> → no cache found → <code>restore-keys</code> gives a partial match → the cache is updated</li>
+</ol>
 <p><code>${{ hashFiles(...) }}</code> is a GitHub Actions expression. It returns the SHA-256 hash of the file. If the file has not changed, the hash is the same → a cache hit.</p>
 <p>📖 <a href="https://github.com/marketplace/actions/cache">actions/cache on GitHub Marketplace</a>
 📖 <a href="https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows">Docs: Caching dependencies</a></p>
@@ -3965,11 +3977,13 @@ The project itself (<code>manage.py</code>, <code>notes_app/</code>, <code>notes
 <div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Django system check</span>
 <a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python manage.py check</span>
 </code></pre></div>
-<p><code>manage.py check</code> is a built-in Django command. It checks:
-- The correctness of <code>settings.py</code>
-- Model syntax
-- Middleware configuration
-- URL patterns</p>
+<p><code>manage.py check</code> is a built-in Django command. It checks:</p>
+<ul>
+<li>The correctness of <code>settings.py</code></li>
+<li>Model syntax</li>
+<li>Middleware configuration</li>
+<li>URL patterns</li>
+</ul>
 <p>If there is a configuration error, you find out here in 3 seconds, not after 2 minutes of tests.</p>
 <p>📖 <a href="https://docs.djangoproject.com/en/5.2/topics/checks/">Documentation: Django system check framework</a></p>
 <hr />
@@ -4101,10 +4115,12 @@ The project itself (<code>manage.py</code>, <code>notes_app/</code>, <code>notes
 <p><strong>4. Download artifacts</strong></p>
 <p>Actions run → Artifacts (at the bottom of the page) → <code>coverage-xml</code> → download <code>coverage.xml</code>.</p>
 <p><strong>5. Status on the commit</strong></p>
-<p>Every commit in the commit list gets a badge:
-- <code>✅</code> — all workflows passed
-- <code>❌</code> — something failed
-- <code>🟡</code> — running</p>
+<p>Every commit in the commit list gets a badge:</p>
+<ul>
+<li><code>✅</code> — all workflows passed</li>
+<li><code>❌</code> — something failed</li>
+<li><code>🟡</code> — running</li>
+</ul>
 <hr />
 <h3 id="what-each-line-in-the-log-means-on-failure">What each line in the log means on failure<a class="headerlink" href="#what-each-line-in-the-log-means-on-failure" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-92-1" name="__codelineno-92-1" href="#__codelineno-92-1"></a>FAIL: test_note_list_excludes_other_user_notes

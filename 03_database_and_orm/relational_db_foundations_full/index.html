@@ -6137,10 +6137,12 @@
 </tbody>
 </table>
 <p><strong>Таблиці, Рядки та Стовпці</strong></p>
-<p>Реляційна БД організує дані у <strong>двовимірні таблиці</strong>:
-- <strong>Стовпці (columns)</strong> — визначають тип даних (<code>VARCHAR</code>, <code>INTEGER</code>, <code>BOOLEAN</code>) та накладають обмеження
-- <strong>Рядки (rows, tuples)</strong> — окремі записи
-- <strong>Таблиця (relation)</strong> — набір рядків з однаковою структурою</p>
+<p>Реляційна БД організує дані у <strong>двовимірні таблиці</strong>:</p>
+<ul>
+<li><strong>Стовпці (columns)</strong> — визначають тип даних (<code>VARCHAR</code>, <code>INTEGER</code>, <code>BOOLEAN</code>) та накладають обмеження</li>
+<li><strong>Рядки (rows, tuples)</strong> — окремі записи</li>
+<li><strong>Таблиця (relation)</strong> — набір рядків з однаковою структурою</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Таблиця: notes_app_note
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>┌────┬──────────────────────┬───────────────┬─────────────┬────────────┐
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│ id │ title                │ status        │ views_count │ user_id    │
@@ -6163,10 +6165,12 @@
 </blockquote>
 <hr />
 <h3 id="primary-key-pk">Primary Key (PK)<a class="headerlink" href="#primary-key-pk" title="Permanent link">&para;</a></h3>
-<p><strong>Primary Key</strong> — унікальний ідентифікатор рядка в таблиці. Гарантує:
-- Кожен рядок ідентифікується однозначно (no duplicate rows)
-- Значення не може бути NULL
-- Значення не може повторюватись</p>
+<p><strong>Primary Key</strong> — унікальний ідентифікатор рядка в таблиці. Гарантує:</p>
+<ul>
+<li>Кожен рядок ідентифікується однозначно (no duplicate rows)</li>
+<li>Значення не може бути NULL</li>
+<li>Значення не може повторюватись</li>
+</ul>
 <p>Django автоматично додає <code>id</code> як PK якщо ти не визначив свій:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Це:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
@@ -6801,9 +6805,11 @@ Django завжди додає <code>id BIGSERIAL PRIMARY KEY</code> якщо т
 </code></pre></div>
 <p><strong>Питання:</strong> Якщо видалити Note → що станеться з коментарями? Якщо видалити батьківський Comment → що станеться з відповідями?</p>
 <blockquote>
-<p>Відповідь:
-- Видалення Note → <strong>всі коментарі видаляються</strong> (CASCADE)
-- Видалення батьківського Comment → <strong>відповіді залишаються</strong>, але <code>parent=NULL</code> (SET_NULL)</p>
+<p>Відповідь:</p>
+<ul>
+<li>Видалення Note → <strong>всі коментарі видаляються</strong> (CASCADE)</li>
+<li>Видалення батьківського Comment → <strong>відповіді залишаються</strong>, але <code>parent=NULL</code> (SET_NULL)</li>
+</ul>
 </blockquote>
 <h3 id="exercise-3-junction-table">Exercise 3: Junction Table<a class="headerlink" href="#exercise-3-junction-table" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>

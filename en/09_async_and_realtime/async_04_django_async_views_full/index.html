@@ -5773,9 +5773,11 @@ If your view makes one database query and returns a template, a sync view is sim
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Create a Django app and write two views:
-- <code>sync_view</code> — returns <code>JsonResponse({"type": "sync"})</code>
-- <code>async_view</code> — the same, but <code>async def</code></p>
+<p>Create a Django app and write two views:</p>
+<ul>
+<li><code>sync_view</code> — returns <code>JsonResponse({"type": "sync"})</code></li>
+<li><code>async_view</code> — the same, but <code>async def</code></li>
+</ul>
 <p>Run it with <code>uvicorn</code> and check both in a browser or with <code>curl</code>.</p>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
 <p>Write <code>async def aggregator_view(request)</code> that runs two <code>await asyncio.sleep(1)</code> calls in parallel via <code>asyncio.gather()</code>. Measure the execution time (you can use <code>time.time()</code>).</p>

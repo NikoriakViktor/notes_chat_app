@@ -5725,16 +5725,20 @@
 це:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>application frameworks
 </code></pre></div>
-<p>Вони:
-- описують routes,
-- business logic,
-- request handlers,
-- middleware.</p>
-<p>Але вони НЕ:
-- відкривають TCP sockets напряму,
-- НЕ роблять accept(),
-- НЕ керують epoll/select,
-- НЕ працюють із kernel networking stack напряму.</p>
+<p>Вони:</p>
+<ul>
+<li>описують routes,</li>
+<li>business logic,</li>
+<li>request handlers,</li>
+<li>middleware.</li>
+</ul>
+<p>Але вони НЕ:</p>
+<ul>
+<li>відкривають TCP sockets напряму,</li>
+<li>НЕ роблять accept(),</li>
+<li>НЕ керують epoll/select,</li>
+<li>НЕ працюють із kernel networking stack напряму.</li>
+</ul>
 <hr />
 <h2 id="хто-реально-працює-з-мережею">Хто реально працює з мережею?<a class="headerlink" href="#хто-реально-працює-з-мережею" title="Permanent link">&para;</a></h2>
 <p>Реальний networking робить:</p>
@@ -5745,13 +5749,15 @@
 <li>uWSGI</li>
 <li>Daphne</li>
 </ul>
-<p>Саме вони:
-- відкривають sockets,
-- bind() на port,
-- listen(),
-- accept(),
-- recv(),
-- send().</p>
+<p>Саме вони:</p>
+<ul>
+<li>відкривають sockets,</li>
+<li>bind() на port,</li>
+<li>listen(),</li>
+<li>accept(),</li>
+<li>recv(),</li>
+<li>send().</li>
+</ul>
 <hr />
 <h2 id="архітектурно">Архітектурно<a class="headerlink" href="#архітектурно" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Python App
@@ -5860,14 +5866,16 @@
 </code></pre></div></p>
 <hr />
 <h2 id="що-реально-робить-gunicorn">Що реально робить Gunicorn?<a class="headerlink" href="#що-реально-робить-gunicorn" title="Permanent link">&para;</a></h2>
-<p>Gunicorn:
-- socket()
-- bind()
-- listen()
-- fork workers
-- accept()
-- recv()
-- передає request у Flask/Django app</p>
+<p>Gunicorn:</p>
+<ul>
+<li>socket()</li>
+<li>bind()</li>
+<li>listen()</li>
+<li>fork workers</li>
+<li>accept()</li>
+<li>recv()</li>
+<li>передає request у Flask/Django app</li>
+</ul>
 <hr />
 <h2 id="gunicorn-lifecycle">Gunicorn lifecycle<a class="headerlink" href="#gunicorn-lifecycle" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>socket()
@@ -5890,11 +5898,13 @@
 <h2 id="що-реально-робить-uvicorn">Що реально робить Uvicorn?<a class="headerlink" href="#що-реально-робить-uvicorn" title="Permanent link">&para;</a></h2>
 <p>Uvicorn —
 це async ASGI server.</p>
-<p>Він:
-- використовує event loop,
-- epoll/select,
-- non-blocking sockets,
-- asyncio tasks.</p>
+<p>Він:</p>
+<ul>
+<li>використовує event loop,</li>
+<li>epoll/select,</li>
+<li>non-blocking sockets,</li>
+<li>asyncio tasks.</li>
+</ul>
 <hr />
 <h2 id="uvicorn-lifecycle">Uvicorn lifecycle<a class="headerlink" href="#uvicorn-lifecycle" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>socket()
@@ -5944,14 +5954,16 @@
 </code></pre></div>
 <hr />
 <h2 id="що-робить-nginx">Що робить Nginx?<a class="headerlink" href="#що-робить-nginx" title="Permanent link">&para;</a></h2>
-<p>Nginx:
-- слухає 80/443,
-- TLS/HTTPS,
-- reverse proxy,
-- buffering,
-- static files,
-- load balancing,
-- keep-alive connections.</p>
+<p>Nginx:</p>
+<ul>
+<li>слухає 80/443,</li>
+<li>TLS/HTTPS,</li>
+<li>reverse proxy,</li>
+<li>buffering,</li>
+<li>static files,</li>
+<li>load balancing,</li>
+<li>keep-alive connections.</li>
+</ul>
 <hr />
 <h2 id="чому-не-запускати-fastapiflask-напряму">Чому НЕ запускати FastAPI/Flask напряму?<a class="headerlink" href="#чому-не-запускати-fastapiflask-напряму" title="Permanent link">&para;</a></h2>
 <p>Бо:</p>
@@ -6041,18 +6053,22 @@
 <h2 id="найважливіший-висновок">Найважливіший висновок<a class="headerlink" href="#найважливіший-висновок" title="Permanent link">&para;</a></h2>
 <p>Python framework —
 це лише application layer.</p>
-<p>Реальний networking:
-- sockets,
-- TCP,
-- buffers,
-- event loops,
-- epoll/select,
-- scheduler,
-- kernel wakeups</p>
-<p>робить:
-- Gunicorn,
-- Uvicorn,
-- kernel networking stack.</p>
+<p>Реальний networking:</p>
+<ul>
+<li>sockets,</li>
+<li>TCP,</li>
+<li>buffers,</li>
+<li>event loops,</li>
+<li>epoll/select,</li>
+<li>scheduler,</li>
+<li>kernel wakeups</li>
+</ul>
+<p>робить:</p>
+<ul>
+<li>Gunicorn,</li>
+<li>Uvicorn,</li>
+<li>kernel networking stack.</li>
+</ul>
 <h2 id="-1-flask--django-wsgi-architecture">🔥 1. Flask / Django (WSGI) Architecture<a class="headerlink" href="#-1-flask--django-wsgi-architecture" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TB
 

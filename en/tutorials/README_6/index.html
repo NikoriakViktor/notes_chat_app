@@ -1898,27 +1898,31 @@ You will see how security is "woven into" real code rather than existing separat
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Architectural foundation</strong> <em>(read before the code)</em>
-- <a href="#01--auth-basics">01 · AUTH BASICS — Authentication vs Authorization</a>
-- <a href="#02--sessions">02 · SESSIONS — How Django remembers the user</a>
-- <a href="#03--password-security">03 · PASSWORD SECURITY — Resetting and changing a password</a>
-- <a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Protection against IDOR</a>
-- <a href="#05--group-sharing">05 · GROUP SHARING — Shared access via Django Groups</a>
-- <a href="#06--security-settings">06 · SECURITY SETTINGS — What and why</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--running-the-project">Step 0 — Running the project</a>
-2. <a href="#step-1--settings">Step 1 — Settings: auth + security</a>
-3. <a href="#step-2--urls">Step 2 — URLs: wiring up the built-in auth views</a>
-4. <a href="#step-3--login--register">Step 3 — Login / Register templates</a>
-5. <a href="#step-4--password-reset">Step 4 — Password Reset Flow (5 templates)</a>
-6. <a href="#step-5--password-change">Step 5 — Password Change</a>
-7. <a href="#step-6--object-level-permissions">Step 6 — Object-Level Permissions in views.py</a>
-8. <a href="#step-7--models-group-fk">Step 7 — Models: Group FK</a>
-9. <a href="#step-8--selectors">Step 8 — Selectors: Q-filter for group access</a>
-10. <a href="#step-9--services">Step 9 — Services: Group CRUD</a>
-11. <a href="#step-10--group-views">Step 10 — Group Views + URLs</a>
-12. <a href="#step-11--group-templates">Step 11 — Group Templates</a>
-13. <a href="#project-file-structure">Project file structure</a></p>
+<p><strong>Architectural foundation</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--auth-basics">01 · AUTH BASICS — Authentication vs Authorization</a></li>
+<li><a href="#02--sessions">02 · SESSIONS — How Django remembers the user</a></li>
+<li><a href="#03--password-security">03 · PASSWORD SECURITY — Resetting and changing a password</a></li>
+<li><a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Protection against IDOR</a></li>
+<li><a href="#05--group-sharing">05 · GROUP SHARING — Shared access via Django Groups</a></li>
+<li><a href="#06--security-settings">06 · SECURITY SETTINGS — What and why</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--running-the-project">Step 0 — Running the project</a></li>
+<li><a href="#step-1--settings">Step 1 — Settings: auth + security</a></li>
+<li><a href="#step-2--urls">Step 2 — URLs: wiring up the built-in auth views</a></li>
+<li><a href="#step-3--login--register">Step 3 — Login / Register templates</a></li>
+<li><a href="#step-4--password-reset">Step 4 — Password Reset Flow (5 templates)</a></li>
+<li><a href="#step-5--password-change">Step 5 — Password Change</a></li>
+<li><a href="#step-6--object-level-permissions">Step 6 — Object-Level Permissions in views.py</a></li>
+<li><a href="#step-7--models-group-fk">Step 7 — Models: Group FK</a></li>
+<li><a href="#step-8--selectors">Step 8 — Selectors: Q-filter for group access</a></li>
+<li><a href="#step-9--services">Step 9 — Services: Group CRUD</a></li>
+<li><a href="#step-10--group-views">Step 10 — Group Views + URLs</a></li>
+<li><a href="#step-11--group-templates">Step 11 — Group Templates</a></li>
+<li><a href="#project-file-structure">Project file structure</a></li>
+</ol>
 <hr />
 <h2 id="01--auth-basics">01 · AUTH BASICS<a class="headerlink" href="#01--auth-basics" title="Permanent link">&para;</a></h2>
 <blockquote>

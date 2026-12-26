@@ -1960,10 +1960,12 @@ The browser never sees Django tags — only the final HTML.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>{{ }} = OUTPUT a value (like print() in Python)
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>{% %} = EXECUTE a tag (like if/for/with in Python)
 </code></pre></div>
-<p><strong>Mental model:</strong>
-- <code>{{ }}</code> is a hole in the template where a value is inserted. 
-- <code>{% %}</code> is a command that does something (checks a condition, creates a loop, loads tags). 
-- The browser never sees either <code>{{ }}</code> or <code>{% %}</code> — only the result of their work.</p>
+<p><strong>Mental model:</strong></p>
+<ul>
+<li><code>{{ }}</code> is a hole in the template where a value is inserted. </li>
+<li><code>{% %}</code> is a command that does something (checks a condition, creates a loop, loads tags). </li>
+<li>The browser never sees either <code>{{ }}</code> or <code>{% %}</code> — only the result of their work.</li>
+</ul>
 <p><strong>Why you cannot call <code>{{ note.delete() }}</code>:</strong> DTL prevents dangerous operations from being executed from templates. This is a FEATURE, not a limitation. Imagine if anyone could delete data from the DB just by passing <code>?template=delete_all</code> in the URL. DTL makes such attacks impossible by default.</p>
 <h3 id="variables--">Variables <code>{{ }}</code><a class="headerlink" href="#variables--" title="Permanent link">&para;</a></h3>
 <p><code>{{ }}</code> is the main way to display data. Pay attention to filters — they are applied with <code>|</code> and let you format data right in the template. The filter chain <code>|truncatewords:30|lower</code> is executed from left to right.</p>
@@ -2476,10 +2478,12 @@ Always use <code>{% static 'path' %}</code>.</p>
 <a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>Accept-Language: uk,en;q=0.9
 <a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>Cookie: sessionid=abc123def456; csrftoken=xyz789
 </code></pre></div>
-<p><strong>Key headers for Django:</strong>
-- <code>Cookie: sessionid=...</code> → Django reads the session → <code>request.user</code>
-- <code>Cookie: csrftoken=...</code> → Django checks CSRF on POST
-- <code>Accept-Language</code> → Django i18n/l10n</p>
+<p><strong>Key headers for Django:</strong></p>
+<ul>
+<li><code>Cookie: sessionid=...</code> → Django reads the session → <code>request.user</code></li>
+<li><code>Cookie: csrftoken=...</code> → Django checks CSRF on POST</li>
+<li><code>Accept-Language</code> → Django i18n/l10n</li>
+</ul>
 <h3 id="httpresponse--what-django-returns">HttpResponse — what Django returns<a class="headerlink" href="#httpresponse--what-django-returns" title="Permanent link">&para;</a></h3>
 <p>Django has several response types for different scenarios. <code>redirect()</code> returns a 302 code, <code>raise Http404</code> returns a 404. <code>get_object_or_404()</code> is a convenient shortcut that automatically raises a 404 if the object is not found in the DB.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -2630,12 +2634,14 @@ Always use <code>{% static 'path' %}</code>.</p>
 <a id="__codelineno-38-15" name="__codelineno-38-15" href="#__codelineno-38-15"></a>│ &lt;/div&gt;                                           │
 <a id="__codelineno-38-16" name="__codelineno-38-16" href="#__codelineno-38-16"></a>└─────────────────────────────────────────────────┘
 </code></pre></div>
-<p><strong>Key Django form attributes in the template:</strong>
-- <code>form.title.id_for_label</code> → <code>"id_title"</code> (Django generates the ID automatically)
-- <code>form.title.html_name</code> → <code>"title"</code> (the name for the input's <code>name=""</code> attribute)
-- <code>form.title.value</code> → the current value of the field (empty for a new form, or the entered data on a validation error)
-- <code>form.title.errors</code> → the list of errors (empty on success)
-- <code>form.title.field.required</code> → <code>True</code>/<code>False</code> (from the Model definition)</p>
+<p><strong>Key Django form attributes in the template:</strong></p>
+<ul>
+<li><code>form.title.id_for_label</code> → <code>"id_title"</code> (Django generates the ID automatically)</li>
+<li><code>form.title.html_name</code> → <code>"title"</code> (the name for the input's <code>name=""</code> attribute)</li>
+<li><code>form.title.value</code> → the current value of the field (empty for a new form, or the entered data on a validation error)</li>
+<li><code>form.title.errors</code> → the list of errors (empty on success)</li>
+<li><code>form.title.field.required</code> → <code>True</code>/<code>False</code> (from the Model definition)</li>
+</ul>
 <p><strong>Why <code>novalidate</code> on the <code>&lt;form&gt;</code>:</strong> Without <code>novalidate</code> the browser performs HTML5 validation of <code>required</code> fields BEFORE submitting the form. This "breaks" the UX: browser error hints look different in different browsers and are not controlled by Django. With <code>novalidate</code> all validation happens on the server, and Django's form.errors is the single, consistent way of displaying errors.</p>
 <h3 id="option-1-manual-html-maximum-control">Option 1: Manual HTML (maximum control)<a class="headerlink" href="#option-1-manual-html-maximum-control" title="Permanent link">&para;</a></h3>
 <p>This template shows the MOST DETAILED way of rendering a form. Notice <code>form.title.id_for_label</code> — Django automatically generates an ID for every form field. Notice the conditional <code>is-invalid</code> class — it highlights the field in red only if there are errors. Notice <code>form.non_field_errors</code> — these are errors from the form's <code>clean()</code> method that relate not to a single field but to the whole form.</p>

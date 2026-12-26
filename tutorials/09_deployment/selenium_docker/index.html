@@ -4713,24 +4713,30 @@
 </code></pre></div>
 <hr />
 <h2 id="чому-exec-а-не-run">Чому <code>exec</code>, а не <code>run</code><a class="headerlink" href="#чому-exec-а-не-run" title="Permanent link">&para;</a></h2>
-<p><code>docker compose run</code> створює <strong>новий</strong> контейнер з тим самим образом. Цей контейнер:
-- Не має зареєстрованого DNS alias <code>"web"</code> у мережі <code>app-net</code> (цей alias прив'язаний до оригінального запущеного контейнера)
-- Починає своє власне <code>entrypoint.sh</code> (migrate, collectstatic знову)
-- Ізольований від selenium, nginx та інших сервісів стеку</p>
-<p><code>docker compose exec</code> виконує команду <strong>всередині</strong> вже запущеного контейнера <code>web</code>. Цей контейнер:
-- Вже зареєстрований з alias <code>"web"</code> у Docker мережі
-- Selenium у <code>selenium</code> контейнері резолює <code>http://web:PORT</code> → IP цього контейнера
-- Немає повторних міграцій або seed</p>
+<p><code>docker compose run</code> створює <strong>новий</strong> контейнер з тим самим образом. Цей контейнер:</p>
+<ul>
+<li>Не має зареєстрованого DNS alias <code>"web"</code> у мережі <code>app-net</code> (цей alias прив'язаний до оригінального запущеного контейнера)</li>
+<li>Починає своє власне <code>entrypoint.sh</code> (migrate, collectstatic знову)</li>
+<li>Ізольований від selenium, nginx та інших сервісів стеку</li>
+</ul>
+<p><code>docker compose exec</code> виконує команду <strong>всередині</strong> вже запущеного контейнера <code>web</code>. Цей контейнер:</p>
+<ul>
+<li>Вже зареєстрований з alias <code>"web"</code> у Docker мережі</li>
+<li>Selenium у <code>selenium</code> контейнері резолює <code>http://web:PORT</code> → IP цього контейнера</li>
+<li>Немає повторних міграцій або seed</li>
+</ul>
 <hr />
 <h2 id="vnc--переглянути-selenium-браузер-живцем">VNC — переглянути Selenium браузер живцем<a class="headerlink" href="#vnc--переглянути-selenium-браузер-живцем" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># http://localhost:7900  (пароль: secret)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># ↑ Відкриє VNC viewer де видно Chrome в реальному часі</span>
 </code></pre></div>
-<p>Корисно для дебагу Selenium тестів:
-- Бачиш що саме знаходить driver
-- Бачиш стан форм при помилках
-- Бачиш JavaScript алерти і popups
-- Розумієш чому <code>find_element</code> не може знайти елемент</p>
+<p>Корисно для дебагу Selenium тестів:</p>
+<ul>
+<li>Бачиш що саме знаходить driver</li>
+<li>Бачиш стан форм при помилках</li>
+<li>Бачиш JavaScript алерти і popups</li>
+<li>Розумієш чому <code>find_element</code> не може знайти елемент</li>
+</ul>
 <hr />
 <h2 id="запуск-всіх-тестів">Запуск всіх тестів<a class="headerlink" href="#запуск-всіх-тестів" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ─── Через Docker (рекомендовано) ──────────────────────────────────────────</span>

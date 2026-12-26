@@ -5107,11 +5107,13 @@
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="p">}],</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>Why this is safe:</strong>
-- <code>socket_timeout=None</code> — aioredis has no socket timeout for read operations
-- BRPOP can wait indefinitely without an error
-- <code>health_check_interval=30</code> — a ping every 30 sec so the connection to Redis doesn't silently "die"
-- nginx <code>proxy_read_timeout=300s</code> — nginx will not close the WS earlier than 5 minutes</p>
+<p><strong>Why this is safe:</strong></p>
+<ul>
+<li><code>socket_timeout=None</code> — aioredis has no socket timeout for read operations</li>
+<li>BRPOP can wait indefinitely without an error</li>
+<li><code>health_check_interval=30</code> — a ping every 30 sec so the connection to Redis doesn't silently "die"</li>
+<li>nginx <code>proxy_read_timeout=300s</code> — nginx will not close the WS earlier than 5 minutes</li>
+</ul>
 <h3 id="detailed-explanation">Detailed explanation<a class="headerlink" href="#detailed-explanation" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>With socket_timeout=5 (the default):
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  channels_redis opens an aioredis connection

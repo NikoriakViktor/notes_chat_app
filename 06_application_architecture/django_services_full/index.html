@@ -5548,11 +5548,13 @@ Service — це <strong>transport-агностична функція, що о�
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="c1"># відповідь</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="mi">201</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Що ламається:</strong>
-- Цю логіку не можна перевикористати з Celery task
-- Не можна викликати з management command
-- Не можна протестувати без HTTP request
-- Логіка дублюється якщо реєстрація потрібна у двох місцях</p>
+<p><strong>Що ламається:</strong></p>
+<ul>
+<li>Цю логіку не можна перевикористати з Celery task</li>
+<li>Не можна викликати з management command</li>
+<li>Не можна протестувати без HTTP request</li>
+<li>Логіка дублюється якщо реєстрація потрібна у двох місцях</li>
+</ul>
 <hr />
 <h2 id="рішення-service">Рішення: Service<a class="headerlink" href="#рішення-service" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># apps/users/services.py</span>

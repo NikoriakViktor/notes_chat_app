@@ -4639,10 +4639,12 @@
 Реверс — <strong>атрибут</strong> (не QuerySet): <code>user.profile</code>.
 Корисно для <strong>вертикального партиціонування</strong>: 5 базових полів у User, 20 опціональних у Profile — не забруднюємо головну таблицю.</p>
 </blockquote>
-<p><strong>Коли використовувати 1:1?</strong>
-- "Вертикальне партиціонування": 5 базових полів у User, 20 опціональних у Profile
-- Різний доступ: User змінюється часто, Profile рідко → окремий QuerySet
-- Різні права: <code>view_user</code> без <code>view_userprofile</code></p>
+<p><strong>Коли використовувати 1:1?</strong></p>
+<ul>
+<li>"Вертикальне партиціонування": 5 базових полів у User, 20 опціональних у Profile</li>
+<li>Різний доступ: User змінюється часто, Profile рідко → окремий QuerySet</li>
+<li>Різні права: <code>view_user</code> без <code>view_userprofile</code></li>
+</ul>
 <hr />
 <h3 id="1n--foreignkey">1:N — ForeignKey<a class="headerlink" href="#1n--foreignkey" title="Permanent link">&para;</a></h3>
 <blockquote>

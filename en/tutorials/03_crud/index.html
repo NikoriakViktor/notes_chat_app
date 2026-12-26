@@ -1758,25 +1758,29 @@ QuerySet API → selectors/services architecture → thin views.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Theory</strong> <em>(read before the code)</em>
-- <a href="#01--domain--schema">01 · DOMAIN → SCHEMA — a 7-step methodology</a>
-- <a href="#02--relationship-types">02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany</a>
-- <a href="#03--on_delete">03 · on_delete — deletion strategies</a>
-- <a href="#04--django-orm">04 · DJANGO ORM — QuerySet API</a>
-- <a href="#05--the-n1-problem">05 · THE N+1 PROBLEM — select_related and prefetch_related</a>
-- <a href="#06--transactionatomic">06 · transaction.atomic — atomic operations</a>
-- <a href="#07--application-layers">07 · APPLICATION LAYERS — the selectors/services architecture</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--from-domain-to-schema">Step 0 — From domain to schema</a>
-2. <a href="#step-1--designing-the-domain">Step 1 — Designing the domain</a>
-3. <a href="#step-2--entities-and-relationships">Step 2 — Entities and relationships</a>
-4. <a href="#step-3--er-diagram">Step 3 — ER diagram</a>
-5. <a href="#step-4--django-models">Step 4 — Django models</a>
-6. <a href="#step-5--migrations">Step 5 — Migrations</a>
-7. <a href="#step-6--querysets-in-the-shell">Step 6 — QuerySet queries in the shell</a>
-8. <a href="#step-7--selectorspy">Step 7 — selectors.py</a>
-9. <a href="#step-8--servicespy">Step 8 — services.py</a>
-10. <a href="#step-9--thin-views">Step 9 — Thin views</a></p>
+<p><strong>Theory</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--domain--schema">01 · DOMAIN → SCHEMA — a 7-step methodology</a></li>
+<li><a href="#02--relationship-types">02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany</a></li>
+<li><a href="#03--on_delete">03 · on_delete — deletion strategies</a></li>
+<li><a href="#04--django-orm">04 · DJANGO ORM — QuerySet API</a></li>
+<li><a href="#05--the-n1-problem">05 · THE N+1 PROBLEM — select_related and prefetch_related</a></li>
+<li><a href="#06--transactionatomic">06 · transaction.atomic — atomic operations</a></li>
+<li><a href="#07--application-layers">07 · APPLICATION LAYERS — the selectors/services architecture</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--from-domain-to-schema">Step 0 — From domain to schema</a></li>
+<li><a href="#step-1--designing-the-domain">Step 1 — Designing the domain</a></li>
+<li><a href="#step-2--entities-and-relationships">Step 2 — Entities and relationships</a></li>
+<li><a href="#step-3--er-diagram">Step 3 — ER diagram</a></li>
+<li><a href="#step-4--django-models">Step 4 — Django models</a></li>
+<li><a href="#step-5--migrations">Step 5 — Migrations</a></li>
+<li><a href="#step-6--querysets-in-the-shell">Step 6 — QuerySet queries in the shell</a></li>
+<li><a href="#step-7--selectorspy">Step 7 — selectors.py</a></li>
+<li><a href="#step-8--servicespy">Step 8 — services.py</a></li>
+<li><a href="#step-9--thin-views">Step 9 — Thin views</a></li>
+</ol>
 <hr />
 <h2 id="01--domain--schema">01 · DOMAIN → SCHEMA<a class="headerlink" href="#01--domain--schema" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1893,10 +1897,12 @@ A month later — refactoring the schema = a complex migration that is hard to r
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">user</span><span class="o">.</span><span class="n">profile</span>              <span class="c1"># → UserProfile (not a QuerySet! UNIQUE FK → a single object)</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">user</span><span class="o">.</span><span class="n">profile</span><span class="o">.</span><span class="n">timezone</span>     <span class="c1"># → 'Europe/Kyiv'</span>
 </code></pre></div></p>
-<p><strong>When to use 1:1?</strong>
-- "Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile
-- Different access: User changes often, Profile rarely → a separate QuerySet
-- Different permissions: <code>view_user</code> without <code>view_userprofile</code></p>
+<p><strong>When to use 1:1?</strong></p>
+<ul>
+<li>"Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile</li>
+<li>Different access: User changes often, Profile rarely → a separate QuerySet</li>
+<li>Different permissions: <code>view_user</code> without <code>view_userprofile</code></li>
+</ul>
 <hr />
 <h3 id="1n--foreignkey">1:N — ForeignKey<a class="headerlink" href="#1n--foreignkey" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>NOTEBOOK ────────── NOTE
@@ -3002,10 +3008,12 @@ In addition, <code>notes_chat_app.Note</code> has a <code>group = ForeignKey(Gro
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next step: <a href="../04_templates_bootstrap/">04 — Templates, Crispy Forms and Dashboard</a> — 3-level Template Inheritance, Crispy Forms, Context Processor, Sidebar.</p>
-<p>Documentation modules:
-- <a href="../../03_database_and_orm/">Database and ORM</a>
-- <a href="../../06_application_architecture/django_services_selectors/">Application Architecture — Services &amp; Selectors</a>
-- <a href="../../reference/orm_cheatsheet/">ORM Cheatsheet</a></p>
+<p>Documentation modules:</p>
+<ul>
+<li><a href="../../03_database_and_orm/">Database and ORM</a></li>
+<li><a href="../../06_application_architecture/django_services_selectors/">Application Architecture — Services &amp; Selectors</a></li>
+<li><a href="../../reference/orm_cheatsheet/">ORM Cheatsheet</a></li>
+</ul>
 
 
 

@@ -1842,11 +1842,13 @@
 <p>Відновіть async HTTP demo або виправте Docker production blockers.</p>
 <h3 id="варіант-a-async-http-demo">Варіант A: Async HTTP demo<a class="headerlink" href="#варіант-a-async-http-demo" title="Permanent link">&para;</a></h3>
 <p>Поточний стан: <code>async_views.py</code>, <code>async_selectors.py</code>, <code>async_services.py</code> відсутні у working tree.</p>
-<p>Реалізуйте async view для списку нотаток:
-- Використайте <code>async def note_list_async(request)</code>.
-- ORM wrap через <code>database_sync_to_async</code>.
-- Зареєструйте URL.
-- Напишіть тест.</p>
+<p>Реалізуйте async view для списку нотаток:</p>
+<ul>
+<li>Використайте <code>async def note_list_async(request)</code>.</li>
+<li>ORM wrap через <code>database_sync_to_async</code>.</li>
+<li>Зареєструйте URL.</li>
+<li>Напишіть тест.</li>
+</ul>
 <h3 id="варіант-b-production-docker">Варіант B: Production Docker<a class="headerlink" href="#варіант-b-production-docker" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Перенесіть <code>SECRET_KEY</code> у environment variable.</li>

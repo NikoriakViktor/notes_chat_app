@@ -1752,11 +1752,13 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Ключові концепції:</strong>
-- Пошук маршруту — <strong>зверху вниз</strong>, зупиняється на <strong>першому</strong> збігу
-- <code>include()</code> — розбиває маршрути на ізольовані модулі
-- <code>&lt;int:pk&gt;</code>, <code>&lt;str:username&gt;</code> — захоплюють змінні з URL
-- Статичні маршрути мають стояти <strong>вище</strong> динамічних</p>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li>Пошук маршруту — <strong>зверху вниз</strong>, зупиняється на <strong>першому</strong> збігу</li>
+<li><code>include()</code> — розбиває маршрути на ізольовані модулі</li>
+<li><code>&lt;int:pk&gt;</code>, <code>&lt;str:username&gt;</code> — захоплюють змінні з URL</li>
+<li>Статичні маршрути мають стояти <strong>вище</strong> динамічних</li>
+</ul>
 <hr />
 <h3 id="views">Views<a class="headerlink" href="#views" title="Permanent link">&para;</a></h3>
 <table>
@@ -1773,11 +1775,13 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Ключові концепції:</strong>
-- View — центральний оркестратор: отримує запит → запитує БД → повертає відповідь
-- FBV (Function-Based Views) — прості, явні, гнучкі
-- CBV (Class-Based Views) — ООП, успадкування, менше дублювання
-- Generic Views — <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code> автоматизують CRUD</p>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li>View — центральний оркестратор: отримує запит → запитує БД → повертає відповідь</li>
+<li>FBV (Function-Based Views) — прості, явні, гнучкі</li>
+<li>CBV (Class-Based Views) — ООП, успадкування, менше дублювання</li>
+<li>Generic Views — <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code> автоматизують CRUD</li>
+</ul>
 <hr />
 <h3 id="templates-dtl">Templates (DTL)<a class="headerlink" href="#templates-dtl" title="Permanent link">&para;</a></h3>
 <table>
@@ -1794,11 +1798,13 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Ключові концепції:</strong>
-- <code>{{ variable }}</code> — виведення змінних (з автоматичним HTML-екрануванням)
-- <code>{% tag %}</code> — логіка: <code>for</code>, <code>if</code>, <code>extends</code>, <code>block</code>, <code>url</code>, <code>csrf_token</code>
-- <code>{{ var|filter }}</code> — трансформація: <code>|date</code>, <code>|truncatewords</code>, <code>|lower</code>
-- Template inheritance: <code>base.html</code> → дочірні шаблони через <code>{% extends %}</code></p>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li><code>{{ variable }}</code> — виведення змінних (з автоматичним HTML-екрануванням)</li>
+<li><code>{% tag %}</code> — логіка: <code>for</code>, <code>if</code>, <code>extends</code>, <code>block</code>, <code>url</code>, <code>csrf_token</code></li>
+<li><code>{{ var|filter }}</code> — трансформація: <code>|date</code>, <code>|truncatewords</code>, <code>|lower</code></li>
+<li>Template inheritance: <code>base.html</code> → дочірні шаблони через <code>{% extends %}</code></li>
+</ul>
 <hr />
 <h3 id="orm-та-база-даних">ORM та База даних<a class="headerlink" href="#orm-та-база-даних" title="Permanent link">&para;</a></h3>
 <table>
@@ -1815,13 +1821,15 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Ключові концепції:</strong>
-- QuerySet — <strong>лінивий</strong>: SQL виконується лише при ітерації
-- <code>select_related</code> — JOIN на рівні SQL (для ForeignKey)
-- <code>prefetch_related</code> — окремий запит + Python join (для ManyToMany)
-- N+1 проблема — 1 запит на список + N запитів у циклі → катастрофа
-- <code>transaction.atomic()</code> — атомарні операції з БД
-- MVCC — PostgreSQL зберігає версії рядків для ізоляції транзакцій</p>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li>QuerySet — <strong>лінивий</strong>: SQL виконується лише при ітерації</li>
+<li><code>select_related</code> — JOIN на рівні SQL (для ForeignKey)</li>
+<li><code>prefetch_related</code> — окремий запит + Python join (для ManyToMany)</li>
+<li>N+1 проблема — 1 запит на список + N запитів у циклі → катастрофа</li>
+<li><code>transaction.atomic()</code> — атомарні операції з БД</li>
+<li>MVCC — PostgreSQL зберігає версії рядків для ізоляції транзакцій</li>
+</ul>
 <hr />
 <h3 id="міграції">Міграції<a class="headerlink" href="#міграції" title="Permanent link">&para;</a></h3>
 <table>
@@ -1870,17 +1878,21 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Ключові концепції:</strong>
-- <code>services.py</code> — business logic, <code>@transaction.atomic</code>, <code>on_commit</code> для side effects
-- <code>selectors.py</code> — read-only ORM queries, <code>select_related</code>, <code>prefetch_related</code>, CQRS-light
-- <code>InputSerializer</code> / <code>OutputSerializer</code> — явні контракти замість <code>ModelSerializer</code>
-- Service не знає HTTP — викликається з View, Celery, CLI однаково
-- N+1 централізується в Selector, а не розповзається по Views і Tasks</p>
-<p><strong>Ключові концепції:</strong>
-- <code>makemigrations</code> — генерує Python-план змін (не змінює БД)
-- <code>migrate</code> — виконує SQL (змінює БД)
-- Граф залежностей — міграції виконуються в правильному порядку автоматично
-- Файли міграцій — фіксуються в Git разом з кодом</p>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li><code>services.py</code> — business logic, <code>@transaction.atomic</code>, <code>on_commit</code> для side effects</li>
+<li><code>selectors.py</code> — read-only ORM queries, <code>select_related</code>, <code>prefetch_related</code>, CQRS-light</li>
+<li><code>InputSerializer</code> / <code>OutputSerializer</code> — явні контракти замість <code>ModelSerializer</code></li>
+<li>Service не знає HTTP — викликається з View, Celery, CLI однаково</li>
+<li>N+1 централізується в Selector, а не розповзається по Views і Tasks</li>
+</ul>
+<p><strong>Ключові концепції:</strong></p>
+<ul>
+<li><code>makemigrations</code> — генерує Python-план змін (не змінює БД)</li>
+<li><code>migrate</code> — виконує SQL (змінює БД)</li>
+<li>Граф залежностей — міграції виконуються в правильному порядку автоматично</li>
+<li>Файли міграцій — фіксуються в Git разом з кодом</li>
+</ul>
 <hr />
 <h2 id="частина-6--продакшн-архітектура">Частина 6 — Продакшн архітектура<a class="headerlink" href="#частина-6--продакшн-архітектура" title="Permanent link">&para;</a></h2>
 <h3 id="стек-технологій">Стек технологій<a class="headerlink" href="#стек-технологій" title="Permanent link">&para;</a></h3>

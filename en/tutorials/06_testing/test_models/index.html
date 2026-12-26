@@ -4592,10 +4592,12 @@
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    test_consumers.py ← WebSocket
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    test_selenium.py  ← E2E
 </code></pre></div>
-<p>Advantages:
-- Run them separately: <code>manage.py test notes_app.tests.test_services</code>
-- Each file = one layer of the system → easy to find a test
-- CI can run different files in parallel</p>
+<p>Advantages:</p>
+<ul>
+<li>Run them separately: <code>manage.py test notes_app.tests.test_services</code></li>
+<li>Each file = one layer of the system → easy to find a test</li>
+<li>CI can run different files in parallel</li>
+</ul>
 <hr />
 <h2 id="how-to-test-validators-with-full_clean">How to test validators with <code>full_clean()</code><a class="headerlink" href="#how-to-test-validators-with-full_clean" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># IMPORTANT: validators do not run on .save() or .objects.create()!</span>

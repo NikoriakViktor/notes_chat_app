@@ -2205,22 +2205,26 @@
 <hr />
 <h2 id="01-що-ти-вивчиш">01. Що ти вивчиш<a class="headerlink" href="#01-що-ти-вивчиш" title="Permanent link">&para;</a></h2>
 <p>Після проходження цього проєкту ти зрозумієш:</p>
-<p><strong>Async views та ORM:</strong>
-- [ ] Чому <code>async def view</code> не стає корисним просто від написання <code>async</code>
-- [ ] Що таке lazy QuerySet і де SQL реально виконується
-- [ ] Як <code>async for</code> замінює <code>for</code> при ітерації по QuerySet
-- [ ] Коли і чому <code>sync_to_async</code> потрібен для <code>transaction.atomic()</code>
-- [ ] Як запустити Django під ASGI через Uvicorn
-- [ ] Як писати тести для async views через <code>AsyncClient</code>
-- [ ] Що <code>aupdate()</code> + <code>F()</code> — атомарний SQL UPDATE без завантаження об'єкта</p>
-<p><strong>Real-time чат (Django Channels + WebSocket):</strong>
-- [ ] Чому HTTP не підходить для real-time і де async стає необхідністю
-- [ ] Що таке WebSocket і як він відрізняється від HTTP
-- [ ] Що таке Consumer і як він відрізняється від View
-- [ ] Як channel layer доставляє повідомлення всім учасникам (pub/sub)
-- [ ] Як <code>ProtocolTypeRouter</code> об'єднує HTTP і WebSocket в одному ASGI-процесі
-- [ ] Як <code>AuthMiddlewareStack</code> автентифікує WebSocket-з'єднання
-- [ ] Що таке <code>database_sync_to_async</code> і навіщо він потрібен у Consumer</p>
+<p><strong>Async views та ORM:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Чому <code>async def view</code> не стає корисним просто від написання <code>async</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Що таке lazy QuerySet і де SQL реально виконується</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як <code>async for</code> замінює <code>for</code> при ітерації по QuerySet</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Коли і чому <code>sync_to_async</code> потрібен для <code>transaction.atomic()</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як запустити Django під ASGI через Uvicorn</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як писати тести для async views через <code>AsyncClient</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Що <code>aupdate()</code> + <code>F()</code> — атомарний SQL UPDATE без завантаження об'єкта</li>
+</ul>
+<p><strong>Real-time чат (Django Channels + WebSocket):</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Чому HTTP не підходить для real-time і де async стає необхідністю</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Що таке WebSocket і як він відрізняється від HTTP</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Що таке Consumer і як він відрізняється від View</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як channel layer доставляє повідомлення всім учасникам (pub/sub)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як <code>ProtocolTypeRouter</code> об'єднує HTTP і WebSocket в одному ASGI-процесі</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Як <code>AuthMiddlewareStack</code> автентифікує WebSocket-з'єднання</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Що таке <code>database_sync_to_async</code> і навіщо він потрібен у Consumer</li>
+</ul>
 <hr />
 <h2 id="02-архітектура-проєкту">02. Архітектура проєкту<a class="headerlink" href="#02-архітектура-проєкту" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
@@ -2638,10 +2642,12 @@ HTTP 404 на всі WS-запити. Async views працюють, але <stro
 uvicorn логує WARNING і продовжує роботу. Це нормально. Чат і async views працюють
 повністю. Ігноруй це повідомлення.</p>
 <p>Відкрий браузер: <strong>http://127.0.0.1:8001/</strong></p>
-<p>Тепер ти можеш порівняти:
-- <strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)
-- <strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)
-- <strong>http://127.0.0.1:8001/groups/</strong> — груповий чат (WebSocket)</p>
+<p>Тепер ти можеш порівняти:</p>
+<ul>
+<li><strong>http://127.0.0.1:8000/notes/</strong> — sync view (WSGI)</li>
+<li><strong>http://127.0.0.1:8001/async/notes/</strong> — async view (ASGI)</li>
+<li><strong>http://127.0.0.1:8001/groups/</strong> — груповий чат (WebSocket)</li>
+</ul>
 <blockquote>
 <p><strong>Важливо:</strong> Обидва сервери підключаються до ОДНОГО <code>db.sqlite3</code>.
 Дані — ті самі. Архітектура виконання — різна.</p>
@@ -2948,9 +2954,11 @@ uvicorn логує WARNING і продовжує роботу. Це нормал
 <a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>hello_app<span class="w"> </span>--failfast<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <h3 id="ключові-відмінності-async-тестів">Ключові відмінності async тестів<a class="headerlink" href="#ключові-відмінності-async-тестів" title="Permanent link">&para;</a></h3>
-<p>Відкрий поруч:
-- <code>hello_app/tests/test_views.py</code> — sync тести (NoteListViewTest)
-- <code>hello_app/tests/test_async_views.py</code> — async тести (AsyncNoteListViewTest)</p>
+<p>Відкрий поруч:</p>
+<ul>
+<li><code>hello_app/tests/test_views.py</code> — sync тести (NoteListViewTest)</li>
+<li><code>hello_app/tests/test_async_views.py</code> — async тести (AsyncNoteListViewTest)</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># test_views.py — sync тест</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteListViewTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
@@ -3074,12 +3082,16 @@ Django перевіряє спеціальний токен у кожному PO
 <p>Django встановлює <code>csrftoken</code> cookie при першому GET-запиті до будь-якої сторінки.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>GET http://127.0.0.1:8000/
 </code></pre></div>
-<p>У відповіді Postman покаже вкладку <strong>Cookies</strong>:
-- Знайди cookie з назвою <code>csrftoken</code>
-- Скопіюй її значення (довгий рядок із букв та цифр)</p>
-<p>Або через браузер (якщо вже відкрито):
-- F12 → Application → Cookies → http://127.0.0.1:8000
-- Скопіюй значення <code>csrftoken</code></p>
+<p>У відповіді Postman покаже вкладку <strong>Cookies</strong>:</p>
+<ul>
+<li>Знайди cookie з назвою <code>csrftoken</code></li>
+<li>Скопіюй її значення (довгий рядок із букв та цифр)</li>
+</ul>
+<p>Або через браузер (якщо вже відкрито):</p>
+<ul>
+<li>F12 → Application → Cookies → http://127.0.0.1:8000</li>
+<li>Скопіюй значення <code>csrftoken</code></li>
+</ul>
 <blockquote>
 <p>Django автоматично включає cookie manager в Postman (Settings → Cookies).
 Після першого GET запиту, cookie <code>csrftoken</code> з'явиться у Cookie Jar Postman.</p>
@@ -3093,9 +3105,11 @@ Django перевіряє спеціальний токен у кожному PO
 <a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>  password      pass123
 <a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>  csrfmiddlewaretoken   &lt;значення csrftoken з кроку 1&gt;
 </code></pre></div>
-<p>Після успішного логіну:
-- Postman збереже cookie <code>sessionid</code> автоматично (через Cookie Jar)
-- Статус відповіді: 302 Redirect (до головної сторінки)</p>
+<p>Після успішного логіну:</p>
+<ul>
+<li>Postman збереже cookie <code>sessionid</code> автоматично (через Cookie Jar)</li>
+<li>Статус відповіді: 302 Redirect (до головної сторінки)</li>
+</ul>
 <hr />
 <p><strong>Крок 3:</strong> GET список async нотаток</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>GET http://127.0.0.1:8001/async/notes/
@@ -3271,17 +3285,21 @@ SQLite має глобальне блокування запису. Для ре�
 <li>Перевір що вона зникла через <code>/notes/</code></li>
 </ol>
 <h3 id="завдання-4-написати-async-тест">Завдання 4: Написати async тест<a class="headerlink" href="#завдання-4-написати-async-тест" title="Permanent link">&para;</a></h3>
-<p>У <code>test_async_views.py</code> додай тест, що перевіряє:
-- POST на <code>/async/notes/create/</code> без <code>title</code> → 200 (форма з помилками)
-- POST на <code>/async/notes/create/</code> з <code>title</code> → 302 (redirect)</p>
+<p>У <code>test_async_views.py</code> додай тест, що перевіряє:</p>
+<ul>
+<li>POST на <code>/async/notes/create/</code> без <code>title</code> → 200 (форма з помилками)</li>
+<li>POST на <code>/async/notes/create/</code> з <code>title</code> → 302 (redirect)</li>
+</ul>
 <h3 id="завдання-5-зрозумій-sync_to_async">Завдання 5: Зрозумій sync_to_async<a class="headerlink" href="#завдання-5-зрозумій-sync_to_async" title="Permanent link">&para;</a></h3>
 <p>В <code>async_services.py</code> знайди:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">async_create_note</span> <span class="o">=</span> <span class="n">sync_to_async</span><span class="p">(</span><span class="n">create_note</span><span class="p">,</span> <span class="n">thread_sensitive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
-<p>Відповідь на питання:
-1. Чому <code>create_note</code> не можна зробити native async (без sync_to_async)?
-2. Що означає <code>thread_sensitive=True</code>?
-3. Що відбувається з event loop поки sync_to_async виконується?</p>
+<p>Відповідь на питання:</p>
+<ol>
+<li>Чому <code>create_note</code> не можна зробити native async (без sync_to_async)?</li>
+<li>Що означає <code>thread_sensitive=True</code>?</li>
+<li>Що відбувається з event loop поки sync_to_async виконується?</li>
+</ol>
 <hr />
 <h2 id="17-підсумок--документація">17. Підсумок + документація<a class="headerlink" href="#17-підсумок--документація" title="Permanent link">&para;</a></h2>
 <h3 id="що-ми-зробили">Що ми зробили<a class="headerlink" href="#що-ми-зробили" title="Permanent link">&para;</a></h3>
@@ -3895,10 +3913,12 @@ Python може завантажити <strong>не той проєкт</strong>
 <a id="__codelineno-60-7" name="__codelineno-60-7" href="#__codelineno-60-7"></a><span class="c"># Або у фоні</span>
 <a id="__codelineno-60-8" name="__codelineno-60-8" href="#__codelineno-60-8"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
 </code></pre></div>
-<p>При першому старті <code>entrypoint.sh</code> автоматично виконує:
-1. <code>python manage.py migrate</code> — застосовує всі міграції
-2. <code>python manage.py collectstatic --noinput</code> — збирає статичні файли
-3. Запускає <code>uvicorn</code> на порту <code>8001</code></p>
+<p>При першому старті <code>entrypoint.sh</code> автоматично виконує:</p>
+<ol>
+<li><code>python manage.py migrate</code> — застосовує всі міграції</li>
+<li><code>python manage.py collectstatic --noinput</code> — збирає статичні файли</li>
+<li>Запускає <code>uvicorn</code> на порту <code>8001</code></li>
+</ol>
 <h3 id="194-корисні-команди">19.4. Корисні команди<a class="headerlink" href="#194-корисні-команди" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="c"># Переглянути логи</span>
 <a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">logs</span> <span class="o">-f</span> <span class="n">web</span>
@@ -3940,9 +3960,11 @@ Python може завантажити <strong>не той проєкт</strong>
 <a id="__codelineno-63-7" name="__codelineno-63-7" href="#__codelineno-63-7"></a>env: WEB_HOST=web          ← _DockerLiveServerMixin підставляє в live_server_url
 <a id="__codelineno-63-8" name="__codelineno-63-8" href="#__codelineno-63-8"></a>env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 </code></pre></div>
-<p><code>_DockerLiveServerMixin</code> у <code>test_selenium.py</code> автоматично:
-- Bind-ить test server на <code>0.0.0.0</code> (доступний з selenium container)
-- Замінює <code>0.0.0.0</code> на <code>web</code> у <code>live_server_url</code> якщо <code>WEB_HOST</code> встановлено</p>
+<p><code>_DockerLiveServerMixin</code> у <code>test_selenium.py</code> автоматично:</p>
+<ul>
+<li>Bind-ить test server на <code>0.0.0.0</code> (доступний з selenium container)</li>
+<li>Замінює <code>0.0.0.0</code> на <code>web</code> у <code>live_server_url</code> якщо <code>WEB_HOST</code> встановлено</li>
+</ul>
 <h3 id="196-нові-файли-docker">19.6. Нові файли Docker<a class="headerlink" href="#196-нові-файли-docker" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

@@ -5649,15 +5649,19 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Напиши async view, який:
-1. Через <code>sync_to_async</code> отримує список всіх активних користувачів (<code>User.objects.filter(is_active=True)</code>)
-2. Повертає <code>JsonResponse</code> зі списком імен</p>
+<p>Напиши async view, який:</p>
+<ol>
+<li>Через <code>sync_to_async</code> отримує список всіх активних користувачів (<code>User.objects.filter(is_active=True)</code>)</li>
+<li>Повертає <code>JsonResponse</code> зі списком імен</li>
+</ol>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
-<p>Напиши <code>@sync_to_async</code> функцію <code>create_order(user_id, product_id, quantity)</code>, яка:
-- Використовує <code>transaction.atomic()</code>
-- Перевіряє, що продукт існує
-- Створює <code>Order</code> об'єкт
-- Оновлює кількість на складі</p>
+<p>Напиши <code>@sync_to_async</code> функцію <code>create_order(user_id, product_id, quantity)</code>, яка:</p>
+<ul>
+<li>Використовує <code>transaction.atomic()</code></li>
+<li>Перевіряє, що продукт існує</li>
+<li>Створює <code>Order</code> об'єкт</li>
+<li>Оновлює кількість на складі</li>
+</ul>
 <p>Виклич її з async view.</p>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
 <p>Поясни: навіщо існує <code>thread_sensitive=True</code> за замовчуванням? Що може піти не так, якщо виконувати ORM-запити в різних потоках?</p>

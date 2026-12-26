@@ -5246,9 +5246,11 @@
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="c1"># alice НЕ існує — кожен тест починає з чистого стану</span>
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># ← 0, не 1!</span>
 </code></pre></div>
-<p><strong>Без rollback</strong> тести б впливали один на одного:
-- тест 1 створює alice → тест 2 бачить alice → результати непередбачувані
-- Порядок виконання тестів впливав би на результат</p>
+<p><strong>Без rollback</strong> тести б впливали один на одного:</p>
+<ul>
+<li>тест 1 створює alice → тест 2 бачить alice → результати непередбачувані</li>
+<li>Порядок виконання тестів впливав би на результат</li>
+</ul>
 <p><strong>З rollback</strong> кожен тест ізольований → результат не залежить від порядку.</p>
 <h3 id="setup--підготовка-перед-кожним-тестом">setUp — підготовка перед кожним тестом<a class="headerlink" href="#setup--підготовка-перед-кожним-тестом" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>

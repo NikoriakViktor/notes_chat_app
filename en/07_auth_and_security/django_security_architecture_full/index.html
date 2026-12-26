@@ -5428,9 +5428,11 @@ you only need to use it correctly and not switch the protections off.</p>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">]</span>
 </code></pre></div>
 <h3 id="what-each-middleware-does-for-security">What each Middleware does for security:<a class="headerlink" href="#what-each-middleware-does-for-security" title="Permanent link">&para;</a></h3>
-<p><strong>SecurityMiddleware</strong> — adds HTTP headers:
-- <code>Strict-Transport-Security (HSTS)</code> → the browser always uses HTTPS
-- <code>X-Content-Type-Options: nosniff</code> → the browser doesn't guess the file type</p>
+<p><strong>SecurityMiddleware</strong> — adds HTTP headers:</p>
+<ul>
+<li><code>Strict-Transport-Security (HSTS)</code> → the browser always uses HTTPS</li>
+<li><code>X-Content-Type-Options: nosniff</code> → the browser doesn't guess the file type</li>
+</ul>
 <p><strong>SessionMiddleware</strong> → reads <code>sessionid</code> from the cookie and loads the session data from the database. <em>Must come before AuthenticationMiddleware.</em></p>
 <p><strong>CsrfViewMiddleware</strong> → checks the secret CSRF token in POST/PUT/DELETE requests. <em>Protects against forged forms from other sites.</em></p>
 <p><strong>XFrameOptionsMiddleware</strong> → adds the <code>X-Frame-Options: DENY</code> header. <em>Protects against clickjacking — when your site is embedded in an invisible <code>&lt;iframe&gt;</code> on a malicious site.</em></p>
@@ -5455,10 +5457,12 @@ you only need to use it correctly and not switch the protections off.</p>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>         ↓
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>"pbkdf2_sha256$1000000$abc123salt$XyZ..." ← only this is stored in the DB
 </code></pre></div>
-<p><strong>Why this way?</strong>
-- <code>salt</code> — unique for every user. Even if two users have the same password, their hashes differ.
-- <code>1,000,000 iterations</code> — even if an attacker gets the DB, brute-forcing takes years.
-- An attacker cannot recover the original password from the hash.</p>
+<p><strong>Why this way?</strong></p>
+<ul>
+<li><code>salt</code> — unique for every user. Even if two users have the same password, their hashes differ.</li>
+<li><code>1,000,000 iterations</code> — even if an attacker gets the DB, brute-forcing takes years.</li>
+<li>An attacker cannot recover the original password from the hash.</li>
+</ul>
 <h3 id="sessions--how-django-remembers-the-user">Sessions — how Django "remembers" the user<a class="headerlink" href="#sessions--how-django-remembers-the-user" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. Alice enters her username/password → POST /login/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. Django checks: authenticate(username='alice', password='secret')
@@ -5542,11 +5546,13 @@ you only need to use it correctly and not switch the protections off.</p>
 <hr />
 <h2 id="6-protection-against-csrf-and-xss">6. Protection against CSRF and XSS<a class="headerlink" href="#6-protection-against-csrf-and-xss" title="Permanent link">&para;</a></h2>
 <h3 id="csrf-cross-site-request-forgery">CSRF (Cross-Site Request Forgery)<a class="headerlink" href="#csrf-cross-site-request-forgery" title="Permanent link">&para;</a></h3>
-<p><strong>Attack scenario:</strong>
-1. Alice is logged in to <code>mybank.com</code>
-2. Alice visits <code>evil.com</code>
-3. <code>evil.com</code> contains a hidden tag: <code>&lt;form action="mybank.com/transfer" method="POST"&gt;</code>
-4. Alice's browser automatically sends the cookie to <code>mybank.com</code> → the transfer goes through!</p>
+<p><strong>Attack scenario:</strong></p>
+<ol>
+<li>Alice is logged in to <code>mybank.com</code></li>
+<li>Alice visits <code>evil.com</code></li>
+<li><code>evil.com</code> contains a hidden tag: <code>&lt;form action="mybank.com/transfer" method="POST"&gt;</code></li>
+<li>Alice's browser automatically sends the cookie to <code>mybank.com</code> → the transfer goes through!</li>
+</ol>
 <p><strong>Django's protection:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cm">&lt;!-- Every form MUST have a csrf_token: --&gt;</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">"post"</span><span class="p">&gt;</span>
@@ -5570,9 +5576,11 @@ you only need to use it correctly and not switch the protections off.</p>
 <hr />
 <h2 id="7-file-upload-security">7. File upload security<a class="headerlink" href="#7-file-upload-security" title="Permanent link">&para;</a></h2>
 <p><strong>The problem:</strong> An attacker uploads a file <code>virus.html</code> disguised as <code>photo.png</code>. If the server displays it, the browser executes the HTML code.</p>
-<p><strong>Protection:</strong>
-- Limit the maximum file size in nginx (protection against DoS)
-- Store and serve user files from a <strong>separate domain</strong> (not from the main site):</p>
+<p><strong>Protection:</strong></p>
+<ul>
+<li>Limit the maximum file size in nginx (protection against DoS)</li>
+<li>Store and serve user files from a <strong>separate domain</strong> (not from the main site):</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># Correct:
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>myapp.com             ← main site (Django)
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>usercontent.myapp.com ← users' media files (a separate domain!)

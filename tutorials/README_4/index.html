@@ -2423,11 +2423,13 @@
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">pk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'pk'</span><span class="p">)</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="n">queryset</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>           <span class="c1"># SQL: WHERE id=pk AND user_id=current_user</span>
 </code></pre></div>
-<p>Якщо Alice намагається відкрити нотатку Bob'а (<code>/notes/42/</code>):
-- <code>get_queryset()</code> повертає <code>Note.objects.filter(user=Alice)</code>
-- <code>get_object()</code> робить <code>.get(pk=42)</code> на цьому queryset
-- SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → нічого не знайдено
-- Django кидає <code>Note.DoesNotExist</code> → <code>Http404</code></p>
+<p>Якщо Alice намагається відкрити нотатку Bob'а (<code>/notes/42/</code>):</p>
+<ul>
+<li><code>get_queryset()</code> повертає <code>Note.objects.filter(user=Alice)</code></li>
+<li><code>get_object()</code> робить <code>.get(pk=42)</code> на цьому queryset</li>
+<li>SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → нічого не знайдено</li>
+<li>Django кидає <code>Note.DoesNotExist</code> → <code>Http404</code></li>
+</ul>
 <p><strong>Alice бачить 404, а не дані Bob'а.</strong></p>
 <h3 id="mro-з-userquerysetmixin">MRO з UserQuerySetMixin<a class="headerlink" href="#mro-з-userquerysetmixin" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteDetailView</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserQuerySetMixin</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">):</span>
@@ -2467,10 +2469,12 @@
 <p>Архітектура збережена: selector виконує всю ORM логіку. <code>get_queryset()</code> — лише делегування.</p>
 </blockquote>
 <h3 id="get_context_data--які-дані-передати-у-шаблон"><code>get_context_data()</code> — які дані передати у шаблон<a class="headerlink" href="#get_context_data--які-дані-передати-у-шаблон" title="Permanent link">&para;</a></h3>
-<p><code>ListView</code> автоматично додає у контекст:
-- <code>notes</code> (або <code>object_list</code>) — результат <code>get_queryset()</code>
-- <code>page_obj</code> — якщо є пагінація
-- <code>is_paginated</code> — boolean</p>
+<p><code>ListView</code> автоматично додає у контекст:</p>
+<ul>
+<li><code>notes</code> (або <code>object_list</code>) — результат <code>get_queryset()</code></li>
+<li><code>page_obj</code> — якщо є пагінація</li>
+<li><code>is_paginated</code> — boolean</li>
+</ul>
 <p>Ми <strong>розширюємо</strong> контекст через <code>super()</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_get_filters</span><span class="p">()</span>
@@ -2543,15 +2547,19 @@
 <a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="n">template_name</span> <span class="o">=</span> <span class="s1">'hello_app/note_form.html'</span>
 </code></pre></div>
 <h3 id="що-createview-робить-автоматично">Що <code>CreateView</code> робить автоматично<a class="headerlink" href="#що-createview-робить-автоматично" title="Permanent link">&para;</a></h3>
-<p><strong>GET запит:</strong>
-1. <code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → порожня форма
-2. <code>get_context_data()</code> → додає <code>{'form': form}</code>
-3. Рендерить шаблон</p>
-<p><strong>POST запит:</strong>
-1. <code>get_form()</code> → форма з <code>data=request.POST</code>
-2. <code>form.is_valid()</code>:
-   - <code>True</code> → викликає <code>form_valid(form)</code>
-   - <code>False</code> → викликає <code>form_invalid(form)</code> → рендерить шаблон з помилками</p>
+<p><strong>GET запит:</strong></p>
+<ol>
+<li><code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → порожня форма</li>
+<li><code>get_context_data()</code> → додає <code>{'form': form}</code></li>
+<li>Рендерить шаблон</li>
+</ol>
+<p><strong>POST запит:</strong></p>
+<ol>
+<li><code>get_form()</code> → форма з <code>data=request.POST</code></li>
+<li><code>form.is_valid()</code>:</li>
+<li><code>True</code> → викликає <code>form_valid(form)</code></li>
+<li><code>False</code> → викликає <code>form_invalid(form)</code> → рендерить шаблон з помилками</li>
+</ol>
 <h3 id="проблема-як-передати-user-у-форму">Проблема: як передати <code>user=</code> у форму<a class="headerlink" href="#проблема-як-передати-user-у-форму" title="Permanent link">&para;</a></h3>
 <p><code>NoteForm.__init__</code> потребує <code>user=</code> щоб фільтрувати QuerySet для полів <code>notebook</code> і <code>tags</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># FBV:</span>
@@ -2635,9 +2643,11 @@
 <li>Пошуковий бот обходить посилання — видалить всі записи!</li>
 <li><code>&lt;img src="/notes/42/delete/"&gt;</code> у листі — видалить при відкритті!</li>
 </ul>
-<p><strong><code>DeleteView</code> автоматично вимагає POST для фактичного видалення:</strong>
-- <code>GET</code> → рендерить сторінку підтвердження ("Ви впевнені?")
-- <code>POST</code> → видаляє і редіректить</p>
+<p><strong><code>DeleteView</code> автоматично вимагає POST для фактичного видалення:</strong></p>
+<ul>
+<li><code>GET</code> → рендерить сторінку підтвердження ("Ви впевнені?")</li>
+<li><code>POST</code> → видаляє і редіректить</li>
+</ul>
 <h3 id="form_valid--хук-post-підтвердження"><code>form_valid()</code> — хук POST підтвердження<a class="headerlink" href="#form_valid--хук-post-підтвердження" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
 <a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
@@ -3334,11 +3344,13 @@
 <a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><code>novalidate</code> <strong>вимикає браузерну HTML5 валідацію</strong> (<code>required</code>, <code>minlength</code>, <code>type="email"</code> тощо).</p>
-<p><strong>Чому це правильно:</strong>
-- Браузерна валідація виглядає по-різному у Chrome, Firefox, Safari
-- Вона не знає про Django-специфічні правила (наприклад <code>clean_name()</code>)
-- Django валідує на сервері: завжди однаково, з вашими повідомленнями про помилки
-- Після POST з помилками → шаблон рендериться знову з <code>form.errors</code> → єдиний стиль помилок</p>
+<p><strong>Чому це правильно:</strong></p>
+<ul>
+<li>Браузерна валідація виглядає по-різному у Chrome, Firefox, Safari</li>
+<li>Вона не знає про Django-специфічні правила (наприклад <code>clean_name()</code>)</li>
+<li>Django валідує на сервері: завжди однаково, з вашими повідомленнями про помилки</li>
+<li>Після POST з помилками → шаблон рендериться знову з <code>form.errors</code> → єдиний стиль помилок</li>
+</ul>
 <p><code>{% csrf_token %}</code> → вставляє прихований input:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrfmiddlewaretoken"</span> <span class="na">value</span><span class="o">=</span><span class="s">"abc123XYZ..."</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -3550,10 +3562,12 @@ Django відхиляє POST без цього токена з <code>403 Forbidd
 <a id="__codelineno-62-44" name="__codelineno-62-44" href="#__codelineno-62-44"></a>└── {% block extra_js %}                   ← (немає JS у note_form, є у notebook/tag)
 </code></pre></div>
 <blockquote>
-<p><strong>Посилання для глибшого вивчення Bootstrap форм:</strong>
-- Bootstrap 5 Forms (§7): <a href="../../05_frontend_and_templates/bootstrap_5_full/">Bootstrap 5</a>
-- Django Templates + Bootstrap Forms (§7): <a href="../../05_frontend_and_templates/django_templates_bootstrap_full/">Django Templates + Bootstrap</a>
-- crispy-forms (автоматизований Bootstrap рендеринг): <a href="../../05_frontend_and_templates/advanced_templates_full/">Advanced Templates</a></p>
+<p><strong>Посилання для глибшого вивчення Bootstrap форм:</strong></p>
+<ul>
+<li>Bootstrap 5 Forms (§7): <a href="../../05_frontend_and_templates/bootstrap_5_full/">Bootstrap 5</a></li>
+<li>Django Templates + Bootstrap Forms (§7): <a href="../../05_frontend_and_templates/django_templates_bootstrap_full/">Django Templates + Bootstrap</a></li>
+<li>crispy-forms (автоматизований Bootstrap рендеринг): <a href="../../05_frontend_and_templates/advanced_templates_full/">Advanced Templates</a></li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="посилання-на-документацію">Посилання на документацію<a class="headerlink" href="#посилання-на-документацію" title="Permanent link">&para;</a></h2>

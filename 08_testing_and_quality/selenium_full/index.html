@@ -6817,31 +6817,43 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 📖 GitHub: https://github.com/SeleniumHQ/Selenium</p>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Концепції</strong>
-- <a href="#1-навіщо-selenium">1. Навіщо Selenium — що він робить, чого не вміє Test Client</a>
-- <a href="#2-ментальна-модель">2. Ментальна модель — WebDriver, Driver, Browser</a>
-- <a href="#3-selenium-manager">3. Selenium Manager — автоматичне керування драйверами</a></p>
-<p><strong>Перші кроки</strong>
-- <a href="#4-встановлення">4. Встановлення</a>
-- <a href="#5-перший-скрипт--8-базових-компонентів">5. Перший скрипт — 8 базових компонентів</a>
-- <a href="#6-браузери-і-headless-режим">6. Браузери і headless режим</a></p>
-<p><strong>Пошук і взаємодія</strong>
-- <a href="#7-пошук-елементів--by-стратегії">7. Пошук елементів — By стратегії</a>
-- <a href="#8-взаємодія-з-елементами">8. Взаємодія з елементами</a>
-- <a href="#9-очікування--implicitly_wait-і-webdriverwait">9. Очікування — implicitly_wait і WebDriverWait</a></p>
-<p><strong>Selenium у тестах</strong>
-- <a href="#10-selenium--unittest">10. Selenium + unittest</a>
-- <a href="#11-selenium--pytest">11. Selenium + pytest</a>
-- <a href="#12-django--selenium--staticliveservertestcase">12. Django + Selenium — StaticLiveServerTestCase</a>
-- <a href="#13-session-cookie-trick--логін-без-форми">13. Session Cookie Trick — логін без форми</a>
-- <a href="#14-remote-webdriver-і-selenium-grid">14. Remote WebDriver і Selenium Grid</a></p>
-<p><strong>Наш проєкт</strong>
-- <a href="#15-_make_headless_driver--як-це-влаштовано-у-нас">15. _make_headless_driver() — як це влаштовано у нас</a>
-- <a href="#16-розбір-test_seleniumpy-по-класах">16. Розбір test_selenium.py по класах</a></p>
-<p><strong>Довідник</strong>
-- <a href="#17-типові-помилки-та-як-їх-читати">17. Типові помилки та як їх читати</a>
-- <a href="#18-антипатерни">18. Антипатерни</a>
-- <a href="#19-питання-для-самоперевірки">19. Питання для самоперевірки</a></p>
+<p><strong>Концепції</strong></p>
+<ul>
+<li><a href="#1-навіщо-selenium">1. Навіщо Selenium — що він робить, чого не вміє Test Client</a></li>
+<li><a href="#2-ментальна-модель">2. Ментальна модель — WebDriver, Driver, Browser</a></li>
+<li><a href="#3-selenium-manager">3. Selenium Manager — автоматичне керування драйверами</a></li>
+</ul>
+<p><strong>Перші кроки</strong></p>
+<ul>
+<li><a href="#4-встановлення">4. Встановлення</a></li>
+<li><a href="#5-перший-скрипт--8-базових-компонентів">5. Перший скрипт — 8 базових компонентів</a></li>
+<li><a href="#6-браузери-і-headless-режим">6. Браузери і headless режим</a></li>
+</ul>
+<p><strong>Пошук і взаємодія</strong></p>
+<ul>
+<li><a href="#7-пошук-елементів--by-стратегії">7. Пошук елементів — By стратегії</a></li>
+<li><a href="#8-взаємодія-з-елементами">8. Взаємодія з елементами</a></li>
+<li><a href="#9-очікування--implicitly_wait-і-webdriverwait">9. Очікування — implicitly_wait і WebDriverWait</a></li>
+</ul>
+<p><strong>Selenium у тестах</strong></p>
+<ul>
+<li><a href="#10-selenium--unittest">10. Selenium + unittest</a></li>
+<li><a href="#11-selenium--pytest">11. Selenium + pytest</a></li>
+<li><a href="#12-django--selenium--staticliveservertestcase">12. Django + Selenium — StaticLiveServerTestCase</a></li>
+<li><a href="#13-session-cookie-trick--логін-без-форми">13. Session Cookie Trick — логін без форми</a></li>
+<li><a href="#14-remote-webdriver-і-selenium-grid">14. Remote WebDriver і Selenium Grid</a></li>
+</ul>
+<p><strong>Наш проєкт</strong></p>
+<ul>
+<li><a href="#15-_make_headless_driver--як-це-влаштовано-у-нас">15. _make_headless_driver() — як це влаштовано у нас</a></li>
+<li><a href="#16-розбір-test_seleniumpy-по-класах">16. Розбір test_selenium.py по класах</a></li>
+</ul>
+<p><strong>Довідник</strong></p>
+<ul>
+<li><a href="#17-типові-помилки-та-як-їх-читати">17. Типові помилки та як їх читати</a></li>
+<li><a href="#18-антипатерни">18. Антипатерни</a></li>
+<li><a href="#19-питання-для-самоперевірки">19. Питання для самоперевірки</a></li>
+</ul>
 <hr />
 <h2 id="1-навіщо-selenium">1. Навіщо Selenium<a class="headerlink" href="#1-навіщо-selenium" title="Permanent link">&para;</a></h2>
 <h3 id="проблема-яку-він-вирішує">Проблема, яку він вирішує<a class="headerlink" href="#проблема-яку-він-вирішує" title="Permanent link">&para;</a></h3>
@@ -6919,15 +6931,19 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 </tbody>
 </table>
 <h3 id="коли-selenium-потрібен-а-коли-зайвий">Коли Selenium потрібен, а коли зайвий<a class="headerlink" href="#коли-selenium-потрібен-а-коли-зайвий" title="Permanent link">&para;</a></h3>
-<p>Selenium потрібен:
-- Критичний user flow (login → create → see result)
-- Форми з JavaScript-валідацією
-- Single Page Application (React, Vue)
-- Перевірка що CSS не ламає Layout</p>
-<p>Selenium зайвий:
-- Перевірка бізнес-логіки (це для unit тестів)
-- Перевірка <code>status_code</code> і <code>redirect</code> (це для integration тестів)
-- Все що можна перевірити без браузера</p>
+<p>Selenium потрібен:</p>
+<ul>
+<li>Критичний user flow (login → create → see result)</li>
+<li>Форми з JavaScript-валідацією</li>
+<li>Single Page Application (React, Vue)</li>
+<li>Перевірка що CSS не ламає Layout</li>
+</ul>
+<p>Selenium зайвий:</p>
+<ul>
+<li>Перевірка бізнес-логіки (це для unit тестів)</li>
+<li>Перевірка <code>status_code</code> і <code>redirect</code> (це для integration тестів)</li>
+<li>Все що можна перевірити без браузера</li>
+</ul>
 <p>Правило: якщо тест можна написати через <code>self.client</code> — пиши через <code>self.client</code>. Selenium — тільки для того, що вимагає справжнього браузера.</p>
 <hr />
 <h2 id="2-ментальна-модель">2. Ментальна модель<a class="headerlink" href="#2-ментальна-модель" title="Permanent link">&para;</a></h2>
@@ -6962,10 +6978,12 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <p>Саме тому Selenium повільніший за Test Client — кожна дія це реальний HTTP round-trip до драйвера.</p>
 <hr />
 <h2 id="3-selenium-manager">3. Selenium Manager<a class="headerlink" href="#3-selenium-manager" title="Permanent link">&para;</a></h2>
-<p>У старих версіях Selenium (до 4.6) потрібно було вручну:
-1. Завантажити <code>chromedriver.exe</code> / <code>geckodriver</code>
-2. Покласти у PATH або вказати шлях у коді
-3. Слідкувати за версіями — версія Chrome ≠ версія chromedriver → помилка</p>
+<p>У старих версіях Selenium (до 4.6) потрібно було вручну:</p>
+<ol>
+<li>Завантажити <code>chromedriver.exe</code> / <code>geckodriver</code></li>
+<li>Покласти у PATH або вказати шлях у коді</li>
+<li>Слідкувати за версіями — версія Chrome ≠ версія chromedriver → помилка</li>
+</ol>
 <p>Починаючи з Selenium 4.6, є <strong>Selenium Manager</strong> — вбудований менеджер драйверів:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># СТАРИЙ СПОСІБ (до Selenium 4.6):</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.chrome.service</span><span class="w"> </span><span class="kn">import</span> <span class="n">Service</span>
@@ -6974,10 +6992,12 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># НОВИЙ СПОСІБ (Selenium 4.6+):</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">()</span>   <span class="c1"># Selenium Manager знайде і завантажить chromedriver сам</span>
 </code></pre></div>
-<p>Selenium Manager:
-1. Визначає встановлену версію Chrome
-2. Знаходить відповідний chromedriver у кеші або завантажує
-3. Запускає chromedriver автоматично</p>
+<p>Selenium Manager:</p>
+<ol>
+<li>Визначає встановлену версію Chrome</li>
+<li>Знаходить відповідний chromedriver у кеші або завантажує</li>
+<li>Запускає chromedriver автоматично</li>
+</ol>
 <p>Для GitHub Actions це особливо зручно: <code>ubuntu-latest</code> включає Chrome, Selenium Manager завантажить відповідний chromedriver без додаткових кроків у workflow.</p>
 <p>📖 <a href="https://www.selenium.dev/documentation/selenium_manager/">Selenium Manager документація</a></p>
 <hr />
@@ -7096,10 +7116,12 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Safari</span><span class="p">()</span>    <span class="c1"># Safari (тільки macOS)</span>
 </code></pre></div>
 <h3 id="headless-режим--без-gui-вікна">Headless режим — без GUI вікна<a class="headerlink" href="#headless-режим--без-gui-вікна" title="Permanent link">&para;</a></h3>
-<p>Headless = браузер виконує всі дії без графічного інтерфейсу. Потрібно для:
-- CI/CD серверів (GitHub Actions, Jenkins) — там немає дисплею
-- Швидкість — не витрачати ресурси на рендер пікселів
-- Docker контейнери — зазвичай немає display server</p>
+<p>Headless = браузер виконує всі дії без графічного інтерфейсу. Потрібно для:</p>
+<ul>
+<li>CI/CD серверів (GitHub Actions, Jenkins) — там немає дисплею</li>
+<li>Швидкість — не витрачати ресурси на рендер пікселів</li>
+<li>Docker контейнери — зазвичай немає display server</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium</span><span class="w"> </span><span class="kn">import</span> <span class="n">webdriver</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.chrome.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
@@ -7300,10 +7322,12 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="c1"># Тепер кожен find_element чекає до 5 секунд перш ніж кинути NoSuchElementException</span>
 </code></pre></div>
-<p>Встановлюється один раз на сесію (зазвичай у <code>setUpClass</code>). При кожному <code>find_element</code>:
-- Якщо елемент є — повертає одразу
-- Якщо немає — чекає, перевіряє знову, до таймауту
-- Якщо за 5 секунд так і не знайшов — <code>NoSuchElementException</code></p>
+<p>Встановлюється один раз на сесію (зазвичай у <code>setUpClass</code>). При кожному <code>find_element</code>:</p>
+<ul>
+<li>Якщо елемент є — повертає одразу</li>
+<li>Якщо немає — чекає, перевіряє знову, до таймауту</li>
+<li>Якщо за 5 секунд так і не знайшов — <code>NoSuchElementException</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Наш проєкт: test_selenium.py</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nd">@classmethod</span>
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">setUpClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
@@ -7493,12 +7517,14 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <h3 id="staticliveservertestcase--реальний-http-сервер">StaticLiveServerTestCase — реальний HTTP сервер<a class="headerlink" href="#staticliveservertestcase--реальний-http-сервер" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.staticfiles.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticLiveServerTestCase</span>
 </code></pre></div>
-<p><code>StaticLiveServerTestCase</code>:
-1. Запускає реальний Django HTTP сервер у окремому потоці
-2. Сервер запускається на випадковому порту: <code>http://127.0.0.1:XXXXX</code>
-3. <code>self.live_server_url</code> містить цю адресу
-4. Кожен тест має ізольовану тестову БД (з rollback — як у <code>TestCase</code>)
-5. Додатково: serve static files (CSS, JS) — тому "Static" у назві</p>
+<p><code>StaticLiveServerTestCase</code>:</p>
+<ol>
+<li>Запускає реальний Django HTTP сервер у окремому потоці</li>
+<li>Сервер запускається на випадковому порту: <code>http://127.0.0.1:XXXXX</code></li>
+<li><code>self.live_server_url</code> містить цю адресу</li>
+<li>Кожен тест має ізольовану тестову БД (з rollback — як у <code>TestCase</code>)</li>
+<li>Додатково: serve static files (CSS, JS) — тому "Static" у назві</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.staticfiles.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticLiveServerTestCase</span>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
@@ -7547,11 +7573,13 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>    <span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">NAME</span><span class="p">,</span> <span class="s1">'password'</span><span class="p">)</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
 <a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>    <span class="n">driver</span><span class="o">.</span><span class="n">find_element</span><span class="p">(</span><span class="n">By</span><span class="o">.</span><span class="n">CSS_SELECTOR</span><span class="p">,</span> <span class="s1">'[type="submit"]'</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Проблеми:</strong>
-- Якщо форма має CSRF перевірку з JavaScript — тест може залежнути від порядку завантаження
-- Якщо layout форми зміниться (перейменування CSS класів) — тест впаде з причин, не пов'язаних з логікою
-- Якщо додати recaptcha — тест повністю зламається
-- Повільно: кожен тест робить повний round-trip через форму</p>
+<p><strong>Проблеми:</strong></p>
+<ul>
+<li>Якщо форма має CSRF перевірку з JavaScript — тест може залежнути від порядку завантаження</li>
+<li>Якщо layout форми зміниться (перейменування CSS класів) — тест впаде з причин, не пов'язаних з логікою</li>
+<li>Якщо додати recaptcha — тест повністю зламається</li>
+<li>Повільно: кожен тест робить повний round-trip через форму</li>
+</ul>
 <h3 id="рішення-session-cookie">Рішення: session cookie<a class="headerlink" href="#рішення-session-cookie" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_login_via_cookie</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="sd">"""</span>
@@ -7625,10 +7653,12 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 <h3 id="коли-потрібен-remote-webdriver">Коли потрібен Remote WebDriver<a class="headerlink" href="#коли-потрібен-remote-webdriver" title="Permanent link">&para;</a></h3>
 <p>Local WebDriver: Driver і браузер на тій самій машині.</p>
 <p>Remote WebDriver: Driver на одній машині, браузер — на іншій (у Docker, у хмарі).</p>
-<p>Використання:
-- Selenium Grid — запускати тести паралельно на кількох браузерах
-- Docker — запускати Chrome у контейнері
-- BrowserStack, Sauce Labs — хмарне тестування на реальних пристроях</p>
+<p>Використання:</p>
+<ul>
+<li>Selenium Grid — запускати тести паралельно на кількох браузерах</li>
+<li>Docker — запускати Chrome у контейнері</li>
+<li>BrowserStack, Sauce Labs — хмарне тестування на реальних пристроях</li>
+</ul>
 <h3 id="selenium-grid--docker">Selenium Grid + Docker<a class="headerlink" href="#selenium-grid--docker" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="c1"># Запустити Selenium standalone-chrome у Docker</span>
 <a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">4444</span>:4444<span class="w"> </span>selenium/standalone-chrome:latest

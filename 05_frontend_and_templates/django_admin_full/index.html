@@ -5140,11 +5140,13 @@
 <hr />
 <h2 id="1-що-таке-django-admin">1. Що таке Django Admin?<a class="headerlink" href="#1-що-таке-django-admin" title="Permanent link">&para;</a></h2>
 <p>Уяви, що у тебе є додаток з 1000 нотатками. Тобі потрібно знайти і видалити спам-нотатки або призначити права модератора певному юзеру. Без Admin довелося б писати окремі views для цього.</p>
-<p><strong>Django Admin</strong> — це готовий інтерфейс де ти можеш:
-- Переглядати та редагувати будь-який запис у БД
-- Шукати та фільтрувати дані
-- Керувати юзерами та їх правами
-- Виконувати масові операції (наприклад, видалити 50 спам-нотаток одним кліком)</p>
+<p><strong>Django Admin</strong> — це готовий інтерфейс де ти можеш:</p>
+<ul>
+<li>Переглядати та редагувати будь-який запис у БД</li>
+<li>Шукати та фільтрувати дані</li>
+<li>Керувати юзерами та їх правами</li>
+<li>Виконувати масові операції (наприклад, видалити 50 спам-нотаток одним кліком)</li>
+</ul>
 <hr />
 <h2 id="2-хто-має-доступ-до-admin">2. Хто має доступ до Admin?<a class="headerlink" href="#2-хто-має-доступ-до-admin" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Два типи привілейованих юзерів:</span>
@@ -5231,10 +5233,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/admin/auth/user/     ← список всіх юзерів
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>/admin/auth/group/    ← список груп та їх дозволів
 </code></pre></div>
-<p><strong>Як призначити права юзеру через Admin:</strong>
-1. <code>/admin/auth/user/42/change/</code>
-2. Розділ "Permissions" → поставити ✓ навпроти потрібних дозволів
-3. Або додати юзера до групи (Group) яка вже має потрібні права</p>
+<p><strong>Як призначити права юзеру через Admin:</strong></p>
+<ol>
+<li><code>/admin/auth/user/42/change/</code></li>
+<li>Розділ "Permissions" → поставити ✓ навпроти потрібних дозволів</li>
+<li>Або додати юзера до групи (Group) яка вже має потрібні права</li>
+</ol>
 <hr />
 <h2 id="5-створення-суперюзера-командний-рядок">5. Створення суперюзера (командний рядок)<a class="headerlink" href="#5-створення-суперюзера-командний-рядок" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Перший запуск (стек уже піднятий через docker compose up -d):</span>

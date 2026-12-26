@@ -5246,9 +5246,11 @@ You fix it in 2 minutes, before committing.</p>
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>        <span class="c1"># alice does NOT exist: every test starts from a clean state</span>
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># ← 0, not 1!</span>
 </code></pre></div>
-<p><strong>Without rollback</strong> tests would affect each other:
-- test 1 creates alice → test 2 sees alice → results are unpredictable
-- The order in which tests run would affect the result</p>
+<p><strong>Without rollback</strong> tests would affect each other:</p>
+<ul>
+<li>test 1 creates alice → test 2 sees alice → results are unpredictable</li>
+<li>The order in which tests run would affect the result</li>
+</ul>
 <p><strong>With rollback</strong> every test is isolated → the result does not depend on the order.</p>
 <h3 id="setup-preparation-before-each-test">setUp: preparation before each test<a class="headerlink" href="#setup-preparation-before-each-test" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>

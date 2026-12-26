@@ -1801,29 +1801,35 @@
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">notebooks</span><span class="p">:</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">nb</span><span class="o">.</span><span class="n">note_count</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="n">nb</span><span class="p">,</span> <span class="n">is_archived</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- How many SQL queries does each implementation run for 20 Notebooks?
-- Under what conditions could Implementation B be acceptable?
-- Where does Notes Chat App use Implementation A? Find it in <code>selectors.py</code>.
-- Write a justified choice (2–4 sentences) for this specific project.</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>How many SQL queries does each implementation run for 20 Notebooks?</li>
+<li>Under what conditions could Implementation B be acceptable?</li>
+<li>Where does Notes Chat App use Implementation A? Find it in <code>selectors.py</code>.</li>
+<li>Write a justified choice (2–4 sentences) for this specific project.</li>
+</ul>
 <hr />
 <h3 id="q2-select_related-vs-prefetch_related-where-is-the-line">Q.2. <code>select_related</code> vs <code>prefetch_related</code>: where is the line?<a class="headerlink" href="#q2-select_related-vs-prefetch_related-where-is-the-line" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># In get_user_notes:</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'notebook'</span><span class="p">,</span> <span class="s1">'group'</span><span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'tags'</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Evaluate:</strong>
-- Why do <code>notebook</code> and <code>group</code> go through <code>select_related</code>, while <code>tags</code> goes through <code>prefetch_related</code>?
-- What would happen if <code>tags</code> used <code>select_related</code>?
-- Could <code>notebook</code> use <code>prefetch_related</code>? What would the difference in the number of queries be?
-- Formulate a rule: "I choose <code>select_related</code> when..., and <code>prefetch_related</code> when..."</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Why do <code>notebook</code> and <code>group</code> go through <code>select_related</code>, while <code>tags</code> goes through <code>prefetch_related</code>?</li>
+<li>What would happen if <code>tags</code> used <code>select_related</code>?</li>
+<li>Could <code>notebook</code> use <code>prefetch_related</code>? What would the difference in the number of queries be?</li>
+<li>Formulate a rule: "I choose <code>select_related</code> when..., and <code>prefetch_related</code> when..."</li>
+</ul>
 <hr />
 <h3 id="q3-evaluating-an-existing-selector">Q.3. Evaluating an existing selector<a class="headerlink" href="#q3-evaluating-an-existing-selector" title="Permanent link">&para;</a></h3>
 <p>Open <code>selectors.py</code> and find the <code>get_shopping_list_detail</code> function.</p>
-<p><strong>Evaluate:</strong>
-- Does it use <code>select_related</code> or <code>prefetch_related</code>? If not, are they needed?
-- How many SQL queries run when displaying 50 items of a shopping list?
-- Propose an optimization (or argue that the existing code is sufficient).
-- Write a test that measures the query count and confirms your assessment.</p>
+<p><strong>Evaluate:</strong></p>
+<ul>
+<li>Does it use <code>select_related</code> or <code>prefetch_related</code>? If not, are they needed?</li>
+<li>How many SQL queries run when displaying 50 items of a shopping list?</li>
+<li>Propose an optimization (or argue that the existing code is sufficient).</li>
+<li>Write a test that measures the query count and confirms your assessment.</li>
+</ul>
 
 
 

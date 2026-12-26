@@ -1774,23 +1774,27 @@
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Теорія</strong> <em>(читати перед кодом)</em>
-- <a href="#01--як-django-обробляє-запит">01 · ЯК DJANGO ОБРОБЛЯЄ ЗАПИТ — від браузера до відповіді</a>
-- <a href="#02--структура-проєкту">02 · СТРУКТУРА ПРОЄКТУ — що означає кожен файл</a>
-- <a href="#03--managepy">03 · MANAGE.PY — командний центр Django</a>
-- <a href="#04--settingspy">04 · SETTINGS.PY — анатомія конфігурації</a>
-- <a href="#05--url-patterns">05 · URL PATTERNS — як Django знаходить view</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-1--virtual-environment">Крок 1 — Virtual environment</a>
-2. <a href="#крок-2--встановити-django">Крок 2 — Встановити Django</a>
-3. <a href="#крок-3--створити-проєкт">Крок 3 — Створити проєкт</a>
-4. <a href="#крок-4--застосувати-міграції">Крок 4 — Застосувати міграції</a>
-5. <a href="#крок-5--створити-суперкористувача">Крок 5 — Створити суперкористувача</a>
-6. <a href="#крок-6--створити-додаток">Крок 6 — Створити додаток</a>
-7. <a href="#крок-7--написати-view-функції">Крок 7 — Написати view-функції</a>
-8. <a href="#крок-8--url-маршрути">Крок 8 — URL-маршрути</a>
-9. <a href="#крок-9--перевірити-в-браузері">Крок 9 — Перевірити в браузері</a>
-10. <a href="#бонус--перша-модель">Бонус — Перша модель і Django shell</a></p>
+<p><strong>Теорія</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--як-django-обробляє-запит">01 · ЯК DJANGO ОБРОБЛЯЄ ЗАПИТ — від браузера до відповіді</a></li>
+<li><a href="#02--структура-проєкту">02 · СТРУКТУРА ПРОЄКТУ — що означає кожен файл</a></li>
+<li><a href="#03--managepy">03 · MANAGE.PY — командний центр Django</a></li>
+<li><a href="#04--settingspy">04 · SETTINGS.PY — анатомія конфігурації</a></li>
+<li><a href="#05--url-patterns">05 · URL PATTERNS — як Django знаходить view</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-1--virtual-environment">Крок 1 — Virtual environment</a></li>
+<li><a href="#крок-2--встановити-django">Крок 2 — Встановити Django</a></li>
+<li><a href="#крок-3--створити-проєкт">Крок 3 — Створити проєкт</a></li>
+<li><a href="#крок-4--застосувати-міграції">Крок 4 — Застосувати міграції</a></li>
+<li><a href="#крок-5--створити-суперкористувача">Крок 5 — Створити суперкористувача</a></li>
+<li><a href="#крок-6--створити-додаток">Крок 6 — Створити додаток</a></li>
+<li><a href="#крок-7--написати-view-функції">Крок 7 — Написати view-функції</a></li>
+<li><a href="#крок-8--url-маршрути">Крок 8 — URL-маршрути</a></li>
+<li><a href="#крок-9--перевірити-в-браузері">Крок 9 — Перевірити в браузері</a></li>
+<li><a href="#бонус--перша-модель">Бонус — Перша модель і Django shell</a></li>
+</ol>
 <hr />
 <h2 id="01--як-django-обробляє-запит">01 · Як Django обробляє запит<a class="headerlink" href="#01--як-django-обробляє-запит" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1828,10 +1832,12 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>VIEWS.PY          → "Що відповісти?"      return HttpResponse("...")
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ШАБЛОН/ВІДПОВІДЬ  → "Як виглядатиме?"     рядок або HTML
 </code></pre></div>
-<p><strong>Аналогія з рестораном:</strong>
-- <code>urls.py</code> = хостес: "Столик 5 — ваш офіціант Марко"
-- <code>views.py</code> = кухар: отримує замовлення і готує страву
-- <code>HttpResponse</code> = тарілка що повертається до гостя</p>
+<p><strong>Аналогія з рестораном:</strong></p>
+<ul>
+<li><code>urls.py</code> = хостес: "Столик 5 — ваш офіціант Марко"</li>
+<li><code>views.py</code> = кухар: отримує замовлення і готує страву</li>
+<li><code>HttpResponse</code> = тарілка що повертається до гостя</li>
+</ul>
 <hr />
 <h2 id="02--структура-проєкту">02 · Структура проєкту<a class="headerlink" href="#02--структура-проєкту" title="Permanent link">&para;</a></h2>
 <p>Після <code>django-admin startproject hello_project .</code> і <code>startapp hello_app</code> у тебе буде:</p>
@@ -2383,11 +2389,13 @@
 <blockquote>
 <p><strong>Чому потрібно реєструвати?</strong>
 Django знає про додаток тільки якщо він є в <code>INSTALLED_APPS</code>.
-Без цього:
-- Django не шукає templates в <code>hello_app/templates/</code>
-- <code>python manage.py makemigrations</code> ігнорує <code>hello_app/models.py</code>
-- Django Admin не знає про моделі з <code>hello_app/</code>
-- management commands з <code>hello_app/management/</code> не доступні</p>
+Без цього:</p>
+<ul>
+<li>Django не шукає templates в <code>hello_app/templates/</code></li>
+<li><code>python manage.py makemigrations</code> ігнорує <code>hello_app/models.py</code></li>
+<li>Django Admin не знає про моделі з <code>hello_app/</code></li>
+<li>management commands з <code>hello_app/management/</code> не доступні</li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="крок-7--написати-view-функції">Крок 7 — Написати view-функції<a class="headerlink" href="#крок-7--написати-view-функції" title="Permanent link">&para;</a></h2>
@@ -2825,9 +2833,11 @@ Django кидає: <code>ImproperlyConfigured: Specifying a namespace in include
 <hr />
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Наступний крок: <a href="../02_first_model_tutorial/">02 — Bootstrap Notes</a> — Bootstrap 5, ModelForm, повноцінний CRUD з PRG-паттерном.</p>
-<p>Модулі документації:
-- <a href="../../02_django_core/">Django Core</a>
-- <a href="../../03_database_and_orm/">Database and ORM</a></p>
+<p>Модулі документації:</p>
+<ul>
+<li><a href="../../02_django_core/">Django Core</a></li>
+<li><a href="../../03_database_and_orm/">Database and ORM</a></li>
+</ul>
 
 
 

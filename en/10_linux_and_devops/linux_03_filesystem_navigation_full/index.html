@@ -5812,10 +5812,12 @@ Print Working Directory. Shows the full current path.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>/<span class="w">            </span><span class="c1"># NEVER DO THIS</span>
 </code></pre></div>
 <p><code>-r</code> — recursively (all files and subfolders), <code>-f</code> — without confirmation (force). If you run this at the root of the filesystem, you'll destroy the entire system without any warning.</p>
-<p><strong>Safety rules:</strong>
-- Always check the path before <code>rm -rf</code>
-- Use <code>ls</code> first to see what will be deleted
-- On production servers, never run <code>rm -rf</code> without a backup</p>
+<p><strong>Safety rules:</strong></p>
+<ul>
+<li>Always check the path before <code>rm -rf</code></li>
+<li>Use <code>ls</code> first to see what will be deleted</li>
+<li>On production servers, never run <code>rm -rf</code> without a backup</li>
+</ul>
 <hr />
 <h2 id="finding-files">Finding files<a class="headerlink" href="#finding-files" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">"settings.py"</span><span class="w">              </span><span class="c1"># find a file by name</span>
@@ -5850,9 +5852,11 @@ Print Working Directory. Shows the full current path.</p>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>  projects/my_app/settings.py
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>  or ./projects/my_app/settings.py
 </code></pre></div>
-<p><strong>When to use which:</strong>
-- Absolute — in scripts and configs (reliable, independent of cd)
-- Relative — in the terminal for quick navigation</p>
+<p><strong>When to use which:</strong></p>
+<ul>
+<li>Absolute — in scripts and configs (reliable, independent of cd)</li>
+<li>Relative — in the terminal for quick navigation</li>
+</ul>
 <hr />
 <h2 id="common-beginner-mistakes">Common beginner mistakes<a class="headerlink" href="#common-beginner-mistakes" title="Permanent link">&para;</a></h2>
 <p><strong>Mistake 1:</strong> <code>No such file or directory</code></p>

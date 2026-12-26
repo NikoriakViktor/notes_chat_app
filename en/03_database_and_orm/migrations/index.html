@@ -5324,10 +5324,12 @@ Instead of a manual ALTER TABLE, Django generates and applies migrations automat
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w">   </span><span class="c1"># generates the change file</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>migrate<span class="w">          </span><span class="c1"># applies the SQL to the DB</span>
 </code></pre></div></p>
-<p>Advantages:
-- Version control of the schema (git history)
-- Automatic application in new environments
-- A rollback mechanism (<code>migrate app 0003</code>)</p>
+<p>Advantages:</p>
+<ul>
+<li>Version control of the schema (git history)</li>
+<li>Automatic application in new environments</li>
+<li>A rollback mechanism (<code>migrate app 0003</code>)</li>
+</ul>
 <hr />
 <h2 id="workflow">Workflow<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>models.py (change) → makemigrations → 0005_add_is_archived.py → migrate → DB
@@ -5400,9 +5402,11 @@ Instead of a manual ALTER TABLE, Django generates and applies migrations automat
 <a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>        <span class="p">),</span>
 <a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>    <span class="p">]</span>
 </code></pre></div>
-<p><strong>Key parts:</strong>
-- <code>dependencies</code> — the list of migrations that must be applied before this one
-- <code>operations</code> — the list of changes: <code>CreateModel</code>, <code>AddField</code>, <code>AlterField</code>, <code>DeleteModel</code>, <code>AddIndex</code></p>
+<p><strong>Key parts:</strong></p>
+<ul>
+<li><code>dependencies</code> — the list of migrations that must be applied before this one</li>
+<li><code>operations</code> — the list of changes: <code>CreateModel</code>, <code>AddField</code>, <code>AlterField</code>, <code>DeleteModel</code>, <code>AddIndex</code></li>
+</ul>
 <hr />
 <h2 id="current-notes_chat_app-migrations">Current notes_chat_app migrations<a class="headerlink" href="#current-notes_chat_app-migrations" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>notes_app/migrations/

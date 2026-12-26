@@ -5824,22 +5824,28 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Review your latest or current Django project. Determine:
-- Which endpoints are currently sync — and is it worth converting them to async?
-- Which tasks currently run in a view and need Celery?
-- Are there any external API calls that could run in parallel?</p>
+<p>Review your latest or current Django project. Determine:</p>
+<ul>
+<li>Which endpoints are currently sync — and is it worth converting them to async?</li>
+<li>Which tasks currently run in a view and need Celery?</li>
+<li>Are there any external API calls that could run in parallel?</li>
+</ul>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
-<p>Write an async view <code>/api/summary/</code> that:
-1. Uses <code>httpx.AsyncClient</code> + <code>gather</code> to make two parallel requests to mock endpoints
-2. Uses <code>await User.objects.acount()</code> to count the users in the database
-3. Returns everything in a single <code>JsonResponse</code></p>
+<p>Write an async view <code>/api/summary/</code> that:</p>
+<ol>
+<li>Uses <code>httpx.AsyncClient</code> + <code>gather</code> to make two parallel requests to mock endpoints</li>
+<li>Uses <code>await User.objects.acount()</code> to count the users in the database</li>
+<li>Returns everything in a single <code>JsonResponse</code></li>
+</ol>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
-<p>Draw (or describe) the architecture of a Django application that processes uploaded videos:
-- The user uploads a video
-- The server accepts the file
-- The conversion task goes to Celery
-- The user gets a link to the task status
-- After completion — a link to the finished file</p>
+<p>Draw (or describe) the architecture of a Django application that processes uploaded videos:</p>
+<ul>
+<li>The user uploads a video</li>
+<li>The server accepts the file</li>
+<li>The conversion task goes to Celery</li>
+<li>The user gets a link to the task status</li>
+<li>After completion — a link to the finished file</li>
+</ul>
 <h3 id="self-check">Self-check<a class="headerlink" href="#self-check" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> I know when async views are really useful</li>

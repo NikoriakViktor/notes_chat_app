@@ -4790,9 +4790,11 @@ Each of them has tables in the database. <code>migrate</code> creates these tabl
 <a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>             An ordinary user. No access to /admin/.
 <a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>             Can use the application's frontend.
 </code></pre></div>
-<p>Check in the browser:
-- <code>http://localhost:8000/</code> → the Django start page (the rocket)
-- <code>http://localhost:8000/admin/</code> → the admin panel; enter the login from this step</p>
+<p>Check in the browser:</p>
+<ul>
+<li><code>http://localhost:8000/</code> → the Django start page (the rocket)</li>
+<li><code>http://localhost:8000/admin/</code> → the admin panel; enter the login from this step</li>
+</ul>
 <hr />
 <h2 id="step-6--create-an-app">Step 6 — Create an app<a class="headerlink" href="#step-6--create-an-app" title="Permanent link">&para;</a></h2>
 <p>A Django project consists of one or more <strong>apps</strong>.
@@ -4824,11 +4826,13 @@ Each app is responsible for a specific part of the functionality.</p>
 <blockquote>
 <p><strong>Why do you need to register it?</strong>
 Django knows about an app only if it is in <code>INSTALLED_APPS</code>.
-Without this:
-- Django does not look for templates in <code>hello_app/templates/</code>
-- <code>python manage.py makemigrations</code> ignores <code>hello_app/models.py</code>
-- Django Admin does not know about the models from <code>hello_app/</code>
-- management commands from <code>hello_app/management/</code> are not available</p>
+Without this:</p>
+<ul>
+<li>Django does not look for templates in <code>hello_app/templates/</code></li>
+<li><code>python manage.py makemigrations</code> ignores <code>hello_app/models.py</code></li>
+<li>Django Admin does not know about the models from <code>hello_app/</code></li>
+<li>management commands from <code>hello_app/management/</code> are not available</li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="all-commands-in-order">All commands in order<a class="headerlink" href="#all-commands-in-order" title="Permanent link">&para;</a></h2>

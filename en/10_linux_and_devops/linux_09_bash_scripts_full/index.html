@@ -5441,10 +5441,12 @@
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Project: </span><span class="nv">$PROJECT_DIR</span><span class="s2">"</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Virtualenv: </span><span class="nv">$VENV_DIR</span><span class="s2">"</span>
 </code></pre></div>
-<p>Rules for variables in Bash:
-- No spaces: <code>NAME="value"</code> ✓, <code>NAME = "value"</code> ✗
-- Read them with <code>$</code>: <code>$NAME</code> or <code>${NAME}</code>
-- Quotes matter: <code>"$NAME"</code> preserves spaces</p>
+<p>Rules for variables in Bash:</p>
+<ul>
+<li>No spaces: <code>NAME="value"</code> ✓, <code>NAME = "value"</code> ✗</li>
+<li>Read them with <code>$</code>: <code>$NAME</code> or <code>${NAME}</code></li>
+<li>Quotes matter: <code>"$NAME"</code> preserves spaces</li>
+</ul>
 <hr />
 <h2 id="conditions-ifelse">Conditions (if/else)<a class="headerlink" href="#conditions-ifelse" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="ch">#!/usr/bin/env bash</span>
@@ -5593,18 +5595,22 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Write <code>setup.sh</code> for a Django project that:
-1. Checks that <code>.env</code> exists
-2. Creates a virtualenv (if it does not exist)
-3. Installs dependencies
-4. Runs migrations</p>
+<p>Write <code>setup.sh</code> for a Django project that:</p>
+<ol>
+<li>Checks that <code>.env</code> exists</li>
+<li>Creates a virtualenv (if it does not exist)</li>
+<li>Installs dependencies</li>
+<li>Runs migrations</li>
+</ol>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
-<p>Write <code>deploy.sh</code> that:
-1. Runs <code>git pull</code>
-2. Runs <code>pip install -r requirements.txt</code>
-3. Runs <code>python manage.py migrate</code>
-4. Runs <code>python manage.py collectstatic --noinput</code>
-5. Checks the exit code of each step</p>
+<p>Write <code>deploy.sh</code> that:</p>
+<ol>
+<li>Runs <code>git pull</code></li>
+<li>Runs <code>pip install -r requirements.txt</code></li>
+<li>Runs <code>python manage.py migrate</code></li>
+<li>Runs <code>python manage.py collectstatic --noinput</code></li>
+<li>Checks the exit code of each step</li>
+</ol>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bash<span class="w"> </span>-x<span class="w"> </span>setup.sh<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-30
 </code></pre></div>

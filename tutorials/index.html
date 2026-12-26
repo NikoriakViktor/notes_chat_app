@@ -4694,9 +4694,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Browser → urls.py → view function → HttpResponse
 </code></pre></div>
 <p><strong>Нові концепти:</strong> MTV, URLconf, <code>HttpResponse</code>, <code>DEBUG</code>, <code>INSTALLED_APPS</code>.</p>
-<p><strong>Типові помилки:</strong>
-- <code>ModuleNotFoundError: No module named 'django'</code> — не активований virtual environment
-- <code>Error: That port is already in use</code> — запущено інший <code>runserver</code></p>
+<p><strong>Типові помилки:</strong></p>
+<ul>
+<li><code>ModuleNotFoundError: No module named 'django'</code> — не активований virtual environment</li>
+<li><code>Error: That port is already in use</code> — запущено інший <code>runserver</code></li>
+</ul>
 <p><strong>Notes Chat App:</strong> аналогічна структура <code>notes_project/urls.py</code> → <code>notes_app/views.py</code>, але 15+ views замість одного.</p>
 <hr />
 <h2 id="крок-2-перша-модель">Крок 2. Перша модель<a class="headerlink" href="#крок-2-перша-модель" title="Permanent link">&para;</a></h2>
@@ -4716,9 +4718,11 @@
 </code></pre></div>
 <p><strong>Архітектурна зміна:</strong> HTTP stateless → дані зберігаються у SQLite між запитами.</p>
 <p><strong>Нові концепти:</strong> <code>models.Model</code>, migration graph, <code>__str__</code>, <code>ForeignKey</code>, <code>on_delete</code>, Django Admin, QuerySet.</p>
-<p><strong>Типові помилки:</strong>
-- Забути <code>makemigrations</code> після зміни моделі
-- <code>IntegrityError: NOT NULL constraint</code> — обов'язкове поле без default</p>
+<p><strong>Типові помилки:</strong></p>
+<ul>
+<li>Забути <code>makemigrations</code> після зміни моделі</li>
+<li><code>IntegrityError: NOT NULL constraint</code> — обов'язкове поле без default</li>
+</ul>
 <p><strong>Notes Chat App:</strong> <code>notes_app/models.py</code> має 10 моделей з ForeignKey, M2M та <code>on_delete=CASCADE</code> / <code>SET_NULL</code>. SQLite замінено PostgreSQL починаючи з Кроку 3.</p>
 <hr />
 <h2 id="крок-3-crud-і-архітектура">Крок 3. CRUD і архітектура<a class="headerlink" href="#крок-3-crud-і-архітектура" title="Permanent link">&para;</a></h2>
@@ -4747,10 +4751,12 @@
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraints
 </code></pre></div>
 <p><strong>Нові концепти:</strong> PRG (Post/Redirect/Get), тонкий view, selector (read-only), service (mutation), <code>get_object_or_404</code>.</p>
-<p><strong>Типові помилки:</strong>
-- Повернути lazy QuerySet з selector → <code>SynchronousOnlyOperation</code> у async-контексті
-- Мутація у selector (порушення шару)
-- <code>TypeError</code> якщо параметри view і service не узгоджені</p>
+<p><strong>Типові помилки:</strong></p>
+<ul>
+<li>Повернути lazy QuerySet з selector → <code>SynchronousOnlyOperation</code> у async-контексті</li>
+<li>Мутація у selector (порушення шару)</li>
+<li><code>TypeError</code> якщо параметри view і service не узгоджені</li>
+</ul>
 <hr />
 <h2 id="крок-4-форми-та-bootstrap">Крок 4. Форми та Bootstrap<a class="headerlink" href="#крок-4-форми-та-bootstrap" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -4810,9 +4816,11 @@
 <a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="p">)</span>
 </code></pre></div>
 <p><strong>Нові концепти:</strong> <code>request.user</code>, <code>login_required</code>, sessions, <code>UserProfile</code>, <code>Q</code> objects, IDOR, <code>AbstractBaseUser</code>, password hashing, <code>authenticate()</code>.</p>
-<p><strong>Типові помилки:</strong>
-- <code>@login_required</code> ≠ object-level permission → IDOR
-- Перевірка <code>note.user == request.user</code> без урахування group-sharing</p>
+<p><strong>Типові помилки:</strong></p>
+<ul>
+<li><code>@login_required</code> ≠ object-level permission → IDOR</li>
+<li>Перевірка <code>note.user == request.user</code> без урахування group-sharing</li>
+</ul>
 <hr />
 <h2 id="крок-6-тестування">Крок 6. Тестування<a class="headerlink" href="#крок-6-тестування" title="Permanent link">&para;</a></h2>
 <blockquote>

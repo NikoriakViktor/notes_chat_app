@@ -5438,11 +5438,13 @@ Selector — це <strong>іменований, перевикористовув
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">Post</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">published_at__lte</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">())</span>
 </code></pre></div>
 <p>Один і той самий запит скопійований у 20 місцях.</p>
-<p><strong>Що відбувається далі:</strong>
-- Змінилась бізнес-логіка (додали нове поле <code>is_deleted</code>) — потрібно оновити 20 місць
-- Кожен розробник пише запит трохи по-іншому — розбіжності в поведінці
-- Не зрозуміло, де централізовано оптимізувати <code>select_related</code>
-- Код читається як SQL, а не як бізнес-домен</p>
+<p><strong>Що відбувається далі:</strong></p>
+<ul>
+<li>Змінилась бізнес-логіка (додали нове поле <code>is_deleted</code>) — потрібно оновити 20 місць</li>
+<li>Кожен розробник пише запит трохи по-іншому — розбіжності в поведінці</li>
+<li>Не зрозуміло, де централізовано оптимізувати <code>select_related</code></li>
+<li>Код читається як SQL, а не як бізнес-домен</li>
+</ul>
 <hr />
 <h2 id="рішення-selector">Рішення: Selector<a class="headerlink" href="#рішення-selector" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># apps/blog/selectors.py</span>

@@ -2264,9 +2264,11 @@ Notion, Gmail, Linear, Figma — всі побудовані так.</p>
 <a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>  <span class="p">&lt;</span><span class="nt">i</span> <span class="na">class</span><span class="o">=</span><span class="s">"bi bi-journal-text me-2"</span><span class="p">&gt;&lt;/</span><span class="nt">i</span><span class="p">&gt;</span>Всі нотатки
 <a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><code>request.resolver_match.url_name</code> — Django повертає <strong>ім'я поточного URL</strong>:
-- На <code>/notes/</code> → <code>'note_list'</code> → клас <code>active</code> додається
-- На <code>/notes/new/</code> → <code>'note_create'</code> → клас <code>active</code> НЕ додається для "Всі нотатки"</p>
+<p><code>request.resolver_match.url_name</code> — Django повертає <strong>ім'я поточного URL</strong>:</p>
+<ul>
+<li>На <code>/notes/</code> → <code>'note_list'</code> → клас <code>active</code> додається</li>
+<li>На <code>/notes/new/</code> → <code>'note_create'</code> → клас <code>active</code> НЕ додається для "Всі нотатки"</li>
+</ul>
 <p>Для перевірки по <strong>частині</strong> імені (наприклад, всі todo-сторінки):
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>class="nav-link {% if 'todo' in request.resolver_match.url_name %}active{% endif %}"
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="cm">&lt;!-- todo_list, todo_create, todo_detail — всі підсвітяться --&gt;</span>

@@ -6960,11 +6960,13 @@ and data — with active use of components and predictable information hierarchi
 <p>The main UX principle is <strong>"Don't make me think"</strong> (Steve Krug, the classic book on usability). Users don't read pages — they <strong>scan</strong> them, looking for visual landmarks. They "satisfice" — they choose the first acceptable option instead of analyzing all possible alternatives.</p>
 <p>Your architecture should embody the key UX qualities:
 <strong>Useful, Usable, Findable, Credible, Desirable, Accessible, Valuable.</strong></p>
-<p><strong>Practical consequences:</strong>
-- Every page should have <strong>one obvious action</strong>
-- Clickable elements should look clickable
-- Button labels: "Save note", not "OK"
-- If a logged-in user ends up on the login page, redirect them automatically</p>
+<p><strong>Practical consequences:</strong></p>
+<ul>
+<li>Every page should have <strong>one obvious action</strong></li>
+<li>Clickable elements should look clickable</li>
+<li>Button labels: "Save note", not "OK"</li>
+<li>If a logged-in user ends up on the login page, redirect them automatically</li>
+</ul>
 <h3 id="crap-design-principles">CRAP design principles<a class="headerlink" href="#crap-design-principles" title="Permanent link">&para;</a></h3>
 <p><strong>CRAP</strong> is an acronym for four fundamental design principles described by Robin Williams in "The Non-Designer's Design Book":</p>
 <table>
@@ -7000,12 +7002,14 @@ and data — with active use of components and predictable information hierarchi
 <h3 id="simplicity-and-openness">Simplicity and Openness<a class="headerlink" href="#simplicity-and-openness" title="Permanent link">&para;</a></h3>
 <p>Always start designing with the core function, not with the surrounding shell. Establish a clear <strong>visual hierarchy</strong> — the most important elements should be the most noticeable, naturally guiding the user's eye.</p>
 <h3 id="visual-hierarchy-and-weight">Visual Hierarchy and Weight<a class="headerlink" href="#visual-hierarchy-and-weight" title="Permanent link">&para;</a></h3>
-<p>Not every element can be "important". If everything shouts, nothing is heard. Build a hierarchy through:
-- <strong>Size</strong>: large → small
-- <strong>Color</strong>: bright → muted
-- <strong>Weight</strong>: Bold → Regular → Light
-- <strong>Position</strong>: the top left attracts attention first
-- <strong>Whitespace</strong>: an isolated element is perceived as more important</p>
+<p>Not every element can be "important". If everything shouts, nothing is heard. Build a hierarchy through:</p>
+<ul>
+<li><strong>Size</strong>: large → small</li>
+<li><strong>Color</strong>: bright → muted</li>
+<li><strong>Weight</strong>: Bold → Regular → Light</li>
+<li><strong>Position</strong>: the top left attracts attention first</li>
+<li><strong>Whitespace</strong>: an isolated element is perceived as more important</li>
+</ul>
 <h3 id="typography-on-screen">Typography on Screen<a class="headerlink" href="#typography-on-screen" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Body text: <strong>16px minimum</strong> (less eye strain)</li>
@@ -7020,11 +7024,13 @@ and data — with active use of components and predictable information hierarchi
 <h3 id="page-hierarchy">Page Hierarchy<a class="headerlink" href="#page-hierarchy" title="Permanent link">&para;</a></h3>
 <p>Applications use both a "top-down" architecture (the home page anticipates the main needs) and a "bottom-up" one (users arrive directly from deep links or search results).</p>
 <h3 id="persistent-navigation">Persistent Navigation<a class="headerlink" href="#persistent-navigation" title="Permanent link">&para;</a></h3>
-<p>Global navigation should stay in the same place on every page — this creates a sense of "where am I". It should contain:
-- Logo (site identifier)
-- Main sections (primary links)
-- Utilities (Help, Login)
-- Search</p>
+<p>Global navigation should stay in the same place on every page — this creates a sense of "where am I". It should contain:</p>
+<ul>
+<li>Logo (site identifier)</li>
+<li>Main sections (primary links)</li>
+<li>Utilities (Help, Login)</li>
+<li>Search</li>
+</ul>
 <h3 id="breadcrumb-navigation">Breadcrumb Navigation<a class="headerlink" href="#breadcrumb-navigation" title="Permanent link">&para;</a></h3>
 <p>For deep applications, "breadcrumbs" show the path from the home page to the current location, providing an obvious way to go back up the hierarchy.</p>
 <pre class="mermaid"><code>graph TD
@@ -7071,10 +7077,12 @@ and data — with active use of components and predictable information hierarchi
 <h3 id="constraining-choice">Constraining Choice<a class="headerlink" href="#constraining-choice" title="Permanent link">&para;</a></h3>
 <p>A design system limits your options (for example, specific font sizes, a defined spacing scale and a color palette). This prevents "choice paralysis" and guarantees consistency. Instead of guessing between 120px and 125px, you use a predefined spacing scale based on 16px.</p>
 <h3 id="grid-systems">Grid Systems<a class="headerlink" href="#grid-systems" title="Permanent link">&para;</a></h3>
-<p>Built on a 12-column mobile-first flexbox system:
-- <strong>Containers</strong> limit the width and center the content
-- <strong>Rows</strong> act as wrappers with negative margins
-- <strong>Columns (Col)</strong> define percentage widths</p>
+<p>Built on a 12-column mobile-first flexbox system:</p>
+<ul>
+<li><strong>Containers</strong> limit the width and center the content</li>
+<li><strong>Rows</strong> act as wrappers with negative margins</li>
+<li><strong>Columns (Col)</strong> define percentage widths</li>
+</ul>
 <h3 id="utility-classes">Utility Classes<a class="headerlink" href="#utility-classes" title="Permanent link">&para;</a></h3>
 <p>Classes for margins (<code>m-3</code>), padding (<code>p-4</code>) and display (<code>d-none</code>, <code>d-md-block</code>) let you change rendering and responsive behavior right in the HTML without writing custom CSS.</p>
 <h3 id="ready-made-components">Ready-made Components<a class="headerlink" href="#ready-made-components" title="Permanent link">&para;</a></h3>
@@ -7291,25 +7299,33 @@ and data — with active use of components and predictable information hierarchi
 <hr />
 <h2 id="10-tailwind-css-vs-bootstrap-in-django">10. Tailwind CSS vs Bootstrap in Django<a class="headerlink" href="#10-tailwind-css-vs-bootstrap-in-django" title="Permanent link">&para;</a></h2>
 <h3 id="bootstrap-in-django">Bootstrap in Django<a class="headerlink" href="#bootstrap-in-django" title="Permanent link">&para;</a></h3>
-<p><strong>Pros:</strong>
-- Ready-made components "out of the box" (cards, modals, navbar)
-- <code>django-crispy-forms</code> + <code>crispy-bootstrap5</code> — excellent integration
-- Gentler learning curve
-- Easy to include via a CDN</p>
-<p><strong>Cons:</strong>
-- The "Bootstrap look" — sites look alike without customization
-- A larger CSS file (even with purge)
-- Less flexibility for unique designs</p>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Ready-made components "out of the box" (cards, modals, navbar)</li>
+<li><code>django-crispy-forms</code> + <code>crispy-bootstrap5</code> — excellent integration</li>
+<li>Gentler learning curve</li>
+<li>Easy to include via a CDN</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>The "Bootstrap look" — sites look alike without customization</li>
+<li>A larger CSS file (even with purge)</li>
+<li>Less flexibility for unique designs</li>
+</ul>
 <h3 id="tailwind-css-in-django">Tailwind CSS in Django<a class="headerlink" href="#tailwind-css-in-django" title="Permanent link">&para;</a></h3>
-<p><strong>Pros:</strong>
-- Unique design — there is no "Tailwind look"
-- Atomic CSS classes — a smaller final file (after purge)
-- Full control over styles without writing custom CSS</p>
-<p><strong>Cons:</strong>
-- Requires <code>django-tailwind</code> + Node.js for the build
-- <code>crispy-tailwind</code> is less mature than <code>crispy-bootstrap5</code>
-- Steeper learning curve
-- No ready-made components (you need Flowbite, Headless UI, etc.)</p>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Unique design — there is no "Tailwind look"</li>
+<li>Atomic CSS classes — a smaller final file (after purge)</li>
+<li>Full control over styles without writing custom CSS</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Requires <code>django-tailwind</code> + Node.js for the build</li>
+<li><code>crispy-tailwind</code> is less mature than <code>crispy-bootstrap5</code></li>
+<li>Steeper learning curve</li>
+<li>No ready-made components (you need Flowbite, Headless UI, etc.)</li>
+</ul>
 <h3 id="integrating-tailwind-with-django">Integrating Tailwind with Django<a class="headerlink" href="#integrating-tailwind-with-django" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># settings.py</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
@@ -7714,14 +7730,18 @@ The rest of the application consists of regular Django templates.</p>
     class I success;
     class H warning;</code></pre>
 <h3 id="formhelper-components">FormHelper Components<a class="headerlink" href="#formhelper-components" title="Permanent link">&para;</a></h3>
-<p><strong>FormHelper</strong> is the orchestrator attached to the form; it defines:
-- The attributes of the <code>&lt;form&gt;</code> tag (method, id, class, action)
-- The HTTP method (GET/POST)
-- The overall Layout structure</p>
-<p><strong>FormHelper does NOT affect:</strong>
-- Validation (<code>is_valid()</code> works identically)
-- <code>cleaned_data</code> (unchanged)
-- Business logic</p>
+<p><strong>FormHelper</strong> is the orchestrator attached to the form; it defines:</p>
+<ul>
+<li>The attributes of the <code>&lt;form&gt;</code> tag (method, id, class, action)</li>
+<li>The HTTP method (GET/POST)</li>
+<li>The overall Layout structure</li>
+</ul>
+<p><strong>FormHelper does NOT affect:</strong></p>
+<ul>
+<li>Validation (<code>is_valid()</code> works identically)</li>
+<li><code>cleaned_data</code> (unchanged)</li>
+<li>Business logic</li>
+</ul>
 <h3 id="layout-components">Layout Components<a class="headerlink" href="#layout-components" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -7775,10 +7795,12 @@ The rest of the application consists of regular Django templates.</p>
 </tbody>
 </table>
 <h3 id="integration-with-bootstrap-5">Integration with Bootstrap 5<a class="headerlink" href="#integration-with-bootstrap-5" title="Permanent link">&para;</a></h3>
-<p>With <code>CRISPY_TEMPLATE_PACK = 'bootstrap5'</code> set, Crispy Forms automatically:
-- Wraps inputs in the Bootstrap grid
-- Injects the required <code>.form-control</code> class into text fields
-- Dynamically applies <code>.is-invalid</code> together with Bootstrap validation error messages</p>
+<p>With <code>CRISPY_TEMPLATE_PACK = 'bootstrap5'</code> set, Crispy Forms automatically:</p>
+<ul>
+<li>Wraps inputs in the Bootstrap grid</li>
+<li>Injects the required <code>.form-control</code> class into text fields</li>
+<li>Dynamically applies <code>.is-invalid</code> together with Bootstrap validation error messages</li>
+</ul>
 <h3 id="the-validation-pipeline">The Validation Pipeline<a class="headerlink" href="#the-validation-pipeline" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TD
     A[Browser] --&gt;|POST request| B[Django Form with request.POST]

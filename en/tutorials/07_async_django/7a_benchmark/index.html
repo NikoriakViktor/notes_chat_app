@@ -4951,9 +4951,11 @@
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>hello_app<span class="w"> </span>--failfast<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <h3 id="key-differences-in-async-tests">Key differences in async tests<a class="headerlink" href="#key-differences-in-async-tests" title="Permanent link">&para;</a></h3>
-<p>Open side by side:
-- <code>hello_app/tests/test_views.py</code>: sync tests (NoteListViewTest)
-- <code>hello_app/tests/test_async_views.py</code>: async tests (AsyncNoteListViewTest)</p>
+<p>Open side by side:</p>
+<ul>
+<li><code>hello_app/tests/test_views.py</code>: sync tests (NoteListViewTest)</li>
+<li><code>hello_app/tests/test_async_views.py</code>: async tests (AsyncNoteListViewTest)</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># test_views.py: a sync test</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteListViewTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -5077,12 +5079,16 @@ A browser gets the token automatically through a cookie. With Postman you have t
 <p>Django sets the <code>csrftoken</code> cookie on the first GET request to any page.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET http://127.0.0.1:8000/
 </code></pre></div>
-<p>In the response Postman shows a <strong>Cookies</strong> tab:
-- Find the cookie named <code>csrftoken</code>
-- Copy its value (a long string of letters and digits)</p>
-<p>Or through the browser (if it is already open):
-- F12 → Application → Cookies → http://127.0.0.1:8000
-- Copy the <code>csrftoken</code> value</p>
+<p>In the response Postman shows a <strong>Cookies</strong> tab:</p>
+<ul>
+<li>Find the cookie named <code>csrftoken</code></li>
+<li>Copy its value (a long string of letters and digits)</li>
+</ul>
+<p>Or through the browser (if it is already open):</p>
+<ul>
+<li>F12 → Application → Cookies → http://127.0.0.1:8000</li>
+<li>Copy the <code>csrftoken</code> value</li>
+</ul>
 <blockquote>
 <p>Django automatically includes the cookie manager in Postman (Settings → Cookies).
 After the first GET request, the <code>csrftoken</code> cookie appears in Postman's Cookie Jar.</p>
@@ -5095,9 +5101,11 @@ After the first GET request, the <code>csrftoken</code> cookie appears in Postma
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  password      pass123
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  csrfmiddlewaretoken   &lt;csrftoken value from step 1&gt;
 </code></pre></div>
-<p>After a successful login:
-- Postman saves the <code>sessionid</code> cookie automatically (through the Cookie Jar)
-- Response status: 302 Redirect (to the home page)</p>
+<p>After a successful login:</p>
+<ul>
+<li>Postman saves the <code>sessionid</code> cookie automatically (through the Cookie Jar)</li>
+<li>Response status: 302 Redirect (to the home page)</li>
+</ul>
 <p><strong>Step 3:</strong> GET the list of async notes</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>GET http://127.0.0.1:8001/async/notes/
 </code></pre></div>
@@ -5210,10 +5218,12 @@ the container has only <code>/app</code> in <code>sys.path</code>, with no third
 <a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c"># Or in the background</span>
 <a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span>
 </code></pre></div>
-<p>On the first start <code>entrypoint.sh</code> automatically runs:
-1. <code>python manage.py migrate</code>: applies all migrations
-2. <code>python manage.py collectstatic --noinput</code>: collects static files
-3. Starts <code>uvicorn</code> on port <code>8001</code></p>
+<p>On the first start <code>entrypoint.sh</code> automatically runs:</p>
+<ol>
+<li><code>python manage.py migrate</code>: applies all migrations</li>
+<li><code>python manage.py collectstatic --noinput</code>: collects static files</li>
+<li>Starts <code>uvicorn</code> on port <code>8001</code></li>
+</ol>
 <h3 id="useful-commands">Useful commands<a class="headerlink" href="#useful-commands" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c"># View the logs</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">logs</span> <span class="o">-f</span> <span class="n">web</span>
@@ -5255,9 +5265,11 @@ the container has only <code>/app</code> in <code>sys.path</code>, with no third
 <a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>env: WEB_HOST=web          ← _DockerLiveServerMixin substitutes it into live_server_url
 <a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 </code></pre></div>
-<p><code>_DockerLiveServerMixin</code> in <code>test_selenium.py</code> automatically:
-- Binds the test server to <code>0.0.0.0</code> (reachable from the selenium container)
-- Replaces <code>0.0.0.0</code> with <code>web</code> in <code>live_server_url</code> if <code>WEB_HOST</code> is set</p>
+<p><code>_DockerLiveServerMixin</code> in <code>test_selenium.py</code> automatically:</p>
+<ul>
+<li>Binds the test server to <code>0.0.0.0</code> (reachable from the selenium container)</li>
+<li>Replaces <code>0.0.0.0</code> with <code>web</code> in <code>live_server_url</code> if <code>WEB_HOST</code> is set</li>
+</ul>
 <h3 id="new-docker-files">New Docker files<a class="headerlink" href="#new-docker-files" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5441,9 +5453,11 @@ with two different architectures. Choose according to the task.</p>
 <li>Check that it is gone through <code>/notes/</code></li>
 </ol>
 <h3 id="practical-exercise-write-an-async-test">Practical exercise: write an async test<a class="headerlink" href="#practical-exercise-write-an-async-test" title="Permanent link">&para;</a></h3>
-<p>In <code>test_async_views.py</code> add a test that checks:
-- POST to <code>/async/notes/create/</code> without <code>title</code> → 200 (form with errors)
-- POST to <code>/async/notes/create/</code> with <code>title</code> → 302 (redirect)</p>
+<p>In <code>test_async_views.py</code> add a test that checks:</p>
+<ul>
+<li>POST to <code>/async/notes/create/</code> without <code>title</code> → 200 (form with errors)</li>
+<li>POST to <code>/async/notes/create/</code> with <code>title</code> → 302 (redirect)</li>
+</ul>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next chapter: <strong><a href="../7b_websocket_protocol/">7B. The WebSocket protocol</a></strong>: why HTTP is not suitable for chat, the WebSocket handshake, the asyncio event loop.</p>

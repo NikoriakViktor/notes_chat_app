@@ -6441,10 +6441,12 @@
 <hr />
 <h2 id="1-the-three-pillars-of-security-the-cia-triad">1. The three pillars of security: the CIA Triad<a class="headerlink" href="#1-the-three-pillars-of-security-the-cia-triad" title="Permanent link">&para;</a></h2>
 <h3 id="analogy--a-bank-vault">Analogy — a bank vault<a class="headerlink" href="#analogy--a-bank-vault" title="Permanent link">&para;</a></h3>
-<p>Imagine a bank vault holding documents:
-- <strong>Confidentiality (C):</strong> only the owner sees the documents. Outsiders don't.
-- <strong>Integrity (I):</strong> nobody swapped the documents while the vault was locked.
-- <strong>Availability (A):</strong> the vault opens when the owner arrives. Not "closed for repairs".</p>
+<p>Imagine a bank vault holding documents:</p>
+<ul>
+<li><strong>Confidentiality (C):</strong> only the owner sees the documents. Outsiders don't.</li>
+<li><strong>Integrity (I):</strong> nobody swapped the documents while the vault was locked.</li>
+<li><strong>Availability (A):</strong> the vault opens when the owner arrives. Not "closed for repairs".</li>
+</ul>
 <p>Violating even one of the three is already an attack.</p>
 <h3 id="the-cia-triad-in-a-web-application">The CIA Triad in a web application<a class="headerlink" href="#the-cia-triad-in-a-web-application" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TB
@@ -6586,11 +6588,13 @@ flowchart TD
     class Attacker,RED error;
     class YELLOW warning;
     class View,ORM,DB,GREEN success;</code></pre>
-<p><strong>Red zone (untrusted):</strong> Any request from the Internet. Anyone can forge:
-- HTTP headers (<code>X-Forwarded-For</code>, <code>Content-Type</code>)
-- The POST request body (<code>priority=999</code>, <code>is_admin=true</code>)
-- Cookies (<code>sessionid=чужий_токен</code>)
-- URL parameters (<code>?pk=42</code> — someone else's note)</p>
+<p><strong>Red zone (untrusted):</strong> Any request from the Internet. Anyone can forge:</p>
+<ul>
+<li>HTTP headers (<code>X-Forwarded-For</code>, <code>Content-Type</code>)</li>
+<li>The POST request body (<code>priority=999</code>, <code>is_admin=true</code>)</li>
+<li>Cookies (<code>sessionid=чужий_токен</code>)</li>
+<li>URL parameters (<code>?pk=42</code> — someone else's note)</li>
+</ul>
 <p><strong>Green zone (trusted):</strong> Inside Django, after the checks.</p>
 <h4 id="what-django-checks-when-the-boundary-is-crossed">What Django checks when the boundary is crossed<a class="headerlink" href="#what-django-checks-when-the-boundary-is-crossed" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Every incoming request passes through this chain:</span>
@@ -6658,12 +6662,14 @@ flowchart LR
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="c1"># 'debug_toolbar',               # NEVER in production!</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">]</span>
 </code></pre></div>
-<p><strong>Attack Surface reduction checklist:</strong>
-- ✓ <code>DEBUG = False</code> — removes <code>/500-debug-page/</code> and stack traces
-- ✓ A specific <code>ALLOWED_HOSTS</code> — not <code>['*']</code>
-- ✓ Remove <code>django-debug-toolbar</code> from <code>INSTALLED_APPS</code> in production
-- ✓ Close test endpoints (<code>/dev/</code>, <code>/seed-data/</code>)
-- ✓ Rate limiting on <code>/accounts/login/</code> and <code>/accounts/password_reset/</code></p>
+<p><strong>Attack Surface reduction checklist:</strong></p>
+<ul>
+<li>✓ <code>DEBUG = False</code> — removes <code>/500-debug-page/</code> and stack traces</li>
+<li>✓ A specific <code>ALLOWED_HOSTS</code> — not <code>['*']</code></li>
+<li>✓ Remove <code>django-debug-toolbar</code> from <code>INSTALLED_APPS</code> in production</li>
+<li>✓ Close test endpoints (<code>/dev/</code>, <code>/seed-data/</code>)</li>
+<li>✓ Rate limiting on <code>/accounts/login/</code> and <code>/accounts/password_reset/</code></li>
+</ul>
 <hr />
 <h3 id="4-the-defense-in-depth-principle">4. The Defense-in-Depth principle<a class="headerlink" href="#4-the-defense-in-depth-principle" title="Permanent link">&para;</a></h3>
 <h4 id="analogy--a-medieval-castle">Analogy — a medieval castle<a class="headerlink" href="#analogy--a-medieval-castle" title="Permanent link">&para;</a></h4>

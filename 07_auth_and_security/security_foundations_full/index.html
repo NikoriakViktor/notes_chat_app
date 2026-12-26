@@ -6441,10 +6441,12 @@
 <hr />
 <h2 id="1-три-кити-безпеки-cia-triad">1. Три кити безпеки: CIA Triad<a class="headerlink" href="#1-три-кити-безпеки-cia-triad" title="Permanent link">&para;</a></h2>
 <h3 id="аналогія--банківський-сейф">Аналогія — банківський сейф<a class="headerlink" href="#аналогія--банківський-сейф" title="Permanent link">&para;</a></h3>
-<p>Уяви банківський сейф з документами:
-- <strong>Конфіденційність (C):</strong> документи бачить лише власник. Сторонній — ні.
-- <strong>Цілісність (I):</strong> ніхто не підмінив документи поки сейф був зачинений.
-- <strong>Доступність (A):</strong> сейф відкривається коли власник приходить. Не "закрито на ремонт".</p>
+<p>Уяви банківський сейф з документами:</p>
+<ul>
+<li><strong>Конфіденційність (C):</strong> документи бачить лише власник. Сторонній — ні.</li>
+<li><strong>Цілісність (I):</strong> ніхто не підмінив документи поки сейф був зачинений.</li>
+<li><strong>Доступність (A):</strong> сейф відкривається коли власник приходить. Не "закрито на ремонт".</li>
+</ul>
 <p>Порушити хоча б один з трьох — вже атака.</p>
 <h3 id="cia-triad-у-вебзастосунку">CIA Triad у вебзастосунку<a class="headerlink" href="#cia-triad-у-вебзастосунку" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TB
@@ -6586,11 +6588,13 @@ flowchart TD
     class Attacker,RED error;
     class YELLOW warning;
     class View,ORM,DB,GREEN success;</code></pre>
-<p><strong>Червона зона (ненадійна):</strong> Будь-який запит з Інтернету. Будь-хто може підробити:
-- HTTP заголовки (<code>X-Forwarded-For</code>, <code>Content-Type</code>)
-- Тіло POST-запиту (<code>priority=999</code>, <code>is_admin=true</code>)
-- Cookie (<code>sessionid=чужий_токен</code>)
-- URL параметри (<code>?pk=42</code> — чужа нотатка)</p>
+<p><strong>Червона зона (ненадійна):</strong> Будь-який запит з Інтернету. Будь-хто може підробити:</p>
+<ul>
+<li>HTTP заголовки (<code>X-Forwarded-For</code>, <code>Content-Type</code>)</li>
+<li>Тіло POST-запиту (<code>priority=999</code>, <code>is_admin=true</code>)</li>
+<li>Cookie (<code>sessionid=чужий_токен</code>)</li>
+<li>URL параметри (<code>?pk=42</code> — чужа нотатка)</li>
+</ul>
 <p><strong>Зелена зона (довірена):</strong> Всередині Django, після перевірок.</p>
 <h4 id="що-django-перевіряє-при-перетині-межі">Що Django перевіряє при перетині межі<a class="headerlink" href="#що-django-перевіряє-при-перетині-межі" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Кожен вхідний запит проходить через цей ланцюг:</span>
@@ -6658,12 +6662,14 @@ flowchart LR
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="c1"># 'debug_toolbar',               # НІКОЛИ в production!</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">]</span>
 </code></pre></div>
-<p><strong>Чек-ліст зменшення Attack Surface:</strong>
-- ✓ <code>DEBUG = False</code> — прибирає <code>/500-debug-page/</code> та stack traces
-- ✓ Специфічний <code>ALLOWED_HOSTS</code> — не <code>['*']</code>
-- ✓ Прибрати <code>django-debug-toolbar</code> з <code>INSTALLED_APPS</code> в production
-- ✓ Закрити тестові endpoints (<code>/dev/</code>, <code>/seed-data/</code>)
-- ✓ Rate limiting на <code>/accounts/login/</code> і <code>/accounts/password_reset/</code></p>
+<p><strong>Чек-ліст зменшення Attack Surface:</strong></p>
+<ul>
+<li>✓ <code>DEBUG = False</code> — прибирає <code>/500-debug-page/</code> та stack traces</li>
+<li>✓ Специфічний <code>ALLOWED_HOSTS</code> — не <code>['*']</code></li>
+<li>✓ Прибрати <code>django-debug-toolbar</code> з <code>INSTALLED_APPS</code> в production</li>
+<li>✓ Закрити тестові endpoints (<code>/dev/</code>, <code>/seed-data/</code>)</li>
+<li>✓ Rate limiting на <code>/accounts/login/</code> і <code>/accounts/password_reset/</code></li>
+</ul>
 <hr />
 <h3 id="4-принцип-defense-in-depth-ешелонована-оборона">4. Принцип Defense-in-Depth (Ешелонована Оборона)<a class="headerlink" href="#4-принцип-defense-in-depth-ешелонована-оборона" title="Permanent link">&para;</a></h3>
 <h4 id="аналогія--середньовічний-замок">Аналогія — середньовічний замок<a class="headerlink" href="#аналогія--середньовічний-замок" title="Permanent link">&para;</a></h4>

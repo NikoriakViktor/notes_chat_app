@@ -5104,10 +5104,12 @@ The difference is only in the <strong>presentation</strong> layer — the busine
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">name</span><span class="o">=</span><span class="s">"title"</span> <span class="err">...</span><span class="p">&gt;</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>When to use Tier 1:</strong>
-- Debugging and testing a form
-- Internal admin tools where appearance does not matter
-- <strong>Never</strong> in production for end users</p>
+<p><strong>When to use Tier 1:</strong></p>
+<ul>
+<li>Debugging and testing a form</li>
+<li>Internal admin tools where appearance does not matter</li>
+<li><strong>Never</strong> in production for end users</li>
+</ul>
 <hr />
 <h2 id="tier-2-manual-bootstrap-html">Tier 2: Manual Bootstrap HTML<a class="headerlink" href="#tier-2-manual-bootstrap-html" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -5287,11 +5289,13 @@ The difference is only in the <strong>presentation</strong> layer — the busine
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><code>novalidate</code> <strong>disables browser HTML5 validation</strong> (<code>required</code>, <code>minlength</code>, <code>type="email"</code>).</p>
-<p><strong>Why this is right for Django:</strong>
-- Browser validation looks different in Chrome, Firefox and Safari — there is no single style
-- It does not know about Django-specific rules (<code>clean_title()</code>, custom validators)
-- Django validates on the server: always the same way, with your own error messages
-- After a POST with errors → the template is rendered again with <code>form.errors</code> → a single error style</p>
+<p><strong>Why this is right for Django:</strong></p>
+<ul>
+<li>Browser validation looks different in Chrome, Firefox and Safari — there is no single style</li>
+<li>It does not know about Django-specific rules (<code>clean_title()</code>, custom validators)</li>
+<li>Django validates on the server: always the same way, with your own error messages</li>
+<li>After a POST with errors → the template is rendered again with <code>form.errors</code> → a single error style</li>
+</ul>
 <p><strong><code>{% csrf_token %}</code></strong> inserts a hidden input:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrfmiddlewaretoken"</span> <span class="na">value</span><span class="o">=</span><span class="s">"abc123XYZ..."</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -5307,11 +5311,13 @@ Django rejects a POST without this token with <code>403 Forbidden</code>. This i
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>─────────────────
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>TOTAL:    ~80 lines of HTML just for the form
 </code></pre></div>
-<p><strong>Tier 2 problems:</strong>
-- 80 lines of HTML for just one form
-- Adding a field in <code>models.py</code> → add it by hand to every form template
-- Changing the Bootstrap version → edit every template
-- 10 forms in the application = 800 lines of duplication</p>
+<p><strong>Tier 2 problems:</strong></p>
+<ul>
+<li>80 lines of HTML for just one form</li>
+<li>Adding a field in <code>models.py</code> → add it by hand to every form template</li>
+<li>Changing the Bootstrap version → edit every template</li>
+<li>10 forms in the application = 800 lines of duplication</li>
+</ul>
 <hr />
 <h2 id="tier-3-crispy-forms---crispy-form-">Tier 3: Crispy Forms — <code>{% crispy form %}</code><a class="headerlink" href="#tier-3-crispy-forms---crispy-form-" title="Permanent link">&para;</a></h2>
 <blockquote>

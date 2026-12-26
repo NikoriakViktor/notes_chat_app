@@ -5846,18 +5846,22 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Write an async view that:
-1. Filters <code>Article.objects.filter(published=True)</code> (lazy — safe)
-2. Counts the results via <code>acount()</code>
-3. Gets the first 5 articles via <code>async for</code>
-4. Returns a <code>JsonResponse</code> with the count and the list</p>
+<p>Write an async view that:</p>
+<ol>
+<li>Filters <code>Article.objects.filter(published=True)</code> (lazy — safe)</li>
+<li>Counts the results via <code>acount()</code></li>
+<li>Gets the first 5 articles via <code>async for</code></li>
+<li>Returns a <code>JsonResponse</code> with the count and the list</li>
+</ol>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
 <p>Deliberately call <code>User.objects.get(id=1)</code> in an async view and read the full text of the <code>SynchronousOnlyOperation</code> error. Understand what Django suggests doing instead.</p>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
-<p>Write a function <code>create_article_async(title, content)</code> that:
-- Creates an <code>Article</code> object
-- Saves it via <code>asave()</code>
-- Returns <code>article.id</code></p>
+<p>Write a function <code>create_article_async(title, content)</code> that:</p>
+<ul>
+<li>Creates an <code>Article</code> object</li>
+<li>Saves it via <code>asave()</code></li>
+<li>Returns <code>article.id</code></li>
+</ul>
 <h3 id="self-check">Self-check<a class="headerlink" href="#self-check" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> I understand why the sync ORM blocks the async event loop</li>

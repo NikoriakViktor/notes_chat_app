@@ -6079,10 +6079,12 @@ There you see the <strong>live DOM</strong>, not the raw HTML from the server.</
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cm">&lt;!-- The browser will fix it to the correct form --&gt;</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;&lt;</span><span class="nt">i</span><span class="p">&gt;</span>text<span class="p">&lt;/</span><span class="nt">i</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>The problem:</strong> the browser hides the errors visually, but a broken DOM structure:
-- Ruins SEO (Google sees a different tree)
-- Breaks screen readers (accessibility)
-- Causes strange bugs in JavaScript (querySelector finds the wrong element)</p>
+<p><strong>The problem:</strong> the browser hides the errors visually, but a broken DOM structure:</p>
+<ul>
+<li>Ruins SEO (Google sees a different tree)</li>
+<li>Breaks screen readers (accessibility)</li>
+<li>Causes strange bugs in JavaScript (querySelector finds the wrong element)</li>
+</ul>
 <h3 id="html-and-design-principles">HTML and design principles<a class="headerlink" href="#html-and-design-principles" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6280,10 +6282,12 @@ JavaScript is the <strong>elevator and doors</strong>: dynamic behavior after lo
 <a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"decorative.jpg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Why does <code>alt</code> matter?</strong>
-- It is shown if the image fails to load
-- It is read by screen readers for people with visual impairments
-- It is indexed by Google Image Search</p>
+<p><strong>Why does <code>alt</code> matter?</strong></p>
+<ul>
+<li>It is shown if the image fails to load</li>
+<li>It is read by screen readers for people with visual impairments</li>
+<li>It is indexed by Google Image Search</li>
+</ul>
 </blockquote>
 <hr />
 <hr />
@@ -6907,11 +6911,13 @@ This is a fundamental concept — it explains why elements are positioned the wa
 <hr />
 <blockquote>
 <p><strong>🧠 Mental model:</strong> Imagine you are an architect designing a building. Accessibility is the ramps, elevators, tactile paving, Braille on the buttons. You can build the building without them — it will be "beautiful". But 15-20% of people (this is the real statistic of people with various kinds of impairments) will not be able to use it. And in many countries you will also be fined.</p>
-<p><strong>📚 Why a11y is not optional (legal context):</strong>
-- <strong>EU (European Union):</strong> Directive 2016/2102 and EN 301 549 — mandatory accessibility for all EU public-sector websites. Private companies that sell in the EU fall under the European Accessibility Act (2025+).
-- <strong>USA:</strong> Americans with Disabilities Act (ADA) — courts have already ruled against companies for inaccessible websites (the Domino's Pizza case, 2019).
-- <strong>UK:</strong> Public Sector Bodies Accessibility Regulations (PSBAR) — public-sector websites must comply with WCAG 2.1 AA.
-- <strong>In practice:</strong> Even if your project does not fall under these laws right now, a client from the EU may set it as a requirement. Better to learn it right away.</p>
+<p><strong>📚 Why a11y is not optional (legal context):</strong></p>
+<ul>
+<li><strong>EU (European Union):</strong> Directive 2016/2102 and EN 301 549 — mandatory accessibility for all EU public-sector websites. Private companies that sell in the EU fall under the European Accessibility Act (2025+).</li>
+<li><strong>USA:</strong> Americans with Disabilities Act (ADA) — courts have already ruled against companies for inaccessible websites (the Domino's Pizza case, 2019).</li>
+<li><strong>UK:</strong> Public Sector Bodies Accessibility Regulations (PSBAR) — public-sector websites must comply with WCAG 2.1 AA.</li>
+<li><strong>In practice:</strong> Even if your project does not fall under these laws right now, a client from the EU may set it as a requirement. Better to learn it right away.</li>
+</ul>
 <p><strong>🌐 How a screen reader navigates a page:</strong> A blind user with NVDA (Windows) or VoiceOver (Mac/iOS) does not use a mouse. Here is a typical session:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Tab → move between interactive elements (links, buttons, inputs)
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>H   → jump to the next heading (h1, h2, h3...)
@@ -6921,13 +6927,15 @@ This is a fundamental concept — it explains why elements are positioned the wa
 <a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>Ins+F7 → list of all links on the page
 </code></pre></div>
 If your "navigation" is built from <code>&lt;div&gt;</code> instead of <code>&lt;nav&gt;</code>, the 'N' key will not find it. If a button is a <code>&lt;div onclick="..."&gt;</code> instead of a <code>&lt;button&gt;</code>, Tab will not reach it.</p>
-<p><strong>DevTools Accessibility Audit (step by step):</strong>
-1. Open F12 (DevTools)
-2. Find the "Lighthouse" tab (formerly "Audits")
-3. Select only "Accessibility" (uncheck the rest)
-4. Click "Analyze page load"
-5. You will get a score from 0 to 100 + a list of specific problems with explanations
-Also: F12 → Elements → select an element → in the right panel find the "Accessibility" tab — you will see that element's ARIA tree.</p>
+<p><strong>DevTools Accessibility Audit (step by step):</strong></p>
+<ol>
+<li>Open F12 (DevTools)</li>
+<li>Find the "Lighthouse" tab (formerly "Audits")</li>
+<li>Select only "Accessibility" (uncheck the rest)</li>
+<li>Click "Analyze page load"</li>
+<li>You will get a score from 0 to 100 + a list of specific problems with explanations
+Also: F12 → Elements → select an element → in the right panel find the "Accessibility" tab — you will see that element's ARIA tree.</li>
+</ol>
 <p><strong>❌ Common beginner mistake:</strong> Removing <code>outline</code> in CSS without a replacement: <code>button { outline: none; }</code>. The outline is the visual focus indicator for keyboard users. Without it, they cannot see where the focus is and cannot navigate. The right way: replace it with a custom <code>outline</code> or <code>box-shadow</code>, but do not remove it completely.</p>
 </blockquote>
 <hr />
@@ -7167,12 +7175,14 @@ It is not a "bonus feature" — in many countries it is a legal requirement.</p>
 <a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>          &lt;h2&gt;Heading&lt;/h2&gt;        ← right click → Edit as HTML
 <a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>          &lt;p&gt;Text&lt;/p&gt;
 </code></pre></div>
-<p><strong>What you can do in Elements:</strong>
-- Click an element → all its CSS rules are shown on the right (Styles)
-- Double-click an attribute → edit it on the fly
-- Right click → "Edit as HTML" → change the HTML in real time (not saved)
-- Drag &amp; drop DOM nodes → rearrange elements
-- The "Computed" tab → the final box model after all CSS rules</p>
+<p><strong>What you can do in Elements:</strong></p>
+<ul>
+<li>Click an element → all its CSS rules are shown on the right (Styles)</li>
+<li>Double-click an attribute → edit it on the fly</li>
+<li>Right click → "Edit as HTML" → change the HTML in real time (not saved)</li>
+<li>Drag &amp; drop DOM nodes → rearrange elements</li>
+<li>The "Computed" tab → the final box model after all CSS rules</li>
+</ul>
 <h3 id="console--quick-access-to-the-dom">Console — quick access to the DOM<a class="headerlink" href="#console--quick-access-to-the-dom" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c1">// Find an element</span>
 <a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.card'</span><span class="p">)</span><span class="w">            </span><span class="c1">// the first .card</span>
@@ -7232,13 +7242,15 @@ The browser may have fixed your HTML — and you will be looking for the bug in 
 <blockquote>
 <p><strong>🧠 Mental model:</strong> This example is like an orchestra score. Every instrument (tag, attribute) plays its part. Removing any element means losing part of the sound: without <code>aria-label</code> on the buttons, the screen reader reads "Читати →, Читати →, Читати →" ("Read →, Read →, Read →") without understanding where they lead; without <code>&lt;time datetime&gt;</code>, Google does not understand when the article was published; without <code>data-note-id</code>, JavaScript does not know the note ID without an extra request.</p>
 <p><strong>📚 Why this example matters for a Django developer:</strong> A Django developer writes server-side logic, but it is the HTML template that is the contract between the server and the browser. A bad template = bad SEO = fewer users. An inaccessible template = excluded users. A correct template is part of product quality, no less important than a correct Django view.</p>
-<p><strong>🌐 How the browser processes this template (steps):</strong>
-1. Django renders the template: replaces <code>{{ note.title }}</code>, <code>{% for %}</code>, <code>{% url %}</code> — and gets clean HTML
-2. The browser receives the HTML and starts parsing it from top to bottom
-3. It finds <code>&lt;link rel="stylesheet"&gt;</code> in <code>&lt;head&gt;</code> — and downloads the CSS in parallel
-4. It builds the DOM gradually — <code>&lt;header&gt;</code>, then <code>&lt;main&gt;</code>, then the <code>&lt;ul&gt;</code> with notes
-5. After the CSS has fully loaded, it builds the Render Tree and displays the page
-6. The <code>&lt;script&gt;</code> at the end of <code>&lt;body&gt;</code> runs last, when the DOM is already ready</p>
+<p><strong>🌐 How the browser processes this template (steps):</strong></p>
+<ol>
+<li>Django renders the template: replaces <code>{{ note.title }}</code>, <code>{% for %}</code>, <code>{% url %}</code> — and gets clean HTML</li>
+<li>The browser receives the HTML and starts parsing it from top to bottom</li>
+<li>It finds <code>&lt;link rel="stylesheet"&gt;</code> in <code>&lt;head&gt;</code> — and downloads the CSS in parallel</li>
+<li>It builds the DOM gradually — <code>&lt;header&gt;</code>, then <code>&lt;main&gt;</code>, then the <code>&lt;ul&gt;</code> with notes</li>
+<li>After the CSS has fully loaded, it builds the Render Tree and displays the page</li>
+<li>The <code>&lt;script&gt;</code> at the end of <code>&lt;body&gt;</code> runs last, when the DOM is already ready</li>
+</ol>
 <p><strong>❌ Common beginner mistake:</strong> Placing <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> without <code>defer</code>. JavaScript in <code>&lt;head&gt;</code> blocks DOM parsing — the browser stops and waits for the script to download and execute. The user sees a blank page. The solution: <code>&lt;script&gt;</code> at the end of <code>&lt;body&gt;</code> (as here) or <code>&lt;script defer src="..."&gt;</code> in <code>&lt;head&gt;</code>.</p>
 </blockquote>
 <hr />

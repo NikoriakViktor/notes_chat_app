@@ -2423,11 +2423,13 @@ CBV theory: <a href="../../02_django_core/views_full/">Views</a></p>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">pk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'pk'</span><span class="p">)</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">return</span> <span class="n">queryset</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>           <span class="c1"># SQL: WHERE id=pk AND user_id=current_user</span>
 </code></pre></div>
-<p>If Alice tries to open Bob's note (<code>/notes/42/</code>):
-- <code>get_queryset()</code> returns <code>Note.objects.filter(user=Alice)</code>
-- <code>get_object()</code> does <code>.get(pk=42)</code> on this queryset
-- SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → nothing found
-- Django raises <code>Note.DoesNotExist</code> → <code>Http404</code></p>
+<p>If Alice tries to open Bob's note (<code>/notes/42/</code>):</p>
+<ul>
+<li><code>get_queryset()</code> returns <code>Note.objects.filter(user=Alice)</code></li>
+<li><code>get_object()</code> does <code>.get(pk=42)</code> on this queryset</li>
+<li>SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → nothing found</li>
+<li>Django raises <code>Note.DoesNotExist</code> → <code>Http404</code></li>
+</ul>
 <p><strong>Alice sees a 404, not Bob's data.</strong></p>
 <h3 id="mro-with-userquerysetmixin">MRO with UserQuerySetMixin<a class="headerlink" href="#mro-with-userquerysetmixin" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteDetailView</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserQuerySetMixin</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">):</span>
@@ -2467,10 +2469,12 @@ CBV theory: <a href="../../02_django_core/views_full/">Views</a></p>
 <p>The architecture is preserved: the selector does all the ORM logic. <code>get_queryset()</code> only delegates.</p>
 </blockquote>
 <h3 id="get_context_data--what-data-to-pass-to-the-template"><code>get_context_data()</code> — what data to pass to the template<a class="headerlink" href="#get_context_data--what-data-to-pass-to-the-template" title="Permanent link">&para;</a></h3>
-<p><code>ListView</code> automatically adds to the context:
-- <code>notes</code> (or <code>object_list</code>) — the result of <code>get_queryset()</code>
-- <code>page_obj</code> — if there is pagination
-- <code>is_paginated</code> — a boolean</p>
+<p><code>ListView</code> automatically adds to the context:</p>
+<ul>
+<li><code>notes</code> (or <code>object_list</code>) — the result of <code>get_queryset()</code></li>
+<li><code>page_obj</code> — if there is pagination</li>
+<li><code>is_paginated</code> — a boolean</li>
+</ul>
 <p>We <strong>extend</strong> the context via <code>super()</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_get_filters</span><span class="p">()</span>
@@ -2543,15 +2547,19 @@ CBV theory: <a href="../../02_django_core/views_full/">Views</a></p>
 <a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="n">template_name</span> <span class="o">=</span> <span class="s1">'hello_app/note_form.html'</span>
 </code></pre></div>
 <h3 id="what-createview-does-automatically">What <code>CreateView</code> does automatically<a class="headerlink" href="#what-createview-does-automatically" title="Permanent link">&para;</a></h3>
-<p><strong>GET request:</strong>
-1. <code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → an empty form
-2. <code>get_context_data()</code> → adds <code>{'form': form}</code>
-3. Renders the template</p>
-<p><strong>POST request:</strong>
-1. <code>get_form()</code> → a form with <code>data=request.POST</code>
-2. <code>form.is_valid()</code>:
-   - <code>True</code> → calls <code>form_valid(form)</code>
-   - <code>False</code> → calls <code>form_invalid(form)</code> → renders the template with errors</p>
+<p><strong>GET request:</strong></p>
+<ol>
+<li><code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → an empty form</li>
+<li><code>get_context_data()</code> → adds <code>{'form': form}</code></li>
+<li>Renders the template</li>
+</ol>
+<p><strong>POST request:</strong></p>
+<ol>
+<li><code>get_form()</code> → a form with <code>data=request.POST</code></li>
+<li><code>form.is_valid()</code>:</li>
+<li><code>True</code> → calls <code>form_valid(form)</code></li>
+<li><code>False</code> → calls <code>form_invalid(form)</code> → renders the template with errors</li>
+</ol>
 <h3 id="the-problem-how-to-pass-user-into-the-form">The problem: how to pass <code>user=</code> into the form<a class="headerlink" href="#the-problem-how-to-pass-user-into-the-form" title="Permanent link">&para;</a></h3>
 <p><code>NoteForm.__init__</code> needs <code>user=</code> to filter the QuerySet for the <code>notebook</code> and <code>tags</code> fields:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># FBV:</span>
@@ -2635,9 +2643,11 @@ CBV theory: <a href="../../02_django_core/views_full/">Views</a></p>
 <li>A search bot crawls the links — deleting all records!</li>
 <li><code>&lt;img src="/notes/42/delete/"&gt;</code> in an email — deletes when it's opened!</li>
 </ul>
-<p><strong><code>DeleteView</code> automatically requires POST for the actual deletion:</strong>
-- <code>GET</code> → renders the confirmation page ("Are you sure?")
-- <code>POST</code> → deletes and redirects</p>
+<p><strong><code>DeleteView</code> automatically requires POST for the actual deletion:</strong></p>
+<ul>
+<li><code>GET</code> → renders the confirmation page ("Are you sure?")</li>
+<li><code>POST</code> → deletes and redirects</li>
+</ul>
 <h3 id="form_valid--the-post-confirmation-hook"><code>form_valid()</code> — the POST confirmation hook<a class="headerlink" href="#form_valid--the-post-confirmation-hook" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
 <a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
@@ -3334,11 +3344,13 @@ CBV theory: <a href="../../02_django_core/views_full/">Views</a></p>
 <a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><code>novalidate</code> <strong>turns off the browser's HTML5 validation</strong> (<code>required</code>, <code>minlength</code>, <code>type="email"</code>, etc.).</p>
-<p><strong>Why this is correct:</strong>
-- Browser validation looks different in Chrome, Firefox, Safari
-- It doesn't know about Django-specific rules (for example <code>clean_name()</code>)
-- Django validates on the server: always the same way, with your error messages
-- After a POST with errors → the template is rendered again with <code>form.errors</code> → a single error style</p>
+<p><strong>Why this is correct:</strong></p>
+<ul>
+<li>Browser validation looks different in Chrome, Firefox, Safari</li>
+<li>It doesn't know about Django-specific rules (for example <code>clean_name()</code>)</li>
+<li>Django validates on the server: always the same way, with your error messages</li>
+<li>After a POST with errors → the template is rendered again with <code>form.errors</code> → a single error style</li>
+</ul>
 <p><code>{% csrf_token %}</code> → inserts a hidden input:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrfmiddlewaretoken"</span> <span class="na">value</span><span class="o">=</span><span class="s">"abc123XYZ..."</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -3550,10 +3562,12 @@ Django rejects a POST without this token with <code>403 Forbidden</code>. Protec
 <a id="__codelineno-62-44" name="__codelineno-62-44" href="#__codelineno-62-44"></a>└── {% block extra_js %}                   ← (no JS in note_form, there is some in notebook/tag)
 </code></pre></div>
 <blockquote>
-<p><strong>Links for a deeper study of Bootstrap forms:</strong>
-- Bootstrap 5 Forms (§7): <a href="../../05_frontend_and_templates/bootstrap_5_full/">Bootstrap 5</a>
-- Django Templates + Bootstrap Forms (§7): <a href="../../05_frontend_and_templates/django_templates_bootstrap_full/">Django Templates + Bootstrap</a>
-- crispy-forms (automated Bootstrap rendering): <a href="../../05_frontend_and_templates/advanced_templates_full/">Advanced Templates</a></p>
+<p><strong>Links for a deeper study of Bootstrap forms:</strong></p>
+<ul>
+<li>Bootstrap 5 Forms (§7): <a href="../../05_frontend_and_templates/bootstrap_5_full/">Bootstrap 5</a></li>
+<li>Django Templates + Bootstrap Forms (§7): <a href="../../05_frontend_and_templates/django_templates_bootstrap_full/">Django Templates + Bootstrap</a></li>
+<li>crispy-forms (automated Bootstrap rendering): <a href="../../05_frontend_and_templates/advanced_templates_full/">Advanced Templates</a></li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="documentation-links">Documentation links<a class="headerlink" href="#documentation-links" title="Permanent link">&para;</a></h2>

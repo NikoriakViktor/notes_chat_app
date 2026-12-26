@@ -7588,12 +7588,14 @@ View і модель нічого не знають про колонки, ко�
 </ul>
 </div>
 <p><strong>Шкала відступів — запам'ятай раз і назавжди:</strong></p>
-<p>Bootstrap використовує шкалу де базова одиниця = <code>$spacer = 1rem = 16px</code>. Кожен рівень множить або ділить базову одиницю:
-- <code>mt-1</code> = 4px (0.25rem)
-- <code>mt-2</code> = 8px (0.5rem)
-- <code>mt-3</code> = 16px (1rem) ← базова одиниця
-- <code>mt-4</code> = 24px (1.5rem)
-- <code>mt-5</code> = 48px (3rem)</p>
+<p>Bootstrap використовує шкалу де базова одиниця = <code>$spacer = 1rem = 16px</code>. Кожен рівень множить або ділить базову одиницю:</p>
+<ul>
+<li><code>mt-1</code> = 4px (0.25rem)</li>
+<li><code>mt-2</code> = 8px (0.5rem)</li>
+<li><code>mt-3</code> = 16px (1rem) ← базова одиниця</li>
+<li><code>mt-4</code> = 24px (1.5rem)</li>
+<li><code>mt-5</code> = 48px (3rem)</li>
+</ul>
 <p>Вивчи цю шкалу і ти більше ніколи не будеш писати <code>margin-top: 16px</code> вручну.</p>
 <p><strong>Адаптивні utilities — дуже поширений патерн:</strong></p>
 <p><code>d-none d-md-block</code> = прихований на мобільних, видимий на планшетах+. Це один з найчастіших патернів у Bootstrap. Протилежне: <code>d-block d-md-none</code> = видимий тільки на мобільних.</p>
@@ -8290,10 +8292,12 @@ View і модель нічого не знають про колонки, ко�
 <p><strong>Data API = HTML-керований підхід:</strong></p>
 <p>Пиши HTML атрибути, Bootstrap JS читає їх і автоматично додає поведінку. Не потрібно писати JS. Це підхід "convention over configuration": Bootstrap знає стандартні патерни і бере всю роботу на себе.</p>
 <p><strong>JS API = програмний підхід:</strong></p>
-<p>Створюй instances і викликай методи програматично. Потрібно коли:
-- Поведінка залежить від стану застосунку (відкрити Modal після AJAX-запиту)
-- Треба відреагувати на lifecycle events (<code>shown.bs.modal</code>)
-- Потрібно знищити instance і уникнути memory leaks (<code>modal.dispose()</code>)</p>
+<p>Створюй instances і викликай методи програматично. Потрібно коли:</p>
+<ul>
+<li>Поведінка залежить від стану застосунку (відкрити Modal після AJAX-запиту)</li>
+<li>Треба відреагувати на lifecycle events (<code>shown.bs.modal</code>)</li>
+<li>Потрібно знищити instance і уникнути memory leaks (<code>modal.dispose()</code>)</li>
+</ul>
 <h3 id="декларативний-підхід--data-api">Декларативний підхід — Data API<a class="headerlink" href="#декларативний-підхід--data-api" title="Permanent link">&para;</a></h3>
 <p>Bootstrap керується прямо в HTML через <code>data-bs-*</code> атрибути — <strong>без написання JS</strong>:</p>
 <p>Наступний блок показує всі основні <code>data-bs-*</code> атрибути. Зверни: Tooltip і Popover відмічені як такі що "потребують JS ініціалізації" — це єдиний виняток з правила "data attributes автоматично ініціалізуються".</p>
@@ -8446,11 +8450,13 @@ View і модель нічого не знають про колонки, ко�
 </ul>
 </div>
 <p><strong>Чому Bootstrap включає ARIA:</strong></p>
-<p>Недостатньо щоб сайт ВИГЛЯДАВ доступним. Скрінрідерам потрібні СЕМАНТИЧНІ підказки:
-- <code>aria-current="page"</code> — яка сторінка зараз активна
-- <code>aria-expanded="true/false"</code> — чи відкритий dropdown/collapse
-- <code>aria-labelledby="id"</code> — що є заголовком цього блоку
-- <code>aria-hidden="true"</code> — цей елемент декоративний, ігноруй</p>
+<p>Недостатньо щоб сайт ВИГЛЯДАВ доступним. Скрінрідерам потрібні СЕМАНТИЧНІ підказки:</p>
+<ul>
+<li><code>aria-current="page"</code> — яка сторінка зараз активна</li>
+<li><code>aria-expanded="true/false"</code> — чи відкритий dropdown/collapse</li>
+<li><code>aria-labelledby="id"</code> — що є заголовком цього блоку</li>
+<li><code>aria-hidden="true"</code> — цей елемент декоративний, ігноруй</li>
+</ul>
 <p><strong>Патерн <code>visually-hidden</code> — невидимий для очей, видимий для скрінрідерів:</strong></p>
 <p>CSS позиціонує елемент за межами viewport (1×1 піксель, обрізаний) — він є в DOM і доступний для скрінрідерів, але невидимий користувачам. Це стандартний патерн для додавання контексту до іконкових кнопок.</p>
 <h3 id="aria-стандарти--обовязкові-атрибути">ARIA стандарти — обов'язкові атрибути<a class="headerlink" href="#aria-стандарти--обовязкові-атрибути" title="Permanent link">&para;</a></h3>

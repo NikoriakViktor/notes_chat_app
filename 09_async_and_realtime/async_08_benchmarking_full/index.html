@@ -5727,10 +5727,12 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>locust<span class="w"> </span>-f<span class="w"> </span>locustfile.py<span class="w"> </span>--host<span class="o">=</span>http://localhost:8000
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Відкрий http://localhost:8089 і запусти тест</span>
 </code></pre></div>
-<p>Параметри тесту:
-- Users: 100–500
-- Spawn rate: 10 users/sec
-- Duration: 60 seconds</p>
+<p>Параметри тесту:</p>
+<ul>
+<li>Users: 100–500</li>
+<li>Spawn rate: 10 users/sec</li>
+<li>Duration: 60 seconds</li>
+</ul>
 <hr />
 <h2 id="sync-vs-async-типова-часова-лінія">Sync vs Async: типова часова лінія<a class="headerlink" href="#sync-vs-async-типова-часова-лінія" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
@@ -5809,9 +5811,11 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Підніми простий mock API (можна через <code>python -m http.server</code> або FastAPI). Напиши два Django endpoints:
-- <code>/sync/</code> — sync view з <code>requests.get()</code> до mock API
-- <code>/async/</code> — async view з <code>httpx.AsyncClient()</code></p>
+<p>Підніми простий mock API (можна через <code>python -m http.server</code> або FastAPI). Напиши два Django endpoints:</p>
+<ul>
+<li><code>/sync/</code> — sync view з <code>requests.get()</code> до mock API</li>
+<li><code>/async/</code> — async view з <code>httpx.AsyncClient()</code></li>
+</ul>
 <p>Запусти обидва під <code>uvicorn</code>. Протестуй через Apache Bench або locust.</p>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
 <p>Напиши два Django views з <code>asyncio.sleep(0.5)</code> і <code>time.sleep(0.5)</code>. Запусти load test і порівняй RPS. Поясни результат.</p>

@@ -1898,27 +1898,31 @@ login/logout → password reset → захист об'єктів → групи 
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em>
-- <a href="#01--auth-basics">01 · AUTH BASICS — Автентифікація vs Авторизація</a>
-- <a href="#02--sessions">02 · SESSIONS — Як Django пам'ятає юзера</a>
-- <a href="#03--password-security">03 · PASSWORD SECURITY — Скидання і зміна пароля</a>
-- <a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Захист від IDOR</a>
-- <a href="#05--group-sharing">05 · GROUP SHARING — Спільний доступ через Django Groups</a>
-- <a href="#06--security-settings">06 · SECURITY SETTINGS — Що і навіщо</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a>
-2. <a href="#крок-1--settings">Крок 1 — Settings: auth + security</a>
-3. <a href="#крок-2--urls">Крок 2 — URLs: підключення вбудованих auth views</a>
-4. <a href="#крок-3--login--register">Крок 3 — Login / Register templates</a>
-5. <a href="#крок-4--password-reset">Крок 4 — Password Reset Flow (5 шаблонів)</a>
-6. <a href="#крок-5--password-change">Крок 5 — Password Change</a>
-7. <a href="#крок-6--object-level-permissions">Крок 6 — Object-Level Permissions у views.py</a>
-8. <a href="#крок-7--models-group-fk">Крок 7 — Models: Group FK</a>
-9. <a href="#крок-8--selectors">Крок 8 — Selectors: Q-filter для групового доступу</a>
-10. <a href="#крок-9--services">Крок 9 — Services: Group CRUD</a>
-11. <a href="#крок-10--group-views">Крок 10 — Group Views + URLs</a>
-12. <a href="#крок-11--group-templates">Крок 11 — Group Templates</a>
-13. <a href="#структура-файлів">Структура файлів проєкту</a></p>
+<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--auth-basics">01 · AUTH BASICS — Автентифікація vs Авторизація</a></li>
+<li><a href="#02--sessions">02 · SESSIONS — Як Django пам'ятає юзера</a></li>
+<li><a href="#03--password-security">03 · PASSWORD SECURITY — Скидання і зміна пароля</a></li>
+<li><a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Захист від IDOR</a></li>
+<li><a href="#05--group-sharing">05 · GROUP SHARING — Спільний доступ через Django Groups</a></li>
+<li><a href="#06--security-settings">06 · SECURITY SETTINGS — Що і навіщо</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a></li>
+<li><a href="#крок-1--settings">Крок 1 — Settings: auth + security</a></li>
+<li><a href="#крок-2--urls">Крок 2 — URLs: підключення вбудованих auth views</a></li>
+<li><a href="#крок-3--login--register">Крок 3 — Login / Register templates</a></li>
+<li><a href="#крок-4--password-reset">Крок 4 — Password Reset Flow (5 шаблонів)</a></li>
+<li><a href="#крок-5--password-change">Крок 5 — Password Change</a></li>
+<li><a href="#крок-6--object-level-permissions">Крок 6 — Object-Level Permissions у views.py</a></li>
+<li><a href="#крок-7--models-group-fk">Крок 7 — Models: Group FK</a></li>
+<li><a href="#крок-8--selectors">Крок 8 — Selectors: Q-filter для групового доступу</a></li>
+<li><a href="#крок-9--services">Крок 9 — Services: Group CRUD</a></li>
+<li><a href="#крок-10--group-views">Крок 10 — Group Views + URLs</a></li>
+<li><a href="#крок-11--group-templates">Крок 11 — Group Templates</a></li>
+<li><a href="#структура-файлів">Структура файлів проєкту</a></li>
+</ol>
 <hr />
 <h2 id="01--auth-basics">01 · AUTH BASICS<a class="headerlink" href="#01--auth-basics" title="Permanent link">&para;</a></h2>
 <blockquote>

@@ -2346,9 +2346,11 @@ at <code>http://localhost:8000/admin/</code></p>
 <h3 id="step-8--check-that-the-server-and-admin-start">Step 8 — Check that the server and admin start<a class="headerlink" href="#step-8--check-that-the-server-and-admin-start" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
 </code></pre></div>
-<p>Open the browser:
-- <strong>http://localhost:8000/</strong> → Django start page (the rocket)
-- <strong>http://localhost:8000/admin/</strong> → admin panel, enter the login from Step 7</p>
+<p>Open the browser:</p>
+<ul>
+<li><strong>http://localhost:8000/</strong> → Django start page (the rocket)</li>
+<li><strong>http://localhost:8000/admin/</strong> → admin panel, enter the login from Step 7</li>
+</ul>
 <p>if there are problems, check whether port 8000 on your machine is taken by other applications.</p>
 <p>Stop the server: <code>Ctrl + C</code></p>
 <hr />
@@ -2394,10 +2396,12 @@ Without this, Django will not look for views, templates and commands in <code>he
 <a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="s2">"This is my first Django page!"</span><span class="p">)</span>
 </code></pre></div>
 <blockquote>
-<p><strong>What is a view function?</strong>
-- It accepts <code>request</code> (the HTTP request from the browser)
-- Performs some logic
-- Returns an <code>HttpResponse</code> (the response to the browser)</p>
+<p><strong>What is a view function?</strong></p>
+<ul>
+<li>It accepts <code>request</code> (the HTTP request from the browser)</li>
+<li>Performs some logic</li>
+<li>Returns an <code>HttpResponse</code> (the response to the browser)</li>
+</ul>
 <p><code>HttpResponse("text")</code> is the simplest response: just text.</p>
 </blockquote>
 <hr />
@@ -2416,11 +2420,13 @@ Without this, Django will not look for views, templates and commands in <code>he
 <a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="p">]</span>
 </code></pre></div>
 <blockquote>
-<p><strong>What is happening here?</strong>
-- <code>app_name = "hello_app"</code> — the namespace name of this application
-- <code>path('', views.index)</code> — a request to <code>/</code> → calls <code>views.index</code>
-- <code>path('about/', views.about)</code> — a request to <code>/about/</code> → calls <code>views.about</code>
-- <code>name='index'</code> — the route name inside the namespace</p>
+<p><strong>What is happening here?</strong></p>
+<ul>
+<li><code>app_name = "hello_app"</code> — the namespace name of this application</li>
+<li><code>path('', views.index)</code> — a request to <code>/</code> → calls <code>views.index</code></li>
+<li><code>path('about/', views.about)</code> — a request to <code>/about/</code> → calls <code>views.about</code></li>
+<li><code>name='index'</code> — the route name inside the namespace</li>
+</ul>
 </blockquote>
 <hr />
 <h3 id="step-13--connect-the-routes-to-the-main-urlspy">Step 13 — Connect the routes to the main urls.py<a class="headerlink" href="#step-13--connect-the-routes-to-the-main-urlspy" title="Permanent link">&para;</a></h3>
@@ -2630,11 +2636,13 @@ you create a group "Editors" with the required permissions and add people to it.
 <p>Every action in the admin panel is logged automatically:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>http://127.0.0.1:8000/admin/ → Recent actions (right column)
 </code></pre></div>
-<p>It is stored in the <code>django_admin_log</code> table:
-- who performed the action (user)
-- what they did (added / changed / deleted)
-- which object (content_type + object_id)
-- when (action_time)</p>
+<p>It is stored in the <code>django_admin_log</code> table:</p>
+<ul>
+<li>who performed the action (user)</li>
+<li>what they did (added / changed / deleted)</li>
+<li>which object (content_type + object_id)</li>
+<li>when (action_time)</li>
+</ul>
 <hr />
 <h3 id="how-to-add-your-own-models-to-the-admin">How to add your own models to the admin<a class="headerlink" href="#how-to-add-your-own-models-to-the-admin" title="Permanent link">&para;</a></h3>
 <p>For your models (for example <code>Article</code>) to appear in the admin panel,
@@ -3184,10 +3192,12 @@ name conflicts between different applications.</p>
 <a id="__codelineno-61-15" name="__codelineno-61-15" href="#__codelineno-61-15"></a>
 <a id="__codelineno-61-16" name="__codelineno-61-16" href="#__codelineno-61-16"></a>5. HttpResponse(HTML) → the browser renders the page
 </code></pre></div>
-<p>This is Django's <strong>MVT architecture</strong>:
-- <strong>M</strong> (Model) — <code>Note</code> in <code>models.py</code> — stores the data
-- <strong>V</strong> (View) — <code>note_list</code> in <code>views.py</code> — gets the data, decides what to show
-- <strong>T</strong> (Template) — <code>note_list.html</code> — renders the HTML</p>
+<p>This is Django's <strong>MVT architecture</strong>:</p>
+<ul>
+<li><strong>M</strong> (Model) — <code>Note</code> in <code>models.py</code> — stores the data</li>
+<li><strong>V</strong> (View) — <code>note_list</code> in <code>views.py</code> — gets the data, decides what to show</li>
+<li><strong>T</strong> (Template) — <code>note_list.html</code> — renders the HTML</li>
+</ul>
 <hr />
 <h2 id="bonus-3-django-debug-toolbar--runtime-introspection-for-the-django-orm">Bonus 3:  Django Debug Toolbar — Runtime Introspection for the Django ORM<a class="headerlink" href="#bonus-3-django-debug-toolbar--runtime-introspection-for-the-django-orm" title="Permanent link">&para;</a></h2>
 <h3 id="what-django-debug-toolbar-is">What Django Debug Toolbar is<a class="headerlink" href="#what-django-debug-toolbar-is" title="Permanent link">&para;</a></h3>

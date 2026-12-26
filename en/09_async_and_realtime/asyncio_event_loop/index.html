@@ -6031,10 +6031,12 @@
 <hr />
 <h2 id="2-key-concepts">2. Key concepts<a class="headerlink" href="#2-key-concepts" title="Permanent link">&para;</a></h2>
 <h3 id="coroutine">Coroutine<a class="headerlink" href="#coroutine" title="Permanent link">&para;</a></h3>
-<p>A special function defined with <code>async def</code> that:
-- When <strong>called</strong>, returns a <code>coroutine object</code> (executes nothing)
-- When awaited with <code>await</code>, runs until its first internal <code>await</code>
-- On <code>await asyncio.sleep()</code>, suspends itself, saves its state and hands control to the Event Loop</p>
+<p>A special function defined with <code>async def</code> that:</p>
+<ul>
+<li>When <strong>called</strong>, returns a <code>coroutine object</code> (executes nothing)</li>
+<li>When awaited with <code>await</code>, runs until its first internal <code>await</code></li>
+<li>On <code>await asyncio.sleep()</code>, suspends itself, saves its state and hands control to the Event Loop</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">my_coroutine</span><span class="p">():</span>      <span class="c1"># Definition</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">...</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -6113,12 +6115,14 @@
 <a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>└────────────────────────────────────────────────────────────┘
 </code></pre></div>
 <h3 id="where-does-the-waiting-actually-happen">Where does the "waiting" actually happen?<a class="headerlink" href="#where-does-the-waiting-actually-happen" title="Permanent link">&para;</a></h3>
-<p>When Python executes <code>await asyncio.sleep(1)</code>:
-1. The Event Loop registers a timer with the OS
-2. The coroutine moves to SUSPENDED
-3. The OS uses <code>epoll</code>/<code>kqueue</code> — a hardware-backed notification mechanism
-4. The Python thread sleeps, using ~0% CPU
-5. After 1 second the OS wakes Python up, and the Event Loop resumes the coroutine</p>
+<p>When Python executes <code>await asyncio.sleep(1)</code>:</p>
+<ol>
+<li>The Event Loop registers a timer with the OS</li>
+<li>The coroutine moves to SUSPENDED</li>
+<li>The OS uses <code>epoll</code>/<code>kqueue</code> — a hardware-backed notification mechanism</li>
+<li>The Python thread sleeps, using ~0% CPU</li>
+<li>After 1 second the OS wakes Python up, and the Event Loop resumes the coroutine</li>
+</ol>
 <hr />
 <h2 id="5-cooperative-vs-preemptive-multitasking">5. Cooperative vs Preemptive Multitasking<a class="headerlink" href="#5-cooperative-vs-preemptive-multitasking" title="Permanent link">&para;</a></h2>
 <table>

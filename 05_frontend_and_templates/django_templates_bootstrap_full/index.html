@@ -1960,10 +1960,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>{{ }} = ВИВЕСТИ значення (як print() у Python)
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>{% %} = ВИКОНАТИ тег (як if/for/with у Python)
 </code></pre></div>
-<p><strong>Ментальна модель:</strong>
-- <code>{{ }}</code> — це дірка в шаблоні, куди вставляється значення. 
-- <code>{% %}</code> — це команда, яка щось робить (перевіряє умову, створює цикл, завантажує теги). 
-- Браузер ніколи не бачить ні <code>{{ }}</code>, ні <code>{% %}</code> — тільки результат їхньої роботи.</p>
+<p><strong>Ментальна модель:</strong></p>
+<ul>
+<li><code>{{ }}</code> — це дірка в шаблоні, куди вставляється значення. </li>
+<li><code>{% %}</code> — це команда, яка щось робить (перевіряє умову, створює цикл, завантажує теги). </li>
+<li>Браузер ніколи не бачить ні <code>{{ }}</code>, ні <code>{% %}</code> — тільки результат їхньої роботи.</li>
+</ul>
 <p><strong>Чому не можна викликати <code>{{ note.delete() }}</code>:</strong> DTL запобігає виконанню небезпечних операцій з шаблонів. Це FEATURE, а не обмеження. Уяви якби будь-хто міг видалити дані з БД, просто передавши <code>?template=delete_all</code> у URL. DTL робить такі атаки неможливими за замовчуванням.</p>
 <h3 id="змінні--">Змінні <code>{{ }}</code><a class="headerlink" href="#змінні--" title="Permanent link">&para;</a></h3>
 <p><code>{{ }}</code> — основний спосіб відображення даних. Зверни на фільтри — вони застосовуються через <code>|</code> і дозволяють форматувати дані прямо в шаблоні. Ланцюжок фільтрів <code>|truncatewords:30|lower</code> виконується ліворуч праворуч.</p>
@@ -2476,10 +2478,12 @@
 <a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>Accept-Language: uk,en;q=0.9
 <a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>Cookie: sessionid=abc123def456; csrftoken=xyz789
 </code></pre></div>
-<p><strong>Ключові заголовки для Django:</strong>
-- <code>Cookie: sessionid=...</code> → Django читає сесію → <code>request.user</code>
-- <code>Cookie: csrftoken=...</code> → Django перевіряє CSRF при POST
-- <code>Accept-Language</code> → Django i18n/l10n</p>
+<p><strong>Ключові заголовки для Django:</strong></p>
+<ul>
+<li><code>Cookie: sessionid=...</code> → Django читає сесію → <code>request.user</code></li>
+<li><code>Cookie: csrftoken=...</code> → Django перевіряє CSRF при POST</li>
+<li><code>Accept-Language</code> → Django i18n/l10n</li>
+</ul>
 <h3 id="httpresponse--що-django-повертає">HttpResponse — що Django повертає<a class="headerlink" href="#httpresponse--що-django-повертає" title="Permanent link">&para;</a></h3>
 <p>Django має кілька типів відповідей для різних сценаріїв. <code>redirect()</code> повертає код 302, <code>raise Http404</code> повертає 404. <code>get_object_or_404()</code> — зручний shortcut, що автоматично піднімає 404 якщо об'єкт не знайдено в БД.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -2630,12 +2634,14 @@
 <a id="__codelineno-38-15" name="__codelineno-38-15" href="#__codelineno-38-15"></a>│ &lt;/div&gt;                                           │
 <a id="__codelineno-38-16" name="__codelineno-38-16" href="#__codelineno-38-16"></a>└─────────────────────────────────────────────────┘
 </code></pre></div>
-<p><strong>Ключові Django form атрибути в шаблоні:</strong>
-- <code>form.title.id_for_label</code> → <code>"id_title"</code> (Django генерує ID автоматично)
-- <code>form.title.html_name</code> → <code>"title"</code> (ім'я для <code>name=""</code> атрибуту input)
-- <code>form.title.value</code> → поточне значення поля (порожньо для нової форми, або введені дані при помилці валідації)
-- <code>form.title.errors</code> → список помилок (порожній при успіху)
-- <code>form.title.field.required</code> → <code>True</code>/<code>False</code> (з Model definition)</p>
+<p><strong>Ключові Django form атрибути в шаблоні:</strong></p>
+<ul>
+<li><code>form.title.id_for_label</code> → <code>"id_title"</code> (Django генерує ID автоматично)</li>
+<li><code>form.title.html_name</code> → <code>"title"</code> (ім'я для <code>name=""</code> атрибуту input)</li>
+<li><code>form.title.value</code> → поточне значення поля (порожньо для нової форми, або введені дані при помилці валідації)</li>
+<li><code>form.title.errors</code> → список помилок (порожній при успіху)</li>
+<li><code>form.title.field.required</code> → <code>True</code>/<code>False</code> (з Model definition)</li>
+</ul>
 <p><strong>Чому <code>novalidate</code> на <code>&lt;form&gt;</code>:</strong> Без <code>novalidate</code> браузер виконує HTML5 валідацію <code>required</code> поля ДО відправки форми. Це "зламує" UX: браузерні підказки про помилки виглядають інакше на різних браузерах і не контролюються Django. З <code>novalidate</code> — вся валідація на сервері, Django form.errors — єдиний і консистентний спосіб відображення помилок.</p>
 <h3 id="варіант-1-ручний-html-максимальний-контроль">Варіант 1: Ручний HTML (максимальний контроль)<a class="headerlink" href="#варіант-1-ручний-html-максимальний-контроль" title="Permanent link">&para;</a></h3>
 <p>Цей шаблон показує НАЙДОКЛАДНІШИЙ спосіб рендерингу форми. Зверни на <code>form.title.id_for_label</code> — Django автоматично генерує ID для кожного поля форми. Зверни на умовний клас <code>is-invalid</code> — він підсвічує поле червоним лише якщо є помилки. Зверни на <code>form.non_field_errors</code> — це помилки з методу <code>clean()</code> форми, які стосуються не одного поля, а всієї форми.</p>

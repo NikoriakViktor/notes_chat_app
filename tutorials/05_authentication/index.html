@@ -1992,27 +1992,31 @@ login/logout → password reset → захист об'єктів → групи 
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em>
-- <a href="#01--auth-basics">01 · AUTH BASICS — Автентифікація vs Авторизація</a>
-- <a href="#02--sessions">02 · SESSIONS — Як Django пам'ятає юзера</a>
-- <a href="#03--password-security">03 · PASSWORD SECURITY — Скидання і зміна пароля</a>
-- <a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Захист від IDOR</a>
-- <a href="#05--group-sharing">05 · GROUP SHARING — Спільний доступ через Django Groups</a>
-- <a href="#06--security-settings">06 · SECURITY SETTINGS — Що і навіщо</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--запуск">Крок 0 — Запуск проєкту (Docker)</a>
-2. <a href="#крок-1--settings">Крок 1 — Settings: auth + security</a>
-3. <a href="#крок-2--urls">Крок 2 — URLs: підключення вбудованих auth views</a>
-4. <a href="#крок-3--login--register">Крок 3 — Login / Register templates</a>
-5. <a href="#крок-4--password-reset">Крок 4 — Password Reset Flow (5 шаблонів)</a>
-6. <a href="#крок-5--password-change">Крок 5 — Password Change</a>
-7. <a href="#крок-6--object-level-permissions">Крок 6 — Object-Level Permissions у views.py</a>
-8. <a href="#крок-7--models-group-fk">Крок 7 — Models: Group FK</a>
-9. <a href="#крок-8--selectors">Крок 8 — Selectors: Q-filter для групового доступу</a>
-10. <a href="#крок-9--services">Крок 9 — Services: Group CRUD</a>
-11. <a href="#крок-10--group-views">Крок 10 — Group Views + URLs</a>
-12. <a href="#крок-11--group-templates">Крок 11 — Group Templates</a>
-13. <a href="#структура-файлів">Структура файлів проєкту</a></p>
+<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--auth-basics">01 · AUTH BASICS — Автентифікація vs Авторизація</a></li>
+<li><a href="#02--sessions">02 · SESSIONS — Як Django пам'ятає юзера</a></li>
+<li><a href="#03--password-security">03 · PASSWORD SECURITY — Скидання і зміна пароля</a></li>
+<li><a href="#04--object-level-permissions">04 · OBJECT-LEVEL PERMISSIONS — Захист від IDOR</a></li>
+<li><a href="#05--group-sharing">05 · GROUP SHARING — Спільний доступ через Django Groups</a></li>
+<li><a href="#06--security-settings">06 · SECURITY SETTINGS — Що і навіщо</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--запуск">Крок 0 — Запуск проєкту (Docker)</a></li>
+<li><a href="#крок-1--settings">Крок 1 — Settings: auth + security</a></li>
+<li><a href="#крок-2--urls">Крок 2 — URLs: підключення вбудованих auth views</a></li>
+<li><a href="#крок-3--login--register">Крок 3 — Login / Register templates</a></li>
+<li><a href="#крок-4--password-reset">Крок 4 — Password Reset Flow (5 шаблонів)</a></li>
+<li><a href="#крок-5--password-change">Крок 5 — Password Change</a></li>
+<li><a href="#крок-6--object-level-permissions">Крок 6 — Object-Level Permissions у views.py</a></li>
+<li><a href="#крок-7--models-group-fk">Крок 7 — Models: Group FK</a></li>
+<li><a href="#крок-8--selectors">Крок 8 — Selectors: Q-filter для групового доступу</a></li>
+<li><a href="#крок-9--services">Крок 9 — Services: Group CRUD</a></li>
+<li><a href="#крок-10--group-views">Крок 10 — Group Views + URLs</a></li>
+<li><a href="#крок-11--group-templates">Крок 11 — Group Templates</a></li>
+<li><a href="#структура-файлів">Структура файлів проєкту</a></li>
+</ol>
 <hr />
 <h2 id="01--auth-basics">01 · AUTH BASICS<a class="headerlink" href="#01--auth-basics" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2103,10 +2107,12 @@ Django відповідає на них через дві різні систе�
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>   ▼
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>View функція (request.user вже встановлено!)
 </code></pre></div>
-<p><strong>Порядок middleware важливий:</strong>
-- <code>SessionMiddleware</code> має бути перед <code>AuthenticationMiddleware</code> — Auth читає session
-- <code>CsrfViewMiddleware</code> перед View — перевіряє CSRF до виклику будь-якого view
-- <code>SessionMiddleware</code> перед <code>CsrfViewMiddleware</code> — CSRF використовує session</p>
+<p><strong>Порядок middleware важливий:</strong></p>
+<ul>
+<li><code>SessionMiddleware</code> має бути перед <code>AuthenticationMiddleware</code> — Auth читає session</li>
+<li><code>CsrfViewMiddleware</code> перед View — перевіряє CSRF до виклику будь-якого view</li>
+<li><code>SessionMiddleware</code> перед <code>CsrfViewMiddleware</code> — CSRF використовує session</li>
+</ul>
 <h3 id="login_required--що-робить-і-де-живе"><code>@login_required</code> — що робить і де живе<a class="headerlink" href="#login_required--що-робить-і-де-живе" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># notes_app/views.py</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_required</span>
@@ -3200,11 +3206,13 @@ Broken Access Control — юзер отримує доступ до чужих �
 <a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>
 <a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>— Notes Chat App
 </code></pre></div>
-<p><strong>Змінні у листі:</strong>
-- <code>{{ protocol }}</code> — <code>http</code> або <code>https</code>
-- <code>{{ domain }}</code> — <code>localhost:8001</code> або <code>mysite.com</code>
-- <code>{{ uid }}</code> — base64-encoded user PK
-- <code>{{ token }}</code> — HMAC-підписаний одноразовий токен</p>
+<p><strong>Змінні у листі:</strong></p>
+<ul>
+<li><code>{{ protocol }}</code> — <code>http</code> або <code>https</code></li>
+<li><code>{{ domain }}</code> — <code>localhost:8001</code> або <code>mysite.com</code></li>
+<li><code>{{ uid }}</code> — base64-encoded user PK</li>
+<li><code>{{ token }}</code> — HMAC-підписаний одноразовий токен</li>
+</ul>
 <hr />
 <h2 id="крок-5--password-change">Крок 5 — Password Change<a class="headerlink" href="#крок-5--password-change" title="Permanent link">&para;</a></h2>
 <p>Password change вимагає що юзер <strong>вже залогінений</strong> (на відміну від password reset).
@@ -4176,10 +4184,12 @@ POST вимагає CSRF токен → неможливо виконати з �
 <hr />
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Наступний крок: <a href="../06_testing_tutorial/">06 — Testing</a> — TestCase, AAA паттерн, service/view тести, Selenium E2E.</p>
-<p>Модулі документації:
-- <a href="../README_6/">README_6.md</a> — Auth &amp; Security: детальний туторіал з повним кодом (crispy_notes_project)
-- <a href="../README_9/">README_9.md</a> — Production Stack: Docker+nginx+ngrok+Redis для notes_chat_app
-- <a href="../../07_auth_and_security/">docs/07_auth_and_security/</a> — теоретичні матеріали: OWASP, Zero Trust, SIEM</p>
+<p>Модулі документації:</p>
+<ul>
+<li><a href="../README_6/">README_6.md</a> — Auth &amp; Security: детальний туторіал з повним кодом (crispy_notes_project)</li>
+<li><a href="../README_9/">README_9.md</a> — Production Stack: Docker+nginx+ngrok+Redis для notes_chat_app</li>
+<li><a href="../../07_auth_and_security/">docs/07_auth_and_security/</a> — теоретичні матеріали: OWASP, Zero Trust, SIEM</li>
+</ul>
 
 
 

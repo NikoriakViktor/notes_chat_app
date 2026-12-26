@@ -4771,8 +4771,10 @@
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="o">...</span>
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="k">return</span> <span class="n">qs</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-is_pinned'</span><span class="p">,</span> <span class="s1">'-priority'</span><span class="p">,</span> <span class="s1">'-updated_at'</span><span class="p">)</span>
 </code></pre></div>
-<p><code>select_related</code> is a JOIN in the same query (the "one" side of an FK); <code>prefetch_related</code> is one extra query for all the tags (the "many" side of an M2M).
-3. <strong>Result:</strong> 14 notes (own + group notes), each with its notebook title and tags — <strong>2</strong> queries. The number of queries no longer depends on the number of notes.</p>
+<p><code>select_related</code> is a JOIN in the same query (the "one" side of an FK); <code>prefetch_related</code> is one extra query for all the tags (the "many" side of an M2M).</p>
+</li>
+<li>
+<p><strong>Result:</strong> 14 notes (own + group notes), each with its notebook title and tags — <strong>2</strong> queries. The number of queries no longer depends on the number of notes.</p>
 </li>
 </ol>
 <h3 id="modify">Modify the example<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>

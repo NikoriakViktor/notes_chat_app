@@ -5597,9 +5597,11 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">fetch_from_database</span><span class="p">()</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">data</span>
 </code></pre></div>
-<p><code>await</code> does two things:
-1. Hands control to the event loop
-2. Resumes execution when the operation is complete — from the very same place</p>
+<p><code>await</code> does two things:</p>
+<ol>
+<li>Hands control to the event loop</li>
+<li>Resumes execution when the operation is complete — from the very same place</li>
+</ol>
 <h3 id="3-the-event-loop--the-heart-of-asyncio">3. The event loop — the heart of asyncio<a class="headerlink" href="#3-the-event-loop--the-heart-of-asyncio" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>graph TD
     A[Event Loop starts] --&gt; B{Are there tasks in the queue?}
@@ -5792,15 +5794,19 @@
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
 <p>Write three async functions: <code>fetch_weather()</code>, <code>fetch_news()</code>, <code>fetch_stock_price()</code> — each one "waits" 1 second with <code>asyncio.sleep(1)</code>.</p>
-<p>Run them:
-- sequentially (with three separate <code>await</code>s) — measure the time
-- in parallel (with <code>asyncio.gather</code>) — measure the time</p>
+<p>Run them:</p>
+<ul>
+<li>sequentially (with three separate <code>await</code>s) — measure the time</li>
+<li>in parallel (with <code>asyncio.gather</code>) — measure the time</li>
+</ul>
 <p>Compare the results.</p>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
-<p>Write a function <code>run_with_tasks()</code> that:
-1. Schedules three tasks with <code>asyncio.create_task()</code>
-2. Prints "Tasks scheduled" after scheduling (before they finish)
-3. Waits for the result of each task</p>
+<p>Write a function <code>run_with_tasks()</code> that:</p>
+<ol>
+<li>Schedules three tasks with <code>asyncio.create_task()</code></li>
+<li>Prints "Tasks scheduled" after scheduling (before they finish)</li>
+<li>Waits for the result of each task</li>
+</ol>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
 <p>Explain: what happens if you write <code>time.sleep(5)</code> inside an async function? Why is it bad? How do you fix it?</p>
 <h3 id="self-check">Self-check<a class="headerlink" href="#self-check" title="Permanent link">&para;</a></h3>

@@ -6190,10 +6190,12 @@ Three ways to include it: inline, <code>&lt;style&gt;</code>, an external file (
 <hr />
 <h2 id="0-frontend-architecture-and-the-rendering-pipeline">0. Frontend Architecture and the Rendering Pipeline<a class="headerlink" href="#0-frontend-architecture-and-the-rendering-pipeline" title="Permanent link">&para;</a></h2>
 <h3 id="separation-of-concerns--just-like-in-the-backend">Separation of Concerns — just like in the backend<a class="headerlink" href="#separation-of-concerns--just-like-in-the-backend" title="Permanent link">&para;</a></h3>
-<p>In the backend you are used to a clear separation of responsibilities:
-- <strong>Model</strong> — data
-- <strong>View</strong> — logic
-- <strong>Template</strong> — presentation</p>
+<p>In the backend you are used to a clear separation of responsibilities:</p>
+<ul>
+<li><strong>Model</strong> — data</li>
+<li><strong>View</strong> — logic</li>
+<li><strong>Template</strong> — presentation</li>
+</ul>
 <p>The browser works the same way:</p>
 <table>
 <thead>
@@ -6721,9 +6723,11 @@ or the <strong>Computed</strong> tab (the final value after the whole cascade is
 </blockquote>
 <hr />
 <h2 id="9-css-grid--two-dimensional-grid-layout">9. CSS Grid — two-dimensional grid layout<a class="headerlink" href="#9-css-grid--two-dimensional-grid-layout" title="Permanent link">&para;</a></h2>
-<p>When to use Grid vs Flexbox is one of the most important decisions in layout:
-- <strong>Flexbox</strong>: "I have some items, arrange them in a row or a column" (1D: navbar, button group, a row of cards)
-- <strong>Grid</strong>: "I have a page with rows AND columns at the same time" (2D: dashboard, magazine layout, Holy Grail Layout)</p>
+<p>When to use Grid vs Flexbox is one of the most important decisions in layout:</p>
+<ul>
+<li><strong>Flexbox</strong>: "I have some items, arrange them in a row or a column" (1D: navbar, button group, a row of cards)</li>
+<li><strong>Grid</strong>: "I have a page with rows AND columns at the same time" (2D: dashboard, magazine layout, Holy Grail Layout)</li>
+</ul>
 <p>Hint: if you are thinking about rows AND columns — Grid. If only about one direction — Flexbox.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c">/* Container */</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="p">.</span><span class="nc">grid-container</span><span class="w"> </span><span class="p">{</span>
@@ -6948,10 +6952,12 @@ with the larger <code>min-width</code> is declared later and has higher priority
 <a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><strong>Question:</strong> How many blocks per row on a tablet (800px) and on a monitor (1200px)?</p>
-<p><strong>Options:</strong>
-- A) Tablet — 1 block (100%), monitor — 2 blocks (50%)
-- B) Tablet — 2 blocks (50%), monitor — 3 blocks (33.3%)
-- C) On both devices — 1 block (col-12 always wins)</p>
+<p><strong>Options:</strong></p>
+<ul>
+<li>A) Tablet — 1 block (100%), monitor — 2 blocks (50%)</li>
+<li>B) Tablet — 2 blocks (50%), monitor — 3 blocks (33.3%)</li>
+<li>C) On both devices — 1 block (col-12 always wins)</li>
+</ul>
 <p><strong>Answer: B</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>800px → col-md-6 is active → each block = 6/12 = 50%
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>        6 + 6 = 12 → 2 blocks fit, the 3rd wraps onto a new row
@@ -7057,9 +7063,11 @@ It is the best illustration of combining CSS Grid (macro) and Flexbox (micro).</
 <a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a><span class="c">/* sidebar and content — one column each (by default) */</span>
 <a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a><span class="c">/* sidebar → column 1, content → column 2 */</span>
 </code></pre></div>
-<p><strong>How the browser calculates <code>1fr</code>:</strong>
-1. Fixed space: <code>250px</code> + <code>60px</code> + <code>50px</code>
-2. <code>1fr</code> = <strong>all the remaining</strong> viewport — this is safer than <code>calc(100% - 250px)</code></p>
+<p><strong>How the browser calculates <code>1fr</code>:</strong></p>
+<ol>
+<li>Fixed space: <code>250px</code> + <code>60px</code> + <code>50px</code></li>
+<li><code>1fr</code> = <strong>all the remaining</strong> viewport — this is safer than <code>calc(100% - 250px)</code></li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>+---------------------------------------+
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>|                HEADER                 |  ← 60px, span 2 columns
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>+-----------+---------------------------+
@@ -7337,12 +7345,14 @@ The sidebar goes above the content — a vertical stack for mobile.</p>
 <a id="__codelineno-47-11" name="__codelineno-47-11" href="#__codelineno-47-11"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><strong>Result:</strong> The element with <code>z-index: 1</code> from context B will be <strong>on top of</strong> the element with <code>z-index: 999</code> from context A, because context B (z-index: 2) is higher than context A (z-index: 1).</p>
-<p><strong>What creates a new stacking context:</strong>
-- <code>position</code> + <code>z-index</code> (not <code>auto</code>)
-- <code>opacity &lt; 1</code>
-- <code>transform</code>, <code>filter</code>, <code>clip-path</code>
-- <code>will-change</code>
-- <code>isolation: isolate</code></p>
+<p><strong>What creates a new stacking context:</strong></p>
+<ul>
+<li><code>position</code> + <code>z-index</code> (not <code>auto</code>)</li>
+<li><code>opacity &lt; 1</code></li>
+<li><code>transform</code>, <code>filter</code>, <code>clip-path</code></li>
+<li><code>will-change</code></li>
+<li><code>isolation: isolate</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="c">/* Isolating a component from the global z-index */</span>
 <a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="p">.</span><span class="nc">modal-wrapper</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">    </span><span class="k">isolation</span><span class="p">:</span><span class="w"> </span><span class="kc">isolate</span><span class="p">;</span><span class="w">  </span><span class="c">/* ← explicitly create a context, protects against leaking */</span>

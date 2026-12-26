@@ -5261,9 +5261,11 @@
 </tr>
 </tbody>
 </table>
-<p><strong>A real-life analogy:</strong>
-- You arrive at work and show your ID badge to the security guard → this is <strong>authentication</strong> (who you are)
-- The guard checks whether you have access to the server room → this is <strong>authorization</strong> (what you are allowed to do)</p>
+<p><strong>A real-life analogy:</strong></p>
+<ul>
+<li>You arrive at work and show your ID badge to the security guard → this is <strong>authentication</strong> (who you are)</li>
+<li>The guard checks whether you have access to the server room → this is <strong>authorization</strong> (what you are allowed to do)</li>
+</ul>
 <blockquote>
 <p>In real systems these processes are strictly separated. A user can successfully <strong>authenticate</strong> (log in) but not have <strong>authorization</strong> to view other people's notes.</p>
 </blockquote>
@@ -5307,11 +5309,13 @@
 <hr />
 <h2 id="3-the-http-request-lifecycle-and-the-role-of-middleware">3. The HTTP request lifecycle and the role of Middleware<a class="headerlink" href="#3-the-http-request-lifecycle-and-the-role-of-middleware" title="Permanent link">&para;</a></h2>
 <p><strong>The problem:</strong> HTTP is a <strong>stateless protocol</strong>. Each request is independent; the server doesn't "remember" previous ones.</p>
-<p><strong>The solution:</strong> Cookies and sessions. When Alice logs in, the server:
-1. Stores her ID in the database (a session record)
-2. Sends the browser a cookie with a <strong>session ID</strong> (a unique string)
-3. On the next request, the browser automatically sends this cookie
-4. The server finds the session and knows it's Alice</p>
+<p><strong>The solution:</strong> Cookies and sessions. When Alice logs in, the server:</p>
+<ol>
+<li>Stores her ID in the database (a session record)</li>
+<li>Sends the browser a cookie with a <strong>session ID</strong> (a unique string)</li>
+<li>On the next request, the browser automatically sends this cookie</li>
+<li>The server finds the session and knows it's Alice</li>
+</ol>
 <h3 id="how-middleware-processes-each-request">How Middleware processes each request<a class="headerlink" href="#how-middleware-processes-each-request" title="Permanent link">&para;</a></h3>
 <p><strong>Middleware</strong> is like a set of filters every request passes through before it reaches your <code>view</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The browser sends a request

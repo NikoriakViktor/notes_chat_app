@@ -4694,9 +4694,11 @@ It shows only the concept needed at that step.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Browser → urls.py → view function → HttpResponse
 </code></pre></div>
 <p><strong>New concepts:</strong> MTV, URLconf, <code>HttpResponse</code>, <code>DEBUG</code>, <code>INSTALLED_APPS</code>.</p>
-<p><strong>Common mistakes:</strong>
-- <code>ModuleNotFoundError: No module named 'django'</code>: the virtual environment is not activated
-- <code>Error: That port is already in use</code>: another <code>runserver</code> is running</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li><code>ModuleNotFoundError: No module named 'django'</code>: the virtual environment is not activated</li>
+<li><code>Error: That port is already in use</code>: another <code>runserver</code> is running</li>
+</ul>
 <p><strong>Notes Chat App:</strong> a similar structure <code>notes_project/urls.py</code> → <code>notes_app/views.py</code>, but with 15+ views instead of one.</p>
 <hr />
 <h2 id="step-2-the-first-model">Step 2. The first model<a class="headerlink" href="#step-2-the-first-model" title="Permanent link">&para;</a></h2>
@@ -4716,9 +4718,11 @@ It shows only the concept needed at that step.</p>
 </code></pre></div>
 <p><strong>Architectural change:</strong> stateless HTTP → data is stored in SQLite between requests.</p>
 <p><strong>New concepts:</strong> <code>models.Model</code>, migration graph, <code>__str__</code>, <code>ForeignKey</code>, <code>on_delete</code>, Django Admin, QuerySet.</p>
-<p><strong>Common mistakes:</strong>
-- Forgetting <code>makemigrations</code> after changing a model
-- <code>IntegrityError: NOT NULL constraint</code>: a required field without a default</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li>Forgetting <code>makemigrations</code> after changing a model</li>
+<li><code>IntegrityError: NOT NULL constraint</code>: a required field without a default</li>
+</ul>
 <p><strong>Notes Chat App:</strong> <code>notes_app/models.py</code> has 10 models with ForeignKey, M2M and <code>on_delete=CASCADE</code> / <code>SET_NULL</code>. SQLite is replaced by PostgreSQL starting from Step 3.</p>
 <hr />
 <h2 id="step-3-crud-and-architecture">Step 3. CRUD and architecture<a class="headerlink" href="#step-3-crud-and-architecture" title="Permanent link">&para;</a></h2>
@@ -4747,10 +4751,12 @@ It shows only the concept needed at that step.</p>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraints
 </code></pre></div>
 <p><strong>New concepts:</strong> PRG (Post/Redirect/Get), thin view, selector (read-only), service (mutation), <code>get_object_or_404</code>.</p>
-<p><strong>Common mistakes:</strong>
-- Returning a lazy QuerySet from a selector → <code>SynchronousOnlyOperation</code> in an async context
-- A mutation in a selector (a layer violation)
-- <code>TypeError</code> if the view and service parameters do not match</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li>Returning a lazy QuerySet from a selector → <code>SynchronousOnlyOperation</code> in an async context</li>
+<li>A mutation in a selector (a layer violation)</li>
+<li><code>TypeError</code> if the view and service parameters do not match</li>
+</ul>
 <hr />
 <h2 id="step-4-forms-and-bootstrap">Step 4. Forms and Bootstrap<a class="headerlink" href="#step-4-forms-and-bootstrap" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -4810,9 +4816,11 @@ It shows only the concept needed at that step.</p>
 <a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="p">)</span>
 </code></pre></div>
 <p><strong>New concepts:</strong> <code>request.user</code>, <code>login_required</code>, sessions, <code>UserProfile</code>, <code>Q</code> objects, IDOR, <code>AbstractBaseUser</code>, password hashing, <code>authenticate()</code>.</p>
-<p><strong>Common mistakes:</strong>
-- <code>@login_required</code> ≠ an object-level permission → IDOR
-- Checking <code>note.user == request.user</code> without accounting for group sharing</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li><code>@login_required</code> ≠ an object-level permission → IDOR</li>
+<li>Checking <code>note.user == request.user</code> without accounting for group sharing</li>
+</ul>
 <hr />
 <h2 id="step-6-testing">Step 6. Testing<a class="headerlink" href="#step-6-testing" title="Permanent link">&para;</a></h2>
 <blockquote>

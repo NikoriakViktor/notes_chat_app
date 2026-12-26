@@ -6079,10 +6079,12 @@ CSS каже ЯК це виглядає. JavaScript — ЩО відбуваєт�
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cm">&lt;!-- Браузер виправить на правильне --&gt;</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;&lt;</span><span class="nt">i</span><span class="p">&gt;</span>текст<span class="p">&lt;/</span><span class="nt">i</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>Проблема:</strong> браузер маскує помилки візуально, але зламана структура DOM:
-- Руйнує SEO (Google бачить інше дерево)
-- Ламає скрінрідери (accessibility)
-- Спричиняє дивні баги в JavaScript (querySelector знаходить не той елемент)</p>
+<p><strong>Проблема:</strong> браузер маскує помилки візуально, але зламана структура DOM:</p>
+<ul>
+<li>Руйнує SEO (Google бачить інше дерево)</li>
+<li>Ламає скрінрідери (accessibility)</li>
+<li>Спричиняє дивні баги в JavaScript (querySelector знаходить не той елемент)</li>
+</ul>
 <h3 id="html-та-принципи-дизайну">HTML та принципи дизайну<a class="headerlink" href="#html-та-принципи-дизайну" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6280,10 +6282,12 @@ JavaScript — <strong>ліфт і двері</strong>: динамічна по�
 <a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"decorative.jpg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Чому <code>alt</code> важливий?</strong>
-- Показується якщо зображення не завантажилось
-- Читається скрінрідерами для людей з вадами зору
-- Індексується Google Image Search</p>
+<p><strong>Чому <code>alt</code> важливий?</strong></p>
+<ul>
+<li>Показується якщо зображення не завантажилось</li>
+<li>Читається скрінрідерами для людей з вадами зору</li>
+<li>Індексується Google Image Search</li>
+</ul>
 </blockquote>
 <hr />
 <hr />
@@ -6907,11 +6911,13 @@ JavaScript — <strong>ліфт і двері</strong>: динамічна по�
 <hr />
 <blockquote>
 <p><strong>🧠 Ментальна модель:</strong> Уяви що ти архітектор і проектуєш будівлю. Accessibility — це пандуси, ліфти, тактильна плитка, шрифт Брайля на кнопках. Ти можеш побудувати будівлю без цього — вона буде "красивою". Але 15-20% людей (це реальна статистика людей з різними видами порушень) не зможуть нею скористатись. І в багатьох країнах тебе ще й оштрафують.</p>
-<p><strong>📚 Чому a11y — це не опціонально (юридичний контекст):</strong>
-- <strong>EU (Євросоюз):</strong> Директива 2016/2102 і EN 301 549 — обов'язкова accessibility для всіх державних сайтів ЄС. Приватні компанії, які продають в ЄС, підпадають під European Accessibility Act (2025+).
-- <strong>США:</strong> Americans with Disabilities Act (ADA) — суди вже виносили рішення проти компаній за недоступні сайти (Domino's Pizza case, 2019).
-- <strong>UK:</strong> Public Sector Bodies Accessibility Regulations (PSBAR) — державні сайти зобов'язані відповідати WCAG 2.1 AA.
-- <strong>Практика:</strong> Навіть якщо твій проект не підпадає під закони прямо зараз — клієнт з ЄС може поставити це як вимогу. Краще навчитись зразу.</p>
+<p><strong>📚 Чому a11y — це не опціонально (юридичний контекст):</strong></p>
+<ul>
+<li><strong>EU (Євросоюз):</strong> Директива 2016/2102 і EN 301 549 — обов'язкова accessibility для всіх державних сайтів ЄС. Приватні компанії, які продають в ЄС, підпадають під European Accessibility Act (2025+).</li>
+<li><strong>США:</strong> Americans with Disabilities Act (ADA) — суди вже виносили рішення проти компаній за недоступні сайти (Domino's Pizza case, 2019).</li>
+<li><strong>UK:</strong> Public Sector Bodies Accessibility Regulations (PSBAR) — державні сайти зобов'язані відповідати WCAG 2.1 AA.</li>
+<li><strong>Практика:</strong> Навіть якщо твій проект не підпадає під закони прямо зараз — клієнт з ЄС може поставити це як вимогу. Краще навчитись зразу.</li>
+</ul>
 <p><strong>🌐 Як скрінрідер навігує сторінкою:</strong> Сліпий користувач з NVDA (Windows) або VoiceOver (Mac/iOS) не використовує мишу. Ось типова сесія:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Tab → перехід між інтерактивними елементами (посилання, кнопки, inputs)
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>H   → стрибок до наступного заголовка (h1, h2, h3...)
@@ -6921,13 +6927,15 @@ JavaScript — <strong>ліфт і двері</strong>: динамічна по�
 <a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>Ins+F7 → список всіх посилань на сторінці
 </code></pre></div>
 Якщо твоя "навігація" зроблена з <code>&lt;div&gt;</code> замість <code>&lt;nav&gt;</code>, клавіша 'N' не знайде її. Якщо кнопка — <code>&lt;div onclick="..."&gt;</code> замість <code>&lt;button&gt;</code> — Tab не дійде до неї.</p>
-<p><strong>DevTools Accessibility Audit (крок за кроком):</strong>
-1. Відкрий F12 (DevTools)
-2. Знайди вкладку "Lighthouse" (раніше "Audits")
-3. Вибери тільки "Accessibility" (зніми решту галочок)
-4. Натисни "Analyze page load"
-5. Отримаєш оцінку від 0 до 100 + список конкретних проблем з поясненням
-Також: F12 → Elements → вибери елемент → в правій панелі знайди вкладку "Accessibility" — побачиш ARIA-дерево цього елемента.</p>
+<p><strong>DevTools Accessibility Audit (крок за кроком):</strong></p>
+<ol>
+<li>Відкрий F12 (DevTools)</li>
+<li>Знайди вкладку "Lighthouse" (раніше "Audits")</li>
+<li>Вибери тільки "Accessibility" (зніми решту галочок)</li>
+<li>Натисни "Analyze page load"</li>
+<li>Отримаєш оцінку від 0 до 100 + список конкретних проблем з поясненням
+Також: F12 → Elements → вибери елемент → в правій панелі знайди вкладку "Accessibility" — побачиш ARIA-дерево цього елемента.</li>
+</ol>
 <p><strong>❌ Типова помилка початківця:</strong> Видаляти <code>outline</code> у CSS без заміни: <code>button { outline: none; }</code>. Outline — це візуальний індикатор фокусу для користувачів клавіатури. Без нього вони не бачать де зараз фокус і не можуть навігувати. Правильно: замінити на кастомний <code>outline</code> або <code>box-shadow</code>, але не видаляти повністю.</p>
 </blockquote>
 <hr />
@@ -7167,12 +7175,14 @@ JavaScript — <strong>ліфт і двері</strong>: динамічна по�
 <a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>          &lt;h2&gt;Заголовок&lt;/h2&gt;      ← клікни правою → Edit as HTML
 <a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>          &lt;p&gt;Текст&lt;/p&gt;
 </code></pre></div>
-<p><strong>Що можна робити в Elements:</strong>
-- Клік на елемент → праворуч показуються всі CSS-правила (Styles)
-- Двічі клік на атрибут → редагування на льоту
-- Правий клік → "Edit as HTML" → зміна HTML в реальному часі (не зберігається)
-- Drag &amp; drop вузлів DOM → переставити елементи
-- "Computed" tab → фінальний box model після всіх CSS-правил</p>
+<p><strong>Що можна робити в Elements:</strong></p>
+<ul>
+<li>Клік на елемент → праворуч показуються всі CSS-правила (Styles)</li>
+<li>Двічі клік на атрибут → редагування на льоту</li>
+<li>Правий клік → "Edit as HTML" → зміна HTML в реальному часі (не зберігається)</li>
+<li>Drag &amp; drop вузлів DOM → переставити елементи</li>
+<li>"Computed" tab → фінальний box model після всіх CSS-правил</li>
+</ul>
 <h3 id="console--швидкий-доступ-до-dom">Console — швидкий доступ до DOM<a class="headerlink" href="#console--швидкий-доступ-до-dom" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c1">// Знайти елемент</span>
 <a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'.card'</span><span class="p">)</span><span class="w">            </span><span class="c1">// перший .card</span>
@@ -7232,13 +7242,15 @@ JavaScript — <strong>ліфт і двері</strong>: динамічна по�
 <blockquote>
 <p><strong>🧠 Ментальна модель:</strong> Цей приклад — як партитура оркестру. Кожен інструмент (тег, атрибут) грає свою роль. Забрати будь-який елемент означає втратити частину звучання: без <code>aria-label</code> на кнопках — скрінрідер читає "Читати →, Читати →, Читати →" без розуміння куди; без <code>&lt;time datetime&gt;</code> — Google не розуміє коли опублікована стаття; без <code>data-note-id</code> — JavaScript не знає ID нотатки без додаткового запиту.</p>
 <p><strong>📚 Чому цей приклад важливий для Django-розробника:</strong> Django-розробник пише серверну логіку, але саме HTML-шаблон — це контракт між сервером і браузером. Поганий шаблон = погане SEO = менше користувачів. Недоступний шаблон = виключені користувачі. Правильний шаблон — це частина якості продукту, не менш важлива ніж правильна Django-view.</p>
-<p><strong>🌐 Як браузер обробляє цей шаблон (кроки):</strong>
-1. Django рендерить шаблон: замінює <code>{{ note.title }}</code>, <code>{% for %}</code>, <code>{% url %}</code> — отримує чистий HTML
-2. Браузер отримує HTML, починає парсити зверху вниз
-3. Знаходить <code>&lt;link rel="stylesheet"&gt;</code> у <code>&lt;head&gt;</code> — паралельно завантажує CSS
-4. Будує DOM поступово — <code>&lt;header&gt;</code>, потім <code>&lt;main&gt;</code>, потім <code>&lt;ul&gt;</code> з нотатками
-5. Після повного завантаження CSS — будує Render Tree і відображає сторінку
-6. <code>&lt;script&gt;</code> наприкінці <code>&lt;body&gt;</code> — виконується останнім, DOM вже готовий</p>
+<p><strong>🌐 Як браузер обробляє цей шаблон (кроки):</strong></p>
+<ol>
+<li>Django рендерить шаблон: замінює <code>{{ note.title }}</code>, <code>{% for %}</code>, <code>{% url %}</code> — отримує чистий HTML</li>
+<li>Браузер отримує HTML, починає парсити зверху вниз</li>
+<li>Знаходить <code>&lt;link rel="stylesheet"&gt;</code> у <code>&lt;head&gt;</code> — паралельно завантажує CSS</li>
+<li>Будує DOM поступово — <code>&lt;header&gt;</code>, потім <code>&lt;main&gt;</code>, потім <code>&lt;ul&gt;</code> з нотатками</li>
+<li>Після повного завантаження CSS — будує Render Tree і відображає сторінку</li>
+<li><code>&lt;script&gt;</code> наприкінці <code>&lt;body&gt;</code> — виконується останнім, DOM вже готовий</li>
+</ol>
 <p><strong>❌ Типова помилка початківця:</strong> Розміщувати <code>&lt;script&gt;</code> у <code>&lt;head&gt;</code> без <code>defer</code>. JavaScript у <code>&lt;head&gt;</code> блокує парсинг DOM — браузер зупиняється і чекає завантаження і виконання скрипта. Користувач бачить порожню сторінку. Рішення: <code>&lt;script&gt;</code> наприкінці <code>&lt;body&gt;</code> (як тут) або <code>&lt;script defer src="..."&gt;</code> у <code>&lt;head&gt;</code>.</p>
 </blockquote>
 <hr />

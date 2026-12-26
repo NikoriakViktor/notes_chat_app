@@ -6038,9 +6038,11 @@
 </code></pre></div>
 <p><strong>Питання:</strong> Чи бачить T1 новий рядок T2?</p>
 <blockquote>
-<p>Відповідь (залежить від isolation level):
-- <code>READ COMMITTED</code> (за замовчуванням в PostgreSQL) → <strong>ТАК</strong> бачить. Кожен запит в T1 бачить свіжі закомічені дані.
-- <code>REPEATABLE READ</code> або <code>SERIALIZABLE</code> → <strong>НЕ бачить</strong>. Snapshot T1 фіксується на момент першого запиту в транзакції (не на BEGIN/START TRANSACTION). Тобто T1 не бачить рядок, якщо вже виконала хоча б один запит до COMMIT T2 о 10:00:01; якщо SELECT о 10:00:02 — її перший запит, вона його побачить.</p>
+<p>Відповідь (залежить від isolation level):</p>
+<ul>
+<li><code>READ COMMITTED</code> (за замовчуванням в PostgreSQL) → <strong>ТАК</strong> бачить. Кожен запит в T1 бачить свіжі закомічені дані.</li>
+<li><code>REPEATABLE READ</code> або <code>SERIALIZABLE</code> → <strong>НЕ бачить</strong>. Snapshot T1 фіксується на момент першого запиту в транзакції (не на BEGIN/START TRANSACTION). Тобто T1 не бачить рядок, якщо вже виконала хоча б один запит до COMMIT T2 о 10:00:01; якщо SELECT о 10:00:02 — її перший запит, вона його побачить.</li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="питання-для-самоперевірки">Питання для самоперевірки<a class="headerlink" href="#питання-для-самоперевірки" title="Permanent link">&para;</a></h2>

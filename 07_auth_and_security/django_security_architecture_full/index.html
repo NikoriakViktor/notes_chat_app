@@ -5428,9 +5428,11 @@
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">]</span>
 </code></pre></div>
 <h3 id="що-кожен-middleware-робить-для-безпеки">Що кожен Middleware робить для безпеки:<a class="headerlink" href="#що-кожен-middleware-робить-для-безпеки" title="Permanent link">&para;</a></h3>
-<p><strong>SecurityMiddleware</strong> — додає HTTP-заголовки:
-- <code>Strict-Transport-Security (HSTS)</code> → браузер завжди використовує HTTPS
-- <code>X-Content-Type-Options: nosniff</code> → браузер не вгадує тип файлу</p>
+<p><strong>SecurityMiddleware</strong> — додає HTTP-заголовки:</p>
+<ul>
+<li><code>Strict-Transport-Security (HSTS)</code> → браузер завжди використовує HTTPS</li>
+<li><code>X-Content-Type-Options: nosniff</code> → браузер не вгадує тип файлу</li>
+</ul>
 <p><strong>SessionMiddleware</strong> → зчитує <code>sessionid</code> з cookie, завантажує дані сесії з бази даних. <em>Повинен бути перед AuthenticationMiddleware.</em></p>
 <p><strong>CsrfViewMiddleware</strong> → перевіряє секретний CSRF-токен у POST/PUT/DELETE запитах. <em>Захищає від підроблених форм з інших сайтів.</em></p>
 <p><strong>XFrameOptionsMiddleware</strong> → додає заголовок <code>X-Frame-Options: DENY</code>. <em>Захищає від clickjacking — коли твій сайт вставляють в невидимий <code>&lt;iframe&gt;</code> на шахрайському сайті.</em></p>
@@ -5455,10 +5457,12 @@
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>         ↓
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>"pbkdf2_sha256$1000000$abc123salt$XyZ..." ← тільки це зберігається в БД
 </code></pre></div>
-<p><strong>Чому так?</strong>
-- <code>salt</code> — унікальний для кожного юзера. Навіть якщо два юзери мають однаковий пароль — хеші різні.
-- <code>1,000,000 ітерацій</code> — навіть якщо зловмисник отримає БД, підбір займе роки.
-- Нападник не може отримати оригінальний пароль з хешу.</p>
+<p><strong>Чому так?</strong></p>
+<ul>
+<li><code>salt</code> — унікальний для кожного юзера. Навіть якщо два юзери мають однаковий пароль — хеші різні.</li>
+<li><code>1,000,000 ітерацій</code> — навіть якщо зловмисник отримає БД, підбір займе роки.</li>
+<li>Нападник не може отримати оригінальний пароль з хешу.</li>
+</ul>
 <h3 id="сесії--як-django-памятає-юзера">Сесії — як Django "пам'ятає" юзера<a class="headerlink" href="#сесії--як-django-памятає-юзера" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. Alice вводить логін/пароль → POST /login/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. Django перевіряє: authenticate(username='alice', password='secret')
@@ -5542,11 +5546,13 @@
 <hr />
 <h2 id="6-захист-від-csrf-та-xss">6. Захист від CSRF та XSS<a class="headerlink" href="#6-захист-від-csrf-та-xss" title="Permanent link">&para;</a></h2>
 <h3 id="csrf-cross-site-request-forgery--підробка-запитів-між-сайтами">CSRF (Cross-Site Request Forgery) — підробка запитів між сайтами<a class="headerlink" href="#csrf-cross-site-request-forgery--підробка-запитів-між-сайтами" title="Permanent link">&para;</a></h3>
-<p><strong>Сценарій атаки:</strong>
-1. Alice авторизована на <code>mybank.com</code>
-2. Alice заходить на <code>evil.com</code>
-3. <code>evil.com</code> містить прихований тег: <code>&lt;form action="mybank.com/transfer" method="POST"&gt;</code>
-4. Браузер Alice автоматично надсилає cookie на <code>mybank.com</code> → переказ відбувається!</p>
+<p><strong>Сценарій атаки:</strong></p>
+<ol>
+<li>Alice авторизована на <code>mybank.com</code></li>
+<li>Alice заходить на <code>evil.com</code></li>
+<li><code>evil.com</code> містить прихований тег: <code>&lt;form action="mybank.com/transfer" method="POST"&gt;</code></li>
+<li>Браузер Alice автоматично надсилає cookie на <code>mybank.com</code> → переказ відбувається!</li>
+</ol>
 <p><strong>Django захист:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cm">&lt;!-- Кожна форма ОБОВ'ЯЗКОВО має csrf_token: --&gt;</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">"post"</span><span class="p">&gt;</span>
@@ -5570,9 +5576,11 @@
 <hr />
 <h2 id="7-безпека-завантаження-файлів">7. Безпека завантаження файлів<a class="headerlink" href="#7-безпека-завантаження-файлів" title="Permanent link">&para;</a></h2>
 <p><strong>Проблема:</strong> Атакер завантажує файл <code>virus.html</code> замасковний як <code>photo.png</code>. Якщо сервер відображає його — браузер виконує HTML-код.</p>
-<p><strong>Захист:</strong>
-- Обмеж максимальний розмір файлу в nginx (захист від DoS)
-- Зберігай та відображай user-файли з <strong>окремого домену</strong> (не з основного сайту):</p>
+<p><strong>Захист:</strong></p>
+<ul>
+<li>Обмеж максимальний розмір файлу в nginx (захист від DoS)</li>
+<li>Зберігай та відображай user-файли з <strong>окремого домену</strong> (не з основного сайту):</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># Правильно:
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>myapp.com             ← основний сайт (Django)
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>usercontent.myapp.com ← медіа-файли юзерів (окремий домен!)

@@ -5459,10 +5459,12 @@ Every command is a Python class with access to all of Django (ORM, settings, sig
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<p>When you run <code>python manage.py migrate</code>:
-1. <code>os.environ</code> sets which <code>settings.py</code> to use
-2. Django initializes (all <code>INSTALLED_APPS</code>, <code>DATABASES</code>, etc.)
-3. <code>execute_from_command_line(['manage.py', 'migrate'])</code> looks for the <code>migrate</code> command among all <code>management/commands/</code> directories</p>
+<p>When you run <code>python manage.py migrate</code>:</p>
+<ol>
+<li><code>os.environ</code> sets which <code>settings.py</code> to use</li>
+<li>Django initializes (all <code>INSTALLED_APPS</code>, <code>DATABASES</code>, etc.)</li>
+<li><code>execute_from_command_line(['manage.py', 'migrate'])</code> looks for the <code>migrate</code> command among all <code>management/commands/</code> directories</li>
+</ol>
 <hr />
 <h2 id="where-django-looks-for-commands">Where Django looks for commands<a class="headerlink" href="#where-django-looks-for-commands" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>every INSTALLED_APP/
@@ -5586,12 +5588,14 @@ Every command is a Python class with access to all of Django (ORM, settings, sig
 <a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>
 <a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">(</span><span class="s1">'Seeding complete!'</span><span class="p">))</span>
 </code></pre></div>
-<p><strong>Key parts:</strong>
-- <code>BaseCommand</code> — the base class; provides <code>stdout</code>, <code>style</code>, <code>add_arguments</code>, <code>handle</code>
-- <code>add_arguments</code> — command-line arguments (<code>--reset</code>)
-- <code>handle</code> — all of the command's logic runs here
-- <code>self.style.SUCCESS(...)</code> — green text in the output
-- <code>get_or_create</code> — an idempotent operation (safe to run repeatedly)</p>
+<p><strong>Key parts:</strong></p>
+<ul>
+<li><code>BaseCommand</code> — the base class; provides <code>stdout</code>, <code>style</code>, <code>add_arguments</code>, <code>handle</code></li>
+<li><code>add_arguments</code> — command-line arguments (<code>--reset</code>)</li>
+<li><code>handle</code> — all of the command's logic runs here</li>
+<li><code>self.style.SUCCESS(...)</code> — green text in the output</li>
+<li><code>get_or_create</code> — an idempotent operation (safe to run repeatedly)</li>
+</ul>
 <hr />
 <h2 id="running-in-docker">Running in Docker<a class="headerlink" href="#running-in-docker" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># One-off container</span>

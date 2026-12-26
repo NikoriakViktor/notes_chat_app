@@ -1801,29 +1801,35 @@
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">notebooks</span><span class="p">:</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">nb</span><span class="o">.</span><span class="n">note_count</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">notebook</span><span class="o">=</span><span class="n">nb</span><span class="p">,</span> <span class="n">is_archived</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 </code></pre></div>
-<p><strong>Оціни:</strong>
-- Скільки SQL запитів виконує кожна реалізація при 20 Notebook?
-- За яких умов Реалізація B може бути прийнятною?
-- Де у Notes Chat App використовується Реалізація A? Знайди у <code>selectors.py</code>.
-- Напиши обґрунтований вибір (2–4 речення) для цього конкретного проєкту.</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Скільки SQL запитів виконує кожна реалізація при 20 Notebook?</li>
+<li>За яких умов Реалізація B може бути прийнятною?</li>
+<li>Де у Notes Chat App використовується Реалізація A? Знайди у <code>selectors.py</code>.</li>
+<li>Напиши обґрунтований вибір (2–4 речення) для цього конкретного проєкту.</li>
+</ul>
 <hr />
 <h3 id="в2-select_related-vs-prefetch_related--де-межа">В.2. <code>select_related</code> vs <code>prefetch_related</code> — де межа?<a class="headerlink" href="#в2-select_related-vs-prefetch_related--де-межа" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># У get_user_notes:</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'notebook'</span><span class="p">,</span> <span class="s1">'group'</span><span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'tags'</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Оціни:</strong>
-- Чому <code>notebook</code> і <code>group</code> — через <code>select_related</code>, а <code>tags</code> — через <code>prefetch_related</code>?
-- Що би сталося якби <code>tags</code> використовувало <code>select_related</code>?
-- Чи міг <code>notebook</code> використовувати <code>prefetch_related</code>? Яка б різниця у кількості запитів?
-- Сформулюй правило: «я обираю <code>select_related</code> коли..., і <code>prefetch_related</code> коли...»</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Чому <code>notebook</code> і <code>group</code> — через <code>select_related</code>, а <code>tags</code> — через <code>prefetch_related</code>?</li>
+<li>Що би сталося якби <code>tags</code> використовувало <code>select_related</code>?</li>
+<li>Чи міг <code>notebook</code> використовувати <code>prefetch_related</code>? Яка б різниця у кількості запитів?</li>
+<li>Сформулюй правило: «я обираю <code>select_related</code> коли..., і <code>prefetch_related</code> коли...»</li>
+</ul>
 <hr />
 <h3 id="в3-оцінка-існуючого-selector">В.3. Оцінка існуючого selector<a class="headerlink" href="#в3-оцінка-існуючого-selector" title="Permanent link">&para;</a></h3>
 <p>Відкрий <code>selectors.py</code> і знайди функцію <code>get_shopping_list_detail</code>.</p>
-<p><strong>Оціни:</strong>
-- Чи є там <code>select_related</code> або <code>prefetch_related</code>? Якщо ні — чи потрібні вони?
-- Скільки SQL запитів виконується при відображенні 50 позицій списку покупок?
-- Запропонуй оптимізацію (або аргументуй, що існуючий код достатній).
-- Напиши тест, що вимірює query count і підтверджує твою оцінку.</p>
+<p><strong>Оціни:</strong></p>
+<ul>
+<li>Чи є там <code>select_related</code> або <code>prefetch_related</code>? Якщо ні — чи потрібні вони?</li>
+<li>Скільки SQL запитів виконується при відображенні 50 позицій списку покупок?</li>
+<li>Запропонуй оптимізацію (або аргументуй, що існуючий код достатній).</li>
+<li>Напиши тест, що вимірює query count і підтверджує твою оцінку.</li>
+</ul>
 
 
 

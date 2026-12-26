@@ -4713,24 +4713,30 @@
 </code></pre></div>
 <hr />
 <h2 id="why-exec-and-not-run">Why <code>exec</code> and not <code>run</code><a class="headerlink" href="#why-exec-and-not-run" title="Permanent link">&para;</a></h2>
-<p><code>docker compose run</code> creates a <strong>new</strong> container from the same image. This container:
-- Has no registered DNS alias <code>"web"</code> in the <code>app-net</code> network (that alias is bound to the original running container)
-- Runs its own <code>entrypoint.sh</code> (migrate, collectstatic all over again)
-- Is isolated from selenium, nginx and the other services of the stack</p>
-<p><code>docker compose exec</code> runs the command <strong>inside</strong> the already running <code>web</code> container. This container:
-- Is already registered with the alias <code>"web"</code> in the Docker network
-- Selenium in the <code>selenium</code> container resolves <code>http://web:PORT</code> → the IP of this container
-- No repeated migrations or seeding</p>
+<p><code>docker compose run</code> creates a <strong>new</strong> container from the same image. This container:</p>
+<ul>
+<li>Has no registered DNS alias <code>"web"</code> in the <code>app-net</code> network (that alias is bound to the original running container)</li>
+<li>Runs its own <code>entrypoint.sh</code> (migrate, collectstatic all over again)</li>
+<li>Is isolated from selenium, nginx and the other services of the stack</li>
+</ul>
+<p><code>docker compose exec</code> runs the command <strong>inside</strong> the already running <code>web</code> container. This container:</p>
+<ul>
+<li>Is already registered with the alias <code>"web"</code> in the Docker network</li>
+<li>Selenium in the <code>selenium</code> container resolves <code>http://web:PORT</code> → the IP of this container</li>
+<li>No repeated migrations or seeding</li>
+</ul>
 <hr />
 <h2 id="vnc--watch-the-selenium-browser-live">VNC — watch the Selenium browser live<a class="headerlink" href="#vnc--watch-the-selenium-browser-live" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># http://localhost:7900  (password: secret)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># ↑ Opens a VNC viewer where you can see Chrome in real time</span>
 </code></pre></div>
-<p>Useful for debugging Selenium tests:
-- You see exactly what the driver finds
-- You see the state of forms when errors occur
-- You see JavaScript alerts and popups
-- You understand why <code>find_element</code> cannot find an element</p>
+<p>Useful for debugging Selenium tests:</p>
+<ul>
+<li>You see exactly what the driver finds</li>
+<li>You see the state of forms when errors occur</li>
+<li>You see JavaScript alerts and popups</li>
+<li>You understand why <code>find_element</code> cannot find an element</li>
+</ul>
 <hr />
 <h2 id="running-all-tests">Running all tests<a class="headerlink" href="#running-all-tests" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ─── Through Docker (recommended) ──────────────────────────────────────────</span>

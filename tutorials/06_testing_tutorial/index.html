@@ -2032,31 +2032,37 @@ unit тести → сервіси → форми → integration (views) → We
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Теорія</strong> <em>(читати перед кодом)</em>
-- <a href="#01--навіщо-тести">01 · НАВІЩО ТЕСТИ — сигналізація замість ручної перевірки</a>
-- <a href="#02--піраміда-тестування">02 · ПІРАМІДА — unit vs integration vs E2E</a>
-- <a href="#03--django-testcase">03 · DJANGO TESTCASE — як це працює під капотом</a>
-- <a href="#04--тестова-бд">04 · ТЕСТОВА БД — ізоляція і rollback</a>
-- <a href="#05--aaa-паттерн">05 · AAA ПАТТЕРН — структура кожного тесту</a>
-- <a href="#06--читання-виводу">06 · ЧИТАННЯ ВИВОДУ — PASSED / FAILED / ERROR</a></p>
-<p><strong>Що ми тестуємо і навіщо</strong>
-- <a href="#07--тестування-моделей">07 · МОДЕЛІ — constraints, defaults, SET_NULL</a>
-- <a href="#08--тестування-сервісів">08 · СЕРВІСИ — бізнес-логіка і security</a>
-- <a href="#09--тестування-форм">09 · ФОРМИ — валідація і queryset filtering</a>
-- <a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration тести</a>
-- <a href="#11--consumers">11 · CONSUMERS — WebSocket тести</a>
-- <a href="#12--selenium">12 · SELENIUM — тести через реальний браузер у Docker</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--запуск">Крок 0 — Запуск тестів у Docker</a>
-2. <a href="#крок-1--структура-tests">Крок 1 — Структура tests/ пакету</a>
-3. <a href="#07--тестування-моделей">Крок 2 — test_models.py</a>
-4. <a href="#08--тестування-сервісів">Крок 3 — test_services.py</a>
-5. <a href="#09--тестування-форм">Крок 4 — test_forms.py</a>
-6. <a href="#10--django-test-client">Крок 5 — test_views.py</a>
-7. <a href="#11--consumers">Крок 6 — test_consumers.py</a>
-8. <a href="#12--selenium">Крок 7 — test_selenium.py</a>
-9. <a href="#крок-8--github-actions-ci">Крок 8 — GitHub Actions CI</a>
-10. <a href="#структура-файлів">Структура файлів</a></p>
+<p><strong>Теорія</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--навіщо-тести">01 · НАВІЩО ТЕСТИ — сигналізація замість ручної перевірки</a></li>
+<li><a href="#02--піраміда-тестування">02 · ПІРАМІДА — unit vs integration vs E2E</a></li>
+<li><a href="#03--django-testcase">03 · DJANGO TESTCASE — як це працює під капотом</a></li>
+<li><a href="#04--тестова-бд">04 · ТЕСТОВА БД — ізоляція і rollback</a></li>
+<li><a href="#05--aaa-паттерн">05 · AAA ПАТТЕРН — структура кожного тесту</a></li>
+<li><a href="#06--читання-виводу">06 · ЧИТАННЯ ВИВОДУ — PASSED / FAILED / ERROR</a></li>
+</ul>
+<p><strong>Що ми тестуємо і навіщо</strong></p>
+<ul>
+<li><a href="#07--тестування-моделей">07 · МОДЕЛІ — constraints, defaults, SET_NULL</a></li>
+<li><a href="#08--тестування-сервісів">08 · СЕРВІСИ — бізнес-логіка і security</a></li>
+<li><a href="#09--тестування-форм">09 · ФОРМИ — валідація і queryset filtering</a></li>
+<li><a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration тести</a></li>
+<li><a href="#11--consumers">11 · CONSUMERS — WebSocket тести</a></li>
+<li><a href="#12--selenium">12 · SELENIUM — тести через реальний браузер у Docker</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--запуск">Крок 0 — Запуск тестів у Docker</a></li>
+<li><a href="#крок-1--структура-tests">Крок 1 — Структура tests/ пакету</a></li>
+<li><a href="#07--тестування-моделей">Крок 2 — test_models.py</a></li>
+<li><a href="#08--тестування-сервісів">Крок 3 — test_services.py</a></li>
+<li><a href="#09--тестування-форм">Крок 4 — test_forms.py</a></li>
+<li><a href="#10--django-test-client">Крок 5 — test_views.py</a></li>
+<li><a href="#11--consumers">Крок 6 — test_consumers.py</a></li>
+<li><a href="#12--selenium">Крок 7 — test_selenium.py</a></li>
+<li><a href="#крок-8--github-actions-ci">Крок 8 — GitHub Actions CI</a></li>
+<li><a href="#структура-файлів">Структура файлів</a></li>
+</ol>
 <hr />
 <h2 id="01--навіщо-тести">01 · НАВІЩО ТЕСТИ<a class="headerlink" href="#01--навіщо-тести" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2297,9 +2303,11 @@ unit тести → сервіси → форми → integration (views) → We
 <a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># ← 0, не 1!</span>
 <a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="c1"># Незалежно від порядку виконання тестів!</span>
 </code></pre></div>
-<p><strong>Без rollback</strong> тести б впливали один на одного:
-- тест 1 створює Note → тест 2 бачить чужу Note → <code>count()</code> = 1 замість 0
-- Порядок виконання тестів впливав би на результат → нестабільні тести</p>
+<p><strong>Без rollback</strong> тести б впливали один на одного:</p>
+<ul>
+<li>тест 1 створює Note → тест 2 бачить чужу Note → <code>count()</code> = 1 замість 0</li>
+<li>Порядок виконання тестів впливав би на результат → нестабільні тести</li>
+</ul>
 <p><strong>З rollback</strong> кожен тест ізольований → результат детермінований.</p>
 <h3 id="setup--підготовка-перед-кожним-тестом"><code>setUp</code> — підготовка перед кожним тестом<a class="headerlink" href="#setup--підготовка-перед-кожним-тестом" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
@@ -3897,10 +3905,12 @@ unit тести → сервіси → форми → integration (views) → We
 <hr />
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Наступний крок: <a href="../07_async/">07 — Async та WebSocket</a> — ASGI, Django Channels, GroupChatConsumer, channel layer.</p>
-<p>Модулі документації:
-- <a href="../README_7/">README_7.md</a> — Testing: детальний туторіал з CI/CD pipeline (crispy_notes_project)
-- <a href="../README_9/">README_9.md</a> — Production Stack: Docker Selenium Remote WebDriver деталі
-- <a href="../../08_testing_and_quality/">docs/08_testing_and_quality/</a> — теоретичні матеріали: pytest, Selenium, CI/CD</p>
+<p>Модулі документації:</p>
+<ul>
+<li><a href="../README_7/">README_7.md</a> — Testing: детальний туторіал з CI/CD pipeline (crispy_notes_project)</li>
+<li><a href="../README_9/">README_9.md</a> — Production Stack: Docker Selenium Remote WebDriver деталі</li>
+<li><a href="../../08_testing_and_quality/">docs/08_testing_and_quality/</a> — теоретичні матеріали: pytest, Selenium, CI/CD</li>
+</ul>
 
 
 

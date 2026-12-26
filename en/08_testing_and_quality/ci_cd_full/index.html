@@ -5826,24 +5826,30 @@ you are already writing.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Concepts</strong>
-- <a href="#1-the-problem-cicd-solves">1. The problem CI/CD solves</a>
-- <a href="#2-what-cicd-is">2. What CI/CD is</a>
-- <a href="#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment">3. Continuous Integration vs Continuous Delivery vs Continuous Deployment</a></p>
-<p><strong>GitHub Actions</strong>
-- <a href="#4-github-actions-components">4. GitHub Actions components</a>
-- <a href="#5-how-to-read-a-yaml-workflow">5. How to read a YAML workflow</a>
-- <a href="#6-our-django-testsyml--line-by-line">6. Our django-tests.yml — line by line</a>
-- <a href="#7-events--when-to-run">7. Events — when to run</a>
-- <a href="#8-jobs-and-steps--what-runs-and-how">8. Jobs and Steps — what runs and how</a>
-- <a href="#9-actions--ready-made-building-blocks">9. Actions — ready-made building blocks</a>
-- <a href="#10-runners--where-the-code-runs">10. Runners — where the code runs</a></p>
-<p><strong>Practice</strong>
-- <a href="#11-how-to-view-results-on-github">11. How to view results on GitHub</a>
-- <a href="#12-cicd-and-the-testing-pyramid">12. CI/CD and the testing pyramid</a>
-- <a href="#13-github-pages--publishing-a-static-site">13. GitHub Pages — publishing a static site</a>
-- <a href="#14-common-errors-and-how-to-read-them">14. Common errors and how to read them</a>
-- <a href="#15-self-check-questions">15. Self-check questions</a></p>
+<p><strong>Concepts</strong></p>
+<ul>
+<li><a href="#1-the-problem-cicd-solves">1. The problem CI/CD solves</a></li>
+<li><a href="#2-what-cicd-is">2. What CI/CD is</a></li>
+<li><a href="#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment">3. Continuous Integration vs Continuous Delivery vs Continuous Deployment</a></li>
+</ul>
+<p><strong>GitHub Actions</strong></p>
+<ul>
+<li><a href="#4-github-actions-components">4. GitHub Actions components</a></li>
+<li><a href="#5-how-to-read-a-yaml-workflow">5. How to read a YAML workflow</a></li>
+<li><a href="#6-our-django-testsyml--line-by-line">6. Our django-tests.yml — line by line</a></li>
+<li><a href="#7-events--when-to-run">7. Events — when to run</a></li>
+<li><a href="#8-jobs-and-steps--what-runs-and-how">8. Jobs and Steps — what runs and how</a></li>
+<li><a href="#9-actions--ready-made-building-blocks">9. Actions — ready-made building blocks</a></li>
+<li><a href="#10-runners--where-the-code-runs">10. Runners — where the code runs</a></li>
+</ul>
+<p><strong>Practice</strong></p>
+<ul>
+<li><a href="#11-how-to-view-results-on-github">11. How to view results on GitHub</a></li>
+<li><a href="#12-cicd-and-the-testing-pyramid">12. CI/CD and the testing pyramid</a></li>
+<li><a href="#13-github-pages--publishing-a-static-site">13. GitHub Pages — publishing a static site</a></li>
+<li><a href="#14-common-errors-and-how-to-read-them">14. Common errors and how to read them</a></li>
+<li><a href="#15-self-check-questions">15. Self-check questions</a></li>
+</ul>
 <hr />
 <h2 id="1-the-problem-cicd-solves">1. The problem CI/CD solves<a class="headerlink" href="#1-the-problem-cicd-solves" title="Permanent link">&para;</a></h2>
 <p>Imagine this situation. You wrote a function <code>create_note_for_user</code>. It passed the local tests. You did <code>git push</code>. Two hours later it turns out that the form on the registration page no longer saves data.</p>
@@ -6023,12 +6029,14 @@ you are already writing.</p>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install -r requirements.txt</span><span class="w">   </span><span class="c1"># Shell command</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python manage.py test</span><span class="w">             </span><span class="c1"># Run the tests</span>
 </code></pre></div>
-<p>Reading rules:
-- <code>uses:</code> — use a ready-made action (from the marketplace)
-- <code>run:</code> — run a shell command
-- <code>with:</code> — parameters for an action
-- <code>needs:</code> — this job waits for another one
-- <code>env:</code> — environment variables</p>
+<p>Reading rules:</p>
+<ul>
+<li><code>uses:</code> — use a ready-made action (from the marketplace)</li>
+<li><code>run:</code> — run a shell command</li>
+<li><code>with:</code> — parameters for an action</li>
+<li><code>needs:</code> — this job waits for another one</li>
+<li><code>env:</code> — environment variables</li>
+</ul>
 <hr />
 <h2 id="6-our-django-testsyml--line-by-line">6. Our django-tests.yml — line by line<a class="headerlink" href="#6-our-django-testsyml--line-by-line" title="Permanent link">&para;</a></h2>
 <p>Our project already has a workflow:</p>
@@ -6352,10 +6360,12 @@ you are already writing.</p>
 </tbody>
 </table>
 <h3 id="live-logs--your-best-debugging-tool">Live logs — your best debugging tool<a class="headerlink" href="#live-logs--your-best-debugging-tool" title="Permanent link">&para;</a></h3>
-<p>Each step expands into a full log with:
-- A timestamp for every line
-- The process's stdout and stderr
-- A "Download log archive" button</p>
+<p>Each step expands into a full log with:</p>
+<ul>
+<li>A timestamp for every line</li>
+<li>The process's stdout and stderr</li>
+<li>A "Download log archive" button</li>
+</ul>
 <p>If a test fails, expand the test step and read the output the same way you read it locally.</p>
 <hr />
 <h2 id="12-cicd-and-the-testing-pyramid">12. CI/CD and the testing pyramid<a class="headerlink" href="#12-cicd-and-the-testing-pyramid" title="Permanent link">&para;</a></h2>

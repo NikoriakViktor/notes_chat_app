@@ -5284,12 +5284,16 @@
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="p">),</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">})</span>
 </code></pre></div>
-<p><strong>Що тут змінювати:</strong>
-- Додати новий протокол (наприклад, <code>"lifespan"</code>) — дуже рідко
-- Змінити <code>AuthMiddlewareStack</code> на власний middleware — якщо потрібна кастомна авторизація WS</p>
-<p><strong>Що НЕ змінювати:</strong>
-- Порядок: <code>get_asgi_application()</code> завжди першим
-- <code>ProtocolTypeRouter</code> — структура обов'язкова для Channels</p>
+<p><strong>Що тут змінювати:</strong></p>
+<ul>
+<li>Додати новий протокол (наприклад, <code>"lifespan"</code>) — дуже рідко</li>
+<li>Змінити <code>AuthMiddlewareStack</code> на власний middleware — якщо потрібна кастомна авторизація WS</li>
+</ul>
+<p><strong>Що НЕ змінювати:</strong></p>
+<ul>
+<li>Порядок: <code>get_asgi_application()</code> завжди першим</li>
+<li><code>ProtocolTypeRouter</code> — структура обов'язкова для Channels</li>
+</ul>
 <h3 id="notes_projectroutingpy"><code>notes_project/routing.py</code><a class="headerlink" href="#notes_projectroutingpy" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># notes_project/routing.py</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">re_path</span>
@@ -5302,10 +5306,12 @@
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="p">),</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">]</span>
 </code></pre></div>
-<p><strong>Що тут змінювати:</strong>
-- Додати новий WebSocket URL → новий рядок у <code>websocket_urlpatterns</code>
-- Змінити URL pattern → відредагувати regex
-- Підключити новий Consumer → <code>consumers.NewConsumer.as_asgi()</code></p>
+<p><strong>Що тут змінювати:</strong></p>
+<ul>
+<li>Додати новий WebSocket URL → новий рядок у <code>websocket_urlpatterns</code></li>
+<li>Змінити URL pattern → відредагувати regex</li>
+<li>Підключити новий Consumer → <code>consumers.NewConsumer.as_asgi()</code></li>
+</ul>
 <p><strong>Не плутати з <code>notes_app/urls.py</code></strong> — той для HTTP URL, цей для WebSocket URL.</p>
 <h3 id="notes_projectsettingspy--ключові-параметри"><code>notes_project/settings.py</code> — ключові параметри<a class="headerlink" href="#notes_projectsettingspy--ключові-параметри" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># settings.py — що стосується ASGI:</span>
@@ -5418,9 +5424,11 @@
 </code></pre></div>
 <hr />
 <h2 id="детальніше-про-async">Детальніше про async<a class="headerlink" href="#детальніше-про-async" title="Permanent link">&para;</a></h2>
-<p>Детальніше про Channels, async consumers і WebSocket:
-- <a href="../../tutorials/07_async/">07 — Async та WebSocket чат</a>
-- <a href="../../09_async_and_realtime/">Async and Realtime</a></p>
+<p>Детальніше про Channels, async consumers і WebSocket:</p>
+<ul>
+<li><a href="../../tutorials/07_async/">07 — Async та WebSocket чат</a></li>
+<li><a href="../../09_async_and_realtime/">Async and Realtime</a></li>
+</ul>
 <hr />
 <p><strong>Далі →</strong> <a href="../project_structure_full/">Структура проєкту</a> — протоколи зрозумілі; тепер — які файли проєкту за що відповідають: <code>settings.py</code>, <code>urls.py</code>, <code>asgi.py</code>, app-и.</p>
 

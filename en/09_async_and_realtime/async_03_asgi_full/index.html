@@ -5543,21 +5543,27 @@
 <hr />
 <h2 id="wsgi-the-classic-standard-and-its-limitations">WSGI: the classic standard and its limitations<a class="headerlink" href="#wsgi-the-classic-standard-and-its-limitations" title="Permanent link">&para;</a></h2>
 <p>WSGI appeared in 2003 as a single standard for Python web applications. It is simple and reliable — for its time.</p>
-<p>How WSGI works:
-1. The client sends an HTTP request
-2. The server allocates a separate OS thread (or process) for that request
-3. Django processes the request synchronously
-4. The response is sent to the client
-5. The thread is released</p>
+<p>How WSGI works:</p>
+<ol>
+<li>The client sends an HTTP request</li>
+<li>The server allocates a separate OS thread (or process) for that request</li>
+<li>Django processes the request synchronously</li>
+<li>The response is sent to the client</li>
+<li>The thread is released</li>
+</ol>
 <p><strong>The problem:</strong> every request = one blocked thread. While Django waits for a response from the database or an API, the thread just sits there. For 100 concurrent requests you get 100 frozen threads. Memory and resources are wasted.</p>
-<p>WSGI is a good fit for:
-- Standard CRUD applications
-- Fast requests (&lt; 100ms)
-- Low load</p>
-<p>WSGI is a poor fit for:
-- WebSockets (persistent connections)
-- Streaming (large files, SSE)
-- High concurrency (thousands of simultaneous requests)</p>
+<p>WSGI is a good fit for:</p>
+<ul>
+<li>Standard CRUD applications</li>
+<li>Fast requests (&lt; 100ms)</li>
+<li>Low load</li>
+</ul>
+<p>WSGI is a poor fit for:</p>
+<ul>
+<li>WebSockets (persistent connections)</li>
+<li>Streaming (large files, SSE)</li>
+<li>High concurrency (thousands of simultaneous requests)</li>
+</ul>
 <hr />
 <h2 id="asgi-the-modern-standard">ASGI: the modern standard<a class="headerlink" href="#asgi-the-modern-standard" title="Permanent link">&para;</a></h2>
 <p>ASGI (2018) is the async successor to WSGI. Instead of allocating a thread per connection, an ASGI server uses an <strong>event loop</strong>.</p>
@@ -5641,10 +5647,12 @@
 <blockquote>
 <p>For every request to an async view, Django creates a <strong>temporary event loop</strong> inside an OS thread, runs the view, and destroys the loop.</p>
 </blockquote>
-<p>This:
-- Wastes resources creating/destroying the event loop
-- Keeps the thread blocked (the WSGI thread is not released)
-- Gives no concurrency benefit at all</p>
+<p>This:</p>
+<ul>
+<li>Wastes resources creating/destroying the event loop</li>
+<li>Keeps the thread blocked (the WSGI thread is not released)</li>
+<li>Gives no concurrency benefit at all</li>
+</ul>
 <p>Real asynchrony is when the ASGI server itself manages the event loop and Django runs views natively, without extra threads.</p>
 <hr />
 <h2 id="asgi-request-lifecycle">ASGI Request Lifecycle<a class="headerlink" href="#asgi-request-lifecycle" title="Permanent link">&para;</a></h2>

@@ -1758,25 +1758,29 @@ QuerySet API → selectors/services архітектура → тонкі views.
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Теорія</strong> <em>(читати перед кодом)</em>
-- <a href="#01--domain--schema">01 · DOMAIN → SCHEMA — 7 кроків методологія</a>
-- <a href="#02--relationship-types">02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany</a>
-- <a href="#03--on_delete">03 · on_delete — стратегії видалення</a>
-- <a href="#04--django-orm">04 · DJANGO ORM — QuerySet API</a>
-- <a href="#05--n1-проблема">05 · N+1 ПРОБЛЕМА — select_related і prefetch_related</a>
-- <a href="#06--transactionatomic">06 · transaction.atomic — атомарні операції</a>
-- <a href="#07--application-layers">07 · APPLICATION LAYERS — selectors/services архітектура</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--від-домену-до-схеми">Крок 0 — Від домену до схеми</a>
-2. <a href="#крок-1--проектуємо-домен">Крок 1 — Проектуємо домен</a>
-3. <a href="#крок-2--сутності-та-звязки">Крок 2 — Сутності та зв'язки</a>
-4. <a href="#крок-3--er-діаграма">Крок 3 — ER-діаграма</a>
-5. <a href="#крок-4--django-моделі">Крок 4 — Django моделі</a>
-6. <a href="#крок-5--міграції">Крок 5 — Міграції</a>
-7. <a href="#крок-6--querysets-у-shell">Крок 6 — QuerySet запити у shell</a>
-8. <a href="#крок-7--selectorspy">Крок 7 — selectors.py</a>
-9. <a href="#крок-8--servicespy">Крок 8 — services.py</a>
-10. <a href="#крок-9--тонкі-views">Крок 9 — Тонкі views</a></p>
+<p><strong>Теорія</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--domain--schema">01 · DOMAIN → SCHEMA — 7 кроків методологія</a></li>
+<li><a href="#02--relationship-types">02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany</a></li>
+<li><a href="#03--on_delete">03 · on_delete — стратегії видалення</a></li>
+<li><a href="#04--django-orm">04 · DJANGO ORM — QuerySet API</a></li>
+<li><a href="#05--n1-проблема">05 · N+1 ПРОБЛЕМА — select_related і prefetch_related</a></li>
+<li><a href="#06--transactionatomic">06 · transaction.atomic — атомарні операції</a></li>
+<li><a href="#07--application-layers">07 · APPLICATION LAYERS — selectors/services архітектура</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--від-домену-до-схеми">Крок 0 — Від домену до схеми</a></li>
+<li><a href="#крок-1--проектуємо-домен">Крок 1 — Проектуємо домен</a></li>
+<li><a href="#крок-2--сутності-та-звязки">Крок 2 — Сутності та зв'язки</a></li>
+<li><a href="#крок-3--er-діаграма">Крок 3 — ER-діаграма</a></li>
+<li><a href="#крок-4--django-моделі">Крок 4 — Django моделі</a></li>
+<li><a href="#крок-5--міграції">Крок 5 — Міграції</a></li>
+<li><a href="#крок-6--querysets-у-shell">Крок 6 — QuerySet запити у shell</a></li>
+<li><a href="#крок-7--selectorspy">Крок 7 — selectors.py</a></li>
+<li><a href="#крок-8--servicespy">Крок 8 — services.py</a></li>
+<li><a href="#крок-9--тонкі-views">Крок 9 — Тонкі views</a></li>
+</ol>
 <hr />
 <h2 id="01--domain--schema">01 · DOMAIN → SCHEMA<a class="headerlink" href="#01--domain--schema" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1893,10 +1897,12 @@ QuerySet API → selectors/services архітектура → тонкі views.
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">user</span><span class="o">.</span><span class="n">profile</span>              <span class="c1"># → UserProfile (не QuerySet! UNIQUE FK → один об'єкт)</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">user</span><span class="o">.</span><span class="n">profile</span><span class="o">.</span><span class="n">timezone</span>     <span class="c1"># → 'Europe/Kyiv'</span>
 </code></pre></div></p>
-<p><strong>Коли використовувати 1:1?</strong>
-- "Вертикальне партиціонування": 5 базових полів у User, 20 опціональних у Profile
-- Різний доступ: User змінюється часто, Profile рідко → окремий QuerySet
-- Різні права: <code>view_user</code> без <code>view_userprofile</code></p>
+<p><strong>Коли використовувати 1:1?</strong></p>
+<ul>
+<li>"Вертикальне партиціонування": 5 базових полів у User, 20 опціональних у Profile</li>
+<li>Різний доступ: User змінюється часто, Profile рідко → окремий QuerySet</li>
+<li>Різні права: <code>view_user</code> без <code>view_userprofile</code></li>
+</ul>
 <hr />
 <h3 id="1n--foreignkey">1:N — ForeignKey<a class="headerlink" href="#1n--foreignkey" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>NOTEBOOK ────────── NOTE
@@ -3002,10 +3008,12 @@ QuerySet API → selectors/services архітектура → тонкі views.
 <hr />
 <h2 id="далі">Далі<a class="headerlink" href="#далі" title="Permanent link">&para;</a></h2>
 <p>Наступний крок: <a href="../04_templates_bootstrap/">04 — Templates, Crispy Forms і Dashboard</a> — 3-рівнева Template Inheritance, Crispy Forms, Context Processor, Sidebar.</p>
-<p>Модулі документації:
-- <a href="../../03_database_and_orm/">Database and ORM</a>
-- <a href="../../06_application_architecture/django_services_selectors/">Application Architecture — Services &amp; Selectors</a>
-- <a href="../../reference/orm_cheatsheet/">ORM Cheatsheet</a></p>
+<p>Модулі документації:</p>
+<ul>
+<li><a href="../../03_database_and_orm/">Database and ORM</a></li>
+<li><a href="../../06_application_architecture/django_services_selectors/">Application Architecture — Services &amp; Selectors</a></li>
+<li><a href="../../reference/orm_cheatsheet/">ORM Cheatsheet</a></li>
+</ul>
 
 
 

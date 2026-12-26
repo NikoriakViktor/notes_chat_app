@@ -1752,11 +1752,13 @@ The material is organized from network fundamentals up to Django production arch
 </tr>
 </tbody>
 </table>
-<p><strong>Key concepts:</strong>
-- Route lookup goes <strong>top to bottom</strong> and stops at the <strong>first</strong> match
-- <code>include()</code> — splits routes into isolated modules
-- <code>&lt;int:pk&gt;</code>, <code>&lt;str:username&gt;</code> — capture variables from the URL
-- Static routes must come <strong>before</strong> dynamic ones</p>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li>Route lookup goes <strong>top to bottom</strong> and stops at the <strong>first</strong> match</li>
+<li><code>include()</code> — splits routes into isolated modules</li>
+<li><code>&lt;int:pk&gt;</code>, <code>&lt;str:username&gt;</code> — capture variables from the URL</li>
+<li>Static routes must come <strong>before</strong> dynamic ones</li>
+</ul>
 <hr />
 <h3 id="views">Views<a class="headerlink" href="#views" title="Permanent link">&para;</a></h3>
 <table>
@@ -1773,11 +1775,13 @@ The material is organized from network fundamentals up to Django production arch
 </tr>
 </tbody>
 </table>
-<p><strong>Key concepts:</strong>
-- A view is the central orchestrator: receives a request → queries the DB → returns a response
-- FBV (Function-Based Views) — simple, explicit, flexible
-- CBV (Class-Based Views) — OOP, inheritance, less duplication
-- Generic Views — <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code> automate CRUD</p>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li>A view is the central orchestrator: receives a request → queries the DB → returns a response</li>
+<li>FBV (Function-Based Views) — simple, explicit, flexible</li>
+<li>CBV (Class-Based Views) — OOP, inheritance, less duplication</li>
+<li>Generic Views — <code>ListView</code>, <code>DetailView</code>, <code>CreateView</code> automate CRUD</li>
+</ul>
 <hr />
 <h3 id="templates-dtl">Templates (DTL)<a class="headerlink" href="#templates-dtl" title="Permanent link">&para;</a></h3>
 <table>
@@ -1794,11 +1798,13 @@ The material is organized from network fundamentals up to Django production arch
 </tr>
 </tbody>
 </table>
-<p><strong>Key concepts:</strong>
-- <code>{{ variable }}</code> — outputs variables (with automatic HTML escaping)
-- <code>{% tag %}</code> — logic: <code>for</code>, <code>if</code>, <code>extends</code>, <code>block</code>, <code>url</code>, <code>csrf_token</code>
-- <code>{{ var|filter }}</code> — transformation: <code>|date</code>, <code>|truncatewords</code>, <code>|lower</code>
-- Template inheritance: <code>base.html</code> → child templates via <code>{% extends %}</code></p>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li><code>{{ variable }}</code> — outputs variables (with automatic HTML escaping)</li>
+<li><code>{% tag %}</code> — logic: <code>for</code>, <code>if</code>, <code>extends</code>, <code>block</code>, <code>url</code>, <code>csrf_token</code></li>
+<li><code>{{ var|filter }}</code> — transformation: <code>|date</code>, <code>|truncatewords</code>, <code>|lower</code></li>
+<li>Template inheritance: <code>base.html</code> → child templates via <code>{% extends %}</code></li>
+</ul>
 <hr />
 <h3 id="orm-and-the-database">ORM and the database<a class="headerlink" href="#orm-and-the-database" title="Permanent link">&para;</a></h3>
 <table>
@@ -1815,13 +1821,15 @@ The material is organized from network fundamentals up to Django production arch
 </tr>
 </tbody>
 </table>
-<p><strong>Key concepts:</strong>
-- A QuerySet is <strong>lazy</strong>: SQL runs only on iteration
-- <code>select_related</code> — a JOIN at the SQL level (for ForeignKey)
-- <code>prefetch_related</code> — a separate query + a Python join (for ManyToMany)
-- The N+1 problem — 1 query for the list + N queries in a loop → disaster
-- <code>transaction.atomic()</code> — atomic DB operations
-- MVCC — PostgreSQL keeps row versions for transaction isolation</p>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li>A QuerySet is <strong>lazy</strong>: SQL runs only on iteration</li>
+<li><code>select_related</code> — a JOIN at the SQL level (for ForeignKey)</li>
+<li><code>prefetch_related</code> — a separate query + a Python join (for ManyToMany)</li>
+<li>The N+1 problem — 1 query for the list + N queries in a loop → disaster</li>
+<li><code>transaction.atomic()</code> — atomic DB operations</li>
+<li>MVCC — PostgreSQL keeps row versions for transaction isolation</li>
+</ul>
 <hr />
 <h3 id="migrations">Migrations<a class="headerlink" href="#migrations" title="Permanent link">&para;</a></h3>
 <table>
@@ -1870,17 +1878,21 @@ The material is organized from network fundamentals up to Django production arch
 </tr>
 </tbody>
 </table>
-<p><strong>Key concepts:</strong>
-- <code>services.py</code> — business logic, <code>@transaction.atomic</code>, <code>on_commit</code> for side effects
-- <code>selectors.py</code> — read-only ORM queries, <code>select_related</code>, <code>prefetch_related</code>, CQRS-light
-- <code>InputSerializer</code> / <code>OutputSerializer</code> — explicit contracts instead of <code>ModelSerializer</code>
-- A service knows nothing about HTTP — it is called the same way from a View, Celery or the CLI
-- N+1 is centralized in the Selector instead of spreading across Views and Tasks</p>
-<p><strong>Key concepts:</strong>
-- <code>makemigrations</code> — generates a Python plan of changes (does not change the DB)
-- <code>migrate</code> — executes SQL (changes the DB)
-- Dependency graph — migrations run in the correct order automatically
-- Migration files — committed to Git together with the code</p>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li><code>services.py</code> — business logic, <code>@transaction.atomic</code>, <code>on_commit</code> for side effects</li>
+<li><code>selectors.py</code> — read-only ORM queries, <code>select_related</code>, <code>prefetch_related</code>, CQRS-light</li>
+<li><code>InputSerializer</code> / <code>OutputSerializer</code> — explicit contracts instead of <code>ModelSerializer</code></li>
+<li>A service knows nothing about HTTP — it is called the same way from a View, Celery or the CLI</li>
+<li>N+1 is centralized in the Selector instead of spreading across Views and Tasks</li>
+</ul>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li><code>makemigrations</code> — generates a Python plan of changes (does not change the DB)</li>
+<li><code>migrate</code> — executes SQL (changes the DB)</li>
+<li>Dependency graph — migrations run in the correct order automatically</li>
+<li>Migration files — committed to Git together with the code</li>
+</ul>
 <hr />
 <h2 id="part-6--production-architecture">Part 6 — Production architecture<a class="headerlink" href="#part-6--production-architecture" title="Permanent link">&para;</a></h2>
 <h3 id="technology-stack">Technology stack<a class="headerlink" href="#technology-stack" title="Permanent link">&para;</a></h3>

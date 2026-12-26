@@ -7588,12 +7588,14 @@ The inner <code>.row</code> is a nested grid: its parts are counted from the wid
 </ul>
 </div>
 <p><strong>The spacing scale — memorize it once and for all:</strong></p>
-<p>Bootstrap uses a scale where the base unit = <code>$spacer = 1rem = 16px</code>. Each level multiplies or divides the base unit:
-- <code>mt-1</code> = 4px (0.25rem)
-- <code>mt-2</code> = 8px (0.5rem)
-- <code>mt-3</code> = 16px (1rem) ← base unit
-- <code>mt-4</code> = 24px (1.5rem)
-- <code>mt-5</code> = 48px (3rem)</p>
+<p>Bootstrap uses a scale where the base unit = <code>$spacer = 1rem = 16px</code>. Each level multiplies or divides the base unit:</p>
+<ul>
+<li><code>mt-1</code> = 4px (0.25rem)</li>
+<li><code>mt-2</code> = 8px (0.5rem)</li>
+<li><code>mt-3</code> = 16px (1rem) ← base unit</li>
+<li><code>mt-4</code> = 24px (1.5rem)</li>
+<li><code>mt-5</code> = 48px (3rem)</li>
+</ul>
 <p>Learn this scale and you'll never write <code>margin-top: 16px</code> by hand again.</p>
 <p><strong>Responsive utilities — a very common pattern:</strong></p>
 <p><code>d-none d-md-block</code> = hidden on mobile, visible on tablets+. This is one of the most frequent patterns in Bootstrap. The opposite: <code>d-block d-md-none</code> = visible only on mobile.</p>
@@ -8290,10 +8292,12 @@ The inner <code>.row</code> is a nested grid: its parts are counted from the wid
 <p><strong>Data API = the HTML-driven approach:</strong></p>
 <p>Write HTML attributes, and Bootstrap JS reads them and automatically adds behavior. You don't need to write JS. This is the "convention over configuration" approach: Bootstrap knows the standard patterns and does all the work for you.</p>
 <p><strong>JS API = the programmatic approach:</strong></p>
-<p>Create instances and call methods programmatically. Needed when:
-- Behavior depends on the application state (open a Modal after an AJAX request)
-- You need to react to lifecycle events (<code>shown.bs.modal</code>)
-- You need to destroy an instance and avoid memory leaks (<code>modal.dispose()</code>)</p>
+<p>Create instances and call methods programmatically. Needed when:</p>
+<ul>
+<li>Behavior depends on the application state (open a Modal after an AJAX request)</li>
+<li>You need to react to lifecycle events (<code>shown.bs.modal</code>)</li>
+<li>You need to destroy an instance and avoid memory leaks (<code>modal.dispose()</code>)</li>
+</ul>
 <h3 id="the-declarative-approach--data-api">The declarative approach — Data API<a class="headerlink" href="#the-declarative-approach--data-api" title="Permanent link">&para;</a></h3>
 <p>Bootstrap is controlled right in the HTML through <code>data-bs-*</code> attributes — <strong>without writing JS</strong>:</p>
 <p>The next block shows all the main <code>data-bs-*</code> attributes. Note: Tooltip and Popover are marked as "requiring JS initialization" — this is the only exception to the rule "data attributes are initialized automatically".</p>
@@ -8446,11 +8450,13 @@ Static positioning is sufficient inside a navbar.</p>
 </ul>
 </div>
 <p><strong>Why Bootstrap includes ARIA:</strong></p>
-<p>It's not enough for a site to LOOK accessible. Screen readers need SEMANTIC hints:
-- <code>aria-current="page"</code> — which page is currently active
-- <code>aria-expanded="true/false"</code> — whether a dropdown/collapse is open
-- <code>aria-labelledby="id"</code> — what is the heading of this block
-- <code>aria-hidden="true"</code> — this element is decorative, ignore it</p>
+<p>It's not enough for a site to LOOK accessible. Screen readers need SEMANTIC hints:</p>
+<ul>
+<li><code>aria-current="page"</code> — which page is currently active</li>
+<li><code>aria-expanded="true/false"</code> — whether a dropdown/collapse is open</li>
+<li><code>aria-labelledby="id"</code> — what is the heading of this block</li>
+<li><code>aria-hidden="true"</code> — this element is decorative, ignore it</li>
+</ul>
 <p><strong>The <code>visually-hidden</code> pattern — invisible to the eye, visible to screen readers:</strong></p>
 <p>CSS positions the element outside the viewport (1×1 pixel, clipped) — it is in the DOM and available to screen readers, but invisible to users. This is the standard pattern for adding context to icon buttons.</p>
 <h3 id="aria-standards--required-attributes">ARIA standards — required attributes<a class="headerlink" href="#aria-standards--required-attributes" title="Permanent link">&para;</a></h3>

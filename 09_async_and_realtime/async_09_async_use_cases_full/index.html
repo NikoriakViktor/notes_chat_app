@@ -5824,22 +5824,28 @@
 <hr />
 <h2 id="практичне-завдання">Практичне завдання<a class="headerlink" href="#практичне-завдання" title="Permanent link">&para;</a></h2>
 <h3 id="завдання-1">Завдання 1<a class="headerlink" href="#завдання-1" title="Permanent link">&para;</a></h3>
-<p>Переглянь свій останній або поточний Django-проект. Визнач:
-- Які endpoints зараз sync — і чи варто їх переводити в async?
-- Які задачі зараз виконуються у view і потребують Celery?
-- Чи є будь-які зовнішні API-виклики, що могли б бути паралельними?</p>
+<p>Переглянь свій останній або поточний Django-проект. Визнач:</p>
+<ul>
+<li>Які endpoints зараз sync — і чи варто їх переводити в async?</li>
+<li>Які задачі зараз виконуються у view і потребують Celery?</li>
+<li>Чи є будь-які зовнішні API-виклики, що могли б бути паралельними?</li>
+</ul>
 <h3 id="завдання-2">Завдання 2<a class="headerlink" href="#завдання-2" title="Permanent link">&para;</a></h3>
-<p>Напиши async view <code>/api/summary/</code>, який:
-1. Через <code>httpx.AsyncClient</code> + <code>gather</code> робить два паралельних запити до mock endpoints
-2. Через <code>await User.objects.acount()</code> рахує кількість користувачів у БД
-3. Повертає все в одному <code>JsonResponse</code></p>
+<p>Напиши async view <code>/api/summary/</code>, який:</p>
+<ol>
+<li>Через <code>httpx.AsyncClient</code> + <code>gather</code> робить два паралельних запити до mock endpoints</li>
+<li>Через <code>await User.objects.acount()</code> рахує кількість користувачів у БД</li>
+<li>Повертає все в одному <code>JsonResponse</code></li>
+</ol>
 <h3 id="завдання-3">Завдання 3<a class="headerlink" href="#завдання-3" title="Permanent link">&para;</a></h3>
-<p>Намалюй (або опиши) архітектуру Django-додатку для обробки завантажених відео:
-- User завантажує відео
-- Сервер приймає файл
-- Задача конвертації йде в Celery
-- User отримує посилання на статус завдання
-- Після завершення — посилання на готовий файл</p>
+<p>Намалюй (або опиши) архітектуру Django-додатку для обробки завантажених відео:</p>
+<ul>
+<li>User завантажує відео</li>
+<li>Сервер приймає файл</li>
+<li>Задача конвертації йде в Celery</li>
+<li>User отримує посилання на статус завдання</li>
+<li>Після завершення — посилання на готовий файл</li>
+</ul>
 <h3 id="самоперевірка">Самоперевірка<a class="headerlink" href="#самоперевірка" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Я знаю, коли async views справді корисні</li>

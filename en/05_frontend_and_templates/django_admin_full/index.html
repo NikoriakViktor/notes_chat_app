@@ -5140,11 +5140,13 @@ It is available at: <code>http://127.0.0.1:8001/admin/</code> (the port of the <
 <hr />
 <h2 id="1-what-is-django-admin">1. What is Django Admin?<a class="headerlink" href="#1-what-is-django-admin" title="Permanent link">&para;</a></h2>
 <p>Imagine you have an application with 1000 notes. You need to find and delete spam notes or grant moderator permissions to a particular user. Without the Admin you would have to write separate views for that.</p>
-<p><strong>Django Admin</strong> is a ready-made interface where you can:
-- View and edit any record in the database
-- Search and filter data
-- Manage users and their permissions
-- Perform bulk operations (for example, delete 50 spam notes with one click)</p>
+<p><strong>Django Admin</strong> is a ready-made interface where you can:</p>
+<ul>
+<li>View and edit any record in the database</li>
+<li>Search and filter data</li>
+<li>Manage users and their permissions</li>
+<li>Perform bulk operations (for example, delete 50 spam notes with one click)</li>
+</ul>
 <hr />
 <h2 id="2-who-has-access-to-the-admin">2. Who has access to the Admin?<a class="headerlink" href="#2-who-has-access-to-the-admin" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Two types of privileged users:</span>
@@ -5231,10 +5233,12 @@ that you never saw while testing as a superuser.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/admin/auth/user/     ← list of all users
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>/admin/auth/group/    ← list of groups and their permissions
 </code></pre></div>
-<p><strong>How to grant permissions to a user through the Admin:</strong>
-1. <code>/admin/auth/user/42/change/</code>
-2. The "Permissions" section → tick ✓ next to the required permissions
-3. Or add the user to a Group that already has the required permissions</p>
+<p><strong>How to grant permissions to a user through the Admin:</strong></p>
+<ol>
+<li><code>/admin/auth/user/42/change/</code></li>
+<li>The "Permissions" section → tick ✓ next to the required permissions</li>
+<li>Or add the user to a Group that already has the required permissions</li>
+</ol>
 <hr />
 <h2 id="5-creating-a-superuser-command-line">5. Creating a superuser (command line)<a class="headerlink" href="#5-creating-a-superuser-command-line" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># First run (the stack is already up via docker compose up -d):</span>

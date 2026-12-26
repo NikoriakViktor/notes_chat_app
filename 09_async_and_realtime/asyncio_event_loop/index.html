@@ -6031,10 +6031,12 @@
 <hr />
 <h2 id="2-ключові-концепції">2. Ключові концепції<a class="headerlink" href="#2-ключові-концепції" title="Permanent link">&para;</a></h2>
 <h3 id="coroutine">Coroutine<a class="headerlink" href="#coroutine" title="Permanent link">&para;</a></h3>
-<p>Спеціальна функція, визначена через <code>async def</code>, яка:
-- При <strong>виклику</strong> повертає <code>coroutine object</code> (нічого не виконує)
-- При <code>await</code> — виконується до першого внутрішнього <code>await</code>
-- При <code>await asyncio.sleep()</code> — призупиняється, зберігає стан, передає контроль Event Loop</p>
+<p>Спеціальна функція, визначена через <code>async def</code>, яка:</p>
+<ul>
+<li>При <strong>виклику</strong> повертає <code>coroutine object</code> (нічого не виконує)</li>
+<li>При <code>await</code> — виконується до першого внутрішнього <code>await</code></li>
+<li>При <code>await asyncio.sleep()</code> — призупиняється, зберігає стан, передає контроль Event Loop</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">my_coroutine</span><span class="p">():</span>      <span class="c1"># Визначення</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">...</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -6113,12 +6115,14 @@
 <a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>└────────────────────────────────────────────────────────────┘
 </code></pre></div>
 <h3 id="де-насправді-чекання">Де насправді "чекання"?<a class="headerlink" href="#де-насправді-чекання" title="Permanent link">&para;</a></h3>
-<p>Коли Python виконує <code>await asyncio.sleep(1)</code>:
-1. Event Loop реєструє таймер у ОС
-2. Coroutine переходить у SUSPENDED
-3. ОС використовує <code>epoll</code>/<code>kqueue</code> — апаратний механізм сповіщення
-4. Python thread сплять, використовуючи ~0% CPU
-5. Через 1 секунду ОС будить Python, Event Loop відновлює coroutine</p>
+<p>Коли Python виконує <code>await asyncio.sleep(1)</code>:</p>
+<ol>
+<li>Event Loop реєструє таймер у ОС</li>
+<li>Coroutine переходить у SUSPENDED</li>
+<li>ОС використовує <code>epoll</code>/<code>kqueue</code> — апаратний механізм сповіщення</li>
+<li>Python thread сплять, використовуючи ~0% CPU</li>
+<li>Через 1 секунду ОС будить Python, Event Loop відновлює coroutine</li>
+</ol>
 <hr />
 <h2 id="5-cooperative-vs-preemptive-multitasking">5. Cooperative vs Preemptive Multitasking<a class="headerlink" href="#5-cooperative-vs-preemptive-multitasking" title="Permanent link">&para;</a></h2>
 <table>

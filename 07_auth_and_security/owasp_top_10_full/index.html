@@ -5297,10 +5297,12 @@
 <h2 id="a01--broken-access-control-порушений-контроль-доступу">A01 — Broken Access Control (Порушений Контроль Доступу)<a class="headerlink" href="#a01--broken-access-control-порушений-контроль-доступу" title="Permanent link">&para;</a></h2>
 <p><strong>Найпоширеніша вразливість</strong> у 2021-2023 рр.</p>
 <p><strong>Що це:</strong> Юзер може виконати дії або отримати дані, до яких не повинен мати доступу.</p>
-<p><strong>Приклади:</strong>
-- Аліса змінює URL <code>/notes/42/edit/</code> на <code>/notes/43/edit/</code> і редагує нотатку Боба
-- URL <code>/admin/</code> доступний без перевірки <code>is_staff</code>
-- API повертає список всіх юзерів замість тільки свого профілю</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li>Аліса змінює URL <code>/notes/42/edit/</code> на <code>/notes/43/edit/</code> і редагує нотатку Боба</li>
+<li>URL <code>/admin/</code> доступний без перевірки <code>is_staff</code></li>
+<li>API повертає список всіх юзерів замість тільки свого профілю</li>
+</ul>
 <p><strong>Django захист:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># ПОГАНО:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># будь-хто може отримати будь-яку нотатку</span>
@@ -5308,17 +5310,21 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># ДОБРЕ:</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">note</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Note</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>  <span class="c1"># тільки свої</span>
 </code></pre></div></p>
-<p><strong>У нашому проєкті:</strong>
-- <code>@login_required</code> на всіх views
-- <code>get_object_or_404(..., user=request.user)</code> у note_edit, note_delete тощо
-- Групи: <code>Q(user=user) | Q(group__in=user_groups)</code> — видно тільки своє і групове</p>
+<p><strong>У нашому проєкті:</strong></p>
+<ul>
+<li><code>@login_required</code> на всіх views</li>
+<li><code>get_object_or_404(..., user=request.user)</code> у note_edit, note_delete тощо</li>
+<li>Групи: <code>Q(user=user) | Q(group__in=user_groups)</code> — видно тільки своє і групове</li>
+</ul>
 <hr />
 <h2 id="a02--cryptographic-failures-криптографічні-помилки">A02 — Cryptographic Failures (Криптографічні Помилки)<a class="headerlink" href="#a02--cryptographic-failures-криптографічні-помилки" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Збереження або передача чутливих даних без належного шифрування.</p>
-<p><strong>Приклади:</strong>
-- Пароль зберігається у відкритому вигляді: <code>password = "secret123"</code> у БД
-- HTTP замість HTTPS → паролі передаються відкритим текстом
-- Слабкий алгоритм хешування (MD5, SHA-1) для паролів</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li>Пароль зберігається у відкритому вигляді: <code>password = "secret123"</code> у БД</li>
+<li>HTTP замість HTTPS → паролі передаються відкритим текстом</li>
+<li>Слабкий алгоритм хешування (MD5, SHA-1) для паролів</li>
+</ul>
 <p><strong>Django захист:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Django автоматично хешує паролі через PBKDF2:</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">user</span><span class="o">.</span><span class="n">set_password</span><span class="p">(</span><span class="s2">"new_password"</span><span class="p">)</span>
@@ -5337,10 +5343,12 @@
 <hr />
 <h2 id="a03--injection-інєкція">A03 — Injection (Ін'єкція)<a class="headerlink" href="#a03--injection-інєкція" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Атакер вставляє шкідливий код у запит, який виконується на сервері.</p>
-<p><strong>Типи:</strong>
-- <strong>SQL Injection</strong> — шкідливий SQL у запиті
-- <strong>XSS</strong> — шкідливий JavaScript у HTML
-- <strong>Command Injection</strong> — виконання системних команд</p>
+<p><strong>Типи:</strong></p>
+<ul>
+<li><strong>SQL Injection</strong> — шкідливий SQL у запиті</li>
+<li><strong>XSS</strong> — шкідливий JavaScript у HTML</li>
+<li><strong>Command Injection</strong> — виконання системних команд</li>
+</ul>
 <h3 id="sql-injection">SQL Injection<a class="headerlink" href="#sql-injection" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># НЕБЕЗПЕЧНО — конкатенація рядків:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">user_input</span> <span class="o">=</span> <span class="s2">"'; DROP TABLE notes; --"</span>
@@ -5360,16 +5368,20 @@
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>{{ note.content }}<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cm">&lt;!-- Виведе: &amp;lt;script&amp;gt;document.cookie&amp;lt;/script&amp;gt; (безпечно) --&gt;</span>
 </code></pre></div>
-<p><strong>Django захист від XSS:</strong>
-- Шаблонний рушій <code>{{ variable }}</code> екранує все автоматично
-- Використовуй <code>|safe</code> <strong>тільки</strong> якщо ВПЕВНЕНИЙ що контент безпечний (не user input!)</p>
+<p><strong>Django захист від XSS:</strong></p>
+<ul>
+<li>Шаблонний рушій <code>{{ variable }}</code> екранує все автоматично</li>
+<li>Використовуй <code>|safe</code> <strong>тільки</strong> якщо ВПЕВНЕНИЙ що контент безпечний (не user input!)</li>
+</ul>
 <hr />
 <h2 id="a04--insecure-design-небезпечне-проєктування">A04 — Insecure Design (Небезпечне Проєктування)<a class="headerlink" href="#a04--insecure-design-небезпечне-проєктування" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Архітектурні рішення з вбудованими вразливостями.</p>
-<p><strong>Приклади:</strong>
-- Форма реєстрації не має захисту від bot-реєстрацій (потрібна CAPTCHA або rate limiting)
-- Password reset надсилає пароль відкритим текстом у листі (замість токена)
-- Немає обмеження на кількість спроб входу (можливий brute-force)</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li>Форма реєстрації не має захисту від bot-реєстрацій (потрібна CAPTCHA або rate limiting)</li>
+<li>Password reset надсилає пароль відкритим текстом у листі (замість токена)</li>
+<li>Немає обмеження на кількість спроб входу (можливий brute-force)</li>
+</ul>
 <p><strong>Django рішення:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Rate limiting (обмеження кількості запитів):</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># pip install django-axes</span>
@@ -5389,10 +5401,12 @@
 <hr />
 <h2 id="a05--security-misconfiguration-неправильна-конфігурація-безпеки">A05 — Security Misconfiguration (Неправильна Конфігурація Безпеки)<a class="headerlink" href="#a05--security-misconfiguration-неправильна-конфігурація-безпеки" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Небезпечні налаштування залишені за замовчуванням або встановлені помилково.</p>
-<p><strong>Приклади:</strong>
-- <code>DEBUG = True</code> в production → витік SECRET_KEY, стектрейсів, SQL-запитів
-- Адмін-панель <code>/admin/</code> за стандартним URL (легко знайти)
-- Стандартні паролі БД (admin/admin)</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li><code>DEBUG = True</code> в production → витік SECRET_KEY, стектрейсів, SQL-запитів</li>
+<li>Адмін-панель <code>/admin/</code> за стандартним URL (легко знайти)</li>
+<li>Стандартні паролі БД (admin/admin)</li>
+</ul>
 <p><strong>Django налаштування:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># settings.py — обов'язково в production:</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">DEBUG</span> <span class="o">=</span> <span class="kc">False</span>                          <span class="c1"># ← НІКОЛИ True в production!</span>
@@ -5426,10 +5440,12 @@
 <hr />
 <h2 id="a07--identification-and-authentication-failures">A07 — Identification and Authentication Failures<a class="headerlink" href="#a07--identification-and-authentication-failures" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Слабка аутентифікація — легкі паролі, відсутність MFA, незахищений password reset.</p>
-<p><strong>Приклади:</strong>
-- Дозволений пароль "123456" або "password"
-- Відсутнє обмеження спроб входу → brute-force атака
-- Password reset токен дійсний безстроково</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li>Дозволений пароль "123456" або "password"</li>
+<li>Відсутнє обмеження спроб входу → brute-force атака</li>
+<li>Password reset токен дійсний безстроково</li>
+</ul>
 <p><strong>Django захист:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># settings.py — валідатори паролів:</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">AUTH_PASSWORD_VALIDATORS</span> <span class="o">=</span> <span class="p">[</span>
@@ -5441,15 +5457,19 @@
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="p">]</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># ↑ Django вже має всі ці валідатори, просто не видаляй їх!</span>
 </code></pre></div></p>
-<p><strong>Password Reset токен у Django:</strong>
-- Токен одноразовий (після першого використання інвалідується)
-- Діє 72 години за замовчуванням (<code>PASSWORD_RESET_TIMEOUT = 259200</code>)</p>
+<p><strong>Password Reset токен у Django:</strong></p>
+<ul>
+<li>Токен одноразовий (після першого використання інвалідується)</li>
+<li>Діє 72 години за замовчуванням (<code>PASSWORD_RESET_TIMEOUT = 259200</code>)</li>
+</ul>
 <hr />
 <h2 id="a08--software-and-data-integrity-failures">A08 — Software and Data Integrity Failures<a class="headerlink" href="#a08--software-and-data-integrity-failures" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Довіра до даних або коду без перевірки їх цілісності.</p>
-<p><strong>Приклади:</strong>
-- Завантаження JavaScript бібліотек без перевірки хешу (CDN підміна)
-- Django <code>pickle</code> серіалізація у сесіях (вразлива до RCE)</p>
+<p><strong>Приклади:</strong></p>
+<ul>
+<li>Завантаження JavaScript бібліотек без перевірки хешу (CDN підміна)</li>
+<li>Django <code>pickle</code> серіалізація у сесіях (вразлива до RCE)</li>
+</ul>
 <p><strong>Django захист:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cm">&lt;!-- SRI (Subresource Integrity) — перевірка хешу при завантаженні з CDN: --&gt;</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"</span>
@@ -5459,11 +5479,13 @@
 <hr />
 <h2 id="a09--security-logging-and-monitoring-failures">A09 — Security Logging and Monitoring Failures<a class="headerlink" href="#a09--security-logging-and-monitoring-failures" title="Permanent link">&para;</a></h2>
 <p><strong>Що це:</strong> Відсутність логів або моніторингу безпекових подій.</p>
-<p><strong>Що треба логувати:</strong>
-- Невдалі спроби входу (brute-force детекція)
-- Спроби доступу до чужих об'єктів (IDOR спроби)
-- Зміна прав доступу (хто і кому призначив права)
-- Видалення даних (хто видалив)</p>
+<p><strong>Що треба логувати:</strong></p>
+<ul>
+<li>Невдалі спроби входу (brute-force детекція)</li>
+<li>Спроби доступу до чужих об'єктів (IDOR спроби)</li>
+<li>Зміна прав доступу (хто і кому призначив права)</li>
+<li>Видалення даних (хто видалив)</li>
+</ul>
 <p><strong>Django логування:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># settings.py:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>

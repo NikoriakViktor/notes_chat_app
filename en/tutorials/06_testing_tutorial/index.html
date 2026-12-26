@@ -2032,31 +2032,37 @@ You will see how each level protects a different layer of the system.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Theory</strong> <em>(read before the code)</em>
-- <a href="#01--why-tests">01 · WHY TESTS — an alarm system instead of manual checking</a>
-- <a href="#02--testing-pyramid">02 · PYRAMID — unit vs integration vs E2E</a>
-- <a href="#03--django-testcase">03 · DJANGO TESTCASE — how it works under the hood</a>
-- <a href="#04--test-database">04 · TEST DATABASE — isolation and rollback</a>
-- <a href="#05--aaa-pattern">05 · AAA PATTERN — the structure of every test</a>
-- <a href="#06--reading-the-output">06 · READING THE OUTPUT — PASSED / FAILED / ERROR</a></p>
-<p><strong>What we test and why</strong>
-- <a href="#07--testing-models">07 · MODELS — constraints, defaults, SET_NULL</a>
-- <a href="#08--testing-services">08 · SERVICES — business logic and security</a>
-- <a href="#09--testing-forms">09 · FORMS — validation and queryset filtering</a>
-- <a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration tests</a>
-- <a href="#11--consumers">11 · CONSUMERS — WebSocket tests</a>
-- <a href="#12--selenium">12 · SELENIUM — tests through a real browser in Docker</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--running">Step 0 — Running the tests in Docker</a>
-2. <a href="#step-1--tests-structure">Step 1 — Structure of the tests/ package</a>
-3. <a href="#07--testing-models">Step 2 — test_models.py</a>
-4. <a href="#08--testing-services">Step 3 — test_services.py</a>
-5. <a href="#09--testing-forms">Step 4 — test_forms.py</a>
-6. <a href="#10--django-test-client">Step 5 — test_views.py</a>
-7. <a href="#11--consumers">Step 6 — test_consumers.py</a>
-8. <a href="#12--selenium">Step 7 — test_selenium.py</a>
-9. <a href="#step-8--github-actions-ci">Step 8 — GitHub Actions CI</a>
-10. <a href="#file-structure">File structure</a></p>
+<p><strong>Theory</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--why-tests">01 · WHY TESTS — an alarm system instead of manual checking</a></li>
+<li><a href="#02--testing-pyramid">02 · PYRAMID — unit vs integration vs E2E</a></li>
+<li><a href="#03--django-testcase">03 · DJANGO TESTCASE — how it works under the hood</a></li>
+<li><a href="#04--test-database">04 · TEST DATABASE — isolation and rollback</a></li>
+<li><a href="#05--aaa-pattern">05 · AAA PATTERN — the structure of every test</a></li>
+<li><a href="#06--reading-the-output">06 · READING THE OUTPUT — PASSED / FAILED / ERROR</a></li>
+</ul>
+<p><strong>What we test and why</strong></p>
+<ul>
+<li><a href="#07--testing-models">07 · MODELS — constraints, defaults, SET_NULL</a></li>
+<li><a href="#08--testing-services">08 · SERVICES — business logic and security</a></li>
+<li><a href="#09--testing-forms">09 · FORMS — validation and queryset filtering</a></li>
+<li><a href="#10--django-test-client">10 · DJANGO TEST CLIENT — integration tests</a></li>
+<li><a href="#11--consumers">11 · CONSUMERS — WebSocket tests</a></li>
+<li><a href="#12--selenium">12 · SELENIUM — tests through a real browser in Docker</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--running">Step 0 — Running the tests in Docker</a></li>
+<li><a href="#step-1--tests-structure">Step 1 — Structure of the tests/ package</a></li>
+<li><a href="#07--testing-models">Step 2 — test_models.py</a></li>
+<li><a href="#08--testing-services">Step 3 — test_services.py</a></li>
+<li><a href="#09--testing-forms">Step 4 — test_forms.py</a></li>
+<li><a href="#10--django-test-client">Step 5 — test_views.py</a></li>
+<li><a href="#11--consumers">Step 6 — test_consumers.py</a></li>
+<li><a href="#12--selenium">Step 7 — test_selenium.py</a></li>
+<li><a href="#step-8--github-actions-ci">Step 8 — GitHub Actions CI</a></li>
+<li><a href="#file-structure">File structure</a></li>
+</ol>
 <hr />
 <h2 id="01--why-tests">01 · WHY TESTS<a class="headerlink" href="#01--why-tests" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2297,9 +2303,11 @@ Clients find out a week after the deploy to production.</p>
 <a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># ← 0, not 1!</span>
 <a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="c1"># Regardless of the order in which tests run!</span>
 </code></pre></div>
-<p><strong>Without rollback</strong> tests would affect each other:
-- test 1 creates a Note → test 2 sees someone else's Note → <code>count()</code> = 1 instead of 0
-- The order of test execution would affect the result → flaky tests</p>
+<p><strong>Without rollback</strong> tests would affect each other:</p>
+<ul>
+<li>test 1 creates a Note → test 2 sees someone else's Note → <code>count()</code> = 1 instead of 0</li>
+<li>The order of test execution would affect the result → flaky tests</li>
+</ul>
 <p><strong>With rollback</strong> each test is isolated → the result is deterministic.</p>
 <h3 id="setup--preparation-before-each-test"><code>setUp</code> — preparation before each test<a class="headerlink" href="#setup--preparation-before-each-test" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteServiceTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
@@ -3897,10 +3905,12 @@ Clients find out a week after the deploy to production.</p>
 <hr />
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Next step: <a href="../07_async/">07 — Async and WebSocket</a> — ASGI, Django Channels, GroupChatConsumer, channel layer.</p>
-<p>Documentation modules:
-- <a href="../README_7/">README_7.md</a> — Testing: a detailed tutorial with a CI/CD pipeline (crispy_notes_project)
-- <a href="../README_9/">README_9.md</a> — Production Stack: Docker Selenium Remote WebDriver details
-- <a href="../../08_testing_and_quality/">docs/08_testing_and_quality/</a> — theory materials: pytest, Selenium, CI/CD</p>
+<p>Documentation modules:</p>
+<ul>
+<li><a href="../README_7/">README_7.md</a> — Testing: a detailed tutorial with a CI/CD pipeline (crispy_notes_project)</li>
+<li><a href="../README_9/">README_9.md</a> — Production Stack: Docker Selenium Remote WebDriver details</li>
+<li><a href="../../08_testing_and_quality/">docs/08_testing_and_quality/</a> — theory materials: pytest, Selenium, CI/CD</li>
+</ul>
 
 
 

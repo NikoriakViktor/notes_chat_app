@@ -7045,34 +7045,44 @@ From the first <code>assert</code> to Selenium → it is all here.</p>
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Philosophy and mindset</strong>
-- <a href="#1-why-testing-exists">1. Why testing exists</a>
-- <a href="#2-fear-of-change-and-technical-debt">2. Fear of change and technical debt</a>
-- <a href="#3-the-core-philosophy-confidence-not-proof">3. The core philosophy: confidence, not proof</a>
-- <a href="#4-mental-models">4. Mental models</a>
-- <a href="#5-what-an-invariant-is">5. What an invariant is</a></p>
-<p><strong>Structure and methodology</strong>
-- <a href="#6-the-aaa-pattern-and-scientific-thinking">6. The AAA pattern and scientific thinking</a>
-- <a href="#7-types-of-tests">7. Types of tests</a>
-- <a href="#8-the-testing-pyramid">8. The testing pyramid</a>
-- <a href="#9-the-nature-of-bugs">9. The nature of bugs</a></p>
-<p><strong>Tools</strong>
-- <a href="#10-unittesttestcase">10. unittest.TestCase — Python's base framework</a>
-- <a href="#11-pytest">11. pytest — the modern approach</a>
-- <a href="#12-django-testcase">12. Django TestCase — testing with a DB</a>
-- <a href="#13-selenium">13. Selenium — testing through a browser</a></p>
-<p><strong>Deep understanding</strong>
-- <a href="#14-misconceptions-about-testing">14. Misconceptions about testing</a>
-- <a href="#15-debugging-failing-tests">15. Debugging failing tests</a>
-- <a href="#16-testing-and-architecture">16. Testing and architecture</a>
-- <a href="#17-developer-psychology">17. Developer psychology</a>
-- <a href="#18-real-world-context-risk-and-cost">18. Real-world context: risk and cost</a>
-- <a href="#19-manual-check-vs-automated-test">19. Manual check vs automated test</a></p>
-<p><strong>Practice</strong>
-- <a href="#20-common-beginner-mistakes">20. Common beginner mistakes</a>
-- <a href="#21-architecture-diagrams">21. Architecture diagrams</a>
-- <a href="#22-a-basic-example-for-practice">22. A basic example for practice</a>
-- <a href="#23-questions-for-deep-reflection">23. Questions for deep reflection</a></p>
+<p><strong>Philosophy and mindset</strong></p>
+<ul>
+<li><a href="#1-why-testing-exists">1. Why testing exists</a></li>
+<li><a href="#2-fear-of-change-and-technical-debt">2. Fear of change and technical debt</a></li>
+<li><a href="#3-the-core-philosophy-confidence-not-proof">3. The core philosophy: confidence, not proof</a></li>
+<li><a href="#4-mental-models">4. Mental models</a></li>
+<li><a href="#5-what-an-invariant-is">5. What an invariant is</a></li>
+</ul>
+<p><strong>Structure and methodology</strong></p>
+<ul>
+<li><a href="#6-the-aaa-pattern-and-scientific-thinking">6. The AAA pattern and scientific thinking</a></li>
+<li><a href="#7-types-of-tests">7. Types of tests</a></li>
+<li><a href="#8-the-testing-pyramid">8. The testing pyramid</a></li>
+<li><a href="#9-the-nature-of-bugs">9. The nature of bugs</a></li>
+</ul>
+<p><strong>Tools</strong></p>
+<ul>
+<li><a href="#10-unittesttestcase">10. unittest.TestCase — Python's base framework</a></li>
+<li><a href="#11-pytest">11. pytest — the modern approach</a></li>
+<li><a href="#12-django-testcase">12. Django TestCase — testing with a DB</a></li>
+<li><a href="#13-selenium">13. Selenium — testing through a browser</a></li>
+</ul>
+<p><strong>Deep understanding</strong></p>
+<ul>
+<li><a href="#14-misconceptions-about-testing">14. Misconceptions about testing</a></li>
+<li><a href="#15-debugging-failing-tests">15. Debugging failing tests</a></li>
+<li><a href="#16-testing-and-architecture">16. Testing and architecture</a></li>
+<li><a href="#17-developer-psychology">17. Developer psychology</a></li>
+<li><a href="#18-real-world-context-risk-and-cost">18. Real-world context: risk and cost</a></li>
+<li><a href="#19-manual-check-vs-automated-test">19. Manual check vs automated test</a></li>
+</ul>
+<p><strong>Practice</strong></p>
+<ul>
+<li><a href="#20-common-beginner-mistakes">20. Common beginner mistakes</a></li>
+<li><a href="#21-architecture-diagrams">21. Architecture diagrams</a></li>
+<li><a href="#22-a-basic-example-for-practice">22. A basic example for practice</a></li>
+<li><a href="#23-questions-for-deep-reflection">23. Questions for deep reflection</a></li>
+</ul>
 <hr />
 <h2 id="1-why-testing-exists">1. Why testing exists<a class="headerlink" href="#1-why-testing-exists" title="Permanent link">&para;</a></h2>
 <h3 id="the-problem-testing-solves">The problem testing solves<a class="headerlink" href="#the-problem-testing-solves" title="Permanent link">&para;</a></h3>
@@ -7963,10 +7973,12 @@ And running <code>print()</code> every time is inconvenient. Plus <code>print()<
 <p><strong>False.</strong> Selenium tests the whole stack. If a test fails, where exactly? view? service? JS? CSS? Unknown.
 A unit test shows the exact place. Besides, 100 Selenium tests = 25 minutes. 100 unit tests = 5 seconds.</p>
 <h3 id="more-tests--better-quality">"More tests = better quality"<a class="headerlink" href="#more-tests--better-quality" title="Permanent link">&para;</a></h3>
-<p><strong>False.</strong> Tests are code. Code needs maintenance. A test that:
-- checks trivial Django ORM behavior
-- tests implementation details instead of behavior
-- is written incorrectly (always green)</p>
+<p><strong>False.</strong> Tests are code. Code needs maintenance. A test that:</p>
+<ul>
+<li>checks trivial Django ORM behavior</li>
+<li>tests implementation details instead of behavior</li>
+<li>is written incorrectly (always green)</li>
+</ul>
 <p>— raises the cost of maintenance, not the quality.</p>
 <h3 id="testing-slows-down-development">"Testing slows down development"<a class="headerlink" href="#testing-slows-down-development" title="Permanent link">&para;</a></h3>
 <p><strong>False in the long run:</strong></p>
@@ -8355,20 +8367,28 @@ A unit test shows the exact place. Besides, 100 Selenium tests = 25 minutes. 100
 <p>Seeing a test fail on wrong code is the best confirmation that the test is real.</p>
 <hr />
 <h2 id="23-questions-for-deep-reflection">23. Questions for deep reflection<a class="headerlink" href="#23-questions-for-deep-reflection" title="Permanent link">&para;</a></h2>
-<p><strong>On the limits of testing:</strong>
-1. If all tests pass, what do we know with confidence? What remains unknown?
-2. What can tests NOT check: UX, business value, performance under load?</p>
-<p><strong>On cost:</strong>
-3. When does the cost of maintaining a test exceed its value? How do you determine that?
-4. At what level of coverage does it become "confident enough" to deploy to production?
-5. Why does 100% code coverage not guarantee the absence of bugs?</p>
-<p><strong>On architecture:</strong>
-6. Why does hard-to-test code almost always mean poor architecture?
-7. If you cannot write a unit test without 10 mocks, what does that say about the function's design?</p>
-<p><strong>On the real world:</strong>
-8. Why do catastrophic bugs sometimes survive thousands of tests and careful code review?
-9. How do you tell a "bug in the implementation" from a "bug in the requirements"? Which is more dangerous?
-10. How will you decide which behavior to test when you have to choose among 100 possible scenarios?</p>
+<p><strong>On the limits of testing:</strong></p>
+<ol>
+<li>If all tests pass, what do we know with confidence? What remains unknown?</li>
+<li>What can tests NOT check: UX, business value, performance under load?</li>
+</ol>
+<p><strong>On cost:</strong></p>
+<ol>
+<li>When does the cost of maintaining a test exceed its value? How do you determine that?</li>
+<li>At what level of coverage does it become "confident enough" to deploy to production?</li>
+<li>Why does 100% code coverage not guarantee the absence of bugs?</li>
+</ol>
+<p><strong>On architecture:</strong></p>
+<ol>
+<li>Why does hard-to-test code almost always mean poor architecture?</li>
+<li>If you cannot write a unit test without 10 mocks, what does that say about the function's design?</li>
+</ol>
+<p><strong>On the real world:</strong></p>
+<ol>
+<li>Why do catastrophic bugs sometimes survive thousands of tests and careful code review?</li>
+<li>How do you tell a "bug in the implementation" from a "bug in the requirements"? Which is more dangerous?</li>
+<li>How will you decide which behavior to test when you have to choose among 100 possible scenarios?</li>
+</ol>
 <hr />
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>Without tests:  "Seems like everything is fine"  ← emotional confidence

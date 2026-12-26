@@ -1726,24 +1726,28 @@ HTML вручну → widget attrs → FormHelper + Layout.</p>
 </blockquote>
 <hr />
 <h2 id="зміст">Зміст<a class="headerlink" href="#зміст" title="Permanent link">&para;</a></h2>
-<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em>
-- <a href="#01--template-soup">01 · TEMPLATE SOUP — проблема дублювання HTML</a>
-- <a href="#02--template-inheritance">02 · TEMPLATE INHERITANCE — 3-рівнева ієрархія</a>
-- <a href="#03--forms-evolution">03 · FORMS EVOLUTION — 3 рівні рендерингу</a>
-- <a href="#04--formhelper--layout">04 · FORMHELPER + LAYOUT — архітектура crispy</a>
-- <a href="#05--dashboard-architecture">05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context</a></p>
-<p><strong>Покрокова реалізація</strong>
-1. <a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a>
-2. <a href="#крок-1--settings">Крок 1 — Settings: підключення crispy</a>
-3. <a href="#крок-2--basehtml">Крок 2 — Рівень 1: base.html (HTML-оболонка)</a>
-4. <a href="#крок-3--layoutsdashboardhtml">Крок 3 — Рівень 2: layouts/dashboard.html (Sidebar + Topbar)</a>
-5. <a href="#крок-4--сторінки">Крок 4 — Рівень 3: Сторінки (note_list, note_form...)</a>
-6. <a href="#крок-5--tier-1-raw">Крок 5 — Forms Tier 1: form.as_p (Raw Django)</a>
-7. <a href="#крок-6--tier-2-manual">Крок 6 — Forms Tier 2: Manual Bootstrap HTML</a>
-8. <a href="#крок-7--tier-3-crispy">Крок 7 — Forms Tier 3: FormHelper + Layout (Crispy)</a>
-9. <a href="#крок-8--context-processor">Крок 8 — Sidebar Context Processor</a>
-10. <a href="#крок-9--components">Крок 9 — Components (pagination, empty_state, modal)</a>
-11. <a href="#структура-файлів">Структура файлів проєкту</a></p>
+<p><strong>Архітектурний фундамент</strong> <em>(читати перед кодом)</em></p>
+<ul>
+<li><a href="#01--template-soup">01 · TEMPLATE SOUP — проблема дублювання HTML</a></li>
+<li><a href="#02--template-inheritance">02 · TEMPLATE INHERITANCE — 3-рівнева ієрархія</a></li>
+<li><a href="#03--forms-evolution">03 · FORMS EVOLUTION — 3 рівні рендерингу</a></li>
+<li><a href="#04--formhelper--layout">04 · FORMHELPER + LAYOUT — архітектура crispy</a></li>
+<li><a href="#05--dashboard-architecture">05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context</a></li>
+</ul>
+<p><strong>Покрокова реалізація</strong></p>
+<ol>
+<li><a href="#крок-0--запуск">Крок 0 — Запуск проєкту</a></li>
+<li><a href="#крок-1--settings">Крок 1 — Settings: підключення crispy</a></li>
+<li><a href="#крок-2--basehtml">Крок 2 — Рівень 1: base.html (HTML-оболонка)</a></li>
+<li><a href="#крок-3--layoutsdashboardhtml">Крок 3 — Рівень 2: layouts/dashboard.html (Sidebar + Topbar)</a></li>
+<li><a href="#крок-4--сторінки">Крок 4 — Рівень 3: Сторінки (note_list, note_form...)</a></li>
+<li><a href="#крок-5--tier-1-raw">Крок 5 — Forms Tier 1: form.as_p (Raw Django)</a></li>
+<li><a href="#крок-6--tier-2-manual">Крок 6 — Forms Tier 2: Manual Bootstrap HTML</a></li>
+<li><a href="#крок-7--tier-3-crispy">Крок 7 — Forms Tier 3: FormHelper + Layout (Crispy)</a></li>
+<li><a href="#крок-8--context-processor">Крок 8 — Sidebar Context Processor</a></li>
+<li><a href="#крок-9--components">Крок 9 — Components (pagination, empty_state, modal)</a></li>
+<li><a href="#структура-файлів">Структура файлів проєкту</a></li>
+</ol>
 <hr />
 <h2 id="01--template-soup">01 · TEMPLATE SOUP<a class="headerlink" href="#01--template-soup" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1888,10 +1892,12 @@ Django дозволяє будувати шаблони як дерево: ба�
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>      200 OK  ·  повна HTML сторінка
 </code></pre></div>
 <blockquote>
-<p><strong>Переваги:</strong>
-- Зміна навігації → тільки <code>dashboard.html</code>, всі сторінки оновились
-- Нова сторінка → тільки пишеш <code>{% block content %}</code>, решта безкоштовно
-- Немає дублювання Bootstrap CDN у кожному файлі</p>
+<p><strong>Переваги:</strong></p>
+<ul>
+<li>Зміна навігації → тільки <code>dashboard.html</code>, всі сторінки оновились</li>
+<li>Нова сторінка → тільки пишеш <code>{% block content %}</code>, решта безкоштовно</li>
+<li>Немає дублювання Bootstrap CDN у кожному файлі</li>
+</ul>
 </blockquote>
 <h3 id="порівняння-з-наслідуванням-vs-без">Порівняння: з наслідуванням vs без<a class="headerlink" href="#порівняння-з-наслідуванням-vs-без" title="Permanent link">&para;</a></h3>
 <table>
@@ -2026,11 +2032,13 @@ Django дозволяє будувати шаблони як дерево: ба�
 <a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>  <span class="cm">&lt;!-- ... ще ~60 рядків для priority, notebook, content, tags, is_pinned ... --&gt;</span>
 <a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>Проблеми Tier 2:</strong>
-- 80 рядків HTML тільки для форми
-- При додаванні поля в <code>models.py</code> → вручну дописати у шаблон
-- При зміні Bootstrap-версії → правити кожен шаблон
-- 10 форм у застосунку = 800 рядків дублювання</p>
+<p><strong>Проблеми Tier 2:</strong></p>
+<ul>
+<li>80 рядків HTML тільки для форми</li>
+<li>При додаванні поля в <code>models.py</code> → вручну дописати у шаблон</li>
+<li>При зміні Bootstrap-версії → правити кожен шаблон</li>
+<li>10 форм у застосунку = 800 рядків дублювання</li>
+</ul>
 <blockquote>
 <p><strong>Де цей підхід:</strong> у <code>notes_project</code> (попередній крок) — саме так там написані форми.
 Це нормальний підхід для невеликих проєктів. Crispy — це upgrade для scale.</p>
@@ -2062,22 +2070,26 @@ Django дозволяє будувати шаблони як дерево: ба�
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>{% load crispy_forms_tags %}
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>{% crispy form %}
 </code></pre></div>
-<p><strong>Що генерується автоматично:</strong>
-- <code>&lt;form method="post"&gt;</code> + CSRF токен
-- <code>&lt;div class="mb-3"&gt;</code> для кожного поля
-- <code>&lt;label class="form-label"&gt;</code> з required-зірочкою
-- <code>&lt;input class="form-control"&gt;</code> або <code>&lt;select class="form-select"&gt;</code>
-- <code>&lt;div class="invalid-feedback"&gt;</code> для помилок
-- <code>&lt;div class="form-text"&gt;</code> для help_text
-- <code>&lt;fieldset&gt;</code> з <code>&lt;legend&gt;</code> для Fieldset
-- <code>&lt;div class="row"&gt;</code> для Row, <code>&lt;div class="col-md-4"&gt;</code> для Column</p>
+<p><strong>Що генерується автоматично:</strong></p>
+<ul>
+<li><code>&lt;form method="post"&gt;</code> + CSRF токен</li>
+<li><code>&lt;div class="mb-3"&gt;</code> для кожного поля</li>
+<li><code>&lt;label class="form-label"&gt;</code> з required-зірочкою</li>
+<li><code>&lt;input class="form-control"&gt;</code> або <code>&lt;select class="form-select"&gt;</code></li>
+<li><code>&lt;div class="invalid-feedback"&gt;</code> для помилок</li>
+<li><code>&lt;div class="form-text"&gt;</code> для help_text</li>
+<li><code>&lt;fieldset&gt;</code> з <code>&lt;legend&gt;</code> для Fieldset</li>
+<li><code>&lt;div class="row"&gt;</code> для Row, <code>&lt;div class="col-md-4"&gt;</code> для Column</li>
+</ul>
 <hr />
 <h2 id="04--formhelper--layout">04 · FORMHELPER + LAYOUT<a class="headerlink" href="#04--formhelper--layout" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>FormHelper</strong> — об'єкт, прикріплений до форми, що описує:
-- Атрибути <code>&lt;form&gt;</code> тегу (method, action, id, class)
-- Поведінку рендерингу
-- Layout — структуру та порядок полів</p>
+<p><strong>FormHelper</strong> — об'єкт, прикріплений до форми, що описує:</p>
+<ul>
+<li>Атрибути <code>&lt;form&gt;</code> тегу (method, action, id, class)</li>
+<li>Поведінку рендерингу</li>
+<li>Layout — структуру та порядок полів</li>
+</ul>
 </blockquote>
 <h3 id="архітектура-formhelper">Архітектура FormHelper<a class="headerlink" href="#архітектура-formhelper" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>NoteForm
@@ -2300,9 +2312,11 @@ Gmail, Notion, Linear — всі побудовані на цьому патте
 </tbody>
 </table>
 <blockquote>
-<p><strong>Tier 1 і Tier 2 як код для порівняння</strong> (не як живі URL):
-- Tier 1 (<code>form.as_p</code>): <a href="../README_3/">README_3 — форми без crispy</a>
-- Tier 2 (manual Bootstrap): <a href="../README_2/">README_2</a></p>
+<p><strong>Tier 1 і Tier 2 як код для порівняння</strong> (не як живі URL):</p>
+<ul>
+<li>Tier 1 (<code>form.as_p</code>): <a href="../README_3/">README_3 — форми без crispy</a></li>
+<li>Tier 2 (manual Bootstrap): <a href="../README_2/">README_2</a></li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="крок-1--settings">Крок 1 — Settings<a class="headerlink" href="#крок-1--settings" title="Permanent link">&para;</a></h2>
@@ -2358,12 +2372,14 @@ Django шукає шаблони у двох місцях: <code>DIRS</code> (г
 <hr />
 <h2 id="крок-2--basehtml">Крок 2 — base.html<a class="headerlink" href="#крок-2--basehtml" title="Permanent link">&para;</a></h2>
 <p><strong>Місце:</strong> <code>crispy_notes_project/templates/base.html</code></p>
-<p><code>base.html</code> — HTML-скелет. Тут ТІЛЬКИ:
-- DOCTYPE, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>
-- Bootstrap 5 CDN
-- Bootstrap Icons CDN
-- Глобальний CSS
-- Один <code>{% block body %}</code> — весь застосунок йде сюди</p>
+<p><code>base.html</code> — HTML-скелет. Тут ТІЛЬКИ:</p>
+<ul>
+<li>DOCTYPE, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></li>
+<li>Bootstrap 5 CDN</li>
+<li>Bootstrap Icons CDN</li>
+<li>Глобальний CSS</li>
+<li>Один <code>{% block body %}</code> — весь застосунок йде сюди</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"uk"</span><span class="p">&gt;</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
@@ -2392,12 +2408,14 @@ Django шукає шаблони у двох місцях: <code>DIRS</code> (г
 <hr />
 <h2 id="крок-3--layoutsdashboardhtml">Крок 3 — layouts/dashboard.html<a class="headerlink" href="#крок-3--layoutsdashboardhtml" title="Permanent link">&para;</a></h2>
 <p><strong>Місце:</strong> <code>crispy_notes_project/templates/layouts/dashboard.html</code></p>
-<p>Рівень 2 ієрархії. Він:
-- Extends <code>base.html</code>
-- Заповнює <code>{% block body %}</code> повною Dashboard-розміткою
-- Надає два слоти для дочірніх шаблонів:
-  - <code>{% block topbar_title %}</code> — заголовок у topbar
-  - <code>{% block content %}</code> — основний контент сторінки</p>
+<p>Рівень 2 ієрархії. Він:</p>
+<ul>
+<li>Extends <code>base.html</code></li>
+<li>Заповнює <code>{% block body %}</code> повною Dashboard-розміткою</li>
+<li>Надає два слоти для дочірніх шаблонів:</li>
+<li><code>{% block topbar_title %}</code> — заголовок у topbar</li>
+<li><code>{% block content %}</code> — основний контент сторінки</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>{% extends 'base.html' %}
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>{% load static %}
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>

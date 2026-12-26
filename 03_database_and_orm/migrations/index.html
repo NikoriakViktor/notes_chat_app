@@ -5324,10 +5324,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w">   </span><span class="c1"># генерує файл зміни</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>migrate<span class="w">          </span><span class="c1"># застосовує SQL до БД</span>
 </code></pre></div></p>
-<p>Переваги:
-- Версійний контроль схеми (git history)
-- Автоматичне застосування на нових середовищах
-- Механізм відкоту (<code>migrate app 0003</code>)</p>
+<p>Переваги:</p>
+<ul>
+<li>Версійний контроль схеми (git history)</li>
+<li>Автоматичне застосування на нових середовищах</li>
+<li>Механізм відкоту (<code>migrate app 0003</code>)</li>
+</ul>
 <hr />
 <h2 id="workflow">Workflow<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>models.py (зміна) → makemigrations → 0005_add_is_archived.py → migrate → БД
@@ -5400,9 +5402,11 @@
 <a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>        <span class="p">),</span>
 <a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>    <span class="p">]</span>
 </code></pre></div>
-<p><strong>Ключові частини:</strong>
-- <code>dependencies</code> — список міграцій які мають бути застосовані перед цією
-- <code>operations</code> — список змін: <code>CreateModel</code>, <code>AddField</code>, <code>AlterField</code>, <code>DeleteModel</code>, <code>AddIndex</code></p>
+<p><strong>Ключові частини:</strong></p>
+<ul>
+<li><code>dependencies</code> — список міграцій які мають бути застосовані перед цією</li>
+<li><code>operations</code> — список змін: <code>CreateModel</code>, <code>AddField</code>, <code>AlterField</code>, <code>DeleteModel</code>, <code>AddIndex</code></li>
+</ul>
 <hr />
 <h2 id="поточні-міграції-notes_chat_app">Поточні міграції notes_chat_app<a class="headerlink" href="#поточні-міграції-notes_chat_app" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>notes_app/migrations/

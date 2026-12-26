@@ -6113,13 +6113,15 @@ This document is a general overview of Django architecture. For a detailed study
 <h2 id="1-what-django-is-and-why-it-is-a-framework">1. What Django is and why it is a framework<a class="headerlink" href="#1-what-django-is-and-why-it-is-a-framework" title="Permanent link">&para;</a></h2>
 <p>A <strong>framework</strong> is not a library. A library gives you tools that you call.
 A framework <strong>calls your code</strong> according to established rules (Inversion of Control).</p>
-<p>Django provides:
-- ready-made HTTP request handling
-- an ORM for working with the database
-- an authentication system
-- an admin panel out of the box
-- protection against XSS, CSRF, SQL injection
-- a migration system</p>
+<p>Django provides:</p>
+<ul>
+<li>ready-made HTTP request handling</li>
+<li>an ORM for working with the database</li>
+<li>an authentication system</li>
+<li>an admin panel out of the box</li>
+<li>protection against XSS, CSRF, SQL injection</li>
+<li>a migration system</li>
+</ul>
 <p>You write: <strong>models</strong> (DB schema), <strong>views</strong> (HTTP orchestration), <strong>templates</strong> (HTML), <strong>services</strong> (business logic), <strong>selectors</strong> (reading data). Django does everything else itself.</p>
 <h3 id="django-vs-flask-vs-fastapi">Django vs Flask vs FastAPI<a class="headerlink" href="#django-vs-flask-vs-fastapi" title="Permanent link">&para;</a></h3>
 <table>
@@ -6244,9 +6246,11 @@ A framework <strong>calls your code</strong> according to established rules (Inv
 <h3 id="step-2-middleware-inbound-path--top-to-bottom">Step 2: Middleware (inbound path — top to bottom)<a class="headerlink" href="#step-2-middleware-inbound-path--top-to-bottom" title="Permanent link">&para;</a></h3>
 <p>Imagine that middleware is a <strong>series of checkpoints</strong> (or layers) that every user request passes through, one after another, before it reaches your main program.</p>
 <p>The order of these checkpoints is critical, because one checkpoint usually depends on the results of the previous one.</p>
-<p>Here is how it works:
-1. <strong><code>SessionMiddleware</code></strong> is like a security guard who checks the visitor and pulls out their "ID ticket" (the session data).
-2. <strong><code>AuthenticationMiddleware</code></strong> is like an administrator who takes that ticket, looks it up in the database, and determines <strong>exactly who</strong> has arrived (authenticates the user).</p>
+<p>Here is how it works:</p>
+<ol>
+<li><strong><code>SessionMiddleware</code></strong> is like a security guard who checks the visitor and pulls out their "ID ticket" (the session data).</li>
+<li><strong><code>AuthenticationMiddleware</code></strong> is like an administrator who takes that ticket, looks it up in the database, and determines <strong>exactly who</strong> has arrived (authenticates the user).</li>
+</ol>
 <p>If the administrator (<code>AuthenticationMiddleware</code>) tries to recognize the user <em>before</em> the guard (<code>SessionMiddleware</code>) has handed out the ticket, they simply won't know whom to look for. That is why session handling must always come higher in the list.</p>
 <p>This is configured in your project's main configuration file — <code>settings.py</code>. That file contains a special list called <code>MIDDLEWARE</code>. To add, remove, or reorder middleware, you simply edit this list, placing the dotted paths to them in the required order from top to bottom.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># settings.py</span>
@@ -6317,10 +6321,12 @@ The router reads your <code>urlpatterns</code> list strictly from top to bottom 
 <h3 id="step-5-orm--database">Step 5: ORM → Database<a class="headerlink" href="#step-5-orm--database" title="Permanent link">&para;</a></h3>
 <p>Imagine that the <strong>ORM</strong> is your personal <strong>translator-assistant</strong>.</p>
 <p>You give it an instruction in plain Python (<code>Book.objects.get(pk=42)</code>), and it instantly translates it into the database's language — SQL.</p>
-<p>Here is how it works under the hood:
-1. <strong><code>Book.objects</code></strong> — you are addressing the database, specifically the table of books.
-2. <strong><code>get(...)</code></strong> — you give the command to find strictly <em>only one</em> specific record.
-3. <strong><code>pk=42</code></strong> — <code>pk</code> means "primary key". The ORM understands that it needs to find the book whose unique identifier (<code>id</code>) equals 42.</p>
+<p>Here is how it works under the hood:</p>
+<ol>
+<li><strong><code>Book.objects</code></strong> — you are addressing the database, specifically the table of books.</li>
+<li><strong><code>get(...)</code></strong> — you give the command to find strictly <em>only one</em> specific record.</li>
+<li><strong><code>pk=42</code></strong> — <code>pk</code> means "primary key". The ORM understands that it needs to find the book whose unique identifier (<code>id</code>) equals 42.</li>
+</ol>
 <p>The database finds the required row and returns it. The ORM then automatically wraps that row in a convenient Python object, <code>book</code>. Now your View has all the data about the book and can pass it on to be displayed on the page.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">book</span> <span class="o">=</span> <span class="n">Book</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># Generates: SELECT "books_book"."id", "books_book"."title", ... </span>
@@ -6362,18 +6368,24 @@ The router reads your <code>urlpatterns</code> list strictly from top to bottom 
 <p>Imagine that a <strong>Model</strong> is the blueprint of a database table, and the <strong>ORM</strong> is your personal translator that turns Python code into SQL queries. One class equals one table.</p>
 <p>Here is what actually happens under the hood of your code:</p>
 <p><strong>1. Field types (Fields)</strong>
-Each class attribute is a column in the database table.
-*   <code>CharField</code> and <code>EmailField</code>: Create text columns. <code>EmailField</code> additionally checks whether the text is a valid email address, and <code>unique=True</code> guarantees that the database will never contain two authors with the same email.
-*   <code>DateTimeField(auto_now_add=True)</code>: Django automatically records the exact date and time when the record is created; you don't need to pass this value manually.
-*   <code>DecimalField</code>: A special field for financial data (prices) that preserves the precision of arithmetic operations, unlike ordinary floating-point numbers.</p>
+Each class attribute is a column in the database table.</p>
+<ul>
+<li><code>CharField</code> and <code>EmailField</code>: Create text columns. <code>EmailField</code> additionally checks whether the text is a valid email address, and <code>unique=True</code> guarantees that the database will never contain two authors with the same email.</li>
+<li><code>DateTimeField(auto_now_add=True)</code>: Django automatically records the exact date and time when the record is created; you don't need to pass this value manually.</li>
+<li><code>DecimalField</code>: A special field for financial data (prices) that preserves the precision of arithmetic operations, unlike ordinary floating-point numbers.</li>
+</ul>
 <p><strong>2. Relationships between tables (ForeignKey)</strong>
-The line <code>author = models.ForeignKey(...)</code> creates a "one-to-many" relationship — one author can have many books.
-*   <code>on_delete=models.CASCADE</code>: Protects the integrity of the database. If you delete an author, Django automatically (in a cascade) deletes all of their books so that they are not left "hanging" without an owner.
-*   <code>related_name='books'</code>: This is the magic of reverse lookup. Thanks to it, you can take an author object and write <code>author.books.all()</code> to instantly get a list of all their works.</p>
+The line <code>author = models.ForeignKey(...)</code> creates a "one-to-many" relationship — one author can have many books.</p>
+<ul>
+<li><code>on_delete=models.CASCADE</code>: Protects the integrity of the database. If you delete an author, Django automatically (in a cascade) deletes all of their books so that they are not left "hanging" without an owner.</li>
+<li><code>related_name='books'</code>: This is the magic of reverse lookup. Thanks to it, you can take an author object and write <code>author.books.all()</code> to instantly get a list of all their works.</li>
+</ul>
 <p><strong>3. Metadata (the Meta class)</strong>
-The <code>Meta</code> class contains model settings that are not table fields.
-*   <code>ordering = ['name']</code>: Tells the database to always return the list of authors sorted alphabetically by default.
-*   <code>db_table = 'library_authors'</code>: By default, Django would name the table <code>appname_author</code>. This parameter lets you set your own table name in the DBMS explicitly.</p>
+The <code>Meta</code> class contains model settings that are not table fields.</p>
+<ul>
+<li><code>ordering = ['name']</code>: Tells the database to always return the list of authors sorted alphabetically by default.</li>
+<li><code>db_table = 'library_authors'</code>: By default, Django would name the table <code>appname_author</code>. This parameter lets you set your own table name in the DBMS explicitly.</li>
+</ul>
 <p><strong>4. The <code>__str__</code> method</strong>
 Instead of showing the system-generated and unhelpful <code>&lt;Author object (1)&gt;</code> in the admin panel, this method tells Django to display the object in a human-friendly way — simply by printing the author's name.</p>
 <h3 id="defining-a-model">Defining a model<a class="headerlink" href="#defining-a-model" title="Permanent link">&para;</a></h3>

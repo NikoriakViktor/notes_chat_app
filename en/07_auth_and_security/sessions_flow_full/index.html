@@ -5264,11 +5264,13 @@
         int user_id FK
         int group_id FK
     }</code></pre>
-<p><strong>Explaining the relationships:</strong>
-- <code>user_id FK</code> — every note has an owner (required)
-- <code>group_id FK</code> — a note may belong to a group (optional, null allowed)
-- If <code>group_id = NULL</code> → a personal note
-- If <code>group_id = 5</code> → a group note, visible to all members of group 5</p>
+<p><strong>Explaining the relationships:</strong></p>
+<ul>
+<li><code>user_id FK</code> — every note has an owner (required)</li>
+<li><code>group_id FK</code> — a note may belong to a group (optional, null allowed)</li>
+<li>If <code>group_id = NULL</code> → a personal note</li>
+<li>If <code>group_id = 5</code> → a group note, visible to all members of group 5</li>
+</ul>
 <hr />
 <h2 id="4-url-routing-and-djangos-built-in-views">4. URL routing and Django's built-in Views<a class="headerlink" href="#4-url-routing-and-djangos-built-in-views" title="Permanent link">&para;</a></h2>
 <p>Django provides ready-made views for login/logout — you don't need to write them yourself:</p>

@@ -6190,10 +6190,12 @@ HTML — кістяк, CSS — одяг і косметика.
 <hr />
 <h2 id="0-архітектура-frontend-та-конвеєр-рендерингу">0. Архітектура Frontend та Конвеєр Рендерингу<a class="headerlink" href="#0-архітектура-frontend-та-конвеєр-рендерингу" title="Permanent link">&para;</a></h2>
 <h3 id="separation-of-concerns--як-у-backend">Separation of Concerns — як у backend<a class="headerlink" href="#separation-of-concerns--як-у-backend" title="Permanent link">&para;</a></h3>
-<p>У backend ти звик до чіткого розділення відповідальності:
-- <strong>Model</strong> — дані
-- <strong>View</strong> — логіка
-- <strong>Template</strong> — представлення</p>
+<p>У backend ти звик до чіткого розділення відповідальності:</p>
+<ul>
+<li><strong>Model</strong> — дані</li>
+<li><strong>View</strong> — логіка</li>
+<li><strong>Template</strong> — представлення</li>
+</ul>
 <p>У браузері те саме:</p>
 <table>
 <thead>
@@ -6721,9 +6723,11 @@ F12 → вкладка <strong>Styles</strong> (перекреслені пра�
 </blockquote>
 <hr />
 <h2 id="9-css-grid--двовимірна-сіткова-верстка">9. CSS Grid — двовимірна сіткова верстка<a class="headerlink" href="#9-css-grid--двовимірна-сіткова-верстка" title="Permanent link">&para;</a></h2>
-<p>Коли використовувати Grid vs Flexbox — це одне з найважливіших рішень у верстці:
-- <strong>Flexbox</strong>: "у мене є елементи, розстав їх в рядок або стовпець" (1D: навбар, група кнопок, рядок карток)
-- <strong>Grid</strong>: "у мене є сторінка з рядками І колонками одночасно" (2D: дашборд, журнальна верстка, Holy Grail Layout)</p>
+<p>Коли використовувати Grid vs Flexbox — це одне з найважливіших рішень у верстці:</p>
+<ul>
+<li><strong>Flexbox</strong>: "у мене є елементи, розстав їх в рядок або стовпець" (1D: навбар, група кнопок, рядок карток)</li>
+<li><strong>Grid</strong>: "у мене є сторінка з рядками І колонками одночасно" (2D: дашборд, журнальна верстка, Holy Grail Layout)</li>
+</ul>
 <p>Підказка: якщо ти думаєш про рядки І колонки — Grid. Якщо тільки про один напрямок — Flexbox.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c">/* Контейнер */</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="p">.</span><span class="nc">grid-container</span><span class="w"> </span><span class="p">{</span>
@@ -6948,10 +6952,12 @@ F12 → вкладка <strong>Styles</strong> (перекреслені пра�
 <a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><strong>Питання:</strong> Скільки блоків у рядку на планшеті (800px) та моніторі (1200px)?</p>
-<p><strong>Варіанти:</strong>
-- А) Планшет — 1 блок (100%), монітор — 2 блоки (50%)
-- Б) Планшет — 2 блоки (50%), монітор — 3 блоки (33.3%)
-- В) На обох пристроях — 1 блок (col-12 завжди перемагає)</p>
+<p><strong>Варіанти:</strong></p>
+<ul>
+<li>А) Планшет — 1 блок (100%), монітор — 2 блоки (50%)</li>
+<li>Б) Планшет — 2 блоки (50%), монітор — 3 блоки (33.3%)</li>
+<li>В) На обох пристроях — 1 блок (col-12 завжди перемагає)</li>
+</ul>
 <p><strong>Відповідь: Б</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>800px → col-md-6 активний → кожен блок = 6/12 = 50%
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>        6 + 6 = 12 → 2 блоки влазять, 3-й переноситься на новий рядок
@@ -7057,9 +7063,11 @@ F12 → вкладка <strong>Styles</strong> (перекреслені пра�
 <a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a><span class="c">/* sidebar і content — по одній колонці (за замовчуванням) */</span>
 <a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a><span class="c">/* sidebar → колонка 1, content → колонка 2 */</span>
 </code></pre></div>
-<p><strong>Як браузер рахує <code>1fr</code>:</strong>
-1. Фіксований простір: <code>250px</code> + <code>60px</code> + <code>50px</code>
-2. <code>1fr</code> = <strong>весь залишок</strong> viewport — це безпечніше ніж <code>calc(100% - 250px)</code></p>
+<p><strong>Як браузер рахує <code>1fr</code>:</strong></p>
+<ol>
+<li>Фіксований простір: <code>250px</code> + <code>60px</code> + <code>50px</code></li>
+<li><code>1fr</code> = <strong>весь залишок</strong> viewport — це безпечніше ніж <code>calc(100% - 250px)</code></li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>+---------------------------------------+
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>|                HEADER                 |  ← 60px, span 2 columns
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>+-----------+---------------------------+
@@ -7337,12 +7345,14 @@ Sidebar стає вище content — вертикальний стек для �
 <a id="__codelineno-47-11" name="__codelineno-47-11" href="#__codelineno-47-11"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </code></pre></div>
 <p><strong>Результат:</strong> Елемент з <code>z-index: 1</code> з контексту B буде <strong>поверх</strong> елемента з <code>z-index: 999</code> з контексту A, тому що контекст B (z-index: 2) вище за контекст A (z-index: 1).</p>
-<p><strong>Що створює новий stacking context:</strong>
-- <code>position</code> + <code>z-index</code> (не <code>auto</code>)
-- <code>opacity &lt; 1</code>
-- <code>transform</code>, <code>filter</code>, <code>clip-path</code>
-- <code>will-change</code>
-- <code>isolation: isolate</code></p>
+<p><strong>Що створює новий stacking context:</strong></p>
+<ul>
+<li><code>position</code> + <code>z-index</code> (не <code>auto</code>)</li>
+<li><code>opacity &lt; 1</code></li>
+<li><code>transform</code>, <code>filter</code>, <code>clip-path</code></li>
+<li><code>will-change</code></li>
+<li><code>isolation: isolate</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="c">/* Ізоляція компонента від глобального z-index */</span>
 <a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="p">.</span><span class="nc">modal-wrapper</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">    </span><span class="k">isolation</span><span class="p">:</span><span class="w"> </span><span class="kc">isolate</span><span class="p">;</span><span class="w">  </span><span class="c">/* ← явно створюємо контекст, захищає від витікання */</span>

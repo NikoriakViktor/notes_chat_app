@@ -6137,10 +6137,12 @@ Don't understand it → you write queries by "trial and error", without knowing 
 </tbody>
 </table>
 <p><strong>Tables, Rows and Columns</strong></p>
-<p>A relational database organizes data into <strong>two-dimensional tables</strong>:
-- <strong>Columns</strong> — define the data type (<code>VARCHAR</code>, <code>INTEGER</code>, <code>BOOLEAN</code>) and impose constraints
-- <strong>Rows (tuples)</strong> — individual records
-- <strong>Table (relation)</strong> — a set of rows with the same structure</p>
+<p>A relational database organizes data into <strong>two-dimensional tables</strong>:</p>
+<ul>
+<li><strong>Columns</strong> — define the data type (<code>VARCHAR</code>, <code>INTEGER</code>, <code>BOOLEAN</code>) and impose constraints</li>
+<li><strong>Rows (tuples)</strong> — individual records</li>
+<li><strong>Table (relation)</strong> — a set of rows with the same structure</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Table: notes_app_note
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>┌────┬──────────────────────┬───────────────┬─────────────┬────────────┐
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│ id │ title                │ status        │ views_count │ user_id    │
@@ -6163,10 +6165,12 @@ Don't understand it → you write queries by "trial and error", without knowing 
 </blockquote>
 <hr />
 <h3 id="primary-key-pk">Primary Key (PK)<a class="headerlink" href="#primary-key-pk" title="Permanent link">&para;</a></h3>
-<p>A <strong>Primary Key</strong> is a unique identifier of a row in a table. It guarantees:
-- Every row is identified unambiguously (no duplicate rows)
-- The value cannot be NULL
-- The value cannot repeat</p>
+<p>A <strong>Primary Key</strong> is a unique identifier of a row in a table. It guarantees:</p>
+<ul>
+<li>Every row is identified unambiguously (no duplicate rows)</li>
+<li>The value cannot be NULL</li>
+<li>The value cannot repeat</li>
+</ul>
 <p>Django automatically adds <code>id</code> as the PK if you have not defined your own:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># This:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
@@ -6801,9 +6805,11 @@ Django always adds <code>id BIGSERIAL PRIMARY KEY</code> if you have not defined
 </code></pre></div>
 <p><strong>Question:</strong> If a Note is deleted, what happens to the comments? If a parent Comment is deleted, what happens to the replies?</p>
 <blockquote>
-<p>Answer:
-- Deleting the Note → <strong>all comments are deleted</strong> (CASCADE)
-- Deleting the parent Comment → <strong>the replies remain</strong>, but <code>parent=NULL</code> (SET_NULL)</p>
+<p>Answer:</p>
+<ul>
+<li>Deleting the Note → <strong>all comments are deleted</strong> (CASCADE)</li>
+<li>Deleting the parent Comment → <strong>the replies remain</strong>, but <code>parent=NULL</code> (SET_NULL)</li>
+</ul>
 </blockquote>
 <h3 id="exercise-3-junction-table">Exercise 3: Junction Table<a class="headerlink" href="#exercise-3-junction-table" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Note</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>

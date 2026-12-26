@@ -5725,16 +5725,20 @@
 are:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>application frameworks
 </code></pre></div>
-<p>They:
-- describe routes,
-- business logic,
-- request handlers,
-- middleware.</p>
-<p>But they do NOT:
-- open TCP sockets directly,
-- do NOT call accept(),
-- do NOT manage epoll/select,
-- do NOT work with the kernel networking stack directly.</p>
+<p>They:</p>
+<ul>
+<li>describe routes,</li>
+<li>business logic,</li>
+<li>request handlers,</li>
+<li>middleware.</li>
+</ul>
+<p>But they do NOT:</p>
+<ul>
+<li>open TCP sockets directly,</li>
+<li>do NOT call accept(),</li>
+<li>do NOT manage epoll/select,</li>
+<li>do NOT work with the kernel networking stack directly.</li>
+</ul>
 <hr />
 <h2 id="who-actually-works-with-the-network">Who actually works with the network?<a class="headerlink" href="#who-actually-works-with-the-network" title="Permanent link">&para;</a></h2>
 <p>The real networking is done by:</p>
@@ -5745,13 +5749,15 @@ are:</p>
 <li>uWSGI</li>
 <li>Daphne</li>
 </ul>
-<p>They are the ones that:
-- open sockets,
-- bind() to a port,
-- listen(),
-- accept(),
-- recv(),
-- send().</p>
+<p>They are the ones that:</p>
+<ul>
+<li>open sockets,</li>
+<li>bind() to a port,</li>
+<li>listen(),</li>
+<li>accept(),</li>
+<li>recv(),</li>
+<li>send().</li>
+</ul>
 <hr />
 <h2 id="architecturally">Architecturally<a class="headerlink" href="#architecturally" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Python App
@@ -5860,14 +5866,16 @@ are:</p>
 </code></pre></div></p>
 <hr />
 <h2 id="what-does-gunicorn-actually-do">What does Gunicorn actually do?<a class="headerlink" href="#what-does-gunicorn-actually-do" title="Permanent link">&para;</a></h2>
-<p>Gunicorn:
-- socket()
-- bind()
-- listen()
-- fork workers
-- accept()
-- recv()
-- passes the request to the Flask/Django app</p>
+<p>Gunicorn:</p>
+<ul>
+<li>socket()</li>
+<li>bind()</li>
+<li>listen()</li>
+<li>fork workers</li>
+<li>accept()</li>
+<li>recv()</li>
+<li>passes the request to the Flask/Django app</li>
+</ul>
 <hr />
 <h2 id="gunicorn-lifecycle">Gunicorn lifecycle<a class="headerlink" href="#gunicorn-lifecycle" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>socket()
@@ -5890,11 +5898,13 @@ are:</p>
 <h2 id="what-does-uvicorn-actually-do">What does Uvicorn actually do?<a class="headerlink" href="#what-does-uvicorn-actually-do" title="Permanent link">&para;</a></h2>
 <p>Uvicorn
 is an async ASGI server.</p>
-<p>It:
-- uses an event loop,
-- epoll/select,
-- non-blocking sockets,
-- asyncio tasks.</p>
+<p>It:</p>
+<ul>
+<li>uses an event loop,</li>
+<li>epoll/select,</li>
+<li>non-blocking sockets,</li>
+<li>asyncio tasks.</li>
+</ul>
 <hr />
 <h2 id="uvicorn-lifecycle">Uvicorn lifecycle<a class="headerlink" href="#uvicorn-lifecycle" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>socket()
@@ -5944,14 +5954,16 @@ is an async ASGI server.</p>
 </code></pre></div>
 <hr />
 <h2 id="what-does-nginx-do">What does Nginx do?<a class="headerlink" href="#what-does-nginx-do" title="Permanent link">&para;</a></h2>
-<p>Nginx:
-- listens on 80/443,
-- TLS/HTTPS,
-- reverse proxy,
-- buffering,
-- static files,
-- load balancing,
-- keep-alive connections.</p>
+<p>Nginx:</p>
+<ul>
+<li>listens on 80/443,</li>
+<li>TLS/HTTPS,</li>
+<li>reverse proxy,</li>
+<li>buffering,</li>
+<li>static files,</li>
+<li>load balancing,</li>
+<li>keep-alive connections.</li>
+</ul>
 <hr />
 <h2 id="why-not-run-fastapiflask-directly">Why NOT run FastAPI/Flask directly?<a class="headerlink" href="#why-not-run-fastapiflask-directly" title="Permanent link">&para;</a></h2>
 <p>Because:</p>
@@ -6041,18 +6053,22 @@ is an async ASGI server.</p>
 <h2 id="the-most-important-conclusion">The most important conclusion<a class="headerlink" href="#the-most-important-conclusion" title="Permanent link">&para;</a></h2>
 <p>A Python framework
 is only the application layer.</p>
-<p>The real networking:
-- sockets,
-- TCP,
-- buffers,
-- event loops,
-- epoll/select,
-- scheduler,
-- kernel wakeups</p>
-<p>is done by:
-- Gunicorn,
-- Uvicorn,
-- the kernel networking stack.</p>
+<p>The real networking:</p>
+<ul>
+<li>sockets,</li>
+<li>TCP,</li>
+<li>buffers,</li>
+<li>event loops,</li>
+<li>epoll/select,</li>
+<li>scheduler,</li>
+<li>kernel wakeups</li>
+</ul>
+<p>is done by:</p>
+<ul>
+<li>Gunicorn,</li>
+<li>Uvicorn,</li>
+<li>the kernel networking stack.</li>
+</ul>
 <h2 id="-1-flask--django-wsgi-architecture">🔥 1. Flask / Django (WSGI) Architecture<a class="headerlink" href="#-1-flask--django-wsgi-architecture" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TB
 

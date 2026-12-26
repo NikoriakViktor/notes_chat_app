@@ -6733,23 +6733,27 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│                        митниця на кордоні                               │
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>└─────────────────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<p><strong>Форма Django — це клас Python</strong> що визначає:
-- Які поля очікуються (структура)
-- Як перевірити кожне поле (валідація)
-- Як перетворити рядок HTTP на Python-тип (coercion)
-- Як відрендерити HTML для браузера (widget)</p>
+<p><strong>Форма Django — це клас Python</strong> що визначає:</p>
+<ul>
+<li>Які поля очікуються (структура)</li>
+<li>Як перевірити кожне поле (валідація)</li>
+<li>Як перетворити рядок HTTP на Python-тип (coercion)</li>
+<li>Як відрендерити HTML для браузера (widget)</li>
+</ul>
 <h3 id="-чому-це-існує">📚 Чому це існує?<a class="headerlink" href="#-чому-це-існує" title="Permanent link">&para;</a></h3>
 <p>HTTP — текстовий протокол. Браузер надсилає <em>все</em> як рядки:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>POST /notes/create/ HTTP/1.1
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>title=My+Note&amp;priority=2&amp;price=abc
 </code></pre></div></p>
-<p>Без форми тобі треба:
-1. Вручну дістати <code>request.POST.get("priority")</code>
-2. Вручну перевірити чи це число: <code>try: int(value) except ...</code>
-3. Вручну перевірити діапазон: <code>if 1 &lt;= priority &lt;= 4</code>
-4. Вручну екранувати від XSS перед показом
-5. Вручну захищати від SQL-ін'єкцій</p>
+<p>Без форми тобі треба:</p>
+<ol>
+<li>Вручну дістати <code>request.POST.get("priority")</code></li>
+<li>Вручну перевірити чи це число: <code>try: int(value) except ...</code></li>
+<li>Вручну перевірити діапазон: <code>if 1 &lt;= priority &lt;= 4</code></li>
+<li>Вручну екранувати від XSS перед показом</li>
+<li>Вручну захищати від SQL-ін'єкцій</li>
+</ol>
 <p>Форма робить <strong>все це автоматично і безпечно</strong>.</p>
 <h3 id="-типова-помилка">❌ Типова помилка<a class="headerlink" href="#-типова-помилка" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ❌ НЕБЕЗПЕЧНО: прямо з POST в ORM — ніколи так не роби!</span>

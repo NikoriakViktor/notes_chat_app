@@ -1726,24 +1726,28 @@ Three levels of form rendering — from <code>{{ form.as_p }}</code> to <code>{%
 </blockquote>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
-<p><strong>Architectural foundation</strong> <em>(read before the code)</em>
-- <a href="#01--template-soup">01 · TEMPLATE SOUP — the problem of duplicated HTML</a>
-- <a href="#02--template-inheritance">02 · TEMPLATE INHERITANCE — a 3-level hierarchy</a>
-- <a href="#03--forms-evolution">03 · FORMS EVOLUTION — 3 levels of rendering</a>
-- <a href="#04--formhelper--layout">04 · FORMHELPER + LAYOUT — crispy architecture</a>
-- <a href="#05--dashboard-architecture">05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context</a></p>
-<p><strong>Step-by-step implementation</strong>
-1. <a href="#step-0--launch">Step 0 — Running the project</a>
-2. <a href="#step-1--settings">Step 1 — Settings: enabling crispy</a>
-3. <a href="#step-2--basehtml">Step 2 — Level 1: base.html (the HTML shell)</a>
-4. <a href="#step-3--layoutsdashboardhtml">Step 3 — Level 2: layouts/dashboard.html (Sidebar + Topbar)</a>
-5. <a href="#step-4--pages">Step 4 — Level 3: Pages (note_list, note_form...)</a>
-6. <a href="#step-5--tier-1-raw">Step 5 — Forms Tier 1: form.as_p (Raw Django)</a>
-7. <a href="#step-6--tier-2-manual">Step 6 — Forms Tier 2: Manual Bootstrap HTML</a>
-8. <a href="#step-7--tier-3-crispy">Step 7 — Forms Tier 3: FormHelper + Layout (Crispy)</a>
-9. <a href="#step-8--context-processor">Step 8 — Sidebar Context Processor</a>
-10. <a href="#step-9--components">Step 9 — Components (pagination, empty_state, modal)</a>
-11. <a href="#file-structure">Project file structure</a></p>
+<p><strong>Architectural foundation</strong> <em>(read before the code)</em></p>
+<ul>
+<li><a href="#01--template-soup">01 · TEMPLATE SOUP — the problem of duplicated HTML</a></li>
+<li><a href="#02--template-inheritance">02 · TEMPLATE INHERITANCE — a 3-level hierarchy</a></li>
+<li><a href="#03--forms-evolution">03 · FORMS EVOLUTION — 3 levels of rendering</a></li>
+<li><a href="#04--formhelper--layout">04 · FORMHELPER + LAYOUT — crispy architecture</a></li>
+<li><a href="#05--dashboard-architecture">05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context</a></li>
+</ul>
+<p><strong>Step-by-step implementation</strong></p>
+<ol>
+<li><a href="#step-0--launch">Step 0 — Running the project</a></li>
+<li><a href="#step-1--settings">Step 1 — Settings: enabling crispy</a></li>
+<li><a href="#step-2--basehtml">Step 2 — Level 1: base.html (the HTML shell)</a></li>
+<li><a href="#step-3--layoutsdashboardhtml">Step 3 — Level 2: layouts/dashboard.html (Sidebar + Topbar)</a></li>
+<li><a href="#step-4--pages">Step 4 — Level 3: Pages (note_list, note_form...)</a></li>
+<li><a href="#step-5--tier-1-raw">Step 5 — Forms Tier 1: form.as_p (Raw Django)</a></li>
+<li><a href="#step-6--tier-2-manual">Step 6 — Forms Tier 2: Manual Bootstrap HTML</a></li>
+<li><a href="#step-7--tier-3-crispy">Step 7 — Forms Tier 3: FormHelper + Layout (Crispy)</a></li>
+<li><a href="#step-8--context-processor">Step 8 — Sidebar Context Processor</a></li>
+<li><a href="#step-9--components">Step 9 — Components (pagination, empty_state, modal)</a></li>
+<li><a href="#file-structure">Project file structure</a></li>
+</ol>
 <hr />
 <h2 id="01--template-soup">01 · TEMPLATE SOUP<a class="headerlink" href="#01--template-soup" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1888,10 +1892,12 @@ Django lets you build templates as a tree: the parent defines the structure, the
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>      200 OK  ·  a full HTML page
 </code></pre></div>
 <blockquote>
-<p><strong>Advantages:</strong>
-- A navigation change → only <code>dashboard.html</code>, all pages are updated
-- A new page → you only write <code>{% block content %}</code>, the rest comes for free
-- No duplication of the Bootstrap CDN in every file</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>A navigation change → only <code>dashboard.html</code>, all pages are updated</li>
+<li>A new page → you only write <code>{% block content %}</code>, the rest comes for free</li>
+<li>No duplication of the Bootstrap CDN in every file</li>
+</ul>
 </blockquote>
 <h3 id="comparison-with-inheritance-vs-without">Comparison: with inheritance vs without<a class="headerlink" href="#comparison-with-inheritance-vs-without" title="Permanent link">&para;</a></h3>
 <table>
@@ -2026,11 +2032,13 @@ Validation <strong>works</strong>, but it looks bad.</p>
 <a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>  <span class="cm">&lt;!-- ... another ~60 lines for priority, notebook, content, tags, is_pinned ... --&gt;</span>
 <a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
-<p><strong>Problems with Tier 2:</strong>
-- 80 lines of HTML just for the form
-- When you add a field in <code>models.py</code> → you have to add it to the template by hand
-- When the Bootstrap version changes → edit every template
-- 10 forms in the application = 800 lines of duplication</p>
+<p><strong>Problems with Tier 2:</strong></p>
+<ul>
+<li>80 lines of HTML just for the form</li>
+<li>When you add a field in <code>models.py</code> → you have to add it to the template by hand</li>
+<li>When the Bootstrap version changes → edit every template</li>
+<li>10 forms in the application = 800 lines of duplication</li>
+</ul>
 <blockquote>
 <p><strong>Where this approach is used:</strong> in <code>notes_project</code> (the previous step) — that's exactly how the forms are written there.
 It's a perfectly fine approach for small projects. Crispy is an upgrade for scale.</p>
@@ -2062,22 +2070,26 @@ It's a perfectly fine approach for small projects. Crispy is an upgrade for scal
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>{% load crispy_forms_tags %}
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>{% crispy form %}
 </code></pre></div>
-<p><strong>What gets generated automatically:</strong>
-- <code>&lt;form method="post"&gt;</code> + the CSRF token
-- <code>&lt;div class="mb-3"&gt;</code> for every field
-- <code>&lt;label class="form-label"&gt;</code> with the required asterisk
-- <code>&lt;input class="form-control"&gt;</code> or <code>&lt;select class="form-select"&gt;</code>
-- <code>&lt;div class="invalid-feedback"&gt;</code> for errors
-- <code>&lt;div class="form-text"&gt;</code> for help_text
-- <code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code> for a Fieldset
-- <code>&lt;div class="row"&gt;</code> for a Row, <code>&lt;div class="col-md-4"&gt;</code> for a Column</p>
+<p><strong>What gets generated automatically:</strong></p>
+<ul>
+<li><code>&lt;form method="post"&gt;</code> + the CSRF token</li>
+<li><code>&lt;div class="mb-3"&gt;</code> for every field</li>
+<li><code>&lt;label class="form-label"&gt;</code> with the required asterisk</li>
+<li><code>&lt;input class="form-control"&gt;</code> or <code>&lt;select class="form-select"&gt;</code></li>
+<li><code>&lt;div class="invalid-feedback"&gt;</code> for errors</li>
+<li><code>&lt;div class="form-text"&gt;</code> for help_text</li>
+<li><code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code> for a Fieldset</li>
+<li><code>&lt;div class="row"&gt;</code> for a Row, <code>&lt;div class="col-md-4"&gt;</code> for a Column</li>
+</ul>
 <hr />
 <h2 id="04--formhelper--layout">04 · FORMHELPER + LAYOUT<a class="headerlink" href="#04--formhelper--layout" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>FormHelper</strong> is an object attached to the form that describes:
-- The attributes of the <code>&lt;form&gt;</code> tag (method, action, id, class)
-- The rendering behavior
-- The Layout — the structure and order of the fields</p>
+<p><strong>FormHelper</strong> is an object attached to the form that describes:</p>
+<ul>
+<li>The attributes of the <code>&lt;form&gt;</code> tag (method, action, id, class)</li>
+<li>The rendering behavior</li>
+<li>The Layout — the structure and order of the fields</li>
+</ul>
 </blockquote>
 <h3 id="formhelper-architecture">FormHelper architecture<a class="headerlink" href="#formhelper-architecture" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>NoteForm
@@ -2300,9 +2312,11 @@ But passing them from every view by hand is duplication:</p>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Tier 1 and Tier 2 as code for comparison</strong> (not as live URLs):
-- Tier 1 (<code>form.as_p</code>): <a href="../README_3/">README_3 — forms without crispy</a>
-- Tier 2 (manual Bootstrap): <a href="../README_2/">README_2</a></p>
+<p><strong>Tier 1 and Tier 2 as code for comparison</strong> (not as live URLs):</p>
+<ul>
+<li>Tier 1 (<code>form.as_p</code>): <a href="../README_3/">README_3 — forms without crispy</a></li>
+<li>Tier 2 (manual Bootstrap): <a href="../README_2/">README_2</a></li>
+</ul>
 </blockquote>
 <hr />
 <h2 id="step-1--settings">Step 1 — Settings<a class="headerlink" href="#step-1--settings" title="Permanent link">&para;</a></h2>
@@ -2358,12 +2372,14 @@ Django looks for templates in two places: <code>DIRS</code> (global) and <code>A
 <hr />
 <h2 id="step-2--basehtml">Step 2 — base.html<a class="headerlink" href="#step-2--basehtml" title="Permanent link">&para;</a></h2>
 <p><strong>Location:</strong> <code>crispy_notes_project/templates/base.html</code></p>
-<p><code>base.html</code> is the HTML skeleton. It contains ONLY:
-- DOCTYPE, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>
-- Bootstrap 5 CDN
-- Bootstrap Icons CDN
-- Global CSS
-- A single <code>{% block body %}</code> — the whole application goes here</p>
+<p><code>base.html</code> is the HTML skeleton. It contains ONLY:</p>
+<ul>
+<li>DOCTYPE, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></li>
+<li>Bootstrap 5 CDN</li>
+<li>Bootstrap Icons CDN</li>
+<li>Global CSS</li>
+<li>A single <code>{% block body %}</code> — the whole application goes here</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"uk"</span><span class="p">&gt;</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
@@ -2392,12 +2408,14 @@ It is responsible only for: "I am a correct HTML5 document with Bootstrap".</p>
 <hr />
 <h2 id="step-3--layoutsdashboardhtml">Step 3 — layouts/dashboard.html<a class="headerlink" href="#step-3--layoutsdashboardhtml" title="Permanent link">&para;</a></h2>
 <p><strong>Location:</strong> <code>crispy_notes_project/templates/layouts/dashboard.html</code></p>
-<p>Level 2 of the hierarchy. It:
-- Extends <code>base.html</code>
-- Fills <code>{% block body %}</code> with the full Dashboard markup
-- Provides two slots for child templates:
-  - <code>{% block topbar_title %}</code> — the title in the topbar
-  - <code>{% block content %}</code> — the main page content</p>
+<p>Level 2 of the hierarchy. It:</p>
+<ul>
+<li>Extends <code>base.html</code></li>
+<li>Fills <code>{% block body %}</code> with the full Dashboard markup</li>
+<li>Provides two slots for child templates:</li>
+<li><code>{% block topbar_title %}</code> — the title in the topbar</li>
+<li><code>{% block content %}</code> — the main page content</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>{% extends 'base.html' %}
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>{% load static %}
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>

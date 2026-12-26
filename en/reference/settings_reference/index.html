@@ -2094,9 +2094,11 @@ See <a href="../../TROUBLESHOOTING/">TROUBLESHOOTING.md</a>.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Docker services:</strong>
-- <code>celery-worker</code> — <code>celery -A notes_project worker -l info --concurrency=2</code>
-- <code>celery-beat</code> — <code>celery -A notes_project beat -l info</code> (always 1 instance)</p>
+<p><strong>Docker services:</strong></p>
+<ul>
+<li><code>celery-worker</code> — <code>celery -A notes_project worker -l info --concurrency=2</code></li>
+<li><code>celery-beat</code> — <code>celery -A notes_project beat -l info</code> (always 1 instance)</li>
+</ul>
 <p><strong>Email in dev:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">EMAIL_BACKEND</span> <span class="o">=</span> <span class="s1">'django.core.mail.backends.console.EmailBackend'</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># Email is printed to the web container's stdout — it is not actually sent</span>
@@ -2110,9 +2112,11 @@ See <a href="../../TROUBLESHOOTING/">TROUBLESHOOTING.md</a>.</p>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Django finds &lt;app&gt;/static/ automatically</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[]</span>
 </code></pre></div>
-<p><strong>How static files are served:</strong>
-- Dev: Django serves them itself (automatically, because <code>DEBUG=True</code>)
-- Production: nginx → <code>/staticfiles/</code> volume (without Django)</p>
+<p><strong>How static files are served:</strong></p>
+<ul>
+<li>Dev: Django serves them itself (automatically, because <code>DEBUG=True</code>)</li>
+<li>Production: nginx → <code>/staticfiles/</code> volume (without Django)</li>
+</ul>
 <hr />
 <h2 id="csrf-and-security">CSRF and security<a class="headerlink" href="#csrf-and-security" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ALLOWED_HOSTS — only explicitly allowed domains (not '*'):</span>

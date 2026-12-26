@@ -5726,11 +5726,13 @@ or accepts a domain object → formats it → returns JSON.</p>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">FloodEvent</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="s1">'__all__'</span>
 </code></pre></div>
-<p><strong>What breaks:</strong>
-- A model change → an automatic API change (unexpected for clients)
-- One serializer for reading AND writing → an implicit contract
-- Business fields (for example, <code>created_by</code> as a ForeignKey) leak into the response as an ID
-- Logic in <code>serializer.save()</code> — business logic in the transport layer</p>
+<p><strong>What breaks:</strong></p>
+<ul>
+<li>A model change → an automatic API change (unexpected for clients)</li>
+<li>One serializer for reading AND writing → an implicit contract</li>
+<li>Business fields (for example, <code>created_by</code> as a ForeignKey) leak into the response as an ID</li>
+<li>Logic in <code>serializer.save()</code> — business logic in the transport layer</li>
+</ul>
 <h3 id="when-modelserializer-is-acceptable">When ModelSerializer is acceptable<a class="headerlink" href="#when-modelserializer-is-acceptable" title="Permanent link">&para;</a></h3>
 <p><code>ModelSerializer</code> is fine for simple CRUD endpoints where the model and the API match. For complex workflows — explicit <code>InputSerializer</code> and <code>OutputSerializer</code>.</p>
 <hr />
@@ -5743,10 +5745,12 @@ or accepts a domain object → formats it → returns JSON.</p>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">severity_level</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ChoiceField</span><span class="p">(</span><span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'medium'</span><span class="p">,</span> <span class="s1">'high'</span><span class="p">])</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">detected_at</span>    <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">()</span>
 </code></pre></div>
-<p>The base <code>Serializer</code> (not <code>ModelSerializer</code>) gives an explicit contract:
-- Fields do not depend on the DB schema
-- A model change does not change the API automatically
-- It is immediately clear what is expected from the client</p>
+<p>The base <code>Serializer</code> (not <code>ModelSerializer</code>) gives an explicit contract:</p>
+<ul>
+<li>Fields do not depend on the DB schema</li>
+<li>A model change does not change the API automatically</li>
+<li>It is immediately clear what is expected from the client</li>
+</ul>
 <h3 id="usage-in-a-view">Usage in a View<a class="headerlink" href="#usage-in-a-view" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># apps/flood/views.py</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
@@ -5885,10 +5889,12 @@ or accepts a domain object → formats it → returns JSON.</p>
 </code></pre></div>
 <hr />
 <h2 id="validate--cross-field-validation">validate() — cross-field validation<a class="headerlink" href="#validate--cross-field-validation" title="Permanent link">&para;</a></h2>
-<p><code>validate(self, data)</code> runs after all individual fields have been checked. It is the place for:
-- validating dependencies between fields
-- auto-generating values (slug, token)
-- transforming data before <code>validated_data</code></p>
+<p><code>validate(self, data)</code> runs after all individual fields have been checked. It is the place for:</p>
+<ul>
+<li>validating dependencies between fields</li>
+<li>auto-generating values (slug, token)</li>
+<li>transforming data before <code>validated_data</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">EventRangeInputSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">Serializer</span><span class="p">):</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">end_date</span>   <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>

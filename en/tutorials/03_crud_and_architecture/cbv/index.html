@@ -6378,11 +6378,13 @@ models, forms, selectors, services, templates — no changes at all.</p>
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">pk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'pk'</span><span class="p">)</span>
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="k">return</span> <span class="n">queryset</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>           <span class="c1"># SQL: WHERE id=pk AND user_id=current_user</span>
 </code></pre></div>
-<p>If Alice tries to open Bob's note (<code>/notes/42/</code>):
-- <code>get_queryset()</code> returns <code>Note.objects.filter(user=Alice)</code>
-- <code>get_object()</code> does <code>.get(pk=42)</code> on this queryset
-- SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → nothing found
-- Django raises <code>Note.DoesNotExist</code> → <code>Http404</code></p>
+<p>If Alice tries to open Bob's note (<code>/notes/42/</code>):</p>
+<ul>
+<li><code>get_queryset()</code> returns <code>Note.objects.filter(user=Alice)</code></li>
+<li><code>get_object()</code> does <code>.get(pk=42)</code> on this queryset</li>
+<li>SQL: <code>SELECT * FROM note WHERE id=42 AND user_id=&lt;Alice_id&gt;</code> → nothing found</li>
+<li>Django raises <code>Note.DoesNotExist</code> → <code>Http404</code></li>
+</ul>
 <p><strong>Alice sees a 404, not Bob's data.</strong></p>
 <h3 id="mro-with-userquerysetmixin">MRO with UserQuerySetMixin<a class="headerlink" href="#mro-with-userquerysetmixin" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteDetailView</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserQuerySetMixin</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">):</span>
@@ -6420,10 +6422,12 @@ models, forms, selectors, services, templates — no changes at all.</p>
 <p>The architecture is preserved: the selector does all the ORM logic. <code>get_queryset()</code> only delegates.</p>
 </blockquote>
 <h3 id="get_context_data--which-data-to-pass-to-the-template"><code>get_context_data()</code> — which data to pass to the template<a class="headerlink" href="#get_context_data--which-data-to-pass-to-the-template" title="Permanent link">&para;</a></h3>
-<p><code>ListView</code> automatically adds to the context:
-- <code>notes</code> (or <code>object_list</code>) — the result of <code>get_queryset()</code>
-- <code>page_obj</code> — if there is pagination
-- <code>is_paginated</code> — a boolean</p>
+<p><code>ListView</code> automatically adds to the context:</p>
+<ul>
+<li><code>notes</code> (or <code>object_list</code>) — the result of <code>get_queryset()</code></li>
+<li><code>page_obj</code> — if there is pagination</li>
+<li><code>is_paginated</code> — a boolean</li>
+</ul>
 <p>We <strong>extend</strong> the context via <code>super()</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_get_filters</span><span class="p">()</span>
@@ -6493,15 +6497,19 @@ models, forms, selectors, services, templates — no changes at all.</p>
 <a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="n">template_name</span> <span class="o">=</span> <span class="s1">'hello_app/note_form.html'</span>
 </code></pre></div>
 <h3 id="what-createview-does-automatically">What <code>CreateView</code> does automatically<a class="headerlink" href="#what-createview-does-automatically" title="Permanent link">&para;</a></h3>
-<p><strong>GET request:</strong>
-1. <code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → an empty form
-2. <code>get_context_data()</code> → adds <code>{'form': form}</code>
-3. Renders the template</p>
-<p><strong>POST request:</strong>
-1. <code>get_form()</code> → a form with <code>data=request.POST</code>
-2. <code>form.is_valid()</code>:
-   - <code>True</code> → calls <code>form_valid(form)</code>
-   - <code>False</code> → calls <code>form_invalid(form)</code> → renders the template with errors</p>
+<p><strong>GET request:</strong></p>
+<ol>
+<li><code>get_form()</code> → <code>form_class(**get_form_kwargs())</code> → an empty form</li>
+<li><code>get_context_data()</code> → adds <code>{'form': form}</code></li>
+<li>Renders the template</li>
+</ol>
+<p><strong>POST request:</strong></p>
+<ol>
+<li><code>get_form()</code> → a form with <code>data=request.POST</code></li>
+<li><code>form.is_valid()</code>:</li>
+<li><code>True</code> → calls <code>form_valid(form)</code></li>
+<li><code>False</code> → calls <code>form_invalid(form)</code> → renders the template with errors</li>
+</ol>
 <h3 id="the-problem-how-to-pass-user-into-the-form">The problem: how to pass <code>user=</code> into the form<a class="headerlink" href="#the-problem-how-to-pass-user-into-the-form" title="Permanent link">&para;</a></h3>
 <p><code>NoteForm.__init__</code> needs <code>user=</code> to filter the QuerySet for the <code>notebook</code> and <code>tags</code> fields.</p>
 <h3 id="the-solution-get_form_kwargs">The solution: <code>get_form_kwargs()</code><a class="headerlink" href="#the-solution-get_form_kwargs" title="Permanent link">&para;</a></h3>
@@ -6568,9 +6576,11 @@ models, forms, selectors, services, templates — no changes at all.</p>
 <li>A search bot crawls links — it would delete every record!</li>
 <li><code>&lt;img src="/notes/42/delete/"&gt;</code> in an email — it would delete on opening!</li>
 </ul>
-<p><strong><code>DeleteView</code> automatically requires POST for the actual deletion:</strong>
-- <code>GET</code> → renders the confirmation page ("Are you sure?")
-- <code>POST</code> → deletes and redirects</p>
+<p><strong><code>DeleteView</code> automatically requires POST for the actual deletion:</strong></p>
+<ul>
+<li><code>GET</code> → renders the confirmation page ("Are you sure?")</li>
+<li><code>POST</code> → deletes and redirects</li>
+</ul>
 <h3 id="form_valid--the-post-confirmation-hook"><code>form_valid()</code> — the POST confirmation hook<a class="headerlink" href="#form_valid--the-post-confirmation-hook" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
 <a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>    <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>

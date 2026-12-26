@@ -5649,15 +5649,19 @@
 <hr />
 <h2 id="practical-exercise">Practical exercise<a class="headerlink" href="#practical-exercise" title="Permanent link">&para;</a></h2>
 <h3 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h3>
-<p>Write an async view that:
-1. Uses <code>sync_to_async</code> to get the list of all active users (<code>User.objects.filter(is_active=True)</code>)
-2. Returns a <code>JsonResponse</code> with the list of names</p>
+<p>Write an async view that:</p>
+<ol>
+<li>Uses <code>sync_to_async</code> to get the list of all active users (<code>User.objects.filter(is_active=True)</code>)</li>
+<li>Returns a <code>JsonResponse</code> with the list of names</li>
+</ol>
 <h3 id="task-2">Task 2<a class="headerlink" href="#task-2" title="Permanent link">&para;</a></h3>
-<p>Write a <code>@sync_to_async</code> function <code>create_order(user_id, product_id, quantity)</code> that:
-- Uses <code>transaction.atomic()</code>
-- Checks that the product exists
-- Creates an <code>Order</code> object
-- Updates the stock quantity</p>
+<p>Write a <code>@sync_to_async</code> function <code>create_order(user_id, product_id, quantity)</code> that:</p>
+<ul>
+<li>Uses <code>transaction.atomic()</code></li>
+<li>Checks that the product exists</li>
+<li>Creates an <code>Order</code> object</li>
+<li>Updates the stock quantity</li>
+</ul>
 <p>Call it from an async view.</p>
 <h3 id="task-3">Task 3<a class="headerlink" href="#task-3" title="Permanent link">&para;</a></h3>
 <p>Explain: why is <code>thread_sensitive=True</code> the default? What can go wrong if ORM queries run in different threads?</p>
