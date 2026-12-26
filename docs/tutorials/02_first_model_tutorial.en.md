@@ -19,6 +19,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · ModelForm — an automatic form from a model](#01--modelform)
 - [02 · The PRG pattern — why redirect after POST](#02--the-prg-pattern)
 - [03 · Django Messages — flash messages](#03--django-messages)
@@ -27,6 +28,7 @@
 - [06 · Django Template Filters and Tags](#06--template-filters-and-tags)
 
 **Step-by-step implementation**
+
 1. [Step 1 — Bootstrap dependencies](#step-1--bootstrap-dependencies)
 2. [Step 2 — base.html — the base template](#step-2--basehtml)
 3. [Step 3 — NoteForm (ModelForm)](#step-3--noteform)
@@ -1344,5 +1346,6 @@ DELETE:  GET  /notes/42/delete/  → note_delete view → confirmation
 Next step: [03 — Domain Design and architecture](03_crud.md) — domain-driven design, the N+1 problem, the selectors/services layers.
 
 Documentation modules:
+
 - [Frontend and Templates](../05_frontend_and_templates/README.md)
 - [Forms and Validation](../04_forms_and_validation/README.md)

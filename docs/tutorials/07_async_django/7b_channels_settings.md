@@ -198,6 +198,7 @@ channels_redis використовує Redis BRPOP з timeout=5
 ```
 
 **Чому це безпечно:**
+
 - `socket_timeout=None` — aioredis не має socket timeout для операцій читання
 - BRPOP може чекати необмежено без помилки
 - `health_check_interval=30` — ping кожні 30 сек щоб з'єднання з Redis не "померло" тихо

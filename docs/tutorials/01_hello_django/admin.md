@@ -86,6 +86,7 @@ http://127.0.0.1:8000/admin/ → Recent actions (права колонка)
 ```
 
 Таблиця `django_admin_log` зберігає:
+
 - хто зробив дію (user)
 - що зробив (added / changed / deleted)
 - який об'єкт (content_type + object_id)

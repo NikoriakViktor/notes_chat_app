@@ -594,11 +594,13 @@ def note_partial(request, note_id: int):
 > Before choosing between DTL and Jinja2, ask yourself: "Does my template require complex logic?" If the answer is "yes", that is a signal the logic is in the wrong place. The right solution is to move the logic into the View, not to switch to Jinja2. If you really need macros, groupby filters, or performance is critical — then Jinja2 is justified.
 
 > When to choose **Jinja2**:
+>
 > - Complex template logic (macros, loops with Python functions, `{{ items|groupby('category') }}`)
 > - Critical performance (Jinja2 compiles to Python bytecode — faster rendering of complex templates)
 > - The team is already familiar with Jinja2 (Flask, FastAPI background)
 >
 > When to stay with **DTL**:
+>
 > - django-admin (ALWAYS DTL — never use Jinja2 for admin templates)
 > - Simple applications where DTL's restrictions do not get in the way
 > - When "no business logic in templates" guarantees matter
@@ -1128,6 +1130,7 @@ def note_list_html(request):
 > The two URLs Ninja generates automatically solve different problems: `/api/docs/` is for developers (interactive testing), `/api/openapi.json` is for tools (Postman, mobile SDK generators, API Gateway). Not a single line of configuration is needed — only type hints and Pydantic schemas.
 
 > Protecting Swagger in production is not an optional recommendation but a security requirement. Protection options:
+>
 > 1. `docs_url=None` — disable it completely
 > 2. Nginx `allow 192.168.1.0/24; deny all;` in front of `/api/docs/` — office network only
 > 3. The Django `@login_required` decorator on the docs URL — authenticated users only

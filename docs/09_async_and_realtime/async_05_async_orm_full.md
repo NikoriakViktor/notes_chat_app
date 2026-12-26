@@ -277,6 +277,7 @@ async def view(request):
 ### Завдання 1
 
 Напиши async view, який:
+
 1. Фільтрує `Article.objects.filter(published=True)` (lazy — безпечно)
 2. Рахує кількість через `acount()`
 3. Отримує перші 5 статей через `async for`
@@ -289,6 +290,7 @@ async def view(request):
 ### Завдання 3
 
 Напиши функцію `create_article_async(title, content)`, яка:
+
 - Створює `Article` об'єкт
 - Зберігає його через `asave()`
 - Повертає `article.id`

@@ -191,6 +191,7 @@ class TagAdmin(admin.ModelAdmin):
 На цьому кроці ми використовуємо стандартний `django.contrib.admin.ModelAdmin`.
 
 У **Кроці 4 (Templates і Forms)** буде:
+
 - `django-unfold` — Tailwind-стилізований admin замість стандартного
 - `UNFOLD` config у settings.py (sidebar navigation, icons, branding)
 - Ре-реєстрація `User` і `Group` через Unfold форми

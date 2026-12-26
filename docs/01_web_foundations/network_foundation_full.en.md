@@ -136,11 +136,13 @@ TCP (Transmission Control Protocol) provides **guaranteed and ordered** delivery
 ### How it works
 
 Data is split into **packets** (chunks). Each packet:
+
 - has a sequence number
 - may travel along different routes across the Internet
 - may arrive out of order
 
 TCP on the receiving side:
+
 - checks the sequence numbers
 - requests retransmission of lost packets
 - reassembles the packets in the correct order
@@ -284,6 +286,7 @@ HTTP is **stateless** by nature — it has no memory. Every request is completel
 Through **cookies** and **sessions**:
 
 **The flow:**
+
 1. You send `POST /login/` with your username/password
 2. The server checks the data and creates a **session** in the database with a unique ID
 3. The server sends a response with the header `Set-Cookie: sessionid=abc123`

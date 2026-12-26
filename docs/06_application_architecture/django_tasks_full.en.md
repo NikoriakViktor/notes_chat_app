@@ -183,6 +183,7 @@ def process_flood_task(event_id: int):
 ```
 
 **Problems:**
+
 - The logic cannot be called from a View or the CLI without Celery
 - It cannot be tested without starting a worker
 - On retry, the whole pipeline runs again

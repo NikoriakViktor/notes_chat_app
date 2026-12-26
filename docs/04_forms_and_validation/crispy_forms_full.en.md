@@ -112,6 +112,7 @@ That's it! The form is rendered with Bootstrap 5: `form-control`, `form-label`, 
 ### Step 3: FormHelper — describing the form from Python
 
 Without FormHelper, crispy just adds Bootstrap classes. With FormHelper, you describe:
+
 - the form method (`POST`/`GET`)
 - the order and structure of the fields (Layout)
 - the Submit button
@@ -162,6 +163,7 @@ def contact(request):
 ### Step 4: Check that everything works
 
 After the first run, make sure that:
+
 - The form looks like Bootstrap (label + input + button)
 - Red validation errors appear automatically on an empty submit
 - There is no `ModuleNotFoundError: No module named 'crispy_forms'`

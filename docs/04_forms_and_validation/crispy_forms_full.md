@@ -112,6 +112,7 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 ### Крок 3: FormHelper — описуємо форму з Python
 
 Без FormHelper crispy просто додає Bootstrap-класи. З FormHelper — ти описуєш:
+
 - метод форми (`POST`/`GET`)
 - порядок і структуру полів (Layout)
 - кнопку Submit
@@ -162,6 +163,7 @@ def contact(request):
 ### Крок 4: Перевір що все працює
 
 Після першого запуску переконайся:
+
 - Форма виглядає як Bootstrap (label + input + кнопка)
 - Червоні помилки валідації з'являються автоматично при порожньому submit
 - Немає `ModuleNotFoundError: No module named 'crispy_forms'`

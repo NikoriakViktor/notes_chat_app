@@ -114,6 +114,7 @@ You see the page! 🎉
 | [DJANGO_ADMIN_UNFOLD.md](../../05_frontend_and_templates/django_admin_unfold_full.md) | 2171 | 7 | Django Admin + Unfold: AdminSite, ModelAdmin, Dashboard, Widgets, Filters, Caching |
 
 **Practical projects:**
+
 - [README_2 — Bootstrap Notes](../../tutorials/README_2.md) — CRUD notes: Navbar, Card Grid, Forms, Messages, Debug Toolbar
 - [The notes_chat_app repository README](https://github.com/NikoriakViktor/notes_chat_app#readme) — Notes CRUD with `django-crispy-forms` FormHelper+Layout, a SaaS Dashboard (`layouts/` + `components/`), a comparison of 3 levels of form rendering
 
@@ -257,6 +258,7 @@ You see the page! 🎉
 ## 🗺️ The reader's path — A detailed guide
 
 > **How to use this path:**
+>
 > - Go through the steps in order — each step builds on the previous one
 > - For each step: **read** → **write the code by hand** → **open it in the browser** → **play with DevTools**
 > - Don't move on to the next step until you can explain the previous one "in simple words"
@@ -488,6 +490,7 @@ HTML_BASICS ──────────────────► CSS_BASICS
 ```
 
 **Where there are cross-references between files:**
+
 - `CSS_BASICS.md §11b` → the Bootstrap breakpoints table in detail in `BOOTSTRAP_5.md §3`
 - `CSS_BASICS.md §11b` → Bootstrap utilities → `BOOTSTRAP_5.md §4`
 - `DJANGO_NINJA_TEMPLATES.md §5` → the full HTMX lifecycle → `ADVANCED_TEMPLATES.md §7`

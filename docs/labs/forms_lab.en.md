@@ -153,6 +153,7 @@ class Tag(models.Model):
 ```
 
 **Evaluate:**
+
 - What happens with Option A if someone bypasses the form and calls `Tag.objects.create(...)` directly with a duplicate?
 - What happens with Option B if the form has no `try/except IntegrityError`?
 - Find in `notes_app/models.py` which option (or both) is implemented.
@@ -165,6 +166,7 @@ class Tag(models.Model):
 Notes Chat App uses `ModelForm` for most forms.
 
 **Evaluate:**
+
 - Find a form in `forms.py` that is **not** a `ModelForm`. Why is it not a ModelForm?
 - When is `Form` (without a Model) the right choice?
 - What would it cost to rewrite `ShareForm` as a `ModelForm`? What would get more complicated?
@@ -191,6 +193,7 @@ def create_note(user, title, content, ...):
 ```
 
 **Evaluate:**
+
 - What happens if an API endpoint or a management command calls `create_note` directly (without the form)?
 - Where is `title` validation implemented in Notes Chat App? Find it in `forms.py`.
 - When is validation in the service **mandatory**?

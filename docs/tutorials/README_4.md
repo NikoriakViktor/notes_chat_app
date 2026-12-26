@@ -302,6 +302,7 @@ def get_object(self, queryset=None):
 ```
 
 Якщо Alice намагається відкрити нотатку Bob'а (`/notes/42/`):
+
 - `get_queryset()` повертає `Note.objects.filter(user=Alice)`
 - `get_object()` робить `.get(pk=42)` на цьому queryset
 - SQL: `SELECT * FROM note WHERE id=42 AND user_id=<Alice_id>` → нічого не знайдено
@@ -361,6 +362,7 @@ def get_queryset(self):
 ### `get_context_data()` — які дані передати у шаблон
 
 `ListView` автоматично додає у контекст:
+
 - `notes` (або `object_list`) — результат `get_queryset()`
 - `page_obj` — якщо є пагінація
 - `is_paginated` — boolean
@@ -462,11 +464,13 @@ class NoteCreateView(LoginRequiredMixin, CreateView):
 ### Що `CreateView` робить автоматично
 
 **GET запит:**
+
 1. `get_form()` → `form_class(**get_form_kwargs())` → порожня форма
 2. `get_context_data()` → додає `{'form': form}`
 3. Рендерить шаблон
 
 **POST запит:**
+
 1. `get_form()` → форма з `data=request.POST`
 2. `form.is_valid()`:
    - `True` → викликає `form_valid(form)`
@@ -592,6 +596,7 @@ GET /notes/42/delete/   ← Небезпечно!
 - `<img src="/notes/42/delete/">` у листі — видалить при відкритті!
 
 **`DeleteView` автоматично вимагає POST для фактичного видалення:**
+
 - `GET` → рендерить сторінку підтвердження ("Ви впевнені?")
 - `POST` → видаляє і редіректить
 
@@ -1217,6 +1222,7 @@ class NoteForm(forms.ModelForm):
 `novalidate` **вимикає браузерну HTML5 валідацію** (`required`, `minlength`, `type="email"` тощо).
 
 **Чому це правильно:**
+
 - Браузерна валідація виглядає по-різному у Chrome, Firefox, Safari
 - Вона не знає про Django-специфічні правила (наприклад `clean_name()`)
 - Django валідує на сервері: завжди однаково, з вашими повідомленнями про помилки
@@ -1465,6 +1471,7 @@ note_form.html
 ```
 
 > **Посилання для глибшого вивчення Bootstrap форм:**
+>
 > - Bootstrap 5 Forms (§7): [Bootstrap 5](../05_frontend_and_templates/bootstrap_5_full.md)
 > - Django Templates + Bootstrap Forms (§7): [Django Templates + Bootstrap](../05_frontend_and_templates/django_templates_bootstrap_full.md)
 > - crispy-forms (автоматизований Bootstrap рендеринг): [Advanced Templates](../05_frontend_and_templates/advanced_templates_full.md)

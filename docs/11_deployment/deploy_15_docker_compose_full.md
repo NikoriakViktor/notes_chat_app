@@ -5,6 +5,7 @@
 ## Навіщо це потрібно
 
 Django-проєкт — це не один контейнер. Це зазвичай:
+
 - Django app (Gunicorn)
 - PostgreSQL
 - Redis (для Celery або кешування)

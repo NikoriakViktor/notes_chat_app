@@ -64,6 +64,7 @@ Set-Cookie: sessionid=new_val       ← set a cookie
 ```
 
 In Django:
+
 - `return render(request, 'template.html', context)` → 200 OK + HTML body
 - `return redirect('notes_app:note_list')` → 302 Found + Location header
 - `raise Http404` → 404 Not Found
@@ -121,6 +122,7 @@ POST /notes/42/delete/ → delete (Django FBVs often use POST for dangerous acti
 ```
 
 Django automatically returns:
+
 - `404` — if the URL is not found in `urls.py` or on `raise Http404`
 - `403` — if the CSRF token is wrong or on `PermissionDenied`
 - `500` — if there is an unhandled exception in a view (with `DEBUG=False`)
@@ -202,6 +204,7 @@ Browser ←──TLS──→ Server
 ```
 
 **TLS handshake** (happens before the first HTTP request):
+
 1. Browser → Server: "I support TLS 1.3, here are my cipher suites and key share" (ClientHello)
 2. Server → Browser: ServerHello + key share, "Certificate (signed by a CA), public key"
 3. Browser: Verifies the certificate against the system CA store

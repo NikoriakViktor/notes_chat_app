@@ -198,6 +198,7 @@ On an idle WebSocket (nobody writes for > 5 sec):
 ```
 
 **Why this is safe:**
+
 - `socket_timeout=None` — aioredis has no socket timeout for read operations
 - BRPOP can wait indefinitely without an error
 - `health_check_interval=30` — a ping every 30 sec so the connection to Redis doesn't silently "die"

@@ -152,6 +152,7 @@ python manage.py collectstatic --noinput
 ```
 
 `collectstatic` виконується при **кожному** `docker compose up` тому що:
+
 1. При зміні CSS/JS у code → нові файли мають потрапити у volume
 2. При першому запуску staticfiles volume порожній
 3. Це ідемпотентна операція (завжди безпечно виконати)
@@ -215,6 +216,7 @@ exec python -m uvicorn notes_project.asgi:application \
 У реальному `entrypoint.sh` `--reload` додається лише коли `UVICORN_RELOAD=1` (значення за замовчуванням), тому для production достатньо задати `UVICORN_RELOAD=0`. `--workers` у скрипті немає — його треба додати самостійно.
 
 `--reload` у production — антипатерн:
+
 - Uvicorn стежить за файловою системою → зайве навантаження
 - При кожному записі temp файлу або логу → можливий перезапуск
 - Один worker process (не можна використовувати `--workers` з `--reload`)

@@ -78,6 +78,7 @@ exec python -m uvicorn notes_project.asgi:application "$@"
 ## Nginx
 
 Nginx (`nginx:1.27-alpine`) proxies:
+
 - HTTP → `web:8001`
 - WebSocket → `web:8001` (with `proxy_http_version 1.1` + `Upgrade/Connection` headers, `proxy_read_timeout 300s`)
 

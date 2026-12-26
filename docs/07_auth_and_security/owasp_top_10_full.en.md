@@ -24,6 +24,7 @@ What you already have: the main attacks and common mistakes. What this page adds
 **What it is:** A user can perform actions or access data they shouldn't have access to.
 
 **Examples:**
+
 - Alice changes the URL `/notes/42/edit/` to `/notes/43/edit/` and edits Bob's note
 - The `/admin/` URL is accessible without an `is_staff` check
 - An API returns the list of all users instead of only the user's own profile
@@ -38,6 +39,7 @@ note = get_object_or_404(Note, pk=pk, user=request.user)  # only your own
 ```
 
 **In our project:**
+
 - `@login_required` on all views
 - `get_object_or_404(..., user=request.user)` in note_edit, note_delete, etc.
 - Groups: `Q(user=user) | Q(group__in=user_groups)` — you see only your own and group items
@@ -49,6 +51,7 @@ note = get_object_or_404(Note, pk=pk, user=request.user)  # only your own
 **What it is:** Storing or transmitting sensitive data without proper encryption.
 
 **Examples:**
+
 - A password stored in plain text: `password = "secret123"` in the DB
 - HTTP instead of HTTPS → passwords are sent in plain text
 - A weak hashing algorithm (MD5, SHA-1) for passwords
@@ -79,6 +82,7 @@ SECURE_SSL_REDIRECT = True     # HTTP → automatic redirect to HTTPS
 **What it is:** An attacker inserts malicious code into a request, and it is executed on the server.
 
 **Types:**
+
 - **SQL Injection** — malicious SQL in a query
 - **XSS** — malicious JavaScript in HTML
 - **Command Injection** — execution of system commands
@@ -109,6 +113,7 @@ notes = Note.objects.filter(title=user_input)
 ```
 
 **Django protection against XSS:**
+
 - The template engine's `{{ variable }}` escapes everything automatically
 - Use `|safe` **only** when you are SURE the content is safe (not user input!)
 
@@ -119,6 +124,7 @@ notes = Note.objects.filter(title=user_input)
 **What it is:** Architectural decisions with built-in vulnerabilities.
 
 **Examples:**
+
 - A registration form with no protection against bot sign-ups (needs a CAPTCHA or rate limiting)
 - Password reset sends the password in plain text in an email (instead of a token)
 - No limit on the number of login attempts (brute force is possible)
@@ -148,6 +154,7 @@ def login_view(request):
 **What it is:** Unsafe settings left at their defaults or set incorrectly.
 
 **Examples:**
+
 - `DEBUG = True` in production → leaks of SECRET_KEY, stack traces, SQL queries
 - The admin panel at the standard `/admin/` URL (easy to find)
 - Default DB passwords (admin/admin)
@@ -195,6 +202,7 @@ safety check
 **What it is:** Weak authentication — easy passwords, no MFA, an unprotected password reset.
 
 **Examples:**
+
 - The password "123456" or "password" is allowed
 - No limit on login attempts → a brute-force attack
 - A password reset token that never expires
@@ -213,6 +221,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ```
 
 **The password reset token in Django:**
+
 - The token is single-use (it's invalidated after the first use)
 - It's valid for 72 hours by default (`PASSWORD_RESET_TIMEOUT = 259200`)
 
@@ -223,6 +232,7 @@ AUTH_PASSWORD_VALIDATORS = [
 **What it is:** Trusting data or code without verifying its integrity.
 
 **Examples:**
+
 - Loading JavaScript libraries without a hash check (CDN tampering)
 - Django `pickle` serialization in sessions (vulnerable to RCE)
 
@@ -241,6 +251,7 @@ AUTH_PASSWORD_VALIDATORS = [
 **What it is:** Missing logs or monitoring of security events.
 
 **What you need to log:**
+
 - Failed login attempts (brute-force detection)
 - Attempts to access other users' objects (IDOR attempts)
 - Permission changes (who granted permissions to whom)

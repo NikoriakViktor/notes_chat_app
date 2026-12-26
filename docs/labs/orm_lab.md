@@ -162,6 +162,7 @@ for nb in notebooks:
 ```
 
 **Оціни:**
+
 - Скільки SQL запитів виконує кожна реалізація при 20 Notebook?
 - За яких умов Реалізація B може бути прийнятною?
 - Де у Notes Chat App використовується Реалізація A? Знайди у `selectors.py`.
@@ -177,6 +178,7 @@ for nb in notebooks:
 ```
 
 **Оціни:**
+
 - Чому `notebook` і `group` — через `select_related`, а `tags` — через `prefetch_related`?
 - Що би сталося якби `tags` використовувало `select_related`?
 - Чи міг `notebook` використовувати `prefetch_related`? Яка б різниця у кількості запитів?
@@ -189,6 +191,7 @@ for nb in notebooks:
 Відкрий `selectors.py` і знайди функцію `get_shopping_list_detail`.
 
 **Оціни:**
+
 - Чи є там `select_related` або `prefetch_related`? Якщо ні — чи потрібні вони?
 - Скільки SQL запитів виконується при відображенні 50 позицій списку покупок?
 - Запропонуй оптимізацію (або аргументуй, що існуючий код достатній).

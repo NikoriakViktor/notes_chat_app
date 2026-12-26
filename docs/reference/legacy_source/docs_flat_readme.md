@@ -116,6 +116,7 @@ python manage.py test notes_app.tests.test_services.NoteServiceTest.test_create_
 ## 01 · ОСНОВИ — Що таке тест?
 
 **Тест** — це функція, яка:
+
 1. Готує стан (Arrange)
 2. Виконує дію (Act)
 3. Перевіряє результат (Assert)

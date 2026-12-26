@@ -152,6 +152,7 @@ Result: /app/staticfiles/
 ```
 
 `collectstatic` runs on **every** `docker compose up` because:
+
 1. When CSS/JS changes in the code → the new files must get into the volume
 2. On the first run the staticfiles volume is empty
 3. It is an idempotent operation (always safe to run)
@@ -215,6 +216,7 @@ exec python -m uvicorn notes_project.asgi:application \
 In the real `entrypoint.sh`, `--reload` is added only when `UVICORN_RELOAD=1` (the default), so for production it is enough to set `UVICORN_RELOAD=0`. The script has no `--workers` flag; you add it yourself.
 
 `--reload` in production is an anti-pattern:
+
 - Uvicorn watches the file system → unnecessary load
 - Every write of a temp file or log → a possible restart
 - A single worker process (you cannot use `--workers` together with `--reload`)

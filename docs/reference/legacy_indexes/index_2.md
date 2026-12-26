@@ -114,6 +114,7 @@ Composite: GPU складає шари
 | [DJANGO_ADMIN_UNFOLD.md](../../05_frontend_and_templates/django_admin_unfold_full.md) | 2171 | 7 | Django Admin + Unfold: AdminSite, ModelAdmin, Dashboard, Widgets, Filters, Caching |
 
 **Практичні проєкти:**
+
 - [README_2 — Bootstrap Notes](../../tutorials/README_2.md) — CRUD-нотатки: Navbar, Card Grid, Forms, Messages, Debug Toolbar
 - [README репозиторію notes_chat_app](https://github.com/NikoriakViktor/notes_chat_app#readme) — Notes CRUD з `django-crispy-forms` FormHelper+Layout, SaaS Dashboard (`layouts/` + `components/`), порівняння 3 рівнів рендерингу форм
 
@@ -257,6 +258,7 @@ Composite: GPU складає шари
 ## 🗺️ Шлях читача — Детальний гід
 
 > **Як використовувати цей шлях:**
+>
 > - Проходь кроки в порядку — кожен крок спирається на попередній
 > - Для кожного кроку: **прочитай** → **напиши код вручну** → **відкрий в браузері** → **покрути DevTools**
 > - Не переходь до наступного кроку, поки не зможеш пояснити попередній "простими словами"
@@ -488,6 +490,7 @@ HTML_BASICS ──────────────────► CSS_BASICS
 ```
 
 **Де є cross-references між файлами:**
+
 - `CSS_BASICS.md §11b` → Bootstrap breakpoints таблиця детально у `BOOTSTRAP_5.md §3`
 - `CSS_BASICS.md §11b` → Bootstrap utilities → `BOOTSTRAP_5.md §4`
 - `DJANGO_NINJA_TEMPLATES.md §5` → HTMX повний lifecycle → `ADVANCED_TEMPLATES.md §7`

@@ -163,6 +163,7 @@ python manage.py collectstatic
 | [Django_URL_Routing.md](../../02_django_core/url_routing_full.md) | URL Dispatcher, path converters, GET/POST params, Forms, ModelForms, CreateView |
 
 **Key concepts:**
+
 - Route lookup goes **top to bottom** and stops at the **first** match
 - `include()` — splits routes into isolated modules
 - `<int:pk>`, `<str:username>` — capture variables from the URL
@@ -177,6 +178,7 @@ python manage.py collectstatic
 | [Django_Views.md](../../02_django_core/views_full.md) | FBV vs CBV, Generic Views (ListView, DetailView, CreateView), lifecycle |
 
 **Key concepts:**
+
 - A view is the central orchestrator: receives a request → queries the DB → returns a response
 - FBV (Function-Based Views) — simple, explicit, flexible
 - CBV (Class-Based Views) — OOP, inheritance, less duplication
@@ -191,6 +193,7 @@ python manage.py collectstatic
 | [Django_Templates.md](../../05_frontend_and_templates/django_templates_full.md) | DTL syntax, context system, security (XSS), template inheritance |
 
 **Key concepts:**
+
 - `{{ variable }}` — outputs variables (with automatic HTML escaping)
 - `{% tag %}` — logic: `for`, `if`, `extends`, `block`, `url`, `csrf_token`
 - `{{ var|filter }}` — transformation: `|date`, `|truncatewords`, `|lower`
@@ -205,6 +208,7 @@ python manage.py collectstatic
 | [Django_ORM.md](../../03_database_and_orm/django_orm_full.md) | QuerySet API, the N+1 problem, transactions, MVCC, production pitfalls |
 
 **Key concepts:**
+
 - A QuerySet is **lazy**: SQL runs only on iteration
 - `select_related` — a JOIN at the SQL level (for ForeignKey)
 - `prefetch_related` — a separate query + a Python join (for ManyToMany)
@@ -233,6 +237,7 @@ python manage.py collectstatic
 | [DJANGO_TASKS.md](../../06_application_architecture/django_tasks_full.md) | Only `tasks.py`: Celery, broker, retry, `on_commit`, idempotency, patterns |
 
 **Key concepts:**
+
 - `services.py` — business logic, `@transaction.atomic`, `on_commit` for side effects
 - `selectors.py` — read-only ORM queries, `select_related`, `prefetch_related`, CQRS-light
 - `InputSerializer` / `OutputSerializer` — explicit contracts instead of `ModelSerializer`
@@ -240,6 +245,7 @@ python manage.py collectstatic
 - N+1 is centralized in the Selector instead of spreading across Views and Tasks
 
 **Key concepts:**
+
 - `makemigrations` — generates a Python plan of changes (does not change the DB)
 - `migrate` — executes SQL (changes the DB)
 - Dependency graph — migrations run in the correct order automatically

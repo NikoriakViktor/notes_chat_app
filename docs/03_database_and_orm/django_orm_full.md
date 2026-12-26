@@ -584,6 +584,7 @@ OrderItem.objects.create(
 ```
 
 **Рівні ізоляції:**
+
 - **Read Committed** (дефолт у PostgreSQL і Django): захист від dirty reads, але дозволяє non-repeatable reads
 - **Repeatable Read**: заморожує snapshot для всієї транзакції
 - **Serializable**: максимальна ізоляція, знижує throughput

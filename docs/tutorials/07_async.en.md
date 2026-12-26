@@ -447,6 +447,7 @@ $ python manage.py runserver
 ## Consumer — lifecycle and methods
 
 A consumer is the equivalent of a view, but:
+
 - It lives for the whole connection (not a single request)
 - It runs as an async coroutine
 - It handles events: connect, receive, disconnect, channel layer events
@@ -1395,4 +1396,5 @@ docker compose logs -f web
 Next step: [08 — Celery and background tasks](08_celery.md) — Celery Worker, Beat, Redis broker, browser Toast notifications for reminders.
 
 Documentation modules:
+
 - [Async and Realtime](../09_async_and_realtime/README.md)

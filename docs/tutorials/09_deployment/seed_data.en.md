@@ -12,6 +12,7 @@ What you already have: the stack and the tests in Docker. What this page adds: *
 **Problem:** on the first `docker compose up` the database is empty. You see an empty application — no notes, no groups, the chat is silent. It is hard to show what a real application looks like and hard to check the group features.
 
 **Solution:** the seed command creates realistic demo data:
+
 - 3 users with passwords — you can log in right away
 - Groups with members — you can test group notes and chat in different tabs
 - Different kinds of notes (personal, group, pinned, with reminders) — all the functionality is visible
@@ -287,6 +288,7 @@ http://localhost/accounts/login/
 ```
 
 Dmytro sees:
+
 - Personal notes with different priorities and tags
 - Pinned notes at the top of the list
 - Group notes from «Сім'я» and «Команда» (his own, his mother's and Taras's)

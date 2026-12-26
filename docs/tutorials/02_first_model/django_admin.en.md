@@ -191,6 +191,7 @@ URL format: `/admin/<app_label>/<model_name>/`
 At this step we use the standard `django.contrib.admin.ModelAdmin`.
 
 In **Step 4 (Templates and Forms)** you will get:
+
 - `django-unfold` — a Tailwind-styled admin instead of the standard one
 - the `UNFOLD` config in settings.py (sidebar navigation, icons, branding)
 - re-registering `User` and `Group` with Unfold forms

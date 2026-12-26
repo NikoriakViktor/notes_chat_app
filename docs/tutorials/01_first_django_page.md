@@ -15,6 +15,7 @@
 ## Зміст
 
 **Теорія** _(читати перед кодом)_
+
 - [01 · ЯК DJANGO ОБРОБЛЯЄ ЗАПИТ — від браузера до відповіді](#01--як-django-обробляє-запит)
 - [02 · СТРУКТУРА ПРОЄКТУ — що означає кожен файл](#02--структура-проєкту)
 - [03 · MANAGE.PY — командний центр Django](#03--managepy)
@@ -22,6 +23,7 @@
 - [05 · URL PATTERNS — як Django знаходить view](#05--url-patterns)
 
 **Покрокова реалізація**
+
 1. [Крок 1 — Virtual environment](#крок-1--virtual-environment)
 2. [Крок 2 — Встановити Django](#крок-2--встановити-django)
 3. [Крок 3 — Створити проєкт](#крок-3--створити-проєкт)
@@ -78,6 +80,7 @@ VIEWS.PY          → "Що відповісти?"      return HttpResponse("...
 ```
 
 **Аналогія з рестораном:**
+
 - `urls.py` = хостес: "Столик 5 — ваш офіціант Марко"
 - `views.py` = кухар: отримує замовлення і готує страву
 - `HttpResponse` = тарілка що повертається до гостя
@@ -673,6 +676,7 @@ INSTALLED_APPS = [
 > **Чому потрібно реєструвати?**
 > Django знає про додаток тільки якщо він є в `INSTALLED_APPS`.
 > Без цього:
+>
 > - Django не шукає templates в `hello_app/templates/`
 > - `python manage.py makemigrations` ігнорує `hello_app/models.py`
 > - Django Admin не знає про моделі з `hello_app/`
@@ -1083,5 +1087,6 @@ Note.objects.exclude(title='секрет')            # exclude = NOT
 Наступний крок: [02 — Bootstrap Notes](02_first_model_tutorial.md) — Bootstrap 5, ModelForm, повноцінний CRUD з PRG-паттерном.
 
 Модулі документації:
+
 - [Django Core](../02_django_core/README.md)
 - [Database and ORM](../03_database_and_orm/README.md)

@@ -361,6 +361,7 @@ driver = webdriver.Firefox(options=options)
 ```
 
 **headless** = the browser runs without a graphical interface. It is needed for:
+
 - CI/CD servers (GitHub Actions, Jenkins, Docker) — they have no display
 - Speed — no need to render pixels on a screen
 

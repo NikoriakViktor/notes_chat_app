@@ -57,6 +57,7 @@ Restore the async HTTP demo or fix the Docker production blockers.
 Current state: `async_views.py`, `async_selectors.py`, `async_services.py` are absent from the working tree.
 
 Implement an async view for the note list:
+
 - Use `async def note_list_async(request)`.
 - Wrap the ORM calls with `database_sync_to_async`.
 - Register the URL.

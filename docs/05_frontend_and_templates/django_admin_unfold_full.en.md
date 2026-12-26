@@ -161,6 +161,7 @@ django.contrib.admin  (architecture, ORM, permissions)
 ### What AdminSite Is
 
 `AdminSite` is a singleton that manages:
+
 - Model registration (`register()`)
 - URL routing (`/admin/*`)
 - Global branding (`site_header`, `site_title`)

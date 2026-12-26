@@ -12,6 +12,7 @@
 ## Зміст
 
 **Архітектурний фундамент** _(читати перед кодом)_
+
 - [01 · AUTH BASICS — Автентифікація vs Авторизація](#01--auth-basics)
 - [02 · SESSIONS — Як Django пам'ятає юзера](#02--sessions)
 - [03 · PASSWORD SECURITY — Скидання і зміна пароля](#03--password-security)
@@ -20,6 +21,7 @@
 - [06 · SECURITY SETTINGS — Що і навіщо](#06--security-settings)
 
 **Покрокова реалізація**
+
 1. [Крок 0 — Запуск проєкту (Docker)](#крок-0--запуск)
 2. [Крок 1 — Settings: auth + security](#крок-1--settings)
 3. [Крок 2 — URLs: підключення вбудованих auth views](#крок-2--urls)
@@ -107,6 +109,7 @@ View функція (request.user вже встановлено!)
 ```
 
 **Порядок middleware важливий:**
+
 - `SessionMiddleware` має бути перед `AuthenticationMiddleware` — Auth читає session
 - `CsrfViewMiddleware` перед View — перевіряє CSRF до виклику будь-якого view
 - `SessionMiddleware` перед `CsrfViewMiddleware` — CSRF використовує session
@@ -1149,6 +1152,7 @@ Django надає 4 views для password reset. Треба написати т�
 ```
 
 **Змінні у листі:**
+
 - `{{ protocol }}` — `http` або `https`
 - `{{ domain }}` — `localhost:8001` або `mysite.com`
 - `{{ uid }}` — base64-encoded user PK
@@ -2078,6 +2082,7 @@ notes_chat_app/
 Наступний крок: [06 — Testing](06_testing_tutorial.md) — TestCase, AAA паттерн, service/view тести, Selenium E2E.
 
 Модулі документації:
+
 - [README_6.md](README_6.md) — Auth & Security: детальний туторіал з повним кодом (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker+nginx+ngrok+Redis для notes_chat_app
 - [docs/07_auth_and_security/](../07_auth_and_security/README.md) — теоретичні матеріали: OWASP, Zero Trust, SIEM

@@ -159,11 +159,13 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 ## Чому `exec`, а не `run`
 
 `docker compose run` створює **новий** контейнер з тим самим образом. Цей контейнер:
+
 - Не має зареєстрованого DNS alias `"web"` у мережі `app-net` (цей alias прив'язаний до оригінального запущеного контейнера)
 - Починає своє власне `entrypoint.sh` (migrate, collectstatic знову)
 - Ізольований від selenium, nginx та інших сервісів стеку
 
 `docker compose exec` виконує команду **всередині** вже запущеного контейнера `web`. Цей контейнер:
+
 - Вже зареєстрований з alias `"web"` у Docker мережі
 - Selenium у `selenium` контейнері резолює `http://web:PORT` → IP цього контейнера
 - Немає повторних міграцій або seed
@@ -178,6 +180,7 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 ```
 
 Корисно для дебагу Selenium тестів:
+
 - Бачиш що саме знаходить driver
 - Бачиш стан форм при помилках
 - Бачиш JavaScript алерти і popups

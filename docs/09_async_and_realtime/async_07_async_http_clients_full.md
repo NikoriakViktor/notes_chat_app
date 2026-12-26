@@ -48,6 +48,7 @@ async def weather_view(request):
 ```
 
 **Що відбувається:**
+
 1. `requests.get()` — синхронна функція
 2. Вона блокує OS-потік до отримання відповіді
 3. Але OS-потік — це наш event loop!
@@ -113,6 +114,7 @@ async def async_weather_view(request):
 ```
 
 `async with httpx.AsyncClient() as client` — правильний спосіб. Клієнт:
+
 - автоматично переробляє з'єднання (connection pooling)
 - закривається після `async with` блоку
 - не тримає ресурси відкритими
@@ -289,12 +291,14 @@ async def view(request):
 ### Завдання 1
 
 Встанови `httpx` (`pip install httpx`) і напиши async view, який:
+
 1. Робить GET-запит до `https://httpbin.org/get`
 2. Повертає `JsonResponse` з полями `url` і `headers` з відповіді
 
 ### Завдання 2
 
 Напиши `dashboard_view`, який паралельно запитує три URL через `asyncio.gather()`:
+
 - `https://httpbin.org/delay/1`
 - `https://httpbin.org/delay/1`
 - `https://httpbin.org/delay/1`

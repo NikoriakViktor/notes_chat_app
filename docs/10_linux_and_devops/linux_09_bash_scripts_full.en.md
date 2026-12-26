@@ -67,6 +67,7 @@ echo "Virtualenv: $VENV_DIR"
 ```
 
 Rules for variables in Bash:
+
 - No spaces: `NAME="value"` ✓, `NAME = "value"` ✗
 - Read them with `$`: `$NAME` or `${NAME}`
 - Quotes matter: `"$NAME"` preserves spaces
@@ -226,6 +227,7 @@ set +x                    # turn off tracing
 
 ### Task 1
 Write `setup.sh` for a Django project that:
+
 1. Checks that `.env` exists
 2. Creates a virtualenv (if it does not exist)
 3. Installs dependencies
@@ -233,6 +235,7 @@ Write `setup.sh` for a Django project that:
 
 ### Task 2
 Write `deploy.sh` that:
+
 1. Runs `git pull`
 2. Runs `pip install -r requirements.txt`
 3. Runs `python manage.py migrate`

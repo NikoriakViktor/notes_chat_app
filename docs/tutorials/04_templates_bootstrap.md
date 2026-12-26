@@ -17,6 +17,7 @@
 ## Зміст
 
 **Теорія** _(читати перед кодом)_
+
 - [01 · TEMPLATE SOUP — проблема яку вирішуємо](#01--template-soup)
 - [02 · 3-РІВНЕВА ІЄРАРХІЯ — base → dashboard → page](#02--3-рівнева-ієрархія)
 - [03 · CRISPY FORMS — три рівні рендерингу форм](#03--crispy-forms)
@@ -25,6 +26,7 @@
 - [06 · TEMPLATE TAGS і FILTERS — довідник](#06--template-tags-і-filters--довідник)
 
 **Покрокова реалізація**
+
 1. [Крок 1 — Встановити Crispy Forms](#крок-1--встановити-crispy-forms)
 2. [Крок 2 — Рівень 1: base.html](#крок-2--рівень-1-basehtml)
 3. [Крок 3 — Рівень 2: layouts/dashboard.html](#крок-3--рівень-2-layoutsdashboardhtml)
@@ -1110,6 +1112,7 @@ Django шукає base.html:
 Наступний крок: [05 — Автентифікація та Безпека](05_authentication.md) — Login/logout, sessions, password reset, IDOR, Groups.
 
 Модулі документації:
+
 - [Frontend and Templates](../05_frontend_and_templates/README.md)
 - [Forms and Validation](../04_forms_and_validation/README.md)
 - [Application Architecture](../06_application_architecture/README.md)

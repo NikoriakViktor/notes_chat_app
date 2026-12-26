@@ -12,11 +12,13 @@ What you already have: tests from models to Selenium that you run by hand. What 
 ## Contents
 
 **Concepts**
+
 - [1. The problem CI/CD solves](#1-the-problem-cicd-solves)
 - [2. What CI/CD is](#2-what-cicd-is)
 - [3. Continuous Integration vs Continuous Delivery vs Continuous Deployment](#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment)
 
 **GitHub Actions**
+
 - [4. GitHub Actions components](#4-github-actions-components)
 - [5. How to read a YAML workflow](#5-how-to-read-a-yaml-workflow)
 - [6. Our django-tests.yml — line by line](#6-our-django-testsyml--line-by-line)
@@ -26,6 +28,7 @@ What you already have: tests from models to Selenium that you run by hand. What 
 - [10. Runners — where the code runs](#10-runners--where-the-code-runs)
 
 **Practice**
+
 - [11. How to view results on GitHub](#11-how-to-view-results-on-github)
 - [12. CI/CD and the testing pyramid](#12-cicd-and-the-testing-pyramid)
 - [13. GitHub Pages — publishing a static site](#13-github-pages--publishing-a-static-site)
@@ -193,6 +196,7 @@ jobs:                       # What to do
 ```
 
 Reading rules:
+
 - `uses:` — use a ready-made action (from the marketplace)
 - `run:` — run a shell command
 - `with:` — parameters for an action
@@ -564,6 +568,7 @@ An important detail: the VM is **ephemeral** — it is destroyed after every run
 ### Live logs — your best debugging tool
 
 Each step expands into a full log with:
+
 - A timestamp for every line
 - The process's stdout and stderr
 - A "Download log archive" button

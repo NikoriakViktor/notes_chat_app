@@ -36,6 +36,7 @@ Post.objects.filter(is_active=True, published_at__lte=timezone.now())
 The same query is copied into 20 places.
 
 **What happens next:**
+
 - The business logic changes (a new `is_deleted` field is added) — 20 places need updating
 - Each developer writes the query slightly differently — inconsistencies in behavior
 - It is unclear where to optimize `select_related` centrally

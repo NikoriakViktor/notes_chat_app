@@ -306,6 +306,7 @@ fully. Ignore this message.
 Open the browser: **http://127.0.0.1:8001/**
 
 Now you can compare:
+
 - **http://127.0.0.1:8000/notes/**: sync view (WSGI)
 - **http://127.0.0.1:8001/async/notes/**: async view (ASGI)
 - **http://127.0.0.1:8001/groups/**: group chat (WebSocket)

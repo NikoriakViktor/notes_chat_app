@@ -47,6 +47,7 @@ Your architecture should embody the key UX qualities:
 **Useful, Usable, Findable, Credible, Desirable, Accessible, Valuable.**
 
 **Practical consequences:**
+
 - Every page should have **one obvious action**
 - Clickable elements should look clickable
 - Button labels: "Save note", not "OK"
@@ -78,6 +79,7 @@ Always start designing with the core function, not with the surrounding shell. E
 ### Visual Hierarchy and Weight
 
 Not every element can be "important". If everything shouts, nothing is heard. Build a hierarchy through:
+
 - **Size**: large → small
 - **Color**: bright → muted
 - **Weight**: Bold → Regular → Light
@@ -105,6 +107,7 @@ Applications use both a "top-down" architecture (the home page anticipates the m
 ### Persistent Navigation
 
 Global navigation should stay in the same place on every page — this creates a sense of "where am I". It should contain:
+
 - Logo (site identifier)
 - Main sections (primary links)
 - Utilities (Help, Login)
@@ -180,6 +183,7 @@ A design system limits your options (for example, specific font sizes, a defined
 ### Grid Systems
 
 Built on a 12-column mobile-first flexbox system:
+
 - **Containers** limit the width and center the content
 - **Rows** act as wrappers with negative margins
 - **Columns (Col)** define percentage widths
@@ -450,12 +454,14 @@ graph TD
 ### Bootstrap in Django
 
 **Pros:**
+
 - Ready-made components "out of the box" (cards, modals, navbar)
 - `django-crispy-forms` + `crispy-bootstrap5` — excellent integration
 - Gentler learning curve
 - Easy to include via a CDN
 
 **Cons:**
+
 - The "Bootstrap look" — sites look alike without customization
 - A larger CSS file (even with purge)
 - Less flexibility for unique designs
@@ -463,11 +469,13 @@ graph TD
 ### Tailwind CSS in Django
 
 **Pros:**
+
 - Unique design — there is no "Tailwind look"
 - Atomic CSS classes — a smaller final file (after purge)
 - Full control over styles without writing custom CSS
 
 **Cons:**
+
 - Requires `django-tailwind` + Node.js for the build
 - `crispy-tailwind` is less mature than `crispy-bootstrap5`
 - Steeper learning curve
@@ -818,11 +826,13 @@ graph TD
 ### FormHelper Components
 
 **FormHelper** is the orchestrator attached to the form; it defines:
+
 - The attributes of the `<form>` tag (method, id, class, action)
 - The HTTP method (GET/POST)
 - The overall Layout structure
 
 **FormHelper does NOT affect:**
+
 - Validation (`is_valid()` works identically)
 - `cleaned_data` (unchanged)
 - Business logic
@@ -843,6 +853,7 @@ graph TD
 ### Integration with Bootstrap 5
 
 With `CRISPY_TEMPLATE_PACK = 'bootstrap5'` set, Crispy Forms automatically:
+
 - Wraps inputs in the Bootstrap grid
 - Injects the required `.form-control` class into text fields
 - Dynamically applies `.is-invalid` together with Bootstrap validation error messages

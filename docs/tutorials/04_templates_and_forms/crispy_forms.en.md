@@ -3,6 +3,7 @@
 What you already have: the comparison of three form levels. What this page adds: **crispy-forms in detail** — `FormHelper`, `Layout` and its elements.
 
 > **FormHelper** is an object attached to a form that describes:
+>
 > - The attributes of the `<form>` tag (method, action, id, class)
 > - Rendering behavior
 > - Layout — the structure and order of fields

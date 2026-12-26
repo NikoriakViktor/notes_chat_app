@@ -36,6 +36,7 @@ note = Note.objects.create(
 ```
 
 The ORM:
+
 - generates SQL automatically (and efficiently)
 - protects against SQL injection
 - makes refactoring possible (rename a field → an ALTER TABLE is generated)

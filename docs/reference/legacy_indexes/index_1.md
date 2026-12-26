@@ -163,6 +163,7 @@ python manage.py collectstatic
 | [Django_URL_Routing.md](../../02_django_core/url_routing_full.md) | URL Dispatcher, path converters, GET/POST params, Forms, ModelForms, CreateView |
 
 **Ключові концепції:**
+
 - Пошук маршруту — **зверху вниз**, зупиняється на **першому** збігу
 - `include()` — розбиває маршрути на ізольовані модулі
 - `<int:pk>`, `<str:username>` — захоплюють змінні з URL
@@ -177,6 +178,7 @@ python manage.py collectstatic
 | [Django_Views.md](../../02_django_core/views_full.md) | FBV vs CBV, Generic Views (ListView, DetailView, CreateView), lifecycle |
 
 **Ключові концепції:**
+
 - View — центральний оркестратор: отримує запит → запитує БД → повертає відповідь
 - FBV (Function-Based Views) — прості, явні, гнучкі
 - CBV (Class-Based Views) — ООП, успадкування, менше дублювання
@@ -191,6 +193,7 @@ python manage.py collectstatic
 | [Django_Templates.md](../../05_frontend_and_templates/django_templates_full.md) | DTL синтаксис, context system, security (XSS), template inheritance |
 
 **Ключові концепції:**
+
 - `{{ variable }}` — виведення змінних (з автоматичним HTML-екрануванням)
 - `{% tag %}` — логіка: `for`, `if`, `extends`, `block`, `url`, `csrf_token`
 - `{{ var|filter }}` — трансформація: `|date`, `|truncatewords`, `|lower`
@@ -205,6 +208,7 @@ python manage.py collectstatic
 | [Django_ORM.md](../../03_database_and_orm/django_orm_full.md) | QuerySet API, N+1 проблема, транзакції, MVCC, production пастки |
 
 **Ключові концепції:**
+
 - QuerySet — **лінивий**: SQL виконується лише при ітерації
 - `select_related` — JOIN на рівні SQL (для ForeignKey)
 - `prefetch_related` — окремий запит + Python join (для ManyToMany)
@@ -233,6 +237,7 @@ python manage.py collectstatic
 | [DJANGO_TASKS.md](../../06_application_architecture/django_tasks_full.md) | Тільки `tasks.py`: Celery, broker, retry, `on_commit`, ідемпотентність, шаблони |
 
 **Ключові концепції:**
+
 - `services.py` — business logic, `@transaction.atomic`, `on_commit` для side effects
 - `selectors.py` — read-only ORM queries, `select_related`, `prefetch_related`, CQRS-light
 - `InputSerializer` / `OutputSerializer` — явні контракти замість `ModelSerializer`
@@ -240,6 +245,7 @@ python manage.py collectstatic
 - N+1 централізується в Selector, а не розповзається по Views і Tasks
 
 **Ключові концепції:**
+
 - `makemigrations` — генерує Python-план змін (не змінює БД)
 - `migrate` — виконує SQL (змінює БД)
 - Граф залежностей — міграції виконуються в правильному порядку автоматично

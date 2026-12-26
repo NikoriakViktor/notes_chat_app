@@ -56,6 +56,7 @@ class FloodEventSerializer(serializers.ModelSerializer):
 ```
 
 **What breaks:**
+
 - A model change → an automatic API change (unexpected for clients)
 - One serializer for reading AND writing → an implicit contract
 - Business fields (for example, `created_by` as a ForeignKey) leak into the response as an ID
@@ -81,6 +82,7 @@ class FloodEventInputSerializer(serializers.Serializer):
 ```
 
 The base `Serializer` (not `ModelSerializer`) gives an explicit contract:
+
 - Fields do not depend on the DB schema
 - A model change does not change the API automatically
 - It is immediately clear what is expected from the client
@@ -211,6 +213,7 @@ class FloodEventOutputSerializer(serializers.Serializer):
 ## validate() — cross-field validation
 
 `validate(self, data)` runs after all individual fields have been checked. It is the place for:
+
 - validating dependencies between fields
 - auto-generating values (slug, token)
 - transforming data before `validated_data`

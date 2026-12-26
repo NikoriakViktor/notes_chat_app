@@ -590,6 +590,7 @@ Layout(
 ## §4. Vite + ManifestStaticFilesStorage — A Modern Asset Pipeline
 
 Why not just `{% load static %}` and link the files directly? Here is why:
+
 - Modern CSS: Sass/SCSS has to be compiled into plain CSS
 - Modern JS: TypeScript has to be compiled, ES modules have to be bundled
 - Production optimization: minification, code splitting, content hashing (cache busting)
@@ -845,6 +846,7 @@ Browser JS modules              └── manifest.json
 Three levels of template hierarchy work like an inheritance tree. The root level defines the skeleton, intermediate levels define the sections, and leaf templates define the content.
 
 Why this architecture scales:
+
 - Add a new page: just create a new leaf template that extends `layouts/dashboard.html`
 - Change the sidebar: edit `layouts/dashboard.html` once — ALL pages are updated
 - Change the HTML skeleton: edit `base.html` once — EVERY page is updated
@@ -1322,6 +1324,7 @@ A Bootstrap Modal for confirming deletion. The JavaScript in `notes/list.html` (
 ## §6. Jinja2 Deep Dive
 
 Key concepts before the code:
+
 - The `environment()` factory is the equivalent of the Django template engine configuration. Register globals (functions available in all templates) and filters here.
 - Macros are a powerful Jinja2 feature. A macro is a reusable HTML function with parameters, defined right in the template. It is similar to `inclusion_tag`, but without Python code.
 - Bytecode cache — Jinja2 compiles templates into Python bytecode. Caching this bytecode saves recompiling on every request — a significant performance gain in production.
@@ -1535,6 +1538,7 @@ HTMX approach: HTML itself IS the API. HTML fragments ARE state changes.
 ```
 
 Why this is revolutionary for Django developers:
+
 - You stay in Python/Django templates — without context-switching into JavaScript
 - Your Django views return HTML fragments instead of JSON
 - No JavaScript framework to learn, no build system needed
@@ -1646,6 +1650,7 @@ def note_list(request):
 ### Live search — a complete example
 
 `hx-trigger="keyup changed delay:300ms"` — let's break down each part:
+
 - `keyup` — the event that triggers the request
 - `changed` — only if the value has CHANGED (without it, a request is sent even when you press Shift)
 - `delay:300ms` — debounce: waits 300 ms after the last keystroke. Without it, every letter = a separate request. With debounce, the request is sent only once the user has stopped typing

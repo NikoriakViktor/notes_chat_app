@@ -545,6 +545,7 @@ base.html                  ← Bootstrap CDN, app.css
 ```
 
 `request.resolver_match.url_name` — Django повертає **ім'я поточного URL**:
+
 - На `/notes/` → `'note_list'` → клас `active` додається
 - На `/notes/new/` → `'note_create'` → клас `active` НЕ додається для "Всі нотатки"
 

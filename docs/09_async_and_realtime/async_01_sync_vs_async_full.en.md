@@ -243,6 +243,7 @@ Explain in your own words: why is `asyncio` concurrency and not parallelism? Giv
 ### Task 3
 
 Determine whether each task is I/O-bound or CPU-bound:
+
 - Downloading an image from the internet
 - Compressing a video file
 - A query to a PostgreSQL database

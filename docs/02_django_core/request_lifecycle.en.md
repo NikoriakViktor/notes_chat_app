@@ -134,6 +134,7 @@ def note_detail(request, pk):   # pk from the URL pattern <int:pk>
 ```
 
 **A view has THREE responsibilities — and only three:**
+
 1. Take data from the request
 2. Coordinate selectors/services/forms
 3. Return a response (render or redirect)

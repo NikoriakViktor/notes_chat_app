@@ -110,6 +110,7 @@ reminders.js  →  Bootstrap Toast (спливаюче повідомлення)
 ```
 
 Два незалежних механізми:
+
 - **Email** — Celery робить це у фоні, незалежно від браузера.
 - **Browser Toast** — JS питає сервер кожну хвилину і показує спливаючий UI.
 
@@ -742,6 +743,7 @@ print(d + __import__('datetime').timedelta(days=30))  # 2024-03-01 (неправ
 Наступний крок: [09 — Deployment](09_deployment_tutorial.md) — Docker Compose production, nginx, GitHub Actions CI.
 
 Поглиблена документація:
+
 - [Background Tasks — розділ книги](../12_final_project/background_tasks.md)
 - [Celery Tasks — теорія](../06_application_architecture/django_tasks_full.md)
 - [Async та Real-Time](../09_async_and_realtime/README.md)

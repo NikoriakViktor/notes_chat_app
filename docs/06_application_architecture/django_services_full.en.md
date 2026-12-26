@@ -45,6 +45,7 @@ class RegisterUserView(APIView):
 ```
 
 **What breaks:**
+
 - This logic cannot be reused from a Celery task
 - It cannot be called from a management command
 - It cannot be tested without an HTTP request

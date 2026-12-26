@@ -48,6 +48,7 @@ description: "Форма Django перевіряє дані в is_valid() і с�
 ```
 
 **Форма Django — це клас Python** що визначає:
+
 - Які поля очікуються (структура)
 - Як перевірити кожне поле (валідація)
 - Як перетворити рядок HTTP на Python-тип (coercion)
@@ -63,6 +64,7 @@ title=My+Note&priority=2&price=abc
 ```
 
 Без форми тобі треба:
+
 1. Вручну дістати `request.POST.get("priority")`
 2. Вручну перевірити чи це число: `try: int(value) except ...`
 3. Вручну перевірити діапазон: `if 1 <= priority <= 4`

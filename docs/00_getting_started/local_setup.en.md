@@ -23,6 +23,7 @@ If you are here for the first time — **do not read this file any further**, go
 **→ [Step 1. Hello Django — Environment and startup](../tutorials/01_hello_django/environment.md)**
 
 It covers:
+
 - Installing Docker Desktop step by step
 - Cloning the repository
 - `docker compose up --build` with an explanation of every line of output

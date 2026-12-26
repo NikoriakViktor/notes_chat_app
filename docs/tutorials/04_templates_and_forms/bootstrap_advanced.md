@@ -861,6 +861,7 @@ Toolbar вже підключений (ми додали в Settings і URLs).
 | **Time** | Час рендерингу шаблону |
 
 > **Якщо toolbar не з'являється:**
+>
 > 1. `DEBUG = True` у settings.py?
 > 2. `INTERNAL_IPS = ['127.0.0.1']` є у settings.py?
 > 3. `'debug_toolbar'` в `INSTALLED_APPS`?

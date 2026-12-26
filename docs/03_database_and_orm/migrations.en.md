@@ -31,6 +31,7 @@ python manage.py migrate          # applies the SQL to the DB
 ```
 
 Advantages:
+
 - Version control of the schema (git history)
 - Automatic application in new environments
 - A rollback mechanism (`migrate app 0003`)
@@ -134,6 +135,7 @@ class Migration(migrations.Migration):
 ```
 
 **Key parts:**
+
 - `dependencies` — the list of migrations that must be applied before this one
 - `operations` — the list of changes: `CreateModel`, `AddField`, `AlterField`, `DeleteModel`, `AddIndex`
 

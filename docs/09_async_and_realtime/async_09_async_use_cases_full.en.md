@@ -326,6 +326,7 @@ async def dashboard_view(request):
 ### Task 1
 
 Review your latest or current Django project. Determine:
+
 - Which endpoints are currently sync — and is it worth converting them to async?
 - Which tasks currently run in a view and need Celery?
 - Are there any external API calls that could run in parallel?
@@ -333,6 +334,7 @@ Review your latest or current Django project. Determine:
 ### Task 2
 
 Write an async view `/api/summary/` that:
+
 1. Uses `httpx.AsyncClient` + `gather` to make two parallel requests to mock endpoints
 2. Uses `await User.objects.acount()` to count the users in the database
 3. Returns everything in a single `JsonResponse`
@@ -340,6 +342,7 @@ Write an async view `/api/summary/` that:
 ### Task 3
 
 Draw (or describe) the architecture of a Django application that processes uploaded videos:
+
 - The user uploads a video
 - The server accepts the file
 - The conversion task goes to Celery

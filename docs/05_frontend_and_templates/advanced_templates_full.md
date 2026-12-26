@@ -590,6 +590,7 @@ Layout(
 ## §4. Vite + ManifestStaticFilesStorage — сучасний asset pipeline
 
 Чому не просто `{% load static %}` і посилання на файли напряму? Ось чому:
+
 - Сучасний CSS: Sass/SCSS треба компілювати у звичайний CSS
 - Сучасний JS: TypeScript треба компілювати, ES-модулі треба bundlувати
 - Production оптимізація: мінімізація, code splitting, content hashing (cache busting)
@@ -845,6 +846,7 @@ Browser JS modules              └── manifest.json
 Три рівні ієрархії шаблонів — це як inheritance tree. Корінний рівень визначає скелет, проміжні рівні визначають секції, листові шаблони визначають контент.
 
 Чому ця архітектура масштабується:
+
 - Додати нову сторінку: просто створи новий leaf шаблон, extend `layouts/dashboard.html`
 - Змінити sidebar: відредагуй `layouts/dashboard.html` один раз — ВСІ сторінки оновляться
 - Змінити HTML-скелет: відредагуй `base.html` один раз — КОЖНА сторінка оновиться
@@ -1322,6 +1324,7 @@ Bootstrap Modal для підтвердження видалення. JavaScript
 ## §6. Jinja2 Deep Dive
 
 Ключові концепції перед кодом:
+
 - `environment()` фабрика — еквівалент Django template engine конфігурації. Реєструй globals (функції доступні у всіх шаблонах) і filters тут.
 - Макроси — потужна функція Jinja2. Macro — це реюзабельна HTML-функція з параметрами, визначена прямо у шаблоні. Схожа на `inclusion_tag`, але без Python коду.
 - Bytecode cache — Jinja2 компілює шаблони у Python bytecode. Кешування цього bytecode економить повторну компіляцію на кожен запит — значний performance gain у production.
@@ -1535,6 +1538,7 @@ HTMX підхід: HTML сам IS API. HTML фрагменти IS зміни с�
 ```
 
 Чому це революційно для Django розробників:
+
 - Ти залишаєшся у Python/Django шаблонах — без context-switching у JavaScript
 - Твої Django view повертають HTML фрагменти замість JSON
 - Ніякого JavaScript фреймворку вчити, ніякої build системи не потрібно
@@ -1646,6 +1650,7 @@ def note_list(request):
 ### Живий пошук — повний приклад
 
 `hx-trigger="keyup changed delay:300ms"` — розберемо кожну частину:
+
 - `keyup` — подія яка тригерує запит
 - `changed` — тільки якщо значення ЗМІНИЛОСЬ (без цього запит надсилається навіть при натисканні Shift)
 - `delay:300ms` — debounce: чекає 300мс після останнього натискання. Без цього — кожна літера = окремий запит. З debounce — запит надсилається лише коли користувач перестав друкувати

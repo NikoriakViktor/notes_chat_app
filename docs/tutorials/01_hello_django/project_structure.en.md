@@ -50,6 +50,7 @@ TEMPLATE/RESPONSE  → "How will it look?"   a string or HTML
 ```
 
 **A restaurant analogy:**
+
 - `urls.py` = the host: "Table 5 — your waiter is Marko"
 - `views.py` = the cook: receives the order and prepares the dish
 - `HttpResponse` = the plate that goes back to the guest

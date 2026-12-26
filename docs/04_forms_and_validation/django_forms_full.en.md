@@ -48,6 +48,7 @@ Picture a customs checkpoint on the border between two countries:
 ```
 
 **A Django form is a Python class** that defines:
+
 - Which fields are expected (structure)
 - How to validate each field (validation)
 - How to convert an HTTP string into a Python type (coercion)
@@ -63,6 +64,7 @@ title=My+Note&priority=2&price=abc
 ```
 
 Without a form you would have to:
+
 1. Manually get `request.POST.get("priority")`
 2. Manually check whether it is a number: `try: int(value) except ...`
 3. Manually check the range: `if 1 <= priority <= 4`

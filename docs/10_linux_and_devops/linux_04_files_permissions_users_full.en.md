@@ -15,6 +15,7 @@ As a Python/Django developer, you'll regularly run into `Permission denied` erro
 > Imagine that every file is a folder of documents. Permissions are the locks: who can read, who can edit, who can run.
 
 Every file and directory in Linux has:
+
 - an **owner** (user/owner) — usually whoever created the file
 - a **group** (group) — a set of users with shared permissions
 - **permissions** (permissions) — what can be done with the file

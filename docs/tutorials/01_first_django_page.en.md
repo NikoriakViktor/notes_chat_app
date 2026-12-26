@@ -15,6 +15,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · HOW DJANGO HANDLES A REQUEST — from the browser to the response](#01--how-django-handles-a-request)
 - [02 · PROJECT STRUCTURE — what each file means](#02--project-structure)
 - [03 · MANAGE.PY — Django's command center](#03--managepy)
@@ -22,6 +23,7 @@
 - [05 · URL PATTERNS — how Django finds a view](#05--url-patterns)
 
 **Step-by-step implementation**
+
 1. [Step 1 — Virtual environment](#step-1--virtual-environment)
 2. [Step 2 — Install Django](#step-2--install-django)
 3. [Step 3 — Create the project](#step-3--create-the-project)
@@ -78,6 +80,7 @@ TEMPLATE/RESPONSE  → "What will it look like?"   a string or HTML
 ```
 
 **A restaurant analogy:**
+
 - `urls.py` = the host: "Table 5 — your waiter is Marko"
 - `views.py` = the cook: receives the order and prepares the dish
 - `HttpResponse` = the plate that goes back to the guest
@@ -673,6 +676,7 @@ INSTALLED_APPS = [
 > **Why do you need to register it?**
 > Django knows about an app only if it is in `INSTALLED_APPS`.
 > Without that:
+>
 > - Django does not look for templates in `hello_app/templates/`
 > - `python manage.py makemigrations` ignores `hello_app/models.py`
 > - The Django Admin does not know about the models from `hello_app/`
@@ -1083,5 +1087,6 @@ Note.objects.exclude(title='secret')            # exclude = NOT
 Next step: [02 — Bootstrap Notes](02_first_model_tutorial.md) — Bootstrap 5, ModelForm, full CRUD with the PRG pattern.
 
 Documentation modules:
+
 - [Django Core](../02_django_core/README.md)
 - [Database and ORM](../03_database_and_orm/README.md)

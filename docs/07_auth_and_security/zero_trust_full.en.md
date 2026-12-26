@@ -21,6 +21,7 @@ What you already have: individual protections and the OWASP list. What this page
 ## What is Zero Trust?
 
 **Zero Trust Architecture** is a security philosophy and design pattern that rejects the notion of "implicit trust" based on:
+
 - A user or device being inside the internal network
 - A previous successful authentication
 
@@ -42,6 +43,7 @@ Every user, device or script gets access only to what they absolutely need. If a
 **3. Strict identity management (IAM)**
 
 The system must clearly know EVERYONE: people, devices, programs. Tactics:
+
 - **MFA (Multi-Factor Authentication):** password + smartphone + biometrics
 - **SSO (Single Sign-On):** one trusted authentication provider
 
@@ -162,6 +164,7 @@ urlpatterns = [path('', include(tf_urls)), ...]
 ```
 
 **Factors:**
+
 - **Knowledge** — a password
 - **Possession** — an OTP code (Google Authenticator, SMS)
 - **Inherence** — biometrics (FaceID, fingerprint)

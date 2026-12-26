@@ -97,6 +97,7 @@ A **DBMS (Database Management System)** exists to solve four problems:
 **Tables, Rows and Columns**
 
 A relational database organizes data into **two-dimensional tables**:
+
 - **Columns** — define the data type (`VARCHAR`, `INTEGER`, `BOOLEAN`) and impose constraints
 - **Rows (tuples)** — individual records
 - **Table (relation)** — a set of rows with the same structure
@@ -131,6 +132,7 @@ Table: notes_app_note
 ### Primary Key (PK)
 
 A **Primary Key** is a unique identifier of a row in a table. It guarantees:
+
 - Every row is identified unambiguously (no duplicate rows)
 - The value cannot be NULL
 - The value cannot repeat
@@ -779,6 +781,7 @@ class Comment(models.Model):
 **Question:** If a Note is deleted, what happens to the comments? If a parent Comment is deleted, what happens to the replies?
 
 > Answer:
+>
 > - Deleting the Note → **all comments are deleted** (CASCADE)
 > - Deleting the parent Comment → **the replies remain**, but `parent=NULL` (SET_NULL)
 

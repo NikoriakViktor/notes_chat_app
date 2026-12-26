@@ -23,6 +23,7 @@ Browser GET /notes/
 ```
 
 This is Django's **MVT architecture**:
+
 - **M** (Model) — `Note` in `models.py` — stores the data
 - **V** (View) — `note_list` in `views.py` — gets the data and decides what to show
 - **T** (Template) — `note_list.html` — renders HTML

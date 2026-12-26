@@ -62,6 +62,7 @@ docker logout              # log out
 ```
 
 Docker Hub contains official images for:
+
 - **Languages**: `python`, `node`, `golang`, `java`
 - **Databases**: `postgres`, `mysql`, `redis`, `mongodb`
 - **Web servers**: `nginx`, `traefik`, `caddy`
@@ -86,6 +87,7 @@ Docker solves this by packaging not just your code — but **the entire runtime 
 Before containerized shipping, cargo was loaded onto ships as individual items. Loading and unloading was slow, unreliable, and different in every port.
 
 The invention of the **standardized shipping container** changed everything:
+
 - **The same container** fits any ship, truck, or crane
 - The contents don't depend on the vehicle
 - The vehicle doesn't depend on the contents
@@ -145,11 +147,13 @@ Startup: ~30–60 sec               Startup: ~0.1–2 sec
 **Mental model:** An image is a **recipe** (or a class in OOP). It defines what a container will look like, but doesn't run anything by itself.
 
 **Role in the system:**
+
 - Built once, run many times
 - Stored in registries (Docker Hub, AWS ECR, GitHub Container Registry)
 - Identified by name + tag: `python:3.11-slim`, `nginx:1.25`, `myapp:v2.3`
 
 **Relationship to the others:**
+
 - `Dockerfile` → builds → `Image`
 - `Image` → is instantiated into → `Container`
 - Images consist of **layers** — every `RUN`, `COPY`, `ADD` instruction in a Dockerfile creates a new layer
@@ -174,6 +178,7 @@ Layers are **cached and shared**. If layers 1–3 haven't changed, Docker reuses
 **Mental model:** If an image is a class, then a container is an **object** — an instance created from that class. You can create many containers from one image.
 
 **Role in the system:**
+
 - Runs the actual workload
 - Has a **writable layer** on top of the immutable image layers
 - Is **ephemeral** by default — after it is stopped and removed, all written data is lost
@@ -201,6 +206,7 @@ Container = Image layers (immutable) + Writable layer (ephemeral)
 **Mental model:** A volume is a **USB flash drive** that you plug into a container. The container can be deleted, but the USB drive — and its data — remains.
 
 **Role in the system:**
+
 - Stores persistent data: databases, uploaded files, logs
 - Can be shared between several containers
 - Managed by Docker (stored in `/var/lib/docker/volumes/` on Linux)
@@ -222,6 +228,7 @@ Container = Image layers (immutable) + Writable layer (ephemeral)
 **Mental model:** A network is a **private office LAN**. Containers on the same network can reach each other by service name (like a hostname). Containers on different networks are isolated.
 
 **Role in the system:**
+
 - Enables communication between services (API → Database)
 - Isolates environments (production and staging containers don't see each other)
 - Controls what is reachable from the host machine (published ports)
@@ -283,6 +290,7 @@ The daemon uses images as immutable base layers. When a container starts, Docker
 
 **5. Containers → Volumes & Networks**  
 Running containers interact with the outside world through:
+
 - **Volumes** — for reading/writing persistent data
 - **Networks** — for talking to other containers or publishing ports on the host
 
@@ -612,6 +620,7 @@ Your API (Python/FastAPI)
 ```
 
 Managing this with separate `docker run` commands is painful:
+
 - You have to remember the exact flags for each service
 - You have to create networks and volumes manually
 - Starting/stopping requires running 5+ commands in the right order
@@ -953,6 +962,7 @@ docker system df
 ```
 
 Common causes of disk bloat:
+
 - **Stopped containers** piling up from every `docker run` without `--rm`
 - **Dangling images** — intermediate layers from repeated builds (named `<none>:<none>`)
 - **Old named volumes** from deleted projects

@@ -545,6 +545,7 @@ In the HTML (dashboard.html):
 ```
 
 `request.resolver_match.url_name` — Django returns the **name of the current URL**:
+
 - On `/notes/` → `'note_list'` → the `active` class is added
 - On `/notes/new/` → `'note_create'` → the `active` class is NOT added for "Всі нотатки"
 

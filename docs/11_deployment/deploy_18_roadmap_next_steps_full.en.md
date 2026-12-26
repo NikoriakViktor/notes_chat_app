@@ -40,6 +40,7 @@ flowchart TD
 - [ ] Read logs (`tail -f`, `journalctl`, `grep`)
 
 **What to practice next:**
+
 - Work in the terminal every day instead of a GUI
 - Learn `vim` or `nano` for editing files on the server
 - Get to know `tmux` or `screen` for persistent sessions
@@ -58,6 +59,7 @@ flowchart TD
 - [ ] Configure basic Nginx
 
 **What to practice next:**
+
 - Deploy a real Django project to a VPS (DigitalOcean, Hetzner)
 - Set up HTTPS with Let's Encrypt + Certbot
 - Study Django `check --deploy` — recommendations for production
@@ -75,6 +77,7 @@ flowchart TD
 - [ ] Set up a systemd service
 
 **What to practice next:**
+
 - Write a complete `deploy.sh` for your project
 - Learn `cron` for scheduled tasks
 - Get to know `logrotate` for log rotation
@@ -92,6 +95,7 @@ flowchart TD
 - [ ] Run `migrate` and `shell` via `docker compose exec`
 
 **What to practice next:**
+
 - Optimize the Dockerfile: multi-stage builds, minimal image size
 - Study Docker volumes and networks in more detail
 - Deploy a production stack with Nginx + Gunicorn in Docker Compose
@@ -109,6 +113,7 @@ flowchart TD
 - [ ] Have a mental model of DevOps culture
 
 **What to practice next:**
+
 - Set up a full CI/CD pipeline for your project
 - Study GitHub Actions in more detail: secrets, caching, matrix
 - Get to know automated E2E tests in CI

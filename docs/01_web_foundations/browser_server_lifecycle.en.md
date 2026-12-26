@@ -133,6 +133,7 @@ Cache-Control: max-age=0
 ```
 
 **Every header means something:**
+
 - `Accept:` — the browser says "I understand HTML and a few other formats"
 - `Accept-Encoding: gzip` — "compress the response, I'll unpack it"
 - `Cookie:` — the session cookie and CSRF token for every request
@@ -165,6 +166,7 @@ location /static/ {
 ```
 
 **Why put nginx in front of Django?**
+
 - Static files without loading Python
 - SSL termination (TLS decryption) — Django does not know about TLS
 - Buffering requests from slow clients

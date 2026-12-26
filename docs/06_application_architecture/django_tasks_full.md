@@ -183,6 +183,7 @@ def process_flood_task(event_id: int):
 ```
 
 **Проблеми:**
+
 - Логіку не можна викликати з View або CLI без Celery
 - Не можна протестувати без запуску worker
 - При retry — весь pipeline запускається знову

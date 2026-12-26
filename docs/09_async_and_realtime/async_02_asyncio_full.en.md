@@ -67,6 +67,7 @@ async def view_handler():
 ```
 
 `await` does two things:
+
 1. Hands control to the event loop
 2. Resumes execution when the operation is complete — from the very same place
 
@@ -288,6 +289,7 @@ CPU-bound tasks should be moved to a `ProcessPoolExecutor` or Celery — not int
 Write three async functions: `fetch_weather()`, `fetch_news()`, `fetch_stock_price()` — each one "waits" 1 second with `asyncio.sleep(1)`.
 
 Run them:
+
 - sequentially (with three separate `await`s) — measure the time
 - in parallel (with `asyncio.gather`) — measure the time
 
@@ -296,6 +298,7 @@ Compare the results.
 ### Task 2
 
 Write a function `run_with_tasks()` that:
+
 1. Schedules three tasks with `asyncio.create_task()`
 2. Prints "Tasks scheduled" after scheduling (before they finish)
 3. Waits for the result of each task

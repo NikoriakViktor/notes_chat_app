@@ -64,6 +64,7 @@ Set-Cookie: sessionid=new_val       ← встановити cookie
 ```
 
 У Django:
+
 - `return render(request, 'template.html', context)` → 200 OK + HTML тіло
 - `return redirect('notes_app:note_list')` → 302 Found + Location заголовок
 - `raise Http404` → 404 Not Found
@@ -121,6 +122,7 @@ POST /notes/42/delete/ → видалити (Django FBV часто POST для �
 ```
 
 Django автоматично повертає:
+
 - `404` — якщо URL не знайдений у `urls.py` або `raise Http404`
 - `403` — якщо CSRF токен неправильний або `PermissionDenied`
 - `500` — якщо необроблений exception у view (при `DEBUG=False`)
@@ -202,6 +204,7 @@ Browser ←──TLS──→ Server
 ```
 
 **TLS handshake** (відбувається перед першим HTTP запитом):
+
 1. Browser → Server: "Підтримую TLS 1.3, ось мої cipher suites і key share" (ClientHello)
 2. Server → Browser: ServerHello + key share, "Certificate (підписаний CA), публічний ключ"
 3. Browser: Перевіряє certificate у системному сховищі CA

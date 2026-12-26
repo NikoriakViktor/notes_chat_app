@@ -14,6 +14,7 @@
 ## Зміст
 
 **Теорія** _(читати перед кодом)_
+
 - [01 · НАВІЩО ТЕСТИ — сигналізація замість ручної перевірки](#01--навіщо-тести)
 - [02 · ПІРАМІДА — unit vs integration vs E2E](#02--піраміда-тестування)
 - [03 · DJANGO TESTCASE — як це працює під капотом](#03--django-testcase)
@@ -22,6 +23,7 @@
 - [06 · ЧИТАННЯ ВИВОДУ — PASSED / FAILED / ERROR](#06--читання-виводу)
 
 **Що ми тестуємо і навіщо**
+
 - [07 · МОДЕЛІ — constraints, defaults, SET_NULL](#07--тестування-моделей)
 - [08 · СЕРВІСИ — бізнес-логіка і security](#08--тестування-сервісів)
 - [09 · ФОРМИ — валідація і queryset filtering](#09--тестування-форм)
@@ -30,6 +32,7 @@
 - [12 · SELENIUM — тести через реальний браузер у Docker](#12--selenium)
 
 **Покрокова реалізація**
+
 1. [Крок 0 — Запуск тестів у Docker](#крок-0--запуск)
 2. [Крок 1 — Структура tests/ пакету](#крок-1--структура-tests)
 3. [Крок 2 — test_models.py](#07--тестування-моделей)
@@ -261,6 +264,7 @@ class NoteServiceTest(TestCase):
 ```
 
 **Без rollback** тести б впливали один на одного:
+
 - тест 1 створює Note → тест 2 бачить чужу Note → `count()` = 1 замість 0
 - Порядок виконання тестів впливав би на результат → нестабільні тести
 
@@ -1914,6 +1918,7 @@ notes_chat_app/
 Наступний крок: [07 — Async та WebSocket](07_async.md) — ASGI, Django Channels, GroupChatConsumer, channel layer.
 
 Модулі документації:
+
 - [README_7.md](README_7.md) — Testing: детальний туторіал з CI/CD pipeline (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker Selenium Remote WebDriver деталі
 - [docs/08_testing_and_quality/](../08_testing_and_quality/README.md) — теоретичні матеріали: pytest, Selenium, CI/CD

@@ -315,6 +315,7 @@ async_create_note = sync_to_async(create_note, thread_sensitive=True)
 ```
 
 Answer the questions:
+
 1. Why can't `create_note` be made native async (without sync_to_async)?
 2. What does `thread_sensitive=True` mean?
 3. What happens to the event loop while sync_to_async is running?

@@ -74,6 +74,7 @@ notes_app/tests/
 ```
 
 Advantages:
+
 - Run them separately: `manage.py test notes_app.tests.test_services`
 - Each file = one layer of the system → easy to find a test
 - CI can run different files in parallel

@@ -3,6 +3,7 @@
 Що вже є: ASGI-стек і channel layer. Що додає ця сторінка: **`GroupChatConsumer`** — код, який приймає, зберігає й розсилає повідомлення групи.
 
 Consumer — аналог view, але:
+
 - Живе весь час з'єднання (не один запит)
 - Виконується як async coroutine
 - Обробляє події: connect, receive, disconnect, channel layer events

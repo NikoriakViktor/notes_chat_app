@@ -5,6 +5,7 @@ What you already have: one container with Django. What this page adds: **Docker 
 ## Why you need this
 
 A Django project is not a single container. It usually consists of:
+
 - Django app (Gunicorn)
 - PostgreSQL
 - Redis (for Celery or caching)

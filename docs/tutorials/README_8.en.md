@@ -31,6 +31,7 @@ The group chat shows **why** async is needed — sync simply doesn't fit here.
 After completing this project you will understand:
 
 **Async views and the ORM:**
+
 - [ ] Why `async def view` doesn't become useful just because you wrote `async`
 - [ ] What a lazy QuerySet is and where the SQL actually runs
 - [ ] How `async for` replaces `for` when iterating over a QuerySet
@@ -40,6 +41,7 @@ After completing this project you will understand:
 - [ ] That `aupdate()` + `F()` is an atomic SQL UPDATE without loading the object
 
 **Real-time chat (Django Channels + WebSocket):**
+
 - [ ] Why HTTP doesn't fit real-time and where async becomes a necessity
 - [ ] What WebSocket is and how it differs from HTTP
 - [ ] What a Consumer is and how it differs from a View
@@ -331,6 +333,7 @@ fully. Ignore this message.
 Open your browser: **http://127.0.0.1:8001/**
 
 Now you can compare:
+
 - **http://127.0.0.1:8000/notes/** — sync view (WSGI)
 - **http://127.0.0.1:8001/async/notes/** — async view (ASGI)
 - **http://127.0.0.1:8001/groups/** — group chat (WebSocket)
@@ -540,6 +543,7 @@ python manage.py test hello_app --failfast -v 2
 ### Key differences in async tests
 
 Open side by side:
+
 - `hello_app/tests/test_views.py` — sync tests (NoteListViewTest)
 - `hello_app/tests/test_async_views.py` — async tests (AsyncNoteListViewTest)
 
@@ -649,10 +653,12 @@ GET http://127.0.0.1:8000/
 ```
 
 In the response, Postman will show a **Cookies** tab:
+
 - Find the cookie named `csrftoken`
 - Copy its value (a long string of letters and digits)
 
 Or through the browser (if it's already open):
+
 - F12 → Application → Cookies → http://127.0.0.1:8000
 - Copy the `csrftoken` value
 
@@ -673,6 +679,7 @@ Body (x-www-form-urlencoded):
 ```
 
 After a successful login:
+
 - Postman will save the `sessionid` cookie automatically (via the Cookie Jar)
 - Response status: 302 Redirect (to the home page)
 
@@ -887,6 +894,7 @@ Question: should this function be `def` or `async def`? Why?
 ### Exercise 4: Write an async test
 
 In `test_async_views.py` add a test that checks:
+
 - POST to `/async/notes/create/` without `title` → 200 (form with errors)
 - POST to `/async/notes/create/` with `title` → 302 (redirect)
 
@@ -899,6 +907,7 @@ async_create_note = sync_to_async(create_note, thread_sensitive=True)
 ```
 
 Answer the questions:
+
 1. Why can't `create_note` be made native async (without sync_to_async)?
 2. What does `thread_sensitive=True` mean?
 3. What happens to the event loop while sync_to_async is running?
@@ -1419,6 +1428,7 @@ docker compose up --build -d
 ```
 
 On the first start, `entrypoint.sh` automatically runs:
+
 1. `python manage.py migrate` — applies all migrations
 2. `python manage.py collectstatic --noinput` — collects static files
 3. Starts `uvicorn` on port `8001`
@@ -1474,6 +1484,7 @@ env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 ```
 
 `_DockerLiveServerMixin` in `test_selenium.py` automatically:
+
 - Binds the test server to `0.0.0.0` (reachable from the selenium container)
 - Replaces `0.0.0.0` with `web` in `live_server_url` if `WEB_HOST` is set
 

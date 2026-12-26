@@ -66,6 +66,7 @@ if __name__ == '__main__':
 ```
 
 When you run `python manage.py migrate`:
+
 1. `os.environ` sets which `settings.py` to use
 2. Django initializes (all `INSTALLED_APPS`, `DATABASES`, etc.)
 3. `execute_from_command_line(['manage.py', 'migrate'])` looks for the `migrate` command among all `management/commands/` directories
@@ -236,6 +237,7 @@ class Command(BaseCommand):
 ```
 
 **Key parts:**
+
 - `BaseCommand` — the base class; provides `stdout`, `style`, `add_arguments`, `handle`
 - `add_arguments` — command-line arguments (`--reset`)
 - `handle` — all of the command's logic runs here

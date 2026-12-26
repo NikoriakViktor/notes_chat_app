@@ -77,10 +77,12 @@ application = ProtocolTypeRouter({
 ```
 
 **What to change here:**
+
 - Add a new protocol (for example, `"lifespan"`) — very rarely
 - Replace `AuthMiddlewareStack` with your own middleware — if you need custom WS authentication
 
 **What NOT to change:**
+
 - The order: `get_asgi_application()` always comes first
 - `ProtocolTypeRouter` — this structure is mandatory for Channels
 
@@ -100,6 +102,7 @@ websocket_urlpatterns = [
 ```
 
 **What to change here:**
+
 - Add a new WebSocket URL → a new line in `websocket_urlpatterns`
 - Change a URL pattern → edit the regex
 - Hook up a new Consumer → `consumers.NewConsumer.as_asgi()`
@@ -197,6 +200,7 @@ docker compose exec web cat notes_project/routing.py
 ## More on async
 
 More about Channels, async consumers and WebSocket:
+
 - [07 — Async and the WebSocket chat](../tutorials/07_async.md)
 - [Async and Realtime](../09_async_and_realtime/README.md)
 

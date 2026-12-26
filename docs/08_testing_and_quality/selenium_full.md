@@ -16,21 +16,25 @@
 ## Зміст
 
 **Концепції**
+
 - [1. Навіщо Selenium — що він робить, чого не вміє Test Client](#1-навіщо-selenium)
 - [2. Ментальна модель — WebDriver, Driver, Browser](#2-ментальна-модель)
 - [3. Selenium Manager — автоматичне керування драйверами](#3-selenium-manager)
 
 **Перші кроки**
+
 - [4. Встановлення](#4-встановлення)
 - [5. Перший скрипт — 8 базових компонентів](#5-перший-скрипт--8-базових-компонентів)
 - [6. Браузери і headless режим](#6-браузери-і-headless-режим)
 
 **Пошук і взаємодія**
+
 - [7. Пошук елементів — By стратегії](#7-пошук-елементів--by-стратегії)
 - [8. Взаємодія з елементами](#8-взаємодія-з-елементами)
 - [9. Очікування — implicitly_wait і WebDriverWait](#9-очікування--implicitly_wait-і-webdriverwait)
 
 **Selenium у тестах**
+
 - [10. Selenium + unittest](#10-selenium--unittest)
 - [11. Selenium + pytest](#11-selenium--pytest)
 - [12. Django + Selenium — StaticLiveServerTestCase](#12-django--selenium--staticliveservertestcase)
@@ -38,10 +42,12 @@
 - [14. Remote WebDriver і Selenium Grid](#14-remote-webdriver-і-selenium-grid)
 
 **Наш проєкт**
+
 - [15. _make_headless_driver() — як це влаштовано у нас](#15-_make_headless_driver--як-це-влаштовано-у-нас)
 - [16. Розбір test_selenium.py по класах](#16-розбір-test_seleniumpy-по-класах)
 
 **Довідник**
+
 - [17. Типові помилки та як їх читати](#17-типові-помилки-та-як-їх-читати)
 - [18. Антипатерни](#18-антипатерни)
 - [19. Питання для самоперевірки](#19-питання-для-самоперевірки)
@@ -88,12 +94,14 @@ Selenium перевіряє:
 ### Коли Selenium потрібен, а коли зайвий
 
 Selenium потрібен:
+
 - Критичний user flow (login → create → see result)
 - Форми з JavaScript-валідацією
 - Single Page Application (React, Vue)
 - Перевірка що CSS не ламає Layout
 
 Selenium зайвий:
+
 - Перевірка бізнес-логіки (це для unit тестів)
 - Перевірка `status_code` і `redirect` (це для integration тестів)
 - Все що можна перевірити без браузера
@@ -147,6 +155,7 @@ Chrome: повертає element reference → id=XYZ
 ## 3. Selenium Manager
 
 У старих версіях Selenium (до 4.6) потрібно було вручну:
+
 1. Завантажити `chromedriver.exe` / `geckodriver`
 2. Покласти у PATH або вказати шлях у коді
 3. Слідкувати за версіями — версія Chrome ≠ версія chromedriver → помилка
@@ -163,6 +172,7 @@ driver = webdriver.Chrome()   # Selenium Manager знайде і заванта�
 ```
 
 Selenium Manager:
+
 1. Визначає встановлену версію Chrome
 2. Знаходить відповідний chromedriver у кеші або завантажує
 3. Запускає chromedriver автоматично
@@ -274,6 +284,7 @@ driver = webdriver.Safari()    # Safari (тільки macOS)
 ### Headless режим — без GUI вікна
 
 Headless = браузер виконує всі дії без графічного інтерфейсу. Потрібно для:
+
 - CI/CD серверів (GitHub Actions, Jenkins) — там немає дисплею
 - Швидкість — не витрачати ресурси на рендер пікселів
 - Docker контейнери — зазвичай немає display server
@@ -492,6 +503,7 @@ driver.implicitly_wait(5)
 ```
 
 Встановлюється один раз на сесію (зазвичай у `setUpClass`). При кожному `find_element`:
+
 - Якщо елемент є — повертає одразу
 - Якщо немає — чекає, перевіряє знову, до таймауту
 - Якщо за 5 секунд так і не знайшов — `NoSuchElementException`
@@ -692,6 +704,7 @@ from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 ```
 
 `StaticLiveServerTestCase`:
+
 1. Запускає реальний Django HTTP сервер у окремому потоці
 2. Сервер запускається на випадковому порту: `http://127.0.0.1:XXXXX`
 3. `self.live_server_url` містить цю адресу
@@ -759,6 +772,7 @@ def login_via_form(driver, url, username, password):
 ```
 
 **Проблеми:**
+
 - Якщо форма має CSRF перевірку з JavaScript — тест може залежнути від порядку завантаження
 - Якщо layout форми зміниться (перейменування CSS класів) — тест впаде з причин, не пов'язаних з логікою
 - Якщо додати recaptcha — тест повністю зламається
@@ -853,6 +867,7 @@ Local WebDriver: Driver і браузер на тій самій машині.
 Remote WebDriver: Driver на одній машині, браузер — на іншій (у Docker, у хмарі).
 
 Використання:
+
 - Selenium Grid — запускати тести паралельно на кількох браузерах
 - Docker — запускати Chrome у контейнері
 - BrowserStack, Sauce Labs — хмарне тестування на реальних пристроях

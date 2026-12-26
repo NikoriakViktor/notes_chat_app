@@ -67,6 +67,7 @@ echo "Virtualenv: $VENV_DIR"
 ```
 
 Правила змінних у Bash:
+
 - Без пробілів: `NAME="value"` ✓, `NAME = "value"` ✗
 - Читати через `$`: `$NAME` або `${NAME}`
 - Лапки важливі: `"$NAME"` збереже пробіли
@@ -226,6 +227,7 @@ set +x                    # вимкнути трасування
 
 ### Завдання 1
 Напиши `setup.sh` для Django-проєкту:
+
 1. Перевіряє наявність `.env`
 2. Створює virtualenv (якщо не існує)
 3. Встановлює залежності
@@ -233,6 +235,7 @@ set +x                    # вимкнути трасування
 
 ### Завдання 2
 Напиши `deploy.sh`:
+
 1. `git pull`
 2. `pip install -r requirements.txt`
 3. `python manage.py migrate`

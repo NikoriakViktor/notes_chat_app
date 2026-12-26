@@ -16,6 +16,7 @@ description: "Login, password reset, object permissions and groups for shared ac
 ## Contents
 
 **Architectural foundation** _(read before the code)_
+
 - [01 · AUTH BASICS — Authentication vs Authorization](#01--auth-basics)
 - [02 · SESSIONS — How Django remembers the user](#02--sessions)
 - [03 · PASSWORD SECURITY — Resetting and changing a password](#03--password-security)
@@ -24,6 +25,7 @@ description: "Login, password reset, object permissions and groups for shared ac
 - [06 · SECURITY SETTINGS — What and why](#06--security-settings)
 
 **Step-by-step implementation**
+
 1. [Step 0 — Running the project](#step-0--running-the-project)
 2. [Step 1 — Settings: auth + security](#step-1--settings)
 3. [Step 2 — URLs: wiring up the built-in auth views](#step-2--urls)

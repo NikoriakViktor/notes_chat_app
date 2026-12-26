@@ -189,6 +189,7 @@ Regular    → is_staff=False, is_superuser=False
 ```
 
 Перевір у браузері:
+
 - `http://localhost:8000/` → стартова сторінка Django (ракета)
 - `http://localhost:8000/admin/` → адмін-панель, введи логін з цього кроку
 
@@ -233,6 +234,7 @@ INSTALLED_APPS = [
 > **Чому потрібно реєструвати?**
 > Django знає про додаток тільки якщо він є в `INSTALLED_APPS`.
 > Без цього:
+>
 > - Django не шукає templates в `hello_app/templates/`
 > - `python manage.py makemigrations` ігнорує `hello_app/models.py`
 > - Django Admin не знає про моделі з `hello_app/`

@@ -45,12 +45,14 @@ application frameworks
 ```
 
 They:
+
 - describe routes,
 - business logic,
 - request handlers,
 - middleware.
 
 But they do NOT:
+
 - open TCP sockets directly,
 - do NOT call accept(),
 - do NOT manage epoll/select,
@@ -69,6 +71,7 @@ The real networking is done by:
 - Daphne
 
 They are the ones that:
+
 - open sockets,
 - bind() to a port,
 - listen(),
@@ -181,6 +184,7 @@ defines the networking model
 ## What does Gunicorn actually do?
 
 Gunicorn:
+
 - socket()
 - bind()
 - listen()
@@ -219,6 +223,7 @@ Uvicorn
 is an async ASGI server.
 
 It:
+
 - uses an event loop,
 - epoll/select,
 - non-blocking sockets,
@@ -289,6 +294,7 @@ Django
 ## What does Nginx do?
 
 Nginx:
+
 - listens on 80/443,
 - TLS/HTTPS,
 - reverse proxy,
@@ -417,6 +423,7 @@ A Python framework
 is only the application layer.
 
 The real networking:
+
 - sockets,
 - TCP,
 - buffers,
@@ -426,6 +433,7 @@ The real networking:
 - kernel wakeups
 
 is done by:
+
 - Gunicorn,
 - Uvicorn,
 - the kernel networking stack.

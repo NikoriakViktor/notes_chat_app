@@ -28,6 +28,7 @@ python manage.py test hello_app --failfast -v 2
 ### Ключові відмінності async тестів
 
 Відкрий поруч:
+
 - `hello_app/tests/test_views.py` — sync тести (NoteListViewTest)
 - `hello_app/tests/test_async_views.py` — async тести (AsyncNoteListViewTest)
 
@@ -137,10 +138,12 @@ GET http://127.0.0.1:8000/
 ```
 
 У відповіді Postman покаже вкладку **Cookies**:
+
 - Знайди cookie з назвою `csrftoken`
 - Скопіюй її значення (довгий рядок із букв та цифр)
 
 Або через браузер (якщо вже відкрито):
+
 - F12 → Application → Cookies → http://127.0.0.1:8000
 - Скопіюй значення `csrftoken`
 
@@ -159,6 +162,7 @@ Body (x-www-form-urlencoded):
 ```
 
 Після успішного логіну:
+
 - Postman збереже cookie `sessionid` автоматично (через Cookie Jar)
 - Статус відповіді: 302 Redirect (до головної сторінки)
 
@@ -295,6 +299,7 @@ docker compose up --build -d
 ```
 
 При першому старті `entrypoint.sh` автоматично виконує:
+
 1. `python manage.py migrate` — застосовує всі міграції
 2. `python manage.py collectstatic --noinput` — збирає статичні файли
 3. Запускає `uvicorn` на порту `8001`
@@ -350,6 +355,7 @@ env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 ```
 
 `_DockerLiveServerMixin` у `test_selenium.py` автоматично:
+
 - Bind-ить test server на `0.0.0.0` (доступний з selenium container)
 - Замінює `0.0.0.0` на `web` у `live_server_url` якщо `WEB_HOST` встановлено
 
@@ -436,6 +442,7 @@ exec python -m uvicorn notes_project.asgi:application --host 0.0.0.0 --port 8001
 ### Практичне завдання: написати async тест
 
 У `test_async_views.py` додай тест, що перевіряє:
+
 - POST на `/async/notes/create/` без `title` → 200 (форма з помилками)
 - POST на `/async/notes/create/` з `title` → 302 (redirect)
 

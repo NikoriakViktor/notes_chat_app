@@ -173,6 +173,7 @@ Find the `escapeHtml` function. Explain:
 Notes Chat App uses WebSocket for the group chat.
 
 **Evaluate:**
+
 - Which feature in Notes Chat App could be implemented with polling, and would that be acceptable? (Reminders? The note list? Todo updates?)
 - With 1000 active users, how many HTTP requests/sec does polling at a 2-second interval generate? How many with WebSocket?
 - Name two scenarios where polling is **better than WebSocket**. Justify your answer.
@@ -200,6 +201,7 @@ CHANNEL_LAYERS = {
 ```
 
 **Evaluate:**
+
 - Imagine the production server runs 3 Uvicorn workers. What happens to the chat with Option A?
 - With Option B, if Redis is unavailable, what happens to the chat?
 - Find in `settings.py` which option is active when `REDIS_URL` is present and when it is not.
@@ -227,6 +229,7 @@ async def note_list(request):
 ```
 
 **Evaluate:**
+
 - Why does Notes Chat App use sync views instead of async for most views?
 - In which scenario does an async view give a real benefit for this project?
 - What makes debugging async views harder compared to sync ones?

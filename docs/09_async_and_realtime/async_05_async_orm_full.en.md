@@ -277,6 +277,7 @@ async def view(request):
 ### Task 1
 
 Write an async view that:
+
 1. Filters `Article.objects.filter(published=True)` (lazy — safe)
 2. Counts the results via `acount()`
 3. Gets the first 5 articles via `async for`
@@ -289,6 +290,7 @@ Deliberately call `User.objects.get(id=1)` in an async view and read the full te
 ### Task 3
 
 Write a function `create_article_async(title, content)` that:
+
 - Creates an `Article` object
 - Saves it via `asave()`
 - Returns `article.id`
