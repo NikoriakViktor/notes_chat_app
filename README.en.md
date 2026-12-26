@@ -156,7 +156,6 @@ Status: https://github.com/NikoriakViktor/notes_chat_app/actions
 | [Notes Chat App](docs/12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
 | [Practice](docs/tutorials/README.md) | Tutorials and labs |
 | [Reference](docs/reference/README.md) | Cheatsheets, glossary, troubleshooting |
-| [For teachers](docs/TEACHING_GUIDE.md) | Teaching guide, learning path |
 
 ## Learning path
 

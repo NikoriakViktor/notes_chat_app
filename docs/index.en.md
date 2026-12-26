@@ -93,7 +93,6 @@ Notes Chat App is a full-featured Django application with:
 | [Notes Chat App](12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
 | [Practice](tutorials/README.md) | Tutorials and labs with hands-on exercises |
 | [Reference](reference/README.md) | Cheatsheets, glossary, troubleshooting |
-| [For teachers](TEACHING_GUIDE.md) | Reading the book with a group: paths and topic order |
 
 **Next →** [Introduction: where Django begins](00_getting_started/README.md) — what Dmytro is going to build and how to set up a workspace for it.
 
