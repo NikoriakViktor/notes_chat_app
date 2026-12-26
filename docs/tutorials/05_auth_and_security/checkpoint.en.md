@@ -287,4 +287,6 @@ Explanations are in [Group Sharing](group_sharing.md) (group owner, `escapejs`),
 
 ## What's next { #next }
 
+**Growth point.** Someone else's note now gives `404`, and you have just checked it by hand: you logged in as two users and opened several addresses. Tomorrow Dmytro changes one selector. Who will go through all those addresses again?
+
 [Step 6. Testing](../06_testing/index.md): the test pyramid: models, services, forms, views, consumers, Selenium and CI.

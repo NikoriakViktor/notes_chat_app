@@ -287,4 +287,6 @@ docker compose run --rm web python manage.py test \
 
 ## Що далі { #next }
 
+**Точка росту.** Чужа нотатка тепер дає `404`, і ти щойно перевірив це руками: увійшов двома користувачами, відкрив кілька адрес. Завтра Дмитро змінить один selector. Хто пройде всі ці адреси знову?
+
 [Крок 6. Тестування](../06_testing/index.md) — піраміда тестів: models, services, forms, views, consumers, Selenium і CI.

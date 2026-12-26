@@ -230,4 +230,6 @@ async def test_nonexistent_group_rejects_connection(self):
 
 ## Що далі { #next }
 
+**Точка росту.** Тести бережуть правила. Але жоден із них не скаже мамі, що молоко вже куплено: Тарас додав запис, а в неї на екрані стара сторінка, доки вона її не оновить. HTTP відповідає лише тоді, коли його спитали.
+
 [Крок 7. Async Django](../07_async_django/index.md) — ASGI, Django Channels, `GroupChatConsumer`, channel layer.

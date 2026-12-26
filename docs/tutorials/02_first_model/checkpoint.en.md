@@ -208,4 +208,6 @@ What changed in the files:
 
 ## What's next { #next }
 
+**Growth point.** You can now create, change and delete notes. A week later there are forty of them, and the list is a heap: a recipe next to work. Dmytro needs notebooks and tags, and that is no longer one table but several related ones. The query "my notes from this notebook" will be needed in several views at once: where should it live so that nobody copies it?
+
 [Step 3. CRUD and architecture](../03_crud_and_architecture/index.md) — `notes_project`: Selectors, Services, ER diagrams, PostgreSQL, CBV.

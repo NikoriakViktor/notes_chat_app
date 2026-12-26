@@ -209,4 +209,6 @@ Why `relativedelta` and not `timedelta`:
 
 ## What's next { #next }
 
+**Growth point.** The reminder fires on its own, but at the price of new processes: the web server, Redis, the database, the Celery worker and Beat. All of them are on Dmytro's laptop. Close the lid, and at 10:00 nobody writes to Olena.
+
 [Step 9. Deployment](../09_deployment/index.md): the Docker Compose stack, nginx, ngrok, the production checklist.

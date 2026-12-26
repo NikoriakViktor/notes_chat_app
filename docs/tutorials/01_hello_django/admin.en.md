@@ -344,4 +344,4 @@ set `list_display`, `search_fields` and `list_filter` at the same time.
 
 ---
 
-**Next →** [Checkpoint](checkpoint.md) — check that everything in the step works and answer the questions.
+**Next →** [Templates](templates.md) — the notes are in the database, but only the administrator sees them. We will show them on an ordinary page.
