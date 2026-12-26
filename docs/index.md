@@ -1,3 +1,8 @@
+---
+title: "Django українською: безкоштовна книга від основ до чату"
+description: "Безкоштовна книга Django українською: моделі й міграції, форми, вхід і права, тести, чат на WebSocket, Docker і розгортання на сервері."
+---
+
 # Notes Chat App — книга Django
 
 ![Логотипи Python і Django, підпис Web development, perfected](assets/img/django-web-development.webp){ width="1536" height="1024" style="height:auto;border-radius:12px" }

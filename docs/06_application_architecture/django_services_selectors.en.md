@@ -1,3 +1,7 @@
+---
+title: "Django Services and Selectors: Earlier Version of the Chapter"
+---
+
 > This material is preserved for historical reference.
 > It may not match the current project structure.
 

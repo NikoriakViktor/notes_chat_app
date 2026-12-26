@@ -1,3 +1,7 @@
+---
+description: "Login, password reset, object permissions and groups for shared access in CrispyNotes, the Django notes manager from the previous step."
+---
+
 # CrispyNotes — Django Authentication and Security
 
 > This tutorial walks you through the **full security stack of a Django application**:
