@@ -8,18 +8,15 @@
 
 ---
 
-> 🔬 **From theory to practice:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **From theory to practice.** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.db.models import Count`.
 >
-> After reading this file, open the notebook and run:
->
-> | Concept from this file | Notebook section |
-> |------------------------|-----------------|
-> | Primary Key, Foreign Key, SELECT | `## 2. 🔍 Lazy Methods` → filter/get |
-> | JOIN via `__` lookup | `## 4. 🔗 Relationship Traversal` |
-> | GROUP BY / aggregation | `## 7. 📊 Aggregation & Annotation` |
-> | SQL Injection protection | `## 14. 🧪 Raw SQL` |
-> | Query Execution Plan | `## 11. 🔬 SQL Inspection` → `queryset.explain(analyze=True)` |
+> | Concept from this file | Run it yourself |
+> |---|---|
+> | Primary Key, Foreign Key, SELECT | `Note.objects.first().pk`, `Note.objects.first().notebook_id`, `Note.objects.filter(is_pinned=True)` |
+> | JOIN via `__` lookup | `print(Note.objects.filter(notebook__title="Робота").query)` |
+> | GROUP BY / aggregation | `Notebook.objects.annotate(n=Count("notes")).values_list("title", "n")` |
+> | SQL Injection protection | `list(Note.objects.raw("SELECT * FROM notes_app_note WHERE title = %s", ["x' OR 1=1 --"]))` → `[]` |
+> | Query Execution Plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
 
 
 

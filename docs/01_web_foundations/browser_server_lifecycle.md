@@ -11,7 +11,7 @@
 ## Повна карта
 
 ```
-Студент вводить: http://localhost/notes/
+Користувач вводить: http://localhost/notes/
 
   1. DNS lookup
      localhost → 127.0.0.1 (loopback)

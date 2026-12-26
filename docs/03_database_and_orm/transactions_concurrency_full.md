@@ -8,15 +8,14 @@
 
 ---
 
-> 🔬 **Живі приклади транзакцій:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **Живі приклади транзакцій.** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.db import connection, transaction; from django.db.models import F`.
 >
-> | Концепція | Розділ ноутбука |
-> |-----------|-----------------|
-> | `transaction.atomic()` — BEGIN / COMMIT / ROLLBACK | `## 13. 🔒 Транзакції` |
-> | `F()` expressions — race-condition safe | `## 6. 📐 F() Expressions` |
-> | `select_for_update()` — row locking | `## 13. 🔒 Транзакції` |
-> | Duplicate query detection | `## 11. 🔬 SQL Inspection` — `connection.queries` |
+> | Концепція | Запусти сам |
+> |---|---|
+> | `transaction.atomic()` — BEGIN / COMMIT / ROLLBACK | рядки з `connection.queries` після блоку `with transaction.atomic():` — там видно `BEGIN` і `COMMIT` |
+> | `F()` expressions — race-condition safe | `Note.objects.filter(pk=1).update(priority=F("priority") + 0)` |
+> | `select_for_update()` — row locking | `Note.objects.select_for_update().get(pk=1)` — лише всередині `atomic()` |
+> | Duplicate query detection | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
 
 
 

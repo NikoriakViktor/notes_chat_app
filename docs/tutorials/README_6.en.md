@@ -1002,7 +1002,7 @@ class Note(models.Model):
     user = models.ForeignKey(
         User, on_delete=models.CASCADE, related_name='notes'
     )
-    # ── Group FK (new in this lesson) ──────────────────────────────────────
+    # ── Group FK (new in this step) ──────────────────────────────────────
     group = models.ForeignKey(
         Group,
         on_delete=models.SET_NULL,  # ← if the group is deleted → the note becomes personal

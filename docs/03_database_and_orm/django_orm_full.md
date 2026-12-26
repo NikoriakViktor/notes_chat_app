@@ -515,9 +515,9 @@ for note in Note.objects.filter(user=user).iterator(chunk_size=1000):
 **Сценарій:** `Order` → `Product` через ForeignKey, ціна береться з `Product.current_price`.
 
 ```
-1 травня: Студент купив книгу за $20. Order → Product (current_price=20)
+1 травня: Покупець купив книгу за $20. Order → Product (current_price=20)
 10 травня: Ціну підняли до $25
-15 травня: Студент дивиться замовлення → order.product.current_price = $25 (НЕПРАВИЛЬНО!)
+15 травня: Покупець дивиться замовлення → order.product.current_price = $25 (НЕПРАВИЛЬНО!)
 ```
 
 **Рішення — денормалізація: зберігати ціну безпосередньо в замовленні:**

@@ -11,7 +11,7 @@
 ## The full map
 
 ```
-The student types: http://localhost/notes/
+The user types: http://localhost/notes/
 
   1. DNS lookup
      localhost → 127.0.0.1 (loopback)

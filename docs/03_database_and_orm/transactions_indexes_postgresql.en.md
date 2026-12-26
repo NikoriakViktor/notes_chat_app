@@ -8,7 +8,7 @@
 
 ## Transactions — why
 
-**Scenario:** A student creates a note with tags. Without a transaction:
+**Scenario:** A user creates a note with tags. Without a transaction:
 
 ```
 1. Note.objects.create(...)   ✓  ← note is in the DB

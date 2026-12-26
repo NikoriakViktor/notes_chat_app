@@ -126,9 +126,9 @@ Django automatically returns:
 
 ```
 POST /notes/new/  → the server saved the note → render 200 OK HTML
-The student presses F5 (reload the page)
+The user presses F5 (reload the page)
 Browser: "Resend the POST request?"
-Student: "Yes"
+User: "Yes"
 → The note is created a SECOND time. A duplicate!
 ```
 

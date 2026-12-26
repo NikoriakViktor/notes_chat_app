@@ -30,7 +30,7 @@ class NoteForm(forms.ModelForm):
 2. Навіщо `Notebook.objects.none()` замість порожнього списку?
 3. Чому `user` передається як keyword-only argument (`*args, user=None`)?
 
-**Відповідь на питання 1:** без фільтрації студент може у HTML-запиті вказати `notebook_id` чужого записника. Django за замовчуванням приймає будь-який існуючий pk — без scoped queryset це IDOR через форму.
+**Відповідь на питання 1:** без фільтрації користувач може у HTML-запиті вказати `notebook_id` чужого записника. Django за замовчуванням приймає будь-який існуючий pk — без scoped queryset це IDOR через форму.
 
 ---
 

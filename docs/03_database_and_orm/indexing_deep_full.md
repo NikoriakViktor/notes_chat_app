@@ -8,17 +8,14 @@
 
 ---
 
-> 🔬 **Побачити EXPLAIN ANALYZE у дії:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **Побачити EXPLAIN ANALYZE у дії.** Запусти проєкт, завантаж демо-дані (`python manage.py seed_demo_data --force`) і відкрий `python manage.py shell`: моделі Django 5.2 імпортує сам. Ще виконай `from django.db import connection`.
 >
-> ⚠️ Сам notebook не входить до цього репозиторію: файл за посиланням лише пояснює це. Назви розділів у таблиці нижче — орієнтири з оригінальної структури ноутбука, а не якорі. Ці ж запити можна виконати самостійно в `python manage.py shell` або в [ORM-лабораторії](../labs/orm_lab.md).
->
-> | Концепція | Розділ ноутбука |
-> |-----------|-----------------|
-> | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `## 11. 🔬 SQL Inspection` |
-> | `.query` — перегляд згенерованого SQL | `## 11. 🔬 SQL Inspection` |
-> | `connection.queries` — всі SQL запити сесії | `## 11. 🔬 SQL Inspection` |
-> | N+1 → індекси вирішують частину проблеми | `## 8. ⚡ N+1 Problem` |
+> | Концепція | Запусти сам |
+> |---|---|
+> | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
+> | `.query` — перегляд згенерованого SQL | `print(Note.objects.filter(is_pinned=True).query)` |
+> | `connection.queries` — всі SQL запити сесії | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
+> | N+1 → індекси вирішують частину проблеми | [ORM-лабораторія](../labs/orm_lab.md#частина-2--знайдіть-n1) |
 
 
 

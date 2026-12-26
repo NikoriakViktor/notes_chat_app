@@ -112,6 +112,23 @@ class LanguageSEOTests(unittest.TestCase):
         for url in (self.uk, self.en, self.fallback, self.en_fallback):
             self.assertNotIn("robots", (self.site / url.removeprefix(BASE) / "index.html").read_text())
 
+    def test_diagrams_are_noindex_but_their_list_is_not(self):
+        index = BASE + "interactive/"
+        source = self.docs / "interactive/index.md"
+        source.parent.mkdir(parents=True)
+        source.write_text("# Diagrams", encoding="utf-8")
+        for prefix in ("", "en/"):
+            listing = self.page(BASE + prefix + "interactive/")
+            (listing.parent / "request_lifecycle.html").write_text(
+                "<html><head><title>Request</title></head><body></body></html>", encoding="utf-8")
+        self.sitemap("sitemap.xml", self.uk, self.fallback, index, index + "request_lifecycle.html")
+        apply_language_seo(self.site, self.docs, BASE)
+        self.assertEqual(set(self.entries("sitemap.xml")), {self.uk, self.fallback, index})
+        for prefix in ("", "en/"):
+            folder = self.site / prefix / "interactive"
+            self.assertEqual((folder / "request_lifecycle.html").read_text().count(ROBOTS), 1)
+            self.assertNotIn("robots", (folder / "index.html").read_text())
+
     def test_idempotence(self):
         self.add_service_pages()
         apply_language_seo(self.site, self.docs, BASE)

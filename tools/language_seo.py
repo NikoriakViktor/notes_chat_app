@@ -9,8 +9,8 @@ Untranslated English fallback pages remain accessible to readers, but their
 canonical is the Ukrainian original and they are excluded from the English
 sitemap. Do not claim an English alternate unless there is an English source.
 
-Service pages (planning documents, copies of old indexes and sources) stay open
-to readers, but are noindex and in neither sitemap: see SERVICE.
+Service pages (planning documents, copies of old indexes and sources, animated
+diagrams on their own) stay open to readers, but are noindex and in neither sitemap: see SERVICE.
 """
 from __future__ import annotations
 
@@ -33,7 +33,9 @@ ET.register_namespace("xhtml", XHTML)
 HEAD = re.compile(r"(<head\b[^>]*>)(.*?)(</head\s*>)", re.I | re.S)
 LINK = re.compile(r"<link\b[^>]*>", re.I)
 # Paths from the root of the book. Do not close them in robots.txt: Google must read a page to see its noindex.
-SERVICE = re.compile(r"(?:en/)?(?:_internal|reference/legacy_indexes|reference/legacy_source)/")
+# interactive/x.html are animated diagrams that belong to chapters: a dozen words each. Their list, interactive/, stays.
+SERVICE = re.compile(r"(?:en/)?(?:(?:_internal|reference/legacy_indexes|reference/legacy_source)/"
+                     r"|interactive/(?!index\.html$)[^/]+\.html$)")
 ROBOTS = '<meta name="robots" content="noindex, follow">'
 ANY_ROBOTS = re.compile(r'<meta\b[^>]*\bname="robots"[^>]*>\s*', re.I)
 

@@ -17,7 +17,7 @@
 - [04 · NORMALIZATION — одна правда для одного факту](#04--normalization)
 - [05 · MIGRATIONS — Git для схеми БД](#05--migrations)
 
-🔬 **[ORM laboratory](../reference/legacy_source/orm_laboratory_reference.md)** — інтерактивна лабораторія: виконуй кожну клітинку і дивись SQL
+🔬 **[ORM laboratory](../labs/orm_lab.md)** — знайди N+1 у справжньому коді, увімкни журнал SQL і порівняй запити
 
 **Покрокова реалізація**
 1. [Крок 0 — Від домену до схеми (правильний початок)](#крок-0--від-домену-до-схеми)

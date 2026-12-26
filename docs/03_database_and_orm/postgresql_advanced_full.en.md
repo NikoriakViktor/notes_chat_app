@@ -8,16 +8,13 @@
 
 ---
 
-> 🔬 **SQL inspection in the notebook:**
-> [`docs/reference/legacy_source/orm_laboratory_reference.md`](../reference/legacy_source/orm_laboratory_reference.md)
+> 🔬 **SQL inspection with your own hands.** Start the project, load the demo data (`python manage.py seed_demo_data --force`) and open `python manage.py shell`: Django 5.2 imports the models itself. Also run `from django.db import connection`.
 >
-> ⚠️ The notebook itself is not part of this repository: the linked file only explains that. The section names in the table below point to the notebook's original structure, they are not anchors. You can run the same queries yourself in `python manage.py shell` or in the [ORM lab](../labs/orm_lab.md).
->
-> | Concept | Notebook section |
-> |-----------|-----------------|
-> | `queryset.explain(analyze=True)` — query plan | `## 11. 🔬 SQL Inspection` |
-> | `connection.queries` — SQL logging | `## 11. 🔬 SQL Inspection` |
-> | Raw SQL via `cursor.execute()` | `## 14. 🧪 Raw SQL` |
+> | Concept | Run it yourself |
+> |---|---|
+> | `queryset.explain(analyze=True)` — query plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
+> | `connection.queries` — SQL logging | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` or [ORM lab](../labs/orm_lab.md#enabling-sql-logging) |
+> | Raw SQL via `cursor.execute()` | `cur = connection.cursor()` → `cur.execute("SELECT count(*) FROM notes_app_note WHERE user_id = %s", [1])` → `cur.fetchone()` |
 
 
 
