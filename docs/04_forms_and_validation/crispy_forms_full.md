@@ -1,9 +1,11 @@
 ---
 title: "Django Crispy Forms і Bootstrap 5: налаштування та приклади"
-description: "Як під'єднати django-crispy-forms і crispy-bootstrap5: фільтр і тег crispy, FormHelper, Layout, кнопки й помилки на справжньому проєкті нотаток."
+description: "Crispy Forms малює форму Django з класами Bootstrap 5 без ручного HTML. Встановлення, FormHelper, Layout, formsets і типові помилки з кодом."
 ---
 
-# Django Crispy Forms — від нуля до практики
+# Django Crispy Forms і Bootstrap 5: налаштування та приклади
+
+**Коротко.** Crispy Forms малює форму Django з класами Bootstrap 5 без ручного HTML. Встанови `django-crispy-forms` і `crispy-bootstrap5`, додай обидва в `INSTALLED_APPS`, а в шаблоні напиши `{% crispy form %}`. Розташування полів задають `FormHelper` і `Layout`.
 
 **Що вже є.** `NoteForm` перевіряє дані й показує помилки, але `{{ form.as_p }}` виглядає сиро. Crispy Forms рендерить ту саму форму з класами Bootstrap. Bootstrap детально — у [Частині V](../05_frontend_and_templates/bootstrap_5_full.md); тут достатньо знати, що це готовий набір CSS-класів для кнопок, полів і сітки.
 

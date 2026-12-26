@@ -1,4 +1,11 @@
-# Design Foundations for Django Projects
+---
+title: "UI design for Django developers: forms, dashboards, mistakes"
+description: "A convenient page has one main action, a clear hierarchy and visible states: loading, empty, error, success."
+---
+
+# UI design for Django developers: forms, dashboards, mistakes
+
+**In short.** A convenient page has one main action, a clear hierarchy and visible states: loading, empty, error, success. This chapter applies these rules to Django forms, tables and dashboards, and compares Bootstrap with Tailwind.
 
 **What you already have.** You can assemble a page from templates, Bootstrap and crispy-forms. Here is why some interfaces are comfortable and others are not: hierarchy, components, form states, and how this maps onto the template architecture.
 

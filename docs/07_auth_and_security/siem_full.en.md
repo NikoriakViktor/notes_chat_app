@@ -1,4 +1,11 @@
-# SIEM — Security Information and Event Management Systems
+---
+title: "What is SIEM: how to send Django security logs to ELK"
+description: "A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts."
+---
+
+# What is SIEM: how to send Django security logs to ELK
+
+**In short.** A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts. Django passes events through `logging` and syslog, and the ELK Stack collects them for free. For a small app the `django.security` logger is enough.
 
 What you already have: protections that fire on every request. What this page adds: **SIEM** — how to collect and analyse security logs to notice an attack before the users do. This is an overview for later: for Notes Chat App, the `django.security` logger at the end of the page is enough.
 

@@ -1,9 +1,11 @@
 ---
 title: "Django Crispy Forms with Bootstrap 5: setup and examples"
-description: "Set up django-crispy-forms with crispy-bootstrap5: the crispy filter and tag, FormHelper, Layout, buttons and errors on a real notes project."
+description: "Crispy Forms renders a Django form with Bootstrap 5 classes and no hand-written HTML."
 ---
 
-# Django Crispy Forms — from zero to practice
+# Django Crispy Forms with Bootstrap 5: setup and examples
+
+**In short.** Crispy Forms renders a Django form with Bootstrap 5 classes and no hand-written HTML. Install `django-crispy-forms` and `crispy-bootstrap5`, add both to `INSTALLED_APPS` and write `{% crispy form %}` in the template. `FormHelper` and `Layout` place the fields.
 
 **What you already have.** `NoteForm` validates the data and shows errors, but `{{ form.as_p }}` looks raw. Crispy Forms renders the same form with Bootstrap classes. Bootstrap is covered in detail in [Part V](../05_frontend_and_templates/bootstrap_5_full.md); here it is enough to know that it is a ready-made set of CSS classes for buttons, fields and the grid.
 

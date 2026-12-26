@@ -1,9 +1,11 @@
 ---
-title: "Django service layer: move business logic to services.py"
-description: "What a service is in Django and why business logic leaves the views: services.py, transactions, errors, tests and reuse in API and tasks."
+title: "Django service layer: business logic in services.py"
+description: "A service is a plain function in services.py that performs one action of the app: it checks the rules, changes data in a transaction and returns the result."
 ---
 
-# Django Services — the business logic layer
+# Django service layer: business logic in services.py
+
+**In short.** A service is a plain function in `services.py` that performs one action of the app: it checks the rules, changes data in a transaction and returns the result. It knows nothing about `request`, so a view, an API and Celery can all call it.
 
 **What you already have.** You have seen the overall map: view → selector / service. Here is the layer of changes: how Dmytro moves creating and updating notes out of the views into `services.py`.
 

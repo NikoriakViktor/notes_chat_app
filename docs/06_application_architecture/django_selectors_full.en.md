@@ -1,4 +1,11 @@
-# Django Selectors — the data reading layer
+---
+title: "Django selectors: where to keep your database queries"
+description: "A selector is a function that reads data and changes nothing. How to keep filters, access rules and select_related in selectors.py and fix N+1 once."
+---
+
+# Django selectors: where to keep your database queries
+
+**In short.** A selector is a function in `selectors.py` that reads data and changes nothing. It keeps filters, access rules and `select_related()` in one place, so the same query is not repeated in views and an N+1 problem is fixed once.
 
 **What you already have.** Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro gathers them into `selectors.py` as named queries.
 

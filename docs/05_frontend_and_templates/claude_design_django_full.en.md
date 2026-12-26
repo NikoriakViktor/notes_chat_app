@@ -1,4 +1,11 @@
-# Claude Design → Django: from prompt to template
+---
+title: "Claude Design for Django: prompts for pages, forms, templates"
+description: "Claude Design draws an interface from a description in words. Ready prompts for pages and forms, moving the design into Django templates and a checklist."
+---
+
+# Claude Design for Django: prompts for pages, forms, templates
+
+**In short.** Claude Design draws an interface from a description in words. To turn the result into a Django template easily, add requirements to the prompt: Bootstrap 5, form field names, error states and a shared `base.html`. Ready prompts and a checklist are here.
 
 > The previous chapter, ["From mockup to template"](ui_design_tools_full.md), showed the map of tools. Here we look at one tool in detail: **Claude Design**, where you describe an interface in words and Claude draws it on a canvas next to the conversation.
 > The point of this chapter is not "how to get a pretty picture" but **how to get a design that easily becomes a Django template**: with the right form fields, error states, `{% for %}` instead of three copies of a card, and `{% url %}` instead of `href="page.html"`.

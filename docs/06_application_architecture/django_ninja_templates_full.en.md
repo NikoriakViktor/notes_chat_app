@@ -1,4 +1,11 @@
-# Django Ninja + Rendering Architecture
+---
+title: "Django Ninja vs DRF: JSON API, schemas and HTML responses"
+description: "Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs."
+---
+
+# Django Ninja vs DRF: JSON API, schemas and HTML responses
+
+**In short.** Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs. DRF has more ready ViewSets, filters and extensions, while Ninja is shorter and supports async. Choose Ninja for a new typed API and DRF for large typical CRUD.
 
 **What you already have.** You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style: type hints and Pydantic. This is also a "for later" chapter: it is useful if you are choosing between DRF and Ninja. Dmytro builds the same notes API on FastAPI in the [FastAPI book](https://nikoriak.dev/news_hub/notes_tutorial/).
 

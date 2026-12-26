@@ -1,4 +1,11 @@
-# Django REST Framework — REST API на Django
+---
+title: "Що таке Django REST Framework: перший API і серіалізатор"
+description: "Django REST Framework додає до Django REST API. Перший API крок за кроком: серіалізатор, ViewSet, роутер, права доступу, тести й типові помилки."
+---
+
+# Що таке Django REST Framework: перший API і серіалізатор
+
+**Коротко.** Django REST Framework (DRF) – це бібліотека, яка додає до Django REST API. Серіалізатор перетворює моделі на JSON і перевіряє вхідні дані, ViewSet описує дії, а роутер створює адреси. Перший API потребує моделі, серіалізатора, ViewSet і одного рядка в `urls.py`.
 
 **Що вже є.** Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого мобільного застосунку. Розділ можна прочитати зараз, бо він спирається на ті самі шари, або повернутися після [Частини VII](../07_auth_and_security/README.md), де пояснено права доступу й токени, які тут уже використовуються.
 
@@ -281,10 +288,10 @@ urlpatterns = [
 $ curl -s -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "Без входу"}' -w "\n%{http_code}\n"
 {"detail":"Реквізити перевірки достовірності не надані."}
 403
-$ curl -s -u admin:lesson33-pass -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
+$ curl -s -u admin:demo1234 -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
 {"title":["Заголовок має містити щонайменше 3 символи."],"priority":["\"9\" не є коректним вибором."]}
 400
-$ curl -s -u admin:lesson33-pass -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
+$ curl -s -u admin:demo1234 -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
 204
 ```
 
@@ -295,7 +302,7 @@ $ curl -s -u admin:lesson33-pass -X DELETE http://127.0.0.1:8000/api/notes/4/ -o
 ## Приклад із Notes Chat App
 
 !!! info "Стан коду"
-    REST API — частина Notes Chat App: [`notes_app/api.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py), маршрути в `notes_project/urls.py`, налаштування `REST_FRAMEWORK` у `notes_project/settings.py`, тести [`notes_app/tests/test_api.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py) (входять у CI). API побудовано **поверх наявних** `selectors.py` і `services.py` — в них нічого не змінено. Вивід і тести нижче — з реальних запусків (Django 5.2.17, DRF 3.18.1, PostgreSQL 16).
+    REST API — частина Notes Chat App: [`notes_app/api.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py), маршрути в `notes_project/urls.py`, налаштування `REST_FRAMEWORK` у `notes_project/settings.py`, тести [`notes_app/tests/test_api.py`](https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py) (входять у CI). API побудовано **поверх наявних** `selectors.py` і `services.py` — в них нічого не змінено. Вивід і тести нижче — з реальних запусків (Django 5.2.20, DRF 3.18.3, PostgreSQL 16).
 
 У Notes Chat App вже є все, що потрібно API:
 
@@ -312,7 +319,7 @@ $ curl -s -u admin:lesson33-pass -X DELETE http://127.0.0.1:8000/api/notes/4/ -o
 # notes_app/api.py
 from rest_framework import permissions, serializers, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
 
 from . import selectors, services
@@ -360,7 +367,12 @@ class NoteViewSet(viewsets.ViewSet):
 
     @action(detail=True, methods=["post"])
     def pin(self, request, pk=None):
-        note = services.toggle_pin_note(self._get_note(request, pk))
+        note = self._get_note(request, pk)
+        # Читати групову нотатку може кожен учасник групи, а змінювати — лише власник
+        # (так само, як у views.note_edit). Без цієї перевірки API обходило б правило HTML-частини.
+        if note.user_id != request.user.id:
+            raise PermissionDenied("Змінювати нотатку може лише її власник.")
+        note = services.toggle_pin_note(note)
         return Response(NoteOutputSerializer(note).data)
 ```
 
@@ -400,6 +412,7 @@ urlpatterns = [
 - **`viewsets.ViewSet`, а не `ModelViewSet`.** `ModelViewSet` будує все навколо `queryset` і `serializer.save()` — логіка створення потрапила б у серіалізатор, повз `services.create_note` з його транзакцією й перевіркою тегів. `ViewSet` з явними `list`/`create` лишає правила там, де вони вже є.
 - **Два серіалізатори.** Вхідний описує, що клієнт *може надіслати* (без `user`, `group`, `is_pinned`); вихідний — що він *побачить*. Детально — у главі [Serializers — Transport Layer](django_serializers_full.md).
 - **Доступ перевіряє selector.** `get_note_detail` фільтрує `Q(user=user) | Q(group__in=user_groups)` — чужа нотатка для API просто не існує, тому `404`, а не `403`: так клієнт навіть не дізнається, що такий `id` є.
+- **`pin` перевіряє ще й власника.** Selector відповідає на питання «чи можна бачити», а групову нотатку бачить кожен учасник групи. Змінювати її може лише власник, тому перед `toggle_pin_note()` стоїть окрема перевірка. Тут `403` нічого не розкриває: Боб і так бачить цю нотатку у своєму списку.
 
 Сценарій: Аліса й Боб у групі «Сім'я»; в Аліси одна особиста й одна групова нотатка. Запити тестовим клієнтом DRF (`APIClient`):
 
@@ -409,6 +422,8 @@ print(client.get("/api/notes/").status_code, client.get("/api/notes/").data)
 client.force_authenticate(bob)
 print([n["title"] for n in client.get("/api/notes/").data])
 print(client.get(f"/api/notes/{private.pk}/").status_code, client.get(f"/api/notes/{private.pk}/").data)
+denied = client.post(f"/api/notes/{shared.pk}/pin/")
+print(denied.status_code, denied.data)
 created = client.post("/api/notes/", {"title": "Нотатка Боба", "priority": 4, "user": alice.pk}, format="json")
 print(created.status_code, created.data)
 print("власник:", Note.objects.get(pk=created.data["id"]).user.username)
@@ -421,6 +436,7 @@ print(client.post(f"/api/notes/{private.pk}/pin/").data["is_pinned"])
 403 {'detail': ErrorDetail(string='Реквізити перевірки достовірності не надані.', code='not_authenticated')}
 ['Список покупок']
 404 {'detail': ErrorDetail(string='Нотатку не знайдено.', code='not_found')}
+403 {'detail': ErrorDetail(string='Змінювати нотатку може лише її власник.', code='permission_denied')}
 201 {'id': 3, 'title': 'Нотатка Боба', 'content': '', 'priority': 4, 'priority_label': '🔴 Терміново', 'is_pinned': False, 'notebook': None}
 власник: bob
 ['Список покупок', 'Особиста нотатка Аліси']
@@ -428,6 +444,7 @@ True
 ```
 
 - Боб бачить лише групову нотатку; особиста нотатка Аліси для нього — `404`.
+- Боб спробував закріпити групову нотатку й отримав `403`: змінювати її може лише власник.
 - Боб спробував надіслати `"user": alice.pk` — поле проігноровано, власник — `bob`.
 - Нотатки Боба немає в списку Аліси: вона не групова.
 
@@ -472,15 +489,23 @@ class NoteApiTests(APITestCase):
         first = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         second = self.client.post(f"/api/notes/{self.private.pk}/pin/").data["is_pinned"]
         self.assertEqual((first, second), (True, False))
+
+    def test_group_member_cannot_pin_others_note(self):
+        """Учасник групи бачить групову нотатку, але змінювати її може лише власник."""
+        self.client.force_authenticate(self.bob)
+        response = self.client.post(f"/api/notes/{self.shared.pk}/pin/")
+        self.assertEqual(response.status_code, 403)
+        self.shared.refresh_from_db()
+        self.assertFalse(self.shared.is_pinned)
 ```
 
 ```text
 $ DATABASE_URL=postgres://notes:notes@localhost:5432/notes_api_demo python manage.py test notes_app.tests.test_api
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-....
+.....
 ----------------------------------------------------------------------
-Ran 4 tests in 2.099s
+Ran 5 tests in 1.822s
 
 OK
 Destroying test database for alias 'default'...
@@ -546,6 +571,7 @@ serializer.save()      # AssertionError: You must call `.is_valid()` before call
 ## Security implications
 
 - **Об'єктний доступ — найважливіше.** Кожен запит до конкретного об'єкта має проходити через перевірку власника / групи. У Notes Chat App цю роль уже виконують selectors з `Q(user=user) | Q(group__in=…)` — API має використовувати їх, а не `Note.objects`.
+- **Читати й змінювати — різні права.** Учасник групи читає групову нотатку, а змінює її лише власник.
 - **Власник — з `request.user`, ніколи з тіла запиту.**
 - **Явні поля** у серіалізаторах; окремі вхідні й вихідні серіалізатори.
 - **Автентифікація для API:** сесії — для браузера на тому самому домені (з CSRF); токени / JWT — для мобільних і сторонніх клієнтів, лише через HTTPS (Частина VII, [OWASP Top 10](../07_auth_and_security/owasp_top_10_full.md): A01 Broken Access Control, A07 Identification and Authentication Failures).

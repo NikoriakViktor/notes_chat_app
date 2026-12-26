@@ -1,4 +1,11 @@
-# JWT і токени для API
+---
+title: "JWT у Django REST Framework: автентифікація і права доступу"
+description: "JWT – це підписаний токен для входу в API без cookie. Як додати simplejwt до Django REST Framework: access, refresh, запити curl, тести й помилки."
+---
+
+# JWT у Django REST Framework: автентифікація і права доступу
+
+**Коротко.** JWT – це підписаний токен, з яким мобільний застосунок входить в API без cookie. У Django REST Framework його додає `djangorestframework-simplejwt`: клієнт отримує короткий access і довгий refresh, а кожен запит надсилає із заголовком `Authorization: Bearer`.
 
 Що вже є: сесії й права для браузера. Що додає ця сторінка: **токен замість cookie** — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і XSS тут лише згадуються; що це за атаки, пояснюють [Архітектура безпеки](django_security_architecture_full.md) і [Основи безпеки](security_foundations_full.md) далі в цій частині.
 

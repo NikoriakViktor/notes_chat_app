@@ -1,4 +1,11 @@
-# JWT and API tokens
+---
+title: "Django REST Framework JWT authentication: working example"
+description: "A JWT is a signed token for using an API without a cookie. How to add simplejwt to Django REST Framework: access, refresh, curl requests and tests."
+---
+
+# Django REST Framework JWT authentication: working example
+
+**In short.** A JWT is a signed token that lets a mobile app use an API without a cookie. In Django REST Framework, `djangorestframework-simplejwt` adds it: the client gets a short access token and a long refresh token and sends `Authorization: Bearer` with every request.
 
 What you already have: sessions and permissions for the browser. What this page adds: **a token instead of a cookie**, for clients without a browser, such as Taras's mobile app. CSRF and XSS are only mentioned here; [Security Architecture](django_security_architecture_full.md) and [Security Foundations](security_foundations_full.md), later in this part, explain these attacks.
 

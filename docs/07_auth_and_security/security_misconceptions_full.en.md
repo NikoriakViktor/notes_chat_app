@@ -1,4 +1,11 @@
-# Common Security Mistakes — Security Misconceptions
+---
+title: "Django security mistakes: why login_required is not enough"
+description: "A hidden button protects nothing, and login_required does not check the owner. Six common Django security mistakes and the code that fixes them."
+---
+
+# Django security mistakes: why login_required is not enough
+
+**In short.** A hidden button does not protect anything: the URL can be opened directly. In the same way `@login_required` checks only the login, not the owner of the record, and a browser check is easy to bypass. Here are six common Django mistakes and the code that fixes them.
 
 What you already have: the attacks and Django's protections. What this page adds: **misconceptions about security** — what looks like protection but is not, such as a hidden button or a check only in the template.
 

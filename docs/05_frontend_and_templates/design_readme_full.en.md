@@ -1,4 +1,11 @@
-# DESIGN_README — Designing a Django Application from Scratch
+---
+title: "Django Bootstrap 5 dashboard template: dark mode and sidebar"
+description: "A Django dashboard step by step: Bootstrap 5 in base.html, dark mode with data-bs-theme, a Flexbox sidebar, cards and colours in CSS variables."
+---
+
+# Django Bootstrap 5 dashboard template: dark mode and sidebar
+
+**In short.** To build a dashboard with Django, add Bootstrap 5 to `base.html`, turn on the dark theme with `data-bs-theme="dark"` and lay out the page with Flexbox: a sidebar and the content next to it. Keep colours in CSS variables. The examples come from a working app.
 
 > **This tutorial** takes you from an empty `<html>` to a full-featured SaaS Dashboard
 > with a dark theme, sidebar navigation and note cards — step by step.

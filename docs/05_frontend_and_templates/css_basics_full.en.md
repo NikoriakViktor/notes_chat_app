@@ -1,4 +1,11 @@
-# CSS — Cascading Style Sheets
+---
+title: "CSS basics: selectors, box model, Flexbox vs Grid"
+description: "CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position."
+---
+
+# CSS basics: selectors, box model, Flexbox vs Grid
+
+**In short.** CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position. Use Flexbox for one row or column of items and Grid for a layout with rows and columns. If a style does not work, check the specificity first.
 
 **What you already have.** You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and responsiveness, which Bootstrap later builds on.
 

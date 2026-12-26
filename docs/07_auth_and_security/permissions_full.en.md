@@ -1,4 +1,11 @@
-# Permissions and Groups — Permissions & Groups
+---
+title: "Django groups and permissions tutorial: roles step by step"
+description: "A Django group gives a set of permissions to many users at once. How to check a permission, the owner of a record and access through a shared group."
+---
+
+# Django groups and permissions tutorial: roles step by step
+
+**In short.** A Django permission allows an action on a model, and a group gives a set of permissions to many users at once. `@permission_required` checks the right in general, not whose record it is. So check access to a specific note separately: the owner or a shared group.
 
 What you already have: login, the session and `request.user` in every view. What this page adds: **permissions and groups** — how to close access to other people's objects and how Django's `Group` gives shared access, such as the family shopping list.
 

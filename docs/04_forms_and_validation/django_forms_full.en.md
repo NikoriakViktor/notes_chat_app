@@ -1,4 +1,11 @@
-# DJANGO FORMS — From Raw Data to the Database
+---
+title: "Django ModelForm and form validation: clean, save, CSRF"
+description: "A Django form checks data in is_valid() and puts the result in cleaned_data. How ModelForm, clean methods, save(commit=False) and CSRF work."
+---
+
+# Django ModelForm and form validation: clean, save, CSRF
+
+**In short.** A Django form checks data in `is_valid()` and puts the result in `cleaned_data`. A `ModelForm` takes its fields from a model and can save the record. Write your own field check in `clean_<field>()`, and add `{% csrf_token %}` to every POST form.
 
 > **What you already have.** The `Note`, `Notebook` and `Tag` models are stored in PostgreSQL ([Part III](../03_database_and_orm/README.md)), and a view can accept a POST request ([Part II](../02_django_core/views_full.md)). But everything that comes from the browser is strings that cannot be trusted. This chapter is about how Dmytro turns them into validated Python objects.
 >

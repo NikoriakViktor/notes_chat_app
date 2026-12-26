@@ -1,4 +1,11 @@
-# Caching in Django
+---
+title: "Django caching with Redis: cache_page and invalidation"
+description: "How to turn on the cache in Django: CACHES, Redis, cache_page and invalidation after changes. Why personal pages must not be cached, with tests."
+---
+
+# Django caching with Redis: cache_page and invalidation
+
+**In short.** A cache keeps a ready result so that the same query does not run every time. Django turns it on with `CACHES` in the settings, and a server with several processes needs Redis. Do not put `@cache_page(60)` on personal pages: another user may see someone else's data.
 
 **What you already have.** Dmytro's selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is how and when a cache helps, and how not to show his mother a stale shopping list.
 

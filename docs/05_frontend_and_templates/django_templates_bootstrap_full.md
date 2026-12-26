@@ -1,4 +1,11 @@
-# Django Template Architecture + Bootstrap 5
+---
+title: "Рендеринг шаблонів Django: render(), context і статичні файли"
+description: "render(request, 'page.html', context) бере шаблон, підставляє дані з context і повертає готовий HTML. Браузер тегів Django не бачить."
+---
+
+# Рендеринг шаблонів Django: render(), context і статичні файли
+
+**Коротко.** `render(request, 'page.html', context)` бере шаблон, підставляє дані з `context` і повертає готовий HTML. Браузер тегів Django не бачить. Якщо не завантажується CSS, перевір `{% load static %}`, `STATICFILES_DIRS` і `collectstatic` на сервері.
 
 > Django Template System — презентаційний шар MVT.
 > Тут Python-об'єкти "вмирають" і перетворюються на чистий HTML-рядок.

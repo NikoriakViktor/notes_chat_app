@@ -1,4 +1,11 @@
-# From mockup to template: Figma, UI builders and free UI kits
+---
+title: "Figma to Django templates: free UI kits for backend developers"
+description: "A backend developer does not have to draw from scratch: take a ready Bootstrap or Tailwind kit or make a quick sketch in Figma or Penpot."
+---
+
+# Figma to Django templates: free UI kits for backend developers
+
+**In short.** A backend developer does not have to draw from scratch: take a ready Bootstrap or Tailwind kit or make a quick sketch in Figma or Penpot. Then repeat it in HTML, split it into `base.html` and partials and fill in the data from the view.
 
 **What you already have.** You know the principles of an interface and can build layouts with Bootstrap. Now, how not to start from a blank page: a mockup in Figma or a ready UI kit, and the path from it to a Django template.
 

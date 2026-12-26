@@ -1,4 +1,11 @@
-# Django Security Architecture
+---
+title: "Django security best practices: CSRF, XSS and settings.py"
+description: "Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately."
+---
+
+# Django security best practices: CSRF, XSS and settings.py
+
+**In short.** Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately. On a server add `DEBUG = False`, `ALLOWED_HOSTS`, HTTPS and secure cookies, then run `check --deploy`.
 
 What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: **the protections Django gives by default** — the chain of checks every request goes through. If CSRF or XSS are new words to you, read sections 1–4 of [Security Foundations](security_foundations_full.md) (the next page) first, then come back.
 

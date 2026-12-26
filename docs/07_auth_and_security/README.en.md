@@ -1,4 +1,11 @@
-# Part VII. Authentication and Security
+---
+title: "Django security: login, sessions, permissions and OWASP"
+description: "Django security from the start: login, sessions and JWT, permissions and groups, then CSRF, XSS, SQL injection and the OWASP Top 10 with code."
+---
+
+# Django security: login, sessions, permissions and OWASP
+
+**In short.** Django security starts with two questions: who is this user and what may they do. Login, a session or a JWT answers the first; permissions, groups and an owner check answer the second. Then this part explains CSRF, XSS, SQL injection and the OWASP Top 10.
 
 **Where we are in the story.** Dmytro's notes already live in the database, adding them through forms is convenient, and the code is split into selectors and services. Now two more people want to use the app: his mother Olena, for the shopping list and reminders, and his friend Taras, for the shared notes of their group "Команда" ("Team"). So everyone has to sign in under their own name and see only their own data, and shared things only through a group. This part explains how Django answers two questions: "who are you?" and "what are you allowed to do?".
 

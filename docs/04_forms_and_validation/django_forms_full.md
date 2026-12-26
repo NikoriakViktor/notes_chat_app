@@ -1,4 +1,11 @@
-# DJANGO FORMS — Від сирих даних до бази даних
+---
+title: "Форми Django: ModelForm, валідація, cleaned_data і CSRF"
+description: "Форма Django перевіряє дані в is_valid() і складає результат у cleaned_data. Як працюють ModelForm, clean-методи, save(commit=False) і CSRF."
+---
+
+# Форми Django: ModelForm, валідація, cleaned_data і CSRF
+
+**Коротко.** Форма Django перевіряє дані в `is_valid()` і складає результат у `cleaned_data`. `ModelForm` бере поля з моделі й уміє зберігати запис. Власну перевірку поля пиши в `clean_<поле>()`, а в HTML-формі з POST не забудь `{% csrf_token %}`.
 
 > **Що вже є.** Моделі `Note`, `Notebook` і `Tag` зберігаються в PostgreSQL ([Частина III](../03_database_and_orm/README.md)), а view вміє прийняти POST-запит ([Частина II](../02_django_core/views_full.md)). Але все, що приходить з браузера, — це рядки, яким не можна довіряти. Цей розділ — про те, як Дмитро перетворює їх на перевірені Python-об'єкти.
 >
