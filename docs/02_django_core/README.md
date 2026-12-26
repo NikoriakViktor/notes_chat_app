@@ -1,4 +1,11 @@
-# Частина II. Django Core
+---
+title: "Як працює Django: urls, views, middleware і manage.py"
+description: "Django пропускає HTTP-запит через middleware, знаходить функцію за адресою в urls.py, викликає view і повертає її відповідь."
+---
+
+# Як працює Django: urls, views, middleware і manage.py
+
+**Коротко.** Django пропускає HTTP-запит через middleware, знаходить функцію за адресою в `urls.py`, викликає view і повертає її відповідь. У цій частині кожну ланку розібрано окремо: маршрути, views, ASGI, структуру проєкту й команди `manage.py`.
 
 **Де ми в історії.** Дмитро відкриває свою першу сторінку `/notes/` і хоче знати, який шлях проходить запит, перш ніж дійти до його функції. У цій частині він розбирає конвеєр Django: middleware, URL dispatcher, view і response.
 

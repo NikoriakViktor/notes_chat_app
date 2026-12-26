@@ -1,9 +1,13 @@
 ---
-title: "Міграції Django: makemigrations, migrate і відкат"
-description: "Міграції Django крок за кроком: зміна моделі, makemigrations і migrate, що у файлі міграції та як повернутися до попередньої схеми."
+title: "Що таке міграції в Django: makemigrations, migrate, відкат"
+description: "Міграція – це файл, що описує зміну таблиць у базі. makemigrations створює його за зміненими моделями, migrate застосовує до бази."
 ---
 
-# Міграції
+# Що таке міграції в Django: makemigrations, migrate, відкат
+
+**Коротко.** Міграція – це файл, що описує зміну таблиць у базі. `makemigrations` створює його за зміненими моделями, `migrate` застосовує до бази. Щоб відкотити останню міграцію, вкажи попередню: `python manage.py migrate notes_app 0003`.
+
+**Що вже є.** Моделі `Note`, `Notebook` і `Tag` описано в `models.py`, але таблиць у PostgreSQL ще немає: Django не змінює базу сам. Тут Дмитро створює міграцію, застосовує її і вчиться повертатися назад.
 
 > Migration — це версійний файл змін схеми бази даних.
 > Замість ALTER TABLE вручну — Django генерує і застосовує міграції автоматично.
@@ -247,7 +251,7 @@ Django виконає `Migration.operations` у зворотньому поря�
 |---------|---------|---------|
 | `InconsistentMigrationHistory` | міграції у БД не відповідають файлам | `showmigrations`, знайди конфлікт |
 | `django.db.utils.ProgrammingError: relation does not exist` | `migrate` не запущено | `docker compose exec web python manage.py migrate` |
-| `MigrationSyntaxError` | відредагував файл міграції неправильно | відредагуй або видали і перегенеруй |
+| `NodeNotFoundError` | у `dependencies` вказано файл міграції, якого немає | поверни файл або виправ `dependencies` |
 | `No changes detected` | модель не змінена або app не в `INSTALLED_APPS` | перевір `INSTALLED_APPS` у settings.py |
 | `ValueError: Field 'X' expected a number but got 'abc'` | data migration змінила тип поля з наявними даними | потрібна двоетапна міграція |
 
@@ -280,3 +284,7 @@ python manage.py collectstatic --noinput
 - [Django: Data migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/#data-migrations) — RunPython
 - [Django: Migration operations](https://docs.djangoproject.com/en/5.2/ref/migration-operations/) — всі типи операцій
 - [Django: Squashing migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/#squashing-migrations) — squashmigrations
+
+---
+
+**Далі →** [Як працюють міграції](django_migrations_full.md) — команди знайомі; тепер — чому Django виконує файли саме в такому порядку і що робити, коли історія розійшлася з базою.

@@ -1,6 +1,13 @@
-# Django ORM — від основ до глибокої механіки
+---
+title: "Що таке Django ORM: QuerySet, filter, exclude, annotate"
+description: "Django ORM перетворює виклики Python на SQL. Як працюють filter, exclude, «не дорівнює», Q і F, annotate, aggregate та чому QuerySet лінивий."
+---
 
-**Що вже є.** Ти знаєш, як дані лежать у таблицях і як їх читає SQL. Тут ті самі таблиці стають Python-класами: моделі `Note`, `Notebook`, `Tag` і QuerySet, який перетворює виклики на SQL.
+# Що таке Django ORM: QuerySet, filter, exclude, annotate
+
+**Коротко.** Django ORM перетворює виклики Python на SQL: `Note.objects.filter(user=user)` стає запитом `SELECT … WHERE`. `exclude()` або `~Q()` означає «не дорівнює», `annotate()` рахує значення для кожного рядка. Запит виконується лише тоді, коли потрібні дані.
+
+**Що вже є.** Моделі `Note`, `Notebook` і `Tag` описано, а міграції створили для них таблиці. Тут — як зберігати й читати ці дані: QuerySet перетворює виклики Python на SQL, який ти вже вмієш читати.
 
 > ORM (Object-Relational Mapping) — перекладач між Python і SQL.
 > Ти пишеш `Note.objects.filter(user=user)` — Django генерує `SELECT ... WHERE user_id = ?`.
@@ -156,6 +163,21 @@ Note.objects.filter(user__username='demo_dmytro')
 Note.objects.filter(notebook__title__icontains='django')
 Note.objects.filter(tags__name='python').distinct()  # M:N → distinct від JOIN
 ```
+
+### Як написати «не дорівнює» у filter()
+
+Окремого lookup для «не дорівнює» у Django немає: `priority__ne=1` дасть `FieldError: Unsupported lookup 'ne'`. Є два способи, і SQL в обох однаковий:
+
+```python
+Note.objects.exclude(priority=1)       # усі, крім priority = 1
+Note.objects.filter(~Q(priority=1))    # те саме: ~ перевертає умову
+
+# WHERE NOT ("app_note"."priority" = 1 AND "app_note"."priority" IS NOT NULL)
+```
+
+🤔 **Як думаєш:** навіщо тут `IS NOT NULL`? У моделі, на якій виконано цей запит, `priority` може бути порожнім. Для SQL порівняння `NULL = 1` не дає ні «так», ні «ні», і рядок без пріоритету загубився б. Django додає перевірку сам, тож запис із `NULL` лишається в результаті.
+
+`~Q()` зручніший, коли умов кілька: `filter(Q(user=user), ~Q(priority=1))`.
 
 ### Таблиця Field Lookups (__)
 
@@ -692,4 +714,4 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 
 ---
 
-**Далі →** [Міграції](django_migrations_full.md) — моделі описано в Python; тепер — як Django переносить їх у справжню схему бази й оновлює її, коли модель змінюється.
+**Далі →** [Проблема N+1](query_optimization.md) — запити працюють, але список нотаток робить їх забагато; тепер — як порахувати запити сторінки й прибрати зайві.

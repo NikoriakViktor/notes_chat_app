@@ -1,4 +1,11 @@
-# Part I. Web Foundation
+---
+title: "How the web works: HTTP, DNS, TCP and servers before Django"
+description: "The browser finds the server through DNS, opens a TCP connection and sends an HTTP request, and Django gets it from a web server and returns a response."
+---
+
+# How the web works: HTTP, DNS, TCP and servers before Django
+
+**In short.** The browser finds the server through DNS, opens a TCP connection and sends an HTTP request, and Django gets it from a web server and returns a response. This part explains each layer on its own, so Django does not look like magic later.
 
 **Where we are in the story.** Before writing his first line of Django, Dmytro wants to understand what really happens between the browser and the server when he opens a page with his notes. Without that, Django would look like magic. So he starts with HTTP, DNS and TCP.
 

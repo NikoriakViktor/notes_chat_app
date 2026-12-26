@@ -1,4 +1,11 @@
-# Django — Система команд
+---
+title: "Команди Django manage.py: список і власна команда"
+description: "Найчастіші команди: runserver запускає сервер, makemigrations і migrate оновлюють базу, createsuperuser створює адміністратора, shell відкриває Python з моделями."
+---
+
+# Команди Django manage.py: список і власна команда
+
+**Коротко.** Найчастіші команди: `runserver` запускає сервер, `makemigrations` і `migrate` оновлюють базу, `createsuperuser` створює адміністратора, `shell` відкриває Python з моделями. Власна команда – це файл у `management/commands/` з класом `BaseCommand`.
 
 **Що вже є.** Досі все в Django починалося з HTTP-запиту. Але міграції, заповнення демо-даними (`seed_demo_data`) чи очищення старих записів запускаються з терміналу: це команди `manage.py`.
 

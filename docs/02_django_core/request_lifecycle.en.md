@@ -1,4 +1,11 @@
-# Django Request Lifecycle
+---
+title: "Django request response lifecycle: middleware, view, CSRF"
+description: "A Django request passes middleware, finds a view by its URL, and the response returns in reverse order. Why the 403 CSRF error appears before the view."
+---
+
+# Django request response lifecycle: middleware, view, CSRF
+
+**In short.** A request enters through ASGI or WSGI, passes middleware from top to bottom and finds a view by its address, and the response goes back through middleware in reverse order. The 403 CSRF error happens before the view, most often because of a missing `{% csrf_token %}`.
 
 **What you already have.** You know how a URL finds a view and what a view returns. Here those pieces add up to a single path, from ASGI through middleware to the template, and you can see where it breaks most often.
 

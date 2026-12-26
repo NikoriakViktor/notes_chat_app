@@ -1,4 +1,11 @@
-# Django Project Structure
+---
+title: "Django project structure explained: settings, urls, apps"
+description: "A Django project has manage.py, a settings package with settings.py and urls.py, and one or more apps."
+---
+
+# Django project structure explained: settings, urls, apps
+
+**In short.** A Django project has `manage.py`, a settings package with `settings.py` and `urls.py`, and one or more apps. An app holds the models, views, forms and migrations of one topic. Shared templates live in `templates/`, CSS and JS in `static/`.
 
 **What you already have.** You have seen a request pass through `asgi.py`, `urls.py` and `views.py`. Here is the whole structure of a Django project: which files Django creates, what each is for, and what the production structure looks like that Dmytro arrives at in [Part VI](../06_application_architecture/README.md).
 

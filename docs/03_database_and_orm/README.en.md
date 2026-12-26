@@ -1,4 +1,11 @@
-# Part III. Models, Database and ORM
+---
+title: "Django database guide: models, migrations, ORM, PostgreSQL"
+description: "In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL."
+---
+
+# Django database guide: models, migrations, ORM, PostgreSQL
+
+**In short.** In Django a model class describes a table, a migration creates that table in the database, and the ORM reads and changes data without hand-written SQL. This part goes from tables and keys to models, migrations, queries, indexes and transactions in PostgreSQL.
 
 **Where we are in the story.** Notes have to survive a server restart instead of living only in memory. Dmytro describes them with the `Note`, `Notebook` and `Tag` models, stores them in PostgreSQL and learns to read them through the ORM without extra queries.
 
@@ -14,9 +21,11 @@ Models are a Python description of the domain. The ORM turns Python calls into S
 | Document | What we will learn |
 |----------|-----------|
 | [Relational DBs](relational_db_foundations_full.md) | tables, keys, JOIN, ACID, SQL basics |
-| [Django Models](django_orm_full.md) | `models.Model`, fields, relationships, `Meta`, `__str__`, constraints |
+| [Django models](django_models.md) | `models.Model`, fields, relationships, `Meta`, `__str__`, constraints |
+| [Migrations](migrations.md) | `makemigrations`, `migrate`, data migrations, rollback |
+| [How migrations work](django_migrations_full.md) | the dependency graph, `django_migrations`, `sqlmigrate` |
 | [ORM in depth](django_orm_full.md) | `Q`, `F`, `annotate`, `values()`, `only()`, `defer()`, N+1 |
-| [Migrations](django_migrations_full.md) | `makemigrations`, `migrate`, squash, data migrations |
+| [The N+1 problem](query_optimization.md) | `select_related`, `prefetch_related`, counting queries, `values()` |
 | [PostgreSQL](postgresql_advanced_full.md) | data types, `jsonb`, full-text search, `EXPLAIN ANALYZE` |
 | [Indexes](indexing_deep_full.md) | B-tree, partial index, composite index, `db_index=True` |
 | [Transactions](transactions_concurrency_full.md) | `atomic()`, isolation levels, `select_for_update()`, race conditions |

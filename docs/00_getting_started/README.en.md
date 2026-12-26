@@ -1,4 +1,11 @@
-# 00. Getting Started — Where Django Begins
+---
+title: "What is Django used for? The Python web framework explained"
+description: "Django is a Python web framework with an ORM, forms, user login, an admin site, sessions and CSRF protection built in."
+---
+
+# What is Django used for? The Python web framework explained
+
+**In short.** Django is a Python web framework with an ORM, forms, user login, an admin site, sessions and CSRF protection built in. It is used for websites and web apps with a database: social networks, media, shops, internal systems. You learn one consistent tool instead of eight libraries.
 
 **Where we are in the story.** Dmytro is tired of hunting for his notes across paper scraps, "Saved Messages" in a messenger and three apps, and the shopping list for his mum, Olena, gets lost in a chat thread. He decides to build his own notes application and learn Django on it. In this part he sets up his workspace: understanding what he will build, installing the tools and finding his way around the repository.
 

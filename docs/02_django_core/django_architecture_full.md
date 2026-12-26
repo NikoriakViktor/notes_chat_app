@@ -1,4 +1,11 @@
-# Django Architecture — від запиту до відповіді
+---
+title: "Архітектура Django: MVT, middleware, моделі та шаблони"
+description: "Архітектура Django називається MVT: Model описує дані, View обробляє запит, Template показує HTML. Django View відповідає контролеру в MVC, а Template – поданню."
+---
+
+# Архітектура Django: MVT, middleware, моделі та шаблони
+
+**Коротко.** Архітектура Django називається MVT: Model описує дані, View обробляє запит, Template показує HTML. Django View відповідає контролеру в MVC, а Template – поданню. Перед view запит проходить middleware і маршрути в `urls.py`.
 
 **Що вже є.** Запит пройшов мережу й web-сервер і дійшов до Python. Тут — карта того, що з ним робить Django: middleware, URL, view, шаблон, ORM. Це огляд: моделі, автентифікація, міграції й Celery згадуються коротко, а детально кожна тема розбирається у своїй частині.
 

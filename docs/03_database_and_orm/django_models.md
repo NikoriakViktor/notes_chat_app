@@ -1,4 +1,13 @@
-# Django Models
+---
+title: "Моделі Django: поля, ForeignKey, ManyToMany, on_delete"
+description: "Модель Django – це клас, який описує таблицю. Типи полів, null і blank, ForeignKey, ManyToMany, OneToOne та варіанти on_delete на прикладі нотаток."
+---
+
+# Моделі Django: поля, ForeignKey, ManyToMany, on_delete
+
+**Коротко.** Модель Django – це клас, який описує таблицю: кожен атрибут стає колонкою. `ForeignKey` дає зв'язок «один до багатьох», `ManyToManyField` – «багато до багатьох». `on_delete` визначає, що станеться з рядком, коли видалять запис, на який він посилається.
+
+**Що вже є.** Дмитро знає, що нотатки житимуть у таблицях, а `FOREIGN KEY` пов'яже нотатку з власником. Тут він описує ці таблиці класами Python і вирішує, що станеться з нотатками, коли блокнот видалять.
 
 > Model — це одночасно Python клас і таблиця в базі даних.
 > Кожен атрибут класу → колонка у таблиці. Django ORM перетворює Python у SQL.
@@ -276,12 +285,12 @@ note.priority == Note.PRIORITY_MEDIUM  # True (константи замість
 ```python
 created_at = models.DateTimeField(auto_now_add=True)
 # Встановлюється ОДИН РАЗ при першому збереженні
-# Не можна перезаписати через code — поле read-only
-# SQL: DEFAULT CURRENT_TIMESTAMP при INSERT
+# У формах і в адмінці поле не редагується
+# Час підставляє Python під час save(), а не база
 
 updated_at = models.DateTimeField(auto_now=True)
 # Оновлюється при КОЖНОМУ .save()
-# SQL: UPDATE SET updated_at = NOW() при кожному UPDATE
+# QuerySet.update() обходить save(), тому updated_at не змінить
 ```
 
 ---
@@ -342,3 +351,7 @@ Notebook.objects.filter(user=user).annotate(n=Count('notes')).values('title', 'n
 - [Django: Field types](https://docs.djangoproject.com/en/5.2/ref/models/fields/) — всі типи полів з опціями
 - [Django: Relationships](https://docs.djangoproject.com/en/5.2/topics/db/examples/) — приклади всіх зв'язків
 - [Django: Meta options](https://docs.djangoproject.com/en/5.2/ref/models/options/) — ordering, constraints, indexes
+
+---
+
+**Далі →** [Міграції](migrations.md) — моделі описано в Python, але в базі ще немає жодної таблиці; тепер — як їх створити й безпечно змінювати.

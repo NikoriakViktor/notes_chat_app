@@ -1,4 +1,11 @@
-# Django Views — FBV and CBV
+---
+title: "Django class-based views vs function-based views"
+description: "A view takes a request and returns an HttpResponse. When to choose a function and when ListView or CreateView, with examples of both."
+---
+
+# Django class-based views vs function-based views
+
+**In short.** A view is a function or a class that takes a `request` and returns an `HttpResponse`. Functions are easier to read and suit complex logic, while classes such as `ListView` and `CreateView` shorten typical CRUD. This book's application is written with functions.
 
 > **What you already have.** The URL dispatcher has already found the route for `/notes/`. Now, the function it calls. The examples below already use the ORM, forms and access decorators: here the general idea is enough, and they are covered in detail in [Part III](../03_database_and_orm/README.md), [Part IV](../04_forms_and_validation/README.md) and [Part VII](../07_auth_and_security/README.md).
 >

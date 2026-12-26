@@ -1,4 +1,11 @@
-# Network Foundation — Mermaid Diagrams
+---
+title: "HTTP, TCP, DNS and TLS diagrams: how a request travels"
+description: "Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database."
+---
+
+# HTTP, TCP, DNS and TLS diagrams: how a request travels
+
+**In short.** Eleven diagrams show the whole path of a request: the DNS lookup, the three-way TCP handshake, TLS, the HTTP request and response, the server and the database. Use the page for revision: look at a diagram, then explain it in your own words.
 
 **What you already have.** The network foundation, HTTP and the path of a request have already been explained in text. This page repeats them as diagrams: a handy place to come back to when something slips your mind.
 

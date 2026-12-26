@@ -1,4 +1,11 @@
-# Python Web Servers, Kernel та Production Networking
+---
+title: "Gunicorn, Uvicorn і Nginx: що таке вебсервер для Python"
+description: "Django і FastAPI самі не приймають мережеві з'єднання: це роблять Gunicorn або Uvicorn. Gunicorn запускає WSGI-застосунки, Uvicorn – ASGI з async і WebSocket."
+---
+
+# Gunicorn, Uvicorn і Nginx: що таке вебсервер для Python
+
+**Коротко.** Django і FastAPI самі не приймають мережеві з'єднання: це роблять Gunicorn або Uvicorn. Gunicorn запускає WSGI-застосунки, Uvicorn – ASGI з async і WebSocket. Nginx стоїть попереду: віддає статику, тримає HTTPS і передає решту запитів далі.
 
 **Що вже є.** Ти бачив повний шлях запиту від браузера до Django. Між ними стоїть ще один шар, про який початківці не думають: web-сервер (Uvicorn, Gunicorn) і ядро ОС, що приймають з'єднання. Перша половина сторінки — ментальна модель; схеми 1–9 наприкінці знадобляться, коли Дмитро розгортатиме застосунок на сервері ([Частини X–XI](../10_linux_and_devops/README.md)).
 

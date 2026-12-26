@@ -1,4 +1,11 @@
-# HTTP and HTTPS
+---
+title: "HTTP requests: methods, status codes and HTTP vs HTTPS"
+description: "An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content."
+---
+
+# HTTP requests: methods, status codes and HTTP vs HTTPS
+
+**In short.** An HTTP request has a method, a path, headers and a body, and a response has a status code, headers and content. GET reads data, POST creates it, PUT replaces it, DELETE removes it. HTTPS is the same HTTP encrypted with TLS.
 
 **What you already have.** You know how a request reaches the server: DNS finds the IP, TCP opens a connection. Now, what exactly travels over that connection and how Dmytro's `note_create` view sees it.
 

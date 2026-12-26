@@ -1,4 +1,11 @@
-# Network Foundation — From the Wire to Python
+---
+title: "TCP/IP, DNS and ports explained simply for web developers"
+description: "An IP address points to a computer, a port to a program on it, DNS turns a site name into an IP, and TCP delivers data in order and without loss."
+---
+
+# TCP/IP, DNS and ports explained simply for web developers
+
+**In short.** An IP address points to a computer, a port to a program on it, DNS turns a site name into an IP, and TCP delivers data in order and without loss. HTTP runs on top of TCP and describes what the browser asks for and what the server answers.
 
 **What you already have.** The Notes Chat App stack is running and the `/notes/` page opens in the browser. But what happens between pressing Enter and the first line of Dmytro's Python code? This chapter goes bottom-up: the network, IP, DNS, ports, TCP, and only then HTTP.
 

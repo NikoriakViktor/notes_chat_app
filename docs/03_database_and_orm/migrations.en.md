@@ -1,9 +1,13 @@
 ---
-title: "Django migrations: makemigrations, migrate and rollback"
-description: "Django migrations step by step: change a model, run makemigrations and migrate, read the migration file and return to an earlier database schema."
+title: "Django makemigrations vs migrate: rollback and common errors"
+description: "A migration is a file that describes a change to the database tables. makemigrations creates it from the changed models, and migrate applies it to the database."
 ---
 
-# Migrations
+# Django makemigrations vs migrate: rollback and common errors
+
+**In short.** A migration is a file that describes a change to the database tables. `makemigrations` creates it from the changed models, and `migrate` applies it to the database. To roll back the last migration, name the previous one: `python manage.py migrate notes_app 0003`.
+
+**What you already have.** The `Note`, `Notebook` and `Tag` models are in `models.py`, but PostgreSQL has no tables yet: Django does not change the database on its own. Here Dmytro creates a migration, applies it and learns how to go back.
 
 > A migration is a versioned file of database schema changes.
 > Instead of a manual ALTER TABLE, Django generates and applies migrations automatically.
@@ -247,7 +251,7 @@ Django runs `Migration.operations` in reverse order if the operation supports it
 |---------|---------|---------|
 | `InconsistentMigrationHistory` | the migrations in the DB do not match the files | `showmigrations`, find the conflict |
 | `django.db.utils.ProgrammingError: relation does not exist` | `migrate` was not run | `docker compose exec web python manage.py migrate` |
-| `MigrationSyntaxError` | a migration file was edited incorrectly | fix it, or delete it and regenerate |
+| `NodeNotFoundError` | `dependencies` names a migration file that does not exist | restore the file or fix `dependencies` |
 | `No changes detected` | the model was not changed or the app is not in `INSTALLED_APPS` | check `INSTALLED_APPS` in settings.py |
 | `ValueError: Field 'X' expected a number but got 'abc'` | a data migration changed the type of a field that already has data | a two-stage migration is needed |
 
@@ -280,3 +284,7 @@ Every `docker compose up` automatically applies new migrations.
 - [Django: Data migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/#data-migrations) — RunPython
 - [Django: Migration operations](https://docs.djangoproject.com/en/5.2/ref/migration-operations/) — all operation types
 - [Django: Squashing migrations](https://docs.djangoproject.com/en/5.2/topics/migrations/#squashing-migrations) — squashmigrations
+
+---
+
+**Next →** [How migrations work](django_migrations_full.md) — the commands are familiar; now, why Django runs the files in this order and what to do when the history no longer matches the database.

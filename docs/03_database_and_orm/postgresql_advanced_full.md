@@ -1,4 +1,11 @@
-# PostgreSQL Advanced — Архітектура, Docker та Production патерни
+---
+title: "Django і PostgreSQL: підключення через Docker, JSONField, MVCC"
+description: "Щоб підключити Django до PostgreSQL, запусти базу в Docker Compose, встанови psycopg2-binary і вкажи адресу в DATABASES."
+---
+
+# Django і PostgreSQL: підключення через Docker, JSONField, MVCC
+
+**Коротко.** Щоб підключити Django до PostgreSQL, запусти базу в Docker Compose, встанови `psycopg2-binary` і вкажи адресу в `DATABASES`. PostgreSQL дає Django `JSONField`, `ArrayField` і паралельні записи завдяки MVCC, а повільний запит покаже `EXPLAIN ANALYZE`.
 
 **Що вже є.** Нотатки зберігаються, міграції створили таблиці. Тут Дмитро дивиться всередину PostgreSQL: чому він не блокує читання, як підключити його через Docker і які поля він дає Django.
 

@@ -1,4 +1,11 @@
-# PostgreSQL Indexes — The Deep Mechanics
+---
+title: "PostgreSQL indexes in Django: B-tree, composite and GIN"
+description: "A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in filter() and order_by()."
+---
+
+# PostgreSQL indexes in Django: B-tree, composite and GIN
+
+**In short.** A database index is an ordered structure that lets PostgreSQL find rows without reading the whole table. Add one to fields used in `filter()` and `order_by()`. On small tables and fields with two values it is useless and only slows down writes.
 
 **What you already have.** You can read a query plan with `EXPLAIN ANALYZE` and have seen a `Seq Scan`. With thousands of notes such a query slows down; here you can see how indexes fix that and when they hurt.
 

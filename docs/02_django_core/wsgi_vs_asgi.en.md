@@ -1,9 +1,11 @@
 ---
-title: "WSGI vs ASGI in Django: differences and when to use each"
-description: "WSGI vs ASGI in Django explained: what each interface does, which servers run them, and when WebSocket or async views make ASGI necessary."
+title: "WSGI vs ASGI in Django: the difference and which to choose"
+description: "WSGI handles ordinary synchronous HTTP requests, while ASGI also supports WebSocket and async. A site with forms and CRUD is fine on WSGI with Gunicorn."
 ---
 
-# WSGI vs ASGI — a practical breakdown
+# WSGI vs ASGI in Django: the difference and which to choose
+
+**In short.** WSGI handles ordinary synchronous HTTP requests, while ASGI also supports WebSocket and async. A site with forms and CRUD is fine on WSGI with Gunicorn. A chat or streaming responses need ASGI with Uvicorn or Daphne.
 
 **What you already have.** The path of a request through Django started at the ASGI application. Here is what ASGI is, how it differs from WSGI, and why Dmytro will need it later: for the group chat where Olena writes "I already bought the milk".
 

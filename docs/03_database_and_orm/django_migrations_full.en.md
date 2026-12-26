@@ -1,11 +1,13 @@
 ---
-title: "How Django migrations work: makemigrations vs migrate"
-description: "Django migrations in depth: what makemigrations and migrate do, how dependencies order the files, common problems and debugging before production."
+title: "How Django migrations work: dependencies and sqlmigrate"
+description: "Django compares the models with the migration history, writes the difference to a file and runs the files by their dependency graph, not alphabetically."
 ---
 
-# Django Project Architecture and Database Evolution
+# How Django migrations work: dependencies and sqlmigrate
 
-**What you already have.** The `Note`, `Notebook` and `Tag` models are described in `models.py`, but PostgreSQL has no tables for them yet. Migrations are the bridge between the Python description and the database schema.
+**In short.** Django compares the models with the migration history, writes the difference to a file and runs the files by their dependency graph, not alphabetically. It remembers applied migrations in the `django_migrations` table. `sqlmigrate` shows the resulting SQL.
+
+**What you already have.** The first migrations are created and applied, and PostgreSQL has tables for `Note`, `Notebook` and `Tag`. Here is what Django does inside: how it finds changes and in what order it runs the files.
 
 This guide reveals the deep internals of how Django works, focusing on how Django manages database evolution through migrations.
 
@@ -83,4 +85,4 @@ Migration files are committed to your Git repository along with the Python code.
 
 ---
 
-**Next →** [PostgreSQL](postgresql_advanced_full.md) — the schema is in the database; now the database itself where the notes live: how PostgreSQL works inside and what it offers beyond SQLite.
+**Next →** [Django ORM](django_orm_full.md) — the tables are in the database, and they are empty; now, how to save notes in them and find the right ones without SQL.

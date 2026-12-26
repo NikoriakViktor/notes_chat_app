@@ -1,4 +1,11 @@
-# Transactions, Locking and Concurrency in Django + PostgreSQL
+---
+title: "Django transaction.atomic and select_for_update explained"
+description: "A database transaction is a group of changes that are saved all together or not at all. In Django transaction.atomic() opens one."
+---
+
+# Django transaction.atomic and select_for_update explained
+
+**In short.** A database transaction is a group of changes that are saved all together or not at all. In Django `transaction.atomic()` opens one. When two people change the same row, `select_for_update()` locks it until the transaction ends.
 
 **What you already have.** The notes are stored and read quickly. But soon several people will use the application at once, and two changes to the same data must not spoil each other. Here are transactions, locking and concurrency.
 

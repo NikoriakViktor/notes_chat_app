@@ -1,4 +1,11 @@
-# Python Web Servers, the Kernel and Production Networking
+---
+title: "Gunicorn vs Uvicorn vs Nginx: Python web servers explained"
+description: "Django and FastAPI do not accept network connections themselves: Gunicorn or Uvicorn does. Gunicorn runs WSGI applications, Uvicorn runs ASGI with async and WebSocket."
+---
+
+# Gunicorn vs Uvicorn vs Nginx: Python web servers explained
+
+**In short.** Django and FastAPI do not accept network connections themselves: Gunicorn or Uvicorn does. Gunicorn runs WSGI applications, Uvicorn runs ASGI with async and WebSocket. Nginx stands in front: it serves static files, handles HTTPS and passes other requests on.
 
 **What you already have.** You have seen the full path of a request from the browser to Django. Between them sits one more layer beginners do not think about: the web server (Uvicorn, Gunicorn) and the OS kernel that accept the connection. The first half of the page is the mental model; diagrams 1–9 at the end will be useful when Dmytro deploys the application to a server ([Parts X–XI](../10_linux_and_devops/README.md)).
 

@@ -1,4 +1,11 @@
-# Learning Path
+---
+title: "How to learn Django from scratch: a ten-step path"
+description: "Learn Django in this order: HTTP, the request path, models and the ORM, forms and templates, architecture, login and permissions, tests, async, a server."
+---
+
+# How to learn Django from scratch: a ten-step path
+
+**In short.** Learn Django in this order: HTTP, the request path, models and the ORM, forms and templates, architecture, login and permissions, tests, async, a server. Each step ends with a check: once you pass it, go on. The tenth step brings everything together in one application.
 
 This path takes you from the basic web model to the final Django project. Read the sections in order if you are a beginner. Each step is a moment in Dmytro's story that explains why this part of the application appears. If you only need the project, go straight to `12_final_project`.
 

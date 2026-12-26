@@ -1,6 +1,13 @@
-# Django ORM — From the Basics to the Deep Mechanics
+---
+title: "Django ORM queries: filter, not equal, Q objects, annotate"
+description: "The Django ORM turns Python calls into SQL. How filter, exclude, not equal, Q and F objects, annotate and aggregate work, and why a QuerySet is lazy."
+---
 
-**What you already have.** You know how data sits in tables and how SQL reads it. Here the same tables become Python classes: the `Note`, `Notebook` and `Tag` models and the QuerySet that turns calls into SQL.
+# Django ORM queries: filter, not equal, Q objects, annotate
+
+**In short.** The Django ORM turns Python calls into SQL: `Note.objects.filter(user=user)` becomes a `SELECT … WHERE` query. `exclude()` or `~Q()` means "not equal", and `annotate()` computes a value for each row. The query runs only when the data is needed.
+
+**What you already have.** The `Note`, `Notebook` and `Tag` models are described, and migrations have created their tables. Here is how to save and read that data: a QuerySet turns Python calls into the SQL you can already read.
 
 > ORM (Object-Relational Mapping) is a translator between Python and SQL.
 > You write `Note.objects.filter(user=user)` — Django generates `SELECT ... WHERE user_id = ?`.
@@ -156,6 +163,21 @@ Note.objects.filter(user__username='demo_dmytro')
 Note.objects.filter(notebook__title__icontains='django')
 Note.objects.filter(tags__name='python').distinct()  # M:N → distinct because of the JOIN
 ```
+
+### How to write "not equal" in filter()
+
+Django has no separate lookup for "not equal": `priority__ne=1` raises `FieldError: Unsupported lookup 'ne'`. There are two ways, and both produce the same SQL:
+
+```python
+Note.objects.exclude(priority=1)       # everything except priority = 1
+Note.objects.filter(~Q(priority=1))    # the same: ~ inverts the condition
+
+# WHERE NOT ("app_note"."priority" = 1 AND "app_note"."priority" IS NOT NULL)
+```
+
+🤔 **Predict first:** why is `IS NOT NULL` there? In the model this query ran on, `priority` may be empty. For SQL the comparison `NULL = 1` is neither true nor false, so a row without a priority would be lost. Django adds the check itself, and the row with `NULL` stays in the result.
+
+`~Q()` is handier when there are several conditions: `filter(Q(user=user), ~Q(priority=1))`.
 
 ### Field Lookups Table (__)
 
@@ -692,4 +714,4 @@ Note.objects.filter(pk=1).update(is_pinned=~F('is_pinned'))
 
 ---
 
-**Next →** [Migrations](django_migrations_full.md) — the models are described in Python; now, how Django carries them into a real database schema and updates it when a model changes.
+**Next →** [The N+1 problem](query_optimization.md) — the queries work, but the list of notes runs too many of them; now, how to count a page's queries and remove the extra ones.

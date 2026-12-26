@@ -1,4 +1,11 @@
-# What You Need to Know Before You Start
+---
+title: "What to know before learning Django: Python, HTML, Git"
+description: "Before Django you should be able to write Python functions and classes, read an HTML form, run commands in a terminal and clone a repository."
+---
+
+# What to know before learning Django: Python, HTML, Git
+
+**In short.** Before Django you should be able to write Python functions and classes, read an HTML form, run commands in a terminal and clone a repository. You do not need Linux, Redis, WebSocket or JavaScript in advance: the book explains them when they are needed.
 
 **What you already have.** You already know what Dmytro is going to build: an app for notes, a shared shopping list with his mother and a group chat. Before setting up a workspace for it, check that you have the basics: here is the minimum of Python, HTML, the terminal and Git, and why the project will not start without Docker.
 

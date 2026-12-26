@@ -1,4 +1,11 @@
-# HTTP Requests: Documentation and Architecture Diagrams
+---
+title: "Python requests library: timeout, retry, Session and errors"
+description: "The requests library sends HTTP requests from Python: requests.get(url, timeout=5). Always set a timeout, because without one a request can wait forever."
+---
+
+# Python requests library: timeout, retry, Session and errors
+
+**In short.** The `requests` library sends HTTP requests from Python: `requests.get(url, timeout=5)`. Always set a `timeout`, because without one a request can wait forever. Use a `Session` for several requests to one server, and `Retry` with `HTTPAdapter` for retries.
 
 **What you already have.** The anatomy of an HTTP request and response is familiar from the previous chapter. Here is the same HTTP from the client side in Python: the `requests` library, the phases of a request, errors, timeouts and retries. This is a reference: on a first reading sections 1–3 and 6 are enough; the rest will be useful when the application itself calls other APIs.
 
