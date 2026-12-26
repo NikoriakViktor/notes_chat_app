@@ -11,6 +11,7 @@
 ## Зміст
 
 **Теорія** _(читати перед кодом)_
+
 - [01 · DOMAIN → SCHEMA — 7 кроків методологія](#01--domain--schema)
 - [02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany](#02--relationship-types)
 - [03 · on_delete — стратегії видалення](#03--on_delete)
@@ -20,6 +21,7 @@
 - [07 · APPLICATION LAYERS — selectors/services архітектура](#07--application-layers)
 
 **Покрокова реалізація**
+
 1. [Крок 0 — Від домену до схеми](#крок-0--від-домену-до-схеми)
 2. [Крок 1 — Проектуємо домен](#крок-1--проектуємо-домен)
 3. [Крок 2 — Сутності та зв'язки](#крок-2--сутності-та-звязки)
@@ -121,6 +123,7 @@ user.profile.timezone     # → 'Europe/Kyiv'
 ```
 
 **Коли використовувати 1:1?**
+
 - "Вертикальне партиціонування": 5 базових полів у User, 20 опціональних у Profile
 - Різний доступ: User змінюється часто, Profile рідко → окремий QuerySet
 - Різні права: `view_user` без `view_userprofile`
@@ -1313,6 +1316,7 @@ hello_app/
 Наступний крок: [04 — Templates, Crispy Forms і Dashboard](04_templates_bootstrap.md) — 3-рівнева Template Inheritance, Crispy Forms, Context Processor, Sidebar.
 
 Модулі документації:
+
 - [Database and ORM](../03_database_and_orm/README.md)
 - [Application Architecture — Services & Selectors](../06_application_architecture/django_services_selectors.md)
 - [ORM Cheatsheet](../reference/orm_cheatsheet.md)

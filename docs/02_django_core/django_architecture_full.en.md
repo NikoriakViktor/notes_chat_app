@@ -42,6 +42,7 @@ A **framework** is not a library. A library gives you tools that you call.
 A framework **calls your code** according to established rules (Inversion of Control).
 
 Django provides:
+
 - ready-made HTTP request handling
 - an ORM for working with the database
 - an authentication system
@@ -141,6 +142,7 @@ Imagine that middleware is a **series of checkpoints** (or layers) that every us
 The order of these checkpoints is critical, because one checkpoint usually depends on the results of the previous one.
 
 Here is how it works:
+
 1. **`SessionMiddleware`** is like a security guard who checks the visitor and pulls out their "ID ticket" (the session data).
 2. **`AuthenticationMiddleware`** is like an administrator who takes that ticket, looks it up in the database, and determines **exactly who** has arrived (authenticates the user).
 
@@ -233,6 +235,7 @@ Imagine that the **ORM** is your personal **translator-assistant**.
 You give it an instruction in plain Python (`Book.objects.get(pk=42)`), and it instantly translates it into the database's language — SQL.
 
 Here is how it works under the hood:
+
 1. **`Book.objects`** — you are addressing the database, specifically the table of books.
 2. **`get(...)`** — you give the command to find strictly *only one* specific record.
 3. **`pk=42`** — `pk` means "primary key". The ORM understands that it needs to find the book whose unique identifier (`id`) equals 42.
@@ -296,17 +299,20 @@ Here is what actually happens under the hood of your code:
 
 **1. Field types (Fields)**
 Each class attribute is a column in the database table.
+
 *   `CharField` and `EmailField`: Create text columns. `EmailField` additionally checks whether the text is a valid email address, and `unique=True` guarantees that the database will never contain two authors with the same email.
 *   `DateTimeField(auto_now_add=True)`: Django automatically records the exact date and time when the record is created; you don't need to pass this value manually.
 *   `DecimalField`: A special field for financial data (prices) that preserves the precision of arithmetic operations, unlike ordinary floating-point numbers.
 
 **2. Relationships between tables (ForeignKey)**
 The line `author = models.ForeignKey(...)` creates a "one-to-many" relationship — one author can have many books.
+
 *   `on_delete=models.CASCADE`: Protects the integrity of the database. If you delete an author, Django automatically (in a cascade) deletes all of their books so that they are not left "hanging" without an owner.
 *   `related_name='books'`: This is the magic of reverse lookup. Thanks to it, you can take an author object and write `author.books.all()` to instantly get a list of all their works.
 
 **3. Metadata (the Meta class)**
 The `Meta` class contains model settings that are not table fields.
+
 *   `ordering = ['name']`: Tells the database to always return the list of authors sorted alphabetically by default.
 *   `db_table = 'library_authors'`: By default, Django would name the table `appname_author`. This parameter lets you set your own table name in the DBMS explicitly.
 

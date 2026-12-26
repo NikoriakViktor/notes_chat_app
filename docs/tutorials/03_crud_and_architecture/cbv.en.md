@@ -509,6 +509,7 @@ def get_object(self, queryset=None):
 ```
 
 If Alice tries to open Bob's note (`/notes/42/`):
+
 - `get_queryset()` returns `Note.objects.filter(user=Alice)`
 - `get_object()` does `.get(pk=42)` on this queryset
 - SQL: `SELECT * FROM note WHERE id=42 AND user_id=<Alice_id>` → nothing found
@@ -564,6 +565,7 @@ def get_queryset(self):
 ### `get_context_data()` — which data to pass to the template
 
 `ListView` automatically adds to the context:
+
 - `notes` (or `object_list`) — the result of `get_queryset()`
 - `page_obj` — if there is pagination
 - `is_paginated` — a boolean
@@ -663,11 +665,13 @@ class NoteCreateView(LoginRequiredMixin, CreateView):
 ### What `CreateView` does automatically
 
 **GET request:**
+
 1. `get_form()` → `form_class(**get_form_kwargs())` → an empty form
 2. `get_context_data()` → adds `{'form': form}`
 3. Renders the template
 
 **POST request:**
+
 1. `get_form()` → a form with `data=request.POST`
 2. `form.is_valid()`:
    - `True` → calls `form_valid(form)`
@@ -768,6 +772,7 @@ GET /notes/42/delete/   ← Dangerous!
 - `<img src="/notes/42/delete/">` in an email — it would delete on opening!
 
 **`DeleteView` automatically requires POST for the actual deletion:**
+
 - `GET` → renders the confirmation page ("Are you sure?")
 - `POST` → deletes and redirects
 

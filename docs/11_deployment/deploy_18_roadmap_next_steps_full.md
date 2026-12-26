@@ -40,6 +40,7 @@ flowchart TD
 - [ ] Читання логів (`tail -f`, `journalctl`, `grep`)
 
 **Що практикувати далі:**
+
 - Щодня працюй у терміналі замість GUI
 - Вивчи `vim` або `nano` для редагування файлів на сервері
 - Познайомся з `tmux` або `screen` для постійних сесій
@@ -58,6 +59,7 @@ flowchart TD
 - [ ] Налаштувати базовий Nginx
 
 **Що практикувати далі:**
+
 - Задеплой реальний Django-проєкт на VPS (DigitalOcean, Hetzner)
 - Налаштуй HTTPS через Let's Encrypt + Certbot
 - Вивчи Django `check --deploy` — рекомендації для production
@@ -75,6 +77,7 @@ flowchart TD
 - [ ] Налаштувати systemd service
 
 **Що практикувати далі:**
+
 - Напиши повний `deploy.sh` для свого проєкту
 - Вивчи `cron` для запланованих задач
 - Познайомся з `logrotate` для ротації логів
@@ -92,6 +95,7 @@ flowchart TD
 - [ ] Виконувати `migrate` і `shell` через `docker compose exec`
 
 **Що практикувати далі:**
+
 - Оптимізуй Dockerfile: multi-stage builds, мінімальний розмір image
 - Вивчи Docker volumes і мережі детальніше
 - Задеплой production-стек з Nginx + Gunicorn у Docker Compose
@@ -109,6 +113,7 @@ flowchart TD
 - [ ] Мати ментальну модель DevOps культури
 
 **Що практикувати далі:**
+
 - Налаштуй повний CI/CD pipeline для свого проєкту
 - Вивчи GitHub Actions детальніше: secrets, caching, matrix
 - Познайомся з автоматизованими E2E тестами в CI

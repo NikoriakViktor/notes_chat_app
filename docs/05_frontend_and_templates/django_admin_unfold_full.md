@@ -161,6 +161,7 @@ django.contrib.admin  (архітектура, ORM, permissions)
 ### Що таке AdminSite
 
 `AdminSite` — синглтон, що управляє:
+
 - Реєстрацією моделей (`register()`)
 - URL-маршрутизацією (`/admin/*`)
 - Глобальним брендингом (`site_header`, `site_title`)

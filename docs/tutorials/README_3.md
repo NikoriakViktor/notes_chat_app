@@ -11,6 +11,7 @@
 ## Зміст
 
 **Архітектурний фундамент** _(читати перед кодом)_
+
 - [01 · DOMAIN → SCHEMA — метод проектування](#01--domain--schema)
 - [02 · RELATIONSHIP TYPES — де живе FK](#02--relationship-types)
 - [03 · APPLICATION LAYERS — архітектура шарів](#03--application-layers)
@@ -20,6 +21,7 @@
 🔬 **[ORM laboratory](../labs/orm_lab.md)** — знайди N+1 у справжньому коді, увімкни журнал SQL і порівняй запити
 
 **Покрокова реалізація**
+
 1. [Крок 0 — Від домену до схеми (правильний початок)](#крок-0--від-домену-до-схеми)
 2. [Крок 1 — Проектуємо домен: що ми будуємо](#крок-1--проектуємо-домен)
 3. [Крок 2 — Ідентифікуємо сутності та зв'язки](#крок-2--сутності-та-звязки)
@@ -937,6 +939,7 @@ print(f"Теги: {[t.name for t in note.tags.all()]}")
 ## Крок 7 — Архітектура: Services & Selectors
 
 > **Детальна документація (читати окремо):**
+>
 > - [Services та Selectors](../06_application_architecture/services_selectors_full.md) — повна архітектура: View→Service→Selector→ORM, data flow, антипатерни, таблиця відповідальностей
 > - [Selectors (поглиблено)](../06_application_architecture/django_selectors_full.md) — глибоко про Selector: CQRS-light, naming convention, QuerySet vs evaluated list, централізація N+1
 > - [Services (поглиблено)](../06_application_architecture/django_services_full.md) — глибоко про Service: stateless функції, `@transaction.atomic`, `on_commit()`, Celery як transport layer
@@ -947,6 +950,7 @@ print(f"Теги: {[t.name for t in note.tags.all()]}")
 > **📚 Чому Services/Selectors:** Один і той самий запит до БД потрібен у View, в Celery task, в API, в тесті. Без Selector — копіюєш QuerySet у 10 місцях. Зміниш бізнес-логіку → 10 місць оновлювати. З Selector → 1 функція.
 >
 > **🌐 Архітектурний поділ:**
+>
 > - `selectors.py` — ТІЛЬКИ читання (SELECT). Немає INSERT/UPDATE/DELETE.
 > - `services.py` — ТІЛЬКИ запис (CREATE/UPDATE/DELETE). Немає прямих SELECT в View.
 > - `views.py` — ТІЛЬКИ HTTP логіка. Викликає selectors і services.

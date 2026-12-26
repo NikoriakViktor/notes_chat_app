@@ -18,12 +18,14 @@ What you already have: protections that fire on every request. What this page ad
 ## What is a SIEM and why do you need it?
 
 **Security Information and Event Management (SIEM) systems** are designed for:
+
 - **Collecting** logs from various sources (Django, nginx, PostgreSQL, system logs)
 - **Storing** and indexing large volumes of data
 - **Analysis and correlation** — searching for suspicious patterns
 - **Threat detection** in real time
 
 **Popular SIEM platforms:**
+
 - **Splunk** — the most popular commercial SIEM
 - **ELK Stack (Elasticsearch + Logstash + Kibana)** — free and open-source
 - **IBM QRadar** — enterprise level
@@ -264,6 +266,7 @@ Django → rsyslog → Logstash (parsing) → Elasticsearch (storage) → Kibana
 ```
 
 Kibana lets you build dashboards:
+
 - A chart of login attempts over time
 - A map of attackers' IP addresses
 - The top 10 most frequent authorization errors

@@ -92,6 +92,7 @@ HTTP Request
 ### The core principle
 
 A serializer is the **boundary between HTTP and the domain**. It knows nothing about business logic. It only:
+
 - takes raw HTTP data → validates it → returns `validated_data`
 - takes domain objects → formats them → returns JSON
 

@@ -60,6 +60,7 @@ user.profile.timezone     # → 'Europe/Kyiv'
 > Useful for **vertical partitioning**: 5 basic fields in User, 20 optional ones in Profile — we do not clutter the main table.
 
 **When to use 1:1?**
+
 - "Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile
 - Different access patterns: User changes often, Profile rarely → a separate QuerySet
 - Different permissions: `view_user` without `view_userprofile`

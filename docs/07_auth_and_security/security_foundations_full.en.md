@@ -22,6 +22,7 @@ What you already have: the list of Django's protections and the settings that tu
 ### Analogy — a bank vault
 
 Imagine a bank vault holding documents:
+
 - **Confidentiality (C):** only the owner sees the documents. Outsiders don't.
 - **Integrity (I):** nobody swapped the documents while the vault was locked.
 - **Availability (A):** the vault opens when the owner arrives. Not "closed for repairs".
@@ -171,6 +172,7 @@ flowchart TD
 ```
 
 **Red zone (untrusted):** Any request from the Internet. Anyone can forge:
+
 - HTTP headers (`X-Forwarded-For`, `Content-Type`)
 - The POST request body (`priority=999`, `is_admin=true`)
 - Cookies (`sessionid=чужий_токен`)
@@ -259,6 +261,7 @@ INSTALLED_APPS = [
 ```
 
 **Attack Surface reduction checklist:**
+
 - ✓ `DEBUG = False` — removes `/500-debug-page/` and stack traces
 - ✓ A specific `ALLOWED_HOSTS` — not `['*']`
 - ✓ Remove `django-debug-toolbar` from `INSTALLED_APPS` in production

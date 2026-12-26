@@ -12,6 +12,7 @@
 ## Зміст
 
 **Архітектурний фундамент** _(читати перед кодом)_
+
 - [01 · TEMPLATE SOUP — проблема дублювання HTML](#01--template-soup)
 - [02 · TEMPLATE INHERITANCE — 3-рівнева ієрархія](#02--template-inheritance)
 - [03 · FORMS EVOLUTION — 3 рівні рендерингу](#03--forms-evolution)
@@ -19,6 +20,7 @@
 - [05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context](#05--dashboard-architecture)
 
 **Покрокова реалізація**
+
 1. [Крок 0 — Запуск проєкту](#крок-0--запуск)
 2. [Крок 1 — Settings: підключення crispy](#крок-1--settings)
 3. [Крок 2 — Рівень 1: base.html (HTML-оболонка)](#крок-2--basehtml)
@@ -177,6 +179,7 @@ views.note_list()
 ```
 
 > **Переваги:**
+>
 > - Зміна навігації → тільки `dashboard.html`, всі сторінки оновились
 > - Нова сторінка → тільки пишеш `{% block content %}`, решта безкоштовно
 > - Немає дублювання Bootstrap CDN у кожному файлі
@@ -281,6 +284,7 @@ class NoteFormManual(forms.ModelForm):
 ```
 
 **Проблеми Tier 2:**
+
 - 80 рядків HTML тільки для форми
 - При додаванні поля в `models.py` → вручну дописати у шаблон
 - При зміні Bootstrap-версії → правити кожен шаблон
@@ -323,6 +327,7 @@ class NoteForm(forms.ModelForm):
 ```
 
 **Що генерується автоматично:**
+
 - `<form method="post">` + CSRF токен
 - `<div class="mb-3">` для кожного поля
 - `<label class="form-label">` з required-зірочкою
@@ -337,6 +342,7 @@ class NoteForm(forms.ModelForm):
 ## 04 · FORMHELPER + LAYOUT
 
 > **FormHelper** — об'єкт, прикріплений до форми, що описує:
+>
 > - Атрибути `<form>` тегу (method, action, id, class)
 > - Поведінку рендерингу
 > - Layout — структуру та порядок полів
@@ -548,6 +554,7 @@ python manage.py runserver
 | `http://127.0.0.1:8000/admin/` | Django Admin |
 
 > **Tier 1 і Tier 2 як код для порівняння** (не як живі URL):
+>
 > - Tier 1 (`form.as_p`): [README_3 — форми без crispy](README_3.md)
 > - Tier 2 (manual Bootstrap): [README_2](README_2.md)
 
@@ -614,6 +621,7 @@ LOGIN_REDIRECT_URL = '/notes/'
 **Місце:** `crispy_notes_project/templates/base.html`
 
 `base.html` — HTML-скелет. Тут ТІЛЬКИ:
+
 - DOCTYPE, `<head>`, `<body>`
 - Bootstrap 5 CDN
 - Bootstrap Icons CDN
@@ -653,6 +661,7 @@ LOGIN_REDIRECT_URL = '/notes/'
 **Місце:** `crispy_notes_project/templates/layouts/dashboard.html`
 
 Рівень 2 ієрархії. Він:
+
 - Extends `base.html`
 - Заповнює `{% block body %}` повною Dashboard-розміткою
 - Надає два слоти для дочірніх шаблонів:

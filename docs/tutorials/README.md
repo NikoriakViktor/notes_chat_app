@@ -139,6 +139,7 @@ Browser → urls.py → view function → HttpResponse
 **Нові концепти:** MTV, URLconf, `HttpResponse`, `DEBUG`, `INSTALLED_APPS`.
 
 **Типові помилки:**
+
 - `ModuleNotFoundError: No module named 'django'` — не активований virtual environment
 - `Error: That port is already in use` — запущено інший `runserver`
 
@@ -172,6 +173,7 @@ python manage.py createsuperuser
 **Нові концепти:** `models.Model`, migration graph, `__str__`, `ForeignKey`, `on_delete`, Django Admin, QuerySet.
 
 **Типові помилки:**
+
 - Забути `makemigrations` після зміни моделі
 - `IntegrityError: NOT NULL constraint` — обов'язкове поле без default
 
@@ -215,6 +217,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 **Нові концепти:** PRG (Post/Redirect/Get), тонкий view, selector (read-only), service (mutation), `get_object_or_404`.
 
 **Типові помилки:**
+
 - Повернути lazy QuerySet з selector → `SynchronousOnlyOperation` у async-контексті
 - Мутація у selector (порушення шару)
 - `TypeError` якщо параметри view і service не узгоджені
@@ -297,6 +300,7 @@ def get_note_for_user(pk, user):
 **Нові концепти:** `request.user`, `login_required`, sessions, `UserProfile`, `Q` objects, IDOR, `AbstractBaseUser`, password hashing, `authenticate()`.
 
 **Типові помилки:**
+
 - `@login_required` ≠ object-level permission → IDOR
 - Перевірка `note.user == request.user` без урахування group-sharing
 

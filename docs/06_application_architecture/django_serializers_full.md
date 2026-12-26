@@ -56,6 +56,7 @@ class FloodEventSerializer(serializers.ModelSerializer):
 ```
 
 **Що ламається:**
+
 - Зміна моделі → автоматична зміна API (несподівано для клієнтів)
 - Один серіалайзер для читання І запису → неявний контракт
 - Бізнес-поля (наприклад, `created_by` як ForeignKey) протікають у відповідь як ID
@@ -81,6 +82,7 @@ class FloodEventInputSerializer(serializers.Serializer):
 ```
 
 Базовий `Serializer` (не `ModelSerializer`) дає явний контракт:
+
 - Поля не залежать від схеми БД
 - Зміна моделі не змінює API автоматично
 - Одразу зрозуміло що очікується від клієнта
@@ -211,6 +213,7 @@ class FloodEventOutputSerializer(serializers.Serializer):
 ## validate() — Крос-польова валідація
 
 `validate(self, data)` виконується після того як всі окремі поля перевірено. Це точка для:
+
 - валідації залежностей між полями
 - автогенерації значень (slug, token)
 - трансформації даних перед `validated_data`

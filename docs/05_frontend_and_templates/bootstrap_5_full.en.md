@@ -669,6 +669,7 @@ INSTALLED_APPS = [
 **The spacing scale — memorize it once and for all:**
 
 Bootstrap uses a scale where the base unit = `$spacer = 1rem = 16px`. Each level multiplies or divides the base unit:
+
 - `mt-1` = 4px (0.25rem)
 - `mt-2` = 8px (0.5rem)
 - `mt-3` = 16px (1rem) ← base unit
@@ -1455,6 +1456,7 @@ Write HTML attributes, and Bootstrap JS reads them and automatically adds behavi
 **JS API = the programmatic approach:**
 
 Create instances and call methods programmatically. Needed when:
+
 - Behavior depends on the application state (open a Modal after an AJAX request)
 - You need to react to lifecycle events (`shown.bs.modal`)
 - You need to destroy an instance and avoid memory leaks (`modal.dispose()`)
@@ -1598,6 +1600,7 @@ Static positioning is sufficient inside a navbar.
 **Why Bootstrap includes ARIA:**
 
 It's not enough for a site to LOOK accessible. Screen readers need SEMANTIC hints:
+
 - `aria-current="page"` — which page is currently active
 - `aria-expanded="true/false"` — whether a dropdown/collapse is open
 - `aria-labelledby="id"` — what is the heading of this block

@@ -133,6 +133,7 @@ Cache-Control: max-age=0
 ```
 
 **Кожен заголовок щось означає:**
+
 - `Accept:` — браузер каже "я розумію HTML і ще кілька форматів"
 - `Accept-Encoding: gzip` — "стискай відповідь, я розпакую"
 - `Cookie:` — session cookie і CSRF token для кожного запиту
@@ -165,6 +166,7 @@ location /static/ {
 ```
 
 **Навіщо nginx перед Django?**
+
 - Статичні файли без навантаження на Python
 - SSL термінація (TLS decryption) — Django не знає про TLS
 - Буферизація запитів від повільних клієнтів

@@ -668,6 +668,7 @@ T1 runs a SELECT at 10:00:02
 **Question:** Does T1 see T2's new row?
 
 > Answer (depends on the isolation level):
+>
 > - `READ COMMITTED` (the default in PostgreSQL) → **YES**, it sees it. Each query in T1 sees fresh committed data.
 > - `REPEATABLE READ` or `SERIALIZABLE` → **does NOT see it**. T1's snapshot is taken at the first query in the transaction (not at BEGIN/START TRANSACTION). So T1 does not see the row if it already ran at least one query before T2's COMMIT at 10:00:01; if the SELECT at 10:00:02 is its first query, it will see it.
 

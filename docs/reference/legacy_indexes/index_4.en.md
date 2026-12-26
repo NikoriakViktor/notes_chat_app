@@ -5,6 +5,7 @@
 > **Level:** For readers who are already familiar with Django basics (models, views, templates, forms)
 >
 > **What we study:**
+>
 > - Authentication and authorization in Django
 > - Sessions, cookies, the login/logout flow
 > - Password reset and password change
@@ -63,6 +64,7 @@ Start here if you have never heard of cybersecurity.
 📄 **[SECURITY_MISCONCEPTIONS.md](../../07_auth_and_security/security_misconceptions_full.md)**
 
 6 common misconceptions:
+
 1. "Hid the button = protected it"
 2. "If logged in — can do anything"
 3. "Testing as a superuser = everything is OK"

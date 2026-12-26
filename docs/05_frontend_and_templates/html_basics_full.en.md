@@ -130,6 +130,7 @@ The browser **does not crash** on broken HTML. It **silently fixes** errors:
 ```
 
 **The problem:** the browser hides the errors visually, but a broken DOM structure:
+
 - Ruins SEO (Google sees a different tree)
 - Breaks screen readers (accessibility)
 - Causes strange bugs in JavaScript (querySelector finds the wrong element)
@@ -306,6 +307,7 @@ with indentation</code></pre>
 ```
 
 > **Why does `alt` matter?**
+>
 > - It is shown if the image fails to load
 > - It is read by screen readers for people with visual impairments
 > - It is indexed by Google Image Search
@@ -884,6 +886,7 @@ Link ← one more line here              ← <a> inline: side by side on one lin
 > **🧠 Mental model:** Imagine you are an architect designing a building. Accessibility is the ramps, elevators, tactile paving, Braille on the buttons. You can build the building without them — it will be "beautiful". But 15-20% of people (this is the real statistic of people with various kinds of impairments) will not be able to use it. And in many countries you will also be fined.
 >
 > **📚 Why a11y is not optional (legal context):**
+>
 > - **EU (European Union):** Directive 2016/2102 and EN 301 549 — mandatory accessibility for all EU public-sector websites. Private companies that sell in the EU fall under the European Accessibility Act (2025+).
 > - **USA:** Americans with Disabilities Act (ADA) — courts have already ruled against companies for inaccessible websites (the Domino's Pizza case, 2019).
 > - **UK:** Public Sector Bodies Accessibility Regulations (PSBAR) — public-sector websites must comply with WCAG 2.1 AA.
@@ -901,6 +904,7 @@ Link ← one more line here              ← <a> inline: side by side on one lin
 > If your "navigation" is built from `<div>` instead of `<nav>`, the 'N' key will not find it. If a button is a `<div onclick="...">` instead of a `<button>`, Tab will not reach it.
 >
 > **DevTools Accessibility Audit (step by step):**
+>
 > 1. Open F12 (DevTools)
 > 2. Find the "Lighthouse" tab (formerly "Audits")
 > 3. Select only "Accessibility" (uncheck the rest)
@@ -1162,6 +1166,7 @@ Elements | Console | Sources | Network | ...
 ```
 
 **What you can do in Elements:**
+
 - Click an element → all its CSS rules are shown on the right (Styles)
 - Double-click an attribute → edit it on the fly
 - Right click → "Edit as HTML" → change the HTML in real time (not saved)
@@ -1236,6 +1241,7 @@ This full example is not just "code that works". It demonstrates EVERY concept f
 > **📚 Why this example matters for a Django developer:** A Django developer writes server-side logic, but it is the HTML template that is the contract between the server and the browser. A bad template = bad SEO = fewer users. An inaccessible template = excluded users. A correct template is part of product quality, no less important than a correct Django view.
 >
 > **🌐 How the browser processes this template (steps):**
+>
 > 1. Django renders the template: replaces `{{ note.title }}`, `{% for %}`, `{% url %}` — and gets clean HTML
 > 2. The browser receives the HTML and starts parsing it from top to bottom
 > 3. It finds `<link rel="stylesheet">` in `<head>` — and downloads the CSS in parallel

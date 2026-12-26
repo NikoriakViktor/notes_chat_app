@@ -861,6 +861,7 @@ Go to **http://localhost:8000/notes/** — a black DJDT panel will appear on the
 | **Time** | Template rendering time |
 
 > **If the toolbar does not appear:**
+>
 > 1. `DEBUG = True` in settings.py?
 > 2. Is `INTERNAL_IPS = ['127.0.0.1']` in settings.py?
 > 3. `'debug_toolbar'` in `INSTALLED_APPS`?

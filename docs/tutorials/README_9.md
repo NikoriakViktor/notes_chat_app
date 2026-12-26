@@ -15,6 +15,7 @@
 ## Зміст
 
 **Архітектура** _(читати перед кодом)_
+
 - [01 · ОГЛЯД — що і навіщо у production стеку](#01--огляд)
 - [02 · DOCKER COMPOSE — ланцюг сервісів і залежностей](#02--docker-compose)
 - [03 · POSTGRESQL — від SQLite до production БД](#03--postgresql)
@@ -24,15 +25,18 @@
 - [07 · ENTRYPOINT — ланцюг запуску контейнера](#07--entrypoint)
 
 **Моделі та доменна логіка**
+
 - [08 · MODELS — повна схема даних](#08--models)
 - [09 · SERVICES + SELECTORS — шар бізнес-логіки](#09--services--selectors)
 - [10 · CONSUMERS — WebSocket груповий чат](#10--consumers)
 
 **Тести та якість**
+
 - [11 · ТЕСТОВА СТРАТЕГІЯ — 5 рівнів перевірки](#11--тестова-стратегія)
 - [12 · SELENIUM У DOCKER — E2E через Remote WebDriver](#12--selenium-у-docker)
 
 **Розробка та деплой**
+
 - [13 · SEED DATA — демо-дані для розробки](#13--seed-data)
 - [14 · РОЗРОБКА — workflows і команди](#14--розробка)
 - [15 · PRODUCTION CHECKLIST — що перевірити перед релізом](#15--production-checklist)

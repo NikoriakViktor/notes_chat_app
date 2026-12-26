@@ -15,6 +15,7 @@
 ## Contents
 
 **Architecture** _(read before the code)_
+
 - [01 · OVERVIEW — what and why in a production stack](#01--overview)
 - [02 · DOCKER COMPOSE — the chain of services and dependencies](#02--docker-compose)
 - [03 · POSTGRESQL — from SQLite to a production DB](#03--postgresql)
@@ -24,15 +25,18 @@
 - [07 · ENTRYPOINT — the container startup chain](#07--entrypoint)
 
 **Models and domain logic**
+
 - [08 · MODELS — the full data schema](#08--models)
 - [09 · SERVICES + SELECTORS — the business logic layer](#09--services--selectors)
 - [10 · CONSUMERS — WebSocket group chat](#10--consumers)
 
 **Tests and quality**
+
 - [11 · TEST STRATEGY — 5 levels of verification](#11--test-strategy)
 - [12 · SELENIUM IN DOCKER — E2E via Remote WebDriver](#12--selenium-in-docker)
 
 **Development and deployment**
+
 - [13 · SEED DATA — demo data for development](#13--seed-data)
 - [14 · DEVELOPMENT — workflows and commands](#14--development)
 - [15 · PRODUCTION CHECKLIST — what to check before a release](#15--production-checklist)

@@ -214,6 +214,7 @@ python manage.py runserver
 ```
 
 Відкрий браузер:
+
 - **http://localhost:8000/** → стартова сторінка Django (ракета)
 - **http://localhost:8000/admin/** → адмін-панель, введи логін з Кроку 7
 
@@ -281,6 +282,7 @@ def about(request):
 ```
 
 > **Що таке view-функція?**
+>
 > - Приймає `request` (HTTP-запит від браузера)
 > - Виконує якусь логіку
 > - Повертає `HttpResponse` (відповідь браузеру)
@@ -308,6 +310,7 @@ urlpatterns = [
 ```
 
 > **Що тут відбувається?**
+>
 > - `app_name = "hello_app"` — ім'я простору імен (namespace) цього додатку
 > - `path('', views.index)` — запит на `/` → виклик `views.index`
 > - `path('about/', views.about)` — запит на `/about/` → виклик `views.about`
@@ -490,6 +493,7 @@ http://127.0.0.1:8000/admin/ → Recent actions (права колонка)
 ```
 
 Зберігається в таблиці `django_admin_log`:
+
 - хто зробив дію (user)
 - що зробив (added / changed / deleted)
 - який об'єкт (content_type + object_id)
@@ -1057,6 +1061,7 @@ simple_django_project/
 ```
 
 Це і є **MVT архітектура** Django:
+
 - **M** (Model) — `Note` у `models.py` — зберігає дані
 - **V** (View) — `note_list` у `views.py` — отримує дані, вирішує що показати
 - **T** (Template) — `note_list.html` — рендерить HTML

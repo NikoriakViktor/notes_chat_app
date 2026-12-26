@@ -189,6 +189,7 @@ Regular    → is_staff=False, is_superuser=False
 ```
 
 Check in the browser:
+
 - `http://localhost:8000/` → the Django start page (the rocket)
 - `http://localhost:8000/admin/` → the admin panel; enter the login from this step
 
@@ -233,6 +234,7 @@ INSTALLED_APPS = [
 > **Why do you need to register it?**
 > Django knows about an app only if it is in `INSTALLED_APPS`.
 > Without this:
+>
 > - Django does not look for templates in `hello_app/templates/`
 > - `python manage.py makemigrations` ignores `hello_app/models.py`
 > - Django Admin does not know about the models from `hello_app/`

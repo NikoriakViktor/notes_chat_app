@@ -11,6 +11,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · DOMAIN → SCHEMA — a 7-step methodology](#01--domain--schema)
 - [02 · RELATIONSHIP TYPES — OneToOne, ForeignKey, ManyToMany](#02--relationship-types)
 - [03 · on_delete — deletion strategies](#03--on_delete)
@@ -20,6 +21,7 @@
 - [07 · APPLICATION LAYERS — the selectors/services architecture](#07--application-layers)
 
 **Step-by-step implementation**
+
 1. [Step 0 — From domain to schema](#step-0--from-domain-to-schema)
 2. [Step 1 — Designing the domain](#step-1--designing-the-domain)
 3. [Step 2 — Entities and relationships](#step-2--entities-and-relationships)
@@ -121,6 +123,7 @@ user.profile.timezone     # → 'Europe/Kyiv'
 ```
 
 **When to use 1:1?**
+
 - "Vertical partitioning": 5 basic fields in User, 20 optional ones in Profile
 - Different access: User changes often, Profile rarely → a separate QuerySet
 - Different permissions: `view_user` without `view_userprofile`
@@ -1313,6 +1316,7 @@ hello_app/
 Next step: [04 — Templates, Crispy Forms and Dashboard](04_templates_bootstrap.md) — 3-level Template Inheritance, Crispy Forms, Context Processor, Sidebar.
 
 Documentation modules:
+
 - [Database and ORM](../03_database_and_orm/README.md)
 - [Application Architecture — Services & Selectors](../06_application_architecture/django_services_selectors.md)
 - [ORM Cheatsheet](../reference/orm_cheatsheet.md)

@@ -124,6 +124,7 @@ CELERY_BEAT_SCHEDULE = {
 | `CELERY_BEAT_SCHEDULE` | `send_reminder_notifications`, 60 sec | Celery Beat schedule |
 
 **Docker services:**
+
 - `celery-worker` — `celery -A notes_project worker -l info --concurrency=2`
 - `celery-beat` — `celery -A notes_project beat -l info` (always 1 instance)
 
@@ -148,6 +149,7 @@ STATICFILES_DIRS = []
 ```
 
 **How static files are served:**
+
 - Dev: Django serves them itself (automatically, because `DEBUG=True`)
 - Production: nginx → `/staticfiles/` volume (without Django)
 

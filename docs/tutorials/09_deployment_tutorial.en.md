@@ -516,6 +516,7 @@ if _REDIS_URL:
 ```
 
 Redis in Docker is `redis://redis:6379/0`:
+
 - `redis` — the DNS name of the service in the Docker network
 - `6379` — the standard Redis port
 - `/0` — database index (Redis supports 16 databases, 0–15)
@@ -1371,5 +1372,6 @@ You have gone all the way from your first Django view to a production-ready depl
 ```
 
 Documentation modules:
+
 - [Deployment](../11_deployment/README.md)
 - [Final Project](../12_final_project/README.md)

@@ -49,6 +49,7 @@ Asyncio solves this with **cooperative multitasking**: instead of keeping a thre
 ### Coroutine
 
 A special function defined with `async def` that:
+
 - When **called**, returns a `coroutine object` (executes nothing)
 - When awaited with `await`, runs until its first internal `await`
 - On `await asyncio.sleep()`, suspends itself, saves its state and hands control to the Event Loop
@@ -153,6 +154,7 @@ Call async def func()
 ### Where does the "waiting" actually happen?
 
 When Python executes `await asyncio.sleep(1)`:
+
 1. The Event Loop registers a timer with the OS
 2. The coroutine moves to SUSPENDED
 3. The OS uses `epoll`/`kqueue` — a hardware-backed notification mechanism

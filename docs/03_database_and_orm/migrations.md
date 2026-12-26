@@ -31,6 +31,7 @@ python manage.py migrate          # застосовує SQL до БД
 ```
 
 Переваги:
+
 - Версійний контроль схеми (git history)
 - Автоматичне застосування на нових середовищах
 - Механізм відкоту (`migrate app 0003`)
@@ -134,6 +135,7 @@ class Migration(migrations.Migration):
 ```
 
 **Ключові частини:**
+
 - `dependencies` — список міграцій які мають бути застосовані перед цією
 - `operations` — список змін: `CreateModel`, `AddField`, `AlterField`, `DeleteModel`, `AddIndex`
 

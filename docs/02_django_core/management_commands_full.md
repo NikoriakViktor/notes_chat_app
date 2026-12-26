@@ -66,6 +66,7 @@ if __name__ == '__main__':
 ```
 
 Коли ти запускаєш `python manage.py migrate`:
+
 1. `os.environ` встановлює який `settings.py` використовувати
 2. Django ініціалізується (всі `INSTALLED_APPS`, `DATABASES`, etc.)
 3. `execute_from_command_line(['manage.py', 'migrate'])` шукає команду `migrate` серед всіх `management/commands/`
@@ -236,6 +237,7 @@ class Command(BaseCommand):
 ```
 
 **Ключові частини:**
+
 - `BaseCommand` — базовий клас, надає `stdout`, `style`, `add_arguments`, `handle`
 - `add_arguments` — аргументи командного рядка (`--reset`)
 - `handle` — вся логіка команди виконується тут

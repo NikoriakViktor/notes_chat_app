@@ -49,6 +49,7 @@ Asyncio вирішує це через **cooperative multitasking**: заміс�
 ### Coroutine
 
 Спеціальна функція, визначена через `async def`, яка:
+
 - При **виклику** повертає `coroutine object` (нічого не виконує)
 - При `await` — виконується до першого внутрішнього `await`
 - При `await asyncio.sleep()` — призупиняється, зберігає стан, передає контроль Event Loop
@@ -153,6 +154,7 @@ while True:
 ### Де насправді "чекання"?
 
 Коли Python виконує `await asyncio.sleep(1)`:
+
 1. Event Loop реєструє таймер у ОС
 2. Coroutine переходить у SUSPENDED
 3. ОС використовує `epoll`/`kqueue` — апаратний механізм сповіщення

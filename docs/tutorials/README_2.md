@@ -1261,6 +1261,7 @@ python manage.py runserver
 | http://localhost:8000/admin/ | Адмін-панель з кастомним NoteAdmin |
 
 > **Що перевірити в браузері:**
+>
 > 1. Список: Cards рівні по висоті (`h-100`)
 > 2. Мобільний (DevTools → Toggle Device, Ctrl+Shift+M): 1 колонка, Navbar гамбургер
 > 3. Планшет: 2 колонки, горизонтальний Navbar
@@ -1289,6 +1290,7 @@ Toolbar вже підключений (ми додали в Settings і URLs).
 | **Time** | Час рендерингу шаблону |
 
 > **Якщо toolbar не з'являється:**
+>
 > 1. `DEBUG = True` у settings.py?
 > 2. `INTERNAL_IPS = ['127.0.0.1']` є у settings.py?
 > 3. `'debug_toolbar'` в `INSTALLED_APPS`?

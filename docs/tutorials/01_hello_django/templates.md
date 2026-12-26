@@ -23,6 +23,7 @@
 ```
 
 Це і є **MVT архітектура** Django:
+
 - **M** (Model) — `Note` у `models.py` — зберігає дані
 - **V** (View) — `note_list` у `views.py` — отримує дані, вирішує що показати
 - **T** (Template) — `note_list.html` — рендерить HTML

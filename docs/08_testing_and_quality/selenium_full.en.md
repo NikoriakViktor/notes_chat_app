@@ -16,21 +16,25 @@ What you already have: unit and integration tests through `Client`. What this pa
 ## Contents
 
 **Concepts**
+
 - [1. Why Selenium — what it does that the Test Client can't](#1-why-selenium)
 - [2. Mental model — WebDriver, Driver, Browser](#2-mental-model)
 - [3. Selenium Manager — automatic driver management](#3-selenium-manager)
 
 **First steps**
+
 - [4. Installation](#4-installation)
 - [5. Your first script — 8 basic components](#5-your-first-script--8-basic-components)
 - [6. Browsers and headless mode](#6-browsers-and-headless-mode)
 
 **Finding and interacting**
+
 - [7. Finding elements — By strategies](#7-finding-elements--by-strategies)
 - [8. Interacting with elements](#8-interacting-with-elements)
 - [9. Waits — implicitly_wait and WebDriverWait](#9-waits--implicitly_wait-and-webdriverwait)
 
 **Selenium in tests**
+
 - [10. Selenium + unittest](#10-selenium--unittest)
 - [11. Selenium + pytest](#11-selenium--pytest)
 - [12. Django + Selenium — StaticLiveServerTestCase](#12-django--selenium--staticliveservertestcase)
@@ -38,10 +42,12 @@ What you already have: unit and integration tests through `Client`. What this pa
 - [14. Remote WebDriver and Selenium Grid](#14-remote-webdriver-and-selenium-grid)
 
 **Our project**
+
 - [15. _make_headless_driver() — how it works in our project](#15-_make_headless_driver--how-it-works-in-our-project)
 - [16. Walking through test_selenium.py class by class](#16-walking-through-test_seleniumpy-class-by-class)
 
 **Reference**
+
 - [17. Common errors and how to read them](#17-common-errors-and-how-to-read-them)
 - [18. Anti-patterns](#18-anti-patterns)
 - [19. Self-check questions](#19-self-check-questions)
@@ -88,12 +94,14 @@ Selenium checks:
 ### When Selenium is needed and when it is overkill
 
 Selenium is needed for:
+
 - A critical user flow (login → create → see result)
 - Forms with JavaScript validation
 - Single Page Applications (React, Vue)
 - Checking that CSS doesn't break the layout
 
 Selenium is overkill for:
+
 - Checking business logic (that's for unit tests)
 - Checking `status_code` and `redirect` (that's for integration tests)
 - Anything that can be checked without a browser
@@ -147,6 +155,7 @@ That is exactly why Selenium is slower than the Test Client — every action is 
 ## 3. Selenium Manager
 
 In older versions of Selenium (before 4.6), you had to manually:
+
 1. Download `chromedriver.exe` / `geckodriver`
 2. Put it on the PATH or specify the path in the code
 3. Keep track of versions — Chrome version ≠ chromedriver version → error
@@ -163,6 +172,7 @@ driver = webdriver.Chrome()   # Selenium Manager finds and downloads chromedrive
 ```
 
 Selenium Manager:
+
 1. Detects the installed Chrome version
 2. Finds the matching chromedriver in the cache or downloads it
 3. Starts chromedriver automatically
@@ -274,6 +284,7 @@ driver = webdriver.Safari()    # Safari (macOS only)
 ### Headless mode — no GUI window
 
 Headless = the browser performs all actions without a graphical interface. It is needed for:
+
 - CI/CD servers (GitHub Actions, Jenkins) — there is no display there
 - Speed — no resources spent on rendering pixels
 - Docker containers — there is usually no display server
@@ -491,6 +502,7 @@ driver.implicitly_wait(5)
 ```
 
 It is set once per session (usually in `setUpClass`). On every `find_element`:
+
 - If the element is there, it returns immediately
 - If not, it waits and checks again, up to the timeout
 - If it still hasn't found it within 5 seconds — `NoSuchElementException`
@@ -691,6 +703,7 @@ from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 ```
 
 `StaticLiveServerTestCase`:
+
 1. Starts a real Django HTTP server in a separate thread
 2. The server runs on a random port: `http://127.0.0.1:XXXXX`
 3. `self.live_server_url` contains this address
@@ -758,6 +771,7 @@ def login_via_form(driver, url, username, password):
 ```
 
 **Problems:**
+
 - If the form has a CSRF check involving JavaScript, the test may depend on the loading order
 - If the form layout changes (renamed CSS classes), the test fails for reasons unrelated to the logic
 - If you add reCAPTCHA, the test breaks completely
@@ -852,6 +866,7 @@ Local WebDriver: the driver and the browser are on the same machine.
 Remote WebDriver: the driver is on one machine, the browser on another (in Docker, in the cloud).
 
 Uses:
+
 - Selenium Grid — run tests in parallel on several browsers
 - Docker — run Chrome in a container
 - BrowserStack, Sauce Labs — cloud testing on real devices

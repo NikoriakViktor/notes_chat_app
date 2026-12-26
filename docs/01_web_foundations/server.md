@@ -45,12 +45,14 @@ application frameworks
 ```
 
 Вони:
+
 - описують routes,
 - business logic,
 - request handlers,
 - middleware.
 
 Але вони НЕ:
+
 - відкривають TCP sockets напряму,
 - НЕ роблять accept(),
 - НЕ керують epoll/select,
@@ -69,6 +71,7 @@ application frameworks
 - Daphne
 
 Саме вони:
+
 - відкривають sockets,
 - bind() на port,
 - listen(),
@@ -181,6 +184,7 @@ Server:
 ## Що реально робить Gunicorn?
 
 Gunicorn:
+
 - socket()
 - bind()
 - listen()
@@ -219,6 +223,7 @@ Uvicorn —
 це async ASGI server.
 
 Він:
+
 - використовує event loop,
 - epoll/select,
 - non-blocking sockets,
@@ -289,6 +294,7 @@ Django
 ## Що робить Nginx?
 
 Nginx:
+
 - слухає 80/443,
 - TLS/HTTPS,
 - reverse proxy,
@@ -417,6 +423,7 @@ Python framework —
 це лише application layer.
 
 Реальний networking:
+
 - sockets,
 - TCP,
 - buffers,
@@ -426,6 +433,7 @@ Python framework —
 - kernel wakeups
 
 робить:
+
 - Gunicorn,
 - Uvicorn,
 - kernel networking stack.

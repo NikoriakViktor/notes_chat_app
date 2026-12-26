@@ -509,6 +509,7 @@ def get_object(self, queryset=None):
 ```
 
 Якщо Alice намагається відкрити нотатку Bob'а (`/notes/42/`):
+
 - `get_queryset()` повертає `Note.objects.filter(user=Alice)`
 - `get_object()` робить `.get(pk=42)` на цьому queryset
 - SQL: `SELECT * FROM note WHERE id=42 AND user_id=<Alice_id>` → нічого не знайдено
@@ -564,6 +565,7 @@ def get_queryset(self):
 ### `get_context_data()` — які дані передати у шаблон
 
 `ListView` автоматично додає у контекст:
+
 - `notes` (або `object_list`) — результат `get_queryset()`
 - `page_obj` — якщо є пагінація
 - `is_paginated` — boolean
@@ -663,11 +665,13 @@ class NoteCreateView(LoginRequiredMixin, CreateView):
 ### Що `CreateView` робить автоматично
 
 **GET запит:**
+
 1. `get_form()` → `form_class(**get_form_kwargs())` → порожня форма
 2. `get_context_data()` → додає `{'form': form}`
 3. Рендерить шаблон
 
 **POST запит:**
+
 1. `get_form()` → форма з `data=request.POST`
 2. `form.is_valid()`:
    - `True` → викликає `form_valid(form)`
@@ -768,6 +772,7 @@ GET /notes/42/delete/   ← Небезпечно!
 - `<img src="/notes/42/delete/">` у листі — видалить при відкритті!
 
 **`DeleteView` автоматично вимагає POST для фактичного видалення:**
+
 - `GET` → рендерить сторінку підтвердження ("Ви впевнені?")
 - `POST` → видаляє і редіректить
 

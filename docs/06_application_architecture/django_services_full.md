@@ -45,6 +45,7 @@ class RegisterUserView(APIView):
 ```
 
 **Що ламається:**
+
 - Цю логіку не можна перевикористати з Celery task
 - Не можна викликати з management command
 - Не можна протестувати без HTTP request

@@ -274,6 +274,7 @@ class MyAsyncViewTest(TestCase):
 ### Task 1
 
 Create a Django app and write two views:
+
 - `sync_view` — returns `JsonResponse({"type": "sync"})`
 - `async_view` — the same, but `async def`
 

@@ -116,6 +116,7 @@ python manage.py test notes_app.tests.test_services.NoteServiceTest.test_create_
 ## 01 · BASICS — What is a test?
 
 A **test** is a function that:
+
 1. Prepares the state (Arrange)
 2. Performs an action (Act)
 3. Checks the result (Assert)

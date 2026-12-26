@@ -23,6 +23,7 @@ description: "Щоб запустити готовий Django-проєкт, ск
 **→ [Крок 1. Hello Django — Середовище та запуск](../tutorials/01_hello_django/environment.md)**
 
 Там є:
+
 - Установка Docker Desktop крок за кроком
 - Клонування репозиторію
 - `docker compose up --build` з поясненням кожного рядка виводу

@@ -19,6 +19,7 @@ description: "The Django admin is a ready panel for your data at /admin/. How to
 Imagine you have an application with 1000 notes. You need to find and delete spam notes or grant moderator permissions to a particular user. Without the Admin you would have to write separate views for that.
 
 **Django Admin** is a ready-made interface where you can:
+
 - View and edit any record in the database
 - Search and filter data
 - Manage users and their permissions
@@ -106,6 +107,7 @@ class NoteAdmin(admin.ModelAdmin):
 ```
 
 **How to grant permissions to a user through the Admin:**
+
 1. `/admin/auth/user/42/change/`
 2. The "Permissions" section → tick ✓ next to the required permissions
 3. Or add the user to a Group that already has the required permissions

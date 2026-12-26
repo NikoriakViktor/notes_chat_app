@@ -12,6 +12,7 @@
 ## Contents
 
 **Architectural foundation** _(read before the code)_
+
 - [01 · TEMPLATE SOUP — the problem of duplicated HTML](#01--template-soup)
 - [02 · TEMPLATE INHERITANCE — a 3-level hierarchy](#02--template-inheritance)
 - [03 · FORMS EVOLUTION — 3 levels of rendering](#03--forms-evolution)
@@ -19,6 +20,7 @@
 - [05 · DASHBOARD ARCHITECTURE — sidebar, topbar, context](#05--dashboard-architecture)
 
 **Step-by-step implementation**
+
 1. [Step 0 — Running the project](#step-0--launch)
 2. [Step 1 — Settings: enabling crispy](#step-1--settings)
 3. [Step 2 — Level 1: base.html (the HTML shell)](#step-2--basehtml)
@@ -177,6 +179,7 @@ views.note_list()
 ```
 
 > **Advantages:**
+>
 > - A navigation change → only `dashboard.html`, all pages are updated
 > - A new page → you only write `{% block content %}`, the rest comes for free
 > - No duplication of the Bootstrap CDN in every file
@@ -281,6 +284,7 @@ class NoteFormManual(forms.ModelForm):
 ```
 
 **Problems with Tier 2:**
+
 - 80 lines of HTML just for the form
 - When you add a field in `models.py` → you have to add it to the template by hand
 - When the Bootstrap version changes → edit every template
@@ -323,6 +327,7 @@ class NoteForm(forms.ModelForm):
 ```
 
 **What gets generated automatically:**
+
 - `<form method="post">` + the CSRF token
 - `<div class="mb-3">` for every field
 - `<label class="form-label">` with the required asterisk
@@ -337,6 +342,7 @@ class NoteForm(forms.ModelForm):
 ## 04 · FORMHELPER + LAYOUT
 
 > **FormHelper** is an object attached to the form that describes:
+>
 > - The attributes of the `<form>` tag (method, action, id, class)
 > - The rendering behavior
 > - The Layout — the structure and order of the fields
@@ -548,6 +554,7 @@ python manage.py runserver
 | `http://127.0.0.1:8000/admin/` | Django Admin |
 
 > **Tier 1 and Tier 2 as code for comparison** (not as live URLs):
+>
 > - Tier 1 (`form.as_p`): [README_3 — forms without crispy](README_3.md)
 > - Tier 2 (manual Bootstrap): [README_2](README_2.md)
 
@@ -614,6 +621,7 @@ LOGIN_REDIRECT_URL = '/notes/'
 **Location:** `crispy_notes_project/templates/base.html`
 
 `base.html` is the HTML skeleton. It contains ONLY:
+
 - DOCTYPE, `<head>`, `<body>`
 - Bootstrap 5 CDN
 - Bootstrap Icons CDN
@@ -653,6 +661,7 @@ LOGIN_REDIRECT_URL = '/notes/'
 **Location:** `crispy_notes_project/templates/layouts/dashboard.html`
 
 Level 2 of the hierarchy. It:
+
 - Extends `base.html`
 - Fills `{% block body %}` with the full Dashboard markup
 - Provides two slots for child templates:

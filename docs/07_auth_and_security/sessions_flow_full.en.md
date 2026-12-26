@@ -130,6 +130,7 @@ erDiagram
 ```
 
 **Explaining the relationships:**
+
 - `user_id FK` — every note has an owner (required)
 - `group_id FK` — a note may belong to a group (optional, null allowed)
 - If `group_id = NULL` → a personal note

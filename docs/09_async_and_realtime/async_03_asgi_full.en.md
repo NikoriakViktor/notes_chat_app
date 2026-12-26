@@ -45,6 +45,7 @@ WSGI is the first call center. ASGI is the second.
 WSGI appeared in 2003 as a single standard for Python web applications. It is simple and reliable — for its time.
 
 How WSGI works:
+
 1. The client sends an HTTP request
 2. The server allocates a separate OS thread (or process) for that request
 3. Django processes the request synchronously
@@ -54,11 +55,13 @@ How WSGI works:
 **The problem:** every request = one blocked thread. While Django waits for a response from the database or an API, the thread just sits there. For 100 concurrent requests you get 100 frozen threads. Memory and resources are wasted.
 
 WSGI is a good fit for:
+
 - Standard CRUD applications
 - Fast requests (< 100ms)
 - Low load
 
 WSGI is a poor fit for:
+
 - WebSockets (persistent connections)
 - Streaming (large files, SSE)
 - High concurrency (thousands of simultaneous requests)
@@ -118,6 +121,7 @@ Technically, Django can run an `async def` view even under a WSGI server. But th
 > For every request to an async view, Django creates a **temporary event loop** inside an OS thread, runs the view, and destroys the loop.
 
 This:
+
 - Wastes resources creating/destroying the event loop
 - Keeps the thread blocked (the WSGI thread is not released)
 - Gives no concurrency benefit at all

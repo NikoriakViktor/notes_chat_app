@@ -11,6 +11,7 @@
 ## Contents
 
 **Architectural foundation** _(read before the code)_
+
 - [01 · DOMAIN → SCHEMA — the design method](#01--domain--schema)
 - [02 · RELATIONSHIP TYPES — where the FK lives](#02--relationship-types)
 - [03 · APPLICATION LAYERS — layered architecture](#03--application-layers)
@@ -20,6 +21,7 @@
 🔬 **[ORM laboratory](../labs/orm_lab.md)** — find the N+1 in real code, turn on the SQL log and compare the queries
 
 **Step-by-step implementation**
+
 1. [Step 0 — From domain to schema (the right start)](#step-0--from-domain-to-schema)
 2. [Step 1 — Designing the domain: what we are building](#step-1--designing-the-domain)
 3. [Step 2 — Identifying entities and relationships](#step-2--entities-and-relationships)
@@ -938,6 +940,7 @@ print(f"Теги: {[t.name for t in note.tags.all()]}")
 ## Step 7 — Architecture: Services & Selectors
 
 > **Detailed documentation (read separately):**
+>
 > - [Services and Selectors](../06_application_architecture/services_selectors_full.md) — the full architecture: View→Service→Selector→ORM, data flow, anti-patterns, a responsibility table
 > - [Selectors (in depth)](../06_application_architecture/django_selectors_full.md) — an in-depth look at Selectors: CQRS-light, naming convention, QuerySet vs evaluated list, centralizing N+1
 > - [Services (in depth)](../06_application_architecture/django_services_full.md) — an in-depth look at Services: stateless functions, `@transaction.atomic`, `on_commit()`, Celery as a transport layer
@@ -948,6 +951,7 @@ print(f"Теги: {[t.name for t in note.tags.all()]}")
 > **📚 Why Services/Selectors:** The same DB query is needed in a View, in a Celery task, in an API, in a test. Without a Selector you copy the QuerySet into 10 places. Change the business logic → 10 places to update. With a Selector → 1 function.
 >
 > **🌐 Architectural split:**
+>
 > - `selectors.py` — ONLY reading (SELECT). No INSERT/UPDATE/DELETE.
 > - `services.py` — ONLY writing (CREATE/UPDATE/DELETE). No direct SELECTs in the View.
 > - `views.py` — ONLY HTTP logic. Calls selectors and services.

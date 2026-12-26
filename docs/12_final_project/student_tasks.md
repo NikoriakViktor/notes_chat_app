@@ -57,6 +57,7 @@
 Поточний стан: `async_views.py`, `async_selectors.py`, `async_services.py` відсутні у working tree.
 
 Реалізуйте async view для списку нотаток:
+
 - Використайте `async def note_list_async(request)`.
 - ORM wrap через `database_sync_to_async`.
 - Зареєструйте URL.

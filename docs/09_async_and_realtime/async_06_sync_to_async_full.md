@@ -250,12 +250,14 @@ async def view(request):
 ### Завдання 1
 
 Напиши async view, який:
+
 1. Через `sync_to_async` отримує список всіх активних користувачів (`User.objects.filter(is_active=True)`)
 2. Повертає `JsonResponse` зі списком імен
 
 ### Завдання 2
 
 Напиши `@sync_to_async` функцію `create_order(user_id, product_id, quantity)`, яка:
+
 - Використовує `transaction.atomic()`
 - Перевіряє, що продукт існує
 - Створює `Order` об'єкт

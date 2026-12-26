@@ -86,6 +86,7 @@ flowchart TD
 ```
 
 Kubernetes automatically:
+
 - Places Pods on free Nodes
 - Restarts a Pod if it crashes
 - Balances traffic between Pods

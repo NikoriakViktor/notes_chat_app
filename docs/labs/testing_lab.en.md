@@ -152,6 +152,7 @@ def test_cannot_assign_other_users_tags(self):
 **Scenario:** you are writing a test for a new feature, reminders (Reminder). A reminder is created through a service, and then a Celery task (hypothetically) saves the result to the DB in a separate worker process.
 
 **Evaluate:**
+
 - Why might `TestCase` fail to work for this scenario?
 - Find a comment or pattern in `test_consumers.py` that explains the difference.
 - If you were testing the `create_reminder` service without a Celery worker, which class would you choose? Why?
@@ -181,6 +182,7 @@ class CreateNoteTest(TestCase):
 ```
 
 **Evaluate:**
+
 - What does each approach actually test? What does each miss?
 - Approach B will pass even if `create_note` is broken (saves to the wrong table). Why?
 - Find in `test_services.py` which approach was chosen. Why is it the right decision for Django?
@@ -193,6 +195,7 @@ class CreateNoteTest(TestCase):
 Notes Chat App has 200+ tests in 7 files. Imagine you have 10 hours to write new tests.
 
 **Evaluate:**
+
 - Which two files/modules need tests the most? Justify through the risk of failure and its cost.
 - In which situations does 100% code coverage not guarantee security? Give a concrete example from the project.
 - Compare the value of one IDOR test (`test_views.py`) and one `__str__` test (`test_models.py`). Which is more critical?

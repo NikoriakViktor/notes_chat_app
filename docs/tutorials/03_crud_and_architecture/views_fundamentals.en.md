@@ -31,6 +31,7 @@ GET /hello/  →  Django → hello(request)  →  200 OK "Hello, Django!"
 ```
 
 But in real applications, a view does more:
+
 - Checks authentication (`@login_required`)
 - Reads GET/POST parameters
 - Calls selectors (reading from the DB) and services (changes in the DB)

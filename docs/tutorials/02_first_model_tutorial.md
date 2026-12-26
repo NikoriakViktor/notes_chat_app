@@ -19,6 +19,7 @@
 ## Зміст
 
 **Теорія** _(читати перед кодом)_
+
 - [01 · ModelForm — автоматична форма з моделі](#01--modelform)
 - [02 · PRG-паттерн — чому redirect після POST](#02--prg-паттерн)
 - [03 · Django Messages — Flash-повідомлення](#03--django-messages)
@@ -27,6 +28,7 @@
 - [06 · Django Template Filters і Tags](#06--template-filters-і-tags)
 
 **Покрокова реалізація**
+
 1. [Крок 1 — Bootstrap залежності](#крок-1--bootstrap-залежності)
 2. [Крок 2 — base.html — базовий шаблон](#крок-2--basehtml)
 3. [Крок 3 — NoteForm (ModelForm)](#крок-3--noteform)
@@ -1344,5 +1346,6 @@ DELETE:  GET  /notes/42/delete/  → note_delete view → підтверджен
 Наступний крок: [03 — Domain Design та архітектура](03_crud.md) — domain-driven проектування, N+1 проблема, selectors/services шари.
 
 Модулі документації:
+
 - [Frontend and Templates](../05_frontend_and_templates/README.md)
 - [Forms and Validation](../04_forms_and_validation/README.md)

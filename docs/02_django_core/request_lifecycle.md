@@ -134,6 +134,7 @@ def note_detail(request, pk):   # pk з URL pattern <int:pk>
 ```
 
 **View має THREE обов'язки — і тільки три:**
+
 1. Взяти дані з request
 2. Скоординувати selectors/services/forms
 3. Повернути response (render або redirect)

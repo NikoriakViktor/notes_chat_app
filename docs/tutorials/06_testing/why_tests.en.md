@@ -212,6 +212,7 @@ class MyTest(TestCase):
 ```
 
 **Without rollback** tests would affect each other:
+
 - test 1 creates alice → test 2 sees alice → results are unpredictable
 - The order in which tests run would affect the result
 

@@ -17,6 +17,7 @@ There's no need to be afraid of the "black screen". It's just a different way of
 An analogy: imagine you're calling customer support. The terminal is the phone (the device). The shell is the language of the conversation (for example, Ukrainian or English).
 
 A **terminal** (terminal, console) is a program that displays a text interface. On your laptop it might be:
+
 - Windows Terminal (for WSL)
 - iTerm2 (macOS)
 - GNOME Terminal (Ubuntu)
@@ -52,6 +53,7 @@ student@ubuntu:~$
 ```
 
 This means:
+
 - `student` — your username
 - `ubuntu` — the server name (hostname)
 - `~` — the current directory (tilde = home directory)
@@ -176,6 +178,7 @@ ls -la | grep ".py"
 `|` (pipe) — takes the stdout of one command and passes it as stdin to another.
 
 This command:
+
 1. `ls -la` — prints a list of files
 2. `|` — passes that list on
 3. `grep ".py"` — filters the lines that contain `.py`
@@ -234,6 +237,7 @@ python manage.py runserver 2>&1 | tee server.log
 ```
 
 This command:
+
 - `2>&1` — redirects stderr to stdout
 - `| tee server.log` — saves the output to a file and shows it on screen at the same time
 

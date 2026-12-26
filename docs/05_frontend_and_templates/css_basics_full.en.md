@@ -30,6 +30,7 @@ description: "CSS sets the look of HTML: a selector picks an element, and proper
 ### Separation of Concerns — just like in the backend
 
 In the backend you are used to a clear separation of responsibilities:
+
 - **Model** — data
 - **View** — logic
 - **Template** — presentation
@@ -593,6 +594,7 @@ footer { /* automatically at the bottom */ }
 ## 9. CSS Grid — two-dimensional grid layout
 
 When to use Grid vs Flexbox is one of the most important decisions in layout:
+
 - **Flexbox**: "I have some items, arrange them in a row or a column" (1D: navbar, button group, a row of cards)
 - **Grid**: "I have a page with rows AND columns at the same time" (2D: dashboard, magazine layout, Holy Grail Layout)
 
@@ -825,6 +827,7 @@ with the larger `min-width` is declared later and has higher priority.
 **Question:** How many blocks per row on a tablet (800px) and on a monitor (1200px)?
 
 **Options:**
+
 - A) Tablet — 1 block (100%), monitor — 2 blocks (50%)
 - B) Tablet — 2 blocks (50%), monitor — 3 blocks (33.3%)
 - C) On both devices — 1 block (col-12 always wins)
@@ -961,6 +964,7 @@ Grid defines the "load-bearing walls" — where the large blocks are. `1fr` mean
 ```
 
 **How the browser calculates `1fr`:**
+
 1. Fixed space: `250px` + `60px` + `50px`
 2. `1fr` = **all the remaining** viewport — this is safer than `calc(100% - 250px)`
 
@@ -1255,6 +1259,7 @@ It does not happen:
 **Result:** The element with `z-index: 1` from context B will be **on top of** the element with `z-index: 999` from context A, because context B (z-index: 2) is higher than context A (z-index: 1).
 
 **What creates a new stacking context:**
+
 - `position` + `z-index` (not `auto`)
 - `opacity < 1`
 - `transform`, `filter`, `clip-path`

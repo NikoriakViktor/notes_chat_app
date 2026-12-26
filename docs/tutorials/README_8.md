@@ -31,6 +31,7 @@ Async views і async ORM показують **як** писати async код.
 Після проходження цього проєкту ти зрозумієш:
 
 **Async views та ORM:**
+
 - [ ] Чому `async def view` не стає корисним просто від написання `async`
 - [ ] Що таке lazy QuerySet і де SQL реально виконується
 - [ ] Як `async for` замінює `for` при ітерації по QuerySet
@@ -40,6 +41,7 @@ Async views і async ORM показують **як** писати async код.
 - [ ] Що `aupdate()` + `F()` — атомарний SQL UPDATE без завантаження об'єкта
 
 **Real-time чат (Django Channels + WebSocket):**
+
 - [ ] Чому HTTP не підходить для real-time і де async стає необхідністю
 - [ ] Що таке WebSocket і як він відрізняється від HTTP
 - [ ] Що таке Consumer і як він відрізняється від View
@@ -331,6 +333,7 @@ uvicorn логує WARNING і продовжує роботу. Це нормал
 Відкрий браузер: **http://127.0.0.1:8001/**
 
 Тепер ти можеш порівняти:
+
 - **http://127.0.0.1:8000/notes/** — sync view (WSGI)
 - **http://127.0.0.1:8001/async/notes/** — async view (ASGI)
 - **http://127.0.0.1:8001/groups/** — груповий чат (WebSocket)
@@ -540,6 +543,7 @@ python manage.py test hello_app --failfast -v 2
 ### Ключові відмінності async тестів
 
 Відкрий поруч:
+
 - `hello_app/tests/test_views.py` — sync тести (NoteListViewTest)
 - `hello_app/tests/test_async_views.py` — async тести (AsyncNoteListViewTest)
 
@@ -649,10 +653,12 @@ GET http://127.0.0.1:8000/
 ```
 
 У відповіді Postman покаже вкладку **Cookies**:
+
 - Знайди cookie з назвою `csrftoken`
 - Скопіюй її значення (довгий рядок із букв та цифр)
 
 Або через браузер (якщо вже відкрито):
+
 - F12 → Application → Cookies → http://127.0.0.1:8000
 - Скопіюй значення `csrftoken`
 
@@ -673,6 +679,7 @@ Body (x-www-form-urlencoded):
 ```
 
 Після успішного логіну:
+
 - Postman збереже cookie `sessionid` автоматично (через Cookie Jar)
 - Статус відповіді: 302 Redirect (до головної сторінки)
 
@@ -887,6 +894,7 @@ def simple_crud_view(request):
 ### Завдання 4: Написати async тест
 
 У `test_async_views.py` додай тест, що перевіряє:
+
 - POST на `/async/notes/create/` без `title` → 200 (форма з помилками)
 - POST на `/async/notes/create/` з `title` → 302 (redirect)
 
@@ -899,6 +907,7 @@ async_create_note = sync_to_async(create_note, thread_sensitive=True)
 ```
 
 Відповідь на питання:
+
 1. Чому `create_note` не можна зробити native async (без sync_to_async)?
 2. Що означає `thread_sensitive=True`?
 3. Що відбувається з event loop поки sync_to_async виконується?
@@ -1419,6 +1428,7 @@ docker compose up --build -d
 ```
 
 При першому старті `entrypoint.sh` автоматично виконує:
+
 1. `python manage.py migrate` — застосовує всі міграції
 2. `python manage.py collectstatic --noinput` — збирає статичні файли
 3. Запускає `uvicorn` на порту `8001`
@@ -1474,6 +1484,7 @@ env: SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub  ← Remote WebDriver
 ```
 
 `_DockerLiveServerMixin` у `test_selenium.py` автоматично:
+
 - Bind-ить test server на `0.0.0.0` (доступний з selenium container)
 - Замінює `0.0.0.0` на `web` у `live_server_url` якщо `WEB_HOST` встановлено
 

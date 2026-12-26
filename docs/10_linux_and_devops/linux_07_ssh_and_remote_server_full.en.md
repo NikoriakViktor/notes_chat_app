@@ -25,6 +25,7 @@ ssh user@server_ip
 ```
 
 Where:
+
 - `ssh` — the program used to connect
 - `user` — the username on the server
 - `server_ip` — the server's IP address or domain

@@ -250,12 +250,14 @@ One boundary crossing instead of four. The code is cleaner and more efficient.
 ### Task 1
 
 Write an async view that:
+
 1. Uses `sync_to_async` to get the list of all active users (`User.objects.filter(is_active=True)`)
 2. Returns a `JsonResponse` with the list of names
 
 ### Task 2
 
 Write a `@sync_to_async` function `create_order(user_id, product_id, quantity)` that:
+
 - Uses `transaction.atomic()`
 - Checks that the product exists
 - Creates an `Order` object

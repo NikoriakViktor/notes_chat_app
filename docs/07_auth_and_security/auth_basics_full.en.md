@@ -24,6 +24,7 @@ These are two completely different concepts that are often confused. Remember:
 | **Authorization** | **What are you allowed to do?** | Do you have the right to delete this note? |
 
 **A real-life analogy:**
+
 - You arrive at work and show your ID badge to the security guard → this is **authentication** (who you are)
 - The guard checks whether you have access to the server room → this is **authorization** (what you are allowed to do)
 
@@ -84,6 +85,7 @@ logout(request)  # Deletes the session. request.user becomes AnonymousUser
 **The problem:** HTTP is a **stateless protocol**. Each request is independent; the server doesn't "remember" previous ones.
 
 **The solution:** Cookies and sessions. When Alice logs in, the server:
+
 1. Stores her ID in the database (a session record)
 2. Sends the browser a cookie with a **session ID** (a unique string)
 3. On the next request, the browser automatically sends this cookie

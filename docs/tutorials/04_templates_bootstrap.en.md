@@ -17,6 +17,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · TEMPLATE SOUP — the problem we are solving](#01--template-soup)
 - [02 · THE 3-LEVEL HIERARCHY — base → dashboard → page](#02--the-3-level-hierarchy)
 - [03 · CRISPY FORMS — three levels of form rendering](#03--crispy-forms)
@@ -25,6 +26,7 @@
 - [06 · TEMPLATE TAGS and FILTERS — reference](#06--template-tags-and-filters--reference)
 
 **Step-by-step implementation**
+
 1. [Step 1 — Install Crispy Forms](#step-1--install-crispy-forms)
 2. [Step 2 — Level 1: base.html](#step-2--level-1-basehtml)
 3. [Step 3 — Level 2: layouts/dashboard.html](#step-3--level-2-layoutsdashboardhtml)
@@ -1110,6 +1112,7 @@ Blocks are filled from the specific to the general.
 Next step: [05 — Authentication and Security](05_authentication.md) — Login/logout, sessions, password reset, IDOR, Groups.
 
 Documentation modules:
+
 - [Frontend and Templates](../05_frontend_and_templates/README.md)
 - [Forms and Validation](../04_forms_and_validation/README.md)
 - [Application Architecture](../06_application_architecture/README.md)

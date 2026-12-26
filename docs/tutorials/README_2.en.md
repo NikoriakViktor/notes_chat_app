@@ -1261,6 +1261,7 @@ python manage.py runserver
 | http://localhost:8000/admin/ | Admin panel with the custom NoteAdmin |
 
 > **What to check in the browser:**
+>
 > 1. List: Cards have equal height (`h-100`)
 > 2. Mobile (DevTools → Toggle Device, Ctrl+Shift+M): 1 column, hamburger Navbar
 > 3. Tablet: 2 columns, horizontal Navbar
@@ -1289,6 +1290,7 @@ Go to **http://localhost:8000/notes/** — a black DJDT panel will appear on the
 | **Time** | Template rendering time |
 
 > **If the toolbar does not appear:**
+>
 > 1. `DEBUG = True` in settings.py?
 > 2. Is `INTERNAL_IPS = ['127.0.0.1']` present in settings.py?
 > 3. `'debug_toolbar'` in `INSTALLED_APPS`?

@@ -171,6 +171,7 @@ Notice: **not a single** `class="form-control"`. No Bootstrap styles at all. The
 ```
 
 **When to use Tier 1:**
+
 - Debugging and testing a form
 - Internal admin tools where appearance does not matter
 - **Never** in production for end users
@@ -314,6 +315,7 @@ Bootstrap Grid lets you place several fields in one row:
 `novalidate` **disables browser HTML5 validation** (`required`, `minlength`, `type="email"`).
 
 **Why this is right for Django:**
+
 - Browser validation looks different in Chrome, Firefox and Safari — there is no single style
 - It does not know about Django-specific rules (`clean_title()`, custom validators)
 - Django validates on the server: always the same way, with your own error messages
@@ -340,6 +342,7 @@ TOTAL:    ~80 lines of HTML just for the form
 ```
 
 **Tier 2 problems:**
+
 - 80 lines of HTML for just one form
 - Adding a field in `models.py` → add it by hand to every form template
 - Changing the Bootstrap version → edit every template

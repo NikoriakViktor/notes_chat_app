@@ -14,6 +14,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · WHY TESTS — an alarm system instead of manual checking](#01--why-tests)
 - [02 · THE PYRAMID — unit vs integration vs E2E](#02--the-testing-pyramid)
 - [03 · DJANGO TESTCASE — how it works under the hood](#03--django-testcase)
@@ -22,6 +23,7 @@
 - [06 · READING THE OUTPUT — PASSED / FAILED / ERROR](#06--reading-the-output)
 
 **What we test and why**
+
 - [07 · MODELS — constraints, defaults, SET_NULL](#07--testing-models)
 - [08 · SERVICES — business logic and security](#08--testing-services)
 - [09 · FORMS — validation and queryset filtering](#09--testing-forms)
@@ -29,6 +31,7 @@
 - [11 · SELENIUM — tests through the browser](#11--selenium)
 
 **Step-by-step implementation**
+
 1. [Step 0 — Running the project](#step-0--running-the-project)
 2. [Step 1 — Structure of the tests/ package](#step-1--structure-of-tests)
 3. [Step 2 — test_models.py](#step-2--test_modelspy)
@@ -231,6 +234,7 @@ class MyTest(TestCase):
 ```
 
 **Without rollback** tests would affect each other:
+
 - test 1 creates alice → test 2 sees alice → results are unpredictable
 - The order in which tests run would affect the result
 
@@ -940,6 +944,7 @@ driver = webdriver.Firefox(options=options)
 ```
 
 **headless** = the browser starts without a graphical interface. Needed for:
+
 - CI/CD servers (GitHub Actions, Jenkins, Docker) — there is no display there
 - Speed — no need to render pixels to a screen
 
@@ -1626,6 +1631,7 @@ Installs the required Python version. Ubuntu-latest has several Python versions;
 Caches the `~/.cache/pip` folder between workflow runs.
 
 **How it works:**
+
 1. On the first run there is no cache, pip downloads the packages (~60 seconds), the cache is saved
 2. On later runs, if `requirements.txt` has not changed, the `key` matches → pip installs the packages from the cache (~5 seconds)
 3. If `requirements.txt` changed → a new `key` → no cache found → `restore-keys` gives a partial match → the cache is updated
@@ -1656,6 +1662,7 @@ A plain shell command. It runs from the repository root, where `requirements.txt
 ```
 
 `manage.py check` is a built-in Django command. It checks:
+
 - The correctness of `settings.py`
 - Model syntax
 - Middleware configuration
@@ -1855,6 +1862,7 @@ Actions run → Artifacts (at the bottom of the page) → `coverage-xml` → dow
 **5. Status on the commit**
 
 Every commit in the commit list gets a badge:
+
 - `✅` — all workflows passed
 - `❌` — something failed
 - `🟡` — running

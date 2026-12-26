@@ -162,6 +162,7 @@ for nb in notebooks:
 ```
 
 **Evaluate:**
+
 - How many SQL queries does each implementation run for 20 Notebooks?
 - Under what conditions could Implementation B be acceptable?
 - Where does Notes Chat App use Implementation A? Find it in `selectors.py`.
@@ -177,6 +178,7 @@ for nb in notebooks:
 ```
 
 **Evaluate:**
+
 - Why do `notebook` and `group` go through `select_related`, while `tags` goes through `prefetch_related`?
 - What would happen if `tags` used `select_related`?
 - Could `notebook` use `prefetch_related`? What would the difference in the number of queries be?
@@ -189,6 +191,7 @@ for nb in notebooks:
 Open `selectors.py` and find the `get_shopping_list_detail` function.
 
 **Evaluate:**
+
 - Does it use `select_related` or `prefetch_related`? If not, are they needed?
 - How many SQL queries run when displaying 50 items of a shopping list?
 - Propose an optimization (or argue that the existing code is sufficient).

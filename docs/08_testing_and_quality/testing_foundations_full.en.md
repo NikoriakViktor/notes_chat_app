@@ -12,6 +12,7 @@ What you already have: an application with login, permissions and groups that hi
 ## Contents
 
 **Philosophy and mindset**
+
 - [1. Why testing exists](#1-why-testing-exists)
 - [2. Fear of change and technical debt](#2-fear-of-change-and-technical-debt)
 - [3. The core philosophy: confidence, not proof](#3-the-core-philosophy-confidence-not-proof)
@@ -19,18 +20,21 @@ What you already have: an application with login, permissions and groups that hi
 - [5. What an invariant is](#5-what-an-invariant-is)
 
 **Structure and methodology**
+
 - [6. The AAA pattern and scientific thinking](#6-the-aaa-pattern-and-scientific-thinking)
 - [7. Types of tests](#7-types-of-tests)
 - [8. The testing pyramid](#8-the-testing-pyramid)
 - [9. The nature of bugs](#9-the-nature-of-bugs)
 
 **Tools**
+
 - [10. unittest.TestCase — Python's base framework](#10-unittesttestcase)
 - [11. pytest — the modern approach](#11-pytest)
 - [12. Django TestCase — testing with a DB](#12-django-testcase)
 - [13. Selenium — testing through a browser](#13-selenium)
 
 **Deep understanding**
+
 - [14. Misconceptions about testing](#14-misconceptions-about-testing)
 - [15. Debugging failing tests](#15-debugging-failing-tests)
 - [16. Testing and architecture](#16-testing-and-architecture)
@@ -39,6 +43,7 @@ What you already have: an application with login, permissions and groups that hi
 - [19. Manual check vs automated test](#19-manual-check-vs-automated-test)
 
 **Practice**
+
 - [20. Common beginner mistakes](#20-common-beginner-mistakes)
 - [21. Architecture diagrams](#21-architecture-diagrams)
 - [22. A basic example for practice](#22-a-basic-example-for-practice)
@@ -854,6 +859,7 @@ A unit test shows the exact place. Besides, 100 Selenium tests = 25 minutes. 100
 ### "More tests = better quality"
 
 **False.** Tests are code. Code needs maintenance. A test that:
+
 - checks trivial Django ORM behavior
 - tests implementation details instead of behavior
 - is written incorrectly (always green)
@@ -1257,19 +1263,23 @@ Seeing a test fail on wrong code is the best confirmation that the test is real.
 ## 23. Questions for deep reflection
 
 **On the limits of testing:**
+
 1. If all tests pass, what do we know with confidence? What remains unknown?
 2. What can tests NOT check: UX, business value, performance under load?
 
 **On cost:**
+
 3. When does the cost of maintaining a test exceed its value? How do you determine that?
 4. At what level of coverage does it become "confident enough" to deploy to production?
 5. Why does 100% code coverage not guarantee the absence of bugs?
 
 **On architecture:**
+
 6. Why does hard-to-test code almost always mean poor architecture?
 7. If you cannot write a unit test without 10 mocks, what does that say about the function's design?
 
 **On the real world:**
+
 8. Why do catastrophic bugs sometimes survive thousands of tests and careful code review?
 9. How do you tell a "bug in the implementation" from a "bug in the requirements"? Which is more dangerous?
 10. How will you decide which behavior to test when you have to choose among 100 possible scenarios?

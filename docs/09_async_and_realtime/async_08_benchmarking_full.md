@@ -173,6 +173,7 @@ locust -f locustfile.py --host=http://localhost:8000
 ```
 
 Параметри тесту:
+
 - Users: 100–500
 - Spawn rate: 10 users/sec
 - Duration: 60 seconds
@@ -281,6 +282,7 @@ ab -n 1000 -c 50 http://localhost:8000/api/weather/
 ### Завдання 1
 
 Підніми простий mock API (можна через `python -m http.server` або FastAPI). Напиши два Django endpoints:
+
 - `/sync/` — sync view з `requests.get()` до mock API
 - `/async/` — async view з `httpx.AsyncClient()`
 

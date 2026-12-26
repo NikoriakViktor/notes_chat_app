@@ -35,6 +35,7 @@ description: "Start with practice if you want results at once, and return to the
 ```
 
 **What to choose:**
+
 - Never written Django before? → Start with **Zero to Hero**, Step 1
 - Already know Django and want to deepen your knowledge? → Read **The Django Book** in any order
 - Looking for a specific topic? → Use search (the `/` key in the documentation)
@@ -119,6 +120,7 @@ And the other way round — the theory chapters link to the tutorials where the 
 ## Notes Chat App — the final project
 
 The **"Notes Chat App"** section in the navigation is the documentation of the project itself:
+
 - Architecture and domain model
 - All URLs and view functions
 - Tests and their structure

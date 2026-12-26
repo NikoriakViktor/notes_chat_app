@@ -14,6 +14,7 @@
 ## Contents
 
 **Theory** _(read before the code)_
+
 - [01 · WHY TESTS — an alarm system instead of manual checking](#01--why-tests)
 - [02 · PYRAMID — unit vs integration vs E2E](#02--testing-pyramid)
 - [03 · DJANGO TESTCASE — how it works under the hood](#03--django-testcase)
@@ -22,6 +23,7 @@
 - [06 · READING THE OUTPUT — PASSED / FAILED / ERROR](#06--reading-the-output)
 
 **What we test and why**
+
 - [07 · MODELS — constraints, defaults, SET_NULL](#07--testing-models)
 - [08 · SERVICES — business logic and security](#08--testing-services)
 - [09 · FORMS — validation and queryset filtering](#09--testing-forms)
@@ -30,6 +32,7 @@
 - [12 · SELENIUM — tests through a real browser in Docker](#12--selenium)
 
 **Step-by-step implementation**
+
 1. [Step 0 — Running the tests in Docker](#step-0--running)
 2. [Step 1 — Structure of the tests/ package](#step-1--tests-structure)
 3. [Step 2 — test_models.py](#07--testing-models)
@@ -261,6 +264,7 @@ class NoteServiceTest(TestCase):
 ```
 
 **Without rollback** tests would affect each other:
+
 - test 1 creates a Note → test 2 sees someone else's Note → `count()` = 1 instead of 0
 - The order of test execution would affect the result → flaky tests
 
@@ -1914,6 +1918,7 @@ notes_chat_app/
 Next step: [07 — Async and WebSocket](07_async.md) — ASGI, Django Channels, GroupChatConsumer, channel layer.
 
 Documentation modules:
+
 - [README_7.md](README_7.md) — Testing: a detailed tutorial with a CI/CD pipeline (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker Selenium Remote WebDriver details
 - [docs/08_testing_and_quality/](../08_testing_and_quality/README.md) — theory materials: pytest, Selenium, CI/CD

@@ -584,6 +584,7 @@ New reader: ← sees row_v2
 ```
 
 **Isolation levels:**
+
 - **Read Committed** (the default in PostgreSQL and Django): protects against dirty reads, but allows non-repeatable reads
 - **Repeatable Read**: freezes the snapshot for the whole transaction
 - **Serializable**: maximum isolation, lowers throughput

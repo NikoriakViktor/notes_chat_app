@@ -139,6 +139,7 @@ Browser → urls.py → view function → HttpResponse
 **New concepts:** MTV, URLconf, `HttpResponse`, `DEBUG`, `INSTALLED_APPS`.
 
 **Common mistakes:**
+
 - `ModuleNotFoundError: No module named 'django'`: the virtual environment is not activated
 - `Error: That port is already in use`: another `runserver` is running
 
@@ -172,6 +173,7 @@ python manage.py createsuperuser
 **New concepts:** `models.Model`, migration graph, `__str__`, `ForeignKey`, `on_delete`, Django Admin, QuerySet.
 
 **Common mistakes:**
+
 - Forgetting `makemigrations` after changing a model
 - `IntegrityError: NOT NULL constraint`: a required field without a default
 
@@ -215,6 +217,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 **New concepts:** PRG (Post/Redirect/Get), thin view, selector (read-only), service (mutation), `get_object_or_404`.
 
 **Common mistakes:**
+
 - Returning a lazy QuerySet from a selector → `SynchronousOnlyOperation` in an async context
 - A mutation in a selector (a layer violation)
 - `TypeError` if the view and service parameters do not match
@@ -297,6 +300,7 @@ def get_note_for_user(pk, user):
 **New concepts:** `request.user`, `login_required`, sessions, `UserProfile`, `Q` objects, IDOR, `AbstractBaseUser`, password hashing, `authenticate()`.
 
 **Common mistakes:**
+
 - `@login_required` ≠ an object-level permission → IDOR
 - Checking `note.user == request.user` without accounting for group sharing
 

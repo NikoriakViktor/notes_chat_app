@@ -153,6 +153,7 @@ class Tag(models.Model):
 ```
 
 **Оціни:**
+
 - Що трапиться якщо хтось обійде форму і зробить прямий `Tag.objects.create(...)` з дублем при Варіанті A?
 - Що трапиться при Варіанті B, якщо у формі немає `try/except IntegrityError`?
 - Знайди у `notes_app/models.py`, який варіант (або обидва) реалізовано.
@@ -165,6 +166,7 @@ class Tag(models.Model):
 Notes Chat App використовує `ModelForm` для більшості форм.
 
 **Оціни:**
+
 - Знайди у `forms.py` форму, яка **не** є `ModelForm`. Чому вона не ModelForm?
 - Коли `Form` (без Model) є правильним вибором?
 - Яка б ціна переписати `ShareForm` як `ModelForm`? Що би ускладнилося?
@@ -191,6 +193,7 @@ def create_note(user, title, content, ...):
 ```
 
 **Оціни:**
+
 - Що станеться якщо API endpoint або management command викликає `create_note` напряму (без форми)?
 - Де у Notes Chat App реалізована валідація `title`? Знайди у `forms.py`.
 - Коли validation у service є **обов'язковою**?

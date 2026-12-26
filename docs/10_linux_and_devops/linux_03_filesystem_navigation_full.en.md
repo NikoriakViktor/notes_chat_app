@@ -170,6 +170,7 @@ rm -rf /            # NEVER DO THIS
 `-r` — recursively (all files and subfolders), `-f` — without confirmation (force). If you run this at the root of the filesystem, you'll destroy the entire system without any warning.
 
 **Safety rules:**
+
 - Always check the path before `rm -rf`
 - Use `ls` first to see what will be deleted
 - On production servers, never run `rm -rf` without a backup
@@ -221,6 +222,7 @@ Relative path — relative to the current directory
 ```
 
 **When to use which:**
+
 - Absolute — in scripts and configs (reliable, independent of cd)
 - Relative — in the terminal for quick navigation
 

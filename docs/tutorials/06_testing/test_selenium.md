@@ -361,6 +361,7 @@ driver = webdriver.Firefox(options=options)
 ```
 
 **headless** = браузер запускається без графічного інтерфейсу. Потрібно для:
+
 - CI/CD серверів (GitHub Actions, Jenkins, Docker) — там немає дисплею
 - Швидкість — не треба рендерити піксели на екран
 

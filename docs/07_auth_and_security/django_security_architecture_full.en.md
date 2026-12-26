@@ -72,6 +72,7 @@ MIDDLEWARE = [
 ### What each Middleware does for security:
 
 **SecurityMiddleware** — adds HTTP headers:
+
 - `Strict-Transport-Security (HSTS)` → the browser always uses HTTPS
 - `X-Content-Type-Options: nosniff` → the browser doesn't guess the file type
 
@@ -112,6 +113,7 @@ PBKDF2 + SHA256 + salt (a random string) + 1,000,000 iterations
 ```
 
 **Why this way?**
+
 - `salt` — unique for every user. Even if two users have the same password, their hashes differ.
 - `1,000,000 iterations` — even if an attacker gets the DB, brute-forcing takes years.
 - An attacker cannot recover the original password from the hash.
@@ -228,6 +230,7 @@ User.objects.filter(username=user_input)  # automatically safe
 ### CSRF (Cross-Site Request Forgery)
 
 **Attack scenario:**
+
 1. Alice is logged in to `mybank.com`
 2. Alice visits `evil.com`
 3. `evil.com` contains a hidden tag: `<form action="mybank.com/transfer" method="POST">`
@@ -266,6 +269,7 @@ User.objects.filter(username=user_input)  # automatically safe
 **The problem:** An attacker uploads a file `virus.html` disguised as `photo.png`. If the server displays it, the browser executes the HTML code.
 
 **Protection:**
+
 - Limit the maximum file size in nginx (protection against DoS)
 - Store and serve user files from a **separate domain** (not from the main site):
 

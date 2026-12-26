@@ -218,6 +218,7 @@ erDiagram
 ```
 
 **Reading the diagram:**
+
 - `USER ||--o{ NOTE` → one user can have many notes (`||` = one, `o{` = many or zero)
 - `GROUP ||--o{ NOTE` → one group can have many notes
 - `USER }o--o{ GROUP` → a user can be in several groups, and a group can have several users (M:N)

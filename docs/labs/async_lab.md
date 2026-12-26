@@ -173,6 +173,7 @@ print(settings.CHANNEL_LAYERS)
 Notes Chat App використовує WebSocket для групового чату.
 
 **Оціни:**
+
 - Яку функцію у Notes Chat App можна реалізувати через polling, і це було б прийнятно? (Нагадування? Список нотаток? Оновлення Todo?)
 - При 1000 активних користувачів: скільки HTTP запитів/сек генерує polling з інтервалом 2 сек? Скільки — WebSocket?
 - Назви два сценарії де polling **кращий за WebSocket**. Аргументуй.
@@ -200,6 +201,7 @@ CHANNEL_LAYERS = {
 ```
 
 **Оціни:**
+
 - Уяви що production-сервер запускає 3 Uvicorn workers. Що трапиться з чатом при Варіанті A?
 - При Варіанті B — якщо Redis недоступний, що трапиться з чатом?
 - Знайди у `settings.py` який варіант активний при наявності `REDIS_URL` і без нього.
@@ -227,6 +229,7 @@ async def note_list(request):
 ```
 
 **Оціни:**
+
 - Чому Notes Chat App використовує sync views замість async для більшості view?
 - В якому сценарії async view дає реальний benefit для цього проєкту?
 - Що ускладнює debugging у async views порівняно з sync?

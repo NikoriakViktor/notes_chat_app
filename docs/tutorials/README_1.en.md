@@ -214,6 +214,7 @@ python manage.py runserver
 ```
 
 Open the browser:
+
 - **http://localhost:8000/** → Django start page (the rocket)
 - **http://localhost:8000/admin/** → admin panel, enter the login from Step 7
 
@@ -281,6 +282,7 @@ def about(request):
 ```
 
 > **What is a view function?**
+>
 > - It accepts `request` (the HTTP request from the browser)
 > - Performs some logic
 > - Returns an `HttpResponse` (the response to the browser)
@@ -308,6 +310,7 @@ urlpatterns = [
 ```
 
 > **What is happening here?**
+>
 > - `app_name = "hello_app"` — the namespace name of this application
 > - `path('', views.index)` — a request to `/` → calls `views.index`
 > - `path('about/', views.about)` — a request to `/about/` → calls `views.about`
@@ -490,6 +493,7 @@ http://127.0.0.1:8000/admin/ → Recent actions (right column)
 ```
 
 It is stored in the `django_admin_log` table:
+
 - who performed the action (user)
 - what they did (added / changed / deleted)
 - which object (content_type + object_id)
@@ -1057,6 +1061,7 @@ simple_django_project/
 ```
 
 This is Django's **MVT architecture**:
+
 - **M** (Model) — `Note` in `models.py` — stores the data
 - **V** (View) — `note_list` in `views.py` — gets the data, decides what to show
 - **T** (Template) — `note_list.html` — renders the HTML

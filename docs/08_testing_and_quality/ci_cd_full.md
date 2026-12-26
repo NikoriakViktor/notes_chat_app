@@ -12,11 +12,13 @@
 ## Зміст
 
 **Концепції**
+
 - [1. Проблема, яку вирішує CI/CD](#1-проблема-яку-вирішує-cicd)
 - [2. Що таке CI/CD](#2-що-таке-cicd)
 - [3. Continuous Integration vs Continuous Delivery vs Continuous Deployment](#3-continuous-integration-vs-continuous-delivery-vs-continuous-deployment)
 
 **GitHub Actions**
+
 - [4. Компоненти GitHub Actions](#4-компоненти-github-actions)
 - [5. Як читати YAML workflow](#5-як-читати-yaml-workflow)
 - [6. Наш django-tests.yml — рядок за рядком](#6-наш-django-testsyml--рядок-за-рядком)
@@ -26,6 +28,7 @@
 - [10. Runners — де виконується код](#10-runners--де-виконується-код)
 
 **Практика**
+
 - [11. Як переглянути результати в GitHub](#11-як-переглянути-результати-в-github)
 - [12. CI/CD і піраміда тестування](#12-cicd-і-піраміда-тестування)
 - [13. GitHub Pages — публікація статичного сайту](#13-github-pages--публікація-статичного-сайту)
@@ -193,6 +196,7 @@ jobs:                       # Що робити
 ```
 
 Правила читання:
+
 - `uses:` — взяти готовий action (з marketplace)
 - `run:` — виконати shell команду
 - `with:` — параметри для action
@@ -564,6 +568,7 @@ sequenceDiagram
 ### Live logs — твій найкращий інструмент дебагінгу
 
 Кожен step розгортається у повний лог з:
+
 - Timestamp кожного рядка
 - Stdout і stderr процесу
 - Кнопка "Download log archive"

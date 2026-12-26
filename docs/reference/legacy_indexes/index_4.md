@@ -5,6 +5,7 @@
 > **Рівень:** Для читачів, що вже знайомі з базами Django (models, views, templates, forms)
 >
 > **Що вивчаємо:**
+>
 > - Аутентифікація та авторизація в Django
 > - Сесії, cookies, login/logout потік
 > - Password reset та зміна паролю
@@ -63,6 +64,7 @@ CIA Triad, Trust Boundary, Attack Surface, Defense-in-Depth, хешування 
 📄 **[SECURITY_MISCONCEPTIONS.md](../../07_auth_and_security/security_misconceptions_full.md)**
 
 6 поширених хибних уявлень:
+
 1. "Приховав кнопку = захистив"
 2. "Якщо залогінений — може все"
 3. "Тестую від суперюзера = все ОК"

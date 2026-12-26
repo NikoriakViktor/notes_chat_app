@@ -197,6 +197,7 @@ Task: the list page shows the notebook title and the tags for every note. How ma
     ```
 
     `select_related` is a JOIN in the same query (the "one" side of an FK); `prefetch_related` is one extra query for all the tags (the "many" side of an M2M).
+
 3. **Result:** 14 notes (own + group notes), each with its notebook title and tags — **2** queries. The number of queries no longer depends on the number of notes.
 
 ### Modify the example { #modify }

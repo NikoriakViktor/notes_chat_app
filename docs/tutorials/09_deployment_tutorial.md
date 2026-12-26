@@ -516,6 +516,7 @@ if _REDIS_URL:
 ```
 
 Redis у Docker — це `redis://redis:6379/0`:
+
 - `redis` — DNS ім'я сервісу у Docker мережі
 - `6379` — стандартний порт Redis
 - `/0` — database index (Redis підтримує 16 баз, 0–15)
@@ -1371,5 +1372,6 @@ SELECT id, username, email FROM auth_user;
 ```
 
 Модулі документації:
+
 - [Deployment](../11_deployment/README.md)
 - [Final Project](../12_final_project/README.md)

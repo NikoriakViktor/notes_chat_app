@@ -169,11 +169,13 @@ After a successful CI run — automatic deployment:
 ```
 
 On staging:
+
 - A real database (a copy or test data)
 - Real Docker, Nginx, Gunicorn
 - But access is restricted (not public)
 
 Advantages:
+
 - Bugs are found before users see them
 - You can test migrations
 - The QA team can check new features

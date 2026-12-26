@@ -280,6 +280,7 @@ Before reading further, remember the fundamental distinction between the two DTL
 ```
 
 **Mental model:**
+
 - `{{ }}` is a hole in the template where a value is inserted. 
 - `{% %}` is a command that does something (checks a condition, creates a loop, loads tags). 
 - The browser never sees either `{{ }}` or `{% %}` — only the result of their work.
@@ -883,6 +884,7 @@ Cookie: sessionid=abc123def456; csrftoken=xyz789
 ```
 
 **Key headers for Django:**
+
 - `Cookie: sessionid=...` → Django reads the session → `request.user`
 - `Cookie: csrftoken=...` → Django checks CSRF on POST
 - `Accept-Language` → Django i18n/l10n
@@ -1018,6 +1020,7 @@ Before looking at the full template, understand what happens for ONE field. Each
 ```
 
 **Key Django form attributes in the template:**
+
 - `form.title.id_for_label` → `"id_title"` (Django generates the ID automatically)
 - `form.title.html_name` → `"title"` (the name for the input's `name=""` attribute)
 - `form.title.value` → the current value of the field (empty for a new form, or the entered data on a validation error)

@@ -447,6 +447,7 @@ $ python manage.py runserver
 ## Consumer — lifecycle та методи
 
 Consumer — аналог view, але:
+
 - Живе весь час з'єднання (не один запит)
 - Виконується як async coroutine
 - Обробляє події: connect, receive, disconnect, channel layer events
@@ -1395,4 +1396,5 @@ docker compose logs -f web
 Наступний крок: [08 — Celery та фонові задачі](08_celery.md) — Celery Worker, Beat, Redis broker, browser Toast-нотифікації для нагадувань.
 
 Модулі документації:
+
 - [Async and Realtime](../09_async_and_realtime/README.md)

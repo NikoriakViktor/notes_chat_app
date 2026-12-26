@@ -12,6 +12,7 @@
 ## Contents
 
 **Architectural foundation** _(read before the code)_
+
 - [01 · AUTH BASICS — Authentication vs Authorization](#01--auth-basics)
 - [02 · SESSIONS — How Django remembers the user](#02--sessions)
 - [03 · PASSWORD SECURITY — Resetting and changing the password](#03--password-security)
@@ -20,6 +21,7 @@
 - [06 · SECURITY SETTINGS — What and why](#06--security-settings)
 
 **Step-by-step implementation**
+
 1. [Step 0 — Launching the project (Docker)](#step-0--launch)
 2. [Step 1 — Settings: auth + security](#step-1--settings)
 3. [Step 2 — URLs: connecting the built-in auth views](#step-2--urls)
@@ -107,6 +109,7 @@ View function (request.user is already set!)
 ```
 
 **Middleware order matters:**
+
 - `SessionMiddleware` must come before `AuthenticationMiddleware` — Auth reads the session
 - `CsrfViewMiddleware` before the View — it checks CSRF before any view is called
 - `SessionMiddleware` before `CsrfViewMiddleware` — CSRF uses the session
@@ -1149,6 +1152,7 @@ Django provides 4 views for password reset. You only need to write the templates
 ```
 
 **Variables in the email:**
+
 - `{{ protocol }}` — `http` or `https`
 - `{{ domain }}` — `localhost:8001` or `mysite.com`
 - `{{ uid }}` — base64-encoded user PK
@@ -2078,6 +2082,7 @@ notes_chat_app/
 Next step: [06 — Testing](06_testing_tutorial.md) — TestCase, the AAA pattern, service/view tests, Selenium E2E.
 
 Documentation modules:
+
 - [README_6.md](README_6.md) — Auth & Security: a detailed tutorial with full code (crispy_notes_project)
 - [README_9.md](README_9.md) — Production Stack: Docker+nginx+ngrok+Redis for notes_chat_app
 - [docs/07_auth_and_security/](../07_auth_and_security/README.md) — theoretical materials: OWASP, Zero Trust, SIEM
