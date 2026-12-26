@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: sessions and permissions for the browser. What this page adds: a token instead of a cookie, for clients without a browser, such as…">
+        <meta name="description" content="A JWT is a signed token for using an API without a cookie. How to add simplejwt to Django REST Framework: access, refresh, curl requests and tests.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>JWT and API Tokens — Django</title>
+        <title>Django REST Framework JWT authentication: working example</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="JWT and API Tokens — Django">
-<meta property="og:description" content="What you already have: sessions and permissions for the browser. What this page adds: a token instead of a cookie, for clients without a browser, such as…">
+<meta property="og:title" content="Django REST Framework JWT authentication: working example">
+<meta property="og:description" content="A JWT is a signed token for using an API without a cookie. How to add simplejwt to Django REST Framework: access, refresh, curl requests and tests.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JWT and API Tokens — Django">
-<meta name="twitter:description" content="What you already have: sessions and permissions for the browser. What this page adds: a token instead of a cookie, for clients without a browser, such as…">
+<meta name="twitter:title" content="Django REST Framework JWT authentication: working example">
+<meta name="twitter:description" content="A JWT is a signed token for using an API without a cookie. How to add simplejwt to Django REST Framework: access, refresh, curl requests and tests.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/#chapter", "headline": "JWT and API tokens", "name": "JWT and API tokens", "description": "What you already have: sessions and permissions for the browser. What this page adds: a token instead of a cookie, for clients without a browser, such as…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "JWT and API tokens", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/#chapter", "headline": "Django REST Framework JWT authentication: working example", "name": "Django REST Framework JWT authentication: working example", "description": "A JWT is a signed token for using an API without a cookie. How to add simplejwt to Django REST Framework: access, refresh, curl requests and tests.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django REST Framework JWT authentication: working example", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/jwt_tokens_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              JWT and API Tokens
+              Django REST Framework JWT authentication: working example
             
           </span>
         </div>
@@ -5448,9 +5448,10 @@
   
 
 
-<h1 id="jwt-and-api-tokens">JWT and API tokens<a class="headerlink" href="#jwt-and-api-tokens" title="Permanent link">&para;</a></h1>
+<h1 id="django-rest-framework-jwt-authentication-working-example">Django REST Framework JWT authentication: working example<a class="headerlink" href="#django-rest-framework-jwt-authentication-working-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A JWT is a signed token that lets a mobile app use an API without a cookie. In Django REST Framework, <code>djangorestframework-simplejwt</code> adds it: the client gets a short access token and a long refresh token and sends <code>Authorization: Bearer</code> with every request.</p>
 <p>What you already have: sessions and permissions for the browser. What this page adds: <strong>a token instead of a cookie</strong>, for clients without a browser, such as Taras's mobile app. CSRF and XSS are only mentioned here; <a href="../django_security_architecture_full/">Security Architecture</a> and <a href="../security_foundations_full/">Security Foundations</a>, later in this part, explain these attacks.</p>
 <blockquote>
 <p><strong>Who it's for:</strong> readers who already have a DRF REST API (<a href="../../06_application_architecture/drf_rest_api_full/">REST API: Django REST Framework</a>) with session login and want to open it to a mobile app, a bot or a frontend on another domain.</p>
@@ -5866,6 +5867,9 @@
 
 
 
+
+  
+  
 
 
 

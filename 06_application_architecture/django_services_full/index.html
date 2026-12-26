@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що таке сервіс у Django і навіщо виносити бізнес-логіку з view: services.py, транзакції, помилки, тести й повторне використання.">
+        <meta name="description" content="Сервіс – це звичайна функція в services.py, яка виконує одну дію застосунку: перевіряє правила, змінює дані в транзакції й повертає результат.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Сервісний шар Django: бізнес-логіка в services.py">
-<meta property="og:description" content="Що таке сервіс у Django і навіщо виносити бізнес-логіку з view: services.py, транзакції, помилки, тести й повторне використання.">
+<meta property="og:description" content="Сервіс – це звичайна функція в services.py, яка виконує одну дію застосунку: перевіряє правила, змінює дані в транзакції й повертає результат.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -91,10 +91,10 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сервісний шар Django: бізнес-логіка в services.py">
-<meta name="twitter:description" content="Що таке сервіс у Django і навіщо виносити бізнес-логіку з view: services.py, транзакції, помилки, тести й повторне використання.">
+<meta name="twitter:description" content="Сервіс – це звичайна функція в services.py, яка виконує одну дію застосунку: перевіряє правила, змінює дані в транзакції й повертає результат.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/#chapter", "headline": "Django Services — Шар бізнес-логіки", "name": "Django Services — Шар бізнес-логіки", "description": "Що таке сервіс у Django і навіщо виносити бізнес-логіку з view: services.py, транзакції, помилки, тести й повторне використання.", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VI. Архітектура застосунку", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Services — Шар бізнес-логіки", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/#chapter", "headline": "Сервісний шар Django: бізнес-логіка в services.py", "name": "Сервісний шар Django: бізнес-логіка в services.py", "description": "Сервіс – це звичайна функція в services.py, яка виконує одну дію застосунку: перевіряє правила, змінює дані в транзакції й повертає результат.", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Архітектура Django-застосунку: services, selectors, API, Celery", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Сервісний шар Django: бізнес-логіка в services.py", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_services_full/"}]}]}</script>
 </head>
   
   
@@ -5512,9 +5512,10 @@
   
 
 
-<h1 id="django-services--шар-бізнес-логіки">Django Services — Шар бізнес-логіки<a class="headerlink" href="#django-services--шар-бізнес-логіки" title="Permanent link">&para;</a></h1>
+<h1 id="сервісний-шар-django-бізнес-логіка-в-servicespy">Сервісний шар Django: бізнес-логіка в services.py<a class="headerlink" href="#сервісний-шар-django-бізнес-логіка-в-servicespy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Сервіс – це звичайна функція в <code>services.py</code>, яка виконує одну дію застосунку: перевіряє правила, змінює дані в транзакції й повертає результат. Вона не знає про <code>request</code>, тому її викликають і view, і API, і Celery.</p>
 <p><strong>Що вже є.</strong> Ти бачив загальну карту: view → selector / service. Тут — шар змін: як Дмитро виносить створення й оновлення нотаток з views у <code>services.py</code>.</p>
 <blockquote>
 <p><code>services.py</code> — це окремий файл у кожному Django app,

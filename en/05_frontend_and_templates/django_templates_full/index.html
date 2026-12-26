@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template…">
+        <meta name="description" content="A Django template is HTML with {% %} tags and {{ }} variables that the view fills in.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Templates</title>
+        <title>Django templates: extends, loops, filters and static files</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Templates">
-<meta property="og:description" content="What you already have. You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template…">
+<meta property="og:title" content="Django templates: extends, loops, filters and static files">
+<meta property="og:description" content="A Django template is HTML with {% %} tags and {{ }} variables that the view fills in.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Templates">
-<meta name="twitter:description" content="What you already have. You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template…">
+<meta name="twitter:title" content="Django templates: extends, loops, filters and static files">
+<meta name="twitter:description" content="A Django template is HTML with {% %} tags and {{ }} variables that the view fills in.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/#chapter", "headline": "Django Templates", "name": "Django Templates", "description": "What you already have. You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django Templates", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/#chapter", "headline": "Django templates: extends, loops, filters and static files", "name": "Django templates: extends, loops, filters and static files", "description": "A Django template is HTML with {% %} tags and {{ }} variables that the view fills in.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django templates: extends, loops, filters and static files", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_templates_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Templates
+              Django templates: extends, loops, filters and static files
             
           </span>
         </div>
@@ -5396,9 +5396,10 @@
   
 
 
-<h1 id="django-templates">Django Templates<a class="headerlink" href="#django-templates" title="Permanent link">&para;</a></h1>
+<h1 id="django-templates-extends-loops-filters-and-static-files">Django templates: extends, loops, filters and static files<a class="headerlink" href="#django-templates-extends-loops-filters-and-static-files" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A Django template is HTML with <code>{% %}</code> tags and <code>{{ }}</code> variables that the view fills in. Put the shared page in <code>base.html</code> and use it with <code>{% extends 'base.html' %}</code>, and load CSS and JS with <code>{% load static %}</code>. Django escapes data itself, which protects from XSS.</p>
 <p><strong>What you already have.</strong> You can write a static page in HTML and CSS. Now Dmytro wants the list of notes to come from the database: a Django template receives the context from a view and turns it into HTML.</p>
 <p>This material covers the Presentation Layer in Django from a system architecture perspective. Django templates are not just HTML files; they are a powerful mechanism for processing and interpolating data.</p>
 <h2 id="1-core-mechanism">1. Core Mechanism<a class="headerlink" href="#1-core-mechanism" title="Permanent link">&para;</a></h2>
@@ -5598,6 +5599,9 @@ Think of a template as a <strong>document form with blanks</strong>. The View is
 
 
 
+
+  
+  
 
 
 

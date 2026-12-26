@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: різниця між автентифікацією й авторизацією і @login_required. Що додає ця сторінка: сесія й cookie — як після одного входу Django впізнає…">
+        <meta name="description" content="HTTP не пам&#x27;ятає користувача, тому після входу Django створює сесію в базі й передає браузеру cookie з її номером.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Сесії, Login/Logout та Власність даних — Django</title>
+        <title>Сесії Django: cookie, login, logout і скидання пароля</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Сесії, Login/Logout та Власність даних — Django">
-<meta property="og:description" content="Що вже є: різниця між автентифікацією й авторизацією і @login_required. Що додає ця сторінка: сесія й cookie — як після одного входу Django впізнає…">
+<meta property="og:title" content="Сесії Django: cookie, login, logout і скидання пароля">
+<meta property="og:description" content="HTTP не пам'ятає користувача, тому після входу Django створює сесію в базі й передає браузеру cookie з її номером.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Сесії, Login/Logout та Власність даних — Django">
-<meta name="twitter:description" content="Що вже є: різниця між автентифікацією й авторизацією і @login_required. Що додає ця сторінка: сесія й cookie — як після одного входу Django впізнає…">
+<meta name="twitter:title" content="Сесії Django: cookie, login, logout і скидання пароля">
+<meta name="twitter:description" content="HTTP не пам'ятає користувача, тому після входу Django створює сесію в базі й передає браузеру cookie з її номером.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/#chapter", "headline": "Сесії, Login/Logout та Власність даних", "name": "Сесії, Login/Logout та Власність даних", "description": "Що вже є: різниця між автентифікацією й авторизацією і @login_required. Що додає ця сторінка: сесія й cookie — як після одного входу Django впізнає…", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VII. Authentication і Security", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Сесії, Login/Logout та Власність даних", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/#chapter", "headline": "Сесії Django: cookie, login, logout і скидання пароля", "name": "Сесії Django: cookie, login, logout і скидання пароля", "description": "HTTP не пам'ятає користувача, тому після входу Django створює сесію в базі й передає браузеру cookie з її номером.", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Безпека Django: вхід, сесії, права, JWT і OWASP Top 10", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Сесії Django: cookie, login, logout і скидання пароля", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/sessions_flow_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Сесії
+              Сесії Django: cookie, login, logout і скидання пароля
             
           </span>
         </div>
@@ -5162,9 +5162,10 @@
   
 
 
-<h1 id="сесії-loginlogout-та-власність-даних">Сесії, Login/Logout та Власність даних<a class="headerlink" href="#сесії-loginlogout-та-власність-даних" title="Permanent link">&para;</a></h1>
+<h1 id="сесії-django-cookie-login-logout-і-скидання-пароля">Сесії Django: cookie, login, logout і скидання пароля<a class="headerlink" href="#сесії-django-cookie-login-logout-і-скидання-пароля" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> HTTP не пам'ятає користувача, тому після входу Django створює сесію в базі й передає браузеру cookie з її номером. Готові views для входу, виходу й скидання пароля підключає один рядок: <code>include('django.contrib.auth.urls')</code>. Шаблони до них додаєш сам.</p>
 <p>Що вже є: різниця між автентифікацією й авторизацією і <code>@login_required</code>. Що додає ця сторінка: <strong>сесія й cookie</strong> — як після одного входу Django впізнає користувача в кожному запиті, а також вхід, вихід і скидання пароля.</p>
 <blockquote>
 <p><strong>Для кого:</strong> Читачі, що вивчають як Django "пам'ятає" залогіненого юзера між запитами.</p>
@@ -5364,6 +5365,9 @@
 
 
 
+
+  
+  
 
 
 

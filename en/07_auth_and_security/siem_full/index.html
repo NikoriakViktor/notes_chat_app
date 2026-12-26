@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: protections that fire on every request. What this page adds: SIEM — how to collect and analyse security logs to notice an attack…">
+        <meta name="description" content="A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>SIEM — Security Information and Event Management Systems</title>
+        <title>What is SIEM: how to send Django security logs to ELK</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="SIEM — Security Information and Event Management Systems">
-<meta property="og:description" content="What you already have: protections that fire on every request. What this page adds: SIEM — how to collect and analyse security logs to notice an attack…">
+<meta property="og:title" content="What is SIEM: how to send Django security logs to ELK">
+<meta property="og:description" content="A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SIEM — Security Information and Event Management Systems">
-<meta name="twitter:description" content="What you already have: protections that fire on every request. What this page adds: SIEM — how to collect and analyse security logs to notice an attack…">
+<meta name="twitter:title" content="What is SIEM: how to send Django security logs to ELK">
+<meta name="twitter:description" content="A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/#chapter", "headline": "SIEM — Security Information and Event Management Systems", "name": "SIEM — Security Information and Event Management Systems", "description": "What you already have: protections that fire on every request. What this page adds: SIEM — how to collect and analyse security logs to notice an attack…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "SIEM — Security Information and Event Management Systems", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/#chapter", "headline": "What is SIEM: how to send Django security logs to ELK", "name": "What is SIEM: how to send Django security logs to ELK", "description": "A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "What is SIEM: how to send Django security logs to ELK", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/siem_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SIEM
+              What is SIEM: how to send Django security logs to ELK
             
           </span>
         </div>
@@ -5260,9 +5260,10 @@
   
 
 
-<h1 id="siem--security-information-and-event-management-systems">SIEM — Security Information and Event Management Systems<a class="headerlink" href="#siem--security-information-and-event-management-systems" title="Permanent link">&para;</a></h1>
+<h1 id="what-is-siem-how-to-send-django-security-logs-to-elk">What is SIEM: how to send Django security logs to ELK<a class="headerlink" href="#what-is-siem-how-to-send-django-security-logs-to-elk" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A SIEM is a system that collects logs from many servers, looks for signs of an attack in them and sends alerts. Django passes events through <code>logging</code> and syslog, and the ELK Stack collects them for free. For a small app the <code>django.security</code> logger is enough.</p>
 <p>What you already have: protections that fire on every request. What this page adds: <strong>SIEM</strong> — how to collect and analyse security logs to notice an attack before the users do. This is an overview for later: for Notes Chat App, the <code>django.security</code> logger at the end of the page is enough.</p>
 <blockquote>
 <p><strong>SIEM</strong> (Security Information and Event Management) is a tool that collects logs from across your server, analyzes them in real time and alerts the administrator about suspicious activity.</p>
@@ -5524,6 +5525,9 @@
 
 
 
+
+  
+  
 
 
 

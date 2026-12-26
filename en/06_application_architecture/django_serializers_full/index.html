@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output…">
+        <meta name="description" content="A serializer checks incoming JSON and turns Django objects into JSON for the response.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Serializers — Transport Layer</title>
+        <title>Django serializers explained: validation, input and output</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Serializers — Transport Layer">
-<meta property="og:description" content="What you already have. In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output…">
+<meta property="og:title" content="Django serializers explained: validation, input and output">
+<meta property="og:description" content="A serializer checks incoming JSON and turns Django objects into JSON for the response.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Serializers — Transport Layer">
-<meta name="twitter:description" content="What you already have. In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output…">
+<meta name="twitter:title" content="Django serializers explained: validation, input and output">
+<meta name="twitter:description" content="A serializer checks incoming JSON and turns Django objects into JSON for the response.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/#chapter", "headline": "Django Serializers — Transport Layer", "name": "Django Serializers — Transport Layer", "description": "What you already have. In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output…", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Serializers — Transport Layer", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/#chapter", "headline": "Django serializers explained: validation, input and output", "name": "Django serializers explained: validation, input and output", "description": "A serializer checks incoming JSON and turns Django objects into JSON for the response.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django serializers explained: validation, input and output", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_serializers_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Serializers
+              Django serializers explained: validation, input and output
             
           </span>
         </div>
@@ -5668,9 +5668,10 @@
   
 
 
-<h1 id="django-serializers--transport-layer">Django Serializers — Transport Layer<a class="headerlink" href="#django-serializers--transport-layer" title="Permanent link">&para;</a></h1>
+<h1 id="django-serializers-explained-validation-input-and-output">Django serializers explained: validation, input and output<a class="headerlink" href="#django-serializers-explained-validation-input-and-output" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A serializer checks incoming JSON and turns Django objects into JSON for the response. It is better to have two, one for input and one for output, so that you do not expose extra fields by accident. Check several fields together in <code>validate()</code>.</p>
 <p><strong>What you already have.</strong> In the DRF chapter serializers already turned notes into JSON. Here is their role in the architecture: separate Input and Output serializers that know no business logic and hand the work over to services.</p>
 <blockquote>
 <p><code>serializers.py</code> is the boundary between HTTP and the domain.
@@ -6217,6 +6218,9 @@ DRF expects <code>rest_framework.exceptions.ValidationError</code>.</p>
 
 
 
+
+  
+  
 
 
 

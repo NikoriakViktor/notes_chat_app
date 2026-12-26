@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the difference between authentication and authorization, and @login_required. What this page adds: the session and the cookie…">
+        <meta name="description" content="HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Sessions, Login/Logout and Data Ownership</title>
+        <title>Django sessions: cookies, login, logout and password reset</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Sessions, Login/Logout and Data Ownership">
-<meta property="og:description" content="What you already have: the difference between authentication and authorization, and @login_required. What this page adds: the session and the cookie…">
+<meta property="og:title" content="Django sessions: cookies, login, logout and password reset">
+<meta property="og:description" content="HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sessions, Login/Logout and Data Ownership">
-<meta name="twitter:description" content="What you already have: the difference between authentication and authorization, and @login_required. What this page adds: the session and the cookie…">
+<meta name="twitter:title" content="Django sessions: cookies, login, logout and password reset">
+<meta name="twitter:description" content="HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/#chapter", "headline": "Sessions, Login/Logout and Data Ownership", "name": "Sessions, Login/Logout and Data Ownership", "description": "What you already have: the difference between authentication and authorization, and @login_required. What this page adds: the session and the cookie…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Sessions, Login/Logout and Data Ownership", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/#chapter", "headline": "Django sessions: cookies, login, logout and password reset", "name": "Django sessions: cookies, login, logout and password reset", "description": "HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django sessions: cookies, login, logout and password reset", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/sessions_flow_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Sessions
+              Django sessions: cookies, login, logout and password reset
             
           </span>
         </div>
@@ -5162,9 +5162,10 @@
   
 
 
-<h1 id="sessions-loginlogout-and-data-ownership">Sessions, Login/Logout and Data Ownership<a class="headerlink" href="#sessions-loginlogout-and-data-ownership" title="Permanent link">&para;</a></h1>
+<h1 id="django-sessions-cookies-login-logout-and-password-reset">Django sessions: cookies, login, logout and password reset<a class="headerlink" href="#django-sessions-cookies-login-logout-and-password-reset" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> HTTP does not remember the user, so after login Django creates a session in the database and gives the browser a cookie with its key. One line, <code>include('django.contrib.auth.urls')</code>, adds ready views for login, logout and password reset. You add the templates yourself.</p>
 <p>What you already have: the difference between authentication and authorization, and <code>@login_required</code>. What this page adds: <strong>the session and the cookie</strong> — how, after one login, Django recognises the user in every request; plus login, logout and password reset.</p>
 <blockquote>
 <p><strong>Audience:</strong> Readers learning how Django "remembers" a logged-in user between requests.</p>
@@ -5364,6 +5365,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,13 +8,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+        <meta name="description" content="Django REST Framework adds a REST API to Django. A first API step by step: serializer, ViewSet, router, permissions, tests and common mistakes.">
       
       
         <meta name="author" content="Viktor Nikoriak">
       
       
-        <link rel="canonical" href="https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/">
+        <link rel="canonical" href="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/">
       
       
       
@@ -37,7 +37,7 @@
     
     
       
-        <title>REST API: Django REST Framework</title>
+        <title>Django REST Framework tutorial: serializers and ViewSets</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="REST API: Django REST Framework">
-<meta property="og:description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+<meta property="og:title" content="Django REST Framework tutorial: serializers and ViewSets">
+<meta property="og:description" content="Django REST Framework adds a REST API to Django. A first API step by step: serializer, ViewSet, router, permissions, tests and common mistakes.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="REST API: Django REST Framework">
-<meta name="twitter:description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+<meta name="twitter:title" content="Django REST Framework tutorial: serializers and ViewSets">
+<meta name="twitter:description" content="Django REST Framework adds a REST API to Django. A first API step by step: serializer, ViewSet, router, permissions, tests and common mistakes.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/#chapter", "headline": "Django REST Framework — REST API на Django", "name": "Django REST Framework — REST API на Django", "description": "Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django REST Framework — REST API на Django", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/#chapter", "headline": "Django REST Framework tutorial: serializers and ViewSets", "name": "Django REST Framework tutorial: serializers and ViewSets", "description": "Django REST Framework adds a REST API to Django. A first API step by step: serializer, ViewSet, router, permissions, tests and common mistakes.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django REST Framework tutorial: serializers and ViewSets", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/drf_rest_api_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              REST API: Django REST Framework
+              Django REST Framework tutorial: serializers and ViewSets
             
           </span>
         </div>
@@ -2475,10 +2475,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#яку-проблему-вирішує-тема" class="md-nav__link">
+  <a href="#what-problem-it-solves" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Яку проблему вирішує тема
+        What problem it solves
       </span>
     </span>
   </a>
@@ -2486,10 +2486,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ментальна-модель" class="md-nav__link">
+  <a href="#mental-model" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ментальна модель
+        Mental model
       </span>
     </span>
   </a>
@@ -2497,10 +2497,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#основні-поняття" class="md-nav__link">
+  <a href="#key-concepts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Основні поняття
+        Key concepts
       </span>
     </span>
   </a>
@@ -2508,10 +2508,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#як-механізм-працює-всередині" class="md-nav__link">
+  <a href="#how-it-works-inside" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Як механізм працює всередині
+        How it works inside
       </span>
     </span>
   </a>
@@ -2519,10 +2519,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#повний-lifecycle" class="md-nav__link">
+  <a href="#the-full-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Повний lifecycle
+        The full lifecycle
       </span>
     </span>
   </a>
@@ -2530,10 +2530,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#мінімальний-незалежний-приклад" class="md-nav__link">
+  <a href="#a-minimal-standalone-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Мінімальний незалежний приклад
+        A minimal standalone example
       </span>
     </span>
   </a>
@@ -2541,10 +2541,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#приклад-із-notes-chat-app" class="md-nav__link">
+  <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Приклад із Notes Chat App
+        Example from Notes Chat App
       </span>
     </span>
   </a>
@@ -2552,22 +2552,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#типові-помилки" class="md-nav__link">
+  <a href="#common-mistakes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Типові помилки
+        Common mistakes
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Типові помилки">
+    <nav class="md-nav" aria-label="Common mistakes">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-modelviewset-з-noteobjectsall-у-застосунку-з-власниками" class="md-nav__link">
+  <a href="#1-modelviewset-with-noteobjectsall-in-an-application-with-owners" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. <code>ModelViewSet</code> з <code>Note.objects.all()</code> у застосунку з власниками
+        1. <code>ModelViewSet</code> with <code>Note.objects.all()</code> in an application with owners
       </span>
     </span>
   </a>
@@ -2586,10 +2586,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-serializersave-без-is_valid" class="md-nav__link">
+  <a href="#3-serializersave-without-is_valid" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. <code>serializer.save()</code> без <code>is_valid()</code>
+        3. <code>serializer.save()</code> without <code>is_valid()</code>
       </span>
     </span>
   </a>
@@ -2597,10 +2597,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-бізнес-логіка-в-серіалізаторі" class="md-nav__link">
+  <a href="#4-business-logic-in-the-serializer" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Бізнес-логіка в серіалізаторі
+        4. Business logic in the serializer
       </span>
     </span>
   </a>
@@ -2608,10 +2608,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-очікують-401-отримують-403" class="md-nav__link">
+  <a href="#5-expecting-401-getting-403" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Очікують <code>401</code>, отримують <code>403</code>
+        5. Expecting <code>401</code>, getting <code>403</code>
       </span>
     </span>
   </a>
@@ -2619,10 +2619,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-sessionauthentication-і-csrf" class="md-nav__link">
+  <a href="#6-sessionauthentication-and-csrf" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. <code>SessionAuthentication</code> і CSRF
+        6. <code>SessionAuthentication</code> and CSRF
       </span>
     </span>
   </a>
@@ -2668,10 +2668,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#архітектурні-наслідки" class="md-nav__link">
+  <a href="#architectural-consequences" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Архітектурні наслідки
+        Architectural consequences
       </span>
     </span>
   </a>
@@ -2679,10 +2679,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#контрольні-питання" class="md-nav__link">
+  <a href="#check-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Контрольні питання
+        Check yourself
       </span>
     </span>
   </a>
@@ -2690,10 +2690,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#що-читати-далі" class="md-nav__link">
+  <a href="#what-to-read-next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Що читати далі
+        What to read next
       </span>
     </span>
   </a>
@@ -5017,10 +5017,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#яку-проблему-вирішує-тема" class="md-nav__link">
+  <a href="#what-problem-it-solves" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Яку проблему вирішує тема
+        What problem it solves
       </span>
     </span>
   </a>
@@ -5028,10 +5028,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ментальна-модель" class="md-nav__link">
+  <a href="#mental-model" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Ментальна модель
+        Mental model
       </span>
     </span>
   </a>
@@ -5039,10 +5039,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#основні-поняття" class="md-nav__link">
+  <a href="#key-concepts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Основні поняття
+        Key concepts
       </span>
     </span>
   </a>
@@ -5050,10 +5050,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#як-механізм-працює-всередині" class="md-nav__link">
+  <a href="#how-it-works-inside" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Як механізм працює всередині
+        How it works inside
       </span>
     </span>
   </a>
@@ -5061,10 +5061,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#повний-lifecycle" class="md-nav__link">
+  <a href="#the-full-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Повний lifecycle
+        The full lifecycle
       </span>
     </span>
   </a>
@@ -5072,10 +5072,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#мінімальний-незалежний-приклад" class="md-nav__link">
+  <a href="#a-minimal-standalone-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Мінімальний незалежний приклад
+        A minimal standalone example
       </span>
     </span>
   </a>
@@ -5083,10 +5083,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#приклад-із-notes-chat-app" class="md-nav__link">
+  <a href="#notes-chat-app" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Приклад із Notes Chat App
+        Example from Notes Chat App
       </span>
     </span>
   </a>
@@ -5094,22 +5094,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#типові-помилки" class="md-nav__link">
+  <a href="#common-mistakes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Типові помилки
+        Common mistakes
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Типові помилки">
+    <nav class="md-nav" aria-label="Common mistakes">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-modelviewset-з-noteobjectsall-у-застосунку-з-власниками" class="md-nav__link">
+  <a href="#1-modelviewset-with-noteobjectsall-in-an-application-with-owners" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. <code>ModelViewSet</code> з <code>Note.objects.all()</code> у застосунку з власниками
+        1. <code>ModelViewSet</code> with <code>Note.objects.all()</code> in an application with owners
       </span>
     </span>
   </a>
@@ -5128,10 +5128,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-serializersave-без-is_valid" class="md-nav__link">
+  <a href="#3-serializersave-without-is_valid" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. <code>serializer.save()</code> без <code>is_valid()</code>
+        3. <code>serializer.save()</code> without <code>is_valid()</code>
       </span>
     </span>
   </a>
@@ -5139,10 +5139,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-бізнес-логіка-в-серіалізаторі" class="md-nav__link">
+  <a href="#4-business-logic-in-the-serializer" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Бізнес-логіка в серіалізаторі
+        4. Business logic in the serializer
       </span>
     </span>
   </a>
@@ -5150,10 +5150,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-очікують-401-отримують-403" class="md-nav__link">
+  <a href="#5-expecting-401-getting-403" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        5. Очікують <code>401</code>, отримують <code>403</code>
+        5. Expecting <code>401</code>, getting <code>403</code>
       </span>
     </span>
   </a>
@@ -5161,10 +5161,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-sessionauthentication-і-csrf" class="md-nav__link">
+  <a href="#6-sessionauthentication-and-csrf" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. <code>SessionAuthentication</code> і CSRF
+        6. <code>SessionAuthentication</code> and CSRF
       </span>
     </span>
   </a>
@@ -5210,10 +5210,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#архітектурні-наслідки" class="md-nav__link">
+  <a href="#architectural-consequences" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Архітектурні наслідки
+        Architectural consequences
       </span>
     </span>
   </a>
@@ -5221,10 +5221,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#контрольні-питання" class="md-nav__link">
+  <a href="#check-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Контрольні питання
+        Check yourself
       </span>
     </span>
   </a>
@@ -5232,10 +5232,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#що-читати-далі" class="md-nav__link">
+  <a href="#what-to-read-next" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Що читати далі
+        What to read next
       </span>
     </span>
   </a>
@@ -5410,21 +5410,22 @@
   
 
 
-<h1 id="django-rest-framework--rest-api-на-django">Django REST Framework — REST API на Django<a class="headerlink" href="#django-rest-framework--rest-api-на-django" title="Permanent link">&para;</a></h1>
+<h1 id="django-rest-framework-tutorial-serializers-and-viewsets">Django REST Framework tutorial: serializers and ViewSets<a class="headerlink" href="#django-rest-framework-tutorial-serializers-and-viewsets" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
-<p><strong>Що вже є.</strong> Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого мобільного застосунку. Розділ можна прочитати зараз, бо він спирається на ті самі шари, або повернутися після <a href="../../07_auth_and_security/">Частини VII</a>, де пояснено права доступу й токени, які тут уже використовуються.</p>
+<p><strong>In short.</strong> Django REST Framework (DRF) is a library that adds a REST API to Django. A serializer turns models into JSON and checks incoming data, a ViewSet describes the actions, and a router creates the URLs. A first API needs a model, a serializer, a ViewSet and one line in <code>urls.py</code>.</p>
+<p><strong>What you already have.</strong> Dmytro's selectors and services give data to HTML pages. In the story a REST API appears later, when Taras asks "Give me JSON" for his mobile app. You can read this chapter now, because it rests on the same layers, or come back to it after <a href="../../07_auth_and_security/">Part VII</a>, which explains the permissions and tokens already used here.</p>
 <blockquote>
-<p><strong>Для кого:</strong> читачі, які вже мають Django-застосунок з моделями, views і шаблонами (Частини II–V) і хочуть віддати ті самі дані <strong>програмам</strong>: мобільному застосунку, фронтенду на JavaScript, Telegram-боту, дашборду.</p>
-<p><strong>Головне питання глави:</strong> як додати до Django REST API так, щоб він був безпечним (кожен бачить лише свої дані), тонким (без бізнес-логіки у view) і узгодженим з рештою застосунку?</p>
-<p><strong>Передумови:</strong> <a href="../../03_database_and_orm/django_orm_full/">Django ORM</a>, <a href="../../02_django_core/views_full/">Views</a>, <a href="../services_selectors_full/">Services та Selectors</a>, HTTP-методи й статус-коди (<a href="../../01_web_foundations/http_https/">HTTP та HTTPS</a>).
-<strong>Рівень:</strong> Intermediate.
-<strong>Пов'язані глави:</strong> <a href="../django_serializers_full/">Serializers — Transport Layer</a> (Input/Output-серіалізатори поглиблено), <a href="../django_ninja_templates_full/">Django Ninja</a> (альтернатива DRF), <a href="../../07_auth_and_security/permissions_full/">Права доступу</a>.</p>
+<p><strong>Who it's for:</strong> readers who already have a Django application with models, views and templates (Parts II–V) and want to give the same data to <strong>programs</strong>: a mobile app, a JavaScript frontend, a Telegram bot, a dashboard.</p>
+<p><strong>The chapter's main question:</strong> how to add a REST API to Django so that it is secure (everyone sees only their own data), thin (no business logic in the view) and consistent with the rest of the application?</p>
+<p><strong>Prerequisites:</strong> <a href="../../03_database_and_orm/django_orm_full/">Django ORM</a>, <a href="../../02_django_core/views_full/">Views</a>, <a href="../services_selectors_full/">Services and Selectors</a>, HTTP methods and status codes (<a href="../../01_web_foundations/http_https/">HTTP and HTTPS</a>).
+<strong>Level:</strong> Intermediate.
+<strong>Related chapters:</strong> <a href="../django_serializers_full/">Serializers — Transport Layer</a> (Input and Output serializers in depth), <a href="../django_ninja_templates_full/">Django Ninja</a> (an alternative to DRF), <a href="../../07_auth_and_security/permissions_full/">Permissions</a>.</p>
 </blockquote>
 <hr />
-<h2 id="яку-проблему-вирішує-тема">Яку проблему вирішує тема<a class="headerlink" href="#яку-проблему-вирішує-тема" title="Permanent link">&para;</a></h2>
-<p>Django-view з <a href="../../02_django_core/views_full/">Частини II</a> повертає HTML: <code>render(request, "note_list.html", context)</code>. Браузеру цього досить. Але мобільному застосунку, JavaScript-фронтенду чи боту HTML не потрібен — їм потрібен <strong>JSON</strong> і передбачуваний <strong>REST API</strong>: ресурси з адресами, HTTP-методи за призначенням, чесні статус-коди.</p>
-<p>Написати API на «голому» Django можна:</p>
+<h2 id="what-problem-it-solves">What problem it solves<a class="headerlink" href="#what-problem-it-solves" title="Permanent link">&para;</a></h2>
+<p>The Django view from <a href="../../02_django_core/views_full/">Part II</a> returns HTML: <code>render(request, "note_list.html", context)</code>. That is enough for a browser. But a mobile app, a JavaScript frontend or a bot does not need HTML. It needs <strong>JSON</strong> and a predictable <strong>REST API</strong>: resources with addresses, HTTP methods used for their purpose, honest status codes.</p>
+<p>You can write an API in "bare" Django:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonResponse</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -5433,54 +5434,54 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">notes</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">title</span><span class="p">}</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)]</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span><span class="n">notes</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>          <span class="c1"># а якщо не JSON?</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">):</span>                <span class="c1"># а решта полів? довжина? тип?</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>          <span class="c1"># and if it is not JSON?</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">):</span>                <span class="c1"># and the other fields? length? type?</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"title required"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="o">...</span>                                      <span class="c1"># і так для кожного ресурсу й методу</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="o">...</span>                                      <span class="c1"># and so on for every resource and method</span>
 </code></pre></div>
-<p>Кожен ендпоінт повторює те саме: розібрати тіло, перевірити поля, перетворити модель на словник, обрати код відповіді, перевірити права, розбити список на сторінки. <strong>Django REST Framework (DRF)</strong> забирає цю рутину:</p>
+<p>Every endpoint repeats the same work: parse the body, check the fields, turn the model into a dictionary, choose the response code, check permissions, split the list into pages. <strong>Django REST Framework (DRF)</strong> takes this routine away:</p>
 <table>
 <thead>
 <tr>
-<th>Рутина</th>
-<th>Що дає DRF</th>
+<th>Routine</th>
+<th>What DRF gives</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>модель ↔ JSON, перевірка вхідних даних</td>
-<td><strong>серіалізатори</strong></td>
+<td>model ↔ JSON, checking incoming data</td>
+<td><strong>serializers</strong></td>
 </tr>
 <tr>
-<td>розбір тіла будь-якого формату</td>
-<td><code>request.data</code> (парсери JSON, form, multipart)</td>
+<td>parsing a body in any format</td>
+<td><code>request.data</code> (JSON, form and multipart parsers)</td>
 </tr>
 <tr>
-<td>JSON чи HTML-сторінка для людини</td>
-<td><code>Response</code> + <strong>рендерери</strong> і content negotiation</td>
+<td>JSON, or an HTML page for a person</td>
+<td><code>Response</code> + <strong>renderers</strong> and content negotiation</td>
 </tr>
 <tr>
-<td>CRUD для ресурсу</td>
-<td><strong>ViewSet</strong> і <strong>роутер</strong></td>
+<td>CRUD for a resource</td>
+<td><strong>ViewSet</strong> and a <strong>router</strong></td>
 </tr>
 <tr>
-<td>хто ти і що тобі можна</td>
-<td><strong>authentication</strong> і <strong>permissions</strong></td>
+<td>who you are and what you may do</td>
+<td><strong>authentication</strong> and <strong>permissions</strong></td>
 </tr>
 <tr>
-<td>сторінки, фільтри, обмеження частоти</td>
+<td>pages, filters, rate limits</td>
 <td>pagination, filtering, throttling</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="ментальна-модель">Ментальна модель<a class="headerlink" href="#ментальна-модель" title="Permanent link">&para;</a></h2>
-<p>DRF — <strong>перекладач на межі застосунку</strong>. Усередині — моделі, selectors, services, звичайний Python. Назовні — HTTP і JSON. Між ними DRF:</p>
+<h2 id="mental-model">Mental model<a class="headerlink" href="#mental-model" title="Permanent link">&para;</a></h2>
+<p>DRF is a <strong>translator at the border of the application</strong>. Inside are models, selectors, services, ordinary Python. Outside are HTTP and JSON. Between them DRF:</p>
 <ul>
-<li><strong>на вході</strong> перевіряє, <em>хто</em> прийшов (authentication), <em>чи можна</em> (permissions) і <em>чи правильні дані</em> (serializer);</li>
-<li><strong>на виході</strong> перетворює Python-об'єкти на JSON (serializer + renderer).</li>
+<li><strong>on the way in</strong> checks <em>who</em> has come (authentication), <em>whether they may</em> do it (permissions) and <em>whether the data is correct</em> (serializer);</li>
+<li><strong>on the way out</strong> turns Python objects into JSON (serializer + renderer).</li>
 </ul>
-<p>Бізнес-логіки в DRF-шарі бути не повинно: як і звичайна view, <strong>ViewSet лише координує</strong> (див. <a href="../services_selectors_full/">Services та Selectors</a>).</p>
+<p>There should be no business logic in the DRF layer: like an ordinary view, a <strong>ViewSet only coordinates</strong> (see <a href="../services_selectors_full/">Services and Selectors</a>).</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -5488,14 +5489,14 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    C["клієнт: мобільний застосунок,&lt;br&gt;JS-фронтенд, бот"] -- "HTTP + JSON" --&gt; R["роутер&lt;br&gt;/api/notes/"]
-    R --&gt; V["ViewSet&lt;br&gt;координує"]
-    V --&gt; A["authentication&lt;br&gt;хто ти?"]
-    V --&gt; P["permissions&lt;br&gt;чи можна?"]
-    V --&gt; S["serializer&lt;br&gt;JSON ↔ Python, валідація"]
-    V --&gt; SEL["selectors&lt;br&gt;читання"]
-    V --&gt; SRV["services&lt;br&gt;зміни"]
-    SEL --&gt; M["моделі, ORM"]
+    C["client: a mobile app,&lt;br&gt;a JS frontend, a bot"] -- "HTTP + JSON" --&gt; R["router&lt;br&gt;/api/notes/"]
+    R --&gt; V["ViewSet&lt;br&gt;coordinates"]
+    V --&gt; A["authentication&lt;br&gt;who are you?"]
+    V --&gt; P["permissions&lt;br&gt;are you allowed?"]
+    V --&gt; S["serializer&lt;br&gt;JSON ↔ Python, validation"]
+    V --&gt; SEL["selectors&lt;br&gt;reading"]
+    V --&gt; SRV["services&lt;br&gt;changes"]
+    SEL --&gt; M["models, ORM"]
     SRV --&gt; M
 
     class C step
@@ -5503,86 +5504,86 @@
     class A,P,S warning
     class SEL,SRV,M step</code></pre>
 <hr />
-<h2 id="основні-поняття">Основні поняття<a class="headerlink" href="#основні-поняття" title="Permanent link">&para;</a></h2>
+<h2 id="key-concepts">Key concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Поняття</th>
-<th>Що це</th>
-<th>Аналог у звичайному Django</th>
+<th>Concept</th>
+<th>What it is</th>
+<th>Its counterpart in plain Django</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Request</code></td>
-<td>обгортка над <code>HttpRequest</code>: <code>request.data</code>, <code>request.query_params</code>, <code>request.user</code></td>
+<td>a wrapper around <code>HttpRequest</code>: <code>request.data</code>, <code>request.query_params</code>, <code>request.user</code></td>
 <td><code>request.POST</code>, <code>request.GET</code></td>
 </tr>
 <tr>
 <td><code>Response</code></td>
-<td>відповідь з Python-даними; формат обирає рендерер</td>
+<td>a response with Python data; the renderer picks the format</td>
 <td><code>JsonResponse</code> / <code>render</code></td>
 </tr>
 <tr>
 <td><strong>Serializer</strong></td>
-<td>опис полів: перетворення й валідація</td>
+<td>a description of fields: conversion and validation</td>
 <td><code>Form</code></td>
 </tr>
 <tr>
 <td><strong>ModelSerializer</strong></td>
-<td>серіалізатор, що бере поля з моделі</td>
+<td>a serializer that takes its fields from a model</td>
 <td><code>ModelForm</code></td>
 </tr>
 <tr>
 <td><code>APIView</code></td>
-<td>клас-view з автентифікацією, правами, обробкою винятків</td>
+<td>a class-based view with authentication, permissions and exception handling</td>
 <td><code>View</code></td>
 </tr>
 <tr>
 <td>generic views</td>
-<td>готові <code>ListCreateAPIView</code>, <code>RetrieveUpdateDestroyAPIView</code></td>
+<td>ready <code>ListCreateAPIView</code>, <code>RetrieveUpdateDestroyAPIView</code></td>
 <td><code>ListView</code>, <code>UpdateView</code></td>
 </tr>
 <tr>
 <td><strong>ViewSet</strong></td>
-<td>один клас з діями <code>list</code>, <code>create</code>, <code>retrieve</code>, <code>update</code>, <code>partial_update</code>, <code>destroy</code></td>
-<td>кілька view</td>
+<td>one class with the actions <code>list</code>, <code>create</code>, <code>retrieve</code>, <code>update</code>, <code>partial_update</code>, <code>destroy</code></td>
+<td>several views</td>
 </tr>
 <tr>
 <td><strong>Router</strong></td>
-<td>будує URL-и з ViewSet</td>
-<td>ручні <code>path()</code></td>
+<td>builds URLs from a ViewSet</td>
+<td>hand-written <code>path()</code></td>
 </tr>
 <tr>
 <td><code>@action</code></td>
-<td>власна дія ViewSet: <code>/api/notes/{id}/pin/</code></td>
-<td>окрема view</td>
+<td>your own ViewSet action: <code>/api/notes/{id}/pin/</code></td>
+<td>a separate view</td>
 </tr>
 <tr>
 <td>Authentication</td>
-<td>визначає <code>request.user</code>: сесія, токен, JWT</td>
+<td>determines <code>request.user</code>: session, token, JWT</td>
 <td><code>AuthenticationMiddleware</code></td>
 </tr>
 <tr>
 <td>Permission</td>
-<td>вирішує, чи можна виконати дію</td>
-<td><code>@login_required</code>, перевірки у view</td>
+<td>decides whether the action is allowed</td>
+<td><code>@login_required</code>, checks in the view</td>
 </tr>
 <tr>
 <td>Pagination</td>
-<td>ділить список на сторінки</td>
+<td>splits a list into pages</td>
 <td><code>Paginator</code></td>
 </tr>
 <tr>
 <td>Renderer</td>
-<td>Python-дані → JSON або HTML (browsable API)</td>
-<td>шаблон</td>
+<td>Python data → JSON or HTML (the browsable API)</td>
+<td>a template</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="як-механізм-працює-всередині">Як механізм працює всередині<a class="headerlink" href="#як-механізм-працює-всередині" title="Permanent link">&para;</a></h2>
-<p>Кожна DRF-view — нащадок <code>APIView</code>. Його метод <code>dispatch()</code> робить для кожного запиту одне й те саме:</p>
+<h2 id="how-it-works-inside">How it works inside<a class="headerlink" href="#how-it-works-inside" title="Permanent link">&para;</a></h2>
+<p>Every DRF view descends from <code>APIView</code>. Its <code>dispatch()</code> method does the same thing for each request:</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -5591,38 +5592,38 @@
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
     D["dispatch(request)"] --&gt; INIT["initialize_request&lt;br&gt;HttpRequest → Request"]
-    INIT --&gt; AUTH{"perform_authentication&lt;br&gt;хто ти?"}
-    AUTH --&gt; PERM{"check_permissions&lt;br&gt;можна цю дію?"}
-    PERM -- ні --&gt; E403["403 / 401&lt;br&gt;NotAuthenticated, PermissionDenied"]
-    PERM -- так --&gt; TH{"check_throttles&lt;br&gt;не надто часто?"}
-    TH -- ні --&gt; E429["429 Throttled"]
-    TH -- так --&gt; H["handler: list / create / pin …"]
-    H --&gt; OBJ{"get_object → check_object_permissions&lt;br&gt;саме цей об'єкт можна?"}
-    OBJ -- ні --&gt; E404["404 / 403"]
-    OBJ -- так --&gt; RESP["Response(data)"]
-    H -- "ValidationError у serializer" --&gt; E400["400 + помилки за полями"]
-    RESP --&gt; REND["finalize_response:&lt;br&gt;рендерер JSON або HTML"]
+    INIT --&gt; AUTH{"perform_authentication&lt;br&gt;who are you?"}
+    AUTH --&gt; PERM{"check_permissions&lt;br&gt;is this action allowed?"}
+    PERM -- no --&gt; E403["403 / 401&lt;br&gt;NotAuthenticated, PermissionDenied"]
+    PERM -- yes --&gt; TH{"check_throttles&lt;br&gt;not too often?"}
+    TH -- no --&gt; E429["429 Throttled"]
+    TH -- yes --&gt; H["handler: list / create / pin …"]
+    H --&gt; OBJ{"get_object → check_object_permissions&lt;br&gt;is this object allowed?"}
+    OBJ -- no --&gt; E404["404 / 403"]
+    OBJ -- yes --&gt; RESP["Response(data)"]
+    H -- "ValidationError in the serializer" --&gt; E400["400 + errors by field"]
+    RESP --&gt; REND["finalize_response:&lt;br&gt;JSON or HTML renderer"]
 
     class D,INIT,H,RESP step
     class AUTH,PERM,TH,OBJ decision
     class E403,E429,E404,E400 error
     class REND success</code></pre>
-<p>Важливі наслідки:</p>
+<p>Important consequences:</p>
 <ul>
-<li><strong>Винятки стають відповідями.</strong> <code>raise NotFound(...)</code>, <code>raise ValidationError(...)</code>, <code>raise PermissionDenied(...)</code> у будь-якому місці handler-а DRF перехоплює і перетворює на <code>404</code>, <code>400</code>, <code>403</code> з JSON-тілом <code>{"detail": …}</code> або помилками за полями.</li>
-<li><strong>Перевірка прав — двох рівнів.</strong> <code>has_permission()</code> — до handler-а («чи може цей користувач взагалі створювати нотатки»), <code>has_object_permission()</code> — лише коли handler викликає <code>get_object()</code> («чи може саме цю нотатку»). Якщо ти не використовуєш <code>get_object()</code>, об'єктну перевірку треба зробити самому — див. «Типові помилки».</li>
-<li><strong><code>401</code> чи <code>403</code>.</strong> Коли автентифікації немає, DRF повертає <code>401</code> лише якщо <strong>перший</strong> клас у <code>DEFAULT_AUTHENTICATION_CLASSES</code> уміє попросити облікові дані заголовком <code>WWW-Authenticate</code> (<code>BasicAuthentication</code>, <code>TokenAuthentication</code>). Із <code>SessionAuthentication</code> першою — <code>403</code>.</li>
-<li><strong>Content negotiation.</strong> Один і той самий <code>Response</code> DRF віддає як JSON (<code>Accept: application/json</code>, <code>curl</code>) або як HTML-сторінку browsable API (браузер).</li>
+<li><strong>Exceptions become responses.</strong> DRF catches <code>raise NotFound(...)</code>, <code>raise ValidationError(...)</code> and <code>raise PermissionDenied(...)</code> anywhere in a handler and turns them into <code>404</code>, <code>400</code> and <code>403</code> with a JSON body: <code>{"detail": …}</code> or errors by field.</li>
+<li><strong>Permissions are checked at two levels.</strong> <code>has_permission()</code> runs before the handler ("may this user create notes at all"), and <code>has_object_permission()</code> runs only when the handler calls <code>get_object()</code> ("may they touch this particular note"). If you do not use <code>get_object()</code>, you have to check the object yourself: see "Common mistakes".</li>
+<li><strong><code>401</code> or <code>403</code>.</strong> When there is no authentication, DRF returns <code>401</code> only if the <strong>first</strong> class in <code>DEFAULT_AUTHENTICATION_CLASSES</code> can ask for credentials with the <code>WWW-Authenticate</code> header (<code>BasicAuthentication</code>, <code>TokenAuthentication</code>). With <code>SessionAuthentication</code> first, it is <code>403</code>.</li>
+<li><strong>Content negotiation.</strong> DRF returns one and the same <code>Response</code> as JSON (<code>Accept: application/json</code>, <code>curl</code>) or as an HTML page of the browsable API (a browser).</li>
 </ul>
 <hr />
-<h2 id="повний-lifecycle">Повний lifecycle<a class="headerlink" href="#повний-lifecycle" title="Permanent link">&para;</a></h2>
+<h2 id="the-full-lifecycle">The full lifecycle<a class="headerlink" href="#the-full-lifecycle" title="Permanent link">&para;</a></h2>
 <div class="admonition tip">
-<p class="admonition-title">Інтерактивна схема</p>
-<p><a href="../../interactive/rest_api_flow.html" target="_blank">REST API нотаток: список, створення, 400, 403, 405</a></p>
+<p class="admonition-title">Interactive diagram</p>
+<p><a href="../../interactive/rest_api_flow.html" target="_blank">Notes REST API: list, create, 400, 403, 405</a> (in Ukrainian)</p>
 </div>
-<p>Запит <code>POST /api/notes/</code> від користувача, що увійшов:</p>
+<p>A <code>POST /api/notes/</code> request from a logged-in user:</p>
 <pre class="mermaid"><code>sequenceDiagram
-    participant C as клієнт
+    participant C as client
     participant U as urls.py + router
     participant V as NoteViewSet
     participant A as auth + permissions
@@ -5630,26 +5631,26 @@
     participant SRV as services.create_note
     participant DB as PostgreSQL
     participant OS as NoteOutputSerializer
-    C-&gt;&gt;U: POST /api/notes/ {"title": "Нотатка Боба", "priority": 4}
+    C-&gt;&gt;U: POST /api/notes/ {"title": "Bob's note", "priority": 4}
     U-&gt;&gt;V: dispatch → create(request)
     V-&gt;&gt;A: SessionAuthentication, IsAuthenticated
     A--&gt;&gt;V: request.user = bob
     V-&gt;&gt;IS: NoteInputSerializer(data=request.data)
     IS-&gt;&gt;IS: is_valid(): title ≤ 200, priority ∈ 1..4
-    alt дані неправильні
-        IS--&gt;&gt;C: 400 {"priority": ["…не є коректним вибором."]}
-    else дані правильні
+    alt the data is invalid
+        IS--&gt;&gt;C: 400 {"priority": ["…is not a valid choice."]}
+    else the data is valid
         V-&gt;&gt;SRV: create_note(user=request.user, **validated_data)
         SRV-&gt;&gt;DB: INSERT (transaction.atomic)
         DB--&gt;&gt;SRV: Note
         V-&gt;&gt;OS: NoteOutputSerializer(note).data
-        OS--&gt;&gt;C: 201 {"id": 3, "title": "Нотатка Боба", …}
+        OS--&gt;&gt;C: 201 {"id": 3, "title": "Bob's note", …}
     end</code></pre>
-<p>Зверни увагу: <strong>власника задає сервер</strong> (<code>user=request.user</code>), а не клієнт. Поле <code>user</code> у тілі запиту вхідний серіалізатор просто не приймає.</p>
+<p>Notice that <strong>the server sets the owner</strong> (<code>user=request.user</code>), not the client. The input serializer simply does not accept a <code>user</code> field in the request body.</p>
 <hr />
-<h2 id="мінімальний-незалежний-приклад">Мінімальний незалежний приклад<a class="headerlink" href="#мінімальний-незалежний-приклад" title="Permanent link">&para;</a></h2>
-<p>Нижче — мінімальний незалежний приклад: модель <code>Note</code> без власника, API «як з коробки». Той самий API з власниками нотаток і правами доступу — у розділі <a href="#приклад-із-notes-chat-app">Приклад із Notes Chat App</a> нижче.</p>
-<p><strong>1. Встановлення і налаштування.</strong></p>
+<h2 id="a-minimal-standalone-example">A minimal standalone example<a class="headerlink" href="#a-minimal-standalone-example" title="Permanent link">&para;</a></h2>
+<p>Below is a minimal standalone example: a <code>Note</code> model without an owner and an API "out of the box". The same API with note owners and access rules is in the section <a href="#notes-chat-app">Example from Notes Chat App</a> below.</p>
+<p><strong>1. Installation and settings.</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>djangorestframework<span class="w"> </span>drf-spectacular
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># hello_project/settings.py</span>
@@ -5671,7 +5672,7 @@
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="s2">"DEFAULT_SCHEMA_CLASS"</span><span class="p">:</span> <span class="s2">"drf_spectacular.openapi.AutoSchema"</span><span class="p">,</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>2. Серіалізатор.</strong></p>
+<p><strong>2. The serializer.</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># hello_app/serializers.py</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializers</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Note</span>
@@ -5691,7 +5692,7 @@
 <a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s2">"Заголовок має містити щонайменше 3 символи."</span><span class="p">)</span>
 <a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="k">return</span> <span class="n">value</span>
 </code></pre></div>
-<p>У <code>python manage.py shell</code> (Django 5.2.17, DRF 3.18.1):</p>
+<p>In <code>python manage.py shell</code> (Django 5.2.17, DRF 3.18.1):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">good</span> <span class="o">=</span> <span class="n">NoteSerializer</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"  Прочитати про REST  "</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="mi">999</span><span class="p">})</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">good</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="n">good</span><span class="o">.</span><span class="n">validated_data</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="p">{</span><span class="s1">'title'</span><span class="p">:</span> <span class="s1">'Прочитати про REST'</span><span class="p">,</span> <span class="s1">'priority'</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
@@ -5700,8 +5701,8 @@
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kc">False</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">{</span><span class="s1">'title'</span><span class="p">:</span> <span class="p">[</span><span class="n">ErrorDetail</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s1">'Заголовок має містити щонайменше 3 символи.'</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">'invalid'</span><span class="p">)],</span> <span class="s1">'priority'</span><span class="p">:</span> <span class="p">[</span><span class="n">ErrorDetail</span><span class="p">(</span><span class="n">string</span><span class="o">=</span><span class="s1">'"7" не є коректним вибором.'</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">'invalid_choice'</span><span class="p">)]}</span>
 </code></pre></div>
-<p><code>id: 999</code> проігноровано — поле лише для читання; пробіли прибрав <code>validate_title</code>; помилки зібрано для всіх полів одразу.</p>
-<p><strong>3. ViewSet і роутер.</strong></p>
+<p><code>id: 999</code> was ignored, because the field is read-only; <code>validate_title</code> removed the spaces; the errors were collected for all fields at once. The messages are in Ukrainian: the first one is ours, from <code>validate_title</code> ("the title must have at least 3 characters"), and DRF translates its own ("7 is not a valid choice") according to <code>LANGUAGE_CODE = "uk"</code>.</p>
+<p><strong>3. The ViewSet and the router.</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># hello_app/api.py</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">viewsets</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Note</span>
@@ -5724,55 +5725,56 @@
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">path</span><span class="p">(</span><span class="s2">"api/"</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="n">router</span><span class="o">.</span><span class="n">urls</span><span class="p">)),</span>
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">]</span>
 </code></pre></div>
-<p>Два рядки ViewSet — і <code>GET/POST /api/notes/</code>, <code>GET/PUT/PATCH/DELETE /api/notes/{id}/</code>. Реальні відповіді з <code>runserver</code> (фрагменти):</p>
+<p>Two lines of ViewSet, and you have <code>GET/POST /api/notes/</code> and <code>GET/PUT/PATCH/DELETE /api/notes/{id}/</code>. Real responses from <code>runserver</code> (fragments):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ curl -s -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "Без входу"}' -w "\n%{http_code}\n"
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>{"detail":"Реквізити перевірки достовірності не надані."}
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>403
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$ curl -s -u admin:lesson33-pass -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$ curl -s -u admin:demo1234 -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>{"title":["Заголовок має містити щонайменше 3 символи."],"priority":["\"9\" не є коректним вибором."]}
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>400
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$ curl -s -u admin:lesson33-pass -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$ curl -s -u admin:demo1234 -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>204
 </code></pre></div>
-<p>Для навчального проєкту без користувачів цього досить. Для застосунку, де кожна нотатка має власника, — <strong>ні</strong>: <code>Note.objects.all()</code> у ViewSet віддав би кожному всі нотатки. Як це зробити правильно — у наступному розділі.</p>
+<p>The first request came without a login, so DRF answered that no credentials were provided. The second has a title that is too short and a priority that does not exist. The third deletes a note and returns no body.</p>
+<p>This is enough for a learning project without users. For an application where every note has an owner it is <strong>not</strong>: <code>Note.objects.all()</code> in the ViewSet would give everyone all the notes. The next section shows how to do it properly.</p>
 <hr />
-<h2 id="приклад-із-notes-chat-app">Приклад із Notes Chat App<a class="headerlink" href="#приклад-із-notes-chat-app" title="Permanent link">&para;</a></h2>
+<h2 id="notes-chat-app">Example from Notes Chat App<a class="headerlink" href="#notes-chat-app" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
-<p class="admonition-title">Стан коду</p>
-<p>REST API — частина Notes Chat App: <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py"><code>notes_app/api.py</code></a>, маршрути в <code>notes_project/urls.py</code>, налаштування <code>REST_FRAMEWORK</code> у <code>notes_project/settings.py</code>, тести <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py"><code>notes_app/tests/test_api.py</code></a> (входять у CI). API побудовано <strong>поверх наявних</strong> <code>selectors.py</code> і <code>services.py</code> — в них нічого не змінено. Вивід і тести нижче — з реальних запусків (Django 5.2.17, DRF 3.18.1, PostgreSQL 16).</p>
+<p class="admonition-title">State of the code</p>
+<p>The REST API is part of Notes Chat App: <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py"><code>notes_app/api.py</code></a>, the routes in <code>notes_project/urls.py</code>, the <code>REST_FRAMEWORK</code> settings in <code>notes_project/settings.py</code>, the tests in <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py"><code>notes_app/tests/test_api.py</code></a> (they run in CI). The API is built <strong>on top of the existing</strong> <code>selectors.py</code> and <code>services.py</code>, and nothing in them was changed. The output and tests below come from real runs (Django 5.2.20, DRF 3.18.3, PostgreSQL 16).</p>
 </div>
-<p>У Notes Chat App вже є все, що потрібно API:</p>
+<p>Notes Chat App already has everything the API needs:</p>
 <table>
 <thead>
 <tr>
-<th>Потреба API</th>
-<th>Що вже є в коді</th>
+<th>What the API needs</th>
+<th>What the code already has</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>нотатки користувача і його груп, пошук</td>
+<td>the notes of the user and their groups, search</td>
 <td><code>selectors.get_user_notes(user, *, archived=False, notebook=None, tag=None, search=None)</code></td>
 </tr>
 <tr>
-<td>одна нотатка з перевіркою доступу</td>
-<td><code>selectors.get_note_detail(user, note_id)</code> — кидає <code>Note.DoesNotExist</code> для чужої</td>
+<td>one note with an access check</td>
+<td><code>selectors.get_note_detail(user, note_id)</code>, which raises <code>Note.DoesNotExist</code> for someone else's note</td>
 </tr>
 <tr>
-<td>створення з транзакцією і тегами</td>
+<td>creation with a transaction and tags</td>
 <td><code>services.create_note(*, user, title, content='', notebook=None, priority=1, group=None, tag_ids=None)</code></td>
 </tr>
 <tr>
-<td>закріпити / відкріпити</td>
+<td>pin / unpin</td>
 <td><code>services.toggle_pin_note(note)</code></td>
 </tr>
 </tbody>
 </table>
-<p>Тому ViewSet лише координує — і <strong>не використовує</strong> <code>Note.objects</code> напряму (файл <code>notes_app/api.py</code>, без докстрінга модуля):</p>
+<p>So the ViewSet only coordinates and does <strong>not</strong> use <code>Note.objects</code> directly (the file <code>notes_app/api.py</code> without the module docstring):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># notes_app/api.py</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">permissions</span><span class="p">,</span> <span class="n">serializers</span><span class="p">,</span> <span class="n">viewsets</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">action</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span><span class="p">,</span> <span class="n">PermissionDenied</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">selectors</span><span class="p">,</span> <span class="n">services</span>
@@ -5780,7 +5782,7 @@
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteOutputSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="sd">"""Що бачить клієнт: явний список полів, без user і group."""</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="sd">"""What the client sees: an explicit list of fields, without user and group."""</span>
 <a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">priority_label</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"get_priority_display"</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="n">notebook</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"notebook.title"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
@@ -5790,7 +5792,7 @@
 <a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
 <a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>
 <a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteInputSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">Serializer</span><span class="p">):</span>
-<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">    </span><span class="sd">"""Що клієнт може надіслати. Власника задає сервер, а не клієнт."""</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">    </span><span class="sd">"""What the client may send. The server sets the owner, not the client."""</span>
 <a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="n">title</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allow_blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 <a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>    <span class="n">priority</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ChoiceField</span><span class="p">(</span><span class="n">choices</span><span class="o">=</span><span class="n">Note</span><span class="o">.</span><span class="n">PRIORITY_CHOICES</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">Note</span><span class="o">.</span><span class="n">PRIORITY_LOW</span><span class="p">)</span>
@@ -5820,10 +5822,15 @@
 <a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a>
 <a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a>    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"post"</span><span class="p">])</span>
 <a id="__codelineno-8-51" name="__codelineno-8-51" href="#__codelineno-8-51"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">))</span>
-<a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>        <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>        <span class="c1"># Any group member may read a group note, but only the owner may modify it</span>
+<a id="__codelineno-8-54" name="__codelineno-8-54" href="#__codelineno-8-54"></a>        <span class="c1"># (the same as in views.note_edit). Without this check the API would bypass the HTML rule.</span>
+<a id="__codelineno-8-55" name="__codelineno-8-55" href="#__codelineno-8-55"></a>        <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user_id</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+<a id="__codelineno-8-56" name="__codelineno-8-56" href="#__codelineno-8-56"></a>            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">"Змінювати нотатку може лише її власник."</span><span class="p">)</span>
+<a id="__codelineno-8-57" name="__codelineno-8-57" href="#__codelineno-8-57"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-8-58" name="__codelineno-8-58" href="#__codelineno-8-58"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div>
-<p>Підключення — у <code>notes_project/settings.py</code> і <code>notes_project/urls.py</code> (фрагменти; у проєкті — з коментарями):</p>
+<p>It is connected in <code>notes_project/settings.py</code> and <code>notes_project/urls.py</code> (fragments; the project has them with comments):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># notes_project/settings.py</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="c1"># ... "channels",</span>
@@ -5849,39 +5856,44 @@
 <a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="c1"># ...</span>
 <a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">]</span>
 </code></pre></div>
-<p>Чому саме так:</p>
+<p>Why it is done this way:</p>
 <ul>
-<li><strong><code>viewsets.ViewSet</code>, а не <code>ModelViewSet</code>.</strong> <code>ModelViewSet</code> будує все навколо <code>queryset</code> і <code>serializer.save()</code> — логіка створення потрапила б у серіалізатор, повз <code>services.create_note</code> з його транзакцією й перевіркою тегів. <code>ViewSet</code> з явними <code>list</code>/<code>create</code> лишає правила там, де вони вже є.</li>
-<li><strong>Два серіалізатори.</strong> Вхідний описує, що клієнт <em>може надіслати</em> (без <code>user</code>, <code>group</code>, <code>is_pinned</code>); вихідний — що він <em>побачить</em>. Детально — у главі <a href="../django_serializers_full/">Serializers — Transport Layer</a>.</li>
-<li><strong>Доступ перевіряє selector.</strong> <code>get_note_detail</code> фільтрує <code>Q(user=user) | Q(group__in=user_groups)</code> — чужа нотатка для API просто не існує, тому <code>404</code>, а не <code>403</code>: так клієнт навіть не дізнається, що такий <code>id</code> є.</li>
+<li><strong><code>viewsets.ViewSet</code>, not <code>ModelViewSet</code>.</strong> <code>ModelViewSet</code> builds everything around <code>queryset</code> and <code>serializer.save()</code>, so the creation logic would end up in the serializer, past <code>services.create_note</code> with its transaction and tag check. A <code>ViewSet</code> with explicit <code>list</code> and <code>create</code> leaves the rules where they already are.</li>
+<li><strong>Two serializers.</strong> The input one describes what the client <em>may send</em> (without <code>user</code>, <code>group</code>, <code>is_pinned</code>), the output one what the client <em>will see</em>. Details are in the chapter <a href="../django_serializers_full/">Serializers — Transport Layer</a>.</li>
+<li><strong>The selector checks access.</strong> <code>get_note_detail</code> filters by <code>Q(user=user) | Q(group__in=user_groups)</code>: for the API someone else's note simply does not exist, so the answer is <code>404</code> and not <code>403</code>. The client does not even learn that such an <code>id</code> exists.</li>
+<li><strong><code>pin</code> checks the owner too.</strong> The selector answers the question "may they see it", and any group member may see a group note. Only the owner may change it, so there is a separate check before <code>toggle_pin_note()</code>. Here <code>403</code> hides nothing: Bob already sees this note in his list.</li>
 </ul>
-<p>Сценарій: Аліса й Боб у групі «Сім'я»; в Аліси одна особиста й одна групова нотатка. Запити тестовим клієнтом DRF (<code>APIClient</code>):</p>
+<p>The scenario: Alice and Bob are in the group «Сім'я» (Family); Alice has one personal note («Особиста нотатка Аліси») and one group note («Список покупок», a shopping list). The requests go through DRF's test client (<code>APIClient</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">client</span> <span class="o">=</span> <span class="n">APIClient</span><span class="p">()</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">bob</span><span class="p">)</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">created</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Нотатка Боба"</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="n">alice</span><span class="o">.</span><span class="n">pk</span><span class="p">},</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">created</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"власник:"</span><span class="p">,</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">)</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">alice</span><span class="p">)</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">])</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">denied</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">shared</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">denied</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">denied</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">created</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Нотатка Боба"</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="n">alice</span><span class="o">.</span><span class="n">pk</span><span class="p">},</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">created</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"власник:"</span><span class="p">,</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">alice</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">])</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>403 {'detail': ErrorDetail(string='Реквізити перевірки достовірності не надані.', code='not_authenticated')}
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>['Список покупок']
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>404 {'detail': ErrorDetail(string='Нотатку не знайдено.', code='not_found')}
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>201 {'id': 3, 'title': 'Нотатка Боба', 'content': '', 'priority': 4, 'priority_label': '🔴 Терміново', 'is_pinned': False, 'notebook': None}
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>власник: bob
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>['Список покупок', 'Особиста нотатка Аліси']
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>True
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>403 {'detail': ErrorDetail(string='Змінювати нотатку може лише її власник.', code='permission_denied')}
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>201 {'id': 3, 'title': 'Нотатка Боба', 'content': '', 'priority': 4, 'priority_label': '🔴 Терміново', 'is_pinned': False, 'notebook': None}
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>власник: bob
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>['Список покупок', 'Особиста нотатка Аліси']
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>True
 </code></pre></div>
 <ul>
-<li>Боб бачить лише групову нотатку; особиста нотатка Аліси для нього — <code>404</code>.</li>
-<li>Боб спробував надіслати <code>"user": alice.pk</code> — поле проігноровано, власник — <code>bob</code>.</li>
-<li>Нотатки Боба немає в списку Аліси: вона не групова.</li>
+<li>Bob sees only the group note; Alice's personal note is <code>404</code> for him.</li>
+<li>Bob tried to pin the group note and got <code>403</code>: only its owner may change a note.</li>
+<li>Bob tried to send <code>"user": alice.pk</code>. The field was ignored, and the owner is <code>bob</code>.</li>
+<li>Bob's note is not in Alice's list: it is not a group note.</li>
 </ul>
-<p>Тести — у стилі <a href="../../08_testing_and_quality/django_testing_full/">Частини VIII</a>:</p>
+<p>The tests, in the style of <a href="../../08_testing_and_quality/django_testing_full/">Part VIII</a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># notes_app/tests/test_api.py</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">User</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">APITestCase</span>
@@ -5920,96 +5932,105 @@
 <a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>        <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>        <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">((</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_group_member_cannot_pin_others_note</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a><span class="w">        </span><span class="sd">"""A group member sees the group note, but only the owner may modify it."""</span>
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bob</span><span class="p">)</span>
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">is_pinned</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$ DATABASE_URL=postgres://notes:notes@localhost:5432/notes_api_demo python manage.py test notes_app.tests.test_api
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Creating test database for alias 'default'...
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>....
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>.....
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>----------------------------------------------------------------------
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Ran 4 tests in 2.099s
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Ran 5 tests in 1.822s
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>OK
 <a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>Destroying test database for alias 'default'...
 </code></pre></div>
 <hr />
-<h2 id="типові-помилки">Типові помилки<a class="headerlink" href="#типові-помилки" title="Permanent link">&para;</a></h2>
-<h3 id="1-modelviewset-з-noteobjectsall-у-застосунку-з-власниками">1. <code>ModelViewSet</code> з <code>Note.objects.all()</code> у застосунку з власниками<a class="headerlink" href="#1-modelviewset-з-noteobjectsall-у-застосунку-з-власниками" title="Permanent link">&para;</a></h3>
+<h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Permanent link">&para;</a></h2>
+<h3 id="1-modelviewset-with-noteobjectsall-in-an-application-with-owners">1. <code>ModelViewSet</code> with <code>Note.objects.all()</code> in an application with owners<a class="headerlink" href="#1-modelviewset-with-noteobjectsall-in-an-application-with-owners" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">NoteViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>          <span class="c1"># ❌ кожен бачить і змінює ВСІ нотатки</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>          <span class="c1"># ❌ everyone sees and changes ALL notes</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">NoteSerializer</span>
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">]</span>
 </code></pre></div>
-<p><code>IsAuthenticated</code> перевіряє лише, що користувач <strong>увійшов</strong>, а не що нотатка <strong>його</strong>. <code>GET /api/notes/17/</code> віддасть чужу нотатку — це IDOR (Insecure Direct Object Reference, див. <a href="../../07_auth_and_security/permissions_full/">Права доступу</a>). Виправлення: queryset з обмеженням на користувача — <code>get_queryset()</code>, що викликає selector, або явна перевірка, як у прикладі вище.</p>
+<p><code>IsAuthenticated</code> checks only that the user has <strong>logged in</strong>, not that the note is <strong>theirs</strong>. <code>GET /api/notes/17/</code> will return someone else's note: this is an IDOR (Insecure Direct Object Reference, see <a href="../../07_auth_and_security/permissions_full/">Permissions</a>). The fix is a queryset limited to the user: a <code>get_queryset()</code> that calls a selector, or an explicit check, as in the example above.</p>
 <h3 id="2-fields--__all__">2. <code>fields = "__all__"</code><a class="headerlink" href="#2-fields--__all__" title="Permanent link">&para;</a></h3>
-<p><code>ModelSerializer</code> з <code>"__all__"</code> для <code>User</code> віддає хеш пароля, <code>is_superuser</code>, <code>is_staff</code> — і на запис дозволив би їх змінити. Для <code>Note</code> — відкриває <code>user</code> і <code>group</code>: клієнт зміг би створити нотатку від чужого імені. <strong>Завжди явний список полів</strong>, а краще — окремі вхідний і вихідний серіалізатори.</p>
-<h3 id="3-serializersave-без-is_valid">3. <code>serializer.save()</code> без <code>is_valid()</code><a class="headerlink" href="#3-serializersave-без-is_valid" title="Permanent link">&para;</a></h3>
+<p>A <code>ModelSerializer</code> with <code>"__all__"</code> for <code>User</code> returns the password hash, <code>is_superuser</code> and <code>is_staff</code>, and on writing would let the client change them. For <code>Note</code> it opens <code>user</code> and <code>group</code>: the client could create a note in someone else's name. <strong>Always list the fields explicitly</strong>, and better still, use separate input and output serializers.</p>
+<h3 id="3-serializersave-without-is_valid">3. <code>serializer.save()</code> without <code>is_valid()</code><a class="headerlink" href="#3-serializersave-without-is_valid" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">serializer</span> <span class="o">=</span> <span class="n">NoteInputSerializer</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">serializer</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>      <span class="c1"># AssertionError: You must call `.is_valid()` before calling `.save()`.</span>
 </code></pre></div>
-<p>Правильно: <code>serializer.is_valid(raise_exception=True)</code> — DRF сам поверне <code>400</code> з помилками.</p>
-<h3 id="4-бізнес-логіка-в-серіалізаторі">4. Бізнес-логіка в серіалізаторі<a class="headerlink" href="#4-бізнес-логіка-в-серіалізаторі" title="Permanent link">&para;</a></h3>
-<p><code>def create(self, validated_data)</code> у серіалізаторі, що надсилає листи, створює нагадування й теги, — та сама проблема, що й fat view. Серіалізатор — межа транспорту: перевірити й перетворити дані. Зміни стану — у <code>services.py</code>.</p>
-<h3 id="5-очікують-401-отримують-403">5. Очікують <code>401</code>, отримують <code>403</code><a class="headerlink" href="#5-очікують-401-отримують-403" title="Permanent link">&para;</a></h3>
-<p>Див. «Як механізм працює всередині»: код залежить від <strong>першого</strong> класу автентифікації. Для API з токенами (<code>TokenAuthentication</code> першою) буде <code>401</code> з <code>WWW-Authenticate: Token</code>.</p>
-<h3 id="6-sessionauthentication-і-csrf">6. <code>SessionAuthentication</code> і CSRF<a class="headerlink" href="#6-sessionauthentication-і-csrf" title="Permanent link">&para;</a></h3>
-<p>Із сесійною автентифікацією DRF вимагає CSRF-токен для <code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>. Браузерний фронтенд на тому самому домені передає його заголовком <code>X-CSRFToken</code>. Мобільний застосунок сесію й CSRF не використовує — йому потрібна токенна автентифікація (Частина VII).</p>
+<p>The right way is <code>serializer.is_valid(raise_exception=True)</code>: DRF returns <code>400</code> with the errors by itself.</p>
+<h3 id="4-business-logic-in-the-serializer">4. Business logic in the serializer<a class="headerlink" href="#4-business-logic-in-the-serializer" title="Permanent link">&para;</a></h3>
+<p>A <code>def create(self, validated_data)</code> in a serializer that sends emails and creates reminders and tags is the same problem as a fat view. A serializer is the transport boundary: check the data and convert it. State changes belong in <code>services.py</code>.</p>
+<h3 id="5-expecting-401-getting-403">5. Expecting <code>401</code>, getting <code>403</code><a class="headerlink" href="#5-expecting-401-getting-403" title="Permanent link">&para;</a></h3>
+<p>See "How it works inside": the code depends on the <strong>first</strong> authentication class. For an API with tokens (<code>TokenAuthentication</code> first) it will be <code>401</code> with <code>WWW-Authenticate: Token</code>.</p>
+<h3 id="6-sessionauthentication-and-csrf">6. <code>SessionAuthentication</code> and CSRF<a class="headerlink" href="#6-sessionauthentication-and-csrf" title="Permanent link">&para;</a></h3>
+<p>With session authentication DRF requires a CSRF token for <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code>. A browser frontend on the same domain sends it in the <code>X-CSRFToken</code> header. A mobile app uses neither a session nor CSRF, so it needs token authentication (Part VII).</p>
 <hr />
 <h2 id="debugging">Debugging<a class="headerlink" href="#debugging" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Симптом</th>
-<th>Що перевірити</th>
+<th>Symptom</th>
+<th>What to check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>400</code>, незрозуміло чому</td>
-<td>тіло відповіді: DRF пише помилку для кожного поля; у shell — <code>serializer.is_valid(); serializer.errors</code></td>
+<td><code>400</code>, and it is unclear why</td>
+<td>the response body: DRF writes an error for each field; in the shell, <code>serializer.is_valid(); serializer.errors</code></td>
 </tr>
 <tr>
-<td><code>403</code> без пояснень</td>
-<td>чи увійшов користувач (<code>request.user</code>), <code>DEFAULT_PERMISSION_CLASSES</code>, CSRF для сесійної автентифікації</td>
+<td><code>403</code> without explanation</td>
+<td>whether the user is logged in (<code>request.user</code>), <code>DEFAULT_PERMISSION_CLASSES</code>, CSRF for session authentication</td>
 </tr>
 <tr>
-<td><code>404</code> на існуючий <code>id</code></td>
-<td>selector / <code>get_queryset()</code> фільтрує за користувачем — так і має бути для чужих об'єктів</td>
+<td><code>404</code> for an existing <code>id</code></td>
+<td>the selector or <code>get_queryset()</code> filters by user, which is exactly right for other people's objects</td>
 </tr>
 <tr>
-<td><code>404</code> на весь <code>/api/</code></td>
-<td><code>include(router.urls)</code> у <code>urls.py</code>; <code>print(router.urls)</code> покаже всі згенеровані маршрути</td>
+<td><code>404</code> for the whole <code>/api/</code></td>
+<td><code>include(router.urls)</code> in <code>urls.py</code>; <code>print(router.urls)</code> shows all the generated routes</td>
 </tr>
 <tr>
-<td>повільний список</td>
-<td>кількість SQL-запитів: <code>django.db.connection.queries</code> при <code>DEBUG=True</code>; debug toolbar не вбудовується в JSON-відповіді, але працює на сторінках browsable API</td>
+<td>a slow list</td>
+<td>the number of SQL queries: <code>django.db.connection.queries</code> with <code>DEBUG=True</code>; the debug toolbar does not embed itself in JSON responses but works on the browsable API pages</td>
 </tr>
 <tr>
-<td>поле не з'являється у відповіді</td>
-<td>чи є воно у <code>Meta.fields</code>; для <code>source="notebook.title"</code> — чи не <code>None</code> зв'язок (потрібен <code>default=None</code>)</td>
+<td>a field does not appear in the response</td>
+<td>whether it is in <code>Meta.fields</code>; for <code>source="notebook.title"</code>, whether the relation is <code>None</code> (you need <code>default=None</code>)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Browsable API</strong> — найшвидший спосіб налагодження: відкрий <code>/api/notes/</code> у браузері, увійшовши через <code>/accounts/login/</code>, — побачиш відповідь, заголовки й форму для <code>POST</code>.</p>
+<p>The <strong>browsable API</strong> is the fastest way to debug: log in through <code>/accounts/login/</code> and open <code>/api/notes/</code> in a browser. You will see the response, the headers and a form for <code>POST</code>.</p>
 <hr />
 <h2 id="security-implications">Security implications<a class="headerlink" href="#security-implications" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Об'єктний доступ — найважливіше.</strong> Кожен запит до конкретного об'єкта має проходити через перевірку власника / групи. У Notes Chat App цю роль уже виконують selectors з <code>Q(user=user) | Q(group__in=…)</code> — API має використовувати їх, а не <code>Note.objects</code>.</li>
-<li><strong>Власник — з <code>request.user</code>, ніколи з тіла запиту.</strong></li>
-<li><strong>Явні поля</strong> у серіалізаторах; окремі вхідні й вихідні серіалізатори.</li>
-<li><strong>Автентифікація для API:</strong> сесії — для браузера на тому самому домені (з CSRF); токени / JWT — для мобільних і сторонніх клієнтів, лише через HTTPS (Частина VII, <a href="../../07_auth_and_security/owasp_top_10_full/">OWASP Top 10</a>: A01 Broken Access Control, A07 Identification and Authentication Failures).</li>
-<li><strong>Throttling</strong> (<code>DEFAULT_THROTTLE_CLASSES</code>, <code>DEFAULT_THROTTLE_RATES</code>) — обмеження частоти для перебору паролів і скриптів.</li>
-<li><strong>Browsable API у production</strong> можна вимкнути, залишивши лише <code>JSONRenderer</code> у <code>DEFAULT_RENDERER_CLASSES</code>.</li>
+<li><strong>Object access matters most.</strong> Every request to a specific object has to pass an owner or group check. In Notes Chat App the selectors with <code>Q(user=user) | Q(group__in=…)</code> already do this, so the API has to use them and not <code>Note.objects</code>.</li>
+<li><strong>Reading and changing are different rights.</strong> A group member reads a group note, and only the owner changes it.</li>
+<li><strong>The owner comes from <code>request.user</code>, never from the request body.</strong></li>
+<li><strong>Explicit fields</strong> in serializers; separate input and output serializers.</li>
+<li><strong>Authentication for an API:</strong> sessions for a browser on the same domain (with CSRF); tokens or JWT for mobile and third-party clients, only over HTTPS (Part VII, <a href="../../07_auth_and_security/owasp_top_10_full/">OWASP Top 10</a>: A01 Broken Access Control, A07 Identification and Authentication Failures).</li>
+<li><strong>Throttling</strong> (<code>DEFAULT_THROTTLE_CLASSES</code>, <code>DEFAULT_THROTTLE_RATES</code>) limits the rate of password guessing and scripts.</li>
+<li><strong>The browsable API in production</strong> can be turned off by leaving only <code>JSONRenderer</code> in <code>DEFAULT_RENDERER_CLASSES</code>.</li>
 </ul>
 <hr />
 <h2 id="performance-implications">Performance implications<a class="headerlink" href="#performance-implications" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>N+1 у серіалізаторах.</strong> Поле <code>notebook = CharField(source="notebook.title")</code> звертається до зв'язку для <strong>кожної</strong> нотатки. <code>selectors.get_user_notes</code> уже робить <code>select_related('notebook', 'group')</code> і <code>prefetch_related('tags')</code> — тому список з будь-якою кількістю нотаток виконує фіксовану кількість запитів. Детально — <a href="../../03_database_and_orm/query_optimization/">Оптимізація запитів</a>.</li>
-<li><strong>Пагінація.</strong> Список без пагінації віддає всі записи; для великих колекцій — <code>PageNumberPagination</code> або <code>CursorPagination</code> (стабільна при додаванні записів).</li>
-<li><strong>Серіалізація не безкоштовна.</strong> <code>ModelSerializer</code> на тисячах об'єктів помітно повільніший за <code>values()</code>; для важких звітів — окремий selector, що повертає словники.</li>
+<li><strong>N+1 in serializers.</strong> The field <code>notebook = CharField(source="notebook.title")</code> follows the relation for <strong>every</strong> note. <code>selectors.get_user_notes</code> already does <code>select_related('notebook', 'group')</code> and <code>prefetch_related('tags')</code>, so a list with any number of notes runs a fixed number of queries. Details: <a href="../../03_database_and_orm/query_optimization/">Query optimization</a>.</li>
+<li><strong>Pagination.</strong> A list without pagination returns every record; for large collections use <code>PageNumberPagination</code> or <code>CursorPagination</code> (stable when records are being added).</li>
+<li><strong>Serialization is not free.</strong> On thousands of objects a <code>ModelSerializer</code> is noticeably slower than <code>values()</code>; for heavy reports write a separate selector that returns dictionaries.</li>
 </ul>
 <hr />
-<h2 id="архітектурні-наслідки">Архітектурні наслідки<a class="headerlink" href="#архітектурні-наслідки" title="Permanent link">&para;</a></h2>
-<p><strong>Одна модель — три входи.</strong> HTML-views, адмінка і API працюють з тими самими моделями й <strong>тими самими selectors/services</strong>. Правило «view лише координує» тепер означає: і <code>views.py</code>, і <code>api.py</code> — тонкі, логіка — одна.</p>
+<h2 id="architectural-consequences">Architectural consequences<a class="headerlink" href="#architectural-consequences" title="Permanent link">&para;</a></h2>
+<p><strong>One model, three entrances.</strong> HTML views, the admin and the API work with the same models and <strong>the same selectors and services</strong>. The rule "a view only coordinates" now means that both <code>views.py</code> and <code>api.py</code> are thin, and there is one copy of the logic.</p>
 <pre class="mermaid"><code>flowchart TD
     classDef step     fill:#eceff1,stroke:#546e7a,stroke-width:1px,color:#1a1a1a;
     classDef decision fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#1a1a1a;
@@ -6017,9 +6038,9 @@
     classDef error    fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#1a1a1a;
     classDef warning  fill:#fff8e1,stroke:#e65100,stroke-width:2px,color:#1a1a1a;
 
-    B["браузер"] --&gt; VW["views.py&lt;br&gt;HTML, форми"]
-    MOB["мобільний застосунок,&lt;br&gt;JS, бот"] --&gt; API["api.py&lt;br&gt;DRF ViewSet"]
-    ST["персонал"] --&gt; ADM["admin.py"]
+    B["browser"] --&gt; VW["views.py&lt;br&gt;HTML, forms"]
+    MOB["mobile app,&lt;br&gt;JS, bot"] --&gt; API["api.py&lt;br&gt;DRF ViewSet"]
+    ST["staff"] --&gt; ADM["admin.py"]
     VW --&gt; SEL["selectors.py"]
     API --&gt; SEL
     VW --&gt; SRV["services.py"]
@@ -6032,7 +6053,7 @@
     class VW,API,ADM success
     class SEL,SRV warning
     class M decision</code></pre>
-<p><strong>DRF, Django Ninja чи FastAPI</strong> — див. також порівняння в главі <a href="../django_ninja_templates_full/">Django Ninja</a>:</p>
+<p><strong>DRF, Django Ninja or FastAPI</strong> (see also the comparison in the chapter <a href="../django_ninja_templates_full/">Django Ninja</a>):</p>
 <table>
 <thead>
 <tr>
@@ -6044,88 +6065,88 @@
 </thead>
 <tbody>
 <tr>
-<td>Основа</td>
+<td>Base</td>
 <td>Django</td>
 <td>Django</td>
-<td>Starlette, окремо від Django</td>
+<td>Starlette, separate from Django</td>
 </tr>
 <tr>
-<td>Валідація</td>
-<td>серіалізатори</td>
-<td>Pydantic-схеми за типами</td>
+<td>Validation</td>
+<td>serializers</td>
+<td>Pydantic schemas from types</td>
 <td>Pydantic</td>
 </tr>
 <tr>
 <td>CRUD</td>
-<td>ViewSet + роутер</td>
-<td>функції з декораторами</td>
-<td>функції з декораторами</td>
+<td>ViewSet + router</td>
+<td>functions with decorators</td>
+<td>functions with decorators</td>
 </tr>
 <tr>
 <td>OpenAPI / Swagger</td>
-<td>пакет (drf-spectacular)</td>
-<td>з коробки</td>
-<td>з коробки</td>
+<td>a package (drf-spectacular)</td>
+<td>built in</td>
+<td>built in</td>
 </tr>
 <tr>
 <td>Async</td>
-<td>обмежено</td>
-<td>так</td>
-<td>так</td>
+<td>limited</td>
+<td>yes</td>
+<td>yes</td>
 </tr>
 <tr>
-<td>Екосистема</td>
-<td>найбільша: фільтри, JWT, throttling, документація</td>
-<td>менша</td>
-<td>велика, але поза Django</td>
+<td>Ecosystem</td>
+<td>the largest: filters, JWT, throttling, documentation</td>
+<td>smaller</td>
+<td>large, but outside Django</td>
 </tr>
 <tr>
-<td>Коли</td>
-<td>великий Django-проєкт, багато стандартного CRUD, команда знає DRF</td>
-<td>Django-проєкт, хочеться типів і async</td>
-<td>окремий API-сервіс без Django</td>
+<td>When</td>
+<td>a large Django project, a lot of standard CRUD, the team knows DRF</td>
+<td>a Django project where you want types and async</td>
+<td>a separate API service without Django</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="контрольні-питання">Контрольні питання<a class="headerlink" href="#контрольні-питання" title="Permanent link">&para;</a></h2>
+<h2 id="check-yourself">Check yourself<a class="headerlink" href="#check-yourself" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Які дві роботи виконує серіалізатор? Чим <code>Serializer</code> відрізняється від <code>ModelSerializer</code>?</li>
-<li>Що робить <code>APIView.dispatch()</code> до виклику handler-а?</li>
-<li>Чим <code>has_permission()</code> відрізняється від <code>has_object_permission()</code>? Коли друга не викликається?</li>
-<li>Чому в Notes Chat App API краще будувати на <code>viewsets.ViewSet</code> із selectors/services, а не на <code>ModelViewSet</code>?</li>
-<li>Чому чужа нотатка повертає <code>404</code>, а не <code>403</code>?</li>
-<li>Від чого залежить, чи отримає неавтентифікований клієнт <code>401</code> чи <code>403</code>?</li>
-<li>Як <code>select_related</code> у selector-і впливає на швидкість серіалізації списку?</li>
-<li>Коли обрати DRF, а коли — Django Ninja або FastAPI?</li>
+<li>Which two jobs does a serializer do? How does <code>Serializer</code> differ from <code>ModelSerializer</code>?</li>
+<li>What does <code>APIView.dispatch()</code> do before it calls the handler?</li>
+<li>How does <code>has_permission()</code> differ from <code>has_object_permission()</code>? When is the second one not called?</li>
+<li>Why is it better to build the API in Notes Chat App on <code>viewsets.ViewSet</code> with selectors and services than on <code>ModelViewSet</code>?</li>
+<li>Why does someone else's note return <code>404</code> and not <code>403</code>?</li>
+<li>What decides whether an unauthenticated client gets <code>401</code> or <code>403</code>?</li>
+<li>How does <code>select_related</code> in a selector affect the speed of serializing a list?</li>
+<li>When would you choose DRF, and when Django Ninja or FastAPI?</li>
 </ol>
 <details class="success">
-<summary>Відповіді</summary>
+<summary>Answers</summary>
 <ol>
-<li>Перетворення об'єктів у JSON-сумісні дані й перевірка та перетворення вхідних даних. <code>Serializer</code> — поля описуємо самі; <code>ModelSerializer</code> бере їх з моделі й уміє <code>create</code>/<code>update</code>.</li>
-<li>Обгортає <code>HttpRequest</code> у <code>Request</code>, виконує автентифікацію, перевіряє права й throttling; винятки перетворює на відповіді.</li>
-<li>Перша — для дії загалом (до handler-а), друга — для конкретного об'єкта, лише коли handler викликає <code>get_object()</code>. У власних handler-ах без <code>get_object()</code> об'єктну перевірку робить selector.</li>
-<li>Щоб створення й зміни йшли через <code>services</code> (транзакції, перевірка тегів), а читання — через <code>selectors</code> з обмеженням доступу; логіка не дублюється між HTML-views і API.</li>
-<li>Selector не знаходить нотатку поза доступом користувача; <code>404</code> не розкриває, що такий <code>id</code> існує.</li>
-<li>Від першого класу в <code>DEFAULT_AUTHENTICATION_CLASSES</code>: якщо він задає <code>WWW-Authenticate</code> (Basic, Token) — <code>401</code>, інакше (Session) — <code>403</code>.</li>
-<li>Без нього кожна нотатка робить окремий запит за блокнотом (N+1); із ним — один <code>JOIN</code> на весь список.</li>
-<li>DRF — великий Django-проєкт зі стандартним CRUD і потрібною екосистемою; Ninja — Django-проєкт з типами й async; FastAPI — окремий API-сервіс без Django.</li>
+<li>It converts objects to JSON-compatible data, and it checks and converts incoming data. In a <code>Serializer</code> you describe the fields yourself; a <code>ModelSerializer</code> takes them from the model and can <code>create</code> and <code>update</code>.</li>
+<li>It wraps <code>HttpRequest</code> in <code>Request</code>, runs authentication, checks permissions and throttling, and turns exceptions into responses.</li>
+<li>The first is for the action in general (before the handler), the second for a specific object, and only when the handler calls <code>get_object()</code>. In your own handlers without <code>get_object()</code> the selector checks the object.</li>
+<li>So that creation and changes go through <code>services</code> (transactions, the tag check) and reading goes through <code>selectors</code> with access limits; the logic is not duplicated between the HTML views and the API.</li>
+<li>The selector does not find a note outside the user's access; <code>404</code> does not reveal that such an <code>id</code> exists.</li>
+<li>The first class in <code>DEFAULT_AUTHENTICATION_CLASSES</code>: if it sets <code>WWW-Authenticate</code> (Basic, Token), it is <code>401</code>, otherwise (Session) <code>403</code>.</li>
+<li>Without it each note makes a separate query for its notebook (N+1); with it there is one <code>JOIN</code> for the whole list.</li>
+<li>DRF suits a large Django project with standard CRUD that needs the ecosystem; Ninja suits a Django project with types and async; FastAPI suits a separate API service without Django.</li>
 </ol>
 </details>
 <hr />
-<h2 id="що-читати-далі">Що читати далі<a class="headerlink" href="#що-читати-далі" title="Permanent link">&para;</a></h2>
+<h2 id="what-to-read-next">What to read next<a class="headerlink" href="#what-to-read-next" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../django_serializers_full/">Serializers — Transport Layer</a> — Input/Output-серіалізатори, порядок валідації, перетворення помилок домену на HTTP.</li>
-<li><a href="../../07_auth_and_security/permissions_full/">Права доступу</a> і <a href="../../07_auth_and_security/owasp_top_10_full/">OWASP Top 10</a> — IDOR і контроль доступу.</li>
-<li><a href="../../07_auth_and_security/jwt_tokens_full/">JWT і токени для API</a> — вхід для мобільних і сторонніх клієнтів без cookie.</li>
-<li><a href="../django_cache_full/">Кешування в Django</a> — коли API читає те саме знову і знову.</li>
-<li><a href="../../tutorials/10_rest_api/">Крок 10. REST API</a> — той самий API покроково в маршруті Zero to Hero.</li>
-<li><a href="../../08_testing_and_quality/django_testing_full/">Django Testing</a> — <code>APITestCase</code> і тестова база.</li>
-<li><a href="../django_ninja_templates_full/">Django Ninja</a> — альтернативний підхід до API на Django.</li>
-<li>Документація: <a href="https://www.django-rest-framework.org/">Django REST framework</a>, <a href="https://drf-spectacular.readthedocs.io/">drf-spectacular</a>.</li>
+<li><a href="../django_serializers_full/">Serializers — Transport Layer</a>: Input and Output serializers, the order of validation, turning domain errors into HTTP.</li>
+<li><a href="../../07_auth_and_security/permissions_full/">Permissions</a> and <a href="../../07_auth_and_security/owasp_top_10_full/">OWASP Top 10</a>: IDOR and access control.</li>
+<li><a href="../../07_auth_and_security/jwt_tokens_full/">JWT and API tokens</a>: login for mobile and third-party clients without cookies.</li>
+<li><a href="../django_cache_full/">Caching in Django</a>: when the API reads the same thing again and again.</li>
+<li><a href="../../tutorials/10_rest_api/">Step 10. REST API</a>: the same API step by step in the Zero to Hero path.</li>
+<li><a href="../../08_testing_and_quality/django_testing_full/">Django Testing</a>: <code>APITestCase</code> and the test database.</li>
+<li><a href="../django_ninja_templates_full/">Django Ninja</a>: another approach to an API in Django.</li>
+<li>Documentation: <a href="https://www.django-rest-framework.org/">Django REST framework</a>, <a href="https://drf-spectacular.readthedocs.io/">drf-spectacular</a>.</li>
 </ul>
 <hr />
-<p><strong>Далі →</strong> <a href="../django_serializers_full/">Serializers</a> — API працює; тепер докладно про межу між HTTP і доменом: як серіалізатор перевіряє вхід і форматує вихід.</p>
+<p><strong>Next →</strong> <a href="../django_serializers_full/">Serializers</a> — the API works; now a closer look at the boundary between HTTP and the domain: how a serializer checks the input and formats the output.</p>
 
 
 
@@ -6134,6 +6155,9 @@
 
 
 
+
+  
+  
 
 
 

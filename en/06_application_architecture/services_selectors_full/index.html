@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
+        <meta name="description" content="A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Services, Selectors &amp; Serializers — The Business Logic Layer</title>
+        <title>Django services and selectors: move logic out of views</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Services, Selectors &amp; Serializers — The Business Logic Layer">
-<meta property="og:description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
+<meta property="og:title" content="Django services and selectors: move logic out of views">
+<meta property="og:description" content="A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Services, Selectors &amp; Serializers — The Business Logic Layer">
-<meta name="twitter:description" content="What you already have. Dmytro&#x27;s views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…">
+<meta name="twitter:title" content="Django services and selectors: move logic out of views">
+<meta name="twitter:description" content="A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/#chapter", "headline": "Django Services, Selectors & Serializers — The Business Logic Layer", "name": "Django Services, Selectors & Serializers — The Business Logic Layer", "description": "What you already have. Dmytro's views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here…", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Services, Selectors & Serializers — The Business Logic Layer", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/#chapter", "headline": "Django services and selectors: move logic out of views", "name": "Django services and selectors: move logic out of views", "description": "A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django services and selectors: move logic out of views", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/services_selectors_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Services and Selectors
+              Django services and selectors: move logic out of views
             
           </span>
         </div>
@@ -5688,9 +5688,10 @@
   
 
 
-<h1 id="django-services-selectors--serializers--the-business-logic-layer">Django Services, Selectors &amp; Serializers — The Business Logic Layer<a class="headerlink" href="#django-services-selectors--serializers--the-business-logic-layer" title="Permanent link">&para;</a></h1>
+<h1 id="django-services-and-selectors-move-logic-out-of-views">Django services and selectors: move logic out of views<a class="headerlink" href="#django-services-and-selectors-move-logic-out-of-views" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A selector reads data, a service changes it in a transaction, a serializer checks the format, and a view coordinates. One <code>create_note()</code> function then works for a page, an API and a background task, and you can test it without HTTP.</p>
 <p><strong>What you already have.</strong> Dmytro's views do everything: they read notes, validate forms, save, render templates. That is exactly why they have swollen. Here is the map of layers he splits them into: selectors read, services change, the view only coordinates.</p>
 <blockquote>
 <p>This document describes the production architecture of the Django business layer:
@@ -6334,6 +6335,9 @@ View → Service → Selector → ORM. No skipping layers.</p>
 
 
 
+
+  
+  
 
 
 

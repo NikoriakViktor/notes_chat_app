@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the attacks and Django&#x27;s protections. What this page adds: misconceptions about security — what looks like protection but is not…">
+        <meta name="description" content="A hidden button protects nothing, and login_required does not check the owner. Six common Django security mistakes and the code that fixes them.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Common Security Mistakes — Security Misconceptions</title>
+        <title>Django security mistakes: why login_required is not enough</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Common Security Mistakes — Security Misconceptions">
-<meta property="og:description" content="What you already have: the attacks and Django&#x27;s protections. What this page adds: misconceptions about security — what looks like protection but is not…">
+<meta property="og:title" content="Django security mistakes: why login_required is not enough">
+<meta property="og:description" content="A hidden button protects nothing, and login_required does not check the owner. Six common Django security mistakes and the code that fixes them.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Common Security Mistakes — Security Misconceptions">
-<meta name="twitter:description" content="What you already have: the attacks and Django&#x27;s protections. What this page adds: misconceptions about security — what looks like protection but is not…">
+<meta name="twitter:title" content="Django security mistakes: why login_required is not enough">
+<meta name="twitter:description" content="A hidden button protects nothing, and login_required does not check the owner. Six common Django security mistakes and the code that fixes them.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/#chapter", "headline": "Common Security Mistakes — Security Misconceptions", "name": "Common Security Mistakes — Security Misconceptions", "description": "What you already have: the attacks and Django's protections. What this page adds: misconceptions about security — what looks like protection but is not…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Common Security Mistakes — Security Misconceptions", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/#chapter", "headline": "Django security mistakes: why login_required is not enough", "name": "Django security mistakes: why login_required is not enough", "description": "A hidden button protects nothing, and login_required does not check the owner. Six common Django security mistakes and the code that fixes them.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django security mistakes: why login_required is not enough", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_misconceptions_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Common Misconceptions
+              Django security mistakes: why login_required is not enough
             
           </span>
         </div>
@@ -5116,9 +5116,10 @@
   
 
 
-<h1 id="common-security-mistakes--security-misconceptions">Common Security Mistakes — Security Misconceptions<a class="headerlink" href="#common-security-mistakes--security-misconceptions" title="Permanent link">&para;</a></h1>
+<h1 id="django-security-mistakes-why-login_required-is-not-enough">Django security mistakes: why login_required is not enough<a class="headerlink" href="#django-security-mistakes-why-login_required-is-not-enough" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A hidden button does not protect anything: the URL can be opened directly. In the same way <code>@login_required</code> checks only the login, not the owner of the record, and a browser check is easy to bypass. Here are six common Django mistakes and the code that fixes them.</p>
 <p>What you already have: the attacks and Django's protections. What this page adds: <strong>misconceptions about security</strong> — what looks like protection but is not, such as a hidden button or a check only in the template.</p>
 <blockquote>
 <p><strong>Goal:</strong> Dispel common misconceptions about web application security.
@@ -5266,6 +5267,9 @@ For debugging in production, use logs (<code>logging</code>).</p>
 
 
 
+
+  
+  
 
 
 

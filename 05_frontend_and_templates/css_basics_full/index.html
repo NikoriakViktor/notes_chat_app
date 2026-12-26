@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Ти знаєш, як HTML описує структуру сторінки. Тепер — як надати їй вигляду: селектори, каскад, flexbox і адаптивність, на яких пізніше стоїть…">
+        <meta name="description" content="CSS задає вигляд HTML: селектор вибирає елемент, а властивості описують колір, розмір і розташування.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>CSS — Каскадні таблиці стилів — Django</title>
+        <title>Основи CSS: селектори, box model, Flexbox і Grid</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="CSS — Каскадні таблиці стилів — Django">
-<meta property="og:description" content="Що вже є. Ти знаєш, як HTML описує структуру сторінки. Тепер — як надати їй вигляду: селектори, каскад, flexbox і адаптивність, на яких пізніше стоїть…">
+<meta property="og:title" content="Основи CSS: селектори, box model, Flexbox і Grid">
+<meta property="og:description" content="CSS задає вигляд HTML: селектор вибирає елемент, а властивості описують колір, розмір і розташування.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CSS — Каскадні таблиці стилів — Django">
-<meta name="twitter:description" content="Що вже є. Ти знаєш, як HTML описує структуру сторінки. Тепер — як надати їй вигляду: селектори, каскад, flexbox і адаптивність, на яких пізніше стоїть…">
+<meta name="twitter:title" content="Основи CSS: селектори, box model, Flexbox і Grid">
+<meta name="twitter:description" content="CSS задає вигляд HTML: селектор вибирає елемент, а властивості описують колір, розмір і розташування.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/#chapter", "headline": "CSS — Каскадні таблиці стилів", "name": "CSS — Каскадні таблиці стилів", "description": "Що вже є. Ти знаєш, як HTML описує структуру сторінки. Тепер — як надати їй вигляду: селектори, каскад, flexbox і адаптивність, на яких пізніше стоїть…", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина V. Templates і Frontend", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "CSS — Каскадні таблиці стилів", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/#chapter", "headline": "Основи CSS: селектори, box model, Flexbox і Grid", "name": "Основи CSS: селектори, box model, Flexbox і Grid", "description": "CSS задає вигляд HTML: селектор вибирає елемент, а властивості описують колір, розмір і розташування.", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Основи CSS: селектори, box model, Flexbox і Grid", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/css_basics_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CSS основи
+              Основи CSS: селектори, box model, Flexbox і Grid
             
           </span>
         </div>
@@ -6170,9 +6170,10 @@
   
 
 
-<h1 id="css--каскадні-таблиці-стилів">CSS — Каскадні таблиці стилів<a class="headerlink" href="#css--каскадні-таблиці-стилів" title="Permanent link">&para;</a></h1>
+<h1 id="основи-css-селектори-box-model-flexbox-і-grid">Основи CSS: селектори, box model, Flexbox і Grid<a class="headerlink" href="#основи-css-селектори-box-model-flexbox-і-grid" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> CSS задає вигляд HTML: селектор вибирає елемент, а властивості описують колір, розмір і розташування. Для ряду або стовпчика елементів бери Flexbox, для сітки з рядками й колонками – Grid. Якщо стиль не діє, спершу перевір специфічність селектора.</p>
 <p><strong>Що вже є.</strong> Ти знаєш, як HTML описує структуру сторінки. Тепер — як надати їй вигляду: селектори, каскад, flexbox і адаптивність, на яких пізніше стоїть Bootstrap.</p>
 <blockquote>
 <p>CSS (Cascading Style Sheets) визначає <strong>як виглядає</strong> HTML-розмітка.
@@ -7418,6 +7419,9 @@ Sidebar стає вище content — вертикальний стек для �
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Моделі Note, Notebook і Tag зберігаються в PostgreSQL (Частина III), а view вміє прийняти POST-запит (Частина II). Але все, що приходить з…">
+        <meta name="description" content="Форма Django перевіряє дані в is_valid() і складає результат у cleaned_data. Як працюють ModelForm, clean-методи, save(commit=False) і CSRF.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>DJANGO FORMS — Від сирих даних до бази даних</title>
+        <title>Форми Django: ModelForm, валідація, cleaned_data і CSRF</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="DJANGO FORMS — Від сирих даних до бази даних">
-<meta property="og:description" content="Що вже є. Моделі Note, Notebook і Tag зберігаються в PostgreSQL (Частина III), а view вміє прийняти POST-запит (Частина II). Але все, що приходить з…">
+<meta property="og:title" content="Форми Django: ModelForm, валідація, cleaned_data і CSRF">
+<meta property="og:description" content="Форма Django перевіряє дані в is_valid() і складає результат у cleaned_data. Як працюють ModelForm, clean-методи, save(commit=False) і CSRF.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DJANGO FORMS — Від сирих даних до бази даних">
-<meta name="twitter:description" content="Що вже є. Моделі Note, Notebook і Tag зберігаються в PostgreSQL (Частина III), а view вміє прийняти POST-запит (Частина II). Але все, що приходить з…">
+<meta name="twitter:title" content="Форми Django: ModelForm, валідація, cleaned_data і CSRF">
+<meta name="twitter:description" content="Форма Django перевіряє дані в is_valid() і складає результат у cleaned_data. Як працюють ModelForm, clean-методи, save(commit=False) і CSRF.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/#chapter", "headline": "DJANGO FORMS — Від сирих даних до бази даних", "name": "DJANGO FORMS — Від сирих даних до бази даних", "description": "Що вже є. Моделі Note, Notebook і Tag зберігаються в PostgreSQL (Частина III), а view вміє прийняти POST-запит (Частина II). Але все, що приходить з…", "url": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина IV. Forms і Validation", "item": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/"}, {"@type": "ListItem", "position": 3, "name": "DJANGO FORMS — Від сирих даних до бази даних", "item": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/#chapter", "headline": "Форми Django: ModelForm, валідація, cleaned_data і CSRF", "name": "Форми Django: ModelForm, валідація, cleaned_data і CSRF", "description": "Форма Django перевіряє дані в is_valid() і складає результат у cleaned_data. Як працюють ModelForm, clean-методи, save(commit=False) і CSRF.", "url": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Форми в Django: Form, ModelForm, валідація і crispy-forms", "item": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/"}, {"@type": "ListItem", "position": 3, "name": "Форми Django: ModelForm, валідація, cleaned_data і CSRF", "item": "https://nikoriak.dev/notes_chat_app/04_forms_and_validation/django_forms_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Forms
+              Форми Django: ModelForm, валідація, cleaned_data і CSRF
             
           </span>
         </div>
@@ -6678,9 +6678,10 @@
   
 
 
-<h1 id="django-forms--від-сирих-даних-до-бази-даних">DJANGO FORMS — Від сирих даних до бази даних<a class="headerlink" href="#django-forms--від-сирих-даних-до-бази-даних" title="Permanent link">&para;</a></h1>
+<h1 id="форми-django-modelform-валідація-cleaned_data-і-csrf">Форми Django: ModelForm, валідація, cleaned_data і CSRF<a class="headerlink" href="#форми-django-modelform-валідація-cleaned_data-і-csrf" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Форма Django перевіряє дані в <code>is_valid()</code> і складає результат у <code>cleaned_data</code>. <code>ModelForm</code> бере поля з моделі й уміє зберігати запис. Власну перевірку поля пиши в <code>clean_&lt;поле&gt;()</code>, а в HTML-формі з POST не забудь <code>{% csrf_token %}</code>.</p>
 <blockquote>
 <p><strong>Що вже є.</strong> Моделі <code>Note</code>, <code>Notebook</code> і <code>Tag</code> зберігаються в PostgreSQL (<a href="../../03_database_and_orm/">Частина III</a>), а view вміє прийняти POST-запит (<a href="../../02_django_core/views_full/">Частина II</a>). Але все, що приходить з браузера, — це рядки, яким не можна довіряти. Цей розділ — про те, як Дмитро перетворює їх на перевірені Python-об'єкти.</p>
 <p>Форми — це міст між браузером і ORM. Вони перетворюють небезпечні HTTP-рядки
@@ -7955,6 +7956,9 @@ SQL <code>INSERT</code> відбувається лише коли ти сам �
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Стандартна адмінка вже керує нотатками й тегами. Unfold — UI-шар поверх неї на Tailwind CSS, і в Notes Chat App адмінка вже на ньому. Щоб…">
+        <meta name="description" content="Django Unfold змінює вигляд адмінки на сучасний і додає бічне меню, вкладки та дашборд.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Admin + Unfold — Архітектура внутрішніх інструментів</title>
+        <title>Django Unfold: сучасна адмінка, меню, inlines і дашборд</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Django Admin + Unfold — Архітектура внутрішніх інструментів">
-<meta property="og:description" content="Що вже є. Стандартна адмінка вже керує нотатками й тегами. Unfold — UI-шар поверх неї на Tailwind CSS, і в Notes Chat App адмінка вже на ньому. Щоб…">
+<meta property="og:title" content="Django Unfold: сучасна адмінка, меню, inlines і дашборд">
+<meta property="og:description" content="Django Unfold змінює вигляд адмінки на сучасний і додає бічне меню, вкладки та дашборд.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Admin + Unfold — Архітектура внутрішніх інструментів">
-<meta name="twitter:description" content="Що вже є. Стандартна адмінка вже керує нотатками й тегами. Unfold — UI-шар поверх неї на Tailwind CSS, і в Notes Chat App адмінка вже на ньому. Щоб…">
+<meta name="twitter:title" content="Django Unfold: сучасна адмінка, меню, inlines і дашборд">
+<meta name="twitter:description" content="Django Unfold змінює вигляд адмінки на сучасний і додає бічне меню, вкладки та дашборд.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/#chapter", "headline": "Django Admin + Unfold — Архітектура внутрішніх інструментів", "name": "Django Admin + Unfold — Архітектура внутрішніх інструментів", "description": "Що вже є. Стандартна адмінка вже керує нотатками й тегами. Unfold — UI-шар поверх неї на Tailwind CSS, і в Notes Chat App адмінка вже на ньому. Щоб…", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина V. Templates і Frontend", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django Admin + Unfold — Архітектура внутрішніх інструментів", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/#chapter", "headline": "Django Unfold: сучасна адмінка, меню, inlines і дашборд", "name": "Django Unfold: сучасна адмінка, меню, inlines і дашборд", "description": "Django Unfold змінює вигляд адмінки на сучасний і додає бічне меню, вкладки та дашборд.", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django Unfold: сучасна адмінка, меню, inlines і дашборд", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_admin_unfold_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Admin Unfold
+              Django Unfold: сучасна адмінка, меню, inlines і дашборд
             
           </span>
         </div>
@@ -7172,9 +7172,10 @@
   
 
 
-<h1 id="django-admin--unfold--архітектура-внутрішніх-інструментів">Django Admin + Unfold — Архітектура внутрішніх інструментів<a class="headerlink" href="#django-admin--unfold--архітектура-внутрішніх-інструментів" title="Permanent link">&para;</a></h1>
+<h1 id="django-unfold-сучасна-адмінка-меню-inlines-і-дашборд">Django Unfold: сучасна адмінка, меню, inlines і дашборд<a class="headerlink" href="#django-unfold-сучасна-адмінка-меню-inlines-і-дашборд" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Django Unfold змінює вигляд адмінки на сучасний і додає бічне меню, вкладки та дашборд. Встанови <code>django-unfold</code>, постав <code>unfold</code> перед <code>django.contrib.admin</code> в <code>INSTALLED_APPS</code> і успадковуй класи від <code>unfold.admin.ModelAdmin</code>.</p>
 <p><strong>Що вже є.</strong> Стандартна адмінка вже керує нотатками й тегами. Unfold — UI-шар поверх неї на Tailwind CSS, і в Notes Chat App адмінка вже на ньому. Щоб повторити це у своєму проєкті, вистачить § 7; решту розділу можна прочитати пізніше.</p>
 <div class="admonition tip">
 <p class="admonition-title">Подивись на готове</p>
@@ -9259,6 +9260,9 @@ Unfold додає сучасний UI поверх існуючої архіте
 
 
 
+
+  
+  
 
 
 

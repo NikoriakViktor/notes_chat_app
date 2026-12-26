@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Ти вмієш написати статичну сторінку на HTML і CSS. Тепер Дмитро хоче, щоб список нотаток брався з бази: шаблон Django отримує контекст із view…">
+        <meta name="description" content="Шаблон Django – це HTML із тегами й змінними, які заповнює view. Як працюють extends, block, цикли, фільтри, load static і захист від XSS.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Templates</title>
+        <title>Шаблони Django: extends, цикли, фільтри, статичні файли</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Django Templates">
-<meta property="og:description" content="Що вже є. Ти вмієш написати статичну сторінку на HTML і CSS. Тепер Дмитро хоче, щоб список нотаток брався з бази: шаблон Django отримує контекст із view…">
+<meta property="og:title" content="Шаблони Django: extends, цикли, фільтри, статичні файли">
+<meta property="og:description" content="Шаблон Django – це HTML із тегами й змінними, які заповнює view. Як працюють extends, block, цикли, фільтри, load static і захист від XSS.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Templates">
-<meta name="twitter:description" content="Що вже є. Ти вмієш написати статичну сторінку на HTML і CSS. Тепер Дмитро хоче, щоб список нотаток брався з бази: шаблон Django отримує контекст із view…">
+<meta name="twitter:title" content="Шаблони Django: extends, цикли, фільтри, статичні файли">
+<meta name="twitter:description" content="Шаблон Django – це HTML із тегами й змінними, які заповнює view. Як працюють extends, block, цикли, фільтри, load static і захист від XSS.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/#chapter", "headline": "Шаблони Django", "name": "Шаблони Django", "description": "Що вже є. Ти вмієш написати статичну сторінку на HTML і CSS. Тепер Дмитро хоче, щоб список нотаток брався з бази: шаблон Django отримує контекст із view…", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина V. Templates і Frontend", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Шаблони Django", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/#chapter", "headline": "Шаблони Django: extends, цикли, фільтри, статичні файли", "name": "Шаблони Django: extends, цикли, фільтри, статичні файли", "description": "Шаблон Django – це HTML із тегами й змінними, які заповнює view. Як працюють extends, block, цикли, фільтри, load static і захист від XSS.", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Шаблони Django: extends, цикли, фільтри, статичні файли", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/django_templates_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Templates
+              Шаблони Django: extends, цикли, фільтри, статичні файли
             
           </span>
         </div>
@@ -5396,9 +5396,10 @@
   
 
 
-<h1 id="шаблони-django">Шаблони Django<a class="headerlink" href="#шаблони-django" title="Permanent link">&para;</a></h1>
+<h1 id="шаблони-django-extends-цикли-фільтри-статичні-файли">Шаблони Django: extends, цикли, фільтри, статичні файли<a class="headerlink" href="#шаблони-django-extends-цикли-фільтри-статичні-файли" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Шаблон Django – це HTML із тегами <code>{% %}</code> і змінними <code>{{ }}</code>, які заповнює view. Спільну сторінку винось у <code>base.html</code> і підключай через <code>{% extends 'base.html' %}</code>, а CSS і JS – через <code>{% load static %}</code>. Дані Django екранує сам, і це захищає від XSS.</p>
 <p><strong>Що вже є.</strong> Ти вмієш написати статичну сторінку на HTML і CSS. Тепер Дмитро хоче, щоб список нотаток брався з бази: шаблон Django отримує контекст із view і перетворює його на HTML.</p>
 <p>Цей матеріал розкриває рівень представлення (Presentation Layer) у Django з точки зору системної архітектури. Шаблони в Django — це не просто HTML-файли; це потужний механізм обробки та інтерполяції даних.</p>
 <h2 id="1-основний-механізм-core-mechanism">1. Основний механізм (Core Mechanism)<a class="headerlink" href="#1-основний-механізм-core-mechanism" title="Permanent link">&para;</a></h2>
@@ -5598,6 +5599,9 @@
 
 
 
+
+  
+  
 
 
 

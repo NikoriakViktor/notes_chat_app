@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо base.html і Bootstrap 5, щоб…">
+        <meta name="description" content="Django сам збирає HTML на сервері з шаблонів, а Bootstrap 5 дає готовий вигляд, тож для першого застосунку React не потрібен.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Частина V. Templates і Frontend — Django</title>
+        <title>Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Частина V. Templates і Frontend — Django">
-<meta property="og:description" content="Де ми в історії. Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо base.html і Bootstrap 5, щоб…">
+<meta property="og:title" content="Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка">
+<meta property="og:description" content="Django сам збирає HTML на сервері з шаблонів, а Bootstrap 5 дає готовий вигляд, тож для першого застосунку React не потрібен.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Частина V. Templates і Frontend — Django">
-<meta name="twitter:description" content="Де ми в історії. Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо base.html і Bootstrap 5, щоб…">
+<meta name="twitter:title" content="Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка">
+<meta name="twitter:description" content="Django сам збирає HTML на сервері з шаблонів, а Bootstrap 5 дає готовий вигляд, тож для першого застосунку React не потрібен.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/#chapter", "headline": "Частина V. Templates і Frontend", "name": "Частина V. Templates і Frontend", "description": "Де ми в історії. Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо base.html і Bootstrap 5, щоб…", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина V. Templates і Frontend", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/#chapter", "headline": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "description": "Django сам збирає HTML на сервері з шаблонів, а Bootstrap 5 дає готовий вигляд, тож для першого застосунку React не потрібен.", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка
             
           </span>
         </div>
@@ -4981,9 +4981,10 @@
   
 
 
-<h1 id="частина-v-templates-і-frontend">Частина V. Templates і Frontend<a class="headerlink" href="#частина-v-templates-і-frontend" title="Permanent link">&para;</a></h1>
+<h1 id="фронтенд-у-django-шаблони-html-css-bootstrap-5-адмінка">Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка<a class="headerlink" href="#фронтенд-у-django-шаблони-html-css-bootstrap-5-адмінка" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Django сам збирає HTML на сервері з шаблонів, а Bootstrap 5 дає готовий вигляд, тож для першого застосунку React не потрібен. Частина веде від HTML і CSS до успадкування шаблонів, адаптивної сітки, адмінки й дизайну.</p>
 <p><strong>Де ми в історії.</strong> Нотатки вже зберігаються, але сторінки сирі й незручні на телефоні. Дмитро збирає шаблони навколо <code>base.html</code> і Bootstrap 5, щоб застосунком було зручно користуватися не лише йому, а згодом і мамі.</p>
 <p>Django Template Language (DTL) перетворює Python-контекст на HTML. Bootstrap 5 дає готову UI-систему. Ця частина охоплює весь frontend-стек Notes Chat App: від <code>base.html</code> до WebSocket JS-клієнта.</p>
 <p><strong>Передумови:</strong> Частина II (Django Core).
@@ -5177,6 +5178,9 @@
 
 
 
+
+  
+  
 
 
 

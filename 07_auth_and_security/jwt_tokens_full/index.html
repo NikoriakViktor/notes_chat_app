@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: сесії й права для браузера. Що додає ця сторінка: токен замість cookie — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і…">
+        <meta name="description" content="JWT – це підписаний токен для входу в API без cookie. Як додати simplejwt до Django REST Framework: access, refresh, запити curl, тести й помилки.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>JWT і токени для API — Django</title>
+        <title>JWT у Django REST Framework: автентифікація і права доступу</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="JWT і токени для API — Django">
-<meta property="og:description" content="Що вже є: сесії й права для браузера. Що додає ця сторінка: токен замість cookie — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і…">
+<meta property="og:title" content="JWT у Django REST Framework: автентифікація і права доступу">
+<meta property="og:description" content="JWT – це підписаний токен для входу в API без cookie. Як додати simplejwt до Django REST Framework: access, refresh, запити curl, тести й помилки.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JWT і токени для API — Django">
-<meta name="twitter:description" content="Що вже є: сесії й права для браузера. Що додає ця сторінка: токен замість cookie — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і…">
+<meta name="twitter:title" content="JWT у Django REST Framework: автентифікація і права доступу">
+<meta name="twitter:description" content="JWT – це підписаний токен для входу в API без cookie. Як додати simplejwt до Django REST Framework: access, refresh, запити curl, тести й помилки.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/#chapter", "headline": "JWT і токени для API", "name": "JWT і токени для API", "description": "Що вже є: сесії й права для браузера. Що додає ця сторінка: токен замість cookie — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і…", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VII. Authentication і Security", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "JWT і токени для API", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/#chapter", "headline": "JWT у Django REST Framework: автентифікація і права доступу", "name": "JWT у Django REST Framework: автентифікація і права доступу", "description": "JWT – це підписаний токен для входу в API без cookie. Як додати simplejwt до Django REST Framework: access, refresh, запити curl, тести й помилки.", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Безпека Django: вхід, сесії, права, JWT і OWASP Top 10", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "JWT у Django REST Framework: автентифікація і права доступу", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/jwt_tokens_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              JWT і токени для API
+              JWT у Django REST Framework: автентифікація і права доступу
             
           </span>
         </div>
@@ -5448,9 +5448,10 @@
   
 
 
-<h1 id="jwt-і-токени-для-api">JWT і токени для API<a class="headerlink" href="#jwt-і-токени-для-api" title="Permanent link">&para;</a></h1>
+<h1 id="jwt-у-django-rest-framework-автентифікація-і-права-доступу">JWT у Django REST Framework: автентифікація і права доступу<a class="headerlink" href="#jwt-у-django-rest-framework-автентифікація-і-права-доступу" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> JWT – це підписаний токен, з яким мобільний застосунок входить в API без cookie. У Django REST Framework його додає <code>djangorestframework-simplejwt</code>: клієнт отримує короткий access і довгий refresh, а кожен запит надсилає із заголовком <code>Authorization: Bearer</code>.</p>
 <p>Що вже є: сесії й права для браузера. Що додає ця сторінка: <strong>токен замість cookie</strong> — для клієнтів без браузера, як-от мобільний застосунок Тараса. CSRF і XSS тут лише згадуються; що це за атаки, пояснюють <a href="../django_security_architecture_full/">Архітектура безпеки</a> і <a href="../security_foundations_full/">Основи безпеки</a> далі в цій частині.</p>
 <blockquote>
 <p><strong>Для кого:</strong> читачі, які вже мають REST API на DRF (<a href="../../06_application_architecture/drf_rest_api_full/">REST API: Django REST Framework</a>) з входом через сесію і хочуть відкрити його мобільному застосунку, боту чи фронтенду на іншому домені.</p>
@@ -5866,6 +5867,9 @@
 
 
 
+
+  
+  
 
 
 

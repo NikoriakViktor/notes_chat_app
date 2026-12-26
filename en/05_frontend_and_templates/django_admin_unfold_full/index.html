@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
+        <meta name="description" content="Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Admin + Unfold — Internal Tools Architecture</title>
+        <title>Django admin customization with Unfold: sidebar and inlines</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Admin + Unfold — Internal Tools Architecture">
-<meta property="og:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
+<meta property="og:title" content="Django admin customization with Unfold: sidebar and inlines">
+<meta property="og:description" content="Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Admin + Unfold — Internal Tools Architecture">
-<meta name="twitter:description" content="What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…">
+<meta name="twitter:title" content="Django admin customization with Unfold: sidebar and inlines">
+<meta name="twitter:description" content="Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/#chapter", "headline": "Django Admin + Unfold — Internal Tools Architecture", "name": "Django Admin + Unfold — Internal Tools Architecture", "description": "What you already have. The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django Admin + Unfold — Internal Tools Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/#chapter", "headline": "Django admin customization with Unfold: sidebar and inlines", "name": "Django admin customization with Unfold: sidebar and inlines", "description": "Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django admin customization with Unfold: sidebar and inlines", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_unfold_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Admin Unfold
+              Django admin customization with Unfold: sidebar and inlines
             
           </span>
         </div>
@@ -7172,9 +7172,10 @@
   
 
 
-<h1 id="django-admin--unfold--internal-tools-architecture">Django Admin + Unfold — Internal Tools Architecture<a class="headerlink" href="#django-admin--unfold--internal-tools-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="django-admin-customization-with-unfold-sidebar-and-inlines">Django admin customization with Unfold: sidebar and inlines<a class="headerlink" href="#django-admin-customization-with-unfold-sidebar-and-inlines" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Django Unfold gives the admin a modern look and adds a sidebar, tabs and a dashboard. Install <code>django-unfold</code>, put <code>unfold</code> before <code>django.contrib.admin</code> in <code>INSTALLED_APPS</code> and inherit your classes from <code>unfold.admin.ModelAdmin</code>.</p>
 <p><strong>What you already have.</strong> The standard admin already manages notes and tags. Unfold is a UI layer on top of it built with Tailwind CSS, and the Notes Chat App admin already runs on it. To repeat this in your own project, § 7 is enough; the rest of the chapter can wait.</p>
 <div class="admonition tip">
 <p class="admonition-title">See the finished version</p>
@@ -9259,6 +9260,9 @@ directly into the parent object's edit form.</p>
 
 
 
+
+  
+  
 
 
 

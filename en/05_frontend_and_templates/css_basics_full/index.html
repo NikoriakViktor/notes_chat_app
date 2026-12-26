@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and…">
+        <meta name="description" content="CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>CSS — Cascading Style Sheets — Django</title>
+        <title>CSS basics: selectors, box model, Flexbox vs Grid</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="CSS — Cascading Style Sheets — Django">
-<meta property="og:description" content="What you already have. You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and…">
+<meta property="og:title" content="CSS basics: selectors, box model, Flexbox vs Grid">
+<meta property="og:description" content="CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CSS — Cascading Style Sheets — Django">
-<meta name="twitter:description" content="What you already have. You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and…">
+<meta name="twitter:title" content="CSS basics: selectors, box model, Flexbox vs Grid">
+<meta name="twitter:description" content="CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/#chapter", "headline": "CSS — Cascading Style Sheets", "name": "CSS — Cascading Style Sheets", "description": "What you already have. You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "CSS — Cascading Style Sheets", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/#chapter", "headline": "CSS basics: selectors, box model, Flexbox vs Grid", "name": "CSS basics: selectors, box model, Flexbox vs Grid", "description": "CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "CSS basics: selectors, box model, Flexbox vs Grid", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/css_basics_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CSS Basics
+              CSS basics: selectors, box model, Flexbox vs Grid
             
           </span>
         </div>
@@ -6170,9 +6170,10 @@
   
 
 
-<h1 id="css--cascading-style-sheets">CSS — Cascading Style Sheets<a class="headerlink" href="#css--cascading-style-sheets" title="Permanent link">&para;</a></h1>
+<h1 id="css-basics-selectors-box-model-flexbox-vs-grid">CSS basics: selectors, box model, Flexbox vs Grid<a class="headerlink" href="#css-basics-selectors-box-model-flexbox-vs-grid" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> CSS sets the look of HTML: a selector picks an element, and properties describe its colour, size and position. Use Flexbox for one row or column of items and Grid for a layout with rows and columns. If a style does not work, check the specificity first.</p>
 <p><strong>What you already have.</strong> You know how HTML describes the structure of a page. Now, how to give it a look: selectors, the cascade, flexbox and responsiveness, which Bootstrap later builds on.</p>
 <blockquote>
 <p>CSS (Cascading Style Sheets) defines <strong>how HTML markup looks</strong>.
@@ -7418,6 +7419,9 @@ That is why the Bootstrap CDN is included in <code>&lt;head&gt;</code> — the b
 
 
 
+
+  
+  
 
 
 

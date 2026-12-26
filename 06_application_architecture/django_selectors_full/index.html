@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у selectors.py як…">
+        <meta name="description" content="Selector – це функція, яка читає дані й нічого не змінює. Як зібрати в selectors.py фільтри, права доступу та select_related і прибрати N+1.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Selectors — Шар читання даних</title>
+        <title>Selectors у Django: де тримати запити до бази</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Django Selectors — Шар читання даних">
-<meta property="og:description" content="Що вже є. Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у selectors.py як…">
+<meta property="og:title" content="Selectors у Django: де тримати запити до бази">
+<meta property="og:description" content="Selector – це функція, яка читає дані й нічого не змінює. Як зібрати в selectors.py фільтри, права доступу та select_related і прибрати N+1.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Selectors — Шар читання даних">
-<meta name="twitter:description" content="Що вже є. Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у selectors.py як…">
+<meta name="twitter:title" content="Selectors у Django: де тримати запити до бази">
+<meta name="twitter:description" content="Selector – це функція, яка читає дані й нічого не змінює. Як зібрати в selectors.py фільтри, права доступу та select_related і прибрати N+1.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/#chapter", "headline": "Django Selectors — Шар читання даних", "name": "Django Selectors — Шар читання даних", "description": "Що вже є. Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у selectors.py як…", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VI. Архітектура застосунку", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Selectors — Шар читання даних", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/#chapter", "headline": "Selectors у Django: де тримати запити до бази", "name": "Selectors у Django: де тримати запити до бази", "description": "Selector – це функція, яка читає дані й нічого не змінює. Як зібрати в selectors.py фільтри, права доступу та select_related і прибрати N+1.", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Архітектура Django-застосунку: services, selectors, API, Celery", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Selectors у Django: де тримати запити до бази", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/django_selectors_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Selectors (поглиблено)
+              Selectors у Django: де тримати запити до бази
             
           </span>
         </div>
@@ -5412,9 +5412,10 @@
   
 
 
-<h1 id="django-selectors--шар-читання-даних">Django Selectors — Шар читання даних<a class="headerlink" href="#django-selectors--шар-читання-даних" title="Permanent link">&para;</a></h1>
+<h1 id="selectors-у-django-де-тримати-запити-до-бази">Selectors у Django: де тримати запити до бази<a class="headerlink" href="#selectors-у-django-де-тримати-запити-до-бази" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Selector – це функція в <code>selectors.py</code>, яка читає дані й нічого не змінює. Вона збирає в одному місці фільтри, права доступу та <code>select_related()</code>, тож однаковий запит не повторюється у views, а проблему N+1 виправляють один раз.</p>
 <p><strong>Що вже є.</strong> Зміни даних уже живуть у services. Лишилися читання: однакові запити до нотаток розкидано по views. Тут Дмитро збирає їх у <code>selectors.py</code> як іменовані запити.</p>
 <blockquote>
 <p><code>selectors.py</code> — це окремий файл у кожному Django app,
@@ -5909,6 +5910,9 @@ Selector — це <strong>іменований, перевикористовув
 
 
 
+
+  
+  
 
 
 

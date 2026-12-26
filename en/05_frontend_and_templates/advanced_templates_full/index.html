@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Dmytro&#x27;s templates already show notes from the database and extend base.html. Here is the production level: shared data in every…">
+        <meta name="description" content="How to write a custom template tag in templatetags&#x2f;, add a variable to every template with a context processor and update a page with HTMX.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Advanced Django Templates — Production-Grade Architecture</title>
+        <title>Django custom template tags, context processors and HTMX</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Advanced Django Templates — Production-Grade Architecture">
-<meta property="og:description" content="What you already have. Dmytro&#x27;s templates already show notes from the database and extend base.html. Here is the production level: shared data in every…">
+<meta property="og:title" content="Django custom template tags, context processors and HTMX">
+<meta property="og:description" content="How to write a custom template tag in templatetags/, add a variable to every template with a context processor and update a page with HTMX.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Advanced Django Templates — Production-Grade Architecture">
-<meta name="twitter:description" content="What you already have. Dmytro&#x27;s templates already show notes from the database and extend base.html. Here is the production level: shared data in every…">
+<meta name="twitter:title" content="Django custom template tags, context processors and HTMX">
+<meta name="twitter:description" content="How to write a custom template tag in templatetags/, add a variable to every template with a context processor and update a page with HTMX.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/#chapter", "headline": "Advanced Django Templates — Production-Grade Architecture", "name": "Advanced Django Templates — Production-Grade Architecture", "description": "What you already have. Dmytro's templates already show notes from the database and extend base.html. Here is the production level: shared data in every…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Advanced Django Templates — Production-Grade Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/#chapter", "headline": "Django custom template tags, context processors and HTMX", "name": "Django custom template tags, context processors and HTMX", "description": "How to write a custom template tag in templatetags/, add a variable to every template with a context processor and update a page with HTMX.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django custom template tags, context processors and HTMX", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/advanced_templates_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Advanced Templates
+              Django custom template tags, context processors and HTMX
             
           </span>
         </div>
@@ -6268,9 +6268,10 @@
   
 
 
-<h1 id="advanced-django-templates--production-grade-architecture">Advanced Django Templates — Production-Grade Architecture<a class="headerlink" href="#advanced-django-templates--production-grade-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="django-custom-template-tags-context-processors-and-htmx">Django custom template tags, context processors and HTMX<a class="headerlink" href="#django-custom-template-tags-context-processors-and-htmx" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Write a custom template tag in <code>templatetags/</code> when many pages need the same logic. A context processor adds a variable to every template, and HTMX updates a part of the page without a reload. This chapter has full examples of all three.</p>
 <p><strong>What you already have.</strong> Dmytro's templates already show notes from the database and extend <code>base.html</code>. Here is the production level: shared data in every template, custom tags, crispy-forms and static asset building. The Bootstrap classes in the examples are explained in the next chapter, <a href="../bootstrap_5_full/">Bootstrap 5</a>, and the sections on Vite, HTMX and the SaaS dashboard can wait until you need them.</p>
 <blockquote>
 <p>A continuation of the <a href="../django_templates_full/">Django Templates</a> chapter; HTML responses through Django Ninja are in <a href="../../06_application_architecture/django_ninja_templates_full/">Part VI</a>.
@@ -7950,6 +7951,9 @@ Custom Tags let you extend DTL safely: logic in Python, presentation in the temp
 
 
 
+
+  
+  
 
 
 

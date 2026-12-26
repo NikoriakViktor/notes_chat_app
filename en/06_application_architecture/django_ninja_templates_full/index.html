@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style…">
+        <meta name="description" content="Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Ninja + Rendering Architecture</title>
+        <title>Django Ninja vs DRF: JSON API, schemas and HTML responses</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Ninja + Rendering Architecture">
-<meta property="og:description" content="What you already have. You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style…">
+<meta property="og:title" content="Django Ninja vs DRF: JSON API, schemas and HTML responses">
+<meta property="og:description" content="Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Ninja + Rendering Architecture">
-<meta name="twitter:description" content="What you already have. You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style…">
+<meta name="twitter:title" content="Django Ninja vs DRF: JSON API, schemas and HTML responses">
+<meta name="twitter:description" content="Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/#chapter", "headline": "Django Ninja + Rendering Architecture", "name": "Django Ninja + Rendering Architecture", "description": "What you already have. You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style…", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Ninja + Rendering Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/#chapter", "headline": "Django Ninja vs DRF: JSON API, schemas and HTML responses", "name": "Django Ninja vs DRF: JSON API, schemas and HTML responses", "description": "Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Ninja vs DRF: JSON API, schemas and HTML responses", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_ninja_templates_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Ninja
+              Django Ninja vs DRF: JSON API, schemas and HTML responses
             
           </span>
         </div>
@@ -5946,9 +5946,10 @@
   
 
 
-<h1 id="django-ninja--rendering-architecture">Django Ninja + Rendering Architecture<a class="headerlink" href="#django-ninja--rendering-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="django-ninja-vs-drf-json-api-schemas-and-html-responses">Django Ninja vs DRF: JSON API, schemas and HTML responses<a class="headerlink" href="#django-ninja-vs-drf-json-api-schemas-and-html-responses" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Django Ninja adds a FastAPI-style API to Django: Python types, Pydantic and ready Swagger docs. DRF has more ready ViewSets, filters and extensions, while Ninja is shorter and supports async. Choose Ninja for a new typed API and DRF for large typical CRUD.</p>
 <p><strong>What you already have.</strong> You have seen an API on DRF on top of selectors and services. Django Ninja is another way to do the same, in the FastAPI style: type hints and Pydantic. This is also a "for later" chapter: it is useful if you are choosing between DRF and Ninja. Dmytro builds the same notes API on FastAPI in the <a href="https://nikoriak.dev/news_hub/notes_tutorial/">FastAPI book</a>.</p>
 <blockquote>
 <p>Django Ninja is a fast API framework on top of Django built around Python type hints.
@@ -7269,6 +7270,9 @@ This is not a Python bug — it is the correct behavior of the Django ORM. A Que
 
 
 
+
+  
+  
 
 
 

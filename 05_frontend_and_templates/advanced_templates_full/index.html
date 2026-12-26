@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Шаблони Дмитра вже показують нотатки з бази й успадковують base.html. Тут — production-рівень: спільні дані в кожному шаблоні, власні теги…">
+        <meta name="description" content="Власний тег шаблону пишуть у templatetags&#x2f;, якщо та сама логіка потрібна на багатьох сторінках.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Advanced Django Templates — Архітектура Production-рівня</title>
+        <title>Django template tags, context processors і HTMX: приклади</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Advanced Django Templates — Архітектура Production-рівня">
-<meta property="og:description" content="Що вже є. Шаблони Дмитра вже показують нотатки з бази й успадковують base.html. Тут — production-рівень: спільні дані в кожному шаблоні, власні теги…">
+<meta property="og:title" content="Django template tags, context processors і HTMX: приклади">
+<meta property="og:description" content="Власний тег шаблону пишуть у templatetags/, якщо та сама логіка потрібна на багатьох сторінках.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Advanced Django Templates — Архітектура Production-рівня">
-<meta name="twitter:description" content="Що вже є. Шаблони Дмитра вже показують нотатки з бази й успадковують base.html. Тут — production-рівень: спільні дані в кожному шаблоні, власні теги…">
+<meta name="twitter:title" content="Django template tags, context processors і HTMX: приклади">
+<meta name="twitter:description" content="Власний тег шаблону пишуть у templatetags/, якщо та сама логіка потрібна на багатьох сторінках.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/#chapter", "headline": "Advanced Django Templates — Архітектура Production-рівня", "name": "Advanced Django Templates — Архітектура Production-рівня", "description": "Що вже є. Шаблони Дмитра вже показують нотатки з бази й успадковують base.html. Тут — production-рівень: спільні дані в кожному шаблоні, власні теги…", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина V. Templates і Frontend", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Advanced Django Templates — Архітектура Production-рівня", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/#chapter", "headline": "Django template tags, context processors і HTMX: приклади", "name": "Django template tags, context processors і HTMX: приклади", "description": "Власний тег шаблону пишуть у templatetags/, якщо та сама логіка потрібна на багатьох сторінках.", "url": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Фронтенд у Django: шаблони, HTML, CSS, Bootstrap 5, адмінка", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django template tags, context processors і HTMX: приклади", "item": "https://nikoriak.dev/notes_chat_app/05_frontend_and_templates/advanced_templates_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Advanced Templates
+              Django template tags, context processors і HTMX: приклади
             
           </span>
         </div>
@@ -6268,9 +6268,10 @@
   
 
 
-<h1 id="advanced-django-templates--архітектура-production-рівня">Advanced Django Templates — Архітектура Production-рівня<a class="headerlink" href="#advanced-django-templates--архітектура-production-рівня" title="Permanent link">&para;</a></h1>
+<h1 id="django-template-tags-context-processors-і-htmx-приклади">Django template tags, context processors і HTMX: приклади<a class="headerlink" href="#django-template-tags-context-processors-і-htmx-приклади" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Власний тег шаблону пишуть у <code>templatetags/</code>, якщо та сама логіка потрібна на багатьох сторінках. Context processor додає змінну в кожен шаблон, а HTMX оновлює частину сторінки без перезавантаження. Тут є повні приклади всіх трьох.</p>
 <p><strong>Що вже є.</strong> Шаблони Дмитра вже показують нотатки з бази й успадковують <code>base.html</code>. Тут — production-рівень: спільні дані в кожному шаблоні, власні теги, crispy-forms і збирання статики. Класи Bootstrap у прикладах пояснено в наступному розділі, <a href="../bootstrap_5_full/">Bootstrap 5</a>, а розділи про Vite, HTMX і SaaS-дашборд можна відкласти до моменту, коли знадобляться.</p>
 <blockquote>
 <p>Продовження розділу <a href="../django_templates_full/">Django Templates</a>; HTML-відповіді через Django Ninja — у <a href="../../06_application_architecture/django_ninja_templates_full/">Частині VI</a>.
@@ -7950,6 +7951,9 @@ Custom Tags дозволяють розширити DTL безпечно: лог
 
 
 
+
+  
+  
 
 
 

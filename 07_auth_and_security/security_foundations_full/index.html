@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: перелік захистів Django і налаштування, які їх вмикають. Що додає ця сторінка: мислення атакера — CIA, межа довіри, поверхня атаки, ешелонована…">
+        <meta name="description" content="Основа веббезпеки – не довіряти даним, які прийшли ззовні, і мати кілька рівнів захисту.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Основи Безпеки Вебзастосунків — Security Foundations</title>
+        <title>Що таке CSRF, XSS і хешування паролів: основи веббезпеки</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Основи Безпеки Вебзастосунків — Security Foundations">
-<meta property="og:description" content="Що вже є: перелік захистів Django і налаштування, які їх вмикають. Що додає ця сторінка: мислення атакера — CIA, межа довіри, поверхня атаки, ешелонована…">
+<meta property="og:title" content="Що таке CSRF, XSS і хешування паролів: основи веббезпеки">
+<meta property="og:description" content="Основа веббезпеки – не довіряти даним, які прийшли ззовні, і мати кілька рівнів захисту.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Основи Безпеки Вебзастосунків — Security Foundations">
-<meta name="twitter:description" content="Що вже є: перелік захистів Django і налаштування, які їх вмикають. Що додає ця сторінка: мислення атакера — CIA, межа довіри, поверхня атаки, ешелонована…">
+<meta name="twitter:title" content="Що таке CSRF, XSS і хешування паролів: основи веббезпеки">
+<meta name="twitter:description" content="Основа веббезпеки – не довіряти даним, які прийшли ззовні, і мати кілька рівнів захисту.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/#chapter", "headline": "Основи Безпеки Вебзастосунків — Security Foundations", "name": "Основи Безпеки Вебзастосунків — Security Foundations", "description": "Що вже є: перелік захистів Django і налаштування, які їх вмикають. Що додає ця сторінка: мислення атакера — CIA, межа довіри, поверхня атаки, ешелонована…", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VII. Authentication і Security", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Основи Безпеки Вебзастосунків — Security Foundations", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/#chapter", "headline": "Що таке CSRF, XSS і хешування паролів: основи веббезпеки", "name": "Що таке CSRF, XSS і хешування паролів: основи веббезпеки", "description": "Основа веббезпеки – не довіряти даним, які прийшли ззовні, і мати кілька рівнів захисту.", "url": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Безпека Django: вхід, сесії, права, JWT і OWASP Top 10", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Що таке CSRF, XSS і хешування паролів: основи веббезпеки", "item": "https://nikoriak.dev/notes_chat_app/07_auth_and_security/security_foundations_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Основи безпеки
+              Що таке CSRF, XSS і хешування паролів: основи веббезпеки
             
           </span>
         </div>
@@ -6428,9 +6428,10 @@
   
 
 
-<h1 id="основи-безпеки-вебзастосунків--security-foundations">Основи Безпеки Вебзастосунків — Security Foundations<a class="headerlink" href="#основи-безпеки-вебзастосунків--security-foundations" title="Permanent link">&para;</a></h1>
+<h1 id="що-таке-csrf-xss-і-хешування-паролів-основи-веббезпеки">Що таке CSRF, XSS і хешування паролів: основи веббезпеки<a class="headerlink" href="#що-таке-csrf-xss-і-хешування-паролів-основи-веббезпеки" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Основа веббезпеки – не довіряти даним, які прийшли ззовні, і мати кілька рівнів захисту. CSRF змушує браузер надіслати запит від імені користувача, XSS запускає чужий скрипт на сторінці. Паролі зберігають лише як повільний хеш, а не MD5.</p>
 <p>Що вже є: перелік захистів Django і налаштування, які їх вмикають. Що додає ця сторінка: <strong>мислення атакера</strong> — CIA, межа довіри, поверхня атаки, ешелонована оборона й атаки, від яких рятують ці налаштування.</p>
 <blockquote>
 <p><strong>Для кого:</strong> Читачі без попередніх знань з кібербезпеки.</p>
@@ -7450,6 +7451,9 @@ flowchart TD
 
 
 
+
+  
+  
 
 
 

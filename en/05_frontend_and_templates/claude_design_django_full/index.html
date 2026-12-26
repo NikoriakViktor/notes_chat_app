@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The previous chapter, &quot;From mockup to template&quot;, showed the map of tools. Here we look at one tool in detail: Claude Design, where you describe an…">
+        <meta name="description" content="Claude Design draws an interface from a description in words. Ready prompts for pages and forms, moving the design into Django templates and a checklist.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Claude Design → Django: from prompt to template</title>
+        <title>Claude Design for Django: prompts for pages, forms, templates</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Claude Design → Django: from prompt to template">
-<meta property="og:description" content="The previous chapter, &quot;From mockup to template&quot;, showed the map of tools. Here we look at one tool in detail: Claude Design, where you describe an…">
+<meta property="og:title" content="Claude Design for Django: prompts for pages, forms, templates">
+<meta property="og:description" content="Claude Design draws an interface from a description in words. Ready prompts for pages and forms, moving the design into Django templates and a checklist.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude Design → Django: from prompt to template">
-<meta name="twitter:description" content="The previous chapter, &quot;From mockup to template&quot;, showed the map of tools. Here we look at one tool in detail: Claude Design, where you describe an…">
+<meta name="twitter:title" content="Claude Design for Django: prompts for pages, forms, templates">
+<meta name="twitter:description" content="Claude Design draws an interface from a description in words. Ready prompts for pages and forms, moving the design into Django templates and a checklist.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/#chapter", "headline": "Claude Design → Django: from prompt to template", "name": "Claude Design → Django: from prompt to template", "description": "The previous chapter, \"From mockup to template\", showed the map of tools. Here we look at one tool in detail: Claude Design, where you describe an…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Claude Design → Django: from prompt to template", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/#chapter", "headline": "Claude Design for Django: prompts for pages, forms, templates", "name": "Claude Design for Django: prompts for pages, forms, templates", "description": "Claude Design draws an interface from a description in words. Ready prompts for pages and forms, moving the design into Django templates and a checklist.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Claude Design for Django: prompts for pages, forms, templates", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/claude_design_django_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Claude Design → Django
+              Claude Design for Django: prompts for pages, forms, templates
             
           </span>
         </div>
@@ -5838,9 +5838,10 @@
   
 
 
-<h1 id="claude-design--django-from-prompt-to-template">Claude Design → Django: from prompt to template<a class="headerlink" href="#claude-design--django-from-prompt-to-template" title="Permanent link">&para;</a></h1>
+<h1 id="claude-design-for-django-prompts-for-pages-forms-templates">Claude Design for Django: prompts for pages, forms, templates<a class="headerlink" href="#claude-design-for-django-prompts-for-pages-forms-templates" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Claude Design draws an interface from a description in words. To turn the result into a Django template easily, add requirements to the prompt: Bootstrap 5, form field names, error states and a shared <code>base.html</code>. Ready prompts and a checklist are here.</p>
 <blockquote>
 <p>The previous chapter, <a href="../ui_design_tools_full/">"From mockup to template"</a>, showed the map of tools. Here we look at one tool in detail: <strong>Claude Design</strong>, where you describe an interface in words and Claude draws it on a canvas next to the conversation.
 The point of this chapter is not "how to get a pretty picture" but <strong>how to get a design that easily becomes a Django template</strong>: with the right form fields, error states, <code>{% for %}</code> instead of three copies of a card, and <code>{% url %}</code> instead of <code>href="page.html"</code>.
@@ -6537,6 +6538,9 @@ To that end the chapter contains a <strong>prompt library</strong>: prompts for 
 
 
 
+
+  
+  
 
 
 

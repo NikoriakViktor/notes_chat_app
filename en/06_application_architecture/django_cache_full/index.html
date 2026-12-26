@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Dmytro&#x27;s selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is…">
+        <meta name="description" content="How to turn on the cache in Django: CACHES, Redis, cache_page and invalidation after changes. Why personal pages must not be cached, with tests.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Caching in Django</title>
+        <title>Django caching with Redis: cache_page and invalidation</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Caching in Django">
-<meta property="og:description" content="What you already have. Dmytro&#x27;s selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is…">
+<meta property="og:title" content="Django caching with Redis: cache_page and invalidation">
+<meta property="og:description" content="How to turn on the cache in Django: CACHES, Redis, cache_page and invalidation after changes. Why personal pages must not be cached, with tests.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Caching in Django">
-<meta name="twitter:description" content="What you already have. Dmytro&#x27;s selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is…">
+<meta name="twitter:title" content="Django caching with Redis: cache_page and invalidation">
+<meta name="twitter:description" content="How to turn on the cache in Django: CACHES, Redis, cache_page and invalidation after changes. Why personal pages must not be cached, with tests.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/#chapter", "headline": "Caching in Django", "name": "Caching in Django", "description": "What you already have. Dmytro's selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is…", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Caching in Django", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/#chapter", "headline": "Django caching with Redis: cache_page and invalidation", "name": "Django caching with Redis: cache_page and invalidation", "description": "How to turn on the cache in Django: CACHES, Redis, cache_page and invalidation after changes. Why personal pages must not be cached, with tests.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django caching with Redis: cache_page and invalidation", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_cache_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Caching
+              Django caching with Redis: cache_page and invalidation
             
           </span>
         </div>
@@ -5632,9 +5632,10 @@
   
 
 
-<h1 id="caching-in-django">Caching in Django<a class="headerlink" href="#caching-in-django" title="Permanent link">&para;</a></h1>
+<h1 id="django-caching-with-redis-cache_page-and-invalidation">Django caching with Redis: cache_page and invalidation<a class="headerlink" href="#django-caching-with-redis-cache_page-and-invalidation" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A cache keeps a ready result so that the same query does not run every time. Django turns it on with <code>CACHES</code> in the settings, and a server with several processes needs Redis. Do not put <code>@cache_page(60)</code> on personal pages: another user may see someone else's data.</p>
 <p><strong>What you already have.</strong> Dmytro's selectors read the notes, and every request runs the same SQL. While there are three users this is not a problem; here is how and when a cache helps, and how not to show his mother a stale shopping list.</p>
 <blockquote>
 <p><strong>Who it's for:</strong> readers who already have a working application with selectors and services (<a href="../services_selectors_full/">Services and Selectors</a>) and see the same heavy work repeated on every request.</p>
@@ -6245,6 +6246,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write…">
+        <meta name="description" content="The Django admin is a ready panel for your data at &#x2f;admin&#x2f;. How to create a superuser, register a model and set up columns, filters and search.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Admin — Administration</title>
+        <title>Django admin tutorial: createsuperuser, list_display, filters</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Admin — Administration">
-<meta property="og:description" content="What you already have. Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write…">
+<meta property="og:title" content="Django admin tutorial: createsuperuser, list_display, filters">
+<meta property="og:description" content="The Django admin is a ready panel for your data at /admin/. How to create a superuser, register a model and set up columns, filters and search.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Admin — Administration">
-<meta name="twitter:description" content="What you already have. Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write…">
+<meta name="twitter:title" content="Django admin tutorial: createsuperuser, list_display, filters">
+<meta name="twitter:description" content="The Django admin is a ready panel for your data at /admin/. How to create a superuser, register a model and set up columns, filters and search.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/#chapter", "headline": "Django Admin — Administration", "name": "Django Admin — Administration", "description": "What you already have. Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write…", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part V. Templates and Frontend", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django Admin — Administration", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/#chapter", "headline": "Django admin tutorial: createsuperuser, list_display, filters", "name": "Django admin tutorial: createsuperuser, list_display, filters", "description": "The Django admin is a ready panel for your data at /admin/. How to create a superuser, register a model and set up columns, filters and search.", "url": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django frontend guide: templates, HTML, CSS and Bootstrap 5", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/"}, {"@type": "ListItem", "position": 3, "name": "Django admin tutorial: createsuperuser, list_display, filters", "item": "https://nikoriak.dev/notes_chat_app/en/05_frontend_and_templates/django_admin_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Admin
+              Django admin tutorial: createsuperuser, list_display, filters
             
           </span>
         </div>
@@ -5128,9 +5128,10 @@
   
 
 
-<h1 id="django-admin--administration">Django Admin — Administration<a class="headerlink" href="#django-admin--administration" title="Permanent link">&para;</a></h1>
+<h1 id="django-admin-tutorial-createsuperuser-list_display-filters">Django admin tutorial: createsuperuser, list_display, filters<a class="headerlink" href="#django-admin-tutorial-createsuperuser-list_display-filters" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The Django admin is a ready panel for working with data at <code>/admin/</code>. Create an administrator with <code>python manage.py createsuperuser</code> and register a model in <code>admin.py</code>. <code>list_display</code> sets the list columns, <code>list_filter</code> the filters and <code>search_fields</code> the search.</p>
 <p><strong>What you already have.</strong> Dmytro built the pages for users himself: templates, forms, Bootstrap. For himself as the administrator he does not have to write anything: Django generates the admin from the models.</p>
 <blockquote>
 <p><strong>Django Admin</strong> is an automatically generated interface for managing the data in the database.
@@ -5281,6 +5282,9 @@ that you never saw while testing as a superuser.</p>
 
 
 
+
+  
+  
 
 
 

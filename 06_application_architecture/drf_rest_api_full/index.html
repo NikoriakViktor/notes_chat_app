@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+        <meta name="description" content="Django REST Framework додає до Django REST API. Перший API крок за кроком: серіалізатор, ViewSet, роутер, права доступу, тести й типові помилки.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>REST API: Django REST Framework</title>
+        <title>Що таке Django REST Framework: перший API і серіалізатор</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="REST API: Django REST Framework">
-<meta property="og:description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+<meta property="og:title" content="Що таке Django REST Framework: перший API і серіалізатор">
+<meta property="og:description" content="Django REST Framework додає до Django REST API. Перший API крок за кроком: серіалізатор, ViewSet, роутер, права доступу, тести й типові помилки.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="REST API: Django REST Framework">
-<meta name="twitter:description" content="Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з&#x27;явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…">
+<meta name="twitter:title" content="Що таке Django REST Framework: перший API і серіалізатор">
+<meta name="twitter:description" content="Django REST Framework додає до Django REST API. Перший API крок за кроком: серіалізатор, ViewSet, роутер, права доступу, тести й типові помилки.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/#chapter", "headline": "Django REST Framework — REST API на Django", "name": "Django REST Framework — REST API на Django", "description": "Що вже є. Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого…", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VI. Архітектура застосунку", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django REST Framework — REST API на Django", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/#chapter", "headline": "Що таке Django REST Framework: перший API і серіалізатор", "name": "Що таке Django REST Framework: перший API і серіалізатор", "description": "Django REST Framework додає до Django REST API. Перший API крок за кроком: серіалізатор, ViewSet, роутер, права доступу, тести й типові помилки.", "url": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Архітектура Django-застосунку: services, selectors, API, Celery", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Що таке Django REST Framework: перший API і серіалізатор", "item": "https://nikoriak.dev/notes_chat_app/06_application_architecture/drf_rest_api_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              REST API: Django REST Framework
+              Що таке Django REST Framework: перший API і серіалізатор
             
           </span>
         </div>
@@ -5410,9 +5410,10 @@
   
 
 
-<h1 id="django-rest-framework--rest-api-на-django">Django REST Framework — REST API на Django<a class="headerlink" href="#django-rest-framework--rest-api-на-django" title="Permanent link">&para;</a></h1>
+<h1 id="що-таке-django-rest-framework-перший-api-і-серіалізатор">Що таке Django REST Framework: перший API і серіалізатор<a class="headerlink" href="#що-таке-django-rest-framework-перший-api-і-серіалізатор" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Django REST Framework (DRF) – це бібліотека, яка додає до Django REST API. Серіалізатор перетворює моделі на JSON і перевіряє вхідні дані, ViewSet описує дії, а роутер створює адреси. Перший API потребує моделі, серіалізатора, ViewSet і одного рядка в <code>urls.py</code>.</p>
 <p><strong>Що вже є.</strong> Selectors і services Дмитра віддають дані HTML-сторінкам. В історії REST API з'явиться пізніше, коли Тарас попросить «Дай мені JSON» для свого мобільного застосунку. Розділ можна прочитати зараз, бо він спирається на ті самі шари, або повернутися після <a href="../../07_auth_and_security/">Частини VII</a>, де пояснено права доступу й токени, які тут уже використовуються.</p>
 <blockquote>
 <p><strong>Для кого:</strong> читачі, які вже мають Django-застосунок з моделями, views і шаблонами (Частини II–V) і хочуть віддати ті самі дані <strong>програмам</strong>: мобільному застосунку, фронтенду на JavaScript, Telegram-боту, дашборду.</p>
@@ -5728,10 +5729,10 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ curl -s -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "Без входу"}' -w "\n%{http_code}\n"
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>{"detail":"Реквізити перевірки достовірності не надані."}
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>403
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$ curl -s -u admin:lesson33-pass -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$ curl -s -u admin:demo1234 -X POST http://127.0.0.1:8000/api/notes/ -H "Content-Type: application/json" -d '{"title": "ok", "priority": 9}' -w "\n%{http_code}\n"
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>{"title":["Заголовок має містити щонайменше 3 символи."],"priority":["\"9\" не є коректним вибором."]}
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>400
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$ curl -s -u admin:lesson33-pass -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>$ curl -s -u admin:demo1234 -X DELETE http://127.0.0.1:8000/api/notes/4/ -o /dev/null -w "%{http_code}\n"
 <a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>204
 </code></pre></div>
 <p>Для навчального проєкту без користувачів цього досить. Для застосунку, де кожна нотатка має власника, — <strong>ні</strong>: <code>Note.objects.all()</code> у ViewSet віддав би кожному всі нотатки. Як це зробити правильно — у наступному розділі.</p>
@@ -5739,7 +5740,7 @@
 <h2 id="приклад-із-notes-chat-app">Приклад із Notes Chat App<a class="headerlink" href="#приклад-із-notes-chat-app" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Стан коду</p>
-<p>REST API — частина Notes Chat App: <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py"><code>notes_app/api.py</code></a>, маршрути в <code>notes_project/urls.py</code>, налаштування <code>REST_FRAMEWORK</code> у <code>notes_project/settings.py</code>, тести <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py"><code>notes_app/tests/test_api.py</code></a> (входять у CI). API побудовано <strong>поверх наявних</strong> <code>selectors.py</code> і <code>services.py</code> — в них нічого не змінено. Вивід і тести нижче — з реальних запусків (Django 5.2.17, DRF 3.18.1, PostgreSQL 16).</p>
+<p>REST API — частина Notes Chat App: <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/api.py"><code>notes_app/api.py</code></a>, маршрути в <code>notes_project/urls.py</code>, налаштування <code>REST_FRAMEWORK</code> у <code>notes_project/settings.py</code>, тести <a href="https://github.com/NikoriakViktor/notes_chat_app/blob/main/notes_app/tests/test_api.py"><code>notes_app/tests/test_api.py</code></a> (входять у CI). API побудовано <strong>поверх наявних</strong> <code>selectors.py</code> і <code>services.py</code> — в них нічого не змінено. Вивід і тести нижче — з реальних запусків (Django 5.2.20, DRF 3.18.3, PostgreSQL 16).</p>
 </div>
 <p>У Notes Chat App вже є все, що потрібно API:</p>
 <table>
@@ -5772,7 +5773,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># notes_app/api.py</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">permissions</span><span class="p">,</span> <span class="n">serializers</span><span class="p">,</span> <span class="n">viewsets</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">action</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span><span class="p">,</span> <span class="n">PermissionDenied</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">selectors</span><span class="p">,</span> <span class="n">services</span>
@@ -5820,8 +5821,13 @@
 <a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a>
 <a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a>    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"post"</span><span class="p">])</span>
 <a id="__codelineno-8-51" name="__codelineno-8-51" href="#__codelineno-8-51"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">pin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">))</span>
-<a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>        <span class="n">note</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_note</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">)</span>
+<a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>        <span class="c1"># Читати групову нотатку може кожен учасник групи, а змінювати — лише власник</span>
+<a id="__codelineno-8-54" name="__codelineno-8-54" href="#__codelineno-8-54"></a>        <span class="c1"># (так само, як у views.note_edit). Без цієї перевірки API обходило б правило HTML-частини.</span>
+<a id="__codelineno-8-55" name="__codelineno-8-55" href="#__codelineno-8-55"></a>        <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">user_id</span> <span class="o">!=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+<a id="__codelineno-8-56" name="__codelineno-8-56" href="#__codelineno-8-56"></a>            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">"Змінювати нотатку може лише її власник."</span><span class="p">)</span>
+<a id="__codelineno-8-57" name="__codelineno-8-57" href="#__codelineno-8-57"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">toggle_pin_note</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<a id="__codelineno-8-58" name="__codelineno-8-58" href="#__codelineno-8-58"></a>        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">NoteOutputSerializer</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div>
 <p>Підключення — у <code>notes_project/settings.py</code> і <code>notes_project/urls.py</code> (фрагменти; у проєкті — з коментарями):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># notes_project/settings.py</span>
@@ -5854,6 +5860,7 @@
 <li><strong><code>viewsets.ViewSet</code>, а не <code>ModelViewSet</code>.</strong> <code>ModelViewSet</code> будує все навколо <code>queryset</code> і <code>serializer.save()</code> — логіка створення потрапила б у серіалізатор, повз <code>services.create_note</code> з його транзакцією й перевіркою тегів. <code>ViewSet</code> з явними <code>list</code>/<code>create</code> лишає правила там, де вони вже є.</li>
 <li><strong>Два серіалізатори.</strong> Вхідний описує, що клієнт <em>може надіслати</em> (без <code>user</code>, <code>group</code>, <code>is_pinned</code>); вихідний — що він <em>побачить</em>. Детально — у главі <a href="../django_serializers_full/">Serializers — Transport Layer</a>.</li>
 <li><strong>Доступ перевіряє selector.</strong> <code>get_note_detail</code> фільтрує <code>Q(user=user) | Q(group__in=user_groups)</code> — чужа нотатка для API просто не існує, тому <code>404</code>, а не <code>403</code>: так клієнт навіть не дізнається, що такий <code>id</code> є.</li>
+<li><strong><code>pin</code> перевіряє ще й власника.</strong> Selector відповідає на питання «чи можна бачити», а групову нотатку бачить кожен учасник групи. Змінювати її може лише власник, тому перед <code>toggle_pin_note()</code> стоїть окрема перевірка. Тут <code>403</code> нічого не розкриває: Боб і так бачить цю нотатку у своєму списку.</li>
 </ul>
 <p>Сценарій: Аліса й Боб у групі «Сім'я»; в Аліси одна особиста й одна групова нотатка. Запити тестовим клієнтом DRF (<code>APIClient</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">client</span> <span class="o">=</span> <span class="n">APIClient</span><span class="p">()</span>
@@ -5861,23 +5868,27 @@
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">bob</span><span class="p">)</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">created</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Нотатка Боба"</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="n">alice</span><span class="o">.</span><span class="n">pk</span><span class="p">},</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">created</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"власник:"</span><span class="p">,</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">)</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">alice</span><span class="p">)</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">])</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">denied</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">shared</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">denied</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">denied</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">created</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Нотатка Боба"</span><span class="p">,</span> <span class="s2">"priority"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">:</span> <span class="n">alice</span><span class="o">.</span><span class="n">pk</span><span class="p">},</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">created</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"власник:"</span><span class="p">,</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">created</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">alice</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/notes/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">])</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>403 {'detail': ErrorDetail(string='Реквізити перевірки достовірності не надані.', code='not_authenticated')}
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>['Список покупок']
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>404 {'detail': ErrorDetail(string='Нотатку не знайдено.', code='not_found')}
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>201 {'id': 3, 'title': 'Нотатка Боба', 'content': '', 'priority': 4, 'priority_label': '🔴 Терміново', 'is_pinned': False, 'notebook': None}
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>власник: bob
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>['Список покупок', 'Особиста нотатка Аліси']
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>True
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>403 {'detail': ErrorDetail(string='Змінювати нотатку може лише її власник.', code='permission_denied')}
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>201 {'id': 3, 'title': 'Нотатка Боба', 'content': '', 'priority': 4, 'priority_label': '🔴 Терміново', 'is_pinned': False, 'notebook': None}
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>власник: bob
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>['Список покупок', 'Особиста нотатка Аліси']
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>True
 </code></pre></div>
 <ul>
 <li>Боб бачить лише групову нотатку; особиста нотатка Аліси для нього — <code>404</code>.</li>
+<li>Боб спробував закріпити групову нотатку й отримав <code>403</code>: змінювати її може лише власник.</li>
 <li>Боб спробував надіслати <code>"user": alice.pk</code> — поле проігноровано, власник — <code>bob</code>.</li>
 <li>Нотатки Боба немає в списку Аліси: вона не групова.</li>
 </ul>
@@ -5920,13 +5931,21 @@
 <a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>        <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>        <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"is_pinned"</span><span class="p">]</span>
 <a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">((</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_group_member_cannot_pin_others_note</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a><span class="w">        </span><span class="sd">"""Учасник групи бачить групову нотатку, але змінювати її може лише власник."""</span>
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bob</span><span class="p">)</span>
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/notes/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">/pin/"</span><span class="p">)</span>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">is_pinned</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$ DATABASE_URL=postgres://notes:notes@localhost:5432/notes_api_demo python manage.py test notes_app.tests.test_api
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Creating test database for alias 'default'...
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>....
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>.....
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>----------------------------------------------------------------------
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Ran 4 tests in 2.099s
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Ran 5 tests in 1.822s
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>OK
 <a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>Destroying test database for alias 'default'...
@@ -5994,6 +6013,7 @@
 <h2 id="security-implications">Security implications<a class="headerlink" href="#security-implications" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Об'єктний доступ — найважливіше.</strong> Кожен запит до конкретного об'єкта має проходити через перевірку власника / групи. У Notes Chat App цю роль уже виконують selectors з <code>Q(user=user) | Q(group__in=…)</code> — API має використовувати їх, а не <code>Note.objects</code>.</li>
+<li><strong>Читати й змінювати — різні права.</strong> Учасник групи читає групову нотатку, а змінює її лише власник.</li>
 <li><strong>Власник — з <code>request.user</code>, ніколи з тіла запиту.</strong></li>
 <li><strong>Явні поля</strong> у серіалізаторах; окремі вхідні й вихідні серіалізатори.</li>
 <li><strong>Автентифікація для API:</strong> сесії — для браузера на тому самому домені (з CSRF); токени / JWT — для мобільних і сторонніх клієнтів, лише через HTTPS (Частина VII, <a href="../../07_auth_and_security/owasp_top_10_full/">OWASP Top 10</a>: A01 Broken Access Control, A07 Identification and Authentication Failures).</li>
@@ -6134,6 +6154,9 @@
 
 
 
+
+  
+  
 
 
 

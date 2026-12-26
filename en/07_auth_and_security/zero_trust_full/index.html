@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: individual protections and the OWASP list. What this page adds: Zero Trust — the &quot;never trust, always verify&quot; principle, which…">
+        <meta name="description" content="Zero Trust means &#x27;never trust, always verify&#x27;: even a request from the internal network has to prove who it is and what it may do.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Zero Trust Architecture — Django</title>
+        <title>What is Zero Trust and how to apply it in Django</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Zero Trust Architecture — Django">
-<meta property="og:description" content="What you already have: individual protections and the OWASP list. What this page adds: Zero Trust — the &quot;never trust, always verify&quot; principle, which…">
+<meta property="og:title" content="What is Zero Trust and how to apply it in Django">
+<meta property="og:description" content="Zero Trust means 'never trust, always verify': even a request from the internal network has to prove who it is and what it may do.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zero Trust Architecture — Django">
-<meta name="twitter:description" content="What you already have: individual protections and the OWASP list. What this page adds: Zero Trust — the &quot;never trust, always verify&quot; principle, which…">
+<meta name="twitter:title" content="What is Zero Trust and how to apply it in Django">
+<meta name="twitter:description" content="Zero Trust means 'never trust, always verify': even a request from the internal network has to prove who it is and what it may do.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/#chapter", "headline": "Zero Trust Architecture", "name": "Zero Trust Architecture", "description": "What you already have: individual protections and the OWASP list. What this page adds: Zero Trust — the \"never trust, always verify\" principle, which…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Zero Trust Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/#chapter", "headline": "What is Zero Trust and how to apply it in Django", "name": "What is Zero Trust and how to apply it in Django", "description": "Zero Trust means 'never trust, always verify': even a request from the internal network has to prove who it is and what it may do.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "What is Zero Trust and how to apply it in Django", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/zero_trust_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Zero Trust
+              What is Zero Trust and how to apply it in Django
             
           </span>
         </div>
@@ -5294,9 +5294,10 @@
   
 
 
-<h1 id="zero-trust-architecture">Zero Trust Architecture<a class="headerlink" href="#zero-trust-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="what-is-zero-trust-and-how-to-apply-it-in-django">What is Zero Trust and how to apply it in Django<a class="headerlink" href="#what-is-zero-trust-and-how-to-apply-it-in-django" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Zero Trust means "never trust, always verify": even a request from the internal network has to prove who it is and what it may do. In Django this is a check of the login, the record's owner and the data in every view, and a second factor for important actions.</p>
 <p>What you already have: individual protections and the OWASP list. What this page adds: <strong>Zero Trust</strong> — the "never trust, always verify" principle, which explains why <code>@login_required</code> and the owner check belong in every view.</p>
 <blockquote>
 <p><strong>"Never trust, always verify"</strong> — no user, device or network
@@ -5584,6 +5585,9 @@ It's an approach to system design where every component distrusts the others by 
 
 
 
+
+  
+  
 
 
 

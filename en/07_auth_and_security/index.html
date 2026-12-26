@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
+        <meta name="description" content="Django security from the start: login, sessions and JWT, permissions and groups, then CSRF, XSS, SQL injection and the OWASP Top 10 with code.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Part VII. Authentication and Security — Django</title>
+        <title>Django security: login, sessions, permissions and OWASP</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Part VII. Authentication and Security — Django">
-<meta property="og:description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
+<meta property="og:title" content="Django security: login, sessions, permissions and OWASP">
+<meta property="og:description" content="Django security from the start: login, sessions and JWT, permissions and groups, then CSRF, XSS, SQL injection and the OWASP Top 10 with code.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part VII. Authentication and Security — Django">
-<meta name="twitter:description" content="Where we are in the story. Dmytro&#x27;s notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…">
+<meta name="twitter:title" content="Django security: login, sessions, permissions and OWASP">
+<meta name="twitter:description" content="Django security from the start: login, sessions and JWT, permissions and groups, then CSRF, XSS, SQL injection and the OWASP Top 10 with code.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/#chapter", "headline": "Part VII. Authentication and Security", "name": "Part VII. Authentication and Security", "description": "Where we are in the story. Dmytro's notes already live in the database, adding them through forms is convenient, and the code is split into selectors and…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/#chapter", "headline": "Django security: login, sessions, permissions and OWASP", "name": "Django security: login, sessions, permissions and OWASP", "description": "Django security from the start: login, sessions and JWT, permissions and groups, then CSRF, XSS, SQL injection and the OWASP Top 10 with code.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django security: login, sessions, permissions and OWASP
             
           </span>
         </div>
@@ -4981,9 +4981,10 @@
   
 
 
-<h1 id="part-vii-authentication-and-security">Part VII. Authentication and Security<a class="headerlink" href="#part-vii-authentication-and-security" title="Permanent link">&para;</a></h1>
+<h1 id="django-security-login-sessions-permissions-and-owasp">Django security: login, sessions, permissions and OWASP<a class="headerlink" href="#django-security-login-sessions-permissions-and-owasp" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Django security starts with two questions: who is this user and what may they do. Login, a session or a JWT answers the first; permissions, groups and an owner check answer the second. Then this part explains CSRF, XSS, SQL injection and the OWASP Top 10.</p>
 <p><strong>Where we are in the story.</strong> Dmytro's notes already live in the database, adding them through forms is convenient, and the code is split into selectors and services. Now two more people want to use the app: his mother Olena, for the shopping list and reminders, and his friend Taras, for the shared notes of their group "Команда" ("Team"). So everyone has to sign in under their own name and see only their own data, and shared things only through a group. This part explains how Django answers two questions: "who are you?" and "what are you allowed to do?".</p>
 <p><strong>Authentication (AuthN):</strong> who are you? → credential check → session.
 <strong>Authorization (AuthZ):</strong> what are you allowed to do? → object-level permissions.</p>
@@ -5266,6 +5267,9 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/topics/security/#s
 
 
 
+
+  
+  
 
 
 

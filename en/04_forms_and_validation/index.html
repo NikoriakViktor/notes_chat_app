@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage…">
+        <meta name="description" content="A Django form takes strings from the browser, checks them on the server and returns safe data in cleaned_data.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Part IV. Forms and Validation — Django</title>
+        <title>Django forms guide: Form, ModelForm, validation and crispy</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Part IV. Forms and Validation — Django">
-<meta property="og:description" content="Where we are in the story. Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage…">
+<meta property="og:title" content="Django forms guide: Form, ModelForm, validation and crispy">
+<meta property="og:description" content="A Django form takes strings from the browser, checks them on the server and returns safe data in cleaned_data.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part IV. Forms and Validation — Django">
-<meta name="twitter:description" content="Where we are in the story. Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage…">
+<meta name="twitter:title" content="Django forms guide: Form, ModelForm, validation and crispy">
+<meta name="twitter:description" content="A Django form takes strings from the browser, checks them on the server and returns safe data in cleaned_data.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/#chapter", "headline": "Part IV. Forms and Validation", "name": "Part IV. Forms and Validation", "description": "Where we are in the story. Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage…", "url": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IV. Forms and Validation", "item": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/#chapter", "headline": "Django forms guide: Form, ModelForm, validation and crispy", "name": "Django forms guide: Form, ModelForm, validation and crispy", "description": "A Django form takes strings from the browser, checks them on the server and returns safe data in cleaned_data.", "url": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django forms guide: Form, ModelForm, validation and crispy", "item": "https://nikoriak.dev/notes_chat_app/en/04_forms_and_validation/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django forms guide: Form, ModelForm, validation and crispy
             
           </span>
         </div>
@@ -4954,9 +4954,10 @@
   
 
 
-<h1 id="part-iv-forms-and-validation">Part IV. Forms and Validation<a class="headerlink" href="#part-iv-forms-and-validation" title="Permanent link">&para;</a></h1>
+<h1 id="django-forms-guide-form-modelform-validation-and-crispy">Django forms guide: Form, ModelForm, validation and crispy<a class="headerlink" href="#django-forms-guide-form-modelform-validation-and-crispy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A Django form takes strings from the browser, checks them on the server and returns safe data in <code>cleaned_data</code>. This part covers how <code>Form</code> and <code>ModelForm</code> work, where to write your own checks and how to style a form with crispy-forms.</p>
 <p><strong>Where we are in the story.</strong> Dmytro wants to add notes from his phone, not through the admin. The form has to be convenient and still keep out garbage: empty fields, malformed dates, other people's notebooks. So in this part he builds forms with server-side validation.</p>
 <p>A form is a trust boundary: user input becomes safe only after server-side validation. Never trust data from the browser without checking it.</p>
 <p><strong>Prerequisites:</strong> Part III (Models).
@@ -5107,6 +5108,9 @@
 
 
 
+
+  
+  
 
 
 

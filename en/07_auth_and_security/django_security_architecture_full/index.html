@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: the protections Django…">
+        <meta name="description" content="Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Security Architecture</title>
+        <title>Django security best practices: CSRF, XSS and settings.py</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Security Architecture">
-<meta property="og:description" content="What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: the protections Django…">
+<meta property="og:title" content="Django security best practices: CSRF, XSS and settings.py">
+<meta property="og:description" content="Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Security Architecture">
-<meta name="twitter:description" content="What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: the protections Django…">
+<meta name="twitter:title" content="Django security best practices: CSRF, XSS and settings.py">
+<meta name="twitter:description" content="Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/#chapter", "headline": "Django Security Architecture", "name": "Django Security Architecture", "description": "What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: the protections Django…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django Security Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/#chapter", "headline": "Django security best practices: CSRF, XSS and settings.py", "name": "Django security best practices: CSRF, XSS and settings.py", "description": "Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django security best practices: CSRF, XSS and settings.py", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/django_security_architecture_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Architecture
+              Django security best practices: CSRF, XSS and settings.py
             
           </span>
         </div>
@@ -5374,9 +5374,10 @@
   
 
 
-<h1 id="django-security-architecture">Django Security Architecture<a class="headerlink" href="#django-security-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="django-security-best-practices-csrf-xss-and-settingspy">Django security best practices: CSRF, XSS and settings.py<a class="headerlink" href="#django-security-best-practices-csrf-xss-and-settingspy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Django protects from CSRF, XSS and SQL injection by default: it checks the form token, escapes template variables and passes SQL parameters separately. On a server add <code>DEBUG = False</code>, <code>ALLOWED_HOSTS</code>, HTTPS and secure cookies, then run <code>check --deploy</code>.</p>
 <p>What you already have: who the user is (login, session, token) and what they may do (permissions, groups). What this page adds: <strong>the protections Django gives by default</strong> — the chain of checks every request goes through. If CSRF or XSS are new words to you, read sections 1–4 of <a href="../security_foundations_full/">Security Foundations</a> (the next page) first, then come back.</p>
 <blockquote>
 <p>Django follows a <strong>"secure by default"</strong> philosophy.
@@ -5619,6 +5620,9 @@ you only need to use it correctly and not switch the protections off.</p>
 
 
 
+
+  
+  
 
 
 

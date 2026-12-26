@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: login, the session and request.user in every view. What this page adds: permissions and groups — how to close access to other…">
+        <meta name="description" content="A Django group gives a set of permissions to many users at once. How to check a permission, the owner of a record and access through a shared group.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Permissions and Groups — Permissions &amp; Groups</title>
+        <title>Django groups and permissions tutorial: roles step by step</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Permissions and Groups — Permissions &amp; Groups">
-<meta property="og:description" content="What you already have: login, the session and request.user in every view. What this page adds: permissions and groups — how to close access to other…">
+<meta property="og:title" content="Django groups and permissions tutorial: roles step by step">
+<meta property="og:description" content="A Django group gives a set of permissions to many users at once. How to check a permission, the owner of a record and access through a shared group.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Permissions and Groups — Permissions &amp; Groups">
-<meta name="twitter:description" content="What you already have: login, the session and request.user in every view. What this page adds: permissions and groups — how to close access to other…">
+<meta name="twitter:title" content="Django groups and permissions tutorial: roles step by step">
+<meta name="twitter:description" content="A Django group gives a set of permissions to many users at once. How to check a permission, the owner of a record and access through a shared group.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/#chapter", "headline": "Permissions and Groups — Permissions & Groups", "name": "Permissions and Groups — Permissions & Groups", "description": "What you already have: login, the session and request.user in every view. What this page adds: permissions and groups — how to close access to other…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Permissions and Groups — Permissions & Groups", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/#chapter", "headline": "Django groups and permissions tutorial: roles step by step", "name": "Django groups and permissions tutorial: roles step by step", "description": "A Django group gives a set of permissions to many users at once. How to check a permission, the owner of a record and access through a shared group.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Django groups and permissions tutorial: roles step by step", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/permissions_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Permissions
+              Django groups and permissions tutorial: roles step by step
             
           </span>
         </div>
@@ -5150,9 +5150,10 @@
   
 
 
-<h1 id="permissions-and-groups--permissions--groups">Permissions and Groups — Permissions &amp; Groups<a class="headerlink" href="#permissions-and-groups--permissions--groups" title="Permanent link">&para;</a></h1>
+<h1 id="django-groups-and-permissions-tutorial-roles-step-by-step">Django groups and permissions tutorial: roles step by step<a class="headerlink" href="#django-groups-and-permissions-tutorial-roles-step-by-step" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A Django permission allows an action on a model, and a group gives a set of permissions to many users at once. <code>@permission_required</code> checks the right in general, not whose record it is. So check access to a specific note separately: the owner or a shared group.</p>
 <p>What you already have: login, the session and <code>request.user</code> in every view. What this page adds: <strong>permissions and groups</strong> — how to close access to other people's objects and how Django's <code>Group</code> gives shared access, such as the family shopping list.</p>
 <blockquote>
 <p><strong>Audience:</strong> Readers learning how to control access to resources in Django.</p>
@@ -5397,6 +5398,9 @@ If the view doesn't check the owner, the attack succeeds!</p>
 
 
 
+
+  
+  
 
 
 

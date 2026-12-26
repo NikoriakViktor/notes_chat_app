@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the list of Django&#x27;s protections and the settings that turn them on. What this page adds: the attacker&#x27;s mindset — CIA, the trust…">
+        <meta name="description" content="The basis of web security is to distrust data from outside and to have several layers of defence.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Web Application Security Foundations — Security Foundations</title>
+        <title>What is CSRF, XSS and password hashing: web security basics</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Web Application Security Foundations — Security Foundations">
-<meta property="og:description" content="What you already have: the list of Django&#x27;s protections and the settings that turn them on. What this page adds: the attacker&#x27;s mindset — CIA, the trust…">
+<meta property="og:title" content="What is CSRF, XSS and password hashing: web security basics">
+<meta property="og:description" content="The basis of web security is to distrust data from outside and to have several layers of defence.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Web Application Security Foundations — Security Foundations">
-<meta name="twitter:description" content="What you already have: the list of Django&#x27;s protections and the settings that turn them on. What this page adds: the attacker&#x27;s mindset — CIA, the trust…">
+<meta name="twitter:title" content="What is CSRF, XSS and password hashing: web security basics">
+<meta name="twitter:description" content="The basis of web security is to distrust data from outside and to have several layers of defence.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/#chapter", "headline": "Web Application Security Foundations — Security Foundations", "name": "Web Application Security Foundations — Security Foundations", "description": "What you already have: the list of Django's protections and the settings that turn them on. What this page adds: the attacker's mindset — CIA, the trust…", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VII. Authentication and Security", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "Web Application Security Foundations — Security Foundations", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/#chapter", "headline": "What is CSRF, XSS and password hashing: web security basics", "name": "What is CSRF, XSS and password hashing: web security basics", "description": "The basis of web security is to distrust data from outside and to have several layers of defence.", "url": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django security: login, sessions, permissions and OWASP", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/"}, {"@type": "ListItem", "position": 3, "name": "What is CSRF, XSS and password hashing: web security basics", "item": "https://nikoriak.dev/notes_chat_app/en/07_auth_and_security/security_foundations_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Foundations
+              What is CSRF, XSS and password hashing: web security basics
             
           </span>
         </div>
@@ -6428,9 +6428,10 @@
   
 
 
-<h1 id="web-application-security-foundations--security-foundations">Web Application Security Foundations — Security Foundations<a class="headerlink" href="#web-application-security-foundations--security-foundations" title="Permanent link">&para;</a></h1>
+<h1 id="what-is-csrf-xss-and-password-hashing-web-security-basics">What is CSRF, XSS and password hashing: web security basics<a class="headerlink" href="#what-is-csrf-xss-and-password-hashing-web-security-basics" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The basis of web security is to distrust data from outside and to have several layers of defence. CSRF makes a browser send a request on the user's behalf, and XSS runs someone else's script on the page. Passwords are stored only as a slow hash, not MD5.</p>
 <p>What you already have: the list of Django's protections and the settings that turn them on. What this page adds: <strong>the attacker's mindset</strong> — CIA, the trust boundary, the attack surface, defence in depth, and the attacks these settings save you from.</p>
 <blockquote>
 <p><strong>Audience:</strong> Readers with no prior cybersecurity knowledge.</p>
@@ -7450,6 +7451,9 @@ Skip one and an attacker will find it.</p>
 
 
 
+
+  
+  
 
 
 

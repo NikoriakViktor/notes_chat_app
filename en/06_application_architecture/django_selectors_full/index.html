@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have. Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro…">
+        <meta name="description" content="A selector is a function that reads data and changes nothing. How to keep filters, access rules and select_related in selectors.py and fix N+1 once.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Selectors — the data reading layer</title>
+        <title>Django selectors: where to keep your database queries</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Selectors — the data reading layer">
-<meta property="og:description" content="What you already have. Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro…">
+<meta property="og:title" content="Django selectors: where to keep your database queries">
+<meta property="og:description" content="A selector is a function that reads data and changes nothing. How to keep filters, access rules and select_related in selectors.py and fix N+1 once.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Selectors — the data reading layer">
-<meta name="twitter:description" content="What you already have. Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro…">
+<meta name="twitter:title" content="Django selectors: where to keep your database queries">
+<meta name="twitter:description" content="A selector is a function that reads data and changes nothing. How to keep filters, access rules and select_related in selectors.py and fix N+1 once.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/#chapter", "headline": "Django Selectors — the data reading layer", "name": "Django Selectors — the data reading layer", "description": "What you already have. Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro…", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VI. Application architecture", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django Selectors — the data reading layer", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/#chapter", "headline": "Django selectors: where to keep your database queries", "name": "Django selectors: where to keep your database queries", "description": "A selector is a function that reads data and changes nothing. How to keep filters, access rules and select_related in selectors.py and fix N+1 once.", "url": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django application architecture: services, selectors, API", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/"}, {"@type": "ListItem", "position": 3, "name": "Django selectors: where to keep your database queries", "item": "https://nikoriak.dev/notes_chat_app/en/06_application_architecture/django_selectors_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Selectors (In Depth)
+              Django selectors: where to keep your database queries
             
           </span>
         </div>
@@ -5412,9 +5412,10 @@
   
 
 
-<h1 id="django-selectors--the-data-reading-layer">Django Selectors — the data reading layer<a class="headerlink" href="#django-selectors--the-data-reading-layer" title="Permanent link">&para;</a></h1>
+<h1 id="django-selectors-where-to-keep-your-database-queries">Django selectors: where to keep your database queries<a class="headerlink" href="#django-selectors-where-to-keep-your-database-queries" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A selector is a function in <code>selectors.py</code> that reads data and changes nothing. It keeps filters, access rules and <code>select_related()</code> in one place, so the same query is not repeated in views and an N+1 problem is fixed once.</p>
 <p><strong>What you already have.</strong> Data changes already live in services. What is left is reads: the same queries for notes are scattered across views. Here Dmytro gathers them into <code>selectors.py</code> as named queries.</p>
 <blockquote>
 <p><code>selectors.py</code> is a separate file in every Django app
@@ -5909,6 +5910,9 @@ A selector is a <strong>named, reusable query</strong>.</p>
 
 
 
+
+  
+  
 
 
 
