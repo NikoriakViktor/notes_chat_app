@@ -139,7 +139,6 @@ Ctrl+K         → альтернативний shortcut для пошуку
 | Новачок у Django | Zero to Hero крок 1→9, паралельно книга Частина I-II |
 | Досвідчений Python, перший Django | Почни з книги Частина II-III, потім Zero to Hero крок 2-3 |
 | Знаєш Django, хочеш production skills | Zero to Hero крок 6-9 (тести, async, деплой) |
-| Викладач, який веде групу за книгою | `TEACHING_GUIDE.md` у корені `docs/` |
 | DevOps фокус | Частини X-XI, Крок 9 (Deployment) |
 
 ---

@@ -14,7 +14,6 @@
 | [Notes Chat App](docs/12_final_project/README.md) | Архітектура, моделі, тести, деплоймент фінального проєкту |
 | [Практика](docs/tutorials/README.md) | Туторіали та labs |
 | [Довідник](docs/reference/README.md) | Cheatsheets, глосарій, troubleshooting |
-| [Викладачу](docs/TEACHING_GUIDE.md) | Teaching guide, learning path |
 
 ## Навчальний маршрут
 

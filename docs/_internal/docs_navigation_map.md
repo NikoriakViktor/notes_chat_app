@@ -10,7 +10,6 @@
 | Пройти весь курс | [Learning path](../LEARNING_PATH.md) |
 | Зрозуміти архітектуру | [Architecture](../ARCHITECTURE.md) |
 | Працювати з фінальним кодом | [Final project](../12_final_project/README.md) |
-| Підготувати заняття | [Teaching guide](../TEACHING_GUIDE.md) |
 | Знайти команду | [Reference](../reference/README.md) |
 | Розібрати помилку | [Troubleshooting](../TROUBLESHOOTING.md) |
 | Знайти термін | [Glossary](../GLOSSARY.md) |
@@ -43,10 +42,6 @@
 | [10](../10_linux_and_devops/README.md) | Linux, shell, env, Docker |
 | [11](../11_deployment/README.md) | server, settings, DB, static, reverse proxy |
 | [12](../12_final_project/README.md) | актуальна документація фінального проєкту |
-
-## Маршрут для викладача
-
-Почніть з [Teaching guide](../TEACHING_GUIDE.md), потім використовуйте modules `00`-`12` як основу для занять. Labs лежать у [labs](../labs/README.md).
 
 ## Маршрут для студента
 
