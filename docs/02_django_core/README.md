@@ -120,7 +120,7 @@ application = ProtocolTypeRouter({
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина I: HTTP request → Django entrypoint (WSGI/ASGI)

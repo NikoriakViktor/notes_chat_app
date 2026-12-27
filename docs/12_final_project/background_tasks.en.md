@@ -1,4 +1,11 @@
-# Background Tasks and Browser Notifications
+---
+title: "Django reminders with Celery Beat: email and browser alerts"
+description: "Every minute Celery Beat looks for notes whose reminder time has come, and a worker sends an email."
+---
+
+# Django reminders with Celery Beat: email and browser alerts
+
+**In short.** Every minute Celery Beat looks for notes whose reminder time has come, and a worker sends an email. At the same time the browser asks the server about new reminders and shows a notification on the page.
 
 What you already have: the WebSocket chat. What this page adds: **reminders** — the Celery worker and Beat for email, and polling for a toast in the browser.
 

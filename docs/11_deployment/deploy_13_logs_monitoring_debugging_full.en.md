@@ -1,4 +1,11 @@
-# 13. Logs, monitoring and debugging
+---
+title: "Django logging example, and how to debug a site that is down"
+description: "Where to find Django and Nginx logs, how to read them with journalctl, tail and grep, a LOGGING example and a checklist for a site that is down."
+---
+
+# Django logging example, and how to debug a site that is down
+
+**In short.** If a site does not open, check in turn the service, the port, Nginx and the logs. `journalctl -u myapp -f` shows the output of Django, `/var/log/nginx/error.log` shows Nginx errors. The `LOGGING` setting adds your own records.
 
 What you already have: Django behind Nginx on a server. What this page adds: **logs and debugging** — where to look for the cause when the site goes down.
 

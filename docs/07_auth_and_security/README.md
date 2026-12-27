@@ -155,7 +155,7 @@ async def reject(self, code):
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина VII: @login_required + Q-scoped selector

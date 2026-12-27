@@ -1,4 +1,11 @@
-# 11. Deploying Django on Linux
+---
+title: "How to deploy Django on an Ubuntu server: Gunicorn and Nginx"
+description: "To put Django on a VPS, install Python, PostgreSQL and Nginx, clone the project, create .env, run migrate and collectstatic."
+---
+
+# How to deploy Django on an Ubuntu server: Gunicorn and Nginx
+
+**In short.** To put Django on a VPS, install Python, PostgreSQL and Nginx, clone the project, create `.env`, run `migrate` and `collectstatic`. Gunicorn runs the application as a systemd service, and Nginx receives the requests from the internet.
 
 What you already have: Linux, SSH, `.env` and scripts from the previous pages. What this page adds: **a step-by-step Django deploy**, from `git clone` to a working site on the server.
 
@@ -164,10 +171,11 @@ User=www-data
 Group=www-data
 WorkingDirectory=/var/www/myapp
 EnvironmentFile=/var/www/myapp/.env
+RuntimeDirectory=myapp
 ExecStart=/var/www/myapp/.venv/bin/gunicorn \
     myapp.wsgi:application \
     --workers 3 \
-    --bind unix:/run/myapp.sock \
+    --bind unix:/run/myapp/myapp.sock \
     --log-file /var/log/myapp/gunicorn.log \
     --access-logfile /var/log/myapp/access.log
 Restart=always
@@ -192,7 +200,9 @@ sudo systemctl enable myapp
 sudo systemctl status myapp
 ```
 
-> `--bind unix:/run/myapp.sock` — Gunicorn listens on a Unix socket instead of a TCP port. This is faster and safer for local communication with Nginx.
+> `--bind unix:/run/myapp/myapp.sock` — Gunicorn listens on a Unix socket instead of a TCP port. This is faster and safer for local communication with Nginx.
+>
+> `RuntimeDirectory=myapp` — when the service starts, systemd creates the folder `/run/myapp/` and gives it to the user `www-data`. Only root can write to `/run` itself, so Gunicorn could not create a socket at `/run/myapp.sock`: `[Errno 13] Permission denied`, and `502 Bad Gateway` in the browser.
 
 ---
 
@@ -216,10 +226,11 @@ server {
     }
 
     location / {
-        proxy_pass http://unix:/run/myapp.sock;
+        proxy_pass http://unix:/run/myapp/myapp.sock;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```

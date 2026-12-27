@@ -1,4 +1,11 @@
-# 07. SSH and Connecting to a Server
+---
+title: "SSH key setup: how to connect to a remote Linux server"
+description: "You connect to a server with ssh user@address. A key pair is better than a password: ssh-keygen -t ed25519 creates it and ssh-copy-id puts the public key on the server."
+---
+
+# SSH key setup: how to connect to a remote Linux server
+
+**In short.** You connect to a server with `ssh user@address`. A key pair is better than a password: `ssh-keygen -t ed25519` creates it and `ssh-copy-id` puts the public key on the server. Never give the private key to anyone.
 
 What you already have: local Linux: commands, permissions, processes, packages. What this page adds: **SSH** — how to connect to a remote server safely with a key.
 

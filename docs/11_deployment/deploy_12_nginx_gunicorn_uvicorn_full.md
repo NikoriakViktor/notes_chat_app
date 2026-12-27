@@ -1,4 +1,11 @@
-# 12. Nginx, Gunicorn і Uvicorn
+---
+title: "Nginx, Gunicorn і Uvicorn для Django: різниця й приклади"
+description: "Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn."
+---
+
+# Nginx, Gunicorn і Uvicorn для Django: різниця й приклади
+
+**Коротко.** Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn. Для WebSocket і async потрібен Uvicorn, бо він підтримує ASGI.
 
 Що вже є: Django, запущений на сервері. Що додає ця сторінка: **Nginx + Gunicorn/Uvicorn** — хто приймає запит, хто роздає статику і хто виконує Python. Для Notes Chat App важливий Uvicorn: він обслуговує і HTTP, і WebSocket чату.
 
@@ -70,7 +77,7 @@ server {
 
     # Все інше — до Django через Gunicorn
     location / {
-        proxy_pass http://unix:/run/myapp.sock;
+        proxy_pass http://unix:/run/myapp/myapp.sock;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -100,7 +107,7 @@ sudo systemctl restart nginx       # повний перезапуск
 ```bash
 gunicorn myapp.wsgi:application \
     --workers 3 \
-    --bind unix:/run/myapp.sock \
+    --bind unix:/run/myapp/myapp.sock \
     --log-level info \
     --access-logfile /var/log/myapp/access.log \
     --error-logfile /var/log/myapp/error.log
@@ -112,7 +119,7 @@ gunicorn myapp.wsgi:application \
 |---|---|
 | `myapp.wsgi:application` | Шлях до WSGI-обʼєкта Django |
 | `--workers 3` | Кількість паралельних процесів |
-| `--bind unix:/run/myapp.sock` | Слухати на Unix socket |
+| `--bind unix:/run/myapp/myapp.sock` | Слухати на Unix socket |
 | `--bind 0.0.0.0:8000` | Або на TCP-порту |
 | `--timeout 30` | Таймаут запиту в секундах |
 
@@ -151,7 +158,7 @@ uvicorn myapp.asgi:application \
 gunicorn myapp.asgi:application \
     -k uvicorn.workers.UvicornWorker \
     --workers 4 \
-    --bind unix:/run/myapp.sock
+    --bind unix:/run/myapp/myapp.sock
 ```
 
 ---
@@ -189,7 +196,7 @@ Django може роздавати статику через `DEBUG=True` в р�
 > Не виконано `collectstatic` або неправильний шлях в Nginx `alias`
 
 **Помилка 3:** Gunicorn запустився але Nginx не бачить сокет
-> Перевір шлях сокета. Nginx worker і Gunicorn мають мати права на директорію `/run/`
+> Перевір шлях сокета. Теку `/run/myapp/` створює systemd, якщо у файлі служби є `RuntimeDirectory=myapp`: у сам `/run/` користувач `www-data` писати не може
 
 **Помилка 4:** `ModuleNotFoundError` в Gunicorn
 > Virtualenv не активований. Вказуй повний шлях: `/var/www/myapp/.venv/bin/gunicorn`

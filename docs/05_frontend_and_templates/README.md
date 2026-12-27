@@ -133,7 +133,7 @@ function appendMessage(author, content, timestamp) {
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина V: Template render → HTML (статичний контент)

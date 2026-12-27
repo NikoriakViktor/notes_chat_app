@@ -145,7 +145,7 @@ def update_note(note, *, title=None, content=None, priority=None,
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина VI: Selectors/Services

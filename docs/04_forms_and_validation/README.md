@@ -120,7 +120,7 @@ class NoteForm(forms.ModelForm):
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина IV: Form.is_valid() → cleaned_data

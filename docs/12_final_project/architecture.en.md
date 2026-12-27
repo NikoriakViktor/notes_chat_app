@@ -1,4 +1,11 @@
-# Notes Chat App Architecture
+---
+title: "Django project structure: views, services, selectors, ASGI"
+description: "The code is split into layers: a view receives the request, a form checks the data, a selector reads from the database and a service changes it."
+---
+
+# Django project structure: views, services, selectors, ASGI
+
+**In short.** The code is split into layers: a view receives the request, a form checks the data, a selector reads from the database and a service changes it. The file `asgi.py` separates HTTP from WebSocket. This way an access rule is written in one place.
 
 What you already have: the overall picture of the project. What this page adds: **components and layers** — settings, ASGI routing, views, selectors, services, the channel layer.
 

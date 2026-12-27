@@ -1,4 +1,11 @@
-# Архітектура Notes Chat App
+---
+title: "Структура Django-проєкту: views, services, selectors, ASGI"
+description: "Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл asgi.py розводить HTTP і WebSocket."
+---
+
+# Структура Django-проєкту: views, services, selectors, ASGI
+
+**Коротко.** Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл `asgi.py` розводить HTTP і WebSocket. Завдяки цьому правило доступу записане в одному місці.
 
 Що вже є: загальна картина проєкту. Що додає ця сторінка: **компоненти й шари** — settings, ASGI-маршрутизація, views, selectors, services, channel layer.
 

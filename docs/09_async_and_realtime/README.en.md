@@ -252,7 +252,7 @@ WebSocket:
 
 ---
 
-## Pedagogical connections
+## How it connects with other parts
 
 ```text
 Part IX: ASGI / Channels

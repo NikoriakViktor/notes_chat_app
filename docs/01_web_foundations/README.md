@@ -79,7 +79,7 @@ sequenceDiagram
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 HTTP request lifecycle   (Частина I)

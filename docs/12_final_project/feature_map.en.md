@@ -1,4 +1,11 @@
-# Feature Map
+---
+title: "Django code map: every feature with its URL, view and service"
+description: "This table shows the address, the view and the service of every feature of the application."
+---
+
+# Django code map: every feature with its URL, view and service
+
+**In short.** This table shows the address, the view and the service of every feature of the application. Find the action you need, for example creating a note, and you see at once which file to open.
 
 What you already have: models and relationships. What this page adds: **the feature map** — every feature of the application and its URL, view and service.
 
@@ -67,7 +74,7 @@ What is implemented in Notes Chat App and where it lives in the code.
 | JWT and a cache for the REST API | the API uses `SessionAuthentication` and has no cache; these are exercises in [Step 10](../tutorials/10_rest_api/jwt_and_cache.md) |
 | Async HTTP views | `async_views.py` is absent from the current working tree |
 | Kubernetes | outside the scope of a learning project |
-| Production Docker | there is a Dockerfile, but it needs more work (SECRET_KEY, DEBUG, HTTPS) |
+| Production Docker | there is a Dockerfile; before production set `SECRET_KEY` and the domain, turn on HTTPS and turn off `--reload` |
 
 ---
 

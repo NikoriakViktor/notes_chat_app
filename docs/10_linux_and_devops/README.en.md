@@ -1,4 +1,11 @@
-# Part X. Linux, DevOps and Deployment
+---
+title: "Linux and Docker for Django: from the terminal to a server"
+description: "Linux, Docker and deployment for Django developers: the terminal, permissions, SSH, environment variables, Bash, Docker Compose and Nginx in order."
+---
+
+# Linux and Docker for Django: from the terminal to a server
+
+**In short.** For a Django site to work around the clock, it needs a Linux server. This part leads from the first terminal commands, permissions and SSH to Docker, Nginx and automatic code checks. You can start with no Linux experience.
 
 **Where we are in the story.** As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and Taras's chat messages go nowhere. The app has to run all the time, on a server. For that Dmytro needs Linux, Docker, Docker Compose and nginx, and that is what this part is made of.
 
@@ -213,7 +220,7 @@ SECRET_KEY = os.environ['SECRET_KEY']   # ← Exception if missing (no default!)
 
 ---
 
-## Teaching connection
+## How it connects with other parts
 
 ```text
 Linux basics → Docker → Docker Compose → Nginx → GitHub Actions CI

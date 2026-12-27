@@ -1,4 +1,11 @@
-# Deployment
+---
+title: "Docker-стек Django: що готово і що змінити для production"
+description: "Стан Docker-стека Django-проєкту: сервіси, entrypoint, Nginx і CI. Що вже працює та що змінити перед production: ключ, домен, HTTPS, копії бази."
+---
+
+# Docker-стек Django: що готово і що змінити для production
+
+**Коротко.** Проєкт запускається в Docker Compose з PostgreSQL, Redis, Nginx, Uvicorn і Celery. Перед production треба задати `SECRET_KEY` і домен, увімкнути HTTPS, вимкнути `--reload` і налаштувати резервні копії.
 
 Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: **стан деплою** — що готово і що доопрацювати перед production.
 
@@ -26,11 +33,11 @@
 
 | Задача | Деталь |
 |--------|--------|
-| `SECRET_KEY` з environment | наразі може бути hardcoded в dev |
-| `DEBUG=False` | з обов'язковим `ALLOWED_HOSTS` |
-| HTTPS і secure cookies | `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` |
+| `SECRET_KEY` | задати в `.env`: без нього `settings.py` бере відомий усім ключ для розробки |
+| `DJANGO_DEBUG=0` | так за замовчуванням; домен — у `DJANGO_ALLOWED_HOSTS` |
+| HTTPS і secure cookies | `DJANGO_SECURE=1` вмикає `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` і HSTS |
 | Uvicorn без `--reload` | `--reload` тільки для dev (`UVICORN_RELOAD=0`) |
-| `DebugExceptionMiddleware` видалити | повертає traceback клієнтам (security issue) |
+| `DebugExceptionMiddleware` | показує traceback, тому працює лише з `DJANGO_DEBUG=1` |
 | Backup / rollback plan | БД + media |
 | Logging і monitoring | structured logs, health endpoint |
 

@@ -1,4 +1,11 @@
-# 12. Nginx, Gunicorn and Uvicorn
+---
+title: "Gunicorn vs Uvicorn for Django, and where Nginx fits in"
+description: "Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough."
+---
+
+# Gunicorn vs Uvicorn for Django, and where Nginx fits in
+
+**In short.** Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough. WebSocket and async need Uvicorn, because it supports ASGI.
 
 What you already have: Django running on a server. What this page adds: **Nginx + Gunicorn/Uvicorn** — who accepts the request, who serves static files and who runs Python. Uvicorn matters for Notes Chat App: it serves both HTTP and the chat's WebSocket.
 
@@ -70,7 +77,7 @@ server {
 
     # Everything else goes to Django through Gunicorn
     location / {
-        proxy_pass http://unix:/run/myapp.sock;
+        proxy_pass http://unix:/run/myapp/myapp.sock;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -100,7 +107,7 @@ sudo systemctl restart nginx       # full restart
 ```bash
 gunicorn myapp.wsgi:application \
     --workers 3 \
-    --bind unix:/run/myapp.sock \
+    --bind unix:/run/myapp/myapp.sock \
     --log-level info \
     --access-logfile /var/log/myapp/access.log \
     --error-logfile /var/log/myapp/error.log
@@ -112,7 +119,7 @@ gunicorn myapp.wsgi:application \
 |---|---|
 | `myapp.wsgi:application` | Path to Django's WSGI object |
 | `--workers 3` | Number of parallel processes |
-| `--bind unix:/run/myapp.sock` | Listen on a Unix socket |
+| `--bind unix:/run/myapp/myapp.sock` | Listen on a Unix socket |
 | `--bind 0.0.0.0:8000` | Or on a TCP port |
 | `--timeout 30` | Request timeout in seconds |
 
@@ -151,7 +158,7 @@ A popular combination: Gunicorn as the process manager + Uvicorn as the ASGI wor
 gunicorn myapp.asgi:application \
     -k uvicorn.workers.UvicornWorker \
     --workers 4 \
-    --bind unix:/run/myapp.sock
+    --bind unix:/run/myapp/myapp.sock
 ```
 
 ---
@@ -189,7 +196,7 @@ That is why `collectstatic` + Nginx for `/static/` is mandatory practice.
 > `collectstatic` was not run, or the path in the Nginx `alias` is wrong
 
 **Mistake 3:** Gunicorn started, but Nginx does not see the socket
-> Check the socket path. The Nginx worker and Gunicorn must have permissions on the `/run/` directory
+> Check the socket path. systemd creates the `/run/myapp/` folder if the service file has `RuntimeDirectory=myapp`: the user `www-data` cannot write to `/run/` itself
 
 **Mistake 4:** `ModuleNotFoundError` in Gunicorn
 > The virtualenv is not activated. Use the full path: `/var/www/myapp/.venv/bin/gunicorn`

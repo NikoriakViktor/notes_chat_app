@@ -1,4 +1,11 @@
-# 08. Environment Variables and Secrets
+---
+title: "Django environment variables: .env, SECRET_KEY and Linux"
+description: "An environment variable passes settings to a program from outside, without writing them in the code. This is how Django gets SECRET_KEY and the database password."
+---
+
+# Django environment variables: .env, SECRET_KEY and Linux
+
+**In short.** An environment variable passes settings to a program from outside, without writing them in the code. This is how Django gets `SECRET_KEY` and the database password. Locally they live in a `.env` file, which must be listed in `.gitignore`.
 
 What you already have: access to the server. What this page adds: **environment variables and `.env`** — how to pass secrets to Django without writing them into the code.
 

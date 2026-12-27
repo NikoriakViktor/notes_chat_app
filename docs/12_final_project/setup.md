@@ -1,4 +1,11 @@
-# Запуск Notes Chat App
+---
+title: "Як запустити Django-проєкт у Docker Compose: .env і тести"
+description: "Скопіюй .env.example у .env і виконай docker compose up --build. Міграції та демо-дані застосуються самі, а сайт відкриється на http://localhost."
+---
+
+# Як запустити Django-проєкт у Docker Compose: .env і тести
+
+**Коротко.** Скопіюй `.env.example` у `.env` і виконай `docker compose up --build`. Міграції та демо-дані застосуються самі, а сайт відкриється на `http://localhost`. Тести запускаються окремою командою.
 
 Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: **запуск** через Docker Compose.
 

@@ -1,4 +1,11 @@
-# 03. The Filesystem and Navigation
+---
+title: "Linux file system structure explained: cd, ls, cp and find"
+description: "In Linux all files live in one tree that starts at the root /: settings in /etc, logs in /var/log, your files in /home."
+---
+
+# Linux file system structure explained: cd, ls, cp and find
+
+**In short.** In Linux all files live in one tree that starts at the root `/`: settings in `/etc`, logs in `/var/log`, your files in `/home`. An absolute path starts with `/`, a relative one with the current folder. `find` looks for a file by name.
 
 What you already have: the terminal and the shape of a command. What this page adds: **the filesystem** — the tree from `/`, navigation, where to look for configs and logs.
 

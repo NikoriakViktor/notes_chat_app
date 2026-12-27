@@ -1,4 +1,11 @@
-# 14. Docker: the basics
+---
+title: "Dockerfile for Django: images and containers for beginners"
+description: "Docker packs an application together with Python and its libraries, so it works the same on a laptop and on a server."
+---
+
+# Dockerfile for Django: images and containers for beginners
+
+**In short.** Docker packs an application together with Python and its libraries, so it works the same on a laptop and on a server. An image is a fixed template described by a `Dockerfile`, and a container is a running image. It is lighter than a virtual machine because it uses the kernel of the system.
 
 What you already have: a manual deploy on Linux and logs. What this page adds: **Docker** — image, container, Dockerfile, volumes.
 

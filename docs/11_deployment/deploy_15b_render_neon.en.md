@@ -1,4 +1,11 @@
-# Free in the cloud: Render and Neon
+---
+title: "Deploy Django for free: Render and Neon PostgreSQL"
+description: "You can put a Django project on the internet without paying: the application runs on Render and the PostgreSQL database on Neon."
+---
+
+# Deploy Django for free: Render and Neon PostgreSQL
+
+**In short.** You can put a Django project on the internet without paying: the application runs on Render and the PostgreSQL database on Neon. You need a GitHub repository, the database address and a few environment variables. On the free plan the site falls asleep when nobody visits it.
 
 **What you already have.** The application starts with one command through [Docker Compose](deploy_15_docker_compose_full.md). What this page adds: **an address on the internet** that you can send to your mum or a friend, with no server of your own and nothing to pay.
 

@@ -1,4 +1,11 @@
-# 17. Kubernetes: an overview
+---
+title: "Kubernetes vs Docker Compose: an overview for beginners"
+description: "Kubernetes manages containers on many servers: it restarts them after a failure, adds copies under load and updates them without downtime."
+---
+
+# Kubernetes vs Docker Compose: an overview for beginners
+
+**In short.** Kubernetes manages containers on many servers: it restarts them after a failure, adds copies under load and updates them without downtime. If your application runs on one server, Docker Compose is enough.
 
 ## Why you need this
 

@@ -1,4 +1,11 @@
-# Domain Model
+---
+title: "Django models example: ER diagram, relations and on_delete"
+description: "The application has models for notes, notebooks, tags, to-do items, shopping lists and chat messages."
+---
+
+# Django models example: ER diagram, relations and on_delete
+
+**In short.** The application has models for notes, notebooks, tags, to-do items, shopping lists and chat messages. The ER diagram shows how they are related, and the `on_delete` table explains what happens to notes when you delete a notebook or a group.
 
 What you already have: components and layers. What this page adds: **the data model** — the ER diagram, the fields and what happens on deletion.
 

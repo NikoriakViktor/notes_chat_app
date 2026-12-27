@@ -1,4 +1,11 @@
-# Project Overview
+---
+title: "Django notes app overview: features, roles and tech stack"
+description: "The application lets you keep notes, to-do items and shopping lists, share them in a group and write in a shared chat."
+---
+
+# Django notes app overview: features, roles and tech stack
+
+**In short.** The application lets you keep notes, to-do items and shopping lists, share them in a group and write in a shared chat. It runs on Django 5.2, PostgreSQL, Redis, Channels and Celery and starts with Docker Compose.
 
 What you already have: every step of the route is done, and `notes_chat_app` works. What this page adds: **the view from above** — the roles, stack and patterns of the application on one page.
 

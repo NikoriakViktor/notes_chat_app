@@ -1,4 +1,11 @@
-# 02. The Terminal and the Shell
+---
+title: "Linux terminal commands for beginners: stdin, stdout, exit code"
+description: "A terminal command consists of a name, options and arguments, for example ls -la /var/log. To start, pwd, ls, cd, cat and grep are enough."
+---
+
+# Linux terminal commands for beginners: stdin, stdout, exit code
+
+**In short.** A terminal command consists of a name, options and arguments, for example `ls -la /var/log`. To start, `pwd`, `ls`, `cd`, `cat` and `grep` are enough. Exit code `0` means success, any other number means an error.
 
 What you already have: an understanding of what Linux is and why a server needs it. What this page adds: **the terminal and the shell** — how any command is read.
 

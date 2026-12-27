@@ -1,4 +1,11 @@
-# Завдання для практики
+---
+title: "Практика з Django: завдання трьох рівнів на реальному коді"
+description: "Три рівні завдань на готовому застосунку: додати поле до моделі, зробити архів нотаток із сервісом і тестом, підготувати Docker до production."
+---
+
+# Практика з Django: завдання трьох рівнів на реальному коді
+
+**Коротко.** Три рівні завдань на готовому застосунку: додати поле до моделі, зробити архів нотаток із сервісом і тестом, підготувати Docker до production. Кожне має кроки й ознаки, за якими видно, що все вийшло.
 
 Що вже є: увесь застосунок, його архітектура й тести. Що додає ця сторінка: **завдання трьох рівнів** — змінити застосунок самому.
 
@@ -17,7 +24,7 @@
 3. Застосуйте: `docker compose run --rm web python manage.py migrate`.
 4. Покажіть поле у `templates/notes_app/note_detail.html`.
 
-**Критерії:**
+**Готово, якщо:**
 
 - migration файл існує у `notes_app/migrations/`.
 - `manage.py check` проходить без помилок.
@@ -39,7 +46,7 @@
 5. Додайте URL у `notes_app/urls.py`.
 6. Додайте тест у `notes_app/tests/test_services.py` або `test_views.py`.
 
-**Критерії:**
+**Готово, якщо:**
 
 - Бізнес-логіка у `services.py` (не у view).
 - Read query у `selectors.py`.
@@ -50,7 +57,7 @@
 
 ## Рівень 3 — Advanced
 
-Відновіть async HTTP demo або виправте Docker production blockers.
+Відновіть async HTTP demo або підготуйте Docker до production.
 
 ### Варіант A: Async HTTP demo
 
@@ -65,13 +72,13 @@
 
 ### Варіант B: Production Docker
 
-1. Перенесіть `SECRET_KEY` у environment variable.
-2. Додайте `DEBUG=False` режим з коректним `ALLOWED_HOSTS`.
-3. Видаліть `DebugExceptionMiddleware` або обмежте умовою `if settings.DEBUG`.
-4. Замініть `uvicorn --reload` на production команду.
+1. `settings.py` без `SECRET_KEY` мовчки бере ключ для розробки. Зробіть так, щоб із `DJANGO_DEBUG=0` і без `SECRET_KEY` застосунок не запускався.
+2. Задайте `DJANGO_ALLOWED_HOSTS` і `DJANGO_SECURE=1` та запустіть `python manage.py check --deploy`.
+3. Напишіть тест: з `DJANGO_DEBUG=0` сторінка помилки 500 не показує traceback.
+4. Вимкніть `--reload`: `UVICORN_RELOAD=0`.
 5. Задокументуйте всі зміни.
 
-**Критерії (обидва варіанти):**
+**Готово, якщо (обидва варіанти):**
 
 - Команда задокументована.
 - Тести / checks проходять, або blocker чесно описаний.

@@ -1,4 +1,11 @@
-# 09. Bash scripts
+---
+title: "Bash script tutorial for beginners with a deploy example"
+description: "A Bash script is a file with commands that the terminal runs one after another. Start it with #!/usr/bin/env bash, make it executable with chmod +x and run ./deploy.sh."
+---
+
+# Bash script tutorial for beginners with a deploy example
+
+**In short.** A Bash script is a file with commands that the terminal runs one after another. Start it with `#!/usr/bin/env bash`, make it executable with `chmod +x` and run `./deploy.sh`. The line `set -e` stops the script at the first error.
 
 What you already have: commands, a server and secrets in `.env`. What this page adds: **Bash scripts** — the sequence of deploy commands in one file.
 

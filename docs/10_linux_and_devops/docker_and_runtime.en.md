@@ -1,4 +1,11 @@
-# Docker and Runtime
+---
+title: "Docker in a Django project: Dockerfile, Compose, entrypoint"
+description: "Notes Chat App builds one image from its Dockerfile, and docker-compose.yml runs the site and Celery from it next to PostgreSQL, Redis and Nginx."
+---
+
+# Docker in a Django project: Dockerfile, Compose, entrypoint
+
+**In short.** Notes Chat App builds one image from its `Dockerfile`, and `docker-compose.yml` runs the site and Celery from it next to PostgreSQL, Redis and Nginx. What to run when a container starts is decided by `entrypoint.sh`.
 
 What you already have: the Linux tools to run the application on a server by hand. What this page adds: **Docker as a description of the runtime** — a short mental model and where it shows up in Notes Chat App.
 

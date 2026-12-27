@@ -1,4 +1,11 @@
-# 15. Docker Compose
+---
+title: "Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx"
+description: "Docker Compose запускає весь проєкт однією командою docker compose up. У файлі docker-compose.yml описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx."
+---
+
+# Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx
+
+**Коротко.** Docker Compose запускає весь проєкт однією командою `docker compose up`. У файлі `docker-compose.yml` описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx. Один сервіс звертається до іншого за назвою, наприклад `db`.
 
 Що вже є: один контейнер з Django. Що додає ця сторінка: **Docker Compose** — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.
 
@@ -90,7 +97,7 @@ services:
       - .env.db
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -131,6 +138,8 @@ volumes:
 ---
 
 ## Ключові поля docker-compose.yml
+
+`$$POSTGRES_USER` у `healthcheck` — не помилка. З одним `$` Compose підставив би значення сам, ще до запуску контейнера, і не знайшов би його, бо змінна лежить у `.env.db`. Два `$$` передають у контейнер звичайний `$`, і значення підставляє вже shell усередині.
 
 ### services
 

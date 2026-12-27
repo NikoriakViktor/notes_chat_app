@@ -1,4 +1,11 @@
-# Deployment
+---
+title: "Django deployment guide: settings and production checklist"
+description: "Before you publish a Django site, turn off DEBUG, pass SECRET_KEY through an environment variable, put the domain in ALLOWED_HOSTS and turn on HTTPS."
+---
+
+# Django deployment guide: settings and production checklist
+
+**In short.** Before you publish a Django site, turn off `DEBUG`, pass `SECRET_KEY` through an environment variable, put the domain in `ALLOWED_HOSTS` and turn on HTTPS. The command `python manage.py check --deploy` tells you what is missing.
 
 **Where we are in the story.** Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the group chat even at night. This section shows exactly how the Notes Chat App stack runs with production settings and what to check before you hand the link to your family.
 
@@ -36,11 +43,11 @@ docker compose exec web python manage.py check --deploy
 | `DEBUG` | `True` | **`False`** |
 | `SECRET_KEY` | in settings.py | from env, at least 50 characters |
 | `DATABASE_URL` | PG from docker compose (required, SQLite is not supported) | PG from env, missing → Exception |
-| `ALLOWED_HOSTS` | `['*']` | specific domains |
+| `ALLOWED_HOSTS` | `localhost`, `127.0.0.1` | specific domains |
 | Static files | Django dev server | Nginx `/static/` → volume |
 | `SESSION_COOKIE_SECURE` | False | **True** (HTTPS) |
 | `CSRF_COOKIE_SECURE` | False | **True** |
-| `DebugExceptionMiddleware` | active | only `if DEBUG:` |
+| `DebugExceptionMiddleware` | active | off (works only with `DEBUG`) |
 | Logs | console | file / Sentry |
 
 ---

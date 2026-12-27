@@ -1,4 +1,11 @@
-# 05. Processes, Ports, and Services
+---
+title: "Linux processes and ports: ps, kill, ss and systemd services"
+description: "A process is a running program with a PID number, and a port is the number on which it waits for connections. ps aux shows processes, ss -tulpn shows open ports."
+---
+
+# Linux processes and ports: ps, kill, ss and systemd services
+
+**In short.** A process is a running program with a PID number, and a port is the number on which it waits for connections. `ps aux` shows processes, `ss -tulpn` shows open ports. To start Django by itself after a reboot, make it a systemd service.
 
 What you already have: files and permissions. What this page adds: **processes, ports and services** — what happens when `runserver` "listens" on port 8000.
 

@@ -1,4 +1,11 @@
-# ORM Architecture Board
+---
+title: "Django model diagram: an interactive database schema"
+description: "The interactive board shows all the main models of the application, their fields and their ForeignKey and ManyToMany relations."
+---
+
+# Django model diagram: an interactive database schema
+
+**In short.** The interactive board shows all the main models of the application, their fields and their ForeignKey and ManyToMany relations. It is handy to keep it open next to the code of `models.py`.
 
 What you already have: the data model with tables and the ER diagram. What this page adds: **an interactive board** — the same models, to look at up close.
 

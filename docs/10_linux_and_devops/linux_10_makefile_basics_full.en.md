@@ -1,4 +1,11 @@
-# 10. Makefile
+---
+title: "Makefile tutorial for Python and Django: targets and .PHONY"
+description: "A Makefile gives long commands short names: make test instead of the full line that runs the tests."
+---
+
+# Makefile tutorial for Python and Django: targets and .PHONY
+
+**In short.** A Makefile gives long commands short names: `make test` instead of the full line that runs the tests. Each target is a name with a colon, and the commands under it are indented with a tab, not spaces. Mark targets that are not files as `.PHONY`.
 
 What you already have: Bash scripts. What this page adds: **Makefile** — short targets such as `make test` instead of long commands.
 

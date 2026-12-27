@@ -1,4 +1,11 @@
-# Testing Strategy
+---
+title: "Tests in a real Django project: structure, classes and CI"
+description: "The tests of the application live in notes_app/tests/ and are split by layer: models, services, forms, pages, chat and browser."
+---
+
+# Tests in a real Django project: structure, classes and CI
+
+**In short.** The tests of the application live in `notes_app/tests/` and are split by layer: models, services, forms, pages, chat and browser. The chat needs `TransactionTestCase`, for the rest `TestCase` is enough.
 
 What you already have: a running application. What this page adds: **the testing strategy** — the test modules, base classes and CI.
 

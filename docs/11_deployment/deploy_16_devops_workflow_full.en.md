@@ -1,4 +1,11 @@
-# 16. DevOps workflow
+---
+title: "What is DevOps: a CI/CD workflow with staging and rollback"
+description: "DevOps is a way to deliver changes from the developer to the user quickly and safely."
+---
+
+# What is DevOps: a CI/CD workflow with staging and rollback
+
+**In short.** DevOps is a way to deliver changes from the developer to the user quickly and safely. CI runs the tests after every `git push`, CD puts the code on the server, staging lets you check a change before production, and rollback returns the previous version.
 
 What you already have: the stack in Docker Compose and tests in CI. What this page adds: **the DevOps workflow**, from `git push` to production: CI, CD, staging.
 

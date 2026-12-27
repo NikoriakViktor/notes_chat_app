@@ -1,4 +1,11 @@
-# Security Model
+---
+title: "Django security example: who sees notes, IDOR and WebSocket"
+description: "A user sees only their own notes and the notes of their groups: every selector checks this. Someone else's note returns 404."
+---
+
+# Django security example: who sees notes, IDOR and WebSocket
+
+**In short.** A user sees only their own notes and the notes of their groups: every selector checks this. Someone else's note returns `404`. In the chat, group membership is checked both on connection and for every message.
 
 What you already have: all the features of the application. What this page adds: **the security model** — who sees what, from login, IDOR and the group Q filter to WebSocket.
 

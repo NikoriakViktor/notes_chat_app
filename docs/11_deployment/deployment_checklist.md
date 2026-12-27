@@ -1,4 +1,11 @@
-# Deployment Checklist
+---
+title: "Django deployment checklist: що перевірити перед запуском"
+description: "Перед запуском перевір, що DEBUG вимкнено, SECRET_KEY заданий зовні, домен є в ALLOWED_HOSTS, працює HTTPS, база має резервні копії, а сервер запущено без --reload."
+---
+
+# Django deployment checklist: що перевірити перед запуском
+
+**Коротко.** Перед запуском перевір, що `DEBUG` вимкнено, `SECRET_KEY` заданий зовні, домен є в `ALLOWED_HOSTS`, працює HTTPS, база має резервні копії, а сервер запущено без `--reload`. Почни з `python manage.py check --deploy`.
 
 > Production checklist відділяє готове від бажаного.
 
@@ -30,7 +37,7 @@
 
 ## Не стверджуйте production-ready
 
-Поки Docker mismatch і hardcoded settings не виправлені, deployment docs мають бути checklist, а не гарантія готового server.
+Поки хоч один пункт вище не виконано й не перевірено, застосунок не готовий до справжніх користувачів. Сам `docker compose up` запускає версію для розробки: Uvicorn працює з `--reload`, а без `SECRET_KEY` у `.env` береться ключ для розробки.
 
 ## Де це знайти у фінальному проєкті
 

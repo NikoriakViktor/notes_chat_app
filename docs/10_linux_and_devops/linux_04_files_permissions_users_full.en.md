@@ -1,4 +1,11 @@
-# 04. Files, Permissions, and Users
+---
+title: "Linux file permissions explained: chmod 755, 644, 600, chown"
+description: "What 755, 644 and 600 mean in Linux, how to read rwx, change permissions with chmod and the owner with chown. An example for a Django server."
+---
+
+# Linux file permissions explained: chmod 755, 644, 600, chown
+
+**In short.** Linux permissions are set separately for the owner, the group and everyone else: `r` is read (4), `w` is write (2), `x` is execute (1). `755` is usual for a folder, `644` for a file, `600` for a secret `.env`. `chmod` changes permissions, `chown` changes the owner.
 
 What you already have: moving around the filesystem. What this page adds: **permissions and users** — `chmod`, `chown`, owner and group.
 

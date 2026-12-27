@@ -1,4 +1,11 @@
-# 01. The Linux Mental Model
+---
+title: "Linux for beginners: kernel, distributions, WSL and servers"
+description: "Linux is the operating system that most servers run on. The kernel manages memory, processes and the disk, and a distribution such as Ubuntu adds programs to it."
+---
+
+# Linux for beginners: kernel, distributions, WSL and servers
+
+**In short.** Linux is the operating system that most servers run on. The kernel manages memory, processes and the disk, and a distribution such as Ubuntu adds programs to it. On Windows you can run Linux through WSL.
 
 What you already have: an application with a chat and tests that runs on Dmytro's laptop. What this page adds: **a mental model of Linux**, the system the server will run.
 
