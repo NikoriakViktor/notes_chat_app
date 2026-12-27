@@ -7,7 +7,7 @@ description: "Control a form with crispy-forms: FormHelper, Layout, Row, Column,
 
 **In short.** `FormHelper` describes the `<form>` tag and the buttons, and `Layout` sets the order of the fields and their place in Bootstrap columns. In the template `{% crispy form %}` is enough. If you write the `<form>` tag yourself, set `form_tag = False`.
 
-What you already have: the comparison of three form levels. What this page adds: **crispy-forms in detail** — `FormHelper`, `Layout` and its elements.
+What you already have: the comparison of three form levels and a tags field built by hand. What this page adds: **crispy-forms in detail** — `FormHelper`, `Layout` and its elements.
 
 > **FormHelper** is an object attached to a form that describes:
 >

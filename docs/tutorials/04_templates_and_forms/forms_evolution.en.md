@@ -641,4 +641,4 @@ print(form.cleaned_data)        # → {'title': 'Тестова нотатка',
 
 ---
 
-**Next →** [Crispy Forms](crispy_forms.md) — the third level in detail: `FormHelper` and `Layout`.
+**Next →** [Tags as buttons, color and next](tags_color_next.md) — fields for which the standard look is not enough.

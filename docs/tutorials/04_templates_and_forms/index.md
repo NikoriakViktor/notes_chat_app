@@ -70,12 +70,13 @@ http://127.0.0.1:8000/admin/           →  Django Admin (Unfold)
 
 1. **[Template Inheritance](template_inheritance.md)** — Template Soup, 3-рівнева ієрархія, `{% block %}`, `{% block.super %}`
 2. **[Forms Evolution](forms_evolution.md)** — Tier 1 (Raw) / Tier 2 (Manual Bootstrap) / Tier 3 (Crispy)
-3. **[Crispy Forms](crispy_forms.md)** — FormHelper, Layout, Layout Elements, `form_tag = False`
-4. **[Dashboard Architecture](dashboard_architecture.md)** — структура Dashboard, Sidebar, Topbar, сторінки
-5. **[Context Processor](context_processor.md)** — як працює, код `context_processors.py`, Static Files
-6. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
-7. **[Bootstrap Advanced](bootstrap_advanced.md)** — Підключення Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
-8. **[Checkpoint](checkpoint.md)** — структура файлів, чеклист, типові помилки, практичне завдання
+3. **[Теги кнопками](tags_color_next.md)** — `CheckboxSelectMultiple`, вибір кольору з переглядом, безпечний `next`
+4. **[Crispy Forms](crispy_forms.md)** — FormHelper, Layout, Layout Elements, `form_tag = False`
+5. **[Dashboard Architecture](dashboard_architecture.md)** — структура Dashboard, Sidebar, Topbar, сторінки
+6. **[Context Processor](context_processor.md)** — як працює, код `context_processors.py`, Static Files
+7. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
+8. **[Bootstrap Advanced](bootstrap_advanced.md)** — Підключення Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
+9. **[Checkpoint](checkpoint.md)** — структура файлів, чеклист, типові помилки, практичне завдання
 
 ---
 
