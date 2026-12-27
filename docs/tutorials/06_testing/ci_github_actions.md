@@ -1,4 +1,11 @@
-# GitHub Actions CI
+---
+title: "GitHub Actions для Django: workflow з PostgreSQL рядок за рядком"
+description: "Файл у .github/workflows/ описує, що GitHub запускає після git push: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати manage.py test."
+---
+
+# GitHub Actions для Django: workflow з PostgreSQL рядок за рядком
+
+**Коротко.** Файл у `.github/workflows/` описує, що GitHub запускає після `git push`: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати `manage.py test`. Якщо тест падає, біля коміту з'являється червона позначка.
 
 Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: **CI** — ті самі тести автоматично на кожен `git push`.
 

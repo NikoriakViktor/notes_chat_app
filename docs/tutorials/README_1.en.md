@@ -1,5 +1,7 @@
 # My first Django project — Hello, Django!
 
+> **This is an older version of step 1, in one file.** The updated step starts here: [Django first app tutorial: a page, a model and the admin](01_hello_django/index.md). It splits the material into pages and adds a result check and practice.
+
 A step-by-step guide for absolute beginners.
 We will create a minimal site that shows the text **"Hello, Django!"** in the browser
 and has a fully functional **admin panel**.

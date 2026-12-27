@@ -1,9 +1,11 @@
 ---
 title: "Django Channels і Redis: channel layer та Daphne"
-description: "Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам'яті чи в Redis і socket_timeout."
+description: "Channel layer передає повідомлення між процесами сервера. Для розробки вистачить InMemoryChannelLayer, а для кількох процесів потрібен RedisChannelLayer."
 ---
 
-# 7B. Channel Layers і Daphne
+# Django Channels і Redis: channel layer та Daphne
+
+**Коротко.** Channel layer передає повідомлення між процесами сервера. Для розробки вистачить `InMemoryChannelLayer`, а для кількох процесів потрібен `RedisChannelLayer`. Додаток `daphne` став першим в `INSTALLED_APPS`.
 
 Що вже є: маршрут WebSocket в `asgi.py`. Що додає ця сторінка: **налаштування Channels** — Daphne, channel layer (in-memory чи Redis) і `socket_timeout=None`.
 

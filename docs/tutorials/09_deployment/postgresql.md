@@ -1,4 +1,11 @@
-# PostgreSQL
+---
+title: "Django і PostgreSQL у Docker: DATABASE_URL, volume, міграції"
+description: "PostgreSQL для Django в Docker Compose: DATABASE_URL, назва сервісу замість localhost, міграції, CONN_MAX_AGE і де лежать дані після перезапуску."
+---
+
+# Django і PostgreSQL у Docker: DATABASE_URL, volume, міграції
+
+**Коротко.** У Docker Django звертається до бази за назвою сервісу `db`, а не `localhost`. Адресу передають у `DATABASE_URL`, а дані зберігає volume, тому після перезапуску контейнера вони на місці.
 
 Що вже є: схема сервісів Compose. Що додає ця сторінка: **PostgreSQL у контейнері** — `DATABASE_URL`, volume і health check.
 

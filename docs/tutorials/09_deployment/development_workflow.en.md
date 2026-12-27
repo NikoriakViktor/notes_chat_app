@@ -1,4 +1,11 @@
-# Development Workflow
+---
+title: "Django Docker development workflow: commands, logs, debugging"
+description: "After a change in Python code a server with --reload updates itself. Rebuild the image only after a change in requirements.txt or Dockerfile."
+---
+
+# Django Docker development workflow: commands, logs, debugging
+
+**In short.** After a change in Python code a server with `--reload` updates itself. Rebuild the image only after a change in `requirements.txt` or `Dockerfile`. Run Django commands with `docker compose exec web python manage.py ...`.
 
 What you already have: the full stack with demo data. What this page adds: **the everyday work cycle** — the first start, code changes, useful commands and debugging.
 

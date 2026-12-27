@@ -1,5 +1,7 @@
 # Tutorial 06 — Django Testing from A to Z
 
+> **This is an older version of step 6, in one file.** The updated step starts here: [Django testing step by step: from models to Selenium](06_testing/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial walks you through the **full testing stack of a Django application**:
 > unit tests → services → forms → integration (views) → WebSocket consumers → E2E (Selenium).
 >

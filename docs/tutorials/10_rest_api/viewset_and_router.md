@@ -1,4 +1,11 @@
-# ViewSet і роутер
+---
+title: "DRF ViewSet і router: адреси API з одного класу"
+description: "ViewSet тримає всі дії з нотатками в одному класі: list, retrieve, create і власну дію pin."
+---
+
+# DRF ViewSet і router: адреси API з одного класу
+
+**Коротко.** `ViewSet` тримає всі дії з нотатками в одному класі: `list`, `retrieve`, `create` і власну дію `pin`. Router сам створює для них адреси, наприклад `/api/notes/` і `/api/notes/5/pin/`.
 
 Що вже є: `NoteSerializer`. Що додає ця сторінка: **`NoteViewSet` і роутер** — URL `/api/notes/` поверх тих самих selectors і services.
 

@@ -1,5 +1,7 @@
 # Tutorial 04 — Templates, Crispy Forms and a SaaS Dashboard
 
+> **This is an older version of step 4, in one file.** The updated step starts here: [Django dashboard tutorial: templates, forms and a sidebar](04_templates_and_forms/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial builds a **3-level Template Inheritance**, moves from hand-written Bootstrap HTML
 > to `{% crispy form %}`, and implements a **SaaS Dashboard with a Sidebar** via a Context Processor.
 >

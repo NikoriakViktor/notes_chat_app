@@ -1,4 +1,11 @@
-# 7B. Consumer
+---
+title: "Django Channels consumer example: a group chat explained"
+description: "A consumer is a class that serves one WebSocket connection: connect checks access, receive saves a message, group_send sends it to the whole group."
+---
+
+# Django Channels consumer example: a group chat explained
+
+**In short.** A consumer is a class that serves one WebSocket connection: `connect` checks access, `receive` saves a message, `group_send` sends it to the whole group. Database queries are wrapped in `database_sync_to_async`.
 
 What you already have: the ASGI stack and the channel layer. What this page adds: **`GroupChatConsumer`**, the code that receives, stores and broadcasts the group's messages.
 

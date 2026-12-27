@@ -1,4 +1,11 @@
-# Serializers
+---
+title: "Django REST Framework serializer example: input and output"
+description: "A DRF serializer example with two classes: one for output, one for input. Validation, field choice and why the client cannot set the owner."
+---
+
+# Django REST Framework serializer example: input and output
+
+**In short.** A serializer turns a note into JSON and checks data from the client. It is convenient to have two: one shows the fields, the other accepts only what the client may change. Then nobody can replace the owner of a note through the request body.
 
 What you already have: `notes_chat_app` in Docker with selectors and services. What this page adds: **DRF and a serializer** — turning a note into JSON and validating incoming data.
 

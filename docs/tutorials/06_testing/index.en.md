@@ -1,4 +1,11 @@
-# Step 6. Django Testing from A to Z
+---
+title: "Django testing step by step: from models to Selenium"
+description: "In step 6 the notes application gets tests for every layer: models, services, forms, pages, the chat and the browser."
+---
+
+# Django testing step by step: from models to Selenium
+
+**In short.** In step 6 the notes application gets tests for every layer: models, services, forms, pages, the chat and the browser. After that GitHub Actions runs them itself when code reaches the repository.
 
 **Where we are in the story.** His mother and Taras use the app every day. If Dmytro changes a selector in the evening and makes a mistake, in the morning his mother may not see her shopping list, or may see someone else's. He can't check everything by hand after each change, so he writes tests: from models and services up to a real browser in Selenium.
 

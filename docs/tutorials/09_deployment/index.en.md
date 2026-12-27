@@ -1,4 +1,11 @@
-# Step 9. Deployment
+---
+title: "Django Docker deployment tutorial: the whole stack in containers"
+description: "In step 9 the application moves into containers: Django, PostgreSQL, Redis, Celery and Nginx start with one command, docker compose up --build."
+---
+
+# Django Docker deployment tutorial: the whole stack in containers
+
+**In short.** In step 9 the application moves into containers: Django, PostgreSQL, Redis, Celery and Nginx start with one command, `docker compose up --build`. At the end there is a list of what to check before a real server.
 
 **Where we are in the story.** As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and the group chat stays silent. The app has to run all the time. Dmytro puts the whole stack into Docker Compose (PostgreSQL, Redis, Django, nginx) and checks what has to be done before production.
 

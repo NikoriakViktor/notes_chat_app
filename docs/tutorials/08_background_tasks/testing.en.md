@@ -1,4 +1,11 @@
-# Tests
+---
+title: "Django test Celery tasks: mail.outbox and idempotency"
+description: "You can call a Celery task in a test as an ordinary function, without Redis or a worker."
+---
+
+# Django test Celery tasks: mail.outbox and idempotency
+
+**In short.** You can call a Celery task in a test as an ordinary function, without Redis or a worker. Django collects emails in `mail.outbox`, so check how many there are and that a second run does not send the same email again.
 
 What you already have: the Celery task and browser reminders. What this page adds: **tests** — the task without a real SMTP server, the view and an E2E scenario.
 

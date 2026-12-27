@@ -1,4 +1,11 @@
-# Nginx
+---
+title: "Nginx для Django у Docker: nginx.conf, статика і WebSocket"
+description: "Nginx приймає запити браузера, сам віддає файли з /static/, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки Upgrade та Connection."
+---
+
+# Nginx для Django у Docker: nginx.conf, статика і WebSocket
+
+**Коротко.** Nginx приймає запити браузера, сам віддає файли з `/static/`, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки `Upgrade` та `Connection`.
 
 Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: **nginx як reverse proxy** — статика, проксі на Uvicorn і upgrade для WebSocket.
 

@@ -1,4 +1,11 @@
-# Ngrok
+---
+title: "Django і ngrok: як показати localhost і виправити помилку CSRF"
+description: "Як відкрити локальний Django-сайт через ngrok у Docker Compose, виправити помилку 403 CSRF та помилки ERR_NGROK_8012 і ERR_NGROK_334."
+---
+
+# Django і ngrok: як показати localhost і виправити помилку CSRF
+
+**Коротко.** Ngrok дає публічну HTTPS-адресу, яка веде на твій комп'ютер. Якщо форма повертає `403 CSRF`, додай цю адресу зі схемою `https://` у `CSRF_TRUSTED_ORIGINS` і виконай `docker compose up -d`.
 
 Що вже є: стек за nginx на `localhost`. Що додає ця сторінка: **ngrok** — публічний HTTPS-тунель і пов'язані з ним налаштування CSRF.
 

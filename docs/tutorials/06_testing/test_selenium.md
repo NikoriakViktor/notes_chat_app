@@ -1,4 +1,11 @@
-# test_selenium.py — E2E тести через браузер
+---
+title: "Django Selenium: тест у браузері через StaticLiveServerTestCase"
+description: "StaticLiveServerTestCase запускає справжній сервер Django на тимчасовому порту, а Selenium відкриває його в Chrome."
+---
+
+# Django Selenium: тест у браузері через StaticLiveServerTestCase
+
+**Коротко.** `StaticLiveServerTestCase` запускає справжній сервер Django на тимчасовому порту, а Selenium відкриває його в Chrome. Щоб не заповнювати форму входу в кожному тесті, передай браузеру cookie сесії.
 
 Що вже є: тести, що працюють без браузера. Що додає ця сторінка: **E2E-тести** — Selenium відкриває справжній Chrome і проходить сценарій, як мама.
 

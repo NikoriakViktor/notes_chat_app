@@ -1,4 +1,11 @@
-# Redis and the Channel Layer
+---
+title: "Django Redis Docker setup for Channels: databases and timeout"
+description: "Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them."
+---
+
+# Django Redis Docker setup for Channels: databases and timeout
+
+**In short.** Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them. In the project Channels uses Redis database 0, and Celery uses database 1.
 
 What you already have: Django and PostgreSQL in Compose. What this page adds: **Redis as the channel layer**, so chat messages travel between processes.
 
@@ -80,14 +87,14 @@ web:
 
 ## Redis DB 0 vs DB 1 — why they differ
 
-This project uses only Redis DB `0`. Projects with Celery often allocate separate databases:
+In this project Channels and Celery use one Redis but different databases:
 
 ```
 Redis DB 0 → Channels (WebSocket pub/sub)
   REDIS_URL=redis://redis:6379/0
   → CHANNEL_LAYERS config → channels_redis
 
-Redis DB 1 → Celery (task queue) — if Celery were used
+Redis DB 1 → Celery (task queue) — the reminders from step 8
   CELERY_BROKER_URL=redis://redis:6379/1
   → celery.app.conf.broker_url
 ```

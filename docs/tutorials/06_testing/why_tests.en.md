@@ -1,4 +1,11 @@
-# Why tests matter and how they work
+---
+title: "Why write tests, and how Django runs them: TestCase and AAA"
+description: "Why tests matter and how they work in Django: the testing pyramid, TestCase, a separate test database, the AAA pattern and how to read the output."
+---
+
+# Why write tests, and how Django runs them: TestCase and AAA
+
+**In short.** A test is code that checks other code and shows at once what broke after a change. Django creates a separate test database, runs each `test_...` method in a transaction and rolls the data back, so tests do not affect each other.
 
 What you already have: `notes_chat_app` with login, permissions and groups, used by his mother and Taras. What this page adds: **why tests exist and how they work** — the test pyramid and the first run.
 

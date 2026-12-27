@@ -1,4 +1,11 @@
-# Step 7. Async Django
+---
+title: "Django WebSocket chat tutorial: async views and Channels"
+description: "In step 7 you first compare ordinary and asynchronous Django pages and then build a group chat where messages appear for everyone at once."
+---
+
+# Django WebSocket chat tutorial: async views and Channels
+
+**In short.** In step 7 you first compare ordinary and asynchronous Django pages and then build a group chat where messages appear for everyone at once. The chat needs WebSocket, Django Channels and Redis.
 
 **Where we are in the story.** "I've already bought the milk!" His mother calls Dmytro, because the app has no quick way to say it. Dmytro wants a group chat where a message shows up for everyone at once, without reloading the page. First (7A) he works out what async gives you in Django, then (7B) he builds the group chat on WebSocket and Django Channels.
 

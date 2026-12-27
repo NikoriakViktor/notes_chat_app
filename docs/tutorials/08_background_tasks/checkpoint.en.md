@@ -1,4 +1,11 @@
-# Checkpoint: step 8
+---
+title: "Celery tasks not running in Django? Worker and beat checklist"
+description: "If a task does not run, check in order: whether the worker is running, whether beat is started, and whether both are connected to the same Redis."
+---
+
+# Celery tasks not running in Django? Worker and beat checklist
+
+**In short.** If a task does not run, check in order: whether the worker is running, whether beat is started, and whether both are connected to the same Redis. Below are the checklist of step 8, real output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

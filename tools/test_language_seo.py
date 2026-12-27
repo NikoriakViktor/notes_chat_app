@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from language_seo import ALT, ROBOTS, SM, apply_language_seo
+from language_seo import ALT, ROBOTS, SERVICE, SM, apply_language_seo
 
 BASE = "https://nikoriak.dev/notes_chat_app/"
 
@@ -111,6 +111,12 @@ class LanguageSEOTests(unittest.TestCase):
             self.assertIn(f'<link href="{BASE}{route}" rel="canonical">', html)
         for url in (self.uk, self.en, self.fallback, self.en_fallback):
             self.assertNotIn("robots", (self.site / url.removeprefix(BASE) / "index.html").read_text())
+
+    def test_older_tutorials_are_service_pages_but_the_steps_are_not(self):
+        for path in ("tutorials/03_crud/index.html", "en/tutorials/07_async/", "tutorials/README_9/", "tutorials/08_celery.en.md"):
+            self.assertTrue(SERVICE.match(path), path)
+        for path in ("tutorials/", "tutorials/README.md", "tutorials/03_crud_and_architecture/", "en/tutorials/07_async_django/index.html"):
+            self.assertFalse(SERVICE.match(path), path)
 
     def test_diagrams_are_noindex_but_their_list_is_not(self):
         index = BASE + "interactive/"

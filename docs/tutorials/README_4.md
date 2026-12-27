@@ -1,5 +1,7 @@
 # notes_project_cbv — Class-Based Views
 
+> **Це давня версія кроку 3, одним файлом.** Оновлений крок починається тут: [Class-based views у Django: ListView, CreateView, mixins](03_crud_and_architecture/cbv.md). У ньому матеріал поділено на сторінки, є перевірка результату й практика.
+
 > Та сама платформа нотаток що і в `notes_project/`, але **views.py та urls.py повністю переписані на CBV**.
 >
 > **Що змінилось:** тільки `hello_app/views.py` + `hello_app/urls.py`  

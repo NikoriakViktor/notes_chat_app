@@ -1,4 +1,11 @@
-# test_models.py — Testing models
+---
+title: "Django test models example: full_clean, validators, on_delete"
+description: "To check the limits of a model, call full_clean() and expect a ValidationError: save() itself does not run field validators."
+---
+
+# Django test models example: full_clean, validators, on_delete
+
+**In short.** To check the limits of a model, call `full_clean()` and expect a `ValidationError`: `save()` itself does not run field validators. After deleting a related record, reload the object with `refresh_from_db()` and check the field.
 
 What you already have: the test pyramid and the `tests/` layout. What this page adds: **model tests** — validators, relationships, `on_delete`.
 

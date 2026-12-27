@@ -199,7 +199,7 @@ ShoppingList ──1:N──► ShopItem
 Group ──1:N──► ChatMessage
 ```
 
-More details: [03 — CRUD and models](../tutorials/03_crud.md)
+More details: [03 — CRUD and models](../tutorials/03_crud_and_architecture/index.md)
 
 ---
 
@@ -265,4 +265,4 @@ If you have gaps, take a look at [Prerequisites](prerequisites.md).
 
 **Next →** [Prerequisites](prerequisites.md) — before starting the stack, check that your Python, HTML, terminal and Git are enough, and install Docker. After the introductory pages the book moves on to [Part I. Web foundations](../01_web_foundations/README.md): HTTP, the browser, DNS.
 
-Or go straight to the tutorials: [01 — First Django view](../tutorials/01_first_django_page.md)
+Or go straight to the tutorials: [01 — First Django view](../tutorials/01_hello_django/index.md)

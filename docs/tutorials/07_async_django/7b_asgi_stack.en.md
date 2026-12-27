@@ -1,4 +1,11 @@
-# 7B. The ASGI stack
+---
+title: "Django asgi.py for WebSocket: ProtocolTypeRouter and auth"
+description: "How to set up asgi.py for a Django chat: ProtocolTypeRouter, AuthMiddlewareStack, the Origin check, routing.py, Nginx and common errors."
+---
+
+# Django asgi.py for WebSocket: ProtocolTypeRouter and auth
+
+**In short.** In `asgi.py` the `ProtocolTypeRouter` class separates HTTP and WebSocket. `AuthMiddlewareStack` uses the session cookie to put the user in `scope["user"]`, and `AllowedHostsOriginValidator` rejects connections from other sites.
 
 What you already have: the WebSocket protocol. What this page adds: **the ASGI stack** — how `asgi.py` splits HTTP from WebSocket and how `AuthMiddlewareStack` gives the consumer `scope["user"]`.
 

@@ -1,5 +1,7 @@
 # Tutorial 05 — Django Authentication and Security
 
+> **This is an older version of step 5, in one file.** The updated step starts here: [Django authentication tutorial: login, groups and passwords](05_auth_and_security/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial walks you through the **full security stack of a Django application**:
 > login/logout → password reset → object protection → groups for shared access.
 >

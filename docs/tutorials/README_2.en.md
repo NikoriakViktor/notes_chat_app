@@ -1,5 +1,7 @@
 # Bootstrap Notes — Beautiful notes with Django + Bootstrap 5
 
+> **This is an older version of step 2, in one file.** The updated step starts here: [Django CRUD app tutorial with Bootstrap 5: a notes project](02_first_model/index.md). It splits the material into pages and adds a result check and practice.
+
 A step-by-step guide for the reader.
 We will turn a simple Django project (with bare HTML) into a full-fledged Bootstrap 5 application
 with a **Navbar, cards, forms, alerts and an admin panel**.

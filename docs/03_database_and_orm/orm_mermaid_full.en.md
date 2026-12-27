@@ -25,7 +25,7 @@ description: "Django ORM diagrams: how tables are connected, when a QuerySet run
 > | N+1 vs select_related | [ORM lab](../labs/orm_lab.md#part-2--find-the-n1) |
 > | select_related vs prefetch_related | [ORM lab](../labs/orm_lab.md#q2-select_related-vs-prefetch_related-where-is-the-line) |
 > | transaction.atomic() SQL lifecycle | [Transactions and concurrency](transactions_concurrency_full.md) |
-> | Services/Selectors architecture | [03 · APPLICATION LAYERS](../tutorials/README_3.md#03--application-layers) |
+> | Services/Selectors architecture | [03 · APPLICATION LAYERS](../tutorials/03_crud_and_architecture/services_and_selectors.md) |
 
 
 

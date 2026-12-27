@@ -734,7 +734,7 @@ with transaction.atomic(): ...                  # ROLLBACK on an exception
 
 ## See also
 
-- [Tutorial 03 — Domain Design and the ORM](../tutorials/03_crud.md)
+- [Tutorial 03 — Domain Design and the ORM](../tutorials/03_crud_and_architecture/domain_design.md)
 - [Django ORM Documentation](https://docs.djangoproject.com/en/5.2/topics/db/queries/)
 - [QuerySet API Reference](https://docs.djangoproject.com/en/5.2/ref/models/querysets/)
 

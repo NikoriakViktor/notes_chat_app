@@ -1,4 +1,11 @@
-# Implementation
+---
+title: "Django Celery Docker Compose setup: celery.py, tasks and beat"
+description: "Create celery.py next to settings.py, set the Redis address in CELERY_BROKER_URL, write a function with @shared_task and add a schedule."
+---
+
+# Django Celery Docker Compose setup: celery.py, tasks and beat
+
+**In short.** Create `celery.py` next to `settings.py`, set the Redis address in `CELERY_BROKER_URL`, write a function with `@shared_task` and add a schedule. In Docker Compose run the worker and beat separately, and only one beat.
 
 What you already have: the Celery picture: the worker, Beat and Redis as the broker. What this page adds: **the implementation** — `celery.py`, the task, the settings and two new services in `docker-compose.yml`.
 

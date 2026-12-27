@@ -1,4 +1,11 @@
-# 7B. The WebSocket JS client
+---
+title: "JavaScript WebSocket client with auto reconnect for Django"
+description: "A chat client in plain JavaScript: new WebSocket, message history, reconnecting with a growing pause, connection status and XSS protection."
+---
+
+# JavaScript WebSocket client with auto reconnect for Django
+
+**In short.** In a browser `new WebSocket(url)` opens a WebSocket without any libraries. After a break connect again with a growing pause, and escape the text of messages before putting it on the page to protect it from XSS.
 
 What you already have: the chat server. What this page adds: **the client in the browser** — JavaScript that opens the socket, shows the history and inserts messages safely.
 

@@ -1,4 +1,11 @@
-# Checkpoint: step 9
+---
+title: "Django Docker checklist: healthy services, 502 and static files"
+description: "Step 9 is done if docker compose ps shows the services as healthy, the login page opens at http://localhost, and the chat works through Nginx."
+---
+
+# Django Docker checklist: healthy services, 502 and static files
+
+**In short.** Step 9 is done if `docker compose ps` shows the services as `healthy`, the login page opens at `http://localhost`, and the chat works through Nginx. Below are real output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

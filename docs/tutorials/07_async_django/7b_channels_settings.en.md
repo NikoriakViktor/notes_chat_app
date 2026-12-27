@@ -1,9 +1,11 @@
 ---
-title: "Django Channels with Redis: channel layer and Daphne setup"
-description: "Configure Django Channels with Redis: put Daphne first in INSTALLED_APPS, choose an in-memory or Redis channel layer and set socket_timeout."
+title: "Django Channels setup with Redis: channel layer and Daphne"
+description: "A channel layer passes messages between server processes. InMemoryChannelLayer is enough for development, and several processes need RedisChannelLayer."
 ---
 
-# 7B. Channel Layers and Daphne
+# Django Channels setup with Redis: channel layer and Daphne
+
+**In short.** A channel layer passes messages between server processes. `InMemoryChannelLayer` is enough for development, and several processes need `RedisChannelLayer`. Put the `daphne` application first in `INSTALLED_APPS`.
 
 What you already have: the WebSocket route in `asgi.py`. What this page adds: **Channels settings** — Daphne, the channel layer (in-memory or Redis) and `socket_timeout=None`.
 

@@ -1,4 +1,11 @@
-# test_views.py — Integration tests with the Test Client
+---
+title: "Django test views example: test client, force_login, 302 and 404"
+description: "Test Django views with the test client: force_login, response codes, templates and context. Which pages must return 302, 403 or 404, with full code."
+---
+
+# Django test views example: test client, force_login, 302 and 404
+
+**In short.** The test client sends a request to a page without a browser. Log in with `self.client.force_login(user)`, call `get` or `post` and check the response code, the template and the data. Expect `404` for someone else's record and `302` without login.
 
 What you already have: unit tests for models, services and forms. What this page adds: **integration tests for views** through the Test Client: request, login, permissions, response.
 

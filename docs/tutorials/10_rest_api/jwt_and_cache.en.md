@@ -1,4 +1,11 @@
-# What's next: JWT and cache
+---
+title: "JWT and caching for a Django API: when you need them"
+description: "A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing."
+---
+
+# JWT and caching for a Django API: when you need them
+
+**In short.** A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing. The notes application has neither yet: these are two exercises with links to full examples.
 
 The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has **neither JWT nor a cache**: these are two exercises, and for each one the book has a full chapter with a verified minimal example.
 

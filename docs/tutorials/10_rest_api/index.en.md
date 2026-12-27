@@ -1,4 +1,11 @@
-# Step 10. REST API: notes for programs
+---
+title: "Django REST API tutorial: JSON for a mobile application"
+description: "In step 10 notes become available as JSON, so that a mobile application can show them."
+---
+
+# Django REST API tutorial: JSON for a mobile application
+
+**In short.** In step 10 notes become available as JSON, so that a mobile application can show them. Django REST Framework is added on top of the existing selectors and services, so the access rules are the same for the site and the API.
 
 **Where we are in the story.** Taras is a mobile developer, and a page in the browser is not enough for him: "Give me JSON, and I'll show your notes in my app." Dmytro adds an API with Django REST Framework on top of the same selectors and services, so the access rules for HTML and for JSON are the same: Taras sees his own notes and the group's notes, but not his mother's.
 

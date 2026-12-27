@@ -1,5 +1,7 @@
 # Crispy Notes Project: Sync vs Async Django
 
+> **This is an older version of step 7, in one file.** The updated step starts here: [Django WebSocket chat tutorial: async views and Channels](07_async_django/index.md). It splits the material into pages and adds a result check and practice.
+
 > A learning project of the Python/Django book.
 > It demonstrates **synchronous** and **asynchronous** Django side by side on the same code.
 

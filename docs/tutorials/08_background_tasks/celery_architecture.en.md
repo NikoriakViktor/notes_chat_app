@@ -1,4 +1,11 @@
-# Celery architecture
+---
+title: "Celery architecture explained: worker, broker and beat"
+description: "Celery does long work apart from the site. Django puts a task in a queue (the broker, here Redis), a worker takes it and runs it, and Beat adds tasks on a schedule."
+---
+
+# Celery architecture explained: worker, broker and beat
+
+**In short.** Celery does long work apart from the site. Django puts a task in a queue (the broker, here Redis), a worker takes it and runs it, and Beat adds tasks on a schedule. The user does not wait for the server meanwhile.
 
 What you already have: `notes_chat_app` with the chat; the `Reminder` model for notes was designed back in [Step 3](../03_crud_and_architecture/domain_design.md). What this page adds: **why a reminder cannot be sent from a view**, and how Celery does that work in the background.
 

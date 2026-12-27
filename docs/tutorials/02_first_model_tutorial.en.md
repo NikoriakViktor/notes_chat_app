@@ -1,5 +1,7 @@
 # Tutorial 02 — Bootstrap Notes: ModelForm, CRUD and Templates
 
+> **This is an older version of step 2, in one file.** The updated step starts here: [Django CRUD app tutorial with Bootstrap 5: a notes project](02_first_model/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial turns a simple Django project into a full-fledged Bootstrap 5 application
 > with a **Navbar, cards, forms and flash messages**.
 >

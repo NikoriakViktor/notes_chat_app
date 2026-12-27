@@ -1,4 +1,11 @@
-# GitHub Actions CI
+---
+title: "GitHub Actions Django test workflow with a Postgres service"
+description: "A file in .github/workflows/ describes what GitHub runs after git push: create a clean machine, start PostgreSQL, install the dependencies and run manage.py test."
+---
+
+# GitHub Actions Django test workflow with a Postgres service
+
+**In short.** A file in `.github/workflows/` describes what GitHub runs after `git push`: create a clean machine, start PostgreSQL, install the dependencies and run `manage.py test`. If a test fails, a red mark appears next to the commit.
 
 What you already have: the whole test suite that you run by hand. What this page adds: **CI** — the same tests automatically on every `git push`.
 

@@ -1,4 +1,11 @@
-# test_services.py — Testing services
+---
+title: "Django unit tests for services: business logic without HTTP"
+description: "A service is an ordinary function, so a test needs neither HTTP nor templates: call it and check the result and the record in the database."
+---
+
+# Django unit tests for services: business logic without HTTP
+
+**In short.** A service is an ordinary function, so a test needs neither HTTP nor templates: call it and check the result and the record in the database. Check separately that someone else's tag is not added and that an error halfway undoes all the changes.
 
 What you already have: model tests. What this page adds: **service tests** — business logic without HTTP or templates.
 

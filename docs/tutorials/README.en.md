@@ -126,7 +126,7 @@ python -c "import django; print(django.__version__)"  # 5.2.x
 
 ## Step 1. Hello Django
 
-> **Tutorial:** [01: The first Django page](01_first_django_page.md) · **In detail:** [README_1](README_1.md)
+> **Step 1:** [Django first app tutorial: a page, a model and the admin](01_hello_django/index.md) · **Older version:** [01: The first Django page](01_first_django_page.md) · [README_1](README_1.md)
 
 **Problem:** how do you make a browser get a response from Python?
 
@@ -156,7 +156,7 @@ Browser → urls.py → view function → HttpResponse
 
 ## Step 2. The first model
 
-> **Tutorial:** [02: The first model](02_first_model_tutorial.md) · **In detail:** [README_2](README_2.md)
+> **Step 2:** [Django CRUD app tutorial with Bootstrap 5: a notes project](02_first_model/index.md) · **Older version:** [02: The first model](02_first_model_tutorial.md) · [README_2](README_2.md)
 
 **Problem:** the notes are in the database, but only the admin can add or change them.
 
@@ -190,7 +190,7 @@ python manage.py createsuperuser
 
 ## Step 3. CRUD and architecture
 
-> **Tutorial:** [03: CRUD](03_crud.md) · **In detail:** [README_3](README_3.md) · **CBV:** [README_4](README_4.md)
+> **Step 3:** [Django project architecture tutorial: models to PostgreSQL](03_crud_and_architecture/index.md) · **Older version:** [03: CRUD](03_crud.md) · [README_3](README_3.md) · **CBV:** [README_4](README_4.md)
 
 **Problem:** the view gets fat: ORM queries, validation and HTTP logic are mixed in one function.
 
@@ -233,7 +233,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 
 ## Step 4. Forms and Bootstrap
 
-> **Tutorial:** [04: Templates + Bootstrap](04_templates_bootstrap.md) · **In detail:** [README_5](README_5.md)
+> **Step 4:** [Django dashboard tutorial: templates, forms and a sidebar](04_templates_and_forms/index.md) · **Older version:** [04: Templates + Bootstrap](04_templates_bootstrap.md) · [README_5](README_5.md)
 
 **Problem:** the form is awkward to fill in on a phone, and every view passes the data for the menu.
 
@@ -274,7 +274,7 @@ CBV: CreateView, UpdateView: less boilerplate, but harder to debug
 
 ## Step 5. Authentication and security
 
-> **Tutorial:** [05: Auth and security](05_authentication.md) · **In detail:** [README_6](README_6.md)
+> **Step 5:** [Django authentication tutorial: login, groups and passwords](05_auth_and_security/index.md) · **Older version:** [05: Auth and security](05_authentication.md) · [README_6](README_6.md)
 
 **Problem:** anyone can read and edit other people's notes (IDOR).
 
@@ -315,7 +315,7 @@ def get_note_for_user(pk, user):
 
 ## Step 6. Testing
 
-> **Tutorial:** [06: Testing](06_testing_tutorial.md) · **In detail:** [README_7](README_7.md)
+> **Step 6:** [Django testing step by step: from models to Selenium](06_testing/index.md) · **Older version:** [06: Testing](06_testing_tutorial.md) · [README_7](README_7.md)
 
 **Problem:** refactoring breaks things nobody notices.
 
@@ -359,7 +359,7 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 
 ## Step 7. Async and WebSocket
 
-> **Tutorial:** [07: Async and WebSocket](07_async.md) · **In detail:** [README_8](README_8.md) · [README_9](README_9.md)
+> **Step 7:** [Django WebSocket chat tutorial: async views and Channels](07_async_django/index.md) · **Older version:** [07: Async and WebSocket](07_async.md) · [README_8](README_8.md) · [README_9](README_9.md)
 
 **Problem:** HTTP request/response is not suitable for real time: 100 clients = 100 requests/sec with polling.
 
@@ -417,7 +417,7 @@ CHANNEL_LAYERS = {
 
 ## Step 8. Celery and background tasks
 
-> **Tutorial:** [08: Celery and background tasks](08_celery.md)
+> **Step 8:** [Django Celery Redis tutorial: scheduled email reminders](08_background_tasks/index.md) · **Older version:** [08: Celery and background tasks](08_celery.md)
 
 **Problem:** Django cannot send an email at exactly the scheduled time: a view runs only in response to a request.
 
@@ -458,7 +458,7 @@ celery-beat:
 
 ## Step 9. Deployment and CI
 
-> **Tutorial:** [09: Deployment](09_deployment_tutorial.md) · **In detail:** [README_9](README_9.md)
+> **Step 9:** [Django Docker deployment tutorial: the whole stack in containers](09_deployment/index.md) · **Older version:** [09: Deployment](09_deployment_tutorial.md) · [README_9](README_9.md)
 
 **Problem:** the application only works locally.
 
