@@ -204,7 +204,7 @@ The only environment variable is `DATABASE_URL`: without it `notes_project/setti
 ```
 
 Six modules are listed explicitly — without `test_selenium` (it runs in Job 2) and without `test_tasks`.
-Together that is **209 tests**: models 25, services 65, forms 22, views 84, consumers 9, api 4.
+Together that is **254 tests**: models 25, services 73, forms 22, views 114, consumers 15, api 5.
 
 `-v 2` — every test on its own line. In CI this is handy: you see the name of the failing test right away.
 
@@ -532,9 +532,9 @@ coverage report --show-missing
 Real output (the application modules; the full report also lists migrations, tests and `notes_project/*`):
 
 ```
-Found 209 test(s).
+Found 254 test(s).
 ...
-Ran 209 tests in 115.805s
+Ran 254 tests in 105.483s
 
 OK
 ```
@@ -542,15 +542,15 @@ OK
 ```
 Name                                                                         Stmts   Miss  Cover   Missing
 ----------------------------------------------------------------------------------------------------------
-notes_app/api.py                                                                37      0   100%
-notes_app/consumers.py                                                          53      4    92%   173-174, 233-234
+notes_app/api.py                                                                40      0   100%
+notes_app/consumers.py                                                          68      4    94%   185, 190-191, 255
 notes_app/forms.py                                                             141      2    99%   249, 324
-notes_app/models.py                                                            138      6    96%   32, 143, 165, 181, 204, 272
-notes_app/selectors.py                                                          58      8    86%   30, 54, 121, 142-143, 156-158
-notes_app/services.py                                                          162      2    99%   40-41
-notes_app/views.py                                                             435     97    78%   73-74, 148-149, 187-188, ...
+notes_app/models.py                                                            148      8    95%   32, 143, 165, 181, 204, 272, 317-318
+notes_app/selectors.py                                                          70      7    90%   54, 133, 170-171, 184-186
+notes_app/services.py                                                          200     14    93%   295, 298-299, 341-362
+notes_app/views.py                                                             445     55    88%   63, 93-94, ...
 ----------------------------------------------------------------------------------------------------------
-TOTAL                                                                         2308    135    94%
+TOTAL                                                                         2850    115    96%
 ```
 
 `coverage xml -o coverage.xml` — the XML format for Codecov, SonarQube or viewing in an IDE.
@@ -675,7 +675,7 @@ CI/CD theory in the book: [CI/CD](../../08_testing_and_quality/ci_cd_full.md).
 2. Find the **Django Tests** workflow.
 3. Click the latest run.
 4. Expand the **Unit, Integration & Consumer Tests** job → the **Run unit, integration and consumer tests** step.
-5. Find the lines `Ran 209 tests in ...` and `OK`.
+5. Find the lines `Ran 254 tests in ...` and `OK`.
 6. Go to the **Selenium E2E Tests** job — watch the `selenium/standalone-chrome` container start.
 
 **On your own:** in your fork, add a deliberate error to any test in `notes_app/tests/` (`self.assertFalse(True)`),

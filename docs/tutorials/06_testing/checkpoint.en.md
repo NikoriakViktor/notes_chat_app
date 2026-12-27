@@ -15,28 +15,28 @@ These are the same tests that the `unit-and-integration` job in `.github/workflo
 $ python manage.py check
 System check identified no issues (0 silenced).
 $ python manage.py test notes_app.tests.test_models notes_app.tests.test_services notes_app.tests.test_forms notes_app.tests.test_views notes_app.tests.test_consumers notes_app.tests.test_api
-Found 209 test(s).
+Found 254 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-.................................................................................................................................................................................................................
+..............................................................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 209 tests in 84.685s
+Ran 254 tests in 98.927s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-Verified with PostgreSQL 16 (`postgres:16-alpine`, the same image as in CI and `docker-compose.yml`), Python 3.12, without `REDIS_URL` (the consumer tests work with `InMemoryChannelLayer`). The time depends on the machine. What the 209 are made of, each module separately, `-v 2`:
+Verified with PostgreSQL 16 (`postgres:16-alpine`, the same image as in CI and `docker-compose.yml`), Python 3.12, without `REDIS_URL` (the consumer tests work with `InMemoryChannelLayer`). The time depends on the machine. What the 254 are made of, each module separately, `-v 2`:
 
 | Module | Tests | Level |
 |---|---|---|
 | `test_models` | 25 | unit: constraints, `__str__`, `SET_NULL`, validators via `full_clean()` |
-| `test_services` | 65 | unit: business logic, user isolation, transactions |
+| `test_services` | 73 | unit: business logic, user isolation, transactions |
 | `test_forms` | 22 | unit: validation, queryset security of fields |
-| `test_views` | 84 | integration: HTTP, redirects, ownership, groups |
-| `test_consumers` | 9 | WebSocket: connect / broadcast / history / group isolation |
-| `test_api` | 4 | REST API `/api/notes/` |
-| `test_tasks` | 18 | Celery tasks (step 8; not in the CI list) |
+| `test_views` | 114 | integration: HTTP, redirects, ownership, groups |
+| `test_consumers` | 15 | WebSocket: connect / broadcast / history / group isolation |
+| `test_api` | 5 | REST API `/api/notes/` |
+| `test_tasks` | 21 | Celery tasks (step 8; not in the CI list) |
 | `test_selenium` | 23 | E2E in the browser (a separate job) |
 
 ??? note "The tutorial `crispy_notes_project` (steps 1–6, SQLite): the output the chapter describes"
@@ -91,7 +91,7 @@ This path was not run for this checkpoint. A run outside the Compose network (yo
 
 - [ ] `notes_app/tests/__init__.py` exists (without it `manage.py test` will not find the modules).
 - [ ] Every test method starts with `test_`; a child class's `setUp()` that overrides the parent's calls `super().setUp()` (`BaseServiceTest`, `BaseViewTest`, `BaseFormTest`).
-- [ ] The CI set (6 modules) → `Found 209 test(s)` and `OK`.
+- [ ] The CI set (6 modules) → `Found 254 test(s)` and `OK`.
 
 **Unit (models, services, forms)**
 
@@ -109,7 +109,7 @@ This path was not run for this checkpoint. A run outside the Compose network (yo
 **Consumers**
 
 - [ ] `TransactionTestCase`, not `TestCase`; `communicator.scope['user']` and `scope['url_route']` are set before `connect()`; `await communicator.disconnect()` in every test.
-- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 9 tests`, `OK`.
+- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 15 tests`, `OK`.
 
 **Selenium and CI**
 
@@ -127,7 +127,7 @@ This path was not run for this checkpoint. A run outside the Compose network (yo
 | `AttributeError: 'XTest' object has no attribute 'alice'` | the child class's `setUp()` does not call `super().setUp()` | `super().setUp()` as the first line |
 | A validator test is green even though the value is invalid | `.objects.create()` does not run validators | `obj.full_clean()` and `assertRaises(ValidationError)` |
 | After `group.delete()` in a test, `note.group` is still not `None` | the in-memory object was not refreshed | `note.refresh_from_db()` |
-| The consumer does not see the user / group from `setUp()` | `TestCase` keeps data in an uncommitted transaction, and the consumer runs in another thread | `TransactionTestCase` |
+| `InterfaceError: connection already closed` in consumer tests | around every query Channels closes the connection in which `TestCase` keeps its transaction | `TransactionTestCase` |
 | `connected` → `False` for a group member | `scope` has no `user` or `url_route` | `communicator.scope['user'] = user`, `scope['url_route'] = {'kwargs': {'group_pk': str(pk)}}` |
 | `selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED` | the browser in the container cannot reach the test server (its `localhost` ≠ yours) | `WEB_HOST` = the name under which the container sees the test server (`selenium-tests` in Compose, `host.docker.internal` in CI) |
 | `skipped 'external Docker Selenium smoke tests require SELENIUM_EXTERNAL_BASE_URL'` | the stack smoke tests need a running nginx | expected outside `selenium-tests`; in Compose the variable is set (`http://nginx`) |
@@ -183,10 +183,139 @@ def test_todo_items_deleted_when_todo_list_deleted(self):
 async def test_nonexistent_group_rejects_connection(self):
     communicator = _make_communicator(999, self.user)
     connected, _ = await communicator.connect()
-    self.assertFalse(connected)
+    ...  # how do you find out that the connection was refused?
 ```
 
-**Success criteria:** the new tests pass together with the rest (the CI set is no longer 209: count how many there are now); deliberately broken code (`on_delete=SET_NULL` instead of `CASCADE` in `TodoItem.todo_list`) turns test 1 red.
+**Success criteria:** the new tests pass together with the rest (the CI set is no longer 254: count how many there are now); deliberately broken code (`on_delete=SET_NULL` instead of `CASCADE` in `TodoItem.todo_list`) turns test 1 red.
+
+??? success "Solution"
+
+    **Task 1.** `0`. `TodoItem.todo_list` has `on_delete=models.CASCADE`, so the items disappear together with the list.
+
+    **Task 2.** The consumer refuses like this: first `accept()`, then `close(code=4004)`, so that the browser sees the reason. That is why `connected` is `True` here, and the thing to check is the close:
+
+    ```python
+    async def test_nonexistent_group_closes_with_4004(self):
+        communicator = _make_communicator(999, self.user)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output['code'], 4004)
+    ```
+
+**Task 3: the page is closed, but what about POST?** Dmytro cannot see the edit page of Olena's note: `GET` returns `404`. Is that test enough? Write the missing one.
+
+??? success "Solution"
+
+    It is not. An attacker does not open the page but sends a `POST` right away. And the status alone is not enough: check that the note did not change.
+
+    ```python
+    from django.contrib.auth.models import User
+    from django.test import TestCase
+    from django.urls import reverse
+
+    from notes_app.models import Note
+
+
+    class ForeignNoteTest(TestCase):
+        def test_post_does_not_change_foreign_note(self):
+            dmytro = User.objects.create_user('dmytro')
+            olena = User.objects.create_user('olena')
+            note = Note.objects.create(user=olena, title='Recipe', content='flour')
+            self.client.force_login(dmytro)
+
+            response = self.client.post(
+                reverse('notes_app:note_edit', args=[note.pk]),
+                {'title': 'hacked', 'priority': 1},
+            )
+
+            self.assertEqual(response.status_code, 404)
+            note.refresh_from_db()
+            self.assertEqual(note.title, 'Recipe')
+    ```
+
+    For a member of a shared group the answer is different: `302` back to the note with a message, because they are allowed to read it. The title stays the same there too, and that deserves a test of its own.
+
+**Task 4: a green test on broken code.** The service has lost `content`. Which of the two tests will notice?
+
+```python
+from unittest.mock import patch
+
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from notes_app.models import Note
+
+
+def broken_create_note(*, user, title, content=''):
+    return Note.objects.create(user=user, title=title)
+
+
+class LostContentTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('dmytro')
+
+    def test_with_mock(self):
+        with patch('notes_app.models.Note.objects.create') as create:
+            broken_create_note(user=self.user, title='T', content='bread')
+        create.assert_called_once()
+
+    def test_with_database(self):
+        note = broken_create_note(user=self.user, title='T', content='bread')
+        note.refresh_from_db()
+        self.assertEqual(note.content, 'bread')
+```
+
+??? success "Solution"
+
+    Only the second one will:
+
+    ```text
+    AssertionError: '' != 'bread'
+    ```
+
+    The first one checks that the function was called, not what was saved. Django creates a test database by itself, so there is usually no need to replace the ORM. Replace what lies outside your application: mail, someone else's API, a payment.
+
+**Task 5: someone else's tag in the list.** `create_note(tag_ids=[...])` received the id of Olena's tag and the id of Dmytro's tag. What should be left on the note? Write a test.
+
+??? success "Solution"
+
+    ```python
+    from django.contrib.auth.models import User
+    from django.test import TestCase
+
+    from notes_app import services
+    from notes_app.models import Tag
+
+
+    class ForeignTagTest(TestCase):
+        def test_only_own_tags_are_attached(self):
+            dmytro = User.objects.create_user('dmytro')
+            olena = User.objects.create_user('olena')
+            own = Tag.objects.create(user=dmytro, name='own')
+            foreign = Tag.objects.create(user=olena, name='foreign')
+
+            note = services.create_note(user=dmytro, title='T', tag_ids=[own.pk, foreign.pk])
+
+            self.assertEqual(list(note.tags.all()), [own])
+    ```
+
+    The service picks `Tag.objects.filter(id__in=tag_ids, user=user)`, and the foreign tag silently drops out. Remove `user=user` from that line: the test should turn red. If it does not, it protects nothing.
+
+**Task 6: `TestCase` for the chat.** Replace `TransactionTestCase` with `TestCase` in `test_consumers.py` and run the file. What exactly breaks?
+
+??? success "Solution"
+
+    In a check 12 of the 15 tests failed, all with the same error:
+
+    ```text
+    django.db.utils.InterfaceError: connection already closed
+    ```
+
+    `database_sync_to_async` closes "old" database connections before and after every query. `TestCase` keeps the whole test in one unfinished transaction with autocommit turned off, and Django considers such a connection unusable. The one that gets closed is the one that holds the `setUp()` data. Depending on timing a test may even pass, which is worse: it is green one time and red the next.
+
+    The second reason: in `TestCase` the transaction never finishes, so `transaction.on_commit()` does not fire and the "member removed" event is not sent.
 
 ## Summary { #summary }
 
@@ -230,7 +359,7 @@ async def test_nonexistent_group_rejects_connection(self):
 ??? success "Answers"
 
     1. The level is defined by how many layers the test goes through, not by whether a database is involved. A unit test calls one function (a model, a service, a form); an integration test goes through URL → middleware → view → template via the Test Client.
-    2. `TestCase` wraps the test in a transaction with a rollback; the consumer runs through `database_sync_to_async` in another thread and does not see the uncommitted data from `setUp()`. `TransactionTestCase` really commits and then truncates the tables, which is slower.
+    2. `TestCase` keeps the test in one unfinished transaction, and Channels closes such a connection around every consumer query: `connection already closed`. `on_commit()` does not fire in it either. `TransactionTestCase` really saves the data and then flushes the tables, so it is slower.
     3. `create()` only calls `save()`; field validators run in `full_clean()` (which forms call). The database does not know constraints like "priority ≤ 4".
     4. They are slow and need a browser. If the basic logic is already red, E2E tests will tell you nothing new and will only waste minutes.
     5. The ones that ran passed; 3 did not run at all (here, the smoke tests without `SELENIUM_EXTERNAL_BASE_URL`). A skipped test proves nothing: check the reason for the skip.

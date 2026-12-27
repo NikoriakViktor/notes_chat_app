@@ -21,10 +21,11 @@ test_consumers.py — unit тести WebSocket Consumer (GroupChatConsumer)
   python manage.py test notes_app.tests.test_consumers -v 2
 
 ЧОМУ TransactionTestCase А НЕ TestCase?
-  TestCase загортає кожен тест у транзакцію і робить rollback.
-  Django Channels відкриває async DB-з'єднання в окремому потоці/task.
-  Транзакція TestCase не видима цьому потоку → дані "зникають" між тестами.
-  TransactionTestCase не загортає в транзакцію → дані видимі всім потокам.
+  TestCase тримає тест в одній незавершеній транзакції, автокоміт вимкнено.
+  database_sync_to_async до й після кожного запиту закриває «старі» з'єднання,
+  і таке з'єднання теж: InterfaceError: connection already closed.
+  Ще й transaction.on_commit() не спрацьовує, а на ньому тримаються події чату.
+  TransactionTestCase справді зберігає дані, тому нічого з цього не стається.
   Ціна: повне очищення БД між тестами (повільніше), але коректно.
 """
 
@@ -40,7 +41,7 @@ from notes_app.models import ChatMessage
 
 # setUp() у TransactionTestCase — завжди sync (навіть для async тестів).
 # Тому ORM викликаємо синхронно тут, хоча тести самі async.
-# asyncSetUp() не підтримується в TransactionTestCase до Django 5.1.
+# asyncSetUp() — метод unittest.IsolatedAsyncioTestCase, Django його не викликає.
 
 
 def _make_communicator(group_pk, user):

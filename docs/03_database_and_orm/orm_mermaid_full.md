@@ -22,8 +22,8 @@ description: "Схеми Django ORM: як пов'язані таблиці, ко
 > | ER-діаграма / схема таблиць | `Note._meta.db_table`, `[f.name for f in Note._meta.get_fields()]` |
 > | ORM → SQL Lifecycle | `print(Note.objects.filter(is_pinned=True).query)` |
 > | Lazy Evaluation flow | `qs = Note.objects.all()` — запиту ще немає; `list(qs)` — ось він |
-> | N+1 vs select_related | [ORM-лабораторія](../labs/orm_lab.md#частина-2--знайдіть-n1) |
-> | select_related vs prefetch_related | [ORM-лабораторія](../labs/orm_lab.md#в2-select_related-vs-prefetch_related--де-межа) |
+> | N+1 vs select_related | [задачі кроку 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
+> | select_related vs prefetch_related | [задачі кроку 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 > | transaction.atomic() SQL lifecycle | [Транзакції і конкурентність](transactions_concurrency_full.md) |
 > | Services/Selectors архітектура | [03 · APPLICATION LAYERS](../tutorials/03_crud_and_architecture/services_and_selectors.md) |
 

@@ -15,18 +15,18 @@ description: "Крок 4 готовий, якщо сторінка списку 
 $ python manage.py check
 System check identified no issues (0 silenced).
 $ python manage.py test notes_app.tests.test_forms notes_app.tests.test_views.NoteCreateViewTest notes_app.tests.test_views.NoteEditViewTest
-Found 31 test(s).
+Found 32 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-...............................
+................................
 ----------------------------------------------------------------------
-Ran 31 tests in 14.984s
+Ran 32 tests in 13.930s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-22 тести форм (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 9 тестів створення й редагування нотатки через view.
+22 тести форм (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 10 тестів створення й редагування нотатки через view.
 
 Що бачить залогінений користувач (Django test client, `demo_dmytro` з `seed_demo_data`):
 
@@ -169,6 +169,89 @@ GET /notes/new/   200   поля з class="form-control": True, csrfmiddlewareto
 Додай у `sidebar_context` ключ `sidebar_today_count` — кількість нотаток поточного користувача, створених сьогодні (`created_at__date=timezone.localdate()`), і покажи його badge'ем біля «Нотатки».
 
 **Критерії перевірки:** анонімний користувач отримує `0` без запитів до БД; після створення нотатки число зростає на 1; `python manage.py test notes_app.tests.test_views` проходить; Debug Toolbar показує +1 SQL-запит на сторінку, не більше.
+
+### Задачі з розв'язками { #tasks }
+
+Форма – це двері, через які в застосунок заходять чужі дані. Спробуй спершу відповісти без запуску.
+
+**1. Чужий записник.** Дмитро змінив у браузері `value` у списку записників на номер записника Олени й натиснув «Зберегти». Що зробить така форма?
+
+```python
+class LooseNoteForm(forms.ModelForm):
+    class Meta:
+        model = Note
+        fields = ['title', 'priority', 'notebook']
+```
+
+??? success "Розв'язок"
+
+    Прийме: `is_valid()` поверне `True`, а в `cleaned_data['notebook']` лежатиме записник Олени «Рецепти». За замовчуванням `ModelForm` дозволяє будь-який наявний запис.
+
+    `NoteForm` із проєкту отримує `user` і звужує вибір: `self.fields['notebook'].queryset = Notebook.objects.filter(user=user)`. На ті самі дані вона відповідає `False`:
+
+    ```text
+    * notebook
+      * Зробить коректний вибір. Такого варіанту нема серед доступних.
+    ```
+
+    А коли `user` забули передати, `Notebook.objects.none()` не дає вибрати нічого. Помилка програміста закриває двері, а не відчиняє.
+
+**2. Заголовок із правилами.** Додай у `NoteForm` метод `clean_title()`: прибрати пробіли з країв, не пускати заголовок, коротший за 3 символи, і посилання замість назви.
+
+??? success "Розв'язок"
+
+    ```python
+    def clean_title(self):
+        title = self.cleaned_data['title'].strip()
+        if len(title) < 3:
+            raise forms.ValidationError('Заголовок має бути не коротший за 3 символи.')
+        if title.lower().startswith(('http://', 'https://')):
+            raise forms.ValidationError('Дай нотатці назву, а посилання встав у текст.')
+        return title
+    ```
+
+    | Введено | `is_valid()` | Що далі |
+    |---|---|---|
+    | `Ок` | `False` | закороткий |
+    | `␣␣␣ab␣␣␣` | `False` | пробіли не рахуються |
+    | `https://nikoriak.dev` | `False` | це посилання |
+    | `␣␣Купити хліб␣␣` | `True` | збережеться `Купити хліб` |
+
+    Метод має **повернути** значення: саме воно потрапить у `cleaned_data`. Забутий `return` перетворить заголовок на `None`.
+
+**3. Другий такий самий тег.** У Дмитра вже є тег `хліб`. Він вводить « Хліб ». Чи помітить це `TagForm`? А база?
+
+??? success "Розв'язок"
+
+    Форма не помітить: `clean_name()` зробить із введеного `хліб` і поверне `is_valid() == True`. Вона не знає ні користувача, ні його тегів. Якби після цього викликати `form.save()`, зупинила б база:
+
+    ```text
+    IntegrityError: duplicate key value violates unique constraint "notes_app_tag_user_id_name_7b110e9e_uniq"
+    ```
+
+    Це працює `unique_together = [('user', 'name')]` у моделі `Tag`. Тому view не зберігає форму сам, а викликає `services.create_or_get_tag()`: для наявного тегу той повертає його й `False`, і сторінка каже «вже існує» замість помилки 500.
+
+    Правило: база гарантує, що дубля не буде за жодних обставин, а форма й сервіс дбають, щоб людина побачила зрозумілу відповідь.
+
+**4. Повз форму.** Форма не пускає порожній заголовок. Що зробить `services.create_note(user=user, title='')`, якщо його викличе команда імпорту?
+
+??? success "Розв'язок"
+
+    Створить нотатку з порожнім заголовком. `objects.create()` не запускає валідаторів, а порожній рядок для бази є звичайним текстом. `Note(user=user, title='').full_clean()` помилку знайшов би: «Це поле не може бути порожнім.»
+
+    Доки нотатки створює лише форма, її перевірки досить. Щойно з'являється другий вхід (API, імпорт, задача Celery), правило, без якого дані зіпсуються, має жити в сервісі або моделі. А в формі лишається те, що допомагає людині заповнити поля.
+
+**5. Поділитися з тим, кого немає.** `ShareForm` приймає ім'я користувача. Чи буде вона коректною для `nobody`, якого немає в базі? І чому це `forms.Form`, а не `ModelForm`?
+
+??? success "Розв'язок"
+
+    Так, `is_valid()` поверне `True`: форма перевіряє лише, що введено текст до 150 символів. Користувача шукає сервіс, і він відповідає без винятку:
+
+    ```text
+    services.share_todo_list(todo, 'nobody')  →  (False, 'Користувача «nobody» не знайдено.')
+    ```
+
+    `ModelForm` створює або змінює запис моделі. Тут жоден запис із полем `username` не з'являється: форма лише запитує ім'я, а сервіс додає зв'язок `shared_with`. Для входу, пошуку й дій над кількома об'єктами бери `Form`.
 
 ## Підсумок { #summary }
 

@@ -88,4 +88,4 @@ description: "Три рівні завдань на готовому засто�
 
 **Далі →** [Маршрут нотаток на FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/) — історія продовжується. Тарас отримав свій JSON, а Дмитро помітив, що більша частина нового коду — серіалізатори й перевірка вхідних даних, а шаблони й форми Тарасові не потрібні. Він пробує фреймворк, створений саме для API: ті самі нотатки, Pydantic-схеми замість серіалізаторів і SQLAlchemy замість Django ORM (книга News Hub).
 
-Практика без покрокових підказок — у [Лабораторних роботах](../labs/README.md).
+Коротші задачі з розв'язками – у кінці кроків [3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks), [4](../tutorials/04_templates_and_forms/checkpoint.md#tasks), [6](../tutorials/06_testing/checkpoint.md#try-yourself) і [7](../tutorials/07_async_django/checkpoint.md#tasks) туторіалу.

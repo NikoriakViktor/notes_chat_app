@@ -235,7 +235,7 @@ Group ──1:N──► ChatMessage  (author CASCADE, group CASCADE)
 
 **Zero to Hero:** Крок 2 — перша модель і перша міграція. Крок 3 — ORM у CRUD через selectors.
 
-**Lab:** [ORM Lab](../labs/orm_lab.md) — Q-запити, N+1 дослідження, `EXPLAIN ANALYZE`.
+**Задачі з розв'язками:** [крок 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) — порахувати запити, `prefetch_related`, який не спрацював, тест на число запитів.
 
 ---
 

@@ -13,14 +13,14 @@ description: "Step 7 is done if two users in two windows see messages at once an
 
 ```text
 $ python manage.py test notes_app.tests.test_consumers -v 2
-Found 9 test(s).
+Found 15 test(s).
 ...
-Ran 9 tests in 9.167s
+Ran 15 tests in 15.228s
 
 OK
 ```
 
-`test_consumers` now has 15 tests: `GroupChatAccessRevokedTest` (3), `WebSocketOriginTest` (1) and two tests of the refusal in `connect()` (`test_missing_group_rejected_with_4004`, `test_rejected_connection_not_added_to_channel_group`) are added to the 9 shown above. A run in Docker together with `test_tasks` (`docker-compose.yml` sets `REDIS_URL`, so `RedisChannelLayer` is active):
+A run in Docker together with `test_tasks` (`docker-compose.yml` sets `REDIS_URL`, so `RedisChannelLayer` is active):
 
 ```text
 $ docker compose run --rm web python manage.py test notes_app.tests.test_consumers notes_app.tests.test_tasks
@@ -85,7 +85,7 @@ The uvicorn log for all four WebSocket connections is `[accepted]`: the consumer
 - [ ] `notes_app/static/notes_app/js/group_chat.js` passes `author` and `content` through `escapeHtml()`.
 - [ ] `group_chat.js` does not reconnect on `4001`/`4003`/`4004` and shows the reason; after a reconnect it does not duplicate the history (skips `message_id`s already shown).
 - [ ] `nginx/nginx.conf`: `proxy_http_version 1.1` + `Upgrade $http_upgrade` + `Connection $connection_upgrade`.
-- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 12 tests`, `OK` (with `GroupChatAccessRevokedTest` and `WebSocketOriginTest`; both with and without `REDIS_URL`).
+- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 15 tests`, `OK` (with `GroupChatAccessRevokedTest` and `WebSocketOriginTest`; both with and without `REDIS_URL`).
 - [ ] You can explain why `load_history` returns `list(...)` and not a QuerySet.
 - [ ] You can explain why a member of another group does not receive the messages, even though both are connected to the same channel layer.
 - [ ] You can explain why a check in `connect()` is not enough for a connection that lives for hours, and how a foreign page could open the chat without an `Origin` check.
@@ -158,14 +158,14 @@ The uvicorn log for all four WebSocket connections is `[accepted]`: the consumer
 **Why `TransactionTestCase` and not `TestCase`:**
 
 ```
-TestCase: wraps each test in a transaction (rollback after the test)
-  → the consumer reaches the DB through database_sync_to_async in another thread
-  → that thread does not see the uncommitted setUp() data
-  → the setUp objects (User, Group) "disappear" for the consumer
+TestCase: keeps the test in one unfinished transaction, autocommit is off
+  → Channels closes "old" connections before and after every consumer query
+  → the one that holds the test transaction is closed too
+  → InterfaceError: connection already closed; on_commit() does not fire either
 
-TransactionTestCase: does not wrap in a transaction
-  → the data is written to the DB and is visible to all threads
-  → the consumer sees the User and Group from setUp()
+TransactionTestCase: does not wrap the test in a transaction
+  → the User and Group from setUp() are really saved
+  → on_commit() fires, and the consumer receives the events of the services
   → the price: a full DB flush between tests (slower)
 ```
 
@@ -206,27 +206,19 @@ async def test_message_broadcast_to_other_member(self):
     await comm_bob.disconnect()
 ```
 
-The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_rejected`, `test_non_member_rejected`, `test_message_saved_to_database` (after the broadcast, `ChatMessage...acount() == 1`), `test_message_contains_timestamp` (`timestamp`, `message_id`), `test_empty_message_not_broadcast` (`receive_nothing(timeout=0.5)`), `test_history_sent_on_connect` (two messages with `type='history'` in creation order), `test_message_stays_within_group`.
+The other connection and message tests: `test_member_can_connect`, `test_anonymous_user_rejected`, `test_non_member_rejected`, `test_message_saved_to_database` (after the broadcast, `ChatMessage...acount() == 1`), `test_message_contains_timestamp` (`timestamp`, `message_id`), `test_empty_message_not_broadcast` (`receive_nothing(timeout=0.5)`), `test_history_sent_on_connect` (two messages with `type='history'` in creation order), `test_message_stays_within_group`, `test_missing_group_rejected_with_4004` and `test_rejected_connection_not_added_to_channel_group`. Three more tests in `GroupChatAccessRevokedTest` check revoked access, and `WebSocketOriginTest` checks the `Origin` header.
 
-!!! note "asyncSetUp() in Django 5.1+"
-    Django 5.1 added `asyncSetUp()` and `asyncTearDown()`. You can write:
-    ```python
-    async def asyncSetUp(self):
-        self.user = await User.objects.acreate_user('testuser', password='pass')
-        self.group = await DjangoGroup.objects.acreate(name='Chat')
-        await self.group.user_set.aadd(self.user)
-    ```
-    `notes_chat_app` uses a synchronous `setUp()`: it is simpler, and the async ORM methods (`acreate_user`, `acount`) are used only inside the tests themselves.
+!!! note "`setUp()` stays synchronous"
+    `asyncSetUp()` is a method of `unittest.IsolatedAsyncioTestCase`. Django's `TestCase` and `TransactionTestCase` do not call it, so prepare the data in an ordinary `setUp()`, even when the tests themselves are `async def`.
 
 ??? note "Alternative: a test through the full ASGI stack with a session cookie"
 
-    Another approach, the one the previous version of this page used: the test opens the connection through `notes_project.asgi.application` (that is, through `AuthMiddlewareStack` and `URLRouter`) and authenticates the user with a real `sessionid` cookie. This also checks the middleware layer. The `notes_app/tests/test_consumers.py` in this repository has no such code: the test names below do not match the file, and this variant was not run for this checkpoint.
+    Such a test goes through `notes_project.asgi.application`, that is through `AllowedHostsOriginValidator`, `AuthMiddlewareStack` and `URLRouter`, and the user is recognized by a real `sessionid` cookie. This checks the middleware too. Without an `Origin` header the connection is rejected before it reaches the consumer.
 
     **Basic structure**
 
     ```python
     # a test variant through the full ASGI stack (not a file in this repository)
-    import json
     from channels.testing import WebsocketCommunicator
     from channels.db import database_sync_to_async
     from django.contrib.auth.models import User, Group
@@ -245,13 +237,13 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
         """Helper: creates a session cookie for user."""
         from importlib import import_module
         from django.conf import settings
+        from django.contrib.auth import BACKEND_SESSION_KEY, HASH_SESSION_KEY, SESSION_KEY
 
         engine = import_module(settings.SESSION_ENGINE)
         session = engine.SessionStore()
-        if user:
-            session[settings.AUTH_USER_SESSION_KEY] = user.pk
-            session['_auth_user_backend'] = 'django.contrib.auth.backends.ModelBackend'
-            session['_auth_user_hash'] = user.get_session_auth_hash()
+        session[SESSION_KEY] = str(user.pk)
+        session[BACKEND_SESSION_KEY] = 'django.contrib.auth.backends.ModelBackend'
+        session[HASH_SESSION_KEY] = user.get_session_auth_hash()
         session.save()
         return session.session_key
 
@@ -267,14 +259,20 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
             self.other_user = User.objects.create_user('otheruser', password='testpass123')
             self.group = Group.objects.create(name='Test Group')
             self.group.user_set.add(self.user)
+            # The session lives in the database, so make the cookies here, not in an async test.
+            self.cookies = {
+                user.pk: _make_session_cookie(user)
+                for user in (self.user, self.other_user)
+            }
 
-        def _communicator(self, user=None, group_pk=None):
-            session_key = _make_session_cookie(user)
-            pk = group_pk if group_pk is not None else self.group.pk
+        def _communicator(self, user):
             return WebsocketCommunicator(
                 application,
-                f"/ws/groups/{pk}/chat/",
-                headers=[(b"cookie", f"sessionid={session_key}".encode())],
+                f"/ws/groups/{self.group.pk}/chat/",
+                headers=[
+                    (b"origin", b"http://localhost"),
+                    (b"cookie", f"sessionid={self.cookies[user.pk]}".encode()),
+                ],
             )
     ```
 
@@ -313,9 +311,8 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
         async def test_non_member_is_rejected(self):
             # other_user is NOT a member of the group
             comm = self._communicator(user=self.other_user)
-            connected, _ = await comm.connect()
-            self.assertFalse(connected)
-            await comm.disconnect()
+            await comm.connect()
+            self.assertEqual((await comm.receive_output(timeout=2))["code"], 4003)
     ```
 
     **Test 4: an anonymous user is rejected**
@@ -326,10 +323,10 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
             comm = WebsocketCommunicator(
                 application,
                 f"/ws/groups/{self.group.pk}/chat/",
+                headers=[(b"origin", b"http://localhost")],
             )
-            connected, _ = await comm.connect()
-            self.assertFalse(connected)
-            await comm.disconnect()
+            await comm.connect()
+            self.assertEqual((await comm.receive_output(timeout=2))["code"], 4001)
     ```
 
     **Test 5: broadcast between two users**
@@ -408,7 +405,120 @@ The other 8 tests in the file: `test_member_can_connect`, `test_anonymous_user_r
 5. **Revoked access:** open the `demo_команда` chat as `demo_taras`, and in another browser, as the group owner (`demo_dmytro`), remove `demo_taras` from the group page. Which `event.code` does `onclose` get in Taras's tab? (`4003`.) What does `group_chat.js` do next? (It does not reconnect; it shows the reason in the status bar and in the chat feed.)
 6. **A foreign Origin:** repeat the `curl` handshake check from the "Check" section for a group member twice: with `-H "Origin: http://localhost:8001"` and with `-H "Origin: https://evil.example"`. What status do you get each time, and what does the uvicorn log say?
 
-**Success criteria:** DevTools shows `101 Switching Protocols` for your own group and a refusal for someone else's; messages are saved (`ChatMessage` in the admin); a removed member gets a close with code `4003`; the 12 consumer tests pass both with and without `REDIS_URL`.
+**Success criteria:** DevTools shows `101 Switching Protocols` for your own group and a refusal for someone else's; messages are saved (`ChatMessage` in the admin); a removed member gets a close with code `4003`; the 15 consumer tests pass both with and without `REDIS_URL`.
+
+### Tasks with solutions { #tasks }
+
+**1. A test that proves nothing.** Bob closed the chat, Alice wrote a message, nothing came to Bob: `await bob.receive_nothing()` returns `True`. Does this prove that `disconnect()` unsubscribed Bob from the group? Check it: remove the `group_discard()` call from `disconnect()`.
+
+??? success "Solution"
+
+    It does not. Without `group_discard()` the test stays green: Bob's connection is already finished, so there is nobody to send to him. But Bob's channel is still in the list of subscribers, so that is where to look:
+
+    ```python
+    from channels.layers import get_channel_layer
+    from django.contrib.auth.models import Group, User
+    from django.test import TransactionTestCase, override_settings
+
+    from notes_app.tests.test_consumers import _make_communicator
+
+    IN_MEMORY = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
+
+
+    @override_settings(CHANNEL_LAYERS=IN_MEMORY)
+    class DisconnectTest(TransactionTestCase):
+        def setUp(self):
+            self.alice = User.objects.create_user('alice')
+            self.bob = User.objects.create_user('bob')
+            self.group = Group.objects.create(name='Chat')
+            self.group.user_set.add(self.alice, self.bob)
+
+        async def test_disconnect_leaves_the_channel_group(self):
+            alice = _make_communicator(self.group.pk, self.alice)
+            bob = _make_communicator(self.group.pk, self.bob)
+            await alice.connect()
+            await bob.connect()
+            subscribers = get_channel_layer().groups[f'chat_group_{self.group.pk}']
+            self.assertEqual(len(subscribers), 2)
+
+            await bob.disconnect()
+
+            self.assertEqual(len(subscribers), 1)
+            await alice.disconnect()
+    ```
+
+    With `group_discard()` there is 1 subscriber left, without it there are still 2 and the test turns red. Only `InMemoryChannelLayer` has the `groups` attribute, so the layer is set explicitly.
+
+**2. History without `list()`.** What will the consumer see if `load_history()` returns `qs.values(...)` without `list()`? The `@database_sync_to_async` decorator is still there.
+
+??? success "Solution"
+
+    ```text
+    SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+    ```
+
+    A QuerySet is lazy: in the separate thread it was only created, and the SQL ran later in the `for msg in history` loop, which is already async code. `list()` runs the query where it is allowed and returns an ordinary list.
+
+**3. A chat on two processes.** Without `REDIS_URL` the project uses `InMemoryChannelLayer`. Uvicorn was started with two processes: Alice got into the first, Bob into the second. Will he see her message?
+
+??? success "Solution"
+
+    No. Every process has its own layer object in its own memory. Two objects in one script show the same thing:
+
+    ```python
+    import asyncio
+
+    from channels.layers import InMemoryChannelLayer
+
+
+    async def main():
+        first, second = InMemoryChannelLayer(), InMemoryChannelLayer()
+        alice, bob = await first.new_channel(), await second.new_channel()
+        await first.group_add('chat_group_7', alice)
+        await second.group_add('chat_group_7', bob)
+
+        await first.group_send('chat_group_7', {'type': 'chat.message', 'content': 'Hi'})
+
+        print('alice:', await first.receive(alice))
+        try:
+            print('bob:', await asyncio.wait_for(second.receive(bob), 1))
+        except asyncio.TimeoutError:
+            print('bob: nothing')
+
+
+    asyncio.run(main())
+    ```
+
+    ```text
+    alice: {'type': 'chat.message', 'content': 'Hi'}
+    bob: nothing
+    ```
+
+    There is no error: the message just does not arrive, and only for some people. So memory is enough for one process during development, and several processes need Redis, which is shared by all of them.
+
+**4. A message with code.** Someone sent `<img src=x onerror="…">` to the chat. What happens if you remove `escapeHtml()` from `group_chat.js`? And if they send `<script>…</script>`?
+
+??? success "Solution"
+
+    The `onerror` code runs in the browser of everyone who has the chat open: the image fails to load and the browser starts the handler. That is exactly what happened in a check in Chromium.
+
+    A `<script>` inserted through `innerHTML` is **not** executed by the browser. That makes it easy to believe no protection is needed: you tried the best-known example and nothing happened. Test with `onerror`.
+
+    `escapeHtml()` turns the message into plain text, and the image is not even created:
+
+    ```text
+    &lt;img src=x onerror=&quot;…&quot;&gt;
+    ```
+
+    The database keeps the text as it was written. Escaping happens on output, because the rules differ for HTML, an email and a mobile app.
+
+**5. Is WebSocket needed everywhere?** Reminders in the application are checked by `reminders.js`: once every 60 seconds it asks the server. Count the requests per second for 1000 open tabs. And what if the chat worked the same way, but every 2 seconds?
+
+??? success "Solution"
+
+    Reminders: 1000 / 60 ≈ 17 requests per second. The chat: 1000 / 2 = 500 requests per second, and almost all the answers would be "nothing new", while a message would still be up to two seconds late.
+
+    Polling is simpler: an ordinary view, no Redis and no open connections. Use it when a minute of delay bothers nobody. You need WebSocket when an event has to appear at once or events come often.
 
 ## Summary { #summary }
 

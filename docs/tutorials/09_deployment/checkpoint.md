@@ -70,7 +70,7 @@ System check identified 5 issues (0 silenced).
 
 Це очікувано для локального стеку без HTTPS: кожне попередження — пункт [production checklist](production_checklist.md). Перед справжнім деплоєм `W009` має зникнути (власний `SECRET_KEY` у `.env`), а решта — після увімкнення HTTPS.
 
-Тести — той самий набір, що в CI (`Found 209 test(s)` … `OK`, див. [крок 6](../06_testing/checkpoint.md#check)).
+Тести — той самий набір, що в CI (`Found 254 test(s)` … `OK`, див. [крок 6](../06_testing/checkpoint.md#check)).
 
 Повний стек `docker compose up --build`, nginx на `http://localhost`, ngrok і `docker compose --profile test run --rm selenium-tests` у цій контрольній точці **не запускались**: на машині перевірки порти 80 і 8001 зайняті іншим стеком, а контейнери проєкту `notes-chat-app` не можна було перезапускати. Пункти чекліста нижче, що стосуються запущеного стеку, перевір у себе.
 
@@ -157,7 +157,7 @@ System check identified 5 issues (0 silenced).
 
 Підготуй production-`.env` і налаштування так, щоб `python manage.py check --deploy` з `DJANGO_DEBUG=0` не показував `W009`, а `W004`, `W008`, `W012`, `W016` вмикались змінними середовища лише за HTTPS.
 
-**Критерії перевірки:** локальний стек без HTTPS працює як раніше; з production-змінними `check --deploy` → `System check identified no issues (0 silenced).`; 209 тестів CI-набору проходять.
+**Критерії перевірки:** локальний стек без HTTPS працює як раніше; з production-змінними `check --deploy` → `System check identified no issues (0 silenced).`; 254 тестів CI-набору проходять.
 
 ## Підсумок { #summary }
 

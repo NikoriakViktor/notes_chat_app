@@ -132,7 +132,7 @@ CSRF (Part IV) → Part VII: security (Cross-Site Request Forgery)
 
 **Zero to Hero:** Step 4 (crispy_notes) — the first `ModelForm` and `crispy`.
 
-**Lab:** [Forms Lab](../labs/forms_lab.md) — write a form with custom validation and a test for invalid data.
+**Tasks with solutions:** [step 4](../tutorials/04_templates_and_forms/checkpoint.md#tasks) — someone else's notebook in a request, `clean_title()`, a duplicate tag.
 
 ---
 

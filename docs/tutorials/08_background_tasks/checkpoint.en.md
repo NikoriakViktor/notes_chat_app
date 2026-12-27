@@ -13,14 +13,14 @@ The task tests (from the repository root, with `DATABASE_URL` set; in Docker: `d
 
 ```text
 $ python manage.py test notes_app.tests.test_tasks -v 2
-Found 18 test(s).
+Found 21 test(s).
 ...
-Ran 18 tests in 4.767s
+Ran 21 tests in 4.352s
 
 OK
 ```
 
-`test_tasks` now has 21 tests: `SendReminderIdempotencyTest` (3) is added to the 18 shown above. A run in Docker together with the step 7 consumer tests:
+A run in Docker together with the step 7 consumer tests:
 
 ```bash
 docker compose run --rm web python manage.py test notes_app.tests.test_consumers notes_app.tests.test_tasks -v 2

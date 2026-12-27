@@ -13,14 +13,14 @@ description: "Крок 7 готовий, якщо два користувачі 
 
 ```text
 $ python manage.py test notes_app.tests.test_consumers -v 2
-Found 9 test(s).
+Found 15 test(s).
 ...
-Ran 9 tests in 9.167s
+Ran 15 tests in 15.228s
 
 OK
 ```
 
-Зараз у `test_consumers` 15 тестів: до наведених 9 додано `GroupChatAccessRevokedTest` (3), `WebSocketOriginTest` (1) і два тести відмови в `connect()` (`test_missing_group_rejected_with_4004`, `test_rejected_connection_not_added_to_channel_group`). Запуск у Docker разом із `test_tasks` (`docker-compose.yml` задає `REDIS_URL`, тобто працює `RedisChannelLayer`):
+Запуск у Docker разом із `test_tasks` (`docker-compose.yml` задає `REDIS_URL`, тобто працює `RedisChannelLayer`):
 
 ```text
 $ docker compose run --rm web python manage.py test notes_app.tests.test_consumers notes_app.tests.test_tasks
@@ -85,7 +85,7 @@ WS  /ws/groups/1002/chat/  demo_taras (групи немає)  101 → close 400
 - [ ] `notes_app/static/notes_app/js/group_chat.js` пропускає `author` і `content` через `escapeHtml()`.
 - [ ] `group_chat.js` на `4001`/`4003`/`4004` не перепідключається і показує причину; після перепідключення не дублює history (пропускає вже показані `message_id`).
 - [ ] `nginx/nginx.conf`: `proxy_http_version 1.1` + `Upgrade $http_upgrade` + `Connection $connection_upgrade`.
-- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 12 tests`, `OK` (з `GroupChatAccessRevokedTest` і `WebSocketOriginTest`; і з `REDIS_URL`, і без).
+- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 15 tests`, `OK` (з `GroupChatAccessRevokedTest` і `WebSocketOriginTest`; і з `REDIS_URL`, і без).
 - [ ] Можеш пояснити, чому `load_history` повертає `list(...)`, а не QuerySet.
 - [ ] Можеш пояснити, чому учасник іншої групи не отримує повідомлень, хоча обидва підключені до того самого channel layer.
 - [ ] Можеш пояснити, чому перевірки в `connect()` недостатньо для з'єднання, що живе годинами, і як чужа сторінка могла б відкрити чат без перевірки `Origin`.
@@ -158,14 +158,14 @@ WS  /ws/groups/1002/chat/  demo_taras (групи немає)  101 → close 400
 **Чому `TransactionTestCase`, а не `TestCase`:**
 
 ```
-TestCase: огортає кожен тест у транзакцію (rollback після тесту)
-  → consumer звертається до БД через database_sync_to_async в іншому потоці
-  → цей потік не бачить незакомічені дані setUp()
-  → setUp-об'єкти (User, Group) «зникають» для consumer
+TestCase: тримає тест в одній незавершеній транзакції, автокоміт вимкнено
+  → Channels до й після кожного запиту consumer закриває «старі» з'єднання
+  → закривається й те, де живе транзакція тесту
+  → InterfaceError: connection already closed; on_commit() теж не спрацьовує
 
-TransactionTestCase: не загортає у транзакцію
-  → дані записуються у БД і видимі всім потокам
-  → consumer бачить User і Group з setUp()
+TransactionTestCase: не загортає тест у транзакцію
+  → User і Group з setUp() справді збережено
+  → on_commit() спрацьовує, consumer отримує події сервісів
   → ціна: повне очищення БД між тестами (повільніше)
 ```
 
@@ -206,27 +206,19 @@ async def test_message_broadcast_to_other_member(self):
     await comm_bob.disconnect()
 ```
 
-Решта 8 тестів файлу: `test_member_can_connect`, `test_anonymous_user_rejected`, `test_non_member_rejected`, `test_message_saved_to_database` (після broadcast `ChatMessage...acount() == 1`), `test_message_contains_timestamp` (`timestamp`, `message_id`), `test_empty_message_not_broadcast` (`receive_nothing(timeout=0.5)`), `test_history_sent_on_connect` (два повідомлення `type='history'` у порядку створення), `test_message_stays_within_group`.
+Решта тестів підключення й повідомлень: `test_member_can_connect`, `test_anonymous_user_rejected`, `test_non_member_rejected`, `test_message_saved_to_database` (після broadcast `ChatMessage...acount() == 1`), `test_message_contains_timestamp` (`timestamp`, `message_id`), `test_empty_message_not_broadcast` (`receive_nothing(timeout=0.5)`), `test_history_sent_on_connect` (два повідомлення `type='history'` у порядку створення), `test_message_stays_within_group`, `test_missing_group_rejected_with_4004` і `test_rejected_connection_not_added_to_channel_group`. Ще три тести в `GroupChatAccessRevokedTest` перевіряють відкликаний доступ, а `WebSocketOriginTest` – заголовок `Origin`.
 
-!!! note "asyncSetUp() у Django 5.1+"
-    Django 5.1 додав `asyncSetUp()` і `asyncTearDown()`. Можна писати:
-    ```python
-    async def asyncSetUp(self):
-        self.user = await User.objects.acreate_user('testuser', password='pass')
-        self.group = await DjangoGroup.objects.acreate(name='Chat')
-        await self.group.user_set.aadd(self.user)
-    ```
-    `notes_chat_app` використовує синхронний `setUp()`: він простіший, а async-методи ORM (`acreate_user`, `acount`) використовуються лише всередині самих тестів.
+!!! note "`setUp()` лишається синхронним"
+    `asyncSetUp()` – це метод `unittest.IsolatedAsyncioTestCase`. `TestCase` і `TransactionTestCase` з Django його не викликають, тож дані готуй у звичайному `setUp()`, навіть коли самі тести `async def`.
 
 ??? note "Альтернатива: тест через повний ASGI-стек із session cookie"
 
-    Інший підхід, який був у попередній версії цієї сторінки: тест відкриває з'єднання через `notes_project.asgi.application` (тобто через `AuthMiddlewareStack` і `URLRouter`) і автентифікує користувача справжнім cookie `sessionid`. Так перевіряється ще й middleware-шар. У `notes_app/tests/test_consumers.py` цього репозиторію такого коду немає — назви тестів нижче не збігаються з файлом, і в цій контрольній точці цей варіант не запускався.
+    Такий тест іде через `notes_project.asgi.application`, тобто через `AllowedHostsOriginValidator`, `AuthMiddlewareStack` і `URLRouter`, а користувача впізнають за справжнім cookie `sessionid`. Так перевіряється ще й middleware. Без заголовка `Origin` з'єднання відхиляється ще до consumer.
 
     **Базова структура**
 
     ```python
     # варіант тесту через повний ASGI-стек (не файл цього репозиторію)
-    import json
     from channels.testing import WebsocketCommunicator
     from channels.db import database_sync_to_async
     from django.contrib.auth.models import User, Group
@@ -245,13 +237,13 @@ async def test_message_broadcast_to_other_member(self):
         """Хелпер: створює session cookie для user."""
         from importlib import import_module
         from django.conf import settings
+        from django.contrib.auth import BACKEND_SESSION_KEY, HASH_SESSION_KEY, SESSION_KEY
 
         engine = import_module(settings.SESSION_ENGINE)
         session = engine.SessionStore()
-        if user:
-            session[settings.AUTH_USER_SESSION_KEY] = user.pk
-            session['_auth_user_backend'] = 'django.contrib.auth.backends.ModelBackend'
-            session['_auth_user_hash'] = user.get_session_auth_hash()
+        session[SESSION_KEY] = str(user.pk)
+        session[BACKEND_SESSION_KEY] = 'django.contrib.auth.backends.ModelBackend'
+        session[HASH_SESSION_KEY] = user.get_session_auth_hash()
         session.save()
         return session.session_key
 
@@ -267,14 +259,20 @@ async def test_message_broadcast_to_other_member(self):
             self.other_user = User.objects.create_user('otheruser', password='testpass123')
             self.group = Group.objects.create(name='Test Group')
             self.group.user_set.add(self.user)
+            # Сесія лежить у базі, тож cookie готуємо тут, а не в async-тесті.
+            self.cookies = {
+                user.pk: _make_session_cookie(user)
+                for user in (self.user, self.other_user)
+            }
 
-        def _communicator(self, user=None, group_pk=None):
-            session_key = _make_session_cookie(user)
-            pk = group_pk if group_pk is not None else self.group.pk
+        def _communicator(self, user):
             return WebsocketCommunicator(
                 application,
-                f"/ws/groups/{pk}/chat/",
-                headers=[(b"cookie", f"sessionid={session_key}".encode())],
+                f"/ws/groups/{self.group.pk}/chat/",
+                headers=[
+                    (b"origin", b"http://localhost"),
+                    (b"cookie", f"sessionid={self.cookies[user.pk]}".encode()),
+                ],
             )
     ```
 
@@ -313,9 +311,8 @@ async def test_message_broadcast_to_other_member(self):
         async def test_non_member_is_rejected(self):
             # other_user НЕ є членом групи
             comm = self._communicator(user=self.other_user)
-            connected, _ = await comm.connect()
-            self.assertFalse(connected)
-            await comm.disconnect()
+            await comm.connect()
+            self.assertEqual((await comm.receive_output(timeout=2))["code"], 4003)
     ```
 
     **Тест 4: anonymous отримує відмову**
@@ -326,10 +323,10 @@ async def test_message_broadcast_to_other_member(self):
             comm = WebsocketCommunicator(
                 application,
                 f"/ws/groups/{self.group.pk}/chat/",
+                headers=[(b"origin", b"http://localhost")],
             )
-            connected, _ = await comm.connect()
-            self.assertFalse(connected)
-            await comm.disconnect()
+            await comm.connect()
+            self.assertEqual((await comm.receive_output(timeout=2))["code"], 4001)
     ```
 
     **Тест 5: broadcast між двома юзерами**
@@ -408,7 +405,120 @@ async def test_message_broadcast_to_other_member(self):
 5. **Відкликаний доступ:** відкрий чат `demo_команда` під `demo_taras`, а в іншому браузері власником групи (`demo_dmytro`) виключи `demo_taras` зі сторінки групи. Який `event.code` отримує `onclose` у вкладці Тараса? (`4003`.) Що робить далі `group_chat.js`? (Не перепідключається, показує причину в статусі і в стрічці чату.)
 6. **Чужий Origin:** повтори `curl`-перевірку handshake з розділу «Перевір» для учасника групи двічі: з `-H "Origin: http://localhost:8001"` і з `-H "Origin: https://evil.example"`. Який статус у кожному випадку і що пише лог uvicorn?
 
-**Критерії перевірки:** у DevTools видно `101 Switching Protocols` для своєї групи і відмову для чужої; повідомлення зберігаються (`ChatMessage` у адмінці); виключений учасник отримує закриття з кодом `4003`; 12 consumer-тестів проходять і з `REDIS_URL`, і без.
+**Критерії перевірки:** у DevTools видно `101 Switching Protocols` для своєї групи і відмову для чужої; повідомлення зберігаються (`ChatMessage` у адмінці); виключений учасник отримує закриття з кодом `4003`; 15 consumer-тестів проходять і з `REDIS_URL`, і без.
+
+### Задачі з розв'язками { #tasks }
+
+**1. Тест, який нічого не доводить.** Боб закрив чат, Аліса написала повідомлення, Бобові нічого не прийшло: `await bob.receive_nothing()` повертає `True`. Чи доводить це, що `disconnect()` відписав Боба від групи? Перевір: прибери з `disconnect()` виклик `group_discard()`.
+
+??? success "Розв'язок"
+
+    Не доводить. Без `group_discard()` тест лишається зеленим: з'єднання Боба вже завершене, тож надсилати йому нікому. А от у списку підписників канал Боба висить далі, тому дивитися треба туди:
+
+    ```python
+    from channels.layers import get_channel_layer
+    from django.contrib.auth.models import Group, User
+    from django.test import TransactionTestCase, override_settings
+
+    from notes_app.tests.test_consumers import _make_communicator
+
+    IN_MEMORY = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
+
+
+    @override_settings(CHANNEL_LAYERS=IN_MEMORY)
+    class DisconnectTest(TransactionTestCase):
+        def setUp(self):
+            self.alice = User.objects.create_user('alice')
+            self.bob = User.objects.create_user('bob')
+            self.group = Group.objects.create(name='Chat')
+            self.group.user_set.add(self.alice, self.bob)
+
+        async def test_disconnect_leaves_the_channel_group(self):
+            alice = _make_communicator(self.group.pk, self.alice)
+            bob = _make_communicator(self.group.pk, self.bob)
+            await alice.connect()
+            await bob.connect()
+            subscribers = get_channel_layer().groups[f'chat_group_{self.group.pk}']
+            self.assertEqual(len(subscribers), 2)
+
+            await bob.disconnect()
+
+            self.assertEqual(len(subscribers), 1)
+            await alice.disconnect()
+    ```
+
+    З `group_discard()` підписників стає 1, без нього лишається 2, і тест червоніє. Поле `groups` є лише в `InMemoryChannelLayer`, тому шар задано явно.
+
+**2. Історія без `list()`.** Що побачить consumer, якщо `load_history()` поверне `qs.values(...)` без `list()`? Декоратор `@database_sync_to_async` же на місці.
+
+??? success "Розв'язок"
+
+    ```text
+    SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+    ```
+
+    QuerySet лінивий: в окремому потоці він лише створився, а SQL пішов аж у циклі `for msg in history`, тобто вже в async-коді. `list()` виконує запит там, де це дозволено, і повертає звичайний список.
+
+**3. Чат на двох процесах.** Без `REDIS_URL` проєкт бере `InMemoryChannelLayer`. Uvicorn запустили з двома процесами: Аліса потрапила в перший, Боб – у другий. Чи побачить він її повідомлення?
+
+??? success "Розв'язок"
+
+    Ні. Кожен процес має власний об'єкт шару у власній пам'яті. Те саме видно й на двох об'єктах в одному скрипті:
+
+    ```python
+    import asyncio
+
+    from channels.layers import InMemoryChannelLayer
+
+
+    async def main():
+        first, second = InMemoryChannelLayer(), InMemoryChannelLayer()
+        alice, bob = await first.new_channel(), await second.new_channel()
+        await first.group_add('chat_group_7', alice)
+        await second.group_add('chat_group_7', bob)
+
+        await first.group_send('chat_group_7', {'type': 'chat.message', 'content': 'Hi'})
+
+        print('alice:', await first.receive(alice))
+        try:
+            print('bob:', await asyncio.wait_for(second.receive(bob), 1))
+        except asyncio.TimeoutError:
+            print('bob: nothing')
+
+
+    asyncio.run(main())
+    ```
+
+    ```text
+    alice: {'type': 'chat.message', 'content': 'Hi'}
+    bob: nothing
+    ```
+
+    Помилки немає, повідомлення просто не доходить, і тільки до декого. Тому для одного процесу під час розробки вистачає пам'яті, а для кількох процесів потрібен Redis: він спільний для всіх.
+
+**4. Повідомлення з кодом.** Хтось надіслав у чат `<img src=x onerror="…">`. Що станеться, якщо в `group_chat.js` прибрати `escapeHtml()`? А якщо надіслати `<script>…</script>`?
+
+??? success "Розв'язок"
+
+    Код із `onerror` виконається в браузері кожного, хто відкрив чат: картинка не завантажиться, і браузер запустить обробник. У перевірці в Chromium так і сталося.
+
+    А `<script>`, вставлений через `innerHTML`, браузер **не** виконує. Через це легко повірити, що захист не потрібен: перевірив найвідоміший приклад, нічого не сталося. Перевіряй на `onerror`.
+
+    `escapeHtml()` перетворює повідомлення на звичайний текст, і картинка навіть не створюється:
+
+    ```text
+    &lt;img src=x onerror=&quot;…&quot;&gt;
+    ```
+
+    У базі текст лежить таким, яким його написали. Екранують під час виводу, бо для HTML, листа й мобільного застосунку правила різні.
+
+**5. Чи всюди потрібен WebSocket?** Нагадування в застосунку перевіряє `reminders.js`: раз на 60 секунд він питає сервер. Порахуй запити за секунду для 1000 відкритих вкладок. А якби так само, але раз на 2 секунди, працював чат?
+
+??? success "Розв'язок"
+
+    Нагадування: 1000 / 60 ≈ 17 запитів за секунду. Чат: 1000 / 2 = 500 запитів за секунду, і майже всі відповіді були б «нового немає», а повідомлення все одно спізнювалося б до двох секунд.
+
+    Опитування простіше: звичайний view, без Redis і відкритих з'єднань. Бери його, коли хвилина затримки нікому не заважає. WebSocket потрібен, коли подія має з'явитися одразу або події йдуть часто.
 
 ## Підсумок { #summary }
 

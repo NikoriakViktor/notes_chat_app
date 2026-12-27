@@ -333,9 +333,9 @@ test_selenium.py  — E2E in a real browser (StaticLiveServerTestCase)
 **Critical: TransactionTestCase for consumer tests:**
 
 ```text
-TestCase wraps each test in a transaction → rollback after the test.
-An async consumer reads the DB from a separate worker thread —
-  that transaction is invisible to it → the setUp objects "disappear".
+TestCase keeps the test in one unfinished transaction without autocommit.
+Channels closes "old" connections before and after every consumer query,
+  and under TestCase it closes this very one: InterfaceError: connection already closed.
 ALWAYS use TransactionTestCase for consumer tests.
 ```
 
@@ -550,7 +550,7 @@ After finishing the Zero to Hero route:
 
 - **[Notes Chat App Deep Dive](../12_final_project/README.md)**: a full architectural breakdown of the final application
 - **[The Django book](../index.md)**: the theoretical foundation for deepening your knowledge
-- **[Labs](../labs/README.md)**: practice without step-by-step hints
+- **Tasks with solutions**: at the end of steps [3](03_crud_and_architecture/checkpoint.md#tasks), [4](04_templates_and_forms/checkpoint.md#tasks), [6](06_testing/checkpoint.md#try-yourself) and [7](07_async_django/checkpoint.md#tasks)
 - **[The notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)**: the story continues as Dmytro tries a framework built specifically for APIs (the News Hub book)
 
 ---

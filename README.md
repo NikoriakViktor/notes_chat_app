@@ -12,7 +12,7 @@
 |--------|------|
 | [Книга](docs/00_getting_started/README.md) | 12 модулів: Web → Django → DB → Forms → Frontend → Architecture → Auth → Testing → Async → Linux → Deploy |
 | [Notes Chat App](docs/12_final_project/README.md) | Архітектура, моделі, тести, деплоймент фінального проєкту |
-| [Практика](docs/tutorials/README.md) | Туторіали та labs |
+| [Практика](docs/tutorials/README.md) | Туторіал і задачі з розв'язками |
 | [Довідник](docs/reference/README.md) | Шпаргалки ORM і тестів, налаштування, часті помилки, глосарій |
 
 ## Навчальний маршрут

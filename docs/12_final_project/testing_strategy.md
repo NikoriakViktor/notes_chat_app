@@ -29,11 +29,10 @@ description: "Тести застосунку лежать у notes_app/tests/ �
 
 ## Чому `TransactionTestCase` для consumers
 
-`TestCase` загортає кожен тест у транзакцію (SAVEPOINT / ROLLBACK).  
-`database_sync_to_async` запускає ORM у окремому worker thread.  
-Цей thread **не бачить** незакомічену транзакцію `TestCase` → setUp-об'єкти "зникають".
+`TestCase` тримає кожен тест в одній незавершеній транзакції, автокоміт у ній вимкнено.
+`database_sync_to_async` до й після кожного запиту закриває «старі» з'єднання, а таке з'єднання Django вважає непридатним. Разом із ним зникає транзакція тесту: `InterfaceError: connection already closed`.
 
-`TransactionTestCase` не загортає → всі потоки бачать дані.
+`TransactionTestCase` не загортає тест у транзакцію: дані справді збережено, і `transaction.on_commit()` спрацьовує.
 
 `setUp` у `TransactionTestCase` — **sync**, не async: Django test cases не викликають `asyncSetUp` (це API `unittest.IsolatedAsyncioTestCase`), тому підготовку даних робимо у звичайному `setUp`, навіть коли самі тести `async def`.
 

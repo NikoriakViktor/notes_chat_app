@@ -264,7 +264,7 @@ WebSocket:
 
 **Zero to Hero:** [Крок 7. Async Django](../tutorials/07_async_django/index.md) — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
 
-**Lab:** [Async Lab](../labs/async_lab.md) — написати простий consumer, тест, channel layer broadcast.
+**Задачі з розв'язками:** [крок 7](../tutorials/07_async_django/checkpoint.md#tasks) — відписка від групи, історія без `list()`, чат на двох процесах.
 
 ---
 
@@ -278,7 +278,7 @@ WebSocket:
 | `socket_timeout` на рівні `CONFIG` | `TypeError` при створенні `RedisChannelLayer` | перенести в словник у `hosts` |
 | `websocket` без `AllowedHostsOriginValidator` | Cross-Site WebSocket Hijacking: чужа сторінка читає й пише чат від імені користувача | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` + `ALLOWED_HOSTS` без `'*'` (див. [Channels і WebSocket](channels_websocket.md)) |
 | Права лише в `connect()` | виключений учасник далі читає й пише чат | перевірка в `receive()` + події `member.removed` / `group.deleted` |
-| `TestCase` для consumer tests | setUp-об'єкти зникають | `TransactionTestCase` |
+| `TestCase` для consumer tests | `connection already closed` | `TransactionTestCase` |
 
 ---
 

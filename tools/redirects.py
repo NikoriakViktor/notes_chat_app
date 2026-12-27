@@ -40,6 +40,12 @@ MOVED = {
     "reference/commands/": "tutorials/09_deployment/development_workflow/",
     "reference/deployment_cheatsheet/": "tutorials/09_deployment/production_checklist/",
     "reference/git_cheatsheet/": "00_getting_started/prerequisites/",
+    # The labs became tasks with solutions at the end of the steps.
+    "labs/": "tutorials/",
+    "labs/orm_lab/": "tutorials/03_crud_and_architecture/checkpoint/",
+    "labs/forms_lab/": "tutorials/04_templates_and_forms/checkpoint/",
+    "labs/testing_lab/": "tutorials/06_testing/checkpoint/",
+    "labs/async_lab/": "tutorials/07_async_django/checkpoint/",
 }
 
 PAGE = """<!doctype html>

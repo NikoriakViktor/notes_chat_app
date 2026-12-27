@@ -425,10 +425,9 @@ Consumer перевіряє `user.is_authenticated` і `check_access()` у `conn
 **Чому `TransactionTestCase` для consumers:**
 
 ```text
-TestCase огортає кожен тест у транзакцію → rollback після.
-Async consumer читає БД з окремого worker-потоку —
-  цей потік не бачить незакомічену транзакцію TestCase.
-→ setUp-об'єкти "зникають" для consumer.
+TestCase тримає тест в одній незавершеній транзакції без автокоміту.
+Channels до й після кожного запиту consumer закриває «старі» з'єднання,
+  і під TestCase закриває саме це: InterfaceError: connection already closed.
 → ЗАВЖДИ TransactionTestCase для WebSocket-тестів.
 ```
 
@@ -526,7 +525,7 @@ Browser JS                 Nginx      Uvicorn   GroupChatConsumer    Redis
 |----------|---------|---------|
 | Lazy QuerySet з async consumer | `SynchronousOnlyOperation` | `list()` у `database_sync_to_async` |
 | `get_asgi_application()` після імпорту notes_app | `AppRegistryNotReady` | переставити імпорти у `asgi.py` |
-| `TestCase` для consumer | setUp-об'єкти зникають | `TransactionTestCase` |
+| `TestCase` для consumer | `connection already closed` | `TransactionTestCase` |
 | Redis `socket_timeout` не `None` | `TimeoutError` на idle WS | `"socket_timeout": None` у `CONFIG` |
 | `DebugExceptionMiddleware` без `if DEBUG:` | traceback у HTTP-відповіді у prod | обгорнути `if DEBUG:` у `settings.py` |
 | `note.group = group_instance; note.save()` у selector | порушення шару (мутація) | перенести до `services.py` |

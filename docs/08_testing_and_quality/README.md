@@ -9,7 +9,7 @@ description: "Тести Django перевіряють моделі, форми,
 
 **Де ми в історії.** Застосунком Дмитра тепер щодня користуються мама й Тарас. Одна невдала зміна в selector-і — і мамин список покупок зникає або, гірше, його бачить чужа людина. Перевіряти все руками після кожної зміни Дмитро вже не встигає, тож пише тести: вони ловлять поломку раніше, ніж її помітить мама.
 
-Тести перетворюють навчальний проєкт на систему, яку можна змінювати без страху. Notes Chat App має ~205 тестів у 6 файлах — від unit до Selenium E2E.
+Тести перетворюють навчальний проєкт на систему, яку можна змінювати без страху. Notes Chat App має 250+ тестів у `notes_app/tests/` — від unit до Selenium E2E.
 
 **Передумови:** Частини II–VII.
 **Рівень:** Intermediate → Advanced.
@@ -37,11 +37,11 @@ description: "Тести Django перевіряють моделі, форми,
 **Тестова піраміда Notes Chat App:**
 
 ```
-         E2E (Selenium)         ← 10 тестів, повільно, brittle
-        Consumer Tests           ← 30 тестів, TransactionTestCase!
-       View Tests (Client)       ← 70 тестів, status codes, redirects
-      Service/Form Tests         ← 65 тестів, без HTTP
-    Model Tests                  ← 30 тестів, constraints, __str__
+         E2E (Selenium)         ← 23 тестів, повільно, brittle
+        Consumer Tests           ← 15 тестів, TransactionTestCase!
+       View Tests (Client)       ← 114 тестів, status codes, redirects
+      Service/Form Tests         ← 95 тестів, без HTTP
+    Model Tests                  ← 25 тестів, constraints, __str__
 ```
 
 **Структура тест-файлів:**
@@ -93,10 +93,10 @@ def test_alice_cannot_read_bobs_note(self):
 **КРИТИЧНО: TransactionTestCase для consumer tests:**
 
 ```python
-# ❌ TestCase для consumer → setUp-об'єкти "зникають"
-# Причина: TestCase загортає кожен тест у транзакцію → rollback після.
-# Async consumer читає БД з окремого worker-потоку —
-# цей потік не бачить незакомічену транзакцію TestCase.
+# ❌ TestCase для consumer → InterfaceError: connection already closed
+# TestCase тримає тест в одній незавершеній транзакції без автокоміту.
+# Channels до й після кожного запиту consumer закриває «старі» з'єднання,
+# і під TestCase закриває саме це: InterfaceError: connection already closed.
 
 # ✅ ЗАВЖДИ TransactionTestCase для WebSocket-тестів
 class GroupChatConsumerTest(TransactionTestCase):
@@ -168,7 +168,7 @@ jobs:
 
 **Zero to Hero:** [Крок 6. Тестування](../tutorials/06_testing/index.md) — написати перший тест, IDOR-тест, consumer тест, CI.
 
-**Lab:** [Testing Lab](../labs/testing_lab.md) — service test + IDOR test + consumer test.
+**Задачі з розв'язками:** [крок 6](../tutorials/06_testing/checkpoint.md#try-yourself) — сторінка закрита, а POST відкритий; зелений тест на зламаному коді; `TestCase` для чату.
 
 ---
 

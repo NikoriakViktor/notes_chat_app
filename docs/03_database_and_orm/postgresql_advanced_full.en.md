@@ -20,7 +20,7 @@ description: "To connect Django to PostgreSQL, start the database with Docker Co
 > | Concept | Run it yourself |
 > |---|---|
 > | `queryset.explain(analyze=True)` — query plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
-> | `connection.queries` — SQL logging | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` or [ORM lab](../labs/orm_lab.md#enabling-sql-logging) |
+> | `connection.queries` — SQL logging | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` or [the tasks of step 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 > | Raw SQL via `cursor.execute()` | `cur = connection.cursor()` → `cur.execute("SELECT count(*) FROM notes_app_note WHERE user_id = %s", [1])` → `cur.fetchone()` |
 
 

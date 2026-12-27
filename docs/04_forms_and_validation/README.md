@@ -132,7 +132,7 @@ CSRF (Частина IV) → Частина VII: security (Cross-Site Request Fo
 
 **Zero to Hero:** Крок 4 (crispy_notes) — перший `ModelForm` і `crispy`.
 
-**Lab:** [Forms Lab](../labs/forms_lab.md) — написати форму з кастомною валідацією, тест на invalid data.
+**Задачі з розв'язками:** [крок 4](../tutorials/04_templates_and_forms/checkpoint.md#tasks) — чужий записник у запиті, `clean_title()`, дубль тегу.
 
 ---
 

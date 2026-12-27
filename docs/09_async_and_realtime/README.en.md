@@ -264,7 +264,7 @@ Part IX: ASGI / Channels
 
 **Zero to Hero:** [Step 7. Async Django](../tutorials/07_async_django/index.md) — WebSocket chat: Channels, Redis, GroupChatConsumer, consumer tests.
 
-**Lab:** [Async Lab](../labs/async_lab.md) — write a simple consumer, a test, and a channel layer broadcast.
+**Tasks with solutions:** [step 7](../tutorials/07_async_django/checkpoint.md#tasks) — leaving the group, history without `list()`, a chat on two processes.
 
 ---
 
@@ -278,7 +278,7 @@ Part IX: ASGI / Channels
 | `socket_timeout` at the `CONFIG` level | `TypeError` when `RedisChannelLayer` is created | move it into the dict in `hosts` |
 | `websocket` without `AllowedHostsOriginValidator` | Cross-Site WebSocket Hijacking: a foreign page reads and writes the chat on behalf of the user | `AllowedHostsOriginValidator(AuthMiddlewareStack(...))` + `ALLOWED_HOSTS` without `'*'` (see [Channels and WebSocket](channels_websocket.md)) |
 | Permissions only in `connect()` | a removed member keeps reading and writing the chat | a check in `receive()` + the `member.removed` / `group.deleted` events |
-| `TestCase` for consumer tests | setUp objects disappear | `TransactionTestCase` |
+| `TestCase` for consumer tests | `connection already closed` | `TransactionTestCase` |
 
 ---
 
