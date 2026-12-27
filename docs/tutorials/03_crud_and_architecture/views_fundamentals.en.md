@@ -1,4 +1,11 @@
-# Views in detail — the full HTTP cycle
+---
+title: "Django views tutorial: request, redirect, get_object_or_404"
+description: "A view receives a request and returns a response: a page with render(), a redirect with redirect() or a 404 error with get_object_or_404()."
+---
+
+# Django views tutorial: request, redirect, get_object_or_404
+
+**In short.** A view receives a `request` and returns a response: a page with `render()`, a redirect with `redirect()` or a 404 error with `get_object_or_404()`. After saving data always `redirect`, and show notices with `messages`.
 
 What you already have: selectors for reading and services for writing. What this page adds: **the view in detail** — the full request cycle, `request`, GET and POST, `redirect`, and a thin view that only calls the layers.
 

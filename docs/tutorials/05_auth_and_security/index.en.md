@@ -1,4 +1,11 @@
-# Step 5. Auth and Security
+---
+title: "Django authentication tutorial: login, groups and passwords"
+description: "In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group."
+---
+
+# Django authentication tutorial: login, groups and passwords
+
+**In short.** In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group. We also add a password reset, security settings and registration in the `notes_chat_app` application.
 
 **Where we are in the story.** His mother Olena saw the app and asked: "Can I keep my shopping list there too?" Taras wants in as well, for the shared notes of their group. Now the app has several people, and each one must see only their own data: his mother's list must not open from someone else's link, and shared things must be visible only to group members. This is where sign-in, protecting objects from IDOR, and groups based on Django's `Group` come in.
 

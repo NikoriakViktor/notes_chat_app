@@ -1,4 +1,11 @@
-# Models and migrations
+---
+title: "Django model explained: from a Python class to a table"
+description: "How Django turns a model class into a table: fields, id, auto_now and auto_now_add, __str__, Meta, and what makemigrations and migrate really do."
+---
+
+# Django model explained: from a Python class to a table
+
+**In short.** Every field of a model becomes a column of a table. `makemigrations` writes the change to a file, and `migrate` runs the SQL. `auto_now_add` stores the creation time, `auto_now` the time of the last save.
 
 > In `bootstrap_notes` the `Note` model is already defined in `models.py` — you inherit it from Step 1.
 > This page explains its anatomy, how Django turns a class into a database table,

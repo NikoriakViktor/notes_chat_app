@@ -1,4 +1,11 @@
-# Context Processor
+---
+title: "Django context processor: приклад даних для всіх шаблонів"
+description: "Context processor – це функція, яка отримує request і повертає словник, доступний у кожному шаблоні. Так меню збоку отримує блокноти й теги без змін у кожному view."
+---
+
+# Django context processor: приклад даних для всіх шаблонів
+
+**Коротко.** Context processor – це функція, яка отримує `request` і повертає словник, доступний у кожному шаблоні. Так меню збоку отримує блокноти й теги без змін у кожному view. Функцію додають у `context_processors` у `settings.py`.
 
 Що вже є: дашборд із sidebar. Що додає ця сторінка: **context processor** — дані для sidebar у контексті кожного шаблону без участі views.
 

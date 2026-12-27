@@ -1,4 +1,11 @@
-# QuerySet in depth: N+1, normalization, transactions
+---
+title: "Django QuerySet optimization: N+1, F() and atomic by example"
+description: "If a page makes dozens of queries, the reason is often N+1. For a ForeignKey add select_related, for a ManyToMany add prefetch_related."
+---
+
+# Django QuerySet optimization: N+1, F() and atomic by example
+
+**In short.** If a page makes dozens of queries, the reason is often N+1. For a `ForeignKey` add `select_related`, for a `ManyToMany` add `prefetch_related`. Change a counter with `F()`, and wrap several related changes in `transaction.atomic()`.
 
 What you already have: thin views that read through selectors. What this page adds: **QuerySet in depth** — normalization, the N+1 problem, `select_related`/`prefetch_related` and transactions.
 

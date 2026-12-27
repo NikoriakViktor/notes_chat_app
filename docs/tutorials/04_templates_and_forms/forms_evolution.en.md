@@ -1,4 +1,11 @@
-# Forms Evolution
+---
+title: "Django form rendering: as_p, manual Bootstrap and crispy"
+description: "Three ways to render a Django form: as_p, manual Bootstrap HTML and crispy forms. Code for each, the differences and why a form fails to validate."
+---
+
+# Django form rendering: as_p, manual Bootstrap and crispy
+
+**In short.** You can show one Django form in three ways: `{{ form.as_p }}` is the fastest, manual HTML gives full control, and `{% crispy form %}` adds the Bootstrap classes itself. The data checks are the same in all three.
 
 What you already have: the template hierarchy and `NoteForm` from Step 2. What this page adds: **three levels of rendering one form** — raw, hand-written Bootstrap and crispy; the logic in `services` stays the same.
 

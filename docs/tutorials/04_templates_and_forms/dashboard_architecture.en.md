@@ -1,4 +1,11 @@
-# Dashboard Architecture
+---
+title: "Django sidebar template: a dashboard layout with active links"
+description: "A dashboard layout has a side menu, a top bar and a place for content, all in one file, layouts/dashboard.html."
+---
+
+# Django sidebar template: a dashboard layout with active links
+
+**In short.** A dashboard layout has a side menu, a top bar and a place for content, all in one file, `layouts/dashboard.html`. The active menu item is found by the name of the route: `request.resolver_match.url_name`.
 
 What you already have: templates and crispy forms. What this page adds: **a SaaS dashboard** — sidebar, topbar and content in `layouts/dashboard.html`.
 

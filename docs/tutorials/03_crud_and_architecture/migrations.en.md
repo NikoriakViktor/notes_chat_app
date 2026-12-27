@@ -1,4 +1,11 @@
-# Migrations
+---
+title: "Django migrations tutorial: change a model without data loss"
+description: "After every change of a model run makemigrations, look through the created file and only then run migrate."
+---
+
+# Django migrations tutorial: change a model without data loss
+
+**In short.** After every change of a model run `makemigrations`, look through the created file and only then run `migrate`. Django records the applied migrations in the `django_migrations` table, so each one runs once.
 
 What you already have: all the models in `models.py`. What this page adds: **migrations** — how Django turns model changes into SQL and remembers what has been applied.
 

@@ -1,4 +1,11 @@
-# Django models
+---
+title: "Django models.py example: related models and ORM queries"
+description: "Write models from a ready schema: one class for a table, a ForeignKey or ManyToManyField for a relation, __str__ for the name and Meta for the order."
+---
+
+# Django models.py example: related models and ORM queries
+
+**In short.** Write models from a ready schema: one class for a table, a `ForeignKey` or `ManyToManyField` for a relation, `__str__` for the name and `Meta` for the order. Here is the full `models.py` of a notes application and ORM queries to it.
 
 > After designing the domain (Steps 0–3), it is time to write code.
 > `models.py` is the **Python representation of the ER schema** you have already drawn.

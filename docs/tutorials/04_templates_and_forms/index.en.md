@@ -1,4 +1,11 @@
-# Step 4. Templates and Forms
+---
+title: "Django dashboard tutorial: templates, forms and a sidebar"
+description: "In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms."
+---
+
+# Django dashboard tutorial: templates, forms and a sidebar
+
+**In short.** In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms. The logic in services does not change.
 
 **Where we are in the story.** Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is awkward on a small screen, and the lists of notebooks and tags for the menu have to be passed from every view. So he builds a responsive dashboard with a sidebar and assembles the forms with crispy-forms.
 

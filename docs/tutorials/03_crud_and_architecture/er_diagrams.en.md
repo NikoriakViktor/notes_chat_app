@@ -1,4 +1,11 @@
-# ER diagrams and relationship types
+---
+title: "ER diagram and relationship types in Django: 1:1, 1:N, M:N"
+description: "A database has three types of relationships: one to one, one to many and many to many. In Django they are OneToOneField, ForeignKey and ManyToManyField."
+---
+
+# ER diagram and relationship types in Django: 1:1, 1:N, M:N
+
+**In short.** A database has three types of relationships: one to one, one to many and many to many. In Django they are `OneToOneField`, `ForeignKey` and `ManyToManyField`. The `ForeignKey` goes on the “many” side: in the note, not in the notebook.
 
 What you already have: the list of entities and requirements from the domain design. What this page adds: **relationship types** — 1:1, 1:N, M:N, `on_delete` and the full ER schema.
 

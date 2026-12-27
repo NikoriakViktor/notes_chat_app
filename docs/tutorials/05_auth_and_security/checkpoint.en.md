@@ -1,4 +1,11 @@
-# Checkpoint: step 5
+---
+title: "Django auth checklist: login redirect, 404 and group access"
+description: "Step 5 is done if /notes/ redirects to the login page without login, someone else's note returns 404, and all members see a group note."
+---
+
+# Django auth checklist: login redirect, 404 and group access
+
+**In short.** Step 5 is done if `/notes/` redirects to the login page without login, someone else's note returns `404`, and all members see a group note. Below are real output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

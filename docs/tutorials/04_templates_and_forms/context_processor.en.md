@@ -1,4 +1,11 @@
-# Context Processor
+---
+title: "Django context processor example: data for every template"
+description: "A context processor is a function that receives request and returns a dictionary available in every template."
+---
+
+# Django context processor example: data for every template
+
+**In short.** A context processor is a function that receives `request` and returns a dictionary available in every template. This is how the sidebar gets notebooks and tags without changes in each view. Add the function to `context_processors` in `settings.py`.
 
 What you already have: a dashboard with a sidebar. What this page adds: **a context processor** — data for the sidebar in every template's context, without the views.
 

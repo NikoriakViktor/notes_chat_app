@@ -1,4 +1,11 @@
-# Object Permissions — Protecting Against IDOR
+---
+title: "IDOR in Django: object permissions so users see only their own"
+description: "IDOR opens someone else's record after a change of the id in the address. How to check the owner in Django, share by group and return 404."
+---
+
+# IDOR in Django: object permissions so users see only their own
+
+**In short.** IDOR is a vulnerability in which someone else's record opens after a simple change of the id in the address. Look up the object together with its owner: `get_object_or_404(Note, pk=pk, user=request.user)`. Then the server returns `404` for someone else's note.
 
 What you already have: everyone logs in under their own name. What this page adds: **checking the object's owner**, so Taras cannot open Dmytro's note just by changing the id in the address (IDOR).
 

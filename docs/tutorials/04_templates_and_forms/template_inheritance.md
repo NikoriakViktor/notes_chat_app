@@ -1,4 +1,11 @@
-# Template Inheritance
+---
+title: "Django extends, block і include: трирівневі шаблони"
+description: "Як побудувати шаблони Django у три рівні: base.html, макет дашборда й сторінка. Теги extends, block, include, block.super і типові помилки."
+---
+
+# Django extends, block і include: трирівневі шаблони
+
+**Коротко.** Спільний HTML лежить у `base.html`, макет із меню – у `layouts/dashboard.html`, а кожна сторінка заповнює лише свій `{% block content %}`. Тег `{% extends %}` успадковує макет, `{% include %}` вставляє невеликий фрагмент.
 
 Що вже є: CRUD нотаток із Кроку 3 і `base.html` з Кроку 2. Що додає ця сторінка: **трирівнева ієрархія шаблонів** — `base` → `layout` → сторінка, щоб навігацію не копіювати в кожен файл.
 

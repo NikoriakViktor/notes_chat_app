@@ -1,4 +1,11 @@
-# Checkpoint: step 4
+---
+title: "Django templates and forms checklist: errors and practice"
+description: "Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes."
+---
+
+# Django templates and forms checklist: errors and practice
+
+**In short.** Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes. Below are real output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

@@ -1,4 +1,11 @@
-# Crispy Forms
+---
+title: "Django crispy-forms: FormHelper і Layout на прикладі NoteForm"
+description: "Як керувати формою через crispy-forms: FormHelper, Layout, Row, Column, кнопки та form_tag = False. Повний код NoteForm і довідник елементів."
+---
+
+# Django crispy-forms: FormHelper і Layout на прикладі NoteForm
+
+**Коротко.** `FormHelper` описує тег `<form>` і кнопки, а `Layout` – порядок і розташування полів у колонках Bootstrap. У шаблоні вистачить `{% crispy form %}`. Якщо тег `<form>` пишеш сам, постав `form_tag = False`.
 
 Що вже є: порівняння трьох рівнів форм. Що додає ця сторінка: **crispy-forms детально** — `FormHelper`, `Layout` і його елементи.
 

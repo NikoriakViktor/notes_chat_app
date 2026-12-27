@@ -1,4 +1,11 @@
-# Security Settings — Що і Навіщо
+---
+title: "Django settings для production: DEBUG, ALLOWED_HOSTS, CSRF"
+description: "На сервері DEBUG має бути False, ALLOWED_HOSTS – містити твій домен, а SECRET_KEY – надходити зі змінної середовища."
+---
+
+# Django settings для production: DEBUG, ALLOWED_HOSTS, CSRF
+
+**Коротко.** На сервері `DEBUG` має бути `False`, `ALLOWED_HOSTS` – містити твій домен, а `SECRET_KEY` – надходити зі змінної середовища. З HTTPS увімкни захищені cookie й HSTS, а зовнішню адресу додай у `CSRF_TRUSTED_ORIGINS`.
 
 Що вже є: вхід, права й групи в коді. Що додає ця сторінка: **налаштування безпеки** в `settings.py` — що вимкнено для локальної розробки і що вмикати на сервері.
 

@@ -1,4 +1,11 @@
-# Checkpoint: step 2
+---
+title: "Django CRUD checklist: form errors, redirects and practice"
+description: "CRUD works correctly if an empty title returns the form with an error, a successful POST gives 302, and deletion happens only through POST."
+---
+
+# Django CRUD checklist: form errors, redirects and practice
+
+**In short.** CRUD works correctly if an empty title returns the form with an error, a successful `POST` gives `302`, and deletion happens only through `POST`. Below are the commands to check it, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

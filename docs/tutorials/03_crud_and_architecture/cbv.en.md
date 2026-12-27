@@ -1,4 +1,11 @@
-# Class-Based Views (CBV)
+---
+title: "Django class-based views tutorial: ListView, CreateView, mixins"
+description: "Class-based views remove repetition: ListView shows a list, CreateView and UpdateView handle a form, DeleteView deletes."
+---
+
+# Django class-based views tutorial: ListView, CreateView, mixins
+
+**In short.** Class-based views remove repetition: `ListView` shows a list, `CreateView` and `UpdateView` handle a form, `DeleteView` deletes. Put `LoginRequiredMixin` first in the list of classes and limit the user's records in `get_queryset()`.
 
 What you already have: a working CRUD built from functions (FBV) on top of selectors and services, on PostgreSQL. What this page adds: **class-based views (CBV)** — the same result with less duplication.
 

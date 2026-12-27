@@ -1,4 +1,11 @@
-# Group Sharing — Shared access via Django Groups
+---
+title: "Django groups example: share notes between users with Q"
+description: "To let several people see a shared list, add a ForeignKey to Group in the model and find records with Q(user=user) | Q(group__in=user.groups.all())."
+---
+
+# Django groups example: share notes between users with Q
+
+**In short.** To let several people see a shared list, add a `ForeignKey` to `Group` in the model and find records with `Q(user=user) | Q(group__in=user.groups.all())`. Group members read the record, and only its owner can change it.
 
 What you already have: everyone sees only their own data. What this page adds: **sharing through a group** — Django's `Group` and the Q filter "mine or my groups'".
 

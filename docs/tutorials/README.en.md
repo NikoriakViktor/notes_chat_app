@@ -1,4 +1,11 @@
-# Zero to Hero: the path from zero to production
+---
+title: "Django tutorial for beginners: 10 steps from zero to deploy"
+description: "This is a step-by-step Django tutorial: from installation and the first page to an application with login, tests, a chat, Docker and a REST API."
+---
+
+# Django tutorial for beginners: 10 steps from zero to deploy
+
+**In short.** This is a step-by-step Django tutorial: from installation and the first page to an application with login, tests, a chat, Docker and a REST API. Each step adds one feature and leaves a working application. You only need to know Python.
 
 This route takes you from an empty directory to a production-ready Django application with a WebSocket chat, Docker Compose, authentication and CI.
 
@@ -189,7 +196,7 @@ python manage.py createsuperuser
 
 **What we build:** `notes_project`, CRUD with `selectors.py` and `services.py`, PostgreSQL.
 
-**Pedagogical evolution:**
+**How the code gets there:**
 
 ```text
 def note_list(request):
@@ -356,7 +363,7 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 
 **Problem:** HTTP request/response is not suitable for real time: 100 clients = 100 requests/sec with polling.
 
-**Pedagogical evolution:**
+**How the code gets there:**
 
 ```text
 HTTP polling

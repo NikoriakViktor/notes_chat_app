@@ -1,4 +1,11 @@
-# Project structure
+---
+title: "Django startproject files: manage.py, settings.py and urls.py"
+description: "After startproject a project has manage.py for commands, settings.py with the settings and urls.py with the page addresses."
+---
+
+# Django startproject files: manage.py, settings.py and urls.py
+
+**In short.** After `startproject` a project has `manage.py` for commands, `settings.py` with the settings and `urls.py` with the page addresses. A request goes like this: an address in `urls.py`, a function in `views.py`, a response in the browser.
 
 What you already have: an empty `hello_project` that opens at `http://127.0.0.1:8000/`. What this page adds: **a map of the project** — what is in each file and the path of a request from the browser to the response.
 

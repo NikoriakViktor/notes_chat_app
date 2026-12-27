@@ -1,4 +1,11 @@
-# Components
+---
+title: "Django include with variables: pagination, modal, empty state"
+description: "Reusable components in Django templates: pagination, a confirm modal and an empty state with include and with. Code and a list of tags and filters."
+---
+
+# Django include with variables: pagination, modal, empty state
+
+**In short.** Move a fragment that repeats into `components/` and insert it with `{% include %}`, passing values through `with`. This is how the pagination, the delete confirmation window and the “nothing here yet” message are made.
 
 What you already have: the dashboard, the sidebar and the context processor. What this page adds: **components** — repeated blocks through `{% include %}`, custom tags and filters.
 

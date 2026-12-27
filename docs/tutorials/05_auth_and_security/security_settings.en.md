@@ -1,4 +1,11 @@
-# Security Settings — What and Why
+---
+title: "Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins"
+description: "On a server DEBUG must be False, ALLOWED_HOSTS must contain your domain, and SECRET_KEY must come from an environment variable."
+---
+
+# Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins
+
+**In short.** On a server `DEBUG` must be `False`, `ALLOWED_HOSTS` must contain your domain, and `SECRET_KEY` must come from an environment variable. With HTTPS turn on secure cookies and HSTS, and add the external address to `CSRF_TRUSTED_ORIGINS`.
 
 What you already have: login, permissions and groups in the code. What this page adds: **security settings** in `settings.py`: what is off for local development and what to turn on on the server.
 

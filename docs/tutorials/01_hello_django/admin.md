@@ -1,4 +1,11 @@
-# Django Admin
+---
+title: "Перша модель Django: makemigrations, migrate і адмінка"
+description: "Як створити першу модель Django: поля в models.py, makemigrations, migrate, реєстрація в admin.py, нотатка через /admin/ і запити ORM у shell."
+---
+
+# Перша модель Django: makemigrations, migrate і адмінка
+
+**Коротко.** Модель – це клас у `models.py`, з якого Django створює таблицю. Опиши поля, виконай `makemigrations` і `migrate`, зареєструй модель в `admin.py`, і нотатки можна додавати на сторінці `/admin/`.
 
 Що вже є: сторінки `/`, `/about/` і шаблон `note_list.html`. Що додає ця сторінка: **перша модель `Note`, міграції й адмін-панель** — місце, де Дмитро вперше зберігає нотатку в базу.
 

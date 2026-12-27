@@ -1,4 +1,11 @@
-# PostgreSQL
+---
+title: "Django: перехід із SQLite на PostgreSQL і перенесення даних"
+description: "Щоб перейти на PostgreSQL, запусти базу в Docker, встанови драйвер, зміни DATABASES у settings.py і виконай migrate."
+---
+
+# Django: перехід із SQLite на PostgreSQL і перенесення даних
+
+**Коротко.** Щоб перейти на PostgreSQL, запусти базу в Docker, встанови драйвер, зміни `DATABASES` у `settings.py` і виконай `migrate`. Старі записи перенесуть команди `dumpdata` і `loaddata`.
 
 Що вже є: `notes_project` на SQLite з оптимізованими запитами й транзакціями. Що додає ця сторінка: **перехід на PostgreSQL** у Docker — ту базу, з якою працюватиме фінальний застосунок.
 

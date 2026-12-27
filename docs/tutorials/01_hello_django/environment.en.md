@@ -1,4 +1,11 @@
-# Environment and first run
+---
+title: "How to install Django and create a project: venv, startproject"
+description: "Install Django step by step: virtual environment, pip, startproject, migrations, runserver and startapp. Which Python version Django 5.2 needs."
+---
+
+# How to install Django and create a project: venv, startproject
+
+**In short.** Create a virtual environment with `python -m venv venv`, activate it and run `pip install "django>=5.2,<6"`. Then `django-admin startproject` creates the project, and `python manage.py runserver` opens it at `http://localhost:8000/`.
 
 What you already have: Python and a terminal ([Step 0 — Environment](../../00_getting_started/local_setup.md)). What this page adds: **a virtual environment, Django installed, and the first run** of the empty `hello_project`.
 
@@ -6,9 +13,9 @@ What you already have: Python and a terminal ([Step 0 — Environment](../../00_
 >
 > | Python | Django | Note |
 > |--------|--------|----------|
-> | 3.10 – 3.13 | 5.1.x or 5.2.x | A stable pair |
-> | 3.14+ | 5.2+ only | 5.1 does not support Python 3.14 |
-> | 3.9 | 4.2.x (LTS) | Old, but still supported |
+> | 3.10 – 3.14 | 5.2 LTS | The book is written for this version; security fixes until April 2028 |
+> | 3.12 – 3.14 | 6.0 | A newer version |
+> | 3.12 – 3.15 | 6.1 | The newest version; `pip install django` without a number installs 6.1 |
 >
 > Check: `python --version`
 
@@ -64,11 +71,11 @@ where python    # Windows
 # Upgrade pip (recommended)
 python -m pip install --upgrade pip
 
-# Install Django (latest stable)
-pip install django
+# Install Django 5.2, as in the book
+pip install "django>=5.2,<6"
 
-# Or a specific version:
-pip install django==5.2.2
+# Without a number pip installs the newest version (now 6.1):
+# pip install django
 ```
 
 ```bash
@@ -252,7 +259,7 @@ source venv/bin/activate      # Linux/Mac
 
 # 2. Install Django
 pip install -r requirements.txt
-# or: pip install django
+# or: pip install "django>=5.2,<6"
 
 # 3. Create the project (the dot matters!)
 django-admin startproject hello_project .

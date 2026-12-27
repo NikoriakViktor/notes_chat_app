@@ -1,4 +1,11 @@
-# ModelForm and CRUD
+---
+title: "Django CRUD example: ModelForm, views, Bootstrap templates"
+description: "CRUD in Django needs a ModelForm, functions for the list, creation, editing and deletion, and their addresses in urls.py."
+---
+
+# Django CRUD example: ModelForm, views, Bootstrap templates
+
+**In short.** CRUD in Django needs a `ModelForm`, functions for the list, creation, editing and deletion, and their addresses in `urls.py`. After a successful POST, `redirect`, so that refreshing the page does not create the record twice.
 
 What you already have: the `Note` model, migrations and the admin where Dmytro has already added a few notes. What this page adds: **a CRUD of your own for users** — a form built from the model, create, edit and delete with Bootstrap templates.
 

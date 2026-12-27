@@ -1,4 +1,11 @@
-# Auth Basics — Authentication vs Authorization
+---
+title: "Django login_required and request.user: how login works"
+description: "After login Django stores a session key in a cookie, and the middleware uses it to set request.user."
+---
+
+# Django login_required and request.user: how login works
+
+**In short.** After login Django stores a session key in a cookie, and the middleware uses it to set `request.user`. The `@login_required` decorator lets only logged-in users open a page and redirects the others to the login page.
 
 What you already have: a dashboard with the notes CRUD from Step 4, but without login, so everyone sees everything. What this page adds: **login and the session** — how Django finds out who came in.
 

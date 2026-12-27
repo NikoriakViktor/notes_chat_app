@@ -1,4 +1,11 @@
-# Password Security — Resetting and Changing a Password
+---
+title: "Django password reset by email: templates and settings"
+description: "Password reset in Django: ready URLs, five templates, email settings and why the letter does not arrive. How PBKDF2 stores passwords."
+---
+
+# Django password reset by email: templates and settings
+
+**In short.** Password reset is already in Django: include `include('django.contrib.auth.urls')`, add the templates and set up email. The user gets a letter with a one-time link that works for three days. Passwords themselves are stored as a PBKDF2 hash.
 
 What you already have: login, logout and the session. What this page adds: **passwords** — resetting and changing them, and how Django stores them (PBKDF2).
 

@@ -1,4 +1,11 @@
-# Notes Chat App Auth — Специфіка проєкту
+---
+title: "Реєстрація користувачів у Django: UserCreationForm і login"
+description: "Як зробити реєстрацію в Django: view з UserCreationForm, автоматичний вхід, шаблон і адреси. Код із застосунку, що працює в Docker."
+---
+
+# Реєстрація користувачів у Django: UserCreationForm і login
+
+**Коротко.** Сторінки реєстрації в `django.contrib.auth.urls` немає, її пишуть самі. Візьми `UserCreationForm`, перевір `is_valid()`, збережи користувача через `form.save()` і одразу впусти його функцією `login()`.
 
 Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному `crispy_notes_project`. Що додає ця сторінка: **те саме в `notes_chat_app`** — Docker, `DATABASE_URL`, реєстрація й URL-конфігурація. Звідси маршрут далі йде на цьому застосунку.
 

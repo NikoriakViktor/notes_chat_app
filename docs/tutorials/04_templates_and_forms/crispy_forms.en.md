@@ -1,4 +1,11 @@
-# Crispy Forms
+---
+title: "Django crispy forms layout: FormHelper and form_tag example"
+description: "Control a form with crispy-forms: FormHelper, Layout, Row, Column, buttons and form_tag = False. Full NoteForm code and a list of layout elements."
+---
+
+# Django crispy forms layout: FormHelper and form_tag example
+
+**In short.** `FormHelper` describes the `<form>` tag and the buttons, and `Layout` sets the order of the fields and their place in Bootstrap columns. In the template `{% crispy form %}` is enough. If you write the `<form>` tag yourself, set `form_tag = False`.
 
 What you already have: the comparison of three form levels. What this page adds: **crispy-forms in detail** — `FormHelper`, `Layout` and its elements.
 

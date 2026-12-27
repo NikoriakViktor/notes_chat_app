@@ -1,4 +1,11 @@
-# Checkpoint: step 3
+---
+title: "Django architecture checklist: two queries instead of N+1"
+description: "Step 3 is done if views do not query the database directly, reading lives in selectors, changes in services, and the list of notes makes a constant number of queries."
+---
+
+# Django architecture checklist: two queries instead of N+1
+
+**In short.** Step 3 is done if views do not query the database directly, reading lives in selectors, changes in services, and the list of notes makes a constant number of queries. Below are real output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 
