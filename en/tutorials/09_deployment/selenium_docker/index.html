@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the Selenium tests from Step 6 and the stack in Docker. What this page adds: Selenium in a separate container — Remote WebDriver…">
+        <meta name="description" content="Run Django Selenium tests in Docker: a separate Chrome container, webdriver.Remote, the live server address, exec or run, and watching over VNC.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Selenium in Docker — Django</title>
+        <title>Selenium in Docker with Django: Remote WebDriver setup</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Selenium in Docker — Django">
-<meta property="og:description" content="What you already have: the Selenium tests from Step 6 and the stack in Docker. What this page adds: Selenium in a separate container — Remote WebDriver…">
+<meta property="og:title" content="Selenium in Docker with Django: Remote WebDriver setup">
+<meta property="og:description" content="Run Django Selenium tests in Docker: a separate Chrome container, webdriver.Remote, the live server address, exec or run, and watching over VNC.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Selenium in Docker — Django">
-<meta name="twitter:description" content="What you already have: the Selenium tests from Step 6 and the stack in Docker. What this page adds: Selenium in a separate container — Remote WebDriver…">
+<meta name="twitter:title" content="Selenium in Docker with Django: Remote WebDriver setup">
+<meta name="twitter:description" content="Run Django Selenium tests in Docker: a separate Chrome container, webdriver.Remote, the live server address, exec or run, and watching over VNC.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/#chapter", "headline": "Selenium in Docker", "name": "Selenium in Docker", "description": "What you already have: the Selenium tests from Step 6 and the stack in Docker. What this page adds: Selenium in a separate container — Remote WebDriver…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Selenium in Docker", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/#chapter", "headline": "Selenium in Docker with Django: Remote WebDriver setup", "name": "Selenium in Docker with Django: Remote WebDriver setup", "description": "Run Django Selenium tests in Docker: a separate Chrome container, webdriver.Remote, the live server address, exec or run, and watching over VNC.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Selenium in Docker with Django: Remote WebDriver setup", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/selenium_docker/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Selenium in Docker
+              Selenium in Docker with Django: Remote WebDriver setup
             
           </span>
         </div>
@@ -4576,9 +4576,10 @@
   
 
 
-<h1 id="selenium-in-docker">Selenium in Docker<a class="headerlink" href="#selenium-in-docker" title="Permanent link">&para;</a></h1>
+<h1 id="selenium-in-docker-with-django-remote-webdriver-setup">Selenium in Docker with Django: Remote WebDriver setup<a class="headerlink" href="#selenium-in-docker-with-django-remote-webdriver-setup" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> When Chrome runs in a separate container, <code>localhost</code> for it is itself. So the test opens Django by the name of the service, <code>web</code>, and controls the browser through <code>webdriver.Remote</code>. Run such tests with <code>docker compose exec</code>.</p>
 <p>What you already have: the Selenium tests from <a href="../../06_testing/test_selenium/">Step 6</a> and the stack in Docker. What this page adds: <strong>Selenium in a separate container</strong> — Remote WebDriver and why <code>localhost</code> differs between containers.</p>
 <blockquote>
 <p><strong>Difference from the previous steps:</strong> here Selenium runs in a separate container
@@ -4792,6 +4793,9 @@
 
 
 
+
+  
+  
 
 
 

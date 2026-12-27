@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Configure Django Channels with Redis: put Daphne first in INSTALLED_APPS, choose an in-memory or Redis channel layer and set socket_timeout.">
+        <meta name="description" content="A channel layer passes messages between server processes. InMemoryChannelLayer is enough for development, and several processes need RedisChannelLayer.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Channels with Redis: channel layer and Daphne setup</title>
+        <title>Django Channels setup with Redis: channel layer and Daphne</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Channels with Redis: channel layer and Daphne setup">
-<meta property="og:description" content="Configure Django Channels with Redis: put Daphne first in INSTALLED_APPS, choose an in-memory or Redis channel layer and set socket_timeout.">
+<meta property="og:title" content="Django Channels setup with Redis: channel layer and Daphne">
+<meta property="og:description" content="A channel layer passes messages between server processes. InMemoryChannelLayer is enough for development, and several processes need RedisChannelLayer.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Channels with Redis: channel layer and Daphne setup">
-<meta name="twitter:description" content="Configure Django Channels with Redis: put Daphne first in INSTALLED_APPS, choose an in-memory or Redis channel layer and set socket_timeout.">
+<meta name="twitter:title" content="Django Channels setup with Redis: channel layer and Daphne">
+<meta name="twitter:description" content="A channel layer passes messages between server processes. InMemoryChannelLayer is enough for development, and several processes need RedisChannelLayer.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/#chapter", "headline": "7B. Channel Layers and Daphne", "name": "7B. Channel Layers and Daphne", "description": "Configure Django Channels with Redis: put Daphne first in INSTALLED_APPS, choose an in-memory or Redis channel layer and set socket_timeout.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. Channel Layers and Daphne", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/#chapter", "headline": "Django Channels setup with Redis: channel layer and Daphne", "name": "Django Channels setup with Redis: channel layer and Daphne", "description": "A channel layer passes messages between server processes. InMemoryChannelLayer is enough for development, and several processes need RedisChannelLayer.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django WebSocket chat tutorial: async views and Channels", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django Channels setup with Redis: channel layer and Daphne", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_channels_settings/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Channels with Redis: channel layer and Daphne setup
+              Django Channels setup with Redis: channel layer and Daphne
             
           </span>
         </div>
@@ -4916,9 +4916,10 @@
   
 
 
-<h1 id="7b-channel-layers-and-daphne">7B. Channel Layers and Daphne<a class="headerlink" href="#7b-channel-layers-and-daphne" title="Permanent link">&para;</a></h1>
+<h1 id="django-channels-setup-with-redis-channel-layer-and-daphne">Django Channels setup with Redis: channel layer and Daphne<a class="headerlink" href="#django-channels-setup-with-redis-channel-layer-and-daphne" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A channel layer passes messages between server processes. <code>InMemoryChannelLayer</code> is enough for development, and several processes need <code>RedisChannelLayer</code>. Put the <code>daphne</code> application first in <code>INSTALLED_APPS</code>.</p>
 <p>What you already have: the WebSocket route in <code>asgi.py</code>. What this page adds: <strong>Channels settings</strong> — Daphne, the channel layer (in-memory or Redis) and <code>socket_timeout=None</code>.</p>
 <hr />
 <h2 id="daphne-why-it-comes-first-in-installed_apps">Daphne: why it comes first in INSTALLED_APPS<a class="headerlink" href="#daphne-why-it-comes-first-in-installed_apps" title="Permanent link">&para;</a></h2>

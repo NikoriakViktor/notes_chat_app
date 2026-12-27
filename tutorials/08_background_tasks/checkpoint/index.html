@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Тести задач (з кореня репозиторію, DATABASE_URL задано; у Docker — docker compose run --rm web python manage.py test notes_app.tests.test_tasks):">
+        <meta name="description" content="Якщо завдання не виконується, перевір по черзі: чи працює worker, чи запущено beat, чи обидва під&#x27;єднані до того самого Redis.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Контрольна точка: крок 8 — Django</title>
+        <title>Celery не виконує задачі? Перевірка Django, worker і beat</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Контрольна точка: крок 8 — Django">
-<meta property="og:description" content="Тести задач (з кореня репозиторію, DATABASE_URL задано; у Docker — docker compose run --rm web python manage.py test notes_app.tests.test_tasks):">
+<meta property="og:title" content="Celery не виконує задачі? Перевірка Django, worker і beat">
+<meta property="og:description" content="Якщо завдання не виконується, перевір по черзі: чи працює worker, чи запущено beat, чи обидва під'єднані до того самого Redis.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Контрольна точка: крок 8 — Django">
-<meta name="twitter:description" content="Тести задач (з кореня репозиторію, DATABASE_URL задано; у Docker — docker compose run --rm web python manage.py test notes_app.tests.test_tasks):">
+<meta name="twitter:title" content="Celery не виконує задачі? Перевірка Django, worker і beat">
+<meta name="twitter:description" content="Якщо завдання не виконується, перевір по черзі: чи працює worker, чи запущено beat, чи обидва під'єднані до того самого Redis.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/#chapter", "headline": "Контрольна точка: крок 8", "name": "Контрольна точка: крок 8", "description": "Тести задач (з кореня репозиторію, DATABASE_URL задано; у Docker — docker compose run --rm web python manage.py test notes_app.tests.test_tasks):", "url": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 8. Background Tasks: Celery + Redis + Browser Notifications", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/"}, {"@type": "ListItem", "position": 4, "name": "Контрольна точка: крок 8", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/#chapter", "headline": "Celery не виконує задачі? Перевірка Django, worker і beat", "name": "Celery не виконує задачі? Перевірка Django, worker і beat", "description": "Якщо завдання не виконується, перевір по черзі: чи працює worker, чи запущено beat, чи обидва під'єднані до того самого Redis.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Нагадування на Django: крок 8, Celery, Redis та email", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/"}, {"@type": "ListItem", "position": 4, "name": "Celery не виконує задачі? Перевірка Django, worker і beat", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/checkpoint/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Контрольна точка
+              Celery не виконує задачі? Перевірка Django, worker і beat
             
           </span>
         </div>
@@ -4564,9 +4564,10 @@
   
 
 
-<h1 id="контрольна-точка-крок-8">Контрольна точка: крок 8<a class="headerlink" href="#контрольна-точка-крок-8" title="Permanent link">&para;</a></h1>
+<h1 id="celery-не-виконує-задачі-перевірка-django-worker-і-beat">Celery не виконує задачі? Перевірка Django, worker і beat<a class="headerlink" href="#celery-не-виконує-задачі-перевірка-django-worker-і-beat" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Якщо завдання не виконується, перевір по черзі: чи працює worker, чи запущено beat, чи обидва під'єднані до того самого Redis. Нижче – чек-лист кроку 8, реальний вивід, типові помилки, практика й питання.</p>
 <h2 id="check">Перевір, що крок робочий<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Тести задач (з кореня репозиторію, <code>DATABASE_URL</code> задано; у Docker — <code>docker compose run --rm web python manage.py test notes_app.tests.test_tasks</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py test notes_app.tests.test_tasks -v 2
@@ -4853,6 +4854,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: CI — ті самі тести автоматично на кожен git push.">
+        <meta name="description" content="Файл у .github&#x2f;workflows&#x2f; описує, що GitHub запускає після git push: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати manage.py test.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>GitHub Actions CI — Django</title>
+        <title>GitHub Actions для Django: workflow з PostgreSQL рядок за рядком</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="GitHub Actions CI — Django">
-<meta property="og:description" content="Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: CI — ті самі тести автоматично на кожен git push.">
+<meta property="og:title" content="GitHub Actions для Django: workflow з PostgreSQL рядок за рядком">
+<meta property="og:description" content="Файл у .github/workflows/ описує, що GitHub запускає після git push: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати manage.py test.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GitHub Actions CI — Django">
-<meta name="twitter:description" content="Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: CI — ті самі тести автоматично на кожен git push.">
+<meta name="twitter:title" content="GitHub Actions для Django: workflow з PostgreSQL рядок за рядком">
+<meta name="twitter:description" content="Файл у .github/workflows/ описує, що GitHub запускає після git push: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати manage.py test.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/#chapter", "headline": "GitHub Actions CI", "name": "GitHub Actions CI", "description": "Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: CI — ті самі тести автоматично на кожен git push.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "GitHub Actions CI", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/#chapter", "headline": "GitHub Actions для Django: workflow з PostgreSQL рядок за рядком", "name": "GitHub Actions для Django: workflow з PostgreSQL рядок за рядком", "description": "Файл у .github/workflows/ описує, що GitHub запускає після git push: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати manage.py test.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "GitHub Actions для Django: workflow з PostgreSQL рядок за рядком", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/ci_github_actions/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              GitHub Actions CI
+              GitHub Actions для Django: workflow з PostgreSQL рядок за рядком
             
           </span>
         </div>
@@ -4660,9 +4660,10 @@
   
 
 
-<h1 id="github-actions-ci">GitHub Actions CI<a class="headerlink" href="#github-actions-ci" title="Permanent link">&para;</a></h1>
+<h1 id="github-actions-для-django-workflow-з-postgresql-рядок-за-рядком">GitHub Actions для Django: workflow з PostgreSQL рядок за рядком<a class="headerlink" href="#github-actions-для-django-workflow-з-postgresql-рядок-за-рядком" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Файл у <code>.github/workflows/</code> описує, що GitHub запускає після <code>git push</code>: створити чисту машину, підняти PostgreSQL, встановити залежності й виконати <code>manage.py test</code>. Якщо тест падає, біля коміту з'являється червона позначка.</p>
 <p>Що вже є: увесь набір тестів, який ти запускаєш вручну. Що додає ця сторінка: <strong>CI</strong> — ті самі тести автоматично на кожен <code>git push</code>.</p>
 <blockquote>
 <p><strong>Мета:</strong> кожен <code>git push</code>, який змінює код застосунку, автоматично запускає ті самі тести,
@@ -5314,6 +5315,9 @@
 
 
 
+
+  
+  
 
 
 

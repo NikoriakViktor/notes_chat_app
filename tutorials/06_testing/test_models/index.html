@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: піраміда тестів і структура tests/. Що додає ця сторінка: тести моделей — валідатори, зв&#x27;язки, on_delete.">
+        <meta name="description" content="Щоб перевірити обмеження моделі, виклич full_clean() і чекай на ValidationError: сам save() валідатори полів не запускає.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_models.py — Тестування моделей — Django</title>
+        <title>Тести моделей Django: full_clean, валідатори, on_delete</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="test_models.py — Тестування моделей — Django">
-<meta property="og:description" content="Що вже є: піраміда тестів і структура tests/. Що додає ця сторінка: тести моделей — валідатори, зв&#x27;язки, on_delete.">
+<meta property="og:title" content="Тести моделей Django: full_clean, валідатори, on_delete">
+<meta property="og:description" content="Щоб перевірити обмеження моделі, виклич full_clean() і чекай на ValidationError: сам save() валідатори полів не запускає.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_models.py — Тестування моделей — Django">
-<meta name="twitter:description" content="Що вже є: піраміда тестів і структура tests/. Що додає ця сторінка: тести моделей — валідатори, зв&#x27;язки, on_delete.">
+<meta name="twitter:title" content="Тести моделей Django: full_clean, валідатори, on_delete">
+<meta name="twitter:description" content="Щоб перевірити обмеження моделі, виклич full_clean() і чекай на ValidationError: сам save() валідатори полів не запускає.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/#chapter", "headline": "test_models.py — Тестування моделей", "name": "test_models.py — Тестування моделей", "description": "Що вже є: піраміда тестів і структура tests/. Що додає ця сторінка: тести моделей — валідатори, зв'язки, on_delete.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_models.py — Тестування моделей", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/#chapter", "headline": "Тести моделей Django: full_clean, валідатори, on_delete", "name": "Тести моделей Django: full_clean, валідатори, on_delete", "description": "Щоб перевірити обмеження моделі, виклич full_clean() і чекай на ValidationError: сам save() валідатори полів не запускає.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Тести моделей Django: full_clean, валідатори, on_delete", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_models/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування моделей
+              Тести моделей Django: full_clean, валідатори, on_delete
             
           </span>
         </div>
@@ -4528,9 +4528,10 @@
   
 
 
-<h1 id="test_modelspy--тестування-моделей">test_models.py — Тестування моделей<a class="headerlink" href="#test_modelspy--тестування-моделей" title="Permanent link">&para;</a></h1>
+<h1 id="тести-моделей-django-full_clean-валідатори-on_delete">Тести моделей Django: full_clean, валідатори, on_delete<a class="headerlink" href="#тести-моделей-django-full_clean-валідатори-on_delete" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Щоб перевірити обмеження моделі, виклич <code>full_clean()</code> і чекай на <code>ValidationError</code>: сам <code>save()</code> валідатори полів не запускає. Після видалення пов'язаного запису онови об'єкт через <code>refresh_from_db()</code> і перевір поле.</p>
 <p>Що вже є: піраміда тестів і структура <code>tests/</code>. Що додає ця сторінка: <strong>тести моделей</strong> — валідатори, зв'язки, <code>on_delete</code>.</p>
 <hr />
 <h2 id="що-живе-в-моделі-і-що-можна-зламати">Що живе в моделі (і що можна зламати)<a class="headerlink" href="#що-живе-в-моделі-і-що-можна-зламати" title="Permanent link">&para;</a></h2>
@@ -4857,6 +4858,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Застосунком щодня користуються мама й Тарас. Якщо Дмитро ввечері змінить selector і помилиться, зранку мама може не побачити свого…">
+        <meta name="description" content="У кроці 6 застосунок нотаток отримує тести для кожного шару: моделей, сервісів, форм, сторінок, чату й браузера.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Крок 6. Тестування Django від A до Z</title>
+        <title>Тестування Django-застосунку: крок 6, від моделей до Selenium</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Крок 6. Тестування Django від A до Z">
-<meta property="og:description" content="Де ми в історії. Застосунком щодня користуються мама й Тарас. Якщо Дмитро ввечері змінить selector і помилиться, зранку мама може не побачити свого…">
+<meta property="og:title" content="Тестування Django-застосунку: крок 6, від моделей до Selenium">
+<meta property="og:description" content="У кроці 6 застосунок нотаток отримує тести для кожного шару: моделей, сервісів, форм, сторінок, чату й браузера.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Крок 6. Тестування Django від A до Z">
-<meta name="twitter:description" content="Де ми в історії. Застосунком щодня користуються мама й Тарас. Якщо Дмитро ввечері змінить selector і помилиться, зранку мама може не побачити свого…">
+<meta name="twitter:title" content="Тестування Django-застосунку: крок 6, від моделей до Selenium">
+<meta name="twitter:description" content="У кроці 6 застосунок нотаток отримує тести для кожного шару: моделей, сервісів, форм, сторінок, чату й браузера.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/#chapter", "headline": "Крок 6. Тестування Django від A до Z", "name": "Крок 6. Тестування Django від A до Z", "description": "Де ми в історії. Застосунком щодня користуються мама й Тарас. Якщо Дмитро ввечері змінить selector і помилиться, зранку мама може не побачити свого…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/#chapter", "headline": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "description": "У кроці 6 застосунок нотаток отримує тести для кожного шару: моделей, сервісів, форм, сторінок, чату й браузера.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              Тестування Django-застосунку: крок 6, від моделей до Selenium
             
           </span>
         </div>
@@ -4326,9 +4326,10 @@
   
 
 
-<h1 id="крок-6-тестування-django-від-a-до-z">Крок 6. Тестування Django від A до Z<a class="headerlink" href="#крок-6-тестування-django-від-a-до-z" title="Permanent link">&para;</a></h1>
+<h1 id="тестування-django-застосунку-крок-6-від-моделей-до-selenium">Тестування Django-застосунку: крок 6, від моделей до Selenium<a class="headerlink" href="#тестування-django-застосунку-крок-6-від-моделей-до-selenium" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У кроці 6 застосунок нотаток отримує тести для кожного шару: моделей, сервісів, форм, сторінок, чату й браузера. Після цього GitHub Actions запускає їх сам, коли код потрапляє в репозиторій.</p>
 <p><strong>Де ми в історії.</strong> Застосунком щодня користуються мама й Тарас. Якщо Дмитро ввечері змінить selector і помилиться, зранку мама може не побачити свого списку покупок — або побачити чужий. Перевіряти все руками після кожної зміни він не встигає, тому пише тести: від моделей і сервісів до справжнього браузера в Selenium.</p>
 <blockquote>
 <p>Цей крок охоплює два проєкти: <strong>crispy_notes_project</strong> (автономний, SQLite, без Docker)
@@ -4434,6 +4435,9 @@
 
 
 
+
+  
+  
 
 
 

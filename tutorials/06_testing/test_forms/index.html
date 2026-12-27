@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: тести моделей і сервісів. Що додає ця сторінка: тести форм — валідація і безпечний queryset у полях вибору.">
+        <meta name="description" content="Створи форму зі словником даних і перевір is_valid(), потім form.errors або cleaned_data.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_forms.py — Тестування форм — Django</title>
+        <title>Тести форм Django: is_valid, errors і cleaned_data</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="test_forms.py — Тестування форм — Django">
-<meta property="og:description" content="Що вже є: тести моделей і сервісів. Що додає ця сторінка: тести форм — валідація і безпечний queryset у полях вибору.">
+<meta property="og:title" content="Тести форм Django: is_valid, errors і cleaned_data">
+<meta property="og:description" content="Створи форму зі словником даних і перевір is_valid(), потім form.errors або cleaned_data.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_forms.py — Тестування форм — Django">
-<meta name="twitter:description" content="Що вже є: тести моделей і сервісів. Що додає ця сторінка: тести форм — валідація і безпечний queryset у полях вибору.">
+<meta name="twitter:title" content="Тести форм Django: is_valid, errors і cleaned_data">
+<meta name="twitter:description" content="Створи форму зі словником даних і перевір is_valid(), потім form.errors або cleaned_data.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/#chapter", "headline": "test_forms.py — Тестування форм", "name": "test_forms.py — Тестування форм", "description": "Що вже є: тести моделей і сервісів. Що додає ця сторінка: тести форм — валідація і безпечний queryset у полях вибору.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_forms.py — Тестування форм", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/#chapter", "headline": "Тести форм Django: is_valid, errors і cleaned_data", "name": "Тести форм Django: is_valid, errors і cleaned_data", "description": "Створи форму зі словником даних і перевір is_valid(), потім form.errors або cleaned_data.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Тести форм Django: is_valid, errors і cleaned_data", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_forms/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування форм
+              Тести форм Django: is_valid, errors і cleaned_data
             
           </span>
         </div>
@@ -4550,9 +4550,10 @@
   
 
 
-<h1 id="test_formspy--тестування-форм">test_forms.py — Тестування форм<a class="headerlink" href="#test_formspy--тестування-форм" title="Permanent link">&para;</a></h1>
+<h1 id="тести-форм-django-is_valid-errors-і-cleaned_data">Тести форм Django: is_valid, errors і cleaned_data<a class="headerlink" href="#тести-форм-django-is_valid-errors-і-cleaned_data" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Створи форму зі словником даних і перевір <code>is_valid()</code>, потім <code>form.errors</code> або <code>cleaned_data</code>. Для полів вибору додай тест безпеки: форма не повинна приймати блокнот іншого користувача.</p>
 <p>Що вже є: тести моделей і сервісів. Що додає ця сторінка: <strong>тести форм</strong> — валідація і безпечний queryset у полях вибору.</p>
 <hr />
 <h2 id="два-режими-форми-bound-vs-unbound">Два режими форми: bound vs unbound<a class="headerlink" href="#два-режими-форми-bound-vs-unbound" title="Permanent link">&para;</a></h2>
@@ -4802,6 +4803,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: notes_chat_app with tests, where every request is synchronous. What this page adds: async next to sync on the separate 7A project…">
+        <meta name="description" content="The same Django notes app written twice, sync and async: architecture, runserver and Uvicorn, a table of URLs, and when async is worth the effort.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7A. Sync vs Async Django: an overview</title>
+        <title>Django sync or async: the same application in two versions</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="7A. Sync vs Async Django: an overview">
-<meta property="og:description" content="What you already have: notes_chat_app with tests, where every request is synchronous. What this page adds: async next to sync on the separate 7A project…">
+<meta property="og:title" content="Django sync or async: the same application in two versions">
+<meta property="og:description" content="The same Django notes app written twice, sync and async: architecture, runserver and Uvicorn, a table of URLs, and when async is worth the effort.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7A. Sync vs Async Django: an overview">
-<meta name="twitter:description" content="What you already have: notes_chat_app with tests, where every request is synchronous. What this page adds: async next to sync on the separate 7A project…">
+<meta name="twitter:title" content="Django sync or async: the same application in two versions">
+<meta name="twitter:description" content="The same Django notes app written twice, sync and async: architecture, runserver and Uvicorn, a table of URLs, and when async is worth the effort.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/#chapter", "headline": "7A. Sync vs Async Django: an overview", "name": "7A. Sync vs Async Django: an overview", "description": "What you already have: notes_chat_app with tests, where every request is synchronous. What this page adds: async next to sync on the separate 7A project…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7A. Sync vs Async Django: an overview", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/#chapter", "headline": "Django sync or async: the same application in two versions", "name": "Django sync or async: the same application in two versions", "description": "The same Django notes app written twice, sync and async: architecture, runserver and Uvicorn, a table of URLs, and when async is worth the effort.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django WebSocket chat tutorial: async views and Channels", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django sync or async: the same application in two versions", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7a_sync_vs_async/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7A: Sync vs Async
+              Django sync or async: the same application in two versions
             
           </span>
         </div>
@@ -4962,9 +4962,10 @@
   
 
 
-<h1 id="7a-sync-vs-async-django-an-overview">7A. Sync vs Async Django: an overview<a class="headerlink" href="#7a-sync-vs-async-django-an-overview" title="Permanent link">&para;</a></h1>
+<h1 id="django-sync-or-async-the-same-application-in-two-versions">Django sync or async: the same application in two versions<a class="headerlink" href="#django-sync-or-async-the-same-application-in-two-versions" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> For ordinary pages with a database synchronous Django is enough. Async helps when the server waits a long time: a chat, several requests to external APIs, a streamed response. Here both versions run side by side and you can compare them.</p>
 <p>What you already have: <code>notes_chat_app</code> with tests, where every request is synchronous. What this page adds: <strong>async next to sync</strong> on the separate 7A project, to see the difference on the same notes before building the chat.</p>
 <h2 id="what-this-project-is-about">What this project is about<a class="headerlink" href="#what-this-project-is-about" title="Permanent link">&para;</a></h2>
 <p>This is an already finished Django app for notes (Notes, Notebooks, Tags, TodoList, ShoppingList).
@@ -5457,6 +5458,9 @@ The data is the same. The execution architecture is different.</p>
 
 
 
+
+  
+  
 
 
 

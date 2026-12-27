@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: тести всього HTTP-шару. Що додає ця сторінка: тести WebSocket consumer чату групи. Сам GroupChatConsumer будується в Кроці 7; якщо його код…">
+        <meta name="description" content="WebsocketCommunicator під&#x27;єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_consumers.py — WebSocket тести — Django</title>
+        <title>Як тестувати Django Channels: WebsocketCommunicator</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="test_consumers.py — WebSocket тести — Django">
-<meta property="og:description" content="Що вже є: тести всього HTTP-шару. Що додає ця сторінка: тести WebSocket consumer чату групи. Сам GroupChatConsumer будується в Кроці 7; якщо його код…">
+<meta property="og:title" content="Як тестувати Django Channels: WebsocketCommunicator">
+<meta property="og:description" content="WebsocketCommunicator під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_consumers.py — WebSocket тести — Django">
-<meta name="twitter:description" content="Що вже є: тести всього HTTP-шару. Що додає ця сторінка: тести WebSocket consumer чату групи. Сам GroupChatConsumer будується в Кроці 7; якщо його код…">
+<meta name="twitter:title" content="Як тестувати Django Channels: WebsocketCommunicator">
+<meta name="twitter:description" content="WebsocketCommunicator під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/#chapter", "headline": "test_consumers.py — WebSocket тести", "name": "test_consumers.py — WebSocket тести", "description": "Що вже є: тести всього HTTP-шару. Що додає ця сторінка: тести WebSocket consumer чату групи. Сам GroupChatConsumer будується в Кроці 7; якщо його код…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_consumers.py — WebSocket тести", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/#chapter", "headline": "Як тестувати Django Channels: WebsocketCommunicator", "name": "Як тестувати Django Channels: WebsocketCommunicator", "description": "WebsocketCommunicator під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Як тестувати Django Channels: WebsocketCommunicator", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_consumers/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування consumers
+              Як тестувати Django Channels: WebsocketCommunicator
             
           </span>
         </div>
@@ -4494,9 +4494,10 @@
   
 
 
-<h1 id="test_consumerspy--websocket-тести">test_consumers.py — WebSocket тести<a class="headerlink" href="#test_consumerspy--websocket-тести" title="Permanent link">&para;</a></h1>
+<h1 id="як-тестувати-django-channels-websocketcommunicator">Як тестувати Django Channels: WebsocketCommunicator<a class="headerlink" href="#як-тестувати-django-channels-websocketcommunicator" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> <code>WebsocketCommunicator</code> під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь. Для таких тестів потрібен <code>TransactionTestCase</code>, а запити до бази загортають у <code>database_sync_to_async</code>.</p>
 <p>Що вже є: тести всього HTTP-шару. Що додає ця сторінка: <strong>тести WebSocket consumer</strong> чату групи. Сам <code>GroupChatConsumer</code> будується в <a href="../../07_async_django/">Кроці 7</a>; якщо його код тобі ще незнайомий, повернися до цієї сторінки після Кроку 7.</p>
 <div class="admonition info">
 <p class="admonition-title">Специфічно для notes_chat_app</p>
@@ -4729,6 +4730,9 @@
 
 
 
+
+  
+  
 
 
 

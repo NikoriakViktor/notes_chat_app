@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the whole test suite that you run by hand. What this page adds: CI — the same tests automatically on every git push.">
+        <meta name="description" content="A file in .github&#x2f;workflows&#x2f; describes what GitHub runs after git push: create a clean machine, start PostgreSQL, install the dependencies and run manage.py test.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>GitHub Actions CI — Django</title>
+        <title>GitHub Actions Django test workflow with a Postgres service</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="GitHub Actions CI — Django">
-<meta property="og:description" content="What you already have: the whole test suite that you run by hand. What this page adds: CI — the same tests automatically on every git push.">
+<meta property="og:title" content="GitHub Actions Django test workflow with a Postgres service">
+<meta property="og:description" content="A file in .github/workflows/ describes what GitHub runs after git push: create a clean machine, start PostgreSQL, install the dependencies and run manage.py test.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GitHub Actions CI — Django">
-<meta name="twitter:description" content="What you already have: the whole test suite that you run by hand. What this page adds: CI — the same tests automatically on every git push.">
+<meta name="twitter:title" content="GitHub Actions Django test workflow with a Postgres service">
+<meta name="twitter:description" content="A file in .github/workflows/ describes what GitHub runs after git push: create a clean machine, start PostgreSQL, install the dependencies and run manage.py test.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/#chapter", "headline": "GitHub Actions CI", "name": "GitHub Actions CI", "description": "What you already have: the whole test suite that you run by hand. What this page adds: CI — the same tests automatically on every git push.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 6. Django Testing from A to Z", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "GitHub Actions CI", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/#chapter", "headline": "GitHub Actions Django test workflow with a Postgres service", "name": "GitHub Actions Django test workflow with a Postgres service", "description": "A file in .github/workflows/ describes what GitHub runs after git push: create a clean machine, start PostgreSQL, install the dependencies and run manage.py test.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django testing step by step: from models to Selenium", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "GitHub Actions Django test workflow with a Postgres service", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/ci_github_actions/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              GitHub Actions CI
+              GitHub Actions Django test workflow with a Postgres service
             
           </span>
         </div>
@@ -4660,9 +4660,10 @@
   
 
 
-<h1 id="github-actions-ci">GitHub Actions CI<a class="headerlink" href="#github-actions-ci" title="Permanent link">&para;</a></h1>
+<h1 id="github-actions-django-test-workflow-with-a-postgres-service">GitHub Actions Django test workflow with a Postgres service<a class="headerlink" href="#github-actions-django-test-workflow-with-a-postgres-service" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A file in <code>.github/workflows/</code> describes what GitHub runs after <code>git push</code>: create a clean machine, start PostgreSQL, install the dependencies and run <code>manage.py test</code>. If a test fails, a red mark appears next to the commit.</p>
 <p>What you already have: the whole test suite that you run by hand. What this page adds: <strong>CI</strong> — the same tests automatically on every <code>git push</code>.</p>
 <blockquote>
 <p><strong>Goal:</strong> every <code>git push</code> that changes the application code automatically runs the same tests
@@ -5314,6 +5315,9 @@ otherwise the workflow does not start.</p>
 
 
 
+
+  
+  
 
 
 

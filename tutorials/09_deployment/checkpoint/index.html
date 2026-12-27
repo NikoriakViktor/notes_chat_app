@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Конфігурація Compose читається без помилок і містить такі сервіси (з кореня репозиторію): selenium і selenium-tests — профіль test, ngrok — профіль…">
+        <meta name="description" content="Крок 9 готовий, якщо docker compose ps показує сервіси як healthy, сторінка входу відкривається на http:&#x2f;&#x2f;localhost, а чат працює через Nginx.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Контрольна точка: крок 9 — Django</title>
+        <title>Перевірка Docker-стеку Django: healthy, 502 і статика</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Контрольна точка: крок 9 — Django">
-<meta property="og:description" content="Конфігурація Compose читається без помилок і містить такі сервіси (з кореня репозиторію): selenium і selenium-tests — профіль test, ngrok — профіль…">
+<meta property="og:title" content="Перевірка Docker-стеку Django: healthy, 502 і статика">
+<meta property="og:description" content="Крок 9 готовий, якщо docker compose ps показує сервіси як healthy, сторінка входу відкривається на http://localhost, а чат працює через Nginx.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Контрольна точка: крок 9 — Django">
-<meta name="twitter:description" content="Конфігурація Compose читається без помилок і містить такі сервіси (з кореня репозиторію): selenium і selenium-tests — профіль test, ngrok — профіль…">
+<meta name="twitter:title" content="Перевірка Docker-стеку Django: healthy, 502 і статика">
+<meta name="twitter:description" content="Крок 9 готовий, якщо docker compose ps показує сервіси як healthy, сторінка входу відкривається на http://localhost, а чат працює через Nginx.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/#chapter", "headline": "Контрольна точка: крок 9", "name": "Контрольна точка: крок 9", "description": "Конфігурація Compose читається без помилок і містить такі сервіси (з кореня репозиторію): selenium і selenium-tests — профіль test, ngrok — профіль…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Контрольна точка: крок 9", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/#chapter", "headline": "Перевірка Docker-стеку Django: healthy, 502 і статика", "name": "Перевірка Docker-стеку Django: healthy, 502 і статика", "description": "Крок 9 готовий, якщо docker compose ps показує сервіси як healthy, сторінка входу відкривається на http://localhost, а чат працює через Nginx.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django через Docker: крок 9, весь стек разом", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Перевірка Docker-стеку Django: healthy, 502 і статика", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/checkpoint/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Контрольна точка
+              Перевірка Docker-стеку Django: healthy, 502 і статика
             
           </span>
         </div>
@@ -4576,9 +4576,10 @@
   
 
 
-<h1 id="контрольна-точка-крок-9">Контрольна точка: крок 9<a class="headerlink" href="#контрольна-точка-крок-9" title="Permanent link">&para;</a></h1>
+<h1 id="перевірка-docker-стеку-django-healthy-502-і-статика">Перевірка Docker-стеку Django: healthy, 502 і статика<a class="headerlink" href="#перевірка-docker-стеку-django-healthy-502-і-статика" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Крок 9 готовий, якщо <code>docker compose ps</code> показує сервіси як <code>healthy</code>, сторінка входу відкривається на <code>http://localhost</code>, а чат працює через Nginx. Нижче – реальний вивід, типові помилки, практика й питання.</p>
 <h2 id="check">Перевір, що крок робочий<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Конфігурація Compose читається без помилок і містить такі сервіси (з кореня репозиторію):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ docker compose config --services
@@ -4877,6 +4878,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has neither JWT nor a cache: these are two…">
+        <meta name="description" content="A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>What&#x27;s Next: JWT and Cache — Django</title>
+        <title>JWT and caching for a Django API: when you need them</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="What&#x27;s Next: JWT and Cache — Django">
-<meta property="og:description" content="The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has neither JWT nor a cache: these are two…">
+<meta property="og:title" content="JWT and caching for a Django API: when you need them">
+<meta property="og:description" content="A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What&#x27;s Next: JWT and Cache — Django">
-<meta name="twitter:description" content="The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has neither JWT nor a cache: these are two…">
+<meta name="twitter:title" content="JWT and caching for a Django API: when you need them">
+<meta name="twitter:description" content="A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/#chapter", "headline": "What's next: JWT and cache", "name": "What's next: JWT and cache", "description": "The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has neither JWT nor a cache: these are two…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 10. REST API: notes for programs", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/"}, {"@type": "ListItem", "position": 4, "name": "What's next: JWT and cache", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/#chapter", "headline": "JWT and caching for a Django API: when you need them", "name": "JWT and caching for a Django API: when you need them", "description": "A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django REST API tutorial: JSON for a mobile application", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/"}, {"@type": "ListItem", "position": 4, "name": "JWT and caching for a Django API: when you need them", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/jwt_and_cache/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              What's Next: JWT and Cache
+              JWT and caching for a Django API: when you need them
             
           </span>
         </div>
@@ -4376,9 +4376,10 @@
   
 
 
-<h1 id="whats-next-jwt-and-cache">What's next: JWT and cache<a class="headerlink" href="#whats-next-jwt-and-cache" title="Permanent link">&para;</a></h1>
+<h1 id="jwt-and-caching-for-a-django-api-when-you-need-them">JWT and caching for a Django API: when you need them<a class="headerlink" href="#jwt-and-caching-for-a-django-api-when-you-need-them" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A mobile application has no session cookie, so JWT suits it: a token is added to every request. A cache is needed when the database keeps computing the same thing. The notes application has neither yet: these are two exercises with links to full examples.</p>
 <p>The API works. The next two problems appear as soon as people start using it for real. The Notes Chat App code has <strong>neither JWT nor a cache</strong>: these are two exercises, and for each one the book has a full chapter with a verified minimal example.</p>
 <hr />
 <h2 id="jwt">Problem 1: a mobile app has no session<a class="headerlink" href="#jwt" title="Permanent link">&para;</a></h2>
@@ -4461,6 +4462,9 @@
 
 
 
+
+  
+  
 
 
 

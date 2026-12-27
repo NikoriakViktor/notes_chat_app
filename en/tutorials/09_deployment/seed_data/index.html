@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the stack and the tests in Docker. What this page adds: demo data — the seed_demo_data command with users for Dmytro, Olena and…">
+        <meta name="description" content="To keep the application from being empty after the start, write a manage.py command that creates users and records.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Seed Data — Django</title>
+        <title>Django seed data: a management command to seed the database</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Seed Data — Django">
-<meta property="og:description" content="What you already have: the stack and the tests in Docker. What this page adds: demo data — the seed_demo_data command with users for Dmytro, Olena and…">
+<meta property="og:title" content="Django seed data: a management command to seed the database">
+<meta property="og:description" content="To keep the application from being empty after the start, write a manage.py command that creates users and records.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seed Data — Django">
-<meta name="twitter:description" content="What you already have: the stack and the tests in Docker. What this page adds: demo data — the seed_demo_data command with users for Dmytro, Olena and…">
+<meta name="twitter:title" content="Django seed data: a management command to seed the database">
+<meta name="twitter:description" content="To keep the application from being empty after the start, write a manage.py command that creates users and records.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/#chapter", "headline": "Seed Data", "name": "Seed Data", "description": "What you already have: the stack and the tests in Docker. What this page adds: demo data — the seed_demo_data command with users for Dmytro, Olena and…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Seed Data", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/#chapter", "headline": "Django seed data: a management command to seed the database", "name": "Django seed data: a management command to seed the database", "description": "To keep the application from being empty after the start, write a manage.py command that creates users and records.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Django seed data: a management command to seed the database", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/seed_data/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Seed Data
+              Django seed data: a management command to seed the database
             
           </span>
         </div>
@@ -4842,9 +4842,10 @@
   
 
 
-<h1 id="seed-data">Seed Data<a class="headerlink" href="#seed-data" title="Permanent link">&para;</a></h1>
+<h1 id="django-seed-data-a-management-command-to-seed-the-database">Django seed data: a management command to seed the database<a class="headerlink" href="#django-seed-data-a-management-command-to-seed-the-database" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> To keep the application from being empty after the start, write a <code>manage.py</code> command that creates users and records. Here it is <code>python manage.py seed_demo_data</code>: it adds three users, notes, a group and chat messages.</p>
 <p>What you already have: the stack and the tests in Docker. What this page adds: <strong>demo data</strong> — the <code>seed_demo_data</code> command with users for Dmytro, Olena and Taras.</p>
 <blockquote>
 <p><strong><code>seed_demo_data</code></strong> is a Django management command that fills the database with demo data for development.
@@ -5148,6 +5149,9 @@ The command is idempotent (<code>update_or_create</code>), so running it again c
 
 
 
+
+  
+  
 
 
 

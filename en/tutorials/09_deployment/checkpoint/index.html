@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The Compose configuration is read without errors and contains these services (from the repository root): selenium and selenium-tests are in the test…">
+        <meta name="description" content="Step 9 is done if docker compose ps shows the services as healthy, the login page opens at http:&#x2f;&#x2f;localhost, and the chat works through Nginx.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Checkpoint: step 9 — Django</title>
+        <title>Django Docker checklist: healthy services, 502 and static files</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Checkpoint: step 9 — Django">
-<meta property="og:description" content="The Compose configuration is read without errors and contains these services (from the repository root): selenium and selenium-tests are in the test…">
+<meta property="og:title" content="Django Docker checklist: healthy services, 502 and static files">
+<meta property="og:description" content="Step 9 is done if docker compose ps shows the services as healthy, the login page opens at http://localhost, and the chat works through Nginx.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Checkpoint: step 9 — Django">
-<meta name="twitter:description" content="The Compose configuration is read without errors and contains these services (from the repository root): selenium and selenium-tests are in the test…">
+<meta name="twitter:title" content="Django Docker checklist: healthy services, 502 and static files">
+<meta name="twitter:description" content="Step 9 is done if docker compose ps shows the services as healthy, the login page opens at http://localhost, and the chat works through Nginx.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/#chapter", "headline": "Checkpoint: step 9", "name": "Checkpoint: step 9", "description": "The Compose configuration is read without errors and contains these services (from the repository root): selenium and selenium-tests are in the test…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Checkpoint: step 9", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/#chapter", "headline": "Django Docker checklist: healthy services, 502 and static files", "name": "Django Docker checklist: healthy services, 502 and static files", "description": "Step 9 is done if docker compose ps shows the services as healthy, the login page opens at http://localhost, and the chat works through Nginx.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Django Docker checklist: healthy services, 502 and static files", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/checkpoint/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Checkpoint
+              Django Docker checklist: healthy services, 502 and static files
             
           </span>
         </div>
@@ -4576,9 +4576,10 @@
   
 
 
-<h1 id="checkpoint-step-9">Checkpoint: step 9<a class="headerlink" href="#checkpoint-step-9" title="Permanent link">&para;</a></h1>
+<h1 id="django-docker-checklist-healthy-services-502-and-static-files">Django Docker checklist: healthy services, 502 and static files<a class="headerlink" href="#django-docker-checklist-healthy-services-502-and-static-files" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Step 9 is done if <code>docker compose ps</code> shows the services as <code>healthy</code>, the login page opens at <code>http://localhost</code>, and the chat works through Nginx. Below are real output, common errors, practice and questions.</p>
 <h2 id="check">Check that the step works<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>The Compose configuration is read without errors and contains these services (from the repository root):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ docker compose config --services
@@ -4877,6 +4878,9 @@
 
 
 
+
+  
+  
 
 
 

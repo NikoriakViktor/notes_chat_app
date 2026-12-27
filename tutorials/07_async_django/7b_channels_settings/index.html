@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам&#x27;яті чи в Redis і socket_timeout.">
+        <meta name="description" content="Channel layer передає повідомлення між процесами сервера. Для розробки вистачить InMemoryChannelLayer, а для кількох процесів потрібен RedisChannelLayer.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -82,7 +82,7 @@
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Django Channels і Redis: channel layer та Daphne">
-<meta property="og:description" content="Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам'яті чи в Redis і socket_timeout.">
+<meta property="og:description" content="Channel layer передає повідомлення між процесами сервера. Для розробки вистачить InMemoryChannelLayer, а для кількох процесів потрібен RedisChannelLayer.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -91,10 +91,10 @@
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Django Channels і Redis: channel layer та Daphne">
-<meta name="twitter:description" content="Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам'яті чи в Redis і socket_timeout.">
+<meta name="twitter:description" content="Channel layer передає повідомлення між процесами сервера. Для розробки вистачить InMemoryChannelLayer, а для кількох процесів потрібен RedisChannelLayer.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/#chapter", "headline": "7B. Channel Layers і Daphne", "name": "7B. Channel Layers і Daphne", "description": "Налаштування Django Channels з Redis: Daphne першим в INSTALLED_APPS, channel layer у пам'яті чи в Redis і socket_timeout.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. Channel Layers і Daphne", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/#chapter", "headline": "Django Channels і Redis: channel layer та Daphne", "name": "Django Channels і Redis: channel layer та Daphne", "description": "Channel layer передає повідомлення між процесами сервера. Для розробки вистачить InMemoryChannelLayer, а для кількох процесів потрібен RedisChannelLayer.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django Channels і Redis: channel layer та Daphne", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_channels_settings/"}]}]}</script>
 </head>
   
   
@@ -4916,9 +4916,10 @@
   
 
 
-<h1 id="7b-channel-layers-і-daphne">7B. Channel Layers і Daphne<a class="headerlink" href="#7b-channel-layers-і-daphne" title="Permanent link">&para;</a></h1>
+<h1 id="django-channels-і-redis-channel-layer-та-daphne">Django Channels і Redis: channel layer та Daphne<a class="headerlink" href="#django-channels-і-redis-channel-layer-та-daphne" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Channel layer передає повідомлення між процесами сервера. Для розробки вистачить <code>InMemoryChannelLayer</code>, а для кількох процесів потрібен <code>RedisChannelLayer</code>. Додаток <code>daphne</code> став першим в <code>INSTALLED_APPS</code>.</p>
 <p>Що вже є: маршрут WebSocket в <code>asgi.py</code>. Що додає ця сторінка: <strong>налаштування Channels</strong> — Daphne, channel layer (in-memory чи Redis) і <code>socket_timeout=None</code>.</p>
 <hr />
 <h2 id="daphne-чому-перший-у-installed_apps">Daphne: чому перший у INSTALLED_APPS<a class="headerlink" href="#daphne-чому-перший-у-installed_apps" title="Permanent link">&para;</a></h2>

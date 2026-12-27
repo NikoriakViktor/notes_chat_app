@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: Django and PostgreSQL in Compose. What this page adds: Redis as the channel layer, so chat messages travel between processes.">
+        <meta name="description" content="Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Redis and the Channel Layer — Django</title>
+        <title>Django Redis Docker setup for Channels: databases and timeout</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Redis and the Channel Layer — Django">
-<meta property="og:description" content="What you already have: Django and PostgreSQL in Compose. What this page adds: Redis as the channel layer, so chat messages travel between processes.">
+<meta property="og:title" content="Django Redis Docker setup for Channels: databases and timeout">
+<meta property="og:description" content="Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Redis and the Channel Layer — Django">
-<meta name="twitter:description" content="What you already have: Django and PostgreSQL in Compose. What this page adds: Redis as the channel layer, so chat messages travel between processes.">
+<meta name="twitter:title" content="Django Redis Docker setup for Channels: databases and timeout">
+<meta name="twitter:description" content="Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/#chapter", "headline": "Redis and the Channel Layer", "name": "Redis and the Channel Layer", "description": "What you already have: Django and PostgreSQL in Compose. What this page adds: Redis as the channel layer, so chat messages travel between processes.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Redis and the Channel Layer", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/#chapter", "headline": "Django Redis Docker setup for Channels: databases and timeout", "name": "Django Redis Docker setup for Channels: databases and timeout", "description": "Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Django Redis Docker setup for Channels: databases and timeout", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/redis/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Redis and Channels
+              Django Redis Docker setup for Channels: databases and timeout
             
           </span>
         </div>
@@ -4520,9 +4520,10 @@
   
 
 
-<h1 id="redis-and-the-channel-layer">Redis and the Channel Layer<a class="headerlink" href="#redis-and-the-channel-layer" title="Permanent link">&para;</a></h1>
+<h1 id="django-redis-docker-setup-for-channels-databases-and-timeout">Django Redis Docker setup for Channels: databases and timeout<a class="headerlink" href="#django-redis-docker-setup-for-channels-databases-and-timeout" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Every server process has its own memory, so a chat message from one process does not reach another. Redis passes it to all of them. In the project Channels uses Redis database 0, and Celery uses database 1.</p>
 <p>What you already have: Django and PostgreSQL in Compose. What this page adds: <strong>Redis as the channel layer</strong>, so chat messages travel between processes.</p>
 <blockquote>
 <p><strong>The InMemoryChannelLayer problem:</strong> it keeps messages in the RAM of a single process.
@@ -4590,12 +4591,12 @@ The Redis channel layer solves this with shared pub/sub.</p>
 </ul>
 <hr />
 <h2 id="redis-db-0-vs-db-1--why-they-differ">Redis DB 0 vs DB 1 — why they differ<a class="headerlink" href="#redis-db-0-vs-db-1--why-they-differ" title="Permanent link">&para;</a></h2>
-<p>This project uses only Redis DB <code>0</code>. Projects with Celery often allocate separate databases:</p>
+<p>In this project Channels and Celery use one Redis but different databases:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Redis DB 0 → Channels (WebSocket pub/sub)
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  REDIS_URL=redis://redis:6379/0
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  → CHANNEL_LAYERS config → channels_redis
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Redis DB 1 → Celery (task queue) — if Celery were used
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Redis DB 1 → Celery (task queue) — the reminders from step 8
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  CELERY_BROKER_URL=redis://redis:6379/1
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  → celery.app.conf.broker_url
 </code></pre></div>
@@ -4688,6 +4689,9 @@ The Redis channel layer solves this with shared pub/sub.</p>
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: async views and the event loop from 7A. What this page adds: WebSocket — why HTTP does not fit a chat where &quot;I&#x27;ve already bought…">
+        <meta name="description" content="WebSocket and HTTP compared for a Django chat: the handshake, a permanent two-way connection, the event loop, and why a chat needs async.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7B. The WebSocket protocol and asyncio — Django</title>
+        <title>WebSocket vs HTTP for a Django chat: how the handshake works</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="7B. The WebSocket protocol and asyncio — Django">
-<meta property="og:description" content="What you already have: async views and the event loop from 7A. What this page adds: WebSocket — why HTTP does not fit a chat where &quot;I&#x27;ve already bought…">
+<meta property="og:title" content="WebSocket vs HTTP for a Django chat: how the handshake works">
+<meta property="og:description" content="WebSocket and HTTP compared for a Django chat: the handshake, a permanent two-way connection, the event loop, and why a chat needs async.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7B. The WebSocket protocol and asyncio — Django">
-<meta name="twitter:description" content="What you already have: async views and the event loop from 7A. What this page adds: WebSocket — why HTTP does not fit a chat where &quot;I&#x27;ve already bought…">
+<meta name="twitter:title" content="WebSocket vs HTTP for a Django chat: how the handshake works">
+<meta name="twitter:description" content="WebSocket and HTTP compared for a Django chat: the handshake, a permanent two-way connection, the event loop, and why a chat needs async.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/#chapter", "headline": "7B. The WebSocket protocol and asyncio", "name": "7B. The WebSocket protocol and asyncio", "description": "What you already have: async views and the event loop from 7A. What this page adds: WebSocket — why HTTP does not fit a chat where \"I've already bought…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. The WebSocket protocol and asyncio", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/#chapter", "headline": "WebSocket vs HTTP for a Django chat: how the handshake works", "name": "WebSocket vs HTTP for a Django chat: how the handshake works", "description": "WebSocket and HTTP compared for a Django chat: the handshake, a permanent two-way connection, the event loop, and why a chat needs async.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django WebSocket chat tutorial: async views and Channels", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "WebSocket vs HTTP for a Django chat: how the handshake works", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_websocket_protocol/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7B: WebSocket Protocol
+              WebSocket vs HTTP for a Django chat: how the handshake works
             
           </span>
         </div>
@@ -4796,9 +4796,10 @@
   
 
 
-<h1 id="7b-the-websocket-protocol-and-asyncio">7B. The WebSocket protocol and asyncio<a class="headerlink" href="#7b-the-websocket-protocol-and-asyncio" title="Permanent link">&para;</a></h1>
+<h1 id="websocket-vs-http-for-a-django-chat-how-the-handshake-works">WebSocket vs HTTP for a Django chat: how the handshake works<a class="headerlink" href="#websocket-vs-http-for-a-django-chat-how-the-handshake-works" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Over HTTP the server only answers the browser's requests and cannot write first. WebSocket opens one permanent connection through which both sides send messages at any time. That is why a chat uses WebSocket.</p>
 <p>What you already have: async views and the event loop from 7A. What this page adds: <strong>WebSocket</strong> — why HTTP does not fit a chat where "I've already bought the milk" must arrive at once, and how a long-lived connection works. This is where 7B starts: the chat in <code>notes_chat_app</code>.</p>
 <hr />
 <h2 id="why-http-is-not-suitable-for-chat">Why HTTP is not suitable for chat<a class="headerlink" href="#why-http-is-not-suitable-for-chat" title="Permanent link">&para;</a></h2>
@@ -5106,6 +5107,9 @@ That is why the group chat is the best demonstration: not a stylistic advantage,
 
 
 
+
+  
+  
 
 
 

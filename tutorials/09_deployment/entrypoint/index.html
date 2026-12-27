@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: entrypoint.sh — міграції, collectstatic і запуск Uvicorn при кожному старті контейнера.">
+        <meta name="description" content="Повний entrypoint.sh для Django в Docker: міграції, collectstatic, запуск Uvicorn. Навіщо set -e та exec і чим production відрізняється від розробки.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Entrypoint — Django</title>
+        <title>Docker entrypoint.sh для Django: migrate, collectstatic, exec</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Entrypoint — Django">
-<meta property="og:description" content="Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: entrypoint.sh — міграції, collectstatic і запуск Uvicorn при кожному старті контейнера.">
+<meta property="og:title" content="Docker entrypoint.sh для Django: migrate, collectstatic, exec">
+<meta property="og:description" content="Повний entrypoint.sh для Django в Docker: міграції, collectstatic, запуск Uvicorn. Навіщо set -e та exec і чим production відрізняється від розробки.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Entrypoint — Django">
-<meta name="twitter:description" content="Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: entrypoint.sh — міграції, collectstatic і запуск Uvicorn при кожному старті контейнера.">
+<meta name="twitter:title" content="Docker entrypoint.sh для Django: migrate, collectstatic, exec">
+<meta name="twitter:description" content="Повний entrypoint.sh для Django в Docker: міграції, collectstatic, запуск Uvicorn. Навіщо set -e та exec і чим production відрізняється від розробки.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/#chapter", "headline": "Entrypoint", "name": "Entrypoint", "description": "Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: entrypoint.sh — міграції, collectstatic і запуск Uvicorn при кожному старті контейнера.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Entrypoint", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/#chapter", "headline": "Docker entrypoint.sh для Django: migrate, collectstatic, exec", "name": "Docker entrypoint.sh для Django: migrate, collectstatic, exec", "description": "Повний entrypoint.sh для Django в Docker: міграції, collectstatic, запуск Uvicorn. Навіщо set -e та exec і чим production відрізняється від розробки.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django через Docker: крок 9, весь стек разом", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Docker entrypoint.sh для Django: migrate, collectstatic, exec", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/entrypoint/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Entrypoint
+              Docker entrypoint.sh для Django: migrate, collectstatic, exec
             
           </span>
         </div>
@@ -4520,9 +4520,10 @@
   
 
 
-<h1 id="entrypoint">Entrypoint<a class="headerlink" href="#entrypoint" title="Permanent link">&para;</a></h1>
+<h1 id="docker-entrypointsh-для-django-migrate-collectstatic-exec">Docker entrypoint.sh для Django: migrate, collectstatic, exec<a class="headerlink" href="#docker-entrypointsh-для-django-migrate-collectstatic-exec" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> <code>entrypoint.sh</code> виконується під час кожного старту контейнера: застосовує міграції, збирає статику й запускає сервер. <code>set -e</code> зупиняє запуск після помилки, а <code>exec</code> передає серверу сигнал зупинки від Docker.</p>
 <p>Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: <strong><code>entrypoint.sh</code></strong> — міграції, <code>collectstatic</code> і запуск Uvicorn при кожному старті контейнера.</p>
 <blockquote>
 <p><strong><code>entrypoint.sh</code></strong> — shell скрипт що виконується при кожному <code>docker compose up</code>.
@@ -4722,6 +4723,9 @@
 
 
 
+
+  
+  
 
 
 

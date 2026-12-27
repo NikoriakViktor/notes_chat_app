@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: a stack that works and is reachable from outside. What this page adds: a checklist before real users — security, performance…">
+        <meta name="description" content="What to check before launching a Django site: check --deploy, SECRET_KEY, HTTPS settings, migrations, static files, logs, backup and rollback.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Production Checklist — Django</title>
+        <title>Django check --deploy: security, backup and rollback steps</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Production Checklist — Django">
-<meta property="og:description" content="What you already have: a stack that works and is reachable from outside. What this page adds: a checklist before real users — security, performance…">
+<meta property="og:title" content="Django check --deploy: security, backup and rollback steps">
+<meta property="og:description" content="What to check before launching a Django site: check --deploy, SECRET_KEY, HTTPS settings, migrations, static files, logs, backup and rollback.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Production Checklist — Django">
-<meta name="twitter:description" content="What you already have: a stack that works and is reachable from outside. What this page adds: a checklist before real users — security, performance…">
+<meta name="twitter:title" content="Django check --deploy: security, backup and rollback steps">
+<meta name="twitter:description" content="What to check before launching a Django site: check --deploy, SECRET_KEY, HTTPS settings, migrations, static files, logs, backup and rollback.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/#chapter", "headline": "Production Checklist", "name": "Production Checklist", "description": "What you already have: a stack that works and is reachable from outside. What this page adds: a checklist before real users — security, performance…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Production Checklist", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/#chapter", "headline": "Django check --deploy: security, backup and rollback steps", "name": "Django check --deploy: security, backup and rollback steps", "description": "What to check before launching a Django site: check --deploy, SECRET_KEY, HTTPS settings, migrations, static files, logs, backup and rollback.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Django check --deploy: security, backup and rollback steps", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/production_checklist/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Production Checklist
+              Django check --deploy: security, backup and rollback steps
             
           </span>
         </div>
@@ -4832,9 +4832,10 @@
   
 
 
-<h1 id="production-checklist">Production Checklist<a class="headerlink" href="#production-checklist" title="Permanent link">&para;</a></h1>
+<h1 id="django-check---deploy-security-backup-and-rollback-steps">Django check --deploy: security, backup and rollback steps<a class="headerlink" href="#django-check---deploy-security-backup-and-rollback-steps" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Before launch run <code>python manage.py check --deploy</code>: Django shows unsafe settings. Also check the tests, migrations, static files, environment variables, a database backup and a plan for going back to the previous version.</p>
 <p>What you already have: a stack that works and is reachable from outside. What this page adds: <strong>a checklist before real users</strong> — security, performance, monitoring.</p>
 <blockquote>
 <p>What to check before you open access to real users.</p>
@@ -5150,6 +5151,9 @@ Always make a backup before a deploy with migrations.</p>
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: nginx як reverse proxy — статика, проксі на Uvicorn і upgrade для WebSocket.">
+        <meta name="description" content="Nginx приймає запити браузера, сам віддає файли з &#x2f;static&#x2f;, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP&#x2f;1.1 і заголовки Upgrade та Connection.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Nginx — Django</title>
+        <title>Nginx для Django у Docker: nginx.conf, статика і WebSocket</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Nginx — Django">
-<meta property="og:description" content="Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: nginx як reverse proxy — статика, проксі на Uvicorn і upgrade для WebSocket.">
+<meta property="og:title" content="Nginx для Django у Docker: nginx.conf, статика і WebSocket">
+<meta property="og:description" content="Nginx приймає запити браузера, сам віддає файли з /static/, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки Upgrade та Connection.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nginx — Django">
-<meta name="twitter:description" content="Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: nginx як reverse proxy — статика, проксі на Uvicorn і upgrade для WebSocket.">
+<meta name="twitter:title" content="Nginx для Django у Docker: nginx.conf, статика і WebSocket">
+<meta name="twitter:description" content="Nginx приймає запити браузера, сам віддає файли з /static/, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки Upgrade та Connection.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/#chapter", "headline": "Nginx", "name": "Nginx", "description": "Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: nginx як reverse proxy — статика, проксі на Uvicorn і upgrade для WebSocket.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Nginx", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/#chapter", "headline": "Nginx для Django у Docker: nginx.conf, статика і WebSocket", "name": "Nginx для Django у Docker: nginx.conf, статика і WebSocket", "description": "Nginx приймає запити браузера, сам віддає файли з /static/, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки Upgrade та Connection.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django через Docker: крок 9, весь стек разом", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Nginx для Django у Docker: nginx.conf, статика і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/nginx/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Nginx
+              Nginx для Django у Docker: nginx.conf, статика і WebSocket
             
           </span>
         </div>
@@ -4576,9 +4576,10 @@
   
 
 
-<h1 id="nginx">Nginx<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h1>
+<h1 id="nginx-для-django-у-docker-nginxconf-статика-і-websocket">Nginx для Django у Docker: nginx.conf, статика і WebSocket<a class="headerlink" href="#nginx-для-django-у-docker-nginxconf-статика-і-websocket" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Nginx приймає запити браузера, сам віддає файли з <code>/static/</code>, а решту передає в Uvicorn. Щоб чат працював, проксі потрібні HTTP/1.1 і заголовки <code>Upgrade</code> та <code>Connection</code>.</p>
 <p>Що вже є: web, PostgreSQL і Redis у Compose. Що додає ця сторінка: <strong>nginx як reverse proxy</strong> — статика, проксі на Uvicorn і upgrade для WebSocket.</p>
 <blockquote>
 <p><strong>Nginx як reverse proxy:</strong> браузер не підключається до Uvicorn напряму.
@@ -4818,6 +4819,9 @@ Nginx приймає з'єднання, термінує SSL, роздає ст�
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: NoteSerializer. What this page adds: NoteViewSet and the router — the /api/notes/ URLs on top of the same selectors and services.">
+        <meta name="description" content="A ViewSet keeps all actions on notes in one class: list, retrieve, create and a custom action, pin.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>ViewSet and Router — Django</title>
+        <title>DRF ViewSet and router example: API URLs from one class</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="ViewSet and Router — Django">
-<meta property="og:description" content="What you already have: NoteSerializer. What this page adds: NoteViewSet and the router — the /api/notes/ URLs on top of the same selectors and services.">
+<meta property="og:title" content="DRF ViewSet and router example: API URLs from one class">
+<meta property="og:description" content="A ViewSet keeps all actions on notes in one class: list, retrieve, create and a custom action, pin.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ViewSet and Router — Django">
-<meta name="twitter:description" content="What you already have: NoteSerializer. What this page adds: NoteViewSet and the router — the /api/notes/ URLs on top of the same selectors and services.">
+<meta name="twitter:title" content="DRF ViewSet and router example: API URLs from one class">
+<meta name="twitter:description" content="A ViewSet keeps all actions on notes in one class: list, retrieve, create and a custom action, pin.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/#chapter", "headline": "ViewSet and router", "name": "ViewSet and router", "description": "What you already have: NoteSerializer. What this page adds: NoteViewSet and the router — the /api/notes/ URLs on top of the same selectors and services.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 10. REST API: notes for programs", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/"}, {"@type": "ListItem", "position": 4, "name": "ViewSet and router", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/#chapter", "headline": "DRF ViewSet and router example: API URLs from one class", "name": "DRF ViewSet and router example: API URLs from one class", "description": "A ViewSet keeps all actions on notes in one class: list, retrieve, create and a custom action, pin.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django REST API tutorial: JSON for a mobile application", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/"}, {"@type": "ListItem", "position": 4, "name": "DRF ViewSet and router example: API URLs from one class", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/10_rest_api/viewset_and_router/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ViewSet and Router
+              DRF ViewSet and router example: API URLs from one class
             
           </span>
         </div>
@@ -4532,9 +4532,10 @@
   
 
 
-<h1 id="viewset-and-router">ViewSet and router<a class="headerlink" href="#viewset-and-router" title="Permanent link">&para;</a></h1>
+<h1 id="drf-viewset-and-router-example-api-urls-from-one-class">DRF ViewSet and router example: API URLs from one class<a class="headerlink" href="#drf-viewset-and-router-example-api-urls-from-one-class" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A <code>ViewSet</code> keeps all actions on notes in one class: <code>list</code>, <code>retrieve</code>, <code>create</code> and a custom action, <code>pin</code>. The router creates the addresses for them itself, for example <code>/api/notes/</code> and <code>/api/notes/5/pin/</code>.</p>
 <p>What you already have: <code>NoteSerializer</code>. What this page adds: <strong><code>NoteViewSet</code> and the router</strong> — the <code>/api/notes/</code> URLs on top of the same selectors and services.</p>
 <h2 id="viewset"><code>NoteViewSet</code>: coordination only<a class="headerlink" href="#viewset" title="Permanent link">&para;</a></h2>
 <div class="admonition tip">
@@ -4705,6 +4706,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: notes_chat_app з тестами, де кожен запит синхронний. Що додає ця сторінка: async поруч із sync на окремому проєкті 7A — щоб побачити різницю на…">
+        <meta name="description" content="Для звичайних сторінок із базою даних вистачає синхронного Django. Async допомагає, коли сервер довго чекає: чат, кілька запитів до зовнішніх API, поступова відповідь.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7A. Sync vs Async Django — огляд</title>
+        <title>Django sync чи async: той самий застосунок у двох версіях</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="7A. Sync vs Async Django — огляд">
-<meta property="og:description" content="Що вже є: notes_chat_app з тестами, де кожен запит синхронний. Що додає ця сторінка: async поруч із sync на окремому проєкті 7A — щоб побачити різницю на…">
+<meta property="og:title" content="Django sync чи async: той самий застосунок у двох версіях">
+<meta property="og:description" content="Для звичайних сторінок із базою даних вистачає синхронного Django. Async допомагає, коли сервер довго чекає: чат, кілька запитів до зовнішніх API, поступова відповідь.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7A. Sync vs Async Django — огляд">
-<meta name="twitter:description" content="Що вже є: notes_chat_app з тестами, де кожен запит синхронний. Що додає ця сторінка: async поруч із sync на окремому проєкті 7A — щоб побачити різницю на…">
+<meta name="twitter:title" content="Django sync чи async: той самий застосунок у двох версіях">
+<meta name="twitter:description" content="Для звичайних сторінок із базою даних вистачає синхронного Django. Async допомагає, коли сервер довго чекає: чат, кілька запитів до зовнішніх API, поступова відповідь.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/#chapter", "headline": "7A. Sync vs Async Django — огляд", "name": "7A. Sync vs Async Django — огляд", "description": "Що вже є: notes_chat_app з тестами, де кожен запит синхронний. Що додає ця сторінка: async поруч із sync на окремому проєкті 7A — щоб побачити різницю на…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7A. Sync vs Async Django — огляд", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/#chapter", "headline": "Django sync чи async: той самий застосунок у двох версіях", "name": "Django sync чи async: той самий застосунок у двох версіях", "description": "Для звичайних сторінок із базою даних вистачає синхронного Django. Async допомагає, коли сервер довго чекає: чат, кілька запитів до зовнішніх API, поступова відповідь.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django sync чи async: той самий застосунок у двох версіях", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_sync_vs_async/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7A: Sync vs Async
+              Django sync чи async: той самий застосунок у двох версіях
             
           </span>
         </div>
@@ -4962,9 +4962,10 @@
   
 
 
-<h1 id="7a-sync-vs-async-django--огляд">7A. Sync vs Async Django — огляд<a class="headerlink" href="#7a-sync-vs-async-django--огляд" title="Permanent link">&para;</a></h1>
+<h1 id="django-sync-чи-async-той-самий-застосунок-у-двох-версіях">Django sync чи async: той самий застосунок у двох версіях<a class="headerlink" href="#django-sync-чи-async-той-самий-застосунок-у-двох-версіях" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Для звичайних сторінок із базою даних вистачає синхронного Django. Async допомагає, коли сервер довго чекає: чат, кілька запитів до зовнішніх API, поступова відповідь. Тут обидві версії працюють поруч, і їх можна порівняти.</p>
 <p>Що вже є: <code>notes_chat_app</code> з тестами, де кожен запит синхронний. Що додає ця сторінка: <strong>async поруч із sync</strong> на окремому проєкті 7A — щоб побачити різницю на тих самих нотатках, перш ніж будувати чат.</p>
 <h2 id="про-що-цей-проєкт">Про що цей проєкт<a class="headerlink" href="#про-що-цей-проєкт" title="Permanent link">&para;</a></h2>
 <p>Це вже готовий Django-додаток для нотаток (Notes, Notebooks, Tags, TodoList, ShoppingList).
@@ -5457,6 +5458,9 @@ uvicorn логує WARNING і продовжує роботу. Це нормал
 
 
 
+
+  
+  
 
 
 

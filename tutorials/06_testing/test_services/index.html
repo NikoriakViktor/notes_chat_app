@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: тести моделей. Що додає ця сторінка: тести сервісів — бізнес-логіка без HTTP і шаблонів. Сервіси — найкращий шар для unit тестів. Без HTTP, без…">
+        <meta name="description" content="Сервіс – це звичайна функція, тому для тесту не потрібні ні HTTP, ні шаблони: виклич її та перевір результат і запис у базі.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_services.py — Тестування сервісів — Django</title>
+        <title>Unit-тести бізнес-логіки Django: перевіряємо services.py</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="test_services.py — Тестування сервісів — Django">
-<meta property="og:description" content="Що вже є: тести моделей. Що додає ця сторінка: тести сервісів — бізнес-логіка без HTTP і шаблонів. Сервіси — найкращий шар для unit тестів. Без HTTP, без…">
+<meta property="og:title" content="Unit-тести бізнес-логіки Django: перевіряємо services.py">
+<meta property="og:description" content="Сервіс – це звичайна функція, тому для тесту не потрібні ні HTTP, ні шаблони: виклич її та перевір результат і запис у базі.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_services.py — Тестування сервісів — Django">
-<meta name="twitter:description" content="Що вже є: тести моделей. Що додає ця сторінка: тести сервісів — бізнес-логіка без HTTP і шаблонів. Сервіси — найкращий шар для unit тестів. Без HTTP, без…">
+<meta name="twitter:title" content="Unit-тести бізнес-логіки Django: перевіряємо services.py">
+<meta name="twitter:description" content="Сервіс – це звичайна функція, тому для тесту не потрібні ні HTTP, ні шаблони: виклич її та перевір результат і запис у базі.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/#chapter", "headline": "test_services.py — Тестування сервісів", "name": "test_services.py — Тестування сервісів", "description": "Що вже є: тести моделей. Що додає ця сторінка: тести сервісів — бізнес-логіка без HTTP і шаблонів. Сервіси — найкращий шар для unit тестів. Без HTTP, без…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_services.py — Тестування сервісів", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/#chapter", "headline": "Unit-тести бізнес-логіки Django: перевіряємо services.py", "name": "Unit-тести бізнес-логіки Django: перевіряємо services.py", "description": "Сервіс – це звичайна функція, тому для тесту не потрібні ні HTTP, ні шаблони: виклич її та перевір результат і запис у базі.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Unit-тести бізнес-логіки Django: перевіряємо services.py", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_services/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування сервісів
+              Unit-тести бізнес-логіки Django: перевіряємо services.py
             
           </span>
         </div>
@@ -4560,9 +4560,10 @@
   
 
 
-<h1 id="test_servicespy--тестування-сервісів">test_services.py — Тестування сервісів<a class="headerlink" href="#test_servicespy--тестування-сервісів" title="Permanent link">&para;</a></h1>
+<h1 id="unit-тести-бізнес-логіки-django-перевіряємо-servicespy">Unit-тести бізнес-логіки Django: перевіряємо services.py<a class="headerlink" href="#unit-тести-бізнес-логіки-django-перевіряємо-servicespy" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Сервіс – це звичайна функція, тому для тесту не потрібні ні HTTP, ні шаблони: виклич її та перевір результат і запис у базі. Окремо перевір, що чужий тег не додається, а помилка посередині скасовує всі зміни.</p>
 <p>Що вже є: тести моделей. Що додає ця сторінка: <strong>тести сервісів</strong> — бізнес-логіка без HTTP і шаблонів.</p>
 <hr />
 <h2 id="чому-сервіси-легко-тестувати">Чому сервіси легко тестувати<a class="headerlink" href="#чому-сервіси-легко-тестувати" title="Permanent link">&para;</a></h2>
@@ -4873,6 +4874,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: async-шар поруч із sync. Що додає ця сторінка: тести й вимірювання — AsyncClient і benchmark, щоб перевірити, чи async дав виграш.">
+        <meta name="description" content="Як тестувати async views у Django через AsyncClient, порівняти sync і async під навантаженням Locust та які висновки з вимірювань хибні.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7A. Benchmark та тестування — Django</title>
+        <title>Тести async views у Django: AsyncClient і навантаження Locust</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="7A. Benchmark та тестування — Django">
-<meta property="og:description" content="Що вже є: async-шар поруч із sync. Що додає ця сторінка: тести й вимірювання — AsyncClient і benchmark, щоб перевірити, чи async дав виграш.">
+<meta property="og:title" content="Тести async views у Django: AsyncClient і навантаження Locust">
+<meta property="og:description" content="Як тестувати async views у Django через AsyncClient, порівняти sync і async під навантаженням Locust та які висновки з вимірювань хибні.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7A. Benchmark та тестування — Django">
-<meta name="twitter:description" content="Що вже є: async-шар поруч із sync. Що додає ця сторінка: тести й вимірювання — AsyncClient і benchmark, щоб перевірити, чи async дав виграш.">
+<meta name="twitter:title" content="Тести async views у Django: AsyncClient і навантаження Locust">
+<meta name="twitter:description" content="Як тестувати async views у Django через AsyncClient, порівняти sync і async під навантаженням Locust та які висновки з вимірювань хибні.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/#chapter", "headline": "7A. Benchmark та тестування", "name": "7A. Benchmark та тестування", "description": "Що вже є: async-шар поруч із sync. Що додає ця сторінка: тести й вимірювання — AsyncClient і benchmark, щоб перевірити, чи async дав виграш.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7A. Benchmark та тестування", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/#chapter", "headline": "Тести async views у Django: AsyncClient і навантаження Locust", "name": "Тести async views у Django: AsyncClient і навантаження Locust", "description": "Як тестувати async views у Django через AsyncClient, порівняти sync і async під навантаженням Locust та які висновки з вимірювань хибні.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Тести async views у Django: AsyncClient і навантаження Locust", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_benchmark/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7A: Benchmarking
+              Тести async views у Django: AsyncClient і навантаження Locust
             
           </span>
         </div>
@@ -4928,9 +4928,10 @@
   
 
 
-<h1 id="7a-benchmark-та-тестування">7A. Benchmark та тестування<a class="headerlink" href="#7a-benchmark-та-тестування" title="Permanent link">&para;</a></h1>
+<h1 id="тести-async-views-у-django-asyncclient-і-навантаження-locust">Тести async views у Django: AsyncClient і навантаження Locust<a class="headerlink" href="#тести-async-views-у-django-asyncclient-і-навантаження-locust" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Async view тестують через <code>AsyncClient</code> з методом <code>async def test_...</code>. Швидкість порівнюй під навантаженням, а не на одному запиті, і не роби висновків на SQLite: ця база дозволяє лише один запис одночасно.</p>
 <p>Що вже є: async-шар поруч із sync. Що додає ця сторінка: <strong>тести й вимірювання</strong> — <code>AsyncClient</code> і benchmark, щоб перевірити, чи async дав виграш.</p>
 <hr />
 <h2 id="тести-sync-vs-async">Тести: sync vs async<a class="headerlink" href="#тести-sync-vs-async" title="Permanent link">&para;</a></h2>
@@ -5469,6 +5470,9 @@ Async Django виправданий коли є <strong>реальний I/O bot
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Поки застосунок працює на ноутбуці Дмитра, мама не відкриє список покупок, коли ноутбук закритий, а чат групи мовчить. Застосунок має…">
+        <meta name="description" content="У кроці 9 застосунок переїжджає в контейнери: Django, PostgreSQL, Redis, Celery й Nginx запускаються однією командою docker compose up --build.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Крок 9. Deployment — Django</title>
+        <title>Деплой Django через Docker: крок 9, весь стек разом</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Крок 9. Deployment — Django">
-<meta property="og:description" content="Де ми в історії. Поки застосунок працює на ноутбуці Дмитра, мама не відкриє список покупок, коли ноутбук закритий, а чат групи мовчить. Застосунок має…">
+<meta property="og:title" content="Деплой Django через Docker: крок 9, весь стек разом">
+<meta property="og:description" content="У кроці 9 застосунок переїжджає в контейнери: Django, PostgreSQL, Redis, Celery й Nginx запускаються однією командою docker compose up --build.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Крок 9. Deployment — Django">
-<meta name="twitter:description" content="Де ми в історії. Поки застосунок працює на ноутбуці Дмитра, мама не відкриє список покупок, коли ноутбук закритий, а чат групи мовчить. Застосунок має…">
+<meta name="twitter:title" content="Деплой Django через Docker: крок 9, весь стек разом">
+<meta name="twitter:description" content="У кроці 9 застосунок переїжджає в контейнери: Django, PostgreSQL, Redis, Celery й Nginx запускаються однією командою docker compose up --build.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/#chapter", "headline": "Крок 9. Deployment", "name": "Крок 9. Deployment", "description": "Де ми в історії. Поки застосунок працює на ноутбуці Дмитра, мама не відкриє список покупок, коли ноутбук закритий, а чат групи мовчить. Застосунок має…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/#chapter", "headline": "Деплой Django через Docker: крок 9, весь стек разом", "name": "Деплой Django через Docker: крок 9, весь стек разом", "description": "У кроці 9 застосунок переїжджає в контейнери: Django, PostgreSQL, Redis, Celery й Nginx запускаються однією командою docker compose up --build.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django через Docker: крок 9, весь стек разом", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              Деплой Django через Docker: крок 9, весь стек разом
             
           </span>
         </div>
@@ -4358,9 +4358,10 @@
   
 
 
-<h1 id="крок-9-deployment">Крок 9. Deployment<a class="headerlink" href="#крок-9-deployment" title="Permanent link">&para;</a></h1>
+<h1 id="деплой-django-через-docker-крок-9-весь-стек-разом">Деплой Django через Docker: крок 9, весь стек разом<a class="headerlink" href="#деплой-django-через-docker-крок-9-весь-стек-разом" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У кроці 9 застосунок переїжджає в контейнери: Django, PostgreSQL, Redis, Celery й Nginx запускаються однією командою <code>docker compose up --build</code>. Наприкінці – перелік того, що перевірити перед справжнім сервером.</p>
 <p><strong>Де ми в історії.</strong> Поки застосунок працює на ноутбуці Дмитра, мама не відкриє список покупок, коли ноутбук закритий, а чат групи мовчить. Застосунок має працювати завжди. Дмитро збирає весь стек у Docker Compose — PostgreSQL, Redis, Django, nginx — і перевіряє, що потрібно зробити перед production.</p>
 <blockquote>
 <p>Цей крок проводить тебе через <strong>повний production-ready стек</strong>:
@@ -4532,6 +4533,9 @@ Selenium E2E тестами і публічним доступом через ng
 
 
 
+
+  
+  
 
 
 

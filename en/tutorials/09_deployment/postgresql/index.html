@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the map of Compose services. What this page adds: PostgreSQL in a container — DATABASE_URL, a volume and a health check.">
+        <meta name="description" content="PostgreSQL for Django in Docker Compose: DATABASE_URL, a service name in place of localhost, migrations, CONN_MAX_AGE and data after a restart.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>PostgreSQL — Django</title>
+        <title>Django with PostgreSQL in Docker: DATABASE_URL and volumes</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="PostgreSQL — Django">
-<meta property="og:description" content="What you already have: the map of Compose services. What this page adds: PostgreSQL in a container — DATABASE_URL, a volume and a health check.">
+<meta property="og:title" content="Django with PostgreSQL in Docker: DATABASE_URL and volumes">
+<meta property="og:description" content="PostgreSQL for Django in Docker Compose: DATABASE_URL, a service name in place of localhost, migrations, CONN_MAX_AGE and data after a restart.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PostgreSQL — Django">
-<meta name="twitter:description" content="What you already have: the map of Compose services. What this page adds: PostgreSQL in a container — DATABASE_URL, a volume and a health check.">
+<meta name="twitter:title" content="Django with PostgreSQL in Docker: DATABASE_URL and volumes">
+<meta name="twitter:description" content="PostgreSQL for Django in Docker Compose: DATABASE_URL, a service name in place of localhost, migrations, CONN_MAX_AGE and data after a restart.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/#chapter", "headline": "PostgreSQL", "name": "PostgreSQL", "description": "What you already have: the map of Compose services. What this page adds: PostgreSQL in a container — DATABASE_URL, a volume and a health check.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/#chapter", "headline": "Django with PostgreSQL in Docker: DATABASE_URL and volumes", "name": "Django with PostgreSQL in Docker: DATABASE_URL and volumes", "description": "PostgreSQL for Django in Docker Compose: DATABASE_URL, a service name in place of localhost, migrations, CONN_MAX_AGE and data after a restart.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Docker deployment tutorial: the whole stack in containers", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Django with PostgreSQL in Docker: DATABASE_URL and volumes", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/09_deployment/postgresql/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              PostgreSQL
+              Django with PostgreSQL in Docker: DATABASE_URL and volumes
             
           </span>
         </div>
@@ -4532,9 +4532,10 @@
   
 
 
-<h1 id="postgresql">PostgreSQL<a class="headerlink" href="#postgresql" title="Permanent link">&para;</a></h1>
+<h1 id="django-with-postgresql-in-docker-database_url-and-volumes">Django with PostgreSQL in Docker: DATABASE_URL and volumes<a class="headerlink" href="#django-with-postgresql-in-docker-database_url-and-volumes" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In Docker Django reaches the database by the name of the service, <code>db</code>, not <code>localhost</code>. The address is passed in <code>DATABASE_URL</code>, and a volume keeps the data, so it is still there after the container restarts.</p>
 <p>What you already have: the map of Compose services. What this page adds: <strong>PostgreSQL in a container</strong> — <code>DATABASE_URL</code>, a volume and a health check.</p>
 <blockquote>
 <p><strong>Key difference from SQLite:</strong> PostgreSQL is a separate service on the network.
@@ -4741,6 +4742,9 @@ the application raises an <code>Exception</code> immediately on startup. Always 
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: tests that run without a browser. What this page adds: E2E tests — Selenium opens a real Chrome and walks through a scenario the…">
+        <meta name="description" content="StaticLiveServerTestCase starts a real Django server on a temporary port, and Selenium opens it in Chrome.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_selenium.py — E2E tests through the browser</title>
+        <title>Django Selenium testing: StaticLiveServerTestCase example</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="test_selenium.py — E2E tests through the browser">
-<meta property="og:description" content="What you already have: tests that run without a browser. What this page adds: E2E tests — Selenium opens a real Chrome and walks through a scenario the…">
+<meta property="og:title" content="Django Selenium testing: StaticLiveServerTestCase example">
+<meta property="og:description" content="StaticLiveServerTestCase starts a real Django server on a temporary port, and Selenium opens it in Chrome.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_selenium.py — E2E tests through the browser">
-<meta name="twitter:description" content="What you already have: tests that run without a browser. What this page adds: E2E tests — Selenium opens a real Chrome and walks through a scenario the…">
+<meta name="twitter:title" content="Django Selenium testing: StaticLiveServerTestCase example">
+<meta name="twitter:description" content="StaticLiveServerTestCase starts a real Django server on a temporary port, and Selenium opens it in Chrome.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/#chapter", "headline": "test_selenium.py — E2E tests through the browser", "name": "test_selenium.py — E2E tests through the browser", "description": "What you already have: tests that run without a browser. What this page adds: E2E tests — Selenium opens a real Chrome and walks through a scenario the…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 6. Django Testing from A to Z", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_selenium.py — E2E tests through the browser", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/#chapter", "headline": "Django Selenium testing: StaticLiveServerTestCase example", "name": "Django Selenium testing: StaticLiveServerTestCase example", "description": "StaticLiveServerTestCase starts a real Django server on a temporary port, and Selenium opens it in Chrome.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django testing step by step: from models to Selenium", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Django Selenium testing: StaticLiveServerTestCase example", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/06_testing/test_selenium/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Selenium E2E
+              Django Selenium testing: StaticLiveServerTestCase example
             
           </span>
         </div>
@@ -4616,9 +4616,10 @@
   
 
 
-<h1 id="test_seleniumpy--e2e-tests-through-the-browser">test_selenium.py — E2E tests through the browser<a class="headerlink" href="#test_seleniumpy--e2e-tests-through-the-browser" title="Permanent link">&para;</a></h1>
+<h1 id="django-selenium-testing-staticliveservertestcase-example">Django Selenium testing: StaticLiveServerTestCase example<a class="headerlink" href="#django-selenium-testing-staticliveservertestcase-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>StaticLiveServerTestCase</code> starts a real Django server on a temporary port, and Selenium opens it in Chrome. To avoid filling in the login form in every test, give the browser the session cookie.</p>
 <p>What you already have: tests that run without a browser. What this page adds: <strong>E2E tests</strong> — Selenium opens a real Chrome and walks through a scenario the way his mother would.</p>
 <hr />
 <h2 id="what-selenium-tests-and-what-unit-tests-cant">What Selenium tests (and what unit tests can't)<a class="headerlink" href="#what-selenium-tests-and-what-unit-tests-cant" title="Permanent link">&para;</a></h2>
@@ -4947,6 +4948,9 @@
 
 
 
+
+  
+  
 
 
 

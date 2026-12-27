@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: тести — задача без реального SMTP, view і E2E-сценарій.">
+        <meta name="description" content="Тести Celery-задач у Django без Redis і worker: виклик функції, листи в mail.outbox, захист від повторного надсилання та JSON view.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Тестування — Django</title>
+        <title>Як тестувати Celery-задачі в Django: mail.outbox і повтори</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Тестування — Django">
-<meta property="og:description" content="Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: тести — задача без реального SMTP, view і E2E-сценарій.">
+<meta property="og:title" content="Як тестувати Celery-задачі в Django: mail.outbox і повтори">
+<meta property="og:description" content="Тести Celery-задач у Django без Redis і worker: виклик функції, листи в mail.outbox, захист від повторного надсилання та JSON view.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Тестування — Django">
-<meta name="twitter:description" content="Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: тести — задача без реального SMTP, view і E2E-сценарій.">
+<meta name="twitter:title" content="Як тестувати Celery-задачі в Django: mail.outbox і повтори">
+<meta name="twitter:description" content="Тести Celery-задач у Django без Redis і worker: виклик функції, листи в mail.outbox, захист від повторного надсилання та JSON view.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/#chapter", "headline": "Тести", "name": "Тести", "description": "Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: тести — задача без реального SMTP, view і E2E-сценарій.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 8. Background Tasks: Celery + Redis + Browser Notifications", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/"}, {"@type": "ListItem", "position": 4, "name": "Тести", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/#chapter", "headline": "Як тестувати Celery-задачі в Django: mail.outbox і повтори", "name": "Як тестувати Celery-задачі в Django: mail.outbox і повтори", "description": "Тести Celery-задач у Django без Redis і worker: виклик функції, листи в mail.outbox, захист від повторного надсилання та JSON view.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Нагадування на Django: крок 8, Celery, Redis та email", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/"}, {"@type": "ListItem", "position": 4, "name": "Як тестувати Celery-задачі в Django: mail.outbox і повтори", "item": "https://nikoriak.dev/notes_chat_app/tutorials/08_background_tasks/testing/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування
+              Як тестувати Celery-задачі в Django: mail.outbox і повтори
             
           </span>
         </div>
@@ -4564,9 +4564,10 @@
   
 
 
-<h1 id="тести">Тести<a class="headerlink" href="#тести" title="Permanent link">&para;</a></h1>
+<h1 id="як-тестувати-celery-задачі-в-django-mailoutbox-і-повтори">Як тестувати Celery-задачі в Django: mail.outbox і повтори<a class="headerlink" href="#як-тестувати-celery-задачі-в-django-mailoutbox-і-повтори" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Задачу Celery можна викликати в тесті як звичайну функцію, без Redis і worker. Листи Django збирає в <code>mail.outbox</code>, тож перевір, скільки їх, і що повторний запуск не надсилає той самий лист удруге.</p>
 <p>Що вже є: задача Celery і нагадування в браузері. Що додає ця сторінка: <strong>тести</strong> — задача без реального SMTP, view і E2E-сценарій.</p>
 <h2 id="unit-тести-задачі">Unit тести задачі<a class="headerlink" href="#unit-тести-задачі" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># notes_app/tests/test_tasks.py</span>
@@ -4786,6 +4787,9 @@
 
 
 
+
+  
+  
 
 
 

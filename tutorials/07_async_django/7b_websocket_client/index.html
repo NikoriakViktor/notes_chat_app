@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: сервер чату. Що додає ця сторінка: клієнт у браузері — JavaScript, що відкриває сокет, показує історію й безпечно вставляє повідомлення.">
+        <meta name="description" content="Клієнт чату на чистому JavaScript: new WebSocket, історія повідомлень, повторне підключення з паузою, стан з&#x27;єднання і захист від XSS.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7B. WebSocket JS клієнт — Django</title>
+        <title>JavaScript WebSocket: клієнт чату з повторним підключенням</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="7B. WebSocket JS клієнт — Django">
-<meta property="og:description" content="Що вже є: сервер чату. Що додає ця сторінка: клієнт у браузері — JavaScript, що відкриває сокет, показує історію й безпечно вставляє повідомлення.">
+<meta property="og:title" content="JavaScript WebSocket: клієнт чату з повторним підключенням">
+<meta property="og:description" content="Клієнт чату на чистому JavaScript: new WebSocket, історія повідомлень, повторне підключення з паузою, стан з'єднання і захист від XSS.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7B. WebSocket JS клієнт — Django">
-<meta name="twitter:description" content="Що вже є: сервер чату. Що додає ця сторінка: клієнт у браузері — JavaScript, що відкриває сокет, показує історію й безпечно вставляє повідомлення.">
+<meta name="twitter:title" content="JavaScript WebSocket: клієнт чату з повторним підключенням">
+<meta name="twitter:description" content="Клієнт чату на чистому JavaScript: new WebSocket, історія повідомлень, повторне підключення з паузою, стан з'єднання і захист від XSS.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/#chapter", "headline": "7B. WebSocket JS клієнт", "name": "7B. WebSocket JS клієнт", "description": "Що вже є: сервер чату. Що додає ця сторінка: клієнт у браузері — JavaScript, що відкриває сокет, показує історію й безпечно вставляє повідомлення.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. WebSocket JS клієнт", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/#chapter", "headline": "JavaScript WebSocket: клієнт чату з повторним підключенням", "name": "JavaScript WebSocket: клієнт чату з повторним підключенням", "description": "Клієнт чату на чистому JavaScript: new WebSocket, історія повідомлень, повторне підключення з паузою, стан з'єднання і захист від XSS.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "JavaScript WebSocket: клієнт чату з повторним підключенням", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_client/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7B: WebSocket клієнт
+              JavaScript WebSocket: клієнт чату з повторним підключенням
             
           </span>
         </div>
@@ -4740,9 +4740,10 @@
   
 
 
-<h1 id="7b-websocket-js-клієнт">7B. WebSocket JS клієнт<a class="headerlink" href="#7b-websocket-js-клієнт" title="Permanent link">&para;</a></h1>
+<h1 id="javascript-websocket-клієнт-чату-з-повторним-підключенням">JavaScript WebSocket: клієнт чату з повторним підключенням<a class="headerlink" href="#javascript-websocket-клієнт-чату-з-повторним-підключенням" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У браузері WebSocket відкриває <code>new WebSocket(url)</code> без жодних бібліотек. Після обриву підключайся знову з паузою, що зростає, а текст повідомлень екрануй перед вставкою на сторінку, щоб захиститися від XSS.</p>
 <p>Що вже є: сервер чату. Що додає ця сторінка: <strong>клієнт у браузері</strong> — JavaScript, що відкриває сокет, показує історію й безпечно вставляє повідомлення.</p>
 <hr />
 <h2 id="vanilla-js-websocket-api">Vanilla JS WebSocket API<a class="headerlink" href="#vanilla-js-websocket-api" title="Permanent link">&para;</a></h2>
@@ -5278,6 +5279,9 @@
 
 
 
+
+  
+  
 
 
 

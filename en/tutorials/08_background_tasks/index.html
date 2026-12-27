@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. His mother wrote a note &quot;Doctor&#x27;s appointment at 10:00&quot; and still forgot. The note needs a reminder that fires by itself, even…">
+        <meta name="description" content="In step 8 a reminder about a note works by itself, even when nobody has opened the site.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Step 8. Background Tasks: Celery + Redis + Browser Notifications</title>
+        <title>Django Celery Redis tutorial: scheduled email reminders</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Step 8. Background Tasks: Celery + Redis + Browser Notifications">
-<meta property="og:description" content="Where we are in the story. His mother wrote a note &quot;Doctor&#x27;s appointment at 10:00&quot; and still forgot. The note needs a reminder that fires by itself, even…">
+<meta property="og:title" content="Django Celery Redis tutorial: scheduled email reminders">
+<meta property="og:description" content="In step 8 a reminder about a note works by itself, even when nobody has opened the site.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Step 8. Background Tasks: Celery + Redis + Browser Notifications">
-<meta name="twitter:description" content="Where we are in the story. His mother wrote a note &quot;Doctor&#x27;s appointment at 10:00&quot; and still forgot. The note needs a reminder that fires by itself, even…">
+<meta name="twitter:title" content="Django Celery Redis tutorial: scheduled email reminders">
+<meta name="twitter:description" content="In step 8 a reminder about a note works by itself, even when nobody has opened the site.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/#chapter", "headline": "Step 8. Background Tasks: Celery + Redis + Browser Notifications", "name": "Step 8. Background Tasks: Celery + Redis + Browser Notifications", "description": "Where we are in the story. His mother wrote a note \"Doctor's appointment at 10:00\" and still forgot. The note needs a reminder that fires by itself, even…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 8. Background Tasks: Celery + Redis + Browser Notifications", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/#chapter", "headline": "Django Celery Redis tutorial: scheduled email reminders", "name": "Django Celery Redis tutorial: scheduled email reminders", "description": "In step 8 a reminder about a note works by itself, even when nobody has opened the site.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django Celery Redis tutorial: scheduled email reminders", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/08_background_tasks/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django Celery Redis tutorial: scheduled email reminders
             
           </span>
         </div>
@@ -4329,9 +4329,10 @@
   
 
 
-<h1 id="step-8-background-tasks-celery--redis--browser-notifications">Step 8. Background Tasks: Celery + Redis + Browser Notifications<a class="headerlink" href="#step-8-background-tasks-celery--redis--browser-notifications" title="Permanent link">&para;</a></h1>
+<h1 id="django-celery-redis-tutorial-scheduled-email-reminders">Django Celery Redis tutorial: scheduled email reminders<a class="headerlink" href="#django-celery-redis-tutorial-scheduled-email-reminders" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In step 8 a reminder about a note works by itself, even when nobody has opened the site. Every minute Celery Beat puts a task in a Redis queue, a worker sends the email, and the browser shows a pop-up message.</p>
 <p><strong>Where we are in the story.</strong> His mother wrote a note "Doctor's appointment at 10:00" and still forgot. The note needs a reminder that fires by itself, even when nobody has the site open. That can't happen inside an HTTP request, so Dmytro moves the work to the background: Celery Beat checks the reminders, a worker sends the email, and the browser shows a toast.</p>
 <blockquote>
 <p>Learning project: <strong>notes_chat_app</strong>, the same one as in Steps 5–7.</p>
@@ -4407,6 +4408,9 @@
 
 
 
+
+  
+  
 
 
 

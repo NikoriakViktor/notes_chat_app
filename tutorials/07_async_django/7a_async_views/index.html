@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: async selectors, services і views рядок за рядком поруч із…">
+        <meta name="description" content="Async view – це функція async def, у якій запити до бази чекають через await: aget() для одного запису або async for для списку.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7A. Async Views та ORM — Django</title>
+        <title>Django async view приклад: await, aget, sync_to_async</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="7A. Async Views та ORM — Django">
-<meta property="og:description" content="Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: async selectors, services і views рядок за рядком поруч із…">
+<meta property="og:title" content="Django async view приклад: await, aget, sync_to_async">
+<meta property="og:description" content="Async view – це функція async def, у якій запити до бази чекають через await: aget() для одного запису або async for для списку.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7A. Async Views та ORM — Django">
-<meta name="twitter:description" content="Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: async selectors, services і views рядок за рядком поруч із…">
+<meta name="twitter:title" content="Django async view приклад: await, aget, sync_to_async">
+<meta name="twitter:description" content="Async view – це функція async def, у якій запити до бази чекають через await: aget() для одного запису або async for для списку.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/#chapter", "headline": "7A. Async Views та ORM", "name": "7A. Async Views та ORM", "description": "Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: async selectors, services і views рядок за рядком поруч із…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7A. Async Views та ORM", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/#chapter", "headline": "Django async view приклад: await, aget, sync_to_async", "name": "Django async view приклад: await, aget, sync_to_async", "description": "Async view – це функція async def, у якій запити до бази чекають через await: aget() для одного запису або async for для списку.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django async view приклад: await, aget, sync_to_async", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7a_async_views/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7A: Async Views
+              Django async view приклад: await, aget, sync_to_async
             
           </span>
         </div>
@@ -4962,9 +4962,10 @@
   
 
 
-<h1 id="7a-async-views-та-orm">7A. Async Views та ORM<a class="headerlink" href="#7a-async-views-та-orm" title="Permanent link">&para;</a></h1>
+<h1 id="django-async-view-приклад-await-aget-sync_to_async">Django async view приклад: await, aget, sync_to_async<a class="headerlink" href="#django-async-view-приклад-await-aget-sync_to_async" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Async view – це функція <code>async def</code>, у якій запити до бази чекають через <code>await</code>: <code>aget()</code> для одного запису або <code>async for</code> для списку. Синхронний сервіс із транзакцією викликають через <code>sync_to_async</code>.</p>
 <p>Що вже є: огляд проєкту 7A і таблиця sync- та async-маршрутів. Що додає ця сторінка: <strong>async selectors, services і views</strong> рядок за рядком поруч із sync-аналогами.</p>
 <p>Цей розділ — детальне порівняння sync і async шарів: <code>async_selectors.py</code>, <code>async_services.py</code>, <code>async_views.py</code> поруч із їхніми sync-аналогами.</p>
 <hr />
@@ -5434,6 +5435,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: async views і event loop із 7A. Що додає ця сторінка: WebSocket — чому для чату «Я вже купила молоко» HTTP не підходить і як працює довге…">
+        <meta name="description" content="Чим WebSocket відрізняється від HTTP: handshake, постійне двостороннє з&#x27;єднання, event loop і чому груповий чат на Django потребує async.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7B. WebSocket протокол і asyncio — Django</title>
+        <title>WebSocket простими словами: чому чату мало HTTP</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="7B. WebSocket протокол і asyncio — Django">
-<meta property="og:description" content="Що вже є: async views і event loop із 7A. Що додає ця сторінка: WebSocket — чому для чату «Я вже купила молоко» HTTP не підходить і як працює довге…">
+<meta property="og:title" content="WebSocket простими словами: чому чату мало HTTP">
+<meta property="og:description" content="Чим WebSocket відрізняється від HTTP: handshake, постійне двостороннє з'єднання, event loop і чому груповий чат на Django потребує async.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7B. WebSocket протокол і asyncio — Django">
-<meta name="twitter:description" content="Що вже є: async views і event loop із 7A. Що додає ця сторінка: WebSocket — чому для чату «Я вже купила молоко» HTTP не підходить і як працює довге…">
+<meta name="twitter:title" content="WebSocket простими словами: чому чату мало HTTP">
+<meta name="twitter:description" content="Чим WebSocket відрізняється від HTTP: handshake, постійне двостороннє з'єднання, event loop і чому груповий чат на Django потребує async.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/#chapter", "headline": "7B. WebSocket протокол і asyncio", "name": "7B. WebSocket протокол і asyncio", "description": "Що вже є: async views і event loop із 7A. Що додає ця сторінка: WebSocket — чому для чату «Я вже купила молоко» HTTP не підходить і як працює довге…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. WebSocket протокол і asyncio", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/#chapter", "headline": "WebSocket простими словами: чому чату мало HTTP", "name": "WebSocket простими словами: чому чату мало HTTP", "description": "Чим WebSocket відрізняється від HTTP: handshake, постійне двостороннє з'єднання, event loop і чому груповий чат на Django потребує async.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django: крок 7, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "WebSocket простими словами: чому чату мало HTTP", "item": "https://nikoriak.dev/notes_chat_app/tutorials/07_async_django/7b_websocket_protocol/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7B: WebSocket протокол
+              WebSocket простими словами: чому чату мало HTTP
             
           </span>
         </div>
@@ -4796,9 +4796,10 @@
   
 
 
-<h1 id="7b-websocket-протокол-і-asyncio">7B. WebSocket протокол і asyncio<a class="headerlink" href="#7b-websocket-протокол-і-asyncio" title="Permanent link">&para;</a></h1>
+<h1 id="websocket-простими-словами-чому-чату-мало-http">WebSocket простими словами: чому чату мало HTTP<a class="headerlink" href="#websocket-простими-словами-чому-чату-мало-http" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> За HTTP сервер відповідає лише на запит браузера й не може написати першим. WebSocket відкриває одне постійне з'єднання, яким обидві сторони надсилають повідомлення будь-коли. Тому для чату обирають WebSocket.</p>
 <p>Що вже є: async views і event loop із 7A. Що додає ця сторінка: <strong>WebSocket</strong> — чому для чату «Я вже купила молоко» HTTP не підходить і як працює довге з'єднання. Тут починається 7B — чат у <code>notes_chat_app</code>.</p>
 <hr />
 <h2 id="чому-http-не-підходить-для-чату">Чому HTTP не підходить для чату<a class="headerlink" href="#чому-http-не-підходить-для-чату" title="Permanent link">&para;</a></h2>
@@ -5106,6 +5107,9 @@ WebSocket з'єднання: відкрилось → <strong>тримаєтьс
 
 
 
+
+  
+  
 
 
 

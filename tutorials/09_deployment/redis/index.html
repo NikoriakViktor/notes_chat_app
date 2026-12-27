@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: Redis як channel layer — щоб повідомлення чату доходили між процесами.">
+        <meta name="description" content="Кожен процес сервера має власну пам&#x27;ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Redis і Channel Layer — Django</title>
+        <title>Redis для Django Channels у Docker: навіщо channel layer</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Redis і Channel Layer — Django">
-<meta property="og:description" content="Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: Redis як channel layer — щоб повідомлення чату доходили між процесами.">
+<meta property="og:title" content="Redis для Django Channels у Docker: навіщо channel layer">
+<meta property="og:description" content="Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Redis і Channel Layer — Django">
-<meta name="twitter:description" content="Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: Redis як channel layer — щоб повідомлення чату доходили між процесами.">
+<meta name="twitter:title" content="Redis для Django Channels у Docker: навіщо channel layer">
+<meta name="twitter:description" content="Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/#chapter", "headline": "Redis і Channel Layer", "name": "Redis і Channel Layer", "description": "Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: Redis як channel layer — щоб повідомлення чату доходили між процесами.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 9. Deployment", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Redis і Channel Layer", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/#chapter", "headline": "Redis для Django Channels у Docker: навіщо channel layer", "name": "Redis для Django Channels у Docker: навіщо channel layer", "description": "Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django через Docker: крок 9, весь стек разом", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/"}, {"@type": "ListItem", "position": 4, "name": "Redis для Django Channels у Docker: навіщо channel layer", "item": "https://nikoriak.dev/notes_chat_app/tutorials/09_deployment/redis/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Redis та Channels
+              Redis для Django Channels у Docker: навіщо channel layer
             
           </span>
         </div>
@@ -4520,9 +4520,10 @@
   
 
 
-<h1 id="redis-і-channel-layer">Redis і Channel Layer<a class="headerlink" href="#redis-і-channel-layer" title="Permanent link">&para;</a></h1>
+<h1 id="redis-для-django-channels-у-docker-навіщо-channel-layer">Redis для Django Channels у Docker: навіщо channel layer<a class="headerlink" href="#redis-для-django-channels-у-docker-навіщо-channel-layer" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам. У проєкті Channels використовує базу Redis 0, а Celery – базу 1.</p>
 <p>Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: <strong>Redis як channel layer</strong> — щоб повідомлення чату доходили між процесами.</p>
 <blockquote>
 <p><strong>Проблема InMemoryChannelLayer:</strong> він зберігає повідомлення в RAM одного процесу.
@@ -4590,12 +4591,12 @@ Redis channel layer вирішує це через shared pub/sub.</p>
 </ul>
 <hr />
 <h2 id="redis-db-0-vs-db-1--чому-різні">Redis DB 0 vs DB 1 — чому різні<a class="headerlink" href="#redis-db-0-vs-db-1--чому-різні" title="Permanent link">&para;</a></h2>
-<p>У цьому проєкті використовується тільки Redis DB <code>0</code>. В проєктах з Celery часто виділяють окремі бази:</p>
+<p>У цьому проєкті Channels і Celery працюють з одним Redis, але в різних базах:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Redis DB 0 → Channels (WebSocket pub/sub)
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  REDIS_URL=redis://redis:6379/0
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  → CHANNEL_LAYERS config → channels_redis
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Redis DB 1 → Celery (task queue) — якщо б Celery використовувався
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Redis DB 1 → Celery (task queue) — нагадування з кроку 8
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  CELERY_BROKER_URL=redis://redis:6379/1
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  → celery.app.conf.broker_url
 </code></pre></div>
@@ -4688,6 +4689,9 @@ Redis channel layer вирішує це через shared pub/sub.</p>
 
 
 
+
+  
+  
 
 
 

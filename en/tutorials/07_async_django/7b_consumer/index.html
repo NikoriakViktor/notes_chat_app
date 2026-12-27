@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the ASGI stack and the channel layer. What this page adds: GroupChatConsumer, the code that receives, stores and broadcasts the…">
+        <meta name="description" content="A consumer is a class that serves one WebSocket connection: connect checks access, receive saves a message, group_send sends it to the whole group.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>7B: Consumer — Django</title>
+        <title>Django Channels consumer example: a group chat explained</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="7B: Consumer — Django">
-<meta property="og:description" content="What you already have: the ASGI stack and the channel layer. What this page adds: GroupChatConsumer, the code that receives, stores and broadcasts the…">
+<meta property="og:title" content="Django Channels consumer example: a group chat explained">
+<meta property="og:description" content="A consumer is a class that serves one WebSocket connection: connect checks access, receive saves a message, group_send sends it to the whole group.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7B: Consumer — Django">
-<meta name="twitter:description" content="What you already have: the ASGI stack and the channel layer. What this page adds: GroupChatConsumer, the code that receives, stores and broadcasts the…">
+<meta name="twitter:title" content="Django Channels consumer example: a group chat explained">
+<meta name="twitter:description" content="A consumer is a class that serves one WebSocket connection: connect checks access, receive saves a message, group_send sends it to the whole group.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/#chapter", "headline": "7B. Consumer", "name": "7B. Consumer", "description": "What you already have: the ASGI stack and the channel layer. What this page adds: GroupChatConsumer, the code that receives, stores and broadcasts the…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 7. Async Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "7B. Consumer", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/#chapter", "headline": "Django Channels consumer example: a group chat explained", "name": "Django Channels consumer example: a group chat explained", "description": "A consumer is a class that serves one WebSocket connection: connect checks access, receive saves a message, group_send sends it to the whole group.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django WebSocket chat tutorial: async views and Channels", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/"}, {"@type": "ListItem", "position": 4, "name": "Django Channels consumer example: a group chat explained", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/07_async_django/7b_consumer/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7B: Consumer
+              Django Channels consumer example: a group chat explained
             
           </span>
         </div>
@@ -4806,9 +4806,10 @@
   
 
 
-<h1 id="7b-consumer">7B. Consumer<a class="headerlink" href="#7b-consumer" title="Permanent link">&para;</a></h1>
+<h1 id="django-channels-consumer-example-a-group-chat-explained">Django Channels consumer example: a group chat explained<a class="headerlink" href="#django-channels-consumer-example-a-group-chat-explained" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A consumer is a class that serves one WebSocket connection: <code>connect</code> checks access, <code>receive</code> saves a message, <code>group_send</code> sends it to the whole group. Database queries are wrapped in <code>database_sync_to_async</code>.</p>
 <p>What you already have: the ASGI stack and the channel layer. What this page adds: <strong><code>GroupChatConsumer</code></strong>, the code that receives, stores and broadcasts the group's messages.</p>
 <p>A Consumer is the equivalent of a view, but:</p>
 <ul>
@@ -5438,6 +5439,9 @@ The pub/sub logic is the same for both.</p>
 
 
 
+
+  
+  
 
 
 

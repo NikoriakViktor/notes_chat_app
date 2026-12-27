@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: integration-тести views через Test Client — запит, вхід, права, відповідь.">
+        <meta name="description" content="Test Client надсилає запит до сторінки без браузера. Увійди через self.client.force_login(user), виклич get або post і перевір код відповіді, шаблон та дані.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>test_views.py — Integration тести через Test Client</title>
+        <title>Тести Django views: test client, force_login, коди 302 і 404</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="test_views.py — Integration тести через Test Client">
-<meta property="og:description" content="Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: integration-тести views через Test Client — запит, вхід, права, відповідь.">
+<meta property="og:title" content="Тести Django views: test client, force_login, коди 302 і 404">
+<meta property="og:description" content="Test Client надсилає запит до сторінки без браузера. Увійди через self.client.force_login(user), виклич get або post і перевір код відповіді, шаблон та дані.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="test_views.py — Integration тести через Test Client">
-<meta name="twitter:description" content="Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: integration-тести views через Test Client — запит, вхід, права, відповідь.">
+<meta name="twitter:title" content="Тести Django views: test client, force_login, коди 302 і 404">
+<meta name="twitter:description" content="Test Client надсилає запит до сторінки без браузера. Увійди через self.client.force_login(user), виклич get або post і перевір код відповіді, шаблон та дані.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/#chapter", "headline": "test_views.py — Integration тести через Test Client", "name": "test_views.py — Integration тести через Test Client", "description": "Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: integration-тести views через Test Client — запит, вхід, права, відповідь.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "test_views.py — Integration тести через Test Client", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/#chapter", "headline": "Тести Django views: test client, force_login, коди 302 і 404", "name": "Тести Django views: test client, force_login, коди 302 і 404", "description": "Test Client надсилає запит до сторінки без браузера. Увійди через self.client.force_login(user), виклич get або post і перевір код відповіді, шаблон та дані.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Тести Django views: test client, force_login, коди 302 і 404", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/test_views/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Тестування views
+              Тести Django views: test client, force_login, коди 302 і 404
             
           </span>
         </div>
@@ -4706,9 +4706,10 @@
   
 
 
-<h1 id="test_viewspy--integration-тести-через-test-client">test_views.py — Integration тести через Test Client<a class="headerlink" href="#test_viewspy--integration-тести-через-test-client" title="Permanent link">&para;</a></h1>
+<h1 id="тести-django-views-test-client-force_login-коди-302-і-404">Тести Django views: test client, force_login, коди 302 і 404<a class="headerlink" href="#тести-django-views-test-client-force_login-коди-302-і-404" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Test Client надсилає запит до сторінки без браузера. Увійди через <code>self.client.force_login(user)</code>, виклич <code>get</code> або <code>post</code> і перевір код відповіді, шаблон та дані. Для чужого запису чекай <code>404</code>, без входу – <code>302</code>.</p>
 <p>Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: <strong>integration-тести views</strong> через Test Client — запит, вхід, права, відповідь.</p>
 <hr />
 <h2 id="django-test-client">Django Test Client<a class="headerlink" href="#django-test-client" title="Permanent link">&para;</a></h2>
@@ -5045,6 +5046,9 @@
 
 
 
+
+  
+  
 
 
 

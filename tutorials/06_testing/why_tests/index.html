@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: notes_chat_app із входом, правами й групами, яким користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як вони влаштовані — піраміда…">
+        <meta name="description" content="Навіщо потрібні тести і як вони влаштовані в Django: піраміда тестування, TestCase, окрема тестова база, схема AAA і як читати вивід після запуску.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Навіщо тести і як вони працюють — Django</title>
+        <title>Навіщо писати тести і як Django їх запускає: TestCase, AAA</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Навіщо тести і як вони працюють — Django">
-<meta property="og:description" content="Що вже є: notes_chat_app із входом, правами й групами, яким користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як вони влаштовані — піраміда…">
+<meta property="og:title" content="Навіщо писати тести і як Django їх запускає: TestCase, AAA">
+<meta property="og:description" content="Навіщо потрібні тести і як вони влаштовані в Django: піраміда тестування, TestCase, окрема тестова база, схема AAA і як читати вивід після запуску.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Навіщо тести і як вони працюють — Django">
-<meta name="twitter:description" content="Що вже є: notes_chat_app із входом, правами й групами, яким користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як вони влаштовані — піраміда…">
+<meta name="twitter:title" content="Навіщо писати тести і як Django їх запускає: TestCase, AAA">
+<meta name="twitter:description" content="Навіщо потрібні тести і як вони влаштовані в Django: піраміда тестування, TestCase, окрема тестова база, схема AAA і як читати вивід після запуску.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/#chapter", "headline": "Навіщо тести і як вони працюють", "name": "Навіщо тести і як вони працюють", "description": "Що вже є: notes_chat_app із входом, правами й групами, яким користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як вони влаштовані — піраміда…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 6. Тестування Django від A до Z", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Навіщо тести і як вони працюють", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/#chapter", "headline": "Навіщо писати тести і як Django їх запускає: TestCase, AAA", "name": "Навіщо писати тести і як Django їх запускає: TestCase, AAA", "description": "Навіщо потрібні тести і як вони влаштовані в Django: піраміда тестування, TestCase, окрема тестова база, схема AAA і як читати вивід після запуску.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Тестування Django-застосунку: крок 6, від моделей до Selenium", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/"}, {"@type": "ListItem", "position": 4, "name": "Навіщо писати тести і як Django їх запускає: TestCase, AAA", "item": "https://nikoriak.dev/notes_chat_app/tutorials/06_testing/why_tests/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Навіщо тести
+              Навіщо писати тести і як Django їх запускає: TestCase, AAA
             
           </span>
         </div>
@@ -5006,9 +5006,10 @@
   
 
 
-<h1 id="навіщо-тести-і-як-вони-працюють">Навіщо тести і як вони працюють<a class="headerlink" href="#навіщо-тести-і-як-вони-працюють" title="Permanent link">&para;</a></h1>
+<h1 id="навіщо-писати-тести-і-як-django-їх-запускає-testcase-aaa">Навіщо писати тести і як Django їх запускає: TestCase, AAA<a class="headerlink" href="#навіщо-писати-тести-і-як-django-їх-запускає-testcase-aaa" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Тест – це код, який перевіряє інший код і одразу показує, що зламалося після зміни. Django створює окрему тестову базу, запускає кожен метод <code>test_...</code> у транзакції та повертає дані назад, тому тести не заважають один одному.</p>
 <p>Що вже є: <code>notes_chat_app</code> із входом, правами й групами, яким користуються мама й Тарас. Що додає ця сторінка: <strong>навіщо тести і як вони влаштовані</strong> — піраміда тестів і перший запуск.</p>
 <hr />
 <h2 id="01--навіщо-тести">01 · НАВІЩО ТЕСТИ<a class="headerlink" href="#01--навіщо-тести" title="Permanent link">&para;</a></h2>
@@ -5526,6 +5527,9 @@
 
 
 
+
+  
+  
 
 
 
