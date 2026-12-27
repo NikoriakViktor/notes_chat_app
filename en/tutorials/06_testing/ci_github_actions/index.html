@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4207,73 +4171,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4856,7 +4753,7 @@ but its port is published on <code>localhost:5432</code>, so <code>DATABASE_URL<
 <a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">            </span><span class="no">-v 2</span>
 </code></pre></div>
 <p>Six modules are listed explicitly — without <code>test_selenium</code> (it runs in Job 2) and without <code>test_tasks</code>.
-Together that is <strong>209 tests</strong>: models 25, services 65, forms 22, views 84, consumers 9, api 4.</p>
+Together that is <strong>254 tests</strong>: models 25, services 73, forms 22, views 114, consumers 15, api 5.</p>
 <p><code>-v 2</code> — every test on its own line. In CI this is handy: you see the name of the failing test right away.</p>
 <p>If even one test fails → the command returns exit code 1 → the step fails → the job stops → Job 2 does not start.</p>
 <hr />
@@ -5156,23 +5053,23 @@ and <code>actions/upload-artifact@v4</code> attaches it to the run as <code>cove
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>coverage<span class="w"> </span>report<span class="w"> </span>--show-missing
 </code></pre></div>
 <p>Real output (the application modules; the full report also lists migrations, tests and <code>notes_project/*</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Found 209 test(s).
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Found 254 test(s).
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>...
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Ran 209 tests in 115.805s
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Ran 254 tests in 105.483s
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>OK
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Name                                                                         Stmts   Miss  Cover   Missing
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>----------------------------------------------------------------------------------------------------------
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>notes_app/api.py                                                                37      0   100%
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>notes_app/consumers.py                                                          53      4    92%   173-174, 233-234
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>notes_app/api.py                                                                40      0   100%
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>notes_app/consumers.py                                                          68      4    94%   185, 190-191, 255
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>notes_app/forms.py                                                             141      2    99%   249, 324
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>notes_app/models.py                                                            138      6    96%   32, 143, 165, 181, 204, 272
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>notes_app/selectors.py                                                          58      8    86%   30, 54, 121, 142-143, 156-158
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>notes_app/services.py                                                          162      2    99%   40-41
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>notes_app/views.py                                                             435     97    78%   73-74, 148-149, 187-188, ...
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>notes_app/models.py                                                            148      8    95%   32, 143, 165, 181, 204, 272, 317-318
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>notes_app/selectors.py                                                          70      7    90%   54, 133, 170-171, 184-186
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>notes_app/services.py                                                          200     14    93%   295, 298-299, 341-362
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>notes_app/views.py                                                             445     55    88%   63, 93-94, ...
 <a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>----------------------------------------------------------------------------------------------------------
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>TOTAL                                                                         2308    135    94%
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>TOTAL                                                                         2850    115    96%
 </code></pre></div>
 <p><code>coverage xml -o coverage.xml</code> — the XML format for Codecov, SonarQube or viewing in an IDE.</p>
 <hr />
@@ -5309,7 +5206,7 @@ The test <code>test_note_list_excludes_other_user_notes</code> checks that Alice
 <li>Find the <strong>Django Tests</strong> workflow.</li>
 <li>Click the latest run.</li>
 <li>Expand the <strong>Unit, Integration &amp; Consumer Tests</strong> job → the <strong>Run unit, integration and consumer tests</strong> step.</li>
-<li>Find the lines <code>Ran 209 tests in ...</code> and <code>OK</code>.</li>
+<li>Find the lines <code>Ran 254 tests in ...</code> and <code>OK</code>.</li>
 <li>Go to the <strong>Selenium E2E Tests</strong> job — watch the <code>selenium/standalone-chrome</code> container start.</li>
 </ol>
 <p><strong>On your own:</strong> in your fork, add a deliberate error to any test in <code>notes_app/tests/</code> (<code>self.assertFalse(True)</code>),

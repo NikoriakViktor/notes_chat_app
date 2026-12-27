@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -3998,73 +3962,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4850,9 +4747,9 @@
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>test_selenium.py  — E2E у реальному браузері (StaticLiveServerTestCase)
 </code></pre></div>
 <p><strong>Критично — TransactionTestCase для consumer-тестів:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TestCase огортає кожен тест у транзакцію → rollback після тесту.
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Async consumer читає БД з окремого worker-потоку —
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  ця транзакція невидима йому → setUp-об'єкти «зникають».
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TestCase тримає тест в одній незавершеній транзакції без автокоміту.
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Channels до й після кожного запиту consumer закриває «старі» з'єднання,
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  і під TestCase закриває саме це: InterfaceError: connection already closed.
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>ЗАВЖДИ використовуй TransactionTestCase для consumer-тестів.
 </code></pre></div>
 <p><strong>Запуск:</strong></p>
@@ -5104,7 +5001,7 @@
 <ul>
 <li><strong><a href="../12_final_project/">Notes Chat App Deep Dive</a></strong> — повний архітектурний розбір фінального застосунку</li>
 <li><strong><a href="../">Книга Django</a></strong> — теоретична база для поглиблення знань</li>
-<li><strong><a href="../labs/">Лабораторні роботи</a></strong> — практика без покрокових підказок</li>
+<li><strong>Задачі з розв'язками</strong> — у кінці кроків <a href="03_crud_and_architecture/checkpoint/#tasks">3</a>, <a href="04_templates_and_forms/checkpoint/#tasks">4</a>, <a href="06_testing/checkpoint/#try-yourself">6</a> і <a href="07_async_django/checkpoint/#tasks">7</a></li>
 <li><strong><a href="https://nikoriak.dev/news_hub/notes_tutorial/">Маршрут нотаток на FastAPI</a></strong> — продовження історії: Дмитро пробує фреймворк, створений саме для API (книга News Hub)</li>
 </ul>
 <hr />

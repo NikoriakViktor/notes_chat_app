@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1832,6 +1796,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Try it yourself: "Library"
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tasks with solutions
       </span>
     </span>
   </a>
@@ -4163,73 +4138,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4394,6 +4302,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Try it yourself: "Library"
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tasks with solutions
       </span>
     </span>
   </a>
@@ -4602,17 +4521,17 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> [X] 0003_note_group_shoppinglist_group
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a> [X] 0004_chatmessage
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>$ python manage.py test notes_app.tests.test_models notes_app.tests.test_services
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Found 90 test(s).
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Found 98 test(s).
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Creating test database for alias 'default'...
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>..........................................................................................
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>..................................................................................................
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>----------------------------------------------------------------------
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Ran 90 tests in 33.692s
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Ran 98 tests in 32.933s
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>OK
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Destroying test database for alias 'default'...
 </code></pre></div>
-<p>The time depends on your machine. 90 = 25 model tests (<code>test_models.py</code>: <code>unique_together</code> for tags, <code>SET_NULL</code> when a notebook or a group is deleted, <code>__str__</code>) + 65 service tests (<code>test_services.py</code>: <code>transaction.atomic()</code>, isolation between users, <code>F()</code> toggles).</p>
+<p>The time depends on your machine. 98 = 25 model tests (<code>test_models.py</code>: <code>unique_together</code> for tags, <code>SET_NULL</code> when a notebook or a group is deleted, <code>__str__</code>) + 73 service tests (<code>test_services.py</code>: <code>transaction.atomic()</code>, isolation between users, <code>F()</code> toggles).</p>
 <p>What a selector gives you compared with a "naive" loop — on the demo data (<code>python manage.py seed_demo_data --force</code>, user <code>demo_dmytro</code>), the number of SQL queries measured with <code>CaptureQueriesContext</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title in the loop
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
@@ -4644,7 +4563,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>selectors.py</code> only reads; <code>selectors.get_user_notes(user)</code> makes 2 SQL queries instead of N+1.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>services.py</code> makes all the changes; <code>create_note</code>, <code>create_notebook</code>, <code>update_notebook</code>, <code>complete_todo_list</code> are wrapped in <code>transaction.atomic()</code>; <code>toggle_pin_note</code> does <code>update(is_pinned=~F('is_pinned'))</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>views.py</code> contains no <code>Model.objects.*</code> for business operations — it calls selectors and services.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_models notes_app.tests.test_services</code> → <code>Ran 90 tests</code> and <code>OK</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_models notes_app.tests.test_services</code> → <code>Ran 98 tests</code> and <code>OK</code>.</li>
 </ul>
 <p><strong>CBV and PostgreSQL</strong></p>
 <ul class="task-list">
@@ -4807,6 +4726,84 @@
 <li>Install <code>django-debug-toolbar</code> and check the number of queries on the book list page.</li>
 </ol>
 <p><strong>Success criteria:</strong> <code>python manage.py check</code> reports no errors; <code>makemigrations --check --dry-run</code> → <code>No changes detected</code>; the book list page makes a constant number of queries (2–3) regardless of the number of books; an error in the middle of <code>create_book</code> does not leave a "half-book" without genres.</p>
+<h3 id="tasks">Tasks with solutions<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h3>
+<p>Name the number first, then measure it, and only then open the solution. The measurements below were made on PostgreSQL 16 with 20 notebooks and 20 notes, three tags on each. <code>CaptureQueriesContext</code> counts the queries:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">connection</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaptureQueriesContext</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">with</span> <span class="n">CaptureQueriesContext</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span> <span class="k">as</span> <span class="n">queries</span><span class="p">:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">notes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">))</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>1. A number next to every notebook.</strong> The menu shows how many notes a notebook has. How many queries does each version make for 20 notebooks?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># A</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">for</span> <span class="n">notebook</span> <span class="ow">in</span> <span class="n">Notebook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">notebook</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">notebook</span><span class="o">.</span><span class="n">notes</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_archived</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># B</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">for</span> <span class="n">notebook</span> <span class="ow">in</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notebooks</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">notebook</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">notebook</span><span class="o">.</span><span class="n">note_count</span><span class="p">)</span>
+</code></pre></div>
+<details class="success">
+<summary>Solution</summary>
+<p>Version A makes <strong>21</strong> queries: one for the list and one <code>COUNT</code> for every notebook. Version B makes <strong>1</strong>: the selector adds <code>annotate(note_count=Count('notes', filter=Q(notes__is_archived=False)))</code>, and the database counts everything itself with <code>GROUP BY</code>.</p>
+<p>Version A is fine when there is only one notebook, for example on its own page. As soon as there is a loop, the database should do the counting.</p>
+</details>
+<p><strong>2. <code>prefetch_related</code> is there, yet there are many queries again.</strong> The selector has already loaded the tags. Which of these two lines spoils everything?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'bread'</span><span class="p">)</span>
+</code></pre></div>
+<details class="success">
+<summary>Solution</summary>
+<p><code>count()</code> uses the ready list, so the loop stays at <strong>2</strong> queries. <code>filter()</code> builds a new QuerySet that the prefetched tags know nothing about, so every note goes to the database again: <strong>22</strong> queries in total once you read the result.</p>
+<p>There are two ways to fix it. If there are few tags, pick them in Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">bread</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">if</span> <span class="n">tag</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'bread'</span><span class="p">]</span>
+</code></pre></div>
+<p>If there are many, filter in advance with <code>Prefetch('tags', queryset=Tag.objects.filter(name='bread'), to_attr='bread_tags')</code>. <code>get_note_detail</code> prepares <code>upcoming_reminders</code> the same way.</p>
+</details>
+<p><strong>3. What if you swap them?</strong> In the selector the notebook goes through <code>select_related</code> and the tags through <code>prefetch_related</code>. What happens with <code>select_related('tags')</code>? And with <code>prefetch_related('notebook')</code>?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>The first one does not run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>FieldError: Invalid field name(s) given in select_related: 'tags'. Choices are: user, group, notebook
+</code></pre></div>
+<p><code>select_related</code> joins one row to one row, and a note has many tags. The second one works but makes <strong>2</strong> queries instead of one: first the notes, then their notebooks.</p>
+<p>The rule: one related object means <code>select_related</code>, many mean <code>prefetch_related</code>.</p>
+</details>
+<p><strong>4. Pin the number with a test.</strong> <code>get_group_with_members</code> returns a group with its members. Write a test that fails as soon as the number of queries starts to depend on the number of members.</p>
+<details class="success">
+<summary>Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">User</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">selectors</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">GroupMembersQueryCountTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_ten_members_cost_three_queries</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="n">group</span> <span class="o">=</span> <span class="n">Group</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'family'</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>            <span class="n">group</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="sa">f</span><span class="s1">'member</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>        <span class="n">first</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'member0'</span><span class="p">)</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertNumQueries</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>            <span class="n">found</span> <span class="o">=</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_group_with_members</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">username</span> <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">all</span><span class="p">()]</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+</code></pre></div>
+<p>The three queries are the group, its members and the check that <code>member0</code> is one of them. Add ten more members: the number stays the same. <code>assertNumQueries</code> requires the exact count, so the test notices both an extra query and a missing one.</p>
+<p>Now remove <code>prefetch_related('user_set')</code>: there are still three queries. For one group the members are read in one query anyway. The gain appears when there are many groups.</p>
+</details>
+<p><strong>5. Where does the fourth query come from?</strong> <code>get_shopping_list_detail</code> reads a list with 50 items in 3 queries: the list, the items, <code>shared_with</code>. Yet the list page makes one more. Find the reason in <code>shopping_list_detail</code> in <code>views.py</code>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>The line <code>'is_owner': sl.user == request.user</code> loads the whole owner just to compare two users. The owner's id is already in the list itself:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="s1">'is_owner'</span><span class="p">:</span> <span class="n">sl</span><span class="o">.</span><span class="n">user_id</span> <span class="o">==</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+</code></pre></div>
+<p>If the page also shows the owner's name, add <code>select_related('user')</code> to the selector: then it arrives in the very first query.</p>
+</details>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

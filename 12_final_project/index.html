@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1321,73 +1285,6 @@
             </ul>
           </nav>
         
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
       
     </li>
   
@@ -2613,11 +2510,10 @@ Consumer перевіряє <code>user.is_authenticated</code> і <code>check_ac
 </tbody>
 </table>
 <p><strong>Чому <code>TransactionTestCase</code> для consumers:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>TestCase огортає кожен тест у транзакцію → rollback після.
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Async consumer читає БД з окремого worker-потоку —
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  цей потік не бачить незакомічену транзакцію TestCase.
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>→ setUp-об'єкти "зникають" для consumer.
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>→ ЗАВЖДИ TransactionTestCase для WebSocket-тестів.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>TestCase тримає тест в одній незавершеній транзакції без автокоміту.
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Channels до й після кожного запиту consumer закриває «старі» з'єднання,
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  і під TestCase закриває саме це: InterfaceError: connection already closed.
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>→ ЗАВЖДИ TransactionTestCase для WebSocket-тестів.
 </code></pre></div>
 <p><strong>Запуск:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># unit + integration + consumer</span>
@@ -2710,7 +2606,7 @@ Consumer перевіряє <code>user.is_authenticated</code> і <code>check_ac
 </tr>
 <tr>
 <td><code>TestCase</code> для consumer</td>
-<td>setUp-об'єкти зникають</td>
+<td><code>connection already closed</code></td>
 <td><code>TransactionTestCase</code></td>
 </tr>
 <tr>

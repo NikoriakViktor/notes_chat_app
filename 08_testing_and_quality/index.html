@@ -509,42 +509,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4568,73 +4532,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4957,7 +4854,7 @@
 
 <p><strong>Коротко.</strong> Тести Django перевіряють моделі, форми, сторінки й права доступу автоматично, після кожної зміни коду. Починай із <code>unittest</code> і <code>TestCase</code>, далі йдуть pytest, mock, тестові дані, Selenium і запуск у GitHub Actions.</p>
 <p><strong>Де ми в історії.</strong> Застосунком Дмитра тепер щодня користуються мама й Тарас. Одна невдала зміна в selector-і — і мамин список покупок зникає або, гірше, його бачить чужа людина. Перевіряти все руками після кожної зміни Дмитро вже не встигає, тож пише тести: вони ловлять поломку раніше, ніж її помітить мама.</p>
-<p>Тести перетворюють навчальний проєкт на систему, яку можна змінювати без страху. Notes Chat App має ~205 тестів у 6 файлах — від unit до Selenium E2E.</p>
+<p>Тести перетворюють навчальний проєкт на систему, яку можна змінювати без страху. Notes Chat App має 250+ тестів у <code>notes_app/tests/</code> — від unit до Selenium E2E.</p>
 <p><strong>Передумови:</strong> Частини II–VII.
 <strong>Рівень:</strong> Intermediate → Advanced.</p>
 <hr />
@@ -5011,11 +4908,11 @@
 <hr />
 <h2 id="ключові-концепти">Ключові концепти<a class="headerlink" href="#ключові-концепти" title="Permanent link">&para;</a></h2>
 <p><strong>Тестова піраміда Notes Chat App:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>         E2E (Selenium)         ← 10 тестів, повільно, brittle
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        Consumer Tests           ← 30 тестів, TransactionTestCase!
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       View Tests (Client)       ← 70 тестів, status codes, redirects
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      Service/Form Tests         ← 65 тестів, без HTTP
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    Model Tests                  ← 30 тестів, constraints, __str__
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>         E2E (Selenium)         ← 23 тестів, повільно, brittle
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        Consumer Tests           ← 15 тестів, TransactionTestCase!
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       View Tests (Client)       ← 114 тестів, status codes, redirects
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      Service/Form Tests         ← 95 тестів, без HTTP
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    Model Tests                  ← 25 тестів, constraints, __str__
 </code></pre></div>
 <p><strong>Структура тест-файлів:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>notes_app/tests/
@@ -5055,10 +4952,10 @@
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">404</span><span class="p">)</span>   <span class="c1"># не 200!</span>
 </code></pre></div>
 <p><strong>КРИТИЧНО: TransactionTestCase для consumer tests:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># ❌ TestCase для consumer → setUp-об'єкти "зникають"</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># Причина: TestCase загортає кожен тест у транзакцію → rollback після.</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Async consumer читає БД з окремого worker-потоку —</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># цей потік не бачить незакомічену транзакцію TestCase.</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># ❌ TestCase для consumer → InterfaceError: connection already closed</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># TestCase тримає тест в одній незавершеній транзакції без автокоміту.</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Channels до й після кожного запиту consumer закриває «старі» з'єднання,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># і під TestCase закриває саме це: InterfaceError: connection already closed.</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># ✅ ЗАВЖДИ TransactionTestCase для WebSocket-тестів</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">GroupChatConsumerTest</span><span class="p">(</span><span class="n">TransactionTestCase</span><span class="p">):</span>
@@ -5144,7 +5041,7 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>             CI ← Частина X (Docker)
 </code></pre></div>
 <p><strong>Zero to Hero:</strong> <a href="../tutorials/06_testing/">Крок 6. Тестування</a> — написати перший тест, IDOR-тест, consumer тест, CI.</p>
-<p><strong>Lab:</strong> <a href="../labs/testing_lab/">Testing Lab</a> — service test + IDOR test + consumer test.</p>
+<p><strong>Задачі з розв'язками:</strong> <a href="../tutorials/06_testing/checkpoint/#try-yourself">крок 6</a> — сторінка закрита, а POST відкритий; зелений тест на зламаному коді; <code>TestCase</code> для чату.</p>
 <hr />
 <h2 id="контрольні-питання">Контрольні питання<a class="headerlink" href="#контрольні-питання" title="Permanent link">&para;</a></h2>
 <ul>

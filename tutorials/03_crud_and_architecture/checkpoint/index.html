@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1832,6 +1796,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Спробуй самостійно: «Бібліотека»
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задачі з розв'язками
       </span>
     </span>
   </a>
@@ -4163,73 +4138,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4394,6 +4302,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Спробуй самостійно: «Бібліотека»
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задачі з розв'язками
       </span>
     </span>
   </a>
@@ -4602,17 +4521,17 @@
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> [X] 0003_note_group_shoppinglist_group
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a> [X] 0004_chatmessage
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>$ python manage.py test notes_app.tests.test_models notes_app.tests.test_services
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Found 90 test(s).
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Found 98 test(s).
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Creating test database for alias 'default'...
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>..........................................................................................
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>..................................................................................................
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>----------------------------------------------------------------------
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Ran 90 tests in 33.692s
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Ran 98 tests in 32.933s
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>OK
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Destroying test database for alias 'default'...
 </code></pre></div>
-<p>Час залежить від машини. 90 = 25 тестів моделей (<code>test_models.py</code>: <code>unique_together</code> тегів, <code>SET_NULL</code> при видаленні записника й групи, <code>__str__</code>) + 65 тестів сервісів (<code>test_services.py</code>: <code>transaction.atomic()</code>, ізоляція між користувачами, <code>F()</code>-перемикачі).</p>
+<p>Час залежить від машини. 98 = 25 тестів моделей (<code>test_models.py</code>: <code>unique_together</code> тегів, <code>SET_NULL</code> при видаленні записника й групи, <code>__str__</code>) + 73 тестів сервісів (<code>test_services.py</code>: <code>transaction.atomic()</code>, ізоляція між користувачами, <code>F()</code>-перемикачі).</p>
 <p>Що дає селектор замість «наївного» циклу — на демо-даних (<code>python manage.py seed_demo_data --force</code>, користувач <code>demo_dmytro</code>), кількість SQL-запитів через <code>CaptureQueriesContext</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>naive notes: 10 queries: 11      # Note.objects.filter(user=dmytro) + n.notebook.title у циклі
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>selector notes: 14 queries: 2    # selectors.get_user_notes(dmytro) + notebook + tags
@@ -4644,7 +4563,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>selectors.py</code> — тільки читання; <code>selectors.get_user_notes(user)</code> дає 2 SQL-запити замість N+1.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>services.py</code> — усі зміни; <code>create_note</code>, <code>create_notebook</code>, <code>update_notebook</code>, <code>complete_todo_list</code> загорнуті в <code>transaction.atomic()</code>; <code>toggle_pin_note</code> робить <code>update(is_pinned=~F('is_pinned'))</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>views.py</code> не містить <code>Model.objects.*</code> для бізнес-операцій — викликає selectors і services.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_models notes_app.tests.test_services</code> → <code>Ran 90 tests</code> і <code>OK</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_models notes_app.tests.test_services</code> → <code>Ran 98 tests</code> і <code>OK</code>.</li>
 </ul>
 <p><strong>CBV і PostgreSQL</strong></p>
 <ul class="task-list">
@@ -4807,6 +4726,84 @@
 <li>Встанови <code>django-debug-toolbar</code> і перевір кількість запитів на сторінці списку книг.</li>
 </ol>
 <p><strong>Критерії перевірки:</strong> <code>python manage.py check</code> без помилок; <code>makemigrations --check --dry-run</code> → <code>No changes detected</code>; сторінка списку книг робить сталу кількість запитів (2–3) незалежно від кількості книг; помилка посеред <code>create_book</code> не залишає «напівкнигу» без жанрів.</p>
+<h3 id="tasks">Задачі з розв'язками<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h3>
+<p>Спершу назви число, потім виміряй, і лише тоді відкривай розв'язок. Виміри нижче зроблено на PostgreSQL 16: 20 записників, 20 нотаток, по три теги на кожній. Запити рахує <code>CaptureQueriesContext</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">connection</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaptureQueriesContext</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">with</span> <span class="n">CaptureQueriesContext</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span> <span class="k">as</span> <span class="n">queries</span><span class="p">:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">notes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">))</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">queries</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>1. Число біля кожного записника.</strong> Меню показує, скільки нотаток у записнику. Скільки запитів зробить кожен варіант для 20 записників?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># А</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">for</span> <span class="n">notebook</span> <span class="ow">in</span> <span class="n">Notebook</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">notebook</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">notebook</span><span class="o">.</span><span class="n">notes</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_archived</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Б</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">for</span> <span class="n">notebook</span> <span class="ow">in</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notebooks</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">notebook</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">notebook</span><span class="o">.</span><span class="n">note_count</span><span class="p">)</span>
+</code></pre></div>
+<details class="success">
+<summary>Розв'язок</summary>
+<p>Варіант А – <strong>21</strong> запит: один на список і по одному <code>COUNT</code> на кожен записник. Варіант Б – <strong>1</strong>: селектор додає <code>annotate(note_count=Count('notes', filter=Q(notes__is_archived=False)))</code>, і база рахує все сама через <code>GROUP BY</code>.</p>
+<p>Варіант А прийнятний, коли записник один, наприклад на його власній сторінці. Щойно з'являється цикл, рахувати має база.</p>
+</details>
+<p><strong>2. <code>prefetch_related</code> є, а запитів знову багато.</strong> Селектор уже завантажив теги. Який із двох рядків усе зіпсує?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_user_notes</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'хліб'</span><span class="p">)</span>
+</code></pre></div>
+<details class="success">
+<summary>Розв'язок</summary>
+<p><code>count()</code> бере готовий список: цикл лишається на <strong>2</strong> запитах. <code>filter()</code> будує новий QuerySet, про який підготовлені теги нічого не знають, тож кожна нотатка знову йде в базу: разом <strong>22</strong> запити, якщо результат прочитати.</p>
+<p>Є два способи це виправити. Якщо тегів мало, відбери їх у Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">bread</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">if</span> <span class="n">tag</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'хліб'</span><span class="p">]</span>
+</code></pre></div>
+<p>Якщо багато, відфільтруй заздалегідь через <code>Prefetch('tags', queryset=Tag.objects.filter(name='хліб'), to_attr='bread_tags')</code>. Так само <code>get_note_detail</code> готує <code>upcoming_reminders</code>.</p>
+</details>
+<p><strong>3. А якщо поміняти їх місцями?</strong> У селекторі записник іде через <code>select_related</code>, а теги – через <code>prefetch_related</code>. Що станеться з <code>select_related('tags')</code>? А з <code>prefetch_related('notebook')</code>?</p>
+<details class="success">
+<summary>Розв'язок</summary>
+<p>Перше не запуститься:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>FieldError: Invalid field name(s) given in select_related: 'tags'. Choices are: user, group, notebook
+</code></pre></div>
+<p><code>select_related</code> приєднує один рядок до одного рядка, а тегів у нотатки багато. Друге спрацює, але зробить <strong>2</strong> запити замість одного: спершу нотатки, потім їхні записники.</p>
+<p>Правило: один пов'язаний об'єкт – <code>select_related</code>, багато – <code>prefetch_related</code>.</p>
+</details>
+<p><strong>4. Зафіксуй число тестом.</strong> <code>get_group_with_members</code> повертає групу з учасниками. Напиши тест, який упаде, щойно число запитів почне залежати від кількості учасників.</p>
+<details class="success">
+<summary>Розв'язок</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">User</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">selectors</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">GroupMembersQueryCountTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_ten_members_cost_three_queries</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="n">group</span> <span class="o">=</span> <span class="n">Group</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'family'</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>            <span class="n">group</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="sa">f</span><span class="s1">'member</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>        <span class="n">first</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'member0'</span><span class="p">)</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertNumQueries</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>            <span class="n">found</span> <span class="o">=</span> <span class="n">selectors</span><span class="o">.</span><span class="n">get_group_with_members</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">user</span><span class="o">.</span><span class="n">username</span> <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">all</span><span class="p">()]</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+</code></pre></div>
+<p>Три запити – це група, її учасники й перевірка, чи <code>member0</code> у ній є. Додай ще десять учасників: число не зміниться. <code>assertNumQueries</code> вимагає точної кількості, тож тест помітить і зайвий запит, і зниклий.</p>
+<p>А тепер прибери <code>prefetch_related('user_set')</code>: запитів лишиться три. Для однієї групи учасники й так читаються одним запитом. Виграш з'явиться, коли груп багато.</p>
+</details>
+<p><strong>5. Звідки четвертий запит?</strong> <code>get_shopping_list_detail</code> читає список із 50 товарами за 3 запити: список, товари, <code>shared_with</code>. А сторінка списку робить на один більше. Знайди причину в <code>shopping_list_detail</code> у <code>views.py</code>.</p>
+<details class="success">
+<summary>Розв'язок</summary>
+<p>Рядок <code>'is_owner': sl.user == request.user</code> завантажує власника цілком, щоб порівняти двох користувачів. Номер власника вже лежить у самому списку:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="s1">'is_owner'</span><span class="p">:</span> <span class="n">sl</span><span class="o">.</span><span class="n">user_id</span> <span class="o">==</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+</code></pre></div>
+<p>Якщо сторінка ще й показує ім'я власника, додай у селектор <code>select_related('user')</code>: тоді він прийде в першому ж запиті.</p>
+</details>
 <h2 id="summary">Підсумок<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

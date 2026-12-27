@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1488,73 +1452,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1902,10 +1799,9 @@
 </table>
 <hr />
 <h2 id="why-transactiontestcase-for-consumers">Why <code>TransactionTestCase</code> for consumers<a class="headerlink" href="#why-transactiontestcase-for-consumers" title="Permanent link">&para;</a></h2>
-<p><code>TestCase</code> wraps each test in a transaction (SAVEPOINT / ROLLBACK).<br />
-<code>database_sync_to_async</code> runs the ORM in a separate worker thread.<br />
-That thread <strong>does not see</strong> <code>TestCase</code>'s uncommitted transaction → setUp objects "disappear".</p>
-<p><code>TransactionTestCase</code> does not wrap tests → all threads see the data.</p>
+<p><code>TestCase</code> keeps each test in one unfinished transaction with autocommit turned off.
+<code>database_sync_to_async</code> closes "old" connections before and after every query, and Django considers such a connection unusable. The test's transaction disappears with it: <code>InterfaceError: connection already closed</code>.</p>
+<p><code>TransactionTestCase</code> does not wrap the test in a transaction: the data is really saved, and <code>transaction.on_commit()</code> fires.</p>
 <p><code>setUp</code> in <code>TransactionTestCase</code> is <strong>sync</strong>, not async: Django test cases don't call <code>asyncSetUp</code> (that is a <code>unittest.IsolatedAsyncioTestCase</code> API), so data setup goes in a regular <code>setUp</code>, even when the tests themselves are <code>async def</code>.</p>
 <hr />
 <h2 id="running-tests">Running tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>

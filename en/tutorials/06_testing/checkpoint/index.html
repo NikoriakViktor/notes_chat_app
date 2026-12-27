@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4163,73 +4127,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4594,17 +4491,17 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py check
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>System check identified no issues (0 silenced).
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>$ python manage.py test notes_app.tests.test_models notes_app.tests.test_services notes_app.tests.test_forms notes_app.tests.test_views notes_app.tests.test_consumers notes_app.tests.test_api
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Found 209 test(s).
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Found 254 test(s).
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Creating test database for alias 'default'...
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>.................................................................................................................................................................................................................
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>..............................................................................................................................................................................................................................................................
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>----------------------------------------------------------------------
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Ran 209 tests in 84.685s
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Ran 254 tests in 98.927s
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>OK
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Destroying test database for alias 'default'...
 </code></pre></div>
-<p>Verified with PostgreSQL 16 (<code>postgres:16-alpine</code>, the same image as in CI and <code>docker-compose.yml</code>), Python 3.12, without <code>REDIS_URL</code> (the consumer tests work with <code>InMemoryChannelLayer</code>). The time depends on the machine. What the 209 are made of, each module separately, <code>-v 2</code>:</p>
+<p>Verified with PostgreSQL 16 (<code>postgres:16-alpine</code>, the same image as in CI and <code>docker-compose.yml</code>), Python 3.12, without <code>REDIS_URL</code> (the consumer tests work with <code>InMemoryChannelLayer</code>). The time depends on the machine. What the 254 are made of, each module separately, <code>-v 2</code>:</p>
 <table>
 <thead>
 <tr>
@@ -4621,7 +4518,7 @@
 </tr>
 <tr>
 <td><code>test_services</code></td>
-<td>65</td>
+<td>73</td>
 <td>unit: business logic, user isolation, transactions</td>
 </tr>
 <tr>
@@ -4631,22 +4528,22 @@
 </tr>
 <tr>
 <td><code>test_views</code></td>
-<td>84</td>
+<td>114</td>
 <td>integration: HTTP, redirects, ownership, groups</td>
 </tr>
 <tr>
 <td><code>test_consumers</code></td>
-<td>9</td>
+<td>15</td>
 <td>WebSocket: connect / broadcast / history / group isolation</td>
 </tr>
 <tr>
 <td><code>test_api</code></td>
-<td>4</td>
+<td>5</td>
 <td>REST API <code>/api/notes/</code></td>
 </tr>
 <tr>
 <td><code>test_tasks</code></td>
-<td>18</td>
+<td>21</td>
 <td>Celery tasks (step 8; not in the CI list)</td>
 </tr>
 <tr>
@@ -4696,7 +4593,7 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>notes_app/tests/__init__.py</code> exists (without it <code>manage.py test</code> will not find the modules).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every test method starts with <code>test_</code>; a child class's <code>setUp()</code> that overrides the parent's calls <code>super().setUp()</code> (<code>BaseServiceTest</code>, <code>BaseViewTest</code>, <code>BaseFormTest</code>).</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The CI set (6 modules) → <code>Found 209 test(s)</code> and <code>OK</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The CI set (6 modules) → <code>Found 254 test(s)</code> and <code>OK</code>.</li>
 </ul>
 <p><strong>Unit (models, services, forms)</strong></p>
 <ul class="task-list">
@@ -4714,7 +4611,7 @@
 <p><strong>Consumers</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>TransactionTestCase</code>, not <code>TestCase</code>; <code>communicator.scope['user']</code> and <code>scope['url_route']</code> are set before <code>connect()</code>; <code>await communicator.disconnect()</code> in every test.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_consumers</code> → <code>Ran 9 tests</code>, <code>OK</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>python manage.py test notes_app.tests.test_consumers</code> → <code>Ran 15 tests</code>, <code>OK</code>.</li>
 </ul>
 <p><strong>Selenium and CI</strong></p>
 <ul class="task-list">
@@ -4759,8 +4656,8 @@
 <td><code>note.refresh_from_db()</code></td>
 </tr>
 <tr>
-<td>The consumer does not see the user / group from <code>setUp()</code></td>
-<td><code>TestCase</code> keeps data in an uncommitted transaction, and the consumer runs in another thread</td>
+<td><code>InterfaceError: connection already closed</code> in consumer tests</td>
+<td>around every query Channels closes the connection in which <code>TestCase</code> keeps its transaction</td>
 <td><code>TransactionTestCase</code></td>
 </tr>
 <tr>
@@ -4818,9 +4715,117 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_nonexistent_group_rejects_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">communicator</span> <span class="o">=</span> <span class="n">_make_communicator</span><span class="p">(</span><span class="mi">999</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">connected</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="k">await</span> <span class="n">communicator</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">connected</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="o">...</span>  <span class="c1"># how do you find out that the connection was refused?</span>
 </code></pre></div>
-<p><strong>Success criteria:</strong> the new tests pass together with the rest (the CI set is no longer 209: count how many there are now); deliberately broken code (<code>on_delete=SET_NULL</code> instead of <code>CASCADE</code> in <code>TodoItem.todo_list</code>) turns test 1 red.</p>
+<p><strong>Success criteria:</strong> the new tests pass together with the rest (the CI set is no longer 254: count how many there are now); deliberately broken code (<code>on_delete=SET_NULL</code> instead of <code>CASCADE</code> in <code>TodoItem.todo_list</code>) turns test 1 red.</p>
+<details class="success">
+<summary>Solution</summary>
+<p><strong>Task 1.</strong> <code>0</code>. <code>TodoItem.todo_list</code> has <code>on_delete=models.CASCADE</code>, so the items disappear together with the list.</p>
+<p><strong>Task 2.</strong> The consumer refuses like this: first <code>accept()</code>, then <code>close(code=4004)</code>, so that the browser sees the reason. That is why <code>connected</code> is <code>True</code> here, and the thing to check is the close:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_nonexistent_group_closes_with_4004</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">communicator</span> <span class="o">=</span> <span class="n">_make_communicator</span><span class="p">(</span><span class="mi">999</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">connected</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="k">await</span> <span class="n">communicator</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">connected</span><span class="p">)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">output</span> <span class="o">=</span> <span class="k">await</span> <span class="n">communicator</span><span class="o">.</span><span class="n">receive_output</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="s1">'type'</span><span class="p">],</span> <span class="s1">'websocket.close'</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="s1">'code'</span><span class="p">],</span> <span class="mi">4004</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<p><strong>Task 3: the page is closed, but what about POST?</strong> Dmytro cannot see the edit page of Olena's note: <code>GET</code> returns <code>404</code>. Is that test enough? Write the missing one.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>It is not. An attacker does not open the page but sends a <code>POST</code> right away. And the status alone is not enough: check that the note did not change.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Note</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">ForeignNoteTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_post_does_not_change_foreign_note</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>        <span class="n">dmytro</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="s1">'dmytro'</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="n">olena</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="s1">'olena'</span><span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">olena</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Recipe'</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">'flour'</span><span class="p">)</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_login</span><span class="p">(</span><span class="n">dmytro</span><span class="p">)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>            <span class="n">reverse</span><span class="p">(</span><span class="s1">'notes_app:note_edit'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="n">note</span><span class="o">.</span><span class="n">pk</span><span class="p">]),</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>            <span class="p">{</span><span class="s1">'title'</span><span class="p">:</span> <span class="s1">'hacked'</span><span class="p">,</span> <span class="s1">'priority'</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>        <span class="p">)</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">404</span><span class="p">)</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="n">note</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">note</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="s1">'Recipe'</span><span class="p">)</span>
+</code></pre></div>
+<p>For a member of a shared group the answer is different: <code>302</code> back to the note with a message, because they are allowed to read it. The title stays the same there too, and that deserves a test of its own.</p>
+</details>
+<p><strong>Task 4: a green test on broken code.</strong> The service has lost <code>content</code>. Which of the two tests will notice?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Note</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">broken_create_note</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="k">return</span> <span class="n">Note</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="k">class</span><span class="w"> </span><span class="nc">LostContentTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="s1">'dmytro'</span><span class="p">)</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_with_mock</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>        <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s1">'notes_app.models.Note.objects.create'</span><span class="p">)</span> <span class="k">as</span> <span class="n">create</span><span class="p">:</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>            <span class="n">broken_create_note</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">'bread'</span><span class="p">)</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>        <span class="n">create</span><span class="o">.</span><span class="n">assert_called_once</span><span class="p">()</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_with_database</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">broken_create_note</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="s1">'bread'</span><span class="p">)</span>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>        <span class="n">note</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">note</span><span class="o">.</span><span class="n">content</span><span class="p">,</span> <span class="s1">'bread'</span><span class="p">)</span>
+</code></pre></div>
+<details class="success">
+<summary>Solution</summary>
+<p>Only the second one will:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>AssertionError: '' != 'bread'
+</code></pre></div>
+<p>The first one checks that the function was called, not what was saved. Django creates a test database by itself, so there is usually no need to replace the ORM. Replace what lies outside your application: mail, someone else's API, a payment.</p>
+</details>
+<p><strong>Task 5: someone else's tag in the list.</strong> <code>create_note(tag_ids=[...])</code> received the id of Olena's tag and the id of Dmytro's tag. What should be left on the note? Write a test.</p>
+<details class="success">
+<summary>Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">services</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_app.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tag</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">ForeignTagTest</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_only_own_tags_are_attached</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        <span class="n">dmytro</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="s1">'dmytro'</span><span class="p">)</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>        <span class="n">olena</span> <span class="o">=</span> <span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span><span class="s1">'olena'</span><span class="p">)</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        <span class="n">own</span> <span class="o">=</span> <span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">dmytro</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'own'</span><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="n">foreign</span> <span class="o">=</span> <span class="n">Tag</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">olena</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'foreign'</span><span class="p">)</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>        <span class="n">note</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">create_note</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">dmytro</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">tag_ids</span><span class="o">=</span><span class="p">[</span><span class="n">own</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">foreign</span><span class="o">.</span><span class="n">pk</span><span class="p">])</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">note</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">all</span><span class="p">()),</span> <span class="p">[</span><span class="n">own</span><span class="p">])</span>
+</code></pre></div>
+<p>The service picks <code>Tag.objects.filter(id__in=tag_ids, user=user)</code>, and the foreign tag silently drops out. Remove <code>user=user</code> from that line: the test should turn red. If it does not, it protects nothing.</p>
+</details>
+<p><strong>Task 6: <code>TestCase</code> for the chat.</strong> Replace <code>TransactionTestCase</code> with <code>TestCase</code> in <code>test_consumers.py</code> and run the file. What exactly breaks?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>In a check 12 of the 15 tests failed, all with the same error:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>django.db.utils.InterfaceError: connection already closed
+</code></pre></div>
+<p><code>database_sync_to_async</code> closes "old" database connections before and after every query. <code>TestCase</code> keeps the whole test in one unfinished transaction with autocommit turned off, and Django considers such a connection unusable. The one that gets closed is the one that holds the <code>setUp()</code> data. Depending on timing a test may even pass, which is worse: it is green one time and red the next.</p>
+<p>The second reason: in <code>TestCase</code> the transaction never finishes, so <code>transaction.on_commit()</code> does not fire and the "member removed" event is not sent.</p>
+</details>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4948,7 +4953,7 @@
 <summary>Answers</summary>
 <ol>
 <li>The level is defined by how many layers the test goes through, not by whether a database is involved. A unit test calls one function (a model, a service, a form); an integration test goes through URL → middleware → view → template via the Test Client.</li>
-<li><code>TestCase</code> wraps the test in a transaction with a rollback; the consumer runs through <code>database_sync_to_async</code> in another thread and does not see the uncommitted data from <code>setUp()</code>. <code>TransactionTestCase</code> really commits and then truncates the tables, which is slower.</li>
+<li><code>TestCase</code> keeps the test in one unfinished transaction, and Channels closes such a connection around every consumer query: <code>connection already closed</code>. <code>on_commit()</code> does not fire in it either. <code>TransactionTestCase</code> really saves the data and then flushes the tables, so it is slower.</li>
 <li><code>create()</code> only calls <code>save()</code>; field validators run in <code>full_clean()</code> (which forms call). The database does not know constraints like "priority ≤ 4".</li>
 <li>They are slow and need a browser. If the basic logic is already red, E2E tests will tell you nothing new and will only waste minutes.</li>
 <li>The ones that ran passed; 3 did not run at all (here, the smoke tests without <code>SELENIUM_EXTERNAL_BASE_URL</code>). A skipped test proves nothing: check the reason for the skip.</li>

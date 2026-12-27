@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1488,73 +1452,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1902,10 +1799,9 @@
 </table>
 <hr />
 <h2 id="чому-transactiontestcase-для-consumers">Чому <code>TransactionTestCase</code> для consumers<a class="headerlink" href="#чому-transactiontestcase-для-consumers" title="Permanent link">&para;</a></h2>
-<p><code>TestCase</code> загортає кожен тест у транзакцію (SAVEPOINT / ROLLBACK).<br />
-<code>database_sync_to_async</code> запускає ORM у окремому worker thread.<br />
-Цей thread <strong>не бачить</strong> незакомічену транзакцію <code>TestCase</code> → setUp-об'єкти "зникають".</p>
-<p><code>TransactionTestCase</code> не загортає → всі потоки бачать дані.</p>
+<p><code>TestCase</code> тримає кожен тест в одній незавершеній транзакції, автокоміт у ній вимкнено.
+<code>database_sync_to_async</code> до й після кожного запиту закриває «старі» з'єднання, а таке з'єднання Django вважає непридатним. Разом із ним зникає транзакція тесту: <code>InterfaceError: connection already closed</code>.</p>
+<p><code>TransactionTestCase</code> не загортає тест у транзакцію: дані справді збережено, і <code>transaction.on_commit()</code> спрацьовує.</p>
 <p><code>setUp</code> у <code>TransactionTestCase</code> — <strong>sync</strong>, не async: Django test cases не викликають <code>asyncSetUp</code> (це API <code>unittest.IsolatedAsyncioTestCase</code>), тому підготовку даних робимо у звичайному <code>setUp</code>, навіть коли самі тести <code>async def</code>.</p>
 <hr />
 <h2 id="запуск-тестів">Запуск тестів<a class="headerlink" href="#запуск-тестів" title="Permanent link">&para;</a></h2>

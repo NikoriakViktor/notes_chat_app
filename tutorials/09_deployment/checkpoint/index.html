@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4163,73 +4127,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4643,7 +4540,7 @@
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>System check identified 5 issues (0 silenced).
 </code></pre></div>
 <p>Це очікувано для локального стеку без HTTPS: кожне попередження — пункт <a href="../production_checklist/">production checklist</a>. Перед справжнім деплоєм <code>W009</code> має зникнути (власний <code>SECRET_KEY</code> у <code>.env</code>), а решта — після увімкнення HTTPS.</p>
-<p>Тести — той самий набір, що в CI (<code>Found 209 test(s)</code> … <code>OK</code>, див. <a href="../../06_testing/checkpoint/#check">крок 6</a>).</p>
+<p>Тести — той самий набір, що в CI (<code>Found 254 test(s)</code> … <code>OK</code>, див. <a href="../../06_testing/checkpoint/#check">крок 6</a>).</p>
 <p>Повний стек <code>docker compose up --build</code>, nginx на <code>http://localhost</code>, ngrok і <code>docker compose --profile test run --rm selenium-tests</code> у цій контрольній точці <strong>не запускались</strong>: на машині перевірки порти 80 і 8001 зайняті іншим стеком, а контейнери проєкту <code>notes-chat-app</code> не можна було перезапускати. Пункти чекліста нижче, що стосуються запущеного стеку, перевір у себе.</p>
 <h2 id="checklist">Чекліст<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
 <p><strong>Запуск стеку</strong></p>
@@ -4765,7 +4662,7 @@
 </ol>
 <h3 id="try-yourself">Спробуй самостійно: закрий <code>check --deploy</code><a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <p>Підготуй production-<code>.env</code> і налаштування так, щоб <code>python manage.py check --deploy</code> з <code>DJANGO_DEBUG=0</code> не показував <code>W009</code>, а <code>W004</code>, <code>W008</code>, <code>W012</code>, <code>W016</code> вмикались змінними середовища лише за HTTPS.</p>
-<p><strong>Критерії перевірки:</strong> локальний стек без HTTPS працює як раніше; з production-змінними <code>check --deploy</code> → <code>System check identified no issues (0 silenced).</code>; 209 тестів CI-набору проходять.</p>
+<p><strong>Критерії перевірки:</strong> локальний стек без HTTPS працює як раніше; з production-змінними <code>check --deploy</code> → <code>System check identified no issues (0 silenced).</code>; 254 тестів CI-набору проходять.</p>
 <h2 id="summary">Підсумок<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

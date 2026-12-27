@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1538,73 +1502,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2080,7 +1977,7 @@
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>   <span class="c1"># SYNC setUp, не asyncSetUp</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="o">...</span>
 </code></pre></div>
-<p><code>TransactionTestCase</code> (не <code>TestCase</code>) використовується тому, що <code>TestCase</code> загортає кожен тест у транзакцію, яку <code>database_sync_to_async</code> worker thread не бачить. <code>TransactionTestCase</code> не загортає → дані видимі з усіх потоків.</p>
+<p><code>TransactionTestCase</code> (не <code>TestCase</code>) потрібен, бо <code>TestCase</code> тримає тест в одній незавершеній транзакції без автокоміту, а Channels навколо кожного запиту закриває такі з'єднання: <code>InterfaceError: connection already closed</code>. З <code>TransactionTestCase</code> дані справді збережено.</p>
 <hr />
 <h2 id="xss-захист">XSS захист<a class="headerlink" href="#xss-захист" title="Permanent link">&para;</a></h2>
 <p>JavaScript-клієнт екранує HTML перед вставкою у DOM:</p>

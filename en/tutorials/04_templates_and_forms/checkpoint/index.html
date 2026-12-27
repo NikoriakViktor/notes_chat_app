@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2173,6 +2137,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Try it yourself: a "today" counter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tasks with solutions
       </span>
     </span>
   </a>
@@ -4163,73 +4138,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4394,6 +4302,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Try it yourself: a "today" counter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tasks with solutions
       </span>
     </span>
   </a>
@@ -4594,17 +4513,17 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py check
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>System check identified no issues (0 silenced).
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>$ python manage.py test notes_app.tests.test_forms notes_app.tests.test_views.NoteCreateViewTest notes_app.tests.test_views.NoteEditViewTest
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Found 31 test(s).
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Found 32 test(s).
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Creating test database for alias 'default'...
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>System check identified no issues (0 silenced).
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>...............................
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>................................
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>----------------------------------------------------------------------
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Ran 31 tests in 14.984s
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Ran 32 tests in 13.930s
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>OK
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Destroying test database for alias 'default'...
 </code></pre></div>
-<p>22 form tests (<code>TagFormTest</code>, <code>NoteFormSecurityTest</code>, <code>NoteFormValidationTest</code>, <code>GroupCreateFormTest</code>) + 9 tests that create and edit a note through the view.</p>
+<p>22 form tests (<code>TagFormTest</code>, <code>NoteFormSecurityTest</code>, <code>NoteFormValidationTest</code>, <code>GroupCreateFormTest</code>) + 10 tests that create and edit a note through the view.</p>
 <p>What a logged-in user sees (Django test client, <code>demo_dmytro</code> from <code>seed_demo_data</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GET /notes/       200   templates: ['notes_app/note_list.html', 'layouts/dashboard.html', 'base.html']
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                        context has sidebar_notebooks: True, sidebar_tags: True
@@ -4792,6 +4711,90 @@
 <h3 id="try-yourself">Try it yourself: a "today" counter<a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <p>Add a <code>sidebar_today_count</code> key to <code>sidebar_context</code>: the number of the current user's notes created today (<code>created_at__date=timezone.localdate()</code>), and show it as a badge next to «Нотатки» (Notes).</p>
 <p><strong>Success criteria:</strong> an anonymous user gets <code>0</code> without any DB queries; after you create a note the number goes up by 1; <code>python manage.py test notes_app.tests.test_views</code> passes; Debug Toolbar shows +1 SQL query per page, no more.</p>
+<h3 id="tasks">Tasks with solutions<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h3>
+<p>A form is the door through which other people's data enters the application. Try to answer first without running anything.</p>
+<p><strong>1. Someone else's notebook.</strong> In the browser Dmytro changed a <code>value</code> in the notebook list to the id of Olena's notebook and pressed Save. What will this form do?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">LooseNoteForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">Note</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'title'</span><span class="p">,</span> <span class="s1">'priority'</span><span class="p">,</span> <span class="s1">'notebook'</span><span class="p">]</span>
+</code></pre></div>
+<details class="success">
+<summary>Solution</summary>
+<p>It accepts it: <code>is_valid()</code> returns <code>True</code>, and <code>cleaned_data['notebook']</code> holds Olena's notebook «Рецепти» (Recipes). By default a <code>ModelForm</code> allows any existing record.</p>
+<p>The project's <code>NoteForm</code> receives <code>user</code> and narrows the choice: <code>self.fields['notebook'].queryset = Notebook.objects.filter(user=user)</code>. For the same data it answers <code>False</code>. The project runs in Ukrainian, so the message reads "Make a valid choice, this one is not available":</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>* notebook
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  * Зробить коректний вибір. Такого варіанту нема серед доступних.
+</code></pre></div>
+<p>And when someone forgets to pass <code>user</code>, <code>Notebook.objects.none()</code> leaves nothing to choose. A programmer's mistake closes the door instead of opening it.</p>
+</details>
+<p><strong>2. A title with rules.</strong> Add a <code>clean_title()</code> method to <code>NoteForm</code>: strip the spaces at the ends, reject a title shorter than 3 characters and a link used instead of a name.</p>
+<details class="success">
+<summary>Solution</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">clean_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">title</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">title</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="k">raise</span> <span class="n">forms</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'The title must be at least 3 characters long.'</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">if</span> <span class="n">title</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s1">'http://'</span><span class="p">,</span> <span class="s1">'https://'</span><span class="p">)):</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="k">raise</span> <span class="n">forms</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'Give the note a name and put the link in the text.'</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">return</span> <span class="n">title</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Entered</th>
+<th><code>is_valid()</code></th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ok</code></td>
+<td><code>False</code></td>
+<td>too short</td>
+</tr>
+<tr>
+<td><code>␣␣␣ab␣␣␣</code></td>
+<td><code>False</code></td>
+<td>spaces do not count</td>
+</tr>
+<tr>
+<td><code>https://nikoriak.dev</code></td>
+<td><code>False</code></td>
+<td>it is a link</td>
+</tr>
+<tr>
+<td><code>␣␣Buy bread␣␣</code></td>
+<td><code>True</code></td>
+<td><code>Buy bread</code> is saved</td>
+</tr>
+</tbody>
+</table>
+<p>The method must <strong>return</strong> the value: this is what ends up in <code>cleaned_data</code>. A forgotten <code>return</code> turns the title into <code>None</code>.</p>
+</details>
+<p><strong>3. The same tag again.</strong> Dmytro already has the tag <code>хліб</code> (bread). He types « Хліб ». Will <code>TagForm</code> notice? Will the database?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>The form will not notice: <code>clean_name()</code> turns the input into <code>хліб</code> and <code>is_valid()</code> returns <code>True</code>. It knows neither the user nor their tags. If you then called <code>form.save()</code>, the database would stop it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>IntegrityError: duplicate key value violates unique constraint "notes_app_tag_user_id_name_7b110e9e_uniq"
+</code></pre></div>
+<p>This is <code>unique_together = [('user', 'name')]</code> in the <code>Tag</code> model at work. That is why the view does not save the form itself but calls <code>services.create_or_get_tag()</code>: for an existing tag it returns the tag and <code>False</code>, and the page says "already exists" instead of a 500 error.</p>
+<p>The rule: the database guarantees that there is no duplicate under any circumstances, while the form and the service make sure a person sees a clear answer.</p>
+</details>
+<p><strong>4. Past the form.</strong> The form does not accept an empty title. What will <code>services.create_note(user=user, title='')</code> do if an import command calls it?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>It creates a note with an empty title. <code>objects.create()</code> does not run validators, and for the database an empty string is ordinary text. <code>Note(user=user, title='').full_clean()</code> would find the error: "This field cannot be blank."</p>
+<p>As long as only the form creates notes, its check is enough. As soon as there is a second entrance (an API, an import, a Celery task), a rule that protects the data itself has to live in the service or the model. The form keeps what helps a person fill in the fields.</p>
+</details>
+<p><strong>5. Sharing with someone who does not exist.</strong> <code>ShareForm</code> takes a username. Will it be valid for <code>nobody</code>, who is not in the database? And why is it a <code>forms.Form</code> and not a <code>ModelForm</code>?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>Yes, <code>is_valid()</code> returns <code>True</code>: the form only checks that the text has at most 150 characters. The service looks for the user, and it answers without an exception. The text means "User «nobody» was not found":</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>services.share_todo_list(todo, 'nobody')  →  (False, 'Користувача «nobody» не знайдено.')
+</code></pre></div>
+<p>A <code>ModelForm</code> creates or changes a model record. Here no record with a <code>username</code> field appears: the form only asks for a name, and the service adds the <code>shared_with</code> link. For login, search and actions on several objects use <code>Form</code>.</p>
+</details>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

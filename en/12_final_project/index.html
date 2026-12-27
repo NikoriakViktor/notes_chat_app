@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1321,73 +1285,6 @@
             </ul>
           </nav>
         
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
       
     </li>
   
@@ -2613,11 +2510,10 @@ the browser sees the reason in <code>event.code</code>, and <code>group_chat.js<
 </tbody>
 </table>
 <p><strong>Why <code>TransactionTestCase</code> for consumers:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>TestCase wraps each test in a transaction → rollback afterwards.
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>The async consumer reads the DB from a separate worker thread —
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  that thread does not see TestCase's uncommitted transaction.
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>→ setUp objects "disappear" for the consumer.
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>→ ALWAYS use TransactionTestCase for WebSocket tests.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>TestCase keeps the test in one unfinished transaction without autocommit.
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Channels closes "old" connections before and after every consumer query,
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  and under TestCase it closes this very one: InterfaceError: connection already closed.
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>→ ALWAYS use TransactionTestCase for WebSocket tests.
 </code></pre></div>
 <p><strong>Running:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># unit + integration + consumer</span>
@@ -2710,7 +2606,7 @@ the browser sees the reason in <code>event.code</code>, and <code>group_chat.js<
 </tr>
 <tr>
 <td><code>TestCase</code> for a consumer</td>
-<td>setUp objects disappear</td>
+<td><code>connection already closed</code></td>
 <td><code>TransactionTestCase</code></td>
 </tr>
 <tr>

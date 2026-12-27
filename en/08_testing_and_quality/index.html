@@ -509,42 +509,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4568,73 +4532,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4957,7 +4854,7 @@
 
 <p><strong>In short.</strong> Django tests check models, forms, pages and permissions automatically after every code change. Start with <code>unittest</code> and <code>TestCase</code>, then come pytest, mock, test data, Selenium and running it all in GitHub Actions.</p>
 <p><strong>Where we are in the story.</strong> Dmytro's mother and Taras now use his app every day. One bad change in a selector, and his mother's shopping list disappears or, worse, a stranger can see it. Dmytro can no longer check everything by hand after each change, so he writes tests: they catch a breakage before his mother notices it.</p>
-<p>Tests turn a learning project into a system you can change without fear. Notes Chat App has ~205 tests in 6 files — from unit tests to Selenium E2E.</p>
+<p>Tests turn a learning project into a system you can change without fear. Notes Chat App has 250+ tests in <code>notes_app/tests/</code> — from unit tests to Selenium E2E.</p>
 <p><strong>Prerequisites:</strong> Parts II–VII.
 <strong>Level:</strong> Intermediate → Advanced.</p>
 <hr />
@@ -5011,11 +4908,11 @@
 <hr />
 <h2 id="key-concepts">Key concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
 <p><strong>The Notes Chat App test pyramid:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>         E2E (Selenium)         ← 10 tests, slow, brittle
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        Consumer Tests           ← 30 tests, TransactionTestCase!
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       View Tests (Client)       ← 70 tests, status codes, redirects
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      Service/Form Tests         ← 65 tests, no HTTP
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    Model Tests                  ← 30 tests, constraints, __str__
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>         E2E (Selenium)         ← 23 tests, slow, brittle
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        Consumer Tests           ← 15 tests, TransactionTestCase!
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       View Tests (Client)       ← 114 tests, status codes, redirects
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>      Service/Form Tests         ← 95 tests, no HTTP
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    Model Tests                  ← 25 tests, constraints, __str__
 </code></pre></div>
 <p><strong>Test file structure:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>notes_app/tests/
@@ -5055,10 +4952,10 @@
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">404</span><span class="p">)</span>   <span class="c1"># not 200!</span>
 </code></pre></div>
 <p><strong>CRITICAL: TransactionTestCase for consumer tests:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># ❌ TestCase for a consumer → setUp objects "disappear"</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># Reason: TestCase wraps each test in a transaction → rollback afterwards.</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># The async consumer reads the DB from a separate worker thread —</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># that thread cannot see TestCase's uncommitted transaction.</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># ❌ TestCase for a consumer → InterfaceError: connection already closed</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># TestCase keeps the test in one unfinished transaction without autocommit.</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Channels closes "old" connections before and after every consumer query,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># and under TestCase it closes this very one: InterfaceError: connection already closed.</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># ✅ ALWAYS use TransactionTestCase for WebSocket tests</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">GroupChatConsumerTest</span><span class="p">(</span><span class="n">TransactionTestCase</span><span class="p">):</span>
@@ -5144,7 +5041,7 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>           CI ← Part X (Docker)
 </code></pre></div>
 <p><strong>Zero to Hero:</strong> <a href="../tutorials/06_testing/">Step 6. Testing</a> — write your first test, an IDOR test, a consumer test, CI.</p>
-<p><strong>Lab:</strong> <a href="../labs/testing_lab/">Testing Lab</a> — service test + IDOR test + consumer test.</p>
+<p><strong>Tasks with solutions:</strong> <a href="../tutorials/06_testing/checkpoint/#try-yourself">step 6</a> — a closed page with an open POST; a green test on broken code; <code>TestCase</code> for the chat.</p>
 <hr />
 <h2 id="review-questions">Review questions<a class="headerlink" href="#review-questions" title="Permanent link">&para;</a></h2>
 <ul>

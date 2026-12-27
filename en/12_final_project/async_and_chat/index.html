@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1538,73 +1502,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2080,7 +1977,7 @@
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>   <span class="c1"># SYNC setUp, not asyncSetUp</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="o">...</span>
 </code></pre></div>
-<p><code>TransactionTestCase</code> (not <code>TestCase</code>) is used because <code>TestCase</code> wraps each test in a transaction that the <code>database_sync_to_async</code> worker thread cannot see. <code>TransactionTestCase</code> does not wrap → the data is visible from all threads.</p>
+<p><code>TransactionTestCase</code> (not <code>TestCase</code>) is needed because <code>TestCase</code> keeps the test in one unfinished transaction without autocommit, and Channels closes such connections around every query: <code>InterfaceError: connection already closed</code>. With <code>TransactionTestCase</code> the data is really saved.</p>
 <hr />
 <h2 id="xss-protection">XSS protection<a class="headerlink" href="#xss-protection" title="Permanent link">&para;</a></h2>
 <p>The JavaScript client escapes HTML before inserting it into the DOM:</p>

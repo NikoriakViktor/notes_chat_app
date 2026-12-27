@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -3998,73 +3962,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4850,9 +4747,9 @@ It shows only the concept needed at that step.</p>
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>test_selenium.py  — E2E in a real browser (StaticLiveServerTestCase)
 </code></pre></div>
 <p><strong>Critical: TransactionTestCase for consumer tests:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TestCase wraps each test in a transaction → rollback after the test.
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>An async consumer reads the DB from a separate worker thread —
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  that transaction is invisible to it → the setUp objects "disappear".
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TestCase keeps the test in one unfinished transaction without autocommit.
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Channels closes "old" connections before and after every consumer query,
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  and under TestCase it closes this very one: InterfaceError: connection already closed.
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>ALWAYS use TransactionTestCase for consumer tests.
 </code></pre></div>
 <p><strong>Running:</strong></p>
@@ -5104,7 +5001,7 @@ It shows only the concept needed at that step.</p>
 <ul>
 <li><strong><a href="../12_final_project/">Notes Chat App Deep Dive</a></strong>: a full architectural breakdown of the final application</li>
 <li><strong><a href="../">The Django book</a></strong>: the theoretical foundation for deepening your knowledge</li>
-<li><strong><a href="../labs/">Labs</a></strong>: practice without step-by-step hints</li>
+<li><strong>Tasks with solutions</strong>: at the end of steps <a href="03_crud_and_architecture/checkpoint/#tasks">3</a>, <a href="04_templates_and_forms/checkpoint/#tasks">4</a>, <a href="06_testing/checkpoint/#try-yourself">6</a> and <a href="07_async_django/checkpoint/#tasks">7</a></li>
 <li><strong><a href="https://nikoriak.dev/news_hub/notes_tutorial/">The notes route on FastAPI</a></strong>: the story continues as Dmytro tries a framework built specifically for APIs (the News Hub book)</li>
 </ul>
 <hr />

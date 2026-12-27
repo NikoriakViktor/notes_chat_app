@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4163,73 +4127,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4584,13 +4481,13 @@
 <h2 id="check">Перевір, що крок робочий<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>Тести задач (з кореня репозиторію, <code>DATABASE_URL</code> задано; у Docker — <code>docker compose run --rm web python manage.py test notes_app.tests.test_tasks</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py test notes_app.tests.test_tasks -v 2
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Found 18 test(s).
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Found 21 test(s).
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>...
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Ran 18 tests in 4.767s
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Ran 21 tests in 4.352s
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>OK
 </code></pre></div>
-<p>Зараз у <code>test_tasks</code> 21 тест: до наведених 18 додано <code>SendReminderIdempotencyTest</code> (3). Запуск у Docker разом із consumer-тестами кроку 7:</p>
+<p>Запуск у Docker разом із consumer-тестами кроку 7:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>notes_app.tests.test_consumers<span class="w"> </span>notes_app.tests.test_tasks<span class="w"> </span>-v<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 <p>Worker і Beat разом — <code>celery -A notes_project worker -B -l info</code> з <code>REDIS_URL=redis://localhost:6379/0</code> (у <code>docker-compose.yml</code> це два окремі сервіси, <code>celery-worker</code> і <code>celery-beat</code>). Рядки з логу через хвилину після старту (у перевірці Redis слухав інший порт; тут показано стандартний 6379, <code>:**@</code> — так Celery маскує пароль у URL):</p>

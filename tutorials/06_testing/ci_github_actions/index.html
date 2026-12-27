@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Практика
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4207,73 +4171,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Практика
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4856,7 +4753,7 @@
 <a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">            </span><span class="no">-v 2</span>
 </code></pre></div>
 <p>Явно перераховані шість модулів — без <code>test_selenium</code> (він у Job 2) і без <code>test_tasks</code>.
-Разом це <strong>209 тестів</strong>: models 25, services 65, forms 22, views 84, consumers 9, api 4.</p>
+Разом це <strong>254 тестів</strong>: models 25, services 73, forms 22, views 114, consumers 15, api 5.</p>
 <p><code>-v 2</code> — кожен тест окремим рядком. У CI це зручно: одразу видно, яке ім'я тесту впало.</p>
 <p>Якщо хоча б один тест падає → команда повертає exit code 1 → step провалений → job зупиняється → Job 2 не стартує.</p>
 <hr />
@@ -5156,23 +5053,23 @@
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>coverage<span class="w"> </span>report<span class="w"> </span>--show-missing
 </code></pre></div>
 <p>Реальний вивід (рядки модулів застосунку; повний звіт містить також міграції, тести і <code>notes_project/*</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Found 209 test(s).
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Found 254 test(s).
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>...
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Ran 209 tests in 115.805s
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Ran 254 tests in 105.483s
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>OK
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Name                                                                         Stmts   Miss  Cover   Missing
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>----------------------------------------------------------------------------------------------------------
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>notes_app/api.py                                                                37      0   100%
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>notes_app/consumers.py                                                          53      4    92%   173-174, 233-234
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>notes_app/api.py                                                                40      0   100%
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>notes_app/consumers.py                                                          68      4    94%   185, 190-191, 255
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>notes_app/forms.py                                                             141      2    99%   249, 324
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>notes_app/models.py                                                            138      6    96%   32, 143, 165, 181, 204, 272
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>notes_app/selectors.py                                                          58      8    86%   30, 54, 121, 142-143, 156-158
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>notes_app/services.py                                                          162      2    99%   40-41
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>notes_app/views.py                                                             435     97    78%   73-74, 148-149, 187-188, ...
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>notes_app/models.py                                                            148      8    95%   32, 143, 165, 181, 204, 272, 317-318
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>notes_app/selectors.py                                                          70      7    90%   54, 133, 170-171, 184-186
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>notes_app/services.py                                                          200     14    93%   295, 298-299, 341-362
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>notes_app/views.py                                                             445     55    88%   63, 93-94, ...
 <a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>----------------------------------------------------------------------------------------------------------
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>TOTAL                                                                         2308    135    94%
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>TOTAL                                                                         2850    115    96%
 </code></pre></div>
 <p><code>coverage xml -o coverage.xml</code> — XML-формат для Codecov, SonarQube або перегляду в IDE.</p>
 <hr />
@@ -5309,7 +5206,7 @@
 <li>Знайди workflow <strong>Django Tests</strong>.</li>
 <li>Клікни на останній run.</li>
 <li>Розгорни Job <strong>Unit, Integration &amp; Consumer Tests</strong> → step <strong>Run unit, integration and consumer tests</strong>.</li>
-<li>Знайди рядки <code>Ran 209 tests in ...</code> і <code>OK</code>.</li>
+<li>Знайди рядки <code>Ran 254 tests in ...</code> і <code>OK</code>.</li>
 <li>Перейди до Job <strong>Selenium E2E Tests</strong> — подивись, як піднімається контейнер <code>selenium/standalone-chrome</code>.</li>
 </ol>
 <p><strong>Самостійно:</strong> у своєму форку додай навмисну помилку в будь-який тест (<code>self.assertFalse(True)</code>) у <code>notes_app/tests/</code>,

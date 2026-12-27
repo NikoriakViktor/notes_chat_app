@@ -507,42 +507,6 @@
       
         
       
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../labs/" class="md-tabs__link">
-          
-  
-  Practice
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4163,73 +4127,6 @@
       
         
       
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-  
-    <a href="../../../labs/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -4643,7 +4540,7 @@
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>System check identified 5 issues (0 silenced).
 </code></pre></div>
 <p>This is expected for a local stack without HTTPS: each warning is an item of the <a href="../production_checklist/">production checklist</a>. Before a real deployment <code>W009</code> must go away (your own <code>SECRET_KEY</code> in <code>.env</code>), and the rest go away once HTTPS is on.</p>
-<p>The tests are the same set as in CI (<code>Found 209 test(s)</code> … <code>OK</code>, see <a href="../../06_testing/checkpoint/#check">step 6</a>).</p>
+<p>The tests are the same set as in CI (<code>Found 254 test(s)</code> … <code>OK</code>, see <a href="../../06_testing/checkpoint/#check">step 6</a>).</p>
 <p>The full stack <code>docker compose up --build</code>, nginx on <code>http://localhost</code>, ngrok and <code>docker compose --profile test run --rm selenium-tests</code> were <strong>not run</strong> for this checkpoint: on the machine used for the check, ports 80 and 8001 were taken by another stack, and the <code>notes-chat-app</code> project containers could not be restarted. Check the checklist items below that concern a running stack on your own machine.</p>
 <h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
 <p><strong>Starting the stack</strong></p>
@@ -4765,7 +4662,7 @@
 </ol>
 <h3 id="try-yourself">Try it yourself: close <code>check --deploy</code><a class="headerlink" href="#try-yourself" title="Permanent link">&para;</a></h3>
 <p>Prepare a production <code>.env</code> and the settings so that <code>python manage.py check --deploy</code> with <code>DJANGO_DEBUG=0</code> does not show <code>W009</code>, and <code>W004</code>, <code>W008</code>, <code>W012</code>, <code>W016</code> are switched on by environment variables only under HTTPS.</p>
-<p><strong>Success criteria:</strong> the local stack without HTTPS works as before; with the production variables <code>check --deploy</code> → <code>System check identified no issues (0 silenced).</code>; the 209 tests of the CI set pass.</p>
+<p><strong>Success criteria:</strong> the local stack without HTTPS works as before; with the production variables <code>check --deploy</code> → <code>System check identified no issues (0 silenced).</code>; the 254 tests of the CI set pass.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
