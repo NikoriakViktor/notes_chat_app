@@ -1,4 +1,11 @@
-# Asyncio: Cooperative Multitasking and Event Loop Architecture
+---
+title: "Python event loop explained: how asyncio works inside"
+description: "The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered."
+---
+
+# Python event loop explained: how asyncio works inside
+
+**In short.** The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered. Tasks switch only at `await`, so one blocking call stops all of them.
 
 What you already have: `async def`, `await`, `gather()` and the rule "don't block the event loop". What this page adds: **how the event loop works inside** — cooperative multitasking, the task queue, the selector. This is a deep dive: on a first read you can skip it and come back when you need it.
 
@@ -202,7 +209,7 @@ task.result()      # Returns the result or raises the exception
 task.cancel()      # Sends CancelledError into the task
 
 # Current Event Loop
-loop = asyncio.get_event_loop()
+loop = asyncio.get_running_loop()  # only inside async def
 
 # Delegating blocking code
 result = await loop.run_in_executor(executor, sync_func, *args)
@@ -245,7 +252,7 @@ process_pool = concurrent.futures.ProcessPoolExecutor()
 thread_pool = concurrent.futures.ThreadPoolExecutor()
 
 async def handle_request():
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
 
     # CPU-bound → ProcessPoolExecutor (bypasses the GIL)
     result = await loop.run_in_executor(process_pool, heavy_computation)
@@ -383,7 +390,7 @@ async def process():
 
 # CORRECT
 async def process():
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     result = await loop.run_in_executor(process_pool, heavy_sync_func)
 ```
 
@@ -495,8 +502,10 @@ asyncio.run(main(), debug=True)
 def handle_exception(loop, context):
     logger.error(f"Unhandled exception: {context}")
 
-loop = asyncio.get_event_loop()
-loop.set_exception_handler(handle_exception)
+async def main():
+    loop = asyncio.get_running_loop()
+    loop.set_exception_handler(handle_exception)
+    ...
 ```
 
 ### What debug mode detects

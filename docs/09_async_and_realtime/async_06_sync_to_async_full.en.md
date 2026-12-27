@@ -1,4 +1,11 @@
-# 06 — sync_to_async: the bridge between sync and async code
+---
+title: "sync_to_async in Django: examples, transactions, async_to_sync"
+description: "sync_to_async runs a synchronous function in a separate thread so that you can await it. This is how an async view calls transactions and old libraries."
+---
+
+# sync_to_async in Django: examples, transactions, async_to_sync
+
+**In short.** `sync_to_async` runs a synchronous function in a separate thread so that you can `await` it. This is how an async view calls transactions and old libraries. The other way round, `async_to_sync` calls async code from an ordinary view.
 
 What you already have: async views and the async ORM methods (`aget`, `acount`…). What this page adds: **`sync_to_async` and `async_to_sync`**, the bridges between synchronous and asynchronous code.
 

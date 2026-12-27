@@ -1,4 +1,11 @@
-# Part IX. Async and Real-Time
+---
+title: "Django async guide: asyncio, ASGI, async views and WebSocket"
+description: "Django needs async where a program waits a lot: for external APIs, streaming responses or open chat connections."
+---
+
+# Django async guide: asyncio, ASGI, async views and WebSocket
+
+**In short.** Django needs async where a program waits a lot: for external APIs, streaming responses or open chat connections. For ordinary pages with forms, synchronous code is enough. This part leads from asyncio to a chat over WebSocket.
 
 **Where we are in the story.** His mother adds "milk" to the shared list, and an hour later she calls Dmytro: "I've already bought the milk, cross it out." Dmytro needs a group chat where a message shows up for everyone at once, without reloading the page. Plain HTTP can't do that, so this part brings in asyncio, ASGI, WebSocket and Django Channels.
 

@@ -1,4 +1,11 @@
-# Testing Strategy
+---
+title: "Django test levels: unit, integration, consumer and E2E"
+description: "Four levels of tests in a Django project: unit, integration with the test client, WebSocket consumer tests and E2E in a browser, with commands."
+---
+
+# Django test levels: unit, integration, consumer and E2E
+
+**In short.** A Django project has four levels of tests: unit tests for models and services, integration tests for pages through the test client, separate tests for WebSocket consumers and E2E tests in a browser. Choose the lowest level where the bug is visible.
 
 > The testing pyramid helps you choose the right level of verification.
 

@@ -1,4 +1,11 @@
-# 08 — Benchmarking: how to compare sync and async Django objectively
+---
+title: "Django async vs sync performance: how to benchmark it"
+description: "Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once."
+---
+
+# Django async vs sync performance: how to benchmark it
+
+**In short.** Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once. Locust creates the load, and a local stub replaces the external API during the test.
 
 What you already have: async views, the async ORM, the `sync_to_async` bridges and async HTTP clients. What this page adds: **honest measurement** — how to compare sync and async by throughput rather than by a single request.
 

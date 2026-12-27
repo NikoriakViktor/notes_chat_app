@@ -1,4 +1,11 @@
-# Selenium WebDriver: автоматизація браузера від першого скрипту до Django E2E
+---
+title: "Selenium Python: перший скрипт, WebDriverWait, тести Django"
+description: "Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку."
+---
+
+# Selenium Python: перший скрипт, WebDriverWait, тести Django
+
+**Коротко.** Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку. Встанови `selenium`, створи `webdriver.Chrome()`, а замість `sleep` чекай елемент через `WebDriverWait`.
 
 Що вже є: unit- та integration-тести через `Client`. Що додає ця сторінка: **Selenium** — тест, що керує справжнім браузером: від першого `driver.get()` до Django `StaticLiveServerTestCase`. Розділи про Remote WebDriver і GitHub Actions знадобляться разом із наступною сторінкою про CI.
 

@@ -1,4 +1,11 @@
-# 02 — Python asyncio: як виконується async-код
+---
+title: "Asyncio в Python: async def, await, create_task і gather"
+description: "async def створює корутину, яка починає працювати лише після await або create_task()."
+---
+
+# Asyncio в Python: async def, await, create_task і gather
+
+**Коротко.** `async def` створює корутину, яка починає працювати лише після `await` або `create_task()`. Програму запускає `asyncio.run(main())`, а кілька задач одночасно виконує `asyncio.gather()`. Два `await` поспіль ідуть один за одним.
 
 ## Навіщо це потрібно
 

@@ -1,4 +1,11 @@
-# Test data and fixtures: how to prepare state for tests
+---
+title: "Django test data: setUpTestData, pytest fixtures, factory_boy"
+description: "For a single test, create the object right inside it. When the whole class needs the data, setUpTestData() creates it once and setUp() before every test."
+---
+
+# Django test data: setUpTestData, pytest fixtures, factory_boy
+
+**In short.** For a single test, create the object right inside it. When the whole class needs the data, `setUpTestData()` creates it once and `setUp()` before every test. With many models, pytest fixtures and factory_boy help.
 
 What you already have: tests and replacing external services. What this page adds: **test data** — an object right in the test, `setUp()`, `setUpTestData()`, fixtures and factories.
 

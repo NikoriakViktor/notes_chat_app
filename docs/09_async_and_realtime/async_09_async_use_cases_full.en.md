@@ -1,4 +1,11 @@
-# 09 — Real-World Use Cases: when async Django is really needed
+---
+title: "When to use async in Django and when to use Celery"
+description: "Use async for a chat, streaming responses and pages that wait for several APIs. Keep ordinary database pages synchronous."
+---
+
+# When to use async in Django and when to use Celery
+
+**In short.** Use async for a chat, streaming responses and pages that wait for several APIs. Keep ordinary database pages synchronous. Give heavy calculations, video and reports to Celery, because they block the event loop.
 
 ## Why this matters
 

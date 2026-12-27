@@ -1,4 +1,11 @@
-# 04 — Django Async Views: how to write them and when to use them
+---
+title: "Django async views: example and when to use them"
+description: "An async view is a view declared with async def. It helps when a page waits for several external APIs: asyncio.gather() sends the requests at the same time."
+---
+
+# Django async views: example and when to use them
+
+**In short.** An async view is a view declared with `async def`. It helps when a page waits for several external APIs: `asyncio.gather()` sends the requests at the same time. For an ordinary page from the database it gives no speed-up.
 
 ## Why this matters
 

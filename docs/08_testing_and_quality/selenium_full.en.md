@@ -1,4 +1,11 @@
-# Selenium WebDriver: browser automation from your first script to Django E2E
+---
+title: "Selenium Python tutorial for beginners, with Django tests"
+description: "Selenium drives a real browser from Python: it opens a page, finds a field, types text and clicks a button."
+---
+
+# Selenium Python tutorial for beginners, with Django tests
+
+**In short.** Selenium drives a real browser from Python: it opens a page, finds a field, types text and clicks a button. Install `selenium`, create `webdriver.Chrome()` and wait for elements with `WebDriverWait` instead of `sleep`.
 
 What you already have: unit and integration tests through `Client`. What this page adds: **Selenium** — a test that drives a real browser, from the first `driver.get()` to Django's `StaticLiveServerTestCase`. The sections on Remote WebDriver and GitHub Actions go together with the next page on CI.
 

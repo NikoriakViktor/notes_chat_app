@@ -1,4 +1,11 @@
-# 06 — sync_to_async: міст між sync і async кодом
+---
+title: "sync_to_async у Django: приклади, транзакції, async_to_sync"
+description: "sync_to_async запускає синхронну функцію в окремому потоці, щоб її можна було чекати через await. Так з async view викликають транзакції та старі бібліотеки."
+---
+
+# sync_to_async у Django: приклади, транзакції, async_to_sync
+
+**Коротко.** `sync_to_async` запускає синхронну функцію в окремому потоці, щоб її можна було чекати через `await`. Так з async view викликають транзакції та старі бібліотеки. Навпаки, `async_to_sync` викликає async-код зі звичайного view.
 
 Що вже є: async views і async-методи ORM (`aget`, `acount`…). Що додає ця сторінка: **`sync_to_async` і `async_to_sync`** — мости між синхронним і асинхронним кодом.
 

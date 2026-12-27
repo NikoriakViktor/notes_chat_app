@@ -1,4 +1,11 @@
-# 02 — Python asyncio: how async code runs
+---
+title: "Python asyncio tutorial: async def, await, tasks and gather"
+description: "How asyncio runs your code: async def, await, asyncio.run, create_task and gather. Why two awaits in a row are not concurrent, with diagrams."
+---
+
+# Python asyncio tutorial: async def, await, tasks and gather
+
+**In short.** `async def` creates a coroutine that starts working only after `await` or `create_task()`. `asyncio.run(main())` starts the program, and `asyncio.gather()` runs several tasks at the same time. Two `await` lines in a row run one after another.
 
 ## Why you need this
 

@@ -1,4 +1,11 @@
-# 01 — Synchronous and asynchronous execution
+---
+title: "Sync vs async in Python: what is the difference"
+description: "Synchronous code waits until an operation finishes and only then goes on. Asynchronous code runs other tasks while it waits."
+---
+
+# Sync vs async in Python: what is the difference
+
+**In short.** Synchronous code waits until an operation finishes and only then goes on. Asynchronous code runs other tasks while it waits. This helps with network and database requests but does not speed up calculations.
 
 What you already have: an application where every request is handled from start to finish while the browser waits. What this page adds: **the difference between synchronous and asynchronous execution**, and why it matters for a chat.
 

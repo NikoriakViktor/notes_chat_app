@@ -1,4 +1,11 @@
-# 07 — Async HTTP Clients: правильні зовнішні запити
+---
+title: "HTTPX, aiohttp чи requests: async-запити до API у Django"
+description: "requests блокує event loop, тому в async view бери httpx.AsyncClient: його API майже такий самий."
+---
+
+# HTTPX, aiohttp чи requests: async-запити до API у Django
+
+**Коротко.** `requests` блокує event loop, тому в async view бери `httpx.AsyncClient`: його API майже такий самий. Кілька запитів одночасно надсилає `asyncio.gather()`, і сторінка чекає стільки, скільки триває найдовший із них.
 
 ## Навіщо це потрібно
 
@@ -65,7 +72,7 @@ async def weather_view(request):
 | Режим | Тільки sync | Sync і async | Тільки async |
 | API схожість | — | Майже ідентичний `requests` | Свій API |
 | ASGI сумісність | ❌ Блокує event loop | ✅ Повна | ✅ Повна |
-| HTTP/2 | ❌ | ✅ | Частково |
+| HTTP/2 | ❌ | ✅ | ❌ |
 | Складність переходу | — | Мінімальна | Потребує навчання |
 | Рекомендація | Legacy WSGI apps | Modern ASGI Django | High-performance async |
 
