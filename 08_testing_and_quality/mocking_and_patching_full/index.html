@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Django-тести моделей, форм і views. Що додає ця сторінка: mock і patch — як підмінити email, зовнішній API чи платіж, щоб тест не залежав від…">
+        <meta name="description" content="Mock – це підставний об&#x27;єкт, який у тесті замінює email, платіж або зовнішній API. patch ставить його на час тесту.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Mock та patch: як підміняти email, API і payment у тестах</title>
+        <title>Mock у Python: patch, return_value і side_effect у тестах</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Mock та patch: як підміняти email, API і payment у тестах">
-<meta property="og:description" content="Що вже є: Django-тести моделей, форм і views. Що додає ця сторінка: mock і patch — як підмінити email, зовнішній API чи платіж, щоб тест не залежав від…">
+<meta property="og:title" content="Mock у Python: patch, return_value і side_effect у тестах">
+<meta property="og:description" content="Mock – це підставний об'єкт, який у тесті замінює email, платіж або зовнішній API. patch ставить його на час тесту.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mock та patch: як підміняти email, API і payment у тестах">
-<meta name="twitter:description" content="Що вже є: Django-тести моделей, форм і views. Що додає ця сторінка: mock і patch — як підмінити email, зовнішній API чи платіж, щоб тест не залежав від…">
+<meta name="twitter:title" content="Mock у Python: patch, return_value і side_effect у тестах">
+<meta name="twitter:description" content="Mock – це підставний об'єкт, який у тесті замінює email, платіж або зовнішній API. patch ставить його на час тесту.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/#chapter", "headline": "Mock та patch: як підміняти email, API і payment у тестах", "name": "Mock та patch: як підміняти email, API і payment у тестах", "description": "Що вже є: Django-тести моделей, форм і views. Що додає ця сторінка: mock і patch — як підмінити email, зовнішній API чи платіж, щоб тест не залежав від…", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VIII. Testing і Quality", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Mock та patch: як підміняти email, API і payment у тестах", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/#chapter", "headline": "Mock у Python: patch, return_value і side_effect у тестах", "name": "Mock у Python: patch, return_value і side_effect у тестах", "description": "Mock – це підставний об'єкт, який у тесті замінює email, платіж або зовнішній API. patch ставить його на час тесту.", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Тестування Django: unittest, pytest, mock, Selenium і CI", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Mock у Python: patch, return_value і side_effect у тестах", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Mocking
+              Mock у Python: patch, return_value і side_effect у тестах
             
           </span>
         </div>
@@ -5224,9 +5224,10 @@
   
 
 
-<h1 id="mock-та-patch-як-підміняти-email-api-і-payment-у-тестах">Mock та patch: як підміняти email, API і payment у тестах<a class="headerlink" href="#mock-та-patch-як-підміняти-email-api-і-payment-у-тестах" title="Permanent link">&para;</a></h1>
+<h1 id="mock-у-python-patch-return_value-і-side_effect-у-тестах">Mock у Python: patch, return_value і side_effect у тестах<a class="headerlink" href="#mock-у-python-patch-return_value-і-side_effect-у-тестах" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Mock – це підставний об'єкт, який у тесті замінює email, платіж або зовнішній API. <code>patch</code> ставить його на час тесту. Підміняй ім'я там, де його використовують, а не там, де функцію оголошено.</p>
 <p>Що вже є: Django-тести моделей, форм і views. Що додає ця сторінка: <strong>mock і <code>patch</code></strong> — як підмінити email, зовнішній API чи платіж, щоб тест не залежав від зовнішнього світу.</p>
 <blockquote>
 <p>Після цього файлу ти зрозумієш, що таке mock, коли він потрібен, як працює <code>patch</code>, чому важливо мокати правильний шлях і як не перетворити тести на фейкову виставу.</p>
@@ -5601,6 +5602,9 @@
 
 
 
+
+  
+  
 
 
 

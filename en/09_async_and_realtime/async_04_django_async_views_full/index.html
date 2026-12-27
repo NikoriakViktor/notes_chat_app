@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Now you have the foundation: you know asyncio, you understand the event loop, and you know what ASGI is. Time to move on to Django itself.">
+        <meta name="description" content="An async view is a view declared with async def. It helps when a page waits for several external APIs: asyncio.gather() sends the requests at the same time.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>04 — Django Async Views: how to write them and when to use them</title>
+        <title>Django async views: example and when to use them</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="04 — Django Async Views: how to write them and when to use them">
-<meta property="og:description" content="Now you have the foundation: you know asyncio, you understand the event loop, and you know what ASGI is. Time to move on to Django itself.">
+<meta property="og:title" content="Django async views: example and when to use them">
+<meta property="og:description" content="An async view is a view declared with async def. It helps when a page waits for several external APIs: asyncio.gather() sends the requests at the same time.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="04 — Django Async Views: how to write them and when to use them">
-<meta name="twitter:description" content="Now you have the foundation: you know asyncio, you understand the event loop, and you know what ASGI is. Time to move on to Django itself.">
+<meta name="twitter:title" content="Django async views: example and when to use them">
+<meta name="twitter:description" content="An async view is a view declared with async def. It helps when a page waits for several external APIs: asyncio.gather() sends the requests at the same time.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/#chapter", "headline": "04 — Django Async Views: how to write them and when to use them", "name": "04 — Django Async Views: how to write them and when to use them", "description": "Now you have the foundation: you know asyncio, you understand the event loop, and you know what ASGI is. Time to move on to Django itself.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IX. Async and Real-Time", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "04 — Django Async Views: how to write them and when to use them", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/#chapter", "headline": "Django async views: example and when to use them", "name": "Django async views: example and when to use them", "description": "An async view is a view declared with async def. It helps when a page waits for several external APIs: asyncio.gather() sends the requests at the same time.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django async guide: asyncio, ASGI, async views and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Django async views: example and when to use them", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_04_django_async_views_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Async Views
+              Django async views: example and when to use them
             
           </span>
         </div>
@@ -5528,9 +5528,10 @@
   
 
 
-<h1 id="04--django-async-views-how-to-write-them-and-when-to-use-them">04 — Django Async Views: how to write them and when to use them<a class="headerlink" href="#04--django-async-views-how-to-write-them-and-when-to-use-them" title="Permanent link">&para;</a></h1>
+<h1 id="django-async-views-example-and-when-to-use-them">Django async views: example and when to use them<a class="headerlink" href="#django-async-views-example-and-when-to-use-them" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> An async view is a view declared with <code>async def</code>. It helps when a page waits for several external APIs: <code>asyncio.gather()</code> sends the requests at the same time. For an ordinary page from the database it gives no speed-up.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>Now you have the foundation: you know asyncio, you understand the event loop, and you know what ASGI is. Time to move on to Django itself.</p>
 <p>What does an async view look like? How does Django run it? When is it actually useful?</p>
@@ -5805,6 +5806,9 @@ If your view makes one database query and returns a template, a sync view is sim
 
 
 
+
+  
+  
 
 
 

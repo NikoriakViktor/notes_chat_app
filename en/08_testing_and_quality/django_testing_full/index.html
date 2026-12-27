@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: unittest and pytest on plain functions. What this page adds: Django&#x27;s TestCase — a separate test database, the test Client, and…">
+        <meta name="description" content="Run Django tests with python manage.py test. The command creates a separate test database, so your real data does not change.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Testing a Django application: the complete reference</title>
+        <title>Django testing tutorial: TestCase, test client, views, forms</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Testing a Django application: the complete reference">
-<meta property="og:description" content="What you already have: unittest and pytest on plain functions. What this page adds: Django&#x27;s TestCase — a separate test database, the test Client, and…">
+<meta property="og:title" content="Django testing tutorial: TestCase, test client, views, forms">
+<meta property="og:description" content="Run Django tests with python manage.py test. The command creates a separate test database, so your real data does not change.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Testing a Django application: the complete reference">
-<meta name="twitter:description" content="What you already have: unittest and pytest on plain functions. What this page adds: Django&#x27;s TestCase — a separate test database, the test Client, and…">
+<meta name="twitter:title" content="Django testing tutorial: TestCase, test client, views, forms">
+<meta name="twitter:description" content="Run Django tests with python manage.py test. The command creates a separate test database, so your real data does not change.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/#chapter", "headline": "Testing a Django application: the complete reference", "name": "Testing a Django application: the complete reference", "description": "What you already have: unittest and pytest on plain functions. What this page adds: Django's TestCase — a separate test database, the test Client, and…", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VIII. Testing and Quality", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Testing a Django application: the complete reference", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/#chapter", "headline": "Django testing tutorial: TestCase, test client, views, forms", "name": "Django testing tutorial: TestCase, test client, views, forms", "description": "Run Django tests with python manage.py test. The command creates a separate test database, so your real data does not change.", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django testing guide: unittest, pytest, mock, Selenium, CI", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Django testing tutorial: TestCase, test client, views, forms", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/django_testing_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Testing
+              Django testing tutorial: TestCase, test client, views, forms
             
           </span>
         </div>
@@ -5688,9 +5688,10 @@
   
 
 
-<h1 id="testing-a-django-application-the-complete-reference">Testing a Django application: the complete reference<a class="headerlink" href="#testing-a-django-application-the-complete-reference" title="Permanent link">&para;</a></h1>
+<h1 id="django-testing-tutorial-testcase-test-client-views-forms">Django testing tutorial: TestCase, test client, views, forms<a class="headerlink" href="#django-testing-tutorial-testcase-test-client-views-forms" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Run Django tests with <code>python manage.py test</code>. The command creates a separate test database, so your real data does not change. <code>TestCase</code> rolls back the changes after each test, and <code>self.client</code> sends requests to pages without a browser.</p>
 <p>What you already have: <code>unittest</code> and <code>pytest</code> on plain functions. What this page adds: <strong>Django's <code>TestCase</code></strong> — a separate test database, the test <code>Client</code>, and checks for models, forms, views and permissions (User A does not see User B's notes). The sections on mocks and Selenium are short here; each has its own page next.</p>
 <blockquote>
 <p>After this file you will be able to write Django tests with <code>TestCase</code>, understand the test database, check models/forms/views/URLs, test authorization, mock external services, write Selenium E2E tests, and read the results of <code>python manage.py test</code>.</p>
@@ -7014,6 +7015,9 @@
 
 
 
+
+  
+  
 
 
 

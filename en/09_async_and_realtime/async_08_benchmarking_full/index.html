@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: async views, the async ORM, the sync_to_async bridges and async HTTP clients. What this page adds: honest measurement — how to…">
+        <meta name="description" content="Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Benchmarking — Django</title>
+        <title>Django async vs sync performance: how to benchmark it</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Benchmarking — Django">
-<meta property="og:description" content="What you already have: async views, the async ORM, the sync_to_async bridges and async HTTP clients. What this page adds: honest measurement — how to…">
+<meta property="og:title" content="Django async vs sync performance: how to benchmark it">
+<meta property="og:description" content="Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Benchmarking — Django">
-<meta name="twitter:description" content="What you already have: async views, the async ORM, the sync_to_async bridges and async HTTP clients. What this page adds: honest measurement — how to…">
+<meta name="twitter:title" content="Django async vs sync performance: how to benchmark it">
+<meta name="twitter:description" content="Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/#chapter", "headline": "08 — Benchmarking: how to compare sync and async Django objectively", "name": "08 — Benchmarking: how to compare sync and async Django objectively", "description": "What you already have: async views, the async ORM, the sync_to_async bridges and async HTTP clients. What this page adds: honest measurement — how to…", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IX. Async and Real-Time", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "08 — Benchmarking: how to compare sync and async Django objectively", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/#chapter", "headline": "Django async vs sync performance: how to benchmark it", "name": "Django async vs sync performance: how to benchmark it", "description": "Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django async guide: asyncio, ASGI, async views and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Django async vs sync performance: how to benchmark it", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_08_benchmarking_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Benchmarking
+              Django async vs sync performance: how to benchmark it
             
           </span>
         </div>
@@ -5584,9 +5584,10 @@
   
 
 
-<h1 id="08--benchmarking-how-to-compare-sync-and-async-django-objectively">08 — Benchmarking: how to compare sync and async Django objectively<a class="headerlink" href="#08--benchmarking-how-to-compare-sync-and-async-django-objectively" title="Permanent link">&para;</a></h1>
+<h1 id="django-async-vs-sync-performance-how-to-benchmark-it">Django async vs sync performance: how to benchmark it<a class="headerlink" href="#django-async-vs-sync-performance-how-to-benchmark-it" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Async does not make a single request faster. Compare requests per second and response time with 10, 50, 100 and 500 users at once. Locust creates the load, and a local stub replaces the external API during the test.</p>
 <p>What you already have: async views, the async ORM, the <code>sync_to_async</code> bridges and async HTTP clients. What this page adds: <strong>honest measurement</strong> — how to compare sync and async by throughput rather than by a single request.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>"Async is faster" — you've heard that already. But how do you prove it? How do you measure it?</p>
@@ -5842,6 +5843,9 @@
 
 
 
+
+  
+  
 
 
 

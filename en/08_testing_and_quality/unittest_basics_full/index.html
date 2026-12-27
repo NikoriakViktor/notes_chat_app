@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: an understanding of why tests exist. What this page adds: your first test with unittest, the standard library whose ideas Django&#x27;s…">
+        <meta name="description" content="unittest is the testing module of the Python standard library, so there is nothing to install.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>unittest: first tests with standard Python tools</title>
+        <title>Python unittest example: assertions, setUp and discovery</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="unittest: first tests with standard Python tools">
-<meta property="og:description" content="What you already have: an understanding of why tests exist. What this page adds: your first test with unittest, the standard library whose ideas Django&#x27;s…">
+<meta property="og:title" content="Python unittest example: assertions, setUp and discovery">
+<meta property="og:description" content="unittest is the testing module of the Python standard library, so there is nothing to install.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="unittest: first tests with standard Python tools">
-<meta name="twitter:description" content="What you already have: an understanding of why tests exist. What this page adds: your first test with unittest, the standard library whose ideas Django&#x27;s…">
+<meta name="twitter:title" content="Python unittest example: assertions, setUp and discovery">
+<meta name="twitter:description" content="unittest is the testing module of the Python standard library, so there is nothing to install.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/#chapter", "headline": "unittest: first tests with standard Python tools", "name": "unittest: first tests with standard Python tools", "description": "What you already have: an understanding of why tests exist. What this page adds: your first test with unittest, the standard library whose ideas Django's…", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VIII. Testing and Quality", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "unittest: first tests with standard Python tools", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/#chapter", "headline": "Python unittest example: assertions, setUp and discovery", "name": "Python unittest example: assertions, setUp and discovery", "description": "unittest is the testing module of the Python standard library, so there is nothing to install.", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django testing guide: unittest, pytest, mock, Selenium, CI", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Python unittest example: assertions, setUp and discovery", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/unittest_basics_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              unittest
+              Python unittest example: assertions, setUp and discovery
             
           </span>
         </div>
@@ -5224,9 +5224,10 @@
   
 
 
-<h1 id="unittest-first-tests-with-standard-python-tools">unittest: first tests with standard Python tools<a class="headerlink" href="#unittest-first-tests-with-standard-python-tools" title="Permanent link">&para;</a></h1>
+<h1 id="python-unittest-example-assertions-setup-and-discovery">Python unittest example: assertions, setUp and discovery<a class="headerlink" href="#python-unittest-example-assertions-setup-and-discovery" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>unittest</code> is the testing module of the Python standard library, so there is nothing to install. Create a class from <code>unittest.TestCase</code>, name the methods <code>test_…</code>, compare results with <code>assertEqual</code> and run <code>python -m unittest</code>.</p>
 <p>What you already have: an understanding of why tests exist. What this page adds: <strong>your first test with <code>unittest</code></strong>, the standard library whose ideas Django's <code>TestCase</code> is built on.</p>
 <blockquote>
 <p>After this file, you will be able to create a test file, write a <code>unittest.TestCase</code> class, run tests with <code>python -m unittest</code>, and understand the basic assert methods.</p>
@@ -5633,6 +5634,9 @@
 
 
 
+
+  
+  
 
 
 

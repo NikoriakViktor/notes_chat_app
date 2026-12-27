@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: застосунок із входом, правами й групами, яким щодня користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як про них думати. Це…">
+        <meta name="description" content="Піраміда тестування радить писати багато швидких unit-тестів, менше integration-тестів і лише кілька E2E-тестів у браузері.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Основи тестування: повний навчальний посібник</title>
+        <title>Види тестування і піраміда тестування: приклади на Python</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Основи тестування: повний навчальний посібник">
-<meta property="og:description" content="Що вже є: застосунок із входом, правами й групами, яким щодня користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як про них думати. Це…">
+<meta property="og:title" content="Види тестування і піраміда тестування: приклади на Python">
+<meta property="og:description" content="Піраміда тестування радить писати багато швидких unit-тестів, менше integration-тестів і лише кілька E2E-тестів у браузері.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Основи тестування: повний навчальний посібник">
-<meta name="twitter:description" content="Що вже є: застосунок із входом, правами й групами, яким щодня користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як про них думати. Це…">
+<meta name="twitter:title" content="Види тестування і піраміда тестування: приклади на Python">
+<meta name="twitter:description" content="Піраміда тестування радить писати багато швидких unit-тестів, менше integration-тестів і лише кілька E2E-тестів у браузері.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/#chapter", "headline": "Основи тестування: повний навчальний посібник", "name": "Основи тестування: повний навчальний посібник", "description": "Що вже є: застосунок із входом, правами й групами, яким щодня користуються мама й Тарас. Що додає ця сторінка: навіщо тести і як про них думати. Це…", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VIII. Testing і Quality", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Основи тестування: повний навчальний посібник", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/#chapter", "headline": "Види тестування і піраміда тестування: приклади на Python", "name": "Види тестування і піраміда тестування: приклади на Python", "description": "Піраміда тестування радить писати багато швидких unit-тестів, менше integration-тестів і лише кілька E2E-тестів у браузері.", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Тестування Django: unittest, pytest, mock, Selenium і CI", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Види тестування і піраміда тестування: приклади на Python", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/testing_foundations_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Основи тестування
+              Види тестування і піраміда тестування: приклади на Python
             
           </span>
         </div>
@@ -7034,9 +7034,10 @@
   
 
 
-<h1 id="основи-тестування-повний-навчальний-посібник">Основи тестування: повний навчальний посібник<a class="headerlink" href="#основи-тестування-повний-навчальний-посібник" title="Permanent link">&para;</a></h1>
+<h1 id="види-тестування-і-піраміда-тестування-приклади-на-python">Види тестування і піраміда тестування: приклади на Python<a class="headerlink" href="#види-тестування-і-піраміда-тестування-приклади-на-python" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Піраміда тестування радить писати багато швидких unit-тестів, менше integration-тестів і лише кілька E2E-тестів у браузері. Тести не доводять, що помилок немає, але дають упевненість, що зміна не зламала те, що вже працювало.</p>
 <p>Що вже є: застосунок із входом, правами й групами, яким щодня користуються мама й Тарас. Що додає ця сторінка: <strong>навіщо тести і як про них думати</strong>. Це велика довідкова глава: при першому читанні вистачить розділів про філософію й мислення, а <code>unittest</code>, <code>pytest</code>, Django-тести й Selenium далі мають окремі коротші сторінки.</p>
 <blockquote>
 <p>Цей файл — самодостатній довідник по філософії, інструментах і практиці тестування.
@@ -8436,6 +8437,9 @@ Unit тест показує точне місце. Крім того, 100 Selen
 
 
 
+
+  
+  
 
 
 

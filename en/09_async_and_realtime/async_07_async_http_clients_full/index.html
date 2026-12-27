@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="You already know how to write async views and you know about sync_to_async. Now for the most common real-world use case: external HTTP requests.">
+        <meta name="description" content="requests blocks the event loop in an async view. How to use httpx.AsyncClient, send several requests with gather and compare it with aiohttp.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>07 — Async HTTP Clients: making external requests the right way</title>
+        <title>httpx AsyncClient vs aiohttp vs requests in Django</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="07 — Async HTTP Clients: making external requests the right way">
-<meta property="og:description" content="You already know how to write async views and you know about sync_to_async. Now for the most common real-world use case: external HTTP requests.">
+<meta property="og:title" content="httpx AsyncClient vs aiohttp vs requests in Django">
+<meta property="og:description" content="requests blocks the event loop in an async view. How to use httpx.AsyncClient, send several requests with gather and compare it with aiohttp.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="07 — Async HTTP Clients: making external requests the right way">
-<meta name="twitter:description" content="You already know how to write async views and you know about sync_to_async. Now for the most common real-world use case: external HTTP requests.">
+<meta name="twitter:title" content="httpx AsyncClient vs aiohttp vs requests in Django">
+<meta name="twitter:description" content="requests blocks the event loop in an async view. How to use httpx.AsyncClient, send several requests with gather and compare it with aiohttp.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/#chapter", "headline": "07 — Async HTTP Clients: making external requests the right way", "name": "07 — Async HTTP Clients: making external requests the right way", "description": "You already know how to write async views and you know about sync_to_async. Now for the most common real-world use case: external HTTP requests.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IX. Async and Real-Time", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "07 — Async HTTP Clients: making external requests the right way", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/#chapter", "headline": "httpx AsyncClient vs aiohttp vs requests in Django", "name": "httpx AsyncClient vs aiohttp vs requests in Django", "description": "requests blocks the event loop in an async view. How to use httpx.AsyncClient, send several requests with gather and compare it with aiohttp.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django async guide: asyncio, ASGI, async views and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "httpx AsyncClient vs aiohttp vs requests in Django", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/async_07_async_http_clients_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Async HTTP Clients
+              httpx AsyncClient vs aiohttp vs requests in Django
             
           </span>
         </div>
@@ -5530,9 +5530,10 @@
   
 
 
-<h1 id="07--async-http-clients-making-external-requests-the-right-way">07 — Async HTTP Clients: making external requests the right way<a class="headerlink" href="#07--async-http-clients-making-external-requests-the-right-way" title="Permanent link">&para;</a></h1>
+<h1 id="httpx-asyncclient-vs-aiohttp-vs-requests-in-django">httpx AsyncClient vs aiohttp vs requests in Django<a class="headerlink" href="#httpx-asyncclient-vs-aiohttp-vs-requests-in-django" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>requests</code> blocks the event loop, so in an async view use <code>httpx.AsyncClient</code>: its API is almost the same. <code>asyncio.gather()</code> sends several requests at once, and the page waits only as long as the slowest of them.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>You already know how to write async views and you know about <code>sync_to_async</code>. Now for the most common real-world use case: <strong>external HTTP requests</strong>.</p>
 <p>Every Django backend sooner or later calls external APIs: payment gateways, weather services, microservices. And this is where the problem starts — if you use <code>requests</code>, you block the event loop.</p>
@@ -5631,7 +5632,7 @@
 <td>HTTP/2</td>
 <td>❌</td>
 <td>✅</td>
-<td>Partial</td>
+<td>❌</td>
 </tr>
 <tr>
 <td>Migration effort</td>
@@ -5857,6 +5858,9 @@
 
 
 
+
+  
+  
 
 
 

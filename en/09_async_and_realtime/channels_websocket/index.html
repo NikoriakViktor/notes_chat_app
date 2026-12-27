@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the event loop, ASGI, async views and sync_to_async. What this page adds: WebSocket and Django Channels — a long-lived connection…">
+        <meta name="description" content="A WebSocket keeps the connection open, so the server can send new messages by itself.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>WebSocket and Channels — Django</title>
+        <title>Django Channels and WebSocket: group chat, Redis, security</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="WebSocket and Channels — Django">
-<meta property="og:description" content="What you already have: the event loop, ASGI, async views and sync_to_async. What this page adds: WebSocket and Django Channels — a long-lived connection…">
+<meta property="og:title" content="Django Channels and WebSocket: group chat, Redis, security">
+<meta property="og:description" content="A WebSocket keeps the connection open, so the server can send new messages by itself.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WebSocket and Channels — Django">
-<meta name="twitter:description" content="What you already have: the event loop, ASGI, async views and sync_to_async. What this page adds: WebSocket and Django Channels — a long-lived connection…">
+<meta name="twitter:title" content="Django Channels and WebSocket: group chat, Redis, security">
+<meta name="twitter:description" content="A WebSocket keeps the connection open, so the server can send new messages by itself.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/#chapter", "headline": "Channels and WebSocket", "name": "Channels and WebSocket", "description": "What you already have: the event loop, ASGI, async views and sync_to_async. What this page adds: WebSocket and Django Channels — a long-lived connection…", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IX. Async and Real-Time", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Channels and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/#chapter", "headline": "Django Channels and WebSocket: group chat, Redis, security", "name": "Django Channels and WebSocket: group chat, Redis, security", "description": "A WebSocket keeps the connection open, so the server can send new messages by itself.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django async guide: asyncio, ASGI, async views and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Django Channels and WebSocket: group chat, Redis, security", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/channels_websocket/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              WebSocket and Channels
+              Django Channels and WebSocket: group chat, Redis, security
             
           </span>
         </div>
@@ -5184,19 +5184,20 @@
   
 
 
-<h1 id="channels-and-websocket">Channels and WebSocket<a class="headerlink" href="#channels-and-websocket" title="Permanent link">&para;</a></h1>
+<h1 id="django-channels-and-websocket-group-chat-redis-security">Django Channels and WebSocket: group chat, Redis, security<a class="headerlink" href="#django-channels-and-websocket-group-chat-redis-security" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A WebSocket keeps the connection open, so the server can send new messages by itself. In Django a Consumer from the Channels library handles it, and a Redis channel layer passes a message to the whole group, even between processes.</p>
 <p>What you already have: the event loop, ASGI, async views and <code>sync_to_async</code>. What this page adds: <strong>WebSocket and Django Channels</strong> — a long-lived connection over which the server itself sends his mother's "I've already bought the milk" to everyone in the group. The chat is built step by step in <a href="../../tutorials/07_async_django/">Step 7</a>.</p>
 <blockquote>
 <p>A WebSocket connection lives longer than an HTTP request, so it is handled by a Consumer.</p>
 </blockquote>
 <h2 id="what-you-will-learn">What you will learn<a class="headerlink" href="#what-you-will-learn" title="Permanent link">&para;</a></h2>
 <ul>
-<li>the basic mental model of the topic;</li>
-<li>how the topic works in Django;</li>
-<li>where to see it in the final project;</li>
-<li>how to check that the understanding is not just theoretical.</li>
+<li>what path a message takes from the browser to the whole group;</li>
+<li>why you need a channel layer and when <code>InMemoryChannelLayer</code> is enough;</li>
+<li>why a WebSocket has no CSRF protection and what to check instead;</li>
+<li>how to close the chat for someone who has been removed from the group.</li>
 </ul>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5375,6 +5376,9 @@ ChannelLayer-&gt;&gt;Browser: broadcast via consumer</code></pre>
 
 
 
+
+  
+  
 
 
 

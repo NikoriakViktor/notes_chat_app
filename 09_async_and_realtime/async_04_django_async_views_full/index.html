@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Тепер у тебе є фундамент: ти знаєш asyncio, розумієш event loop і знаєш що таке ASGI. Час перейти до конкретного Django.">
+        <meta name="description" content="Async view – це view, оголошений через async def. Він корисний, коли сторінка чекає на кілька зовнішніх API: asyncio.gather() надсилає запити одночасно.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>04 — Django Async Views: як писати та коли використовувати</title>
+        <title>Async views у Django: приклад, коли корисні, а коли ні</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="04 — Django Async Views: як писати та коли використовувати">
-<meta property="og:description" content="Тепер у тебе є фундамент: ти знаєш asyncio, розумієш event loop і знаєш що таке ASGI. Час перейти до конкретного Django.">
+<meta property="og:title" content="Async views у Django: приклад, коли корисні, а коли ні">
+<meta property="og:description" content="Async view – це view, оголошений через async def. Він корисний, коли сторінка чекає на кілька зовнішніх API: asyncio.gather() надсилає запити одночасно.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="04 — Django Async Views: як писати та коли використовувати">
-<meta name="twitter:description" content="Тепер у тебе є фундамент: ти знаєш asyncio, розумієш event loop і знаєш що таке ASGI. Час перейти до конкретного Django.">
+<meta name="twitter:title" content="Async views у Django: приклад, коли корисні, а коли ні">
+<meta name="twitter:description" content="Async view – це view, оголошений через async def. Він корисний, коли сторінка чекає на кілька зовнішніх API: asyncio.gather() надсилає запити одночасно.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/#chapter", "headline": "04 — Django Async Views: як писати та коли використовувати", "name": "04 — Django Async Views: як писати та коли використовувати", "description": "Тепер у тебе є фундамент: ти знаєш asyncio, розумієш event loop і знаєш що таке ASGI. Час перейти до конкретного Django.", "url": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина IX. Async і Real-Time", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "04 — Django Async Views: як писати та коли використовувати", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/#chapter", "headline": "Async views у Django: приклад, коли корисні, а коли ні", "name": "Async views у Django: приклад, коли корисні, а коли ні", "description": "Async view – це view, оголошений через async def. Він корисний, коли сторінка чекає на кілька зовнішніх API: asyncio.gather() надсилає запити одночасно.", "url": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Async Django: asyncio, ASGI, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Async views у Django: приклад, коли корисні, а коли ні", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/async_04_django_async_views_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Async Views
+              Async views у Django: приклад, коли корисні, а коли ні
             
           </span>
         </div>
@@ -5528,9 +5528,10 @@
   
 
 
-<h1 id="04--django-async-views-як-писати-та-коли-використовувати">04 — Django Async Views: як писати та коли використовувати<a class="headerlink" href="#04--django-async-views-як-писати-та-коли-використовувати" title="Permanent link">&para;</a></h1>
+<h1 id="async-views-у-django-приклад-коли-корисні-а-коли-ні">Async views у Django: приклад, коли корисні, а коли ні<a class="headerlink" href="#async-views-у-django-приклад-коли-корисні-а-коли-ні" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Async view – це view, оголошений через <code>async def</code>. Він корисний, коли сторінка чекає на кілька зовнішніх API: <code>asyncio.gather()</code> надсилає запити одночасно. Для звичайної сторінки з бази він не дасть прискорення.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Тепер у тебе є фундамент: ти знаєш asyncio, розумієш event loop і знаєш що таке ASGI. Час перейти до конкретного Django.</p>
 <p>Як виглядає async view? Як Django його виконує? Коли він дійсно корисний?</p>
@@ -5805,6 +5806,9 @@
 
 
 
+
+  
+  
 
 
 

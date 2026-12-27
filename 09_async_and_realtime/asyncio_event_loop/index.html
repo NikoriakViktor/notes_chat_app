@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
+        <meta name="description" content="Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з&#x27;єднання вже відповіли.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop</title>
+        <title>Event loop у Python: як працює asyncio всередині</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop">
-<meta property="og:description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
+<meta property="og:title" content="Event loop у Python: як працює asyncio всередині">
+<meta property="og:description" content="Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop">
-<meta name="twitter:description" content="Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…">
+<meta name="twitter:title" content="Event loop у Python: як працює asyncio всередині">
+<meta name="twitter:description" content="Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/#chapter", "headline": "Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop", "name": "Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop", "description": "Що вже є: async def, await, gather() і правило «не блокуй event loop». Що додає ця сторінка: як event loop влаштований усередині — кооперативна…", "url": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина IX. Async і Real-Time", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/#chapter", "headline": "Event loop у Python: як працює asyncio всередині", "name": "Event loop у Python: як працює asyncio всередині", "description": "Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли.", "url": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Async Django: asyncio, ASGI, async views і WebSocket", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Event loop у Python: як працює asyncio всередині", "item": "https://nikoriak.dev/notes_chat_app/09_async_and_realtime/asyncio_event_loop/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              asyncio: Event Loop
+              Event loop у Python: як працює asyncio всередині
             
           </span>
         </div>
@@ -5964,9 +5964,10 @@
   
 
 
-<h1 id="asyncio-кооперативна-багатозадачність-та-архітектура-event-loop">Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop<a class="headerlink" href="#asyncio-кооперативна-багатозадачність-та-архітектура-event-loop" title="Permanent link">&para;</a></h1>
+<h1 id="event-loop-у-python-як-працює-asyncio-всередині">Event loop у Python: як працює asyncio всередині<a class="headerlink" href="#event-loop-у-python-як-працює-asyncio-всередині" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли. Задачі перемикаються лише на <code>await</code>, тому один блокуючий виклик зупиняє всі.</p>
 <p>Що вже є: <code>async def</code>, <code>await</code>, <code>gather()</code> і правило «не блокуй event loop». Що додає ця сторінка: <strong>як event loop влаштований усередині</strong> — кооперативна багатозадачність, черга задач, селектор. Це поглиблення: при першому читанні його можна пропустити й повернутися, коли знадобиться.</p>
 <p><strong>Складність:</strong> intermediate<br />
 <strong>Мова:</strong> Українська</p>
@@ -6185,7 +6186,7 @@
 <a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="n">task</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>      <span class="c1"># Надсилає CancelledError у задачу</span>
 <a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="c1"># Поточний Event Loop</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>  <span class="c1"># лише всередині async def</span>
 <a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
 <a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="c1"># Делегування blocking коду</span>
 <a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">executor</span><span class="p">,</span> <span class="n">sync_func</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
@@ -6244,7 +6245,7 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">thread_pool</span> <span class="o">=</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="p">()</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">handle_request</span><span class="p">():</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="c1"># CPU-bound → ProcessPoolExecutor (обходить GIL)</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">process_pool</span><span class="p">,</span> <span class="n">heavy_computation</span><span class="p">)</span>
@@ -6410,7 +6411,7 @@
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># ПРАВИЛЬНО</span>
 <a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">():</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
 <a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">process_pool</span><span class="p">,</span> <span class="n">heavy_sync_func</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="антипатерн-5-main-завершується-раніше-task">Антипатерн 5: Main завершується раніше Task<a class="headerlink" href="#антипатерн-5-main-завершується-раніше-task" title="Permanent link">&para;</a></h3>
@@ -6498,8 +6499,10 @@
 <a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">handle_exception</span><span class="p">(</span><span class="n">loop</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
 <a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unhandled exception: </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="n">loop</span><span class="o">.</span><span class="n">set_exception_handler</span><span class="p">(</span><span class="n">handle_exception</span><span class="p">)</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">loop</span><span class="o">.</span><span class="n">set_exception_handler</span><span class="p">(</span><span class="n">handle_exception</span><span class="p">)</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="o">...</span>
 </code></pre></div>
 <h3 id="що-виявляє-debug-mode">Що виявляє debug mode<a class="headerlink" href="#що-виявляє-debug-mode" title="Permanent link">&para;</a></h3>
 <table>
@@ -6576,6 +6579,9 @@
 
 
 
+
+  
+  
 
 
 

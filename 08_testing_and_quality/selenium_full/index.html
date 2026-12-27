@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: unit- та integration-тести через Client. Що додає ця сторінка: Selenium — тест, що керує справжнім браузером: від першого driver.get() до…">
+        <meta name="description" content="Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Selenium — Django</title>
+        <title>Selenium Python: перший скрипт, WebDriverWait, тести Django</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Selenium — Django">
-<meta property="og:description" content="Що вже є: unit- та integration-тести через Client. Що додає ця сторінка: Selenium — тест, що керує справжнім браузером: від першого driver.get() до…">
+<meta property="og:title" content="Selenium Python: перший скрипт, WebDriverWait, тести Django">
+<meta property="og:description" content="Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Selenium — Django">
-<meta name="twitter:description" content="Що вже є: unit- та integration-тести через Client. Що додає ця сторінка: Selenium — тест, що керує справжнім браузером: від першого driver.get() до…">
+<meta name="twitter:title" content="Selenium Python: перший скрипт, WebDriverWait, тести Django">
+<meta name="twitter:description" content="Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/#chapter", "headline": "Selenium WebDriver: автоматизація браузера від першого скрипту до Django E2E", "name": "Selenium WebDriver: автоматизація браузера від першого скрипту до Django E2E", "description": "Що вже є: unit- та integration-тести через Client. Що додає ця сторінка: Selenium — тест, що керує справжнім браузером: від першого driver.get() до…", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина VIII. Testing і Quality", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Selenium WebDriver: автоматизація браузера від першого скрипту до Django E2E", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/#chapter", "headline": "Selenium Python: перший скрипт, WebDriverWait, тести Django", "name": "Selenium Python: перший скрипт, WebDriverWait, тести Django", "description": "Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку.", "url": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Тестування Django: unittest, pytest, mock, Selenium і CI", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "Selenium Python: перший скрипт, WebDriverWait, тести Django", "item": "https://nikoriak.dev/notes_chat_app/08_testing_and_quality/selenium_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Selenium
+              Selenium Python: перший скрипт, WebDriverWait, тести Django
             
           </span>
         </div>
@@ -6802,9 +6802,10 @@
   
 
 
-<h1 id="selenium-webdriver-автоматизація-браузера-від-першого-скрипту-до-django-e2e">Selenium WebDriver: автоматизація браузера від першого скрипту до Django E2E<a class="headerlink" href="#selenium-webdriver-автоматизація-браузера-від-першого-скрипту-до-django-e2e" title="Permanent link">&para;</a></h1>
+<h1 id="selenium-python-перший-скрипт-webdriverwait-тести-django">Selenium Python: перший скрипт, WebDriverWait, тести Django<a class="headerlink" href="#selenium-python-перший-скрипт-webdriverwait-тести-django" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Selenium керує справжнім браузером із Python: відкриває сторінку, знаходить поле, пише текст і натискає кнопку. Встанови <code>selenium</code>, створи <code>webdriver.Chrome()</code>, а замість <code>sleep</code> чекай елемент через <code>WebDriverWait</code>.</p>
 <p>Що вже є: unit- та integration-тести через <code>Client</code>. Що додає ця сторінка: <strong>Selenium</strong> — тест, що керує справжнім браузером: від першого <code>driver.get()</code> до Django <code>StaticLiveServerTestCase</code>. Розділи про Remote WebDriver і GitHub Actions знадобляться разом із наступною сторінкою про CI.</p>
 <blockquote>
 <p>Цей файл — самодостатній довідник по Selenium Python.
@@ -8066,6 +8067,9 @@ session cookie trick і Remote WebDriver на GitHub Actions.
 
 
 
+
+  
+  
 
 
 

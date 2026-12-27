@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: async def, await, gather() and the rule &quot;don&#x27;t block the event loop&quot;. What this page adds: how the event loop works inside…">
+        <meta name="description" content="The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Asyncio: Cooperative Multitasking and Event Loop Architecture</title>
+        <title>Python event loop explained: how asyncio works inside</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Asyncio: Cooperative Multitasking and Event Loop Architecture">
-<meta property="og:description" content="What you already have: async def, await, gather() and the rule &quot;don&#x27;t block the event loop&quot;. What this page adds: how the event loop works inside…">
+<meta property="og:title" content="Python event loop explained: how asyncio works inside">
+<meta property="og:description" content="The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Asyncio: Cooperative Multitasking and Event Loop Architecture">
-<meta name="twitter:description" content="What you already have: async def, await, gather() and the rule &quot;don&#x27;t block the event loop&quot;. What this page adds: how the event loop works inside…">
+<meta name="twitter:title" content="Python event loop explained: how asyncio works inside">
+<meta name="twitter:description" content="The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/#chapter", "headline": "Asyncio: Cooperative Multitasking and Event Loop Architecture", "name": "Asyncio: Cooperative Multitasking and Event Loop Architecture", "description": "What you already have: async def, await, gather() and the rule \"don't block the event loop\". What this page adds: how the event loop works inside…", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part IX. Async and Real-Time", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Asyncio: Cooperative Multitasking and Event Loop Architecture", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/#chapter", "headline": "Python event loop explained: how asyncio works inside", "name": "Python event loop explained: how asyncio works inside", "description": "The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered.", "url": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django async guide: asyncio, ASGI, async views and WebSocket", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/"}, {"@type": "ListItem", "position": 3, "name": "Python event loop explained: how asyncio works inside", "item": "https://nikoriak.dev/notes_chat_app/en/09_async_and_realtime/asyncio_event_loop/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              asyncio: Event Loop
+              Python event loop explained: how asyncio works inside
             
           </span>
         </div>
@@ -5964,9 +5964,10 @@
   
 
 
-<h1 id="asyncio-cooperative-multitasking-and-event-loop-architecture">Asyncio: Cooperative Multitasking and Event Loop Architecture<a class="headerlink" href="#asyncio-cooperative-multitasking-and-event-loop-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="python-event-loop-explained-how-asyncio-works-inside">Python event loop explained: how asyncio works inside<a class="headerlink" href="#python-event-loop-explained-how-asyncio-works-inside" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The event loop is a loop in one thread that runs the ready tasks in turn and asks the operating system which connections have answered. Tasks switch only at <code>await</code>, so one blocking call stops all of them.</p>
 <p>What you already have: <code>async def</code>, <code>await</code>, <code>gather()</code> and the rule "don't block the event loop". What this page adds: <strong>how the event loop works inside</strong> — cooperative multitasking, the task queue, the selector. This is a deep dive: on a first read you can skip it and come back when you need it.</p>
 <p><strong>Level:</strong> intermediate<br />
 <strong>Language:</strong> English</p>
@@ -6185,7 +6186,7 @@
 <a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="n">task</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>      <span class="c1"># Sends CancelledError into the task</span>
 <a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="c1"># Current Event Loop</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>  <span class="c1"># only inside async def</span>
 <a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
 <a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="c1"># Delegating blocking code</span>
 <a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">executor</span><span class="p">,</span> <span class="n">sync_func</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
@@ -6244,7 +6245,7 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">thread_pool</span> <span class="o">=</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="p">()</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">handle_request</span><span class="p">():</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="c1"># CPU-bound → ProcessPoolExecutor (bypasses the GIL)</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">process_pool</span><span class="p">,</span> <span class="n">heavy_computation</span><span class="p">)</span>
@@ -6410,7 +6411,7 @@
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># CORRECT</span>
 <a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">():</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
 <a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="n">process_pool</span><span class="p">,</span> <span class="n">heavy_sync_func</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="anti-pattern-5-main-finishes-before-the-task">Anti-pattern 5: Main finishes before the Task<a class="headerlink" href="#anti-pattern-5-main-finishes-before-the-task" title="Permanent link">&para;</a></h3>
@@ -6498,8 +6499,10 @@
 <a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">handle_exception</span><span class="p">(</span><span class="n">loop</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
 <a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unhandled exception: </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span>
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="n">loop</span><span class="o">.</span><span class="n">set_exception_handler</span><span class="p">(</span><span class="n">handle_exception</span><span class="p">)</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">loop</span><span class="o">.</span><span class="n">set_exception_handler</span><span class="p">(</span><span class="n">handle_exception</span><span class="p">)</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="o">...</span>
 </code></pre></div>
 <h3 id="what-debug-mode-detects">What debug mode detects<a class="headerlink" href="#what-debug-mode-detects" title="Permanent link">&para;</a></h3>
 <table>
@@ -6576,6 +6579,9 @@
 
 
 
+
+  
+  
 
 
 

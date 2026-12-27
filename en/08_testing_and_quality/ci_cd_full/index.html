@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: tests from models to Selenium that you run by hand. What this page adds: CI/CD and GitHub Actions — the same tests run…">
+        <meta name="description" content="CI&#x2f;CD means automatic checks and delivery after every change. A GitHub Actions workflow for Django explained line by line, with common errors.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>CI/CD and GitHub Actions: automated testing of a Django project</title>
+        <title>GitHub Actions for Django: a Python CI/CD pipeline example</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="CI/CD and GitHub Actions: automated testing of a Django project">
-<meta property="og:description" content="What you already have: tests from models to Selenium that you run by hand. What this page adds: CI/CD and GitHub Actions — the same tests run…">
+<meta property="og:title" content="GitHub Actions for Django: a Python CI/CD pipeline example">
+<meta property="og:description" content="CI/CD means automatic checks and delivery after every change. A GitHub Actions workflow for Django explained line by line, with common errors.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CI/CD and GitHub Actions: automated testing of a Django project">
-<meta name="twitter:description" content="What you already have: tests from models to Selenium that you run by hand. What this page adds: CI/CD and GitHub Actions — the same tests run…">
+<meta name="twitter:title" content="GitHub Actions for Django: a Python CI/CD pipeline example">
+<meta name="twitter:description" content="CI/CD means automatic checks and delivery after every change. A GitHub Actions workflow for Django explained line by line, with common errors.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/#chapter", "headline": "CI/CD and GitHub Actions: automated testing of a Django project", "name": "CI/CD and GitHub Actions: automated testing of a Django project", "description": "What you already have: tests from models to Selenium that you run by hand. What this page adds: CI/CD and GitHub Actions — the same tests run…", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part VIII. Testing and Quality", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "CI/CD and GitHub Actions: automated testing of a Django project", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/#chapter", "headline": "GitHub Actions for Django: a Python CI/CD pipeline example", "name": "GitHub Actions for Django: a Python CI/CD pipeline example", "description": "CI/CD means automatic checks and delivery after every change. A GitHub Actions workflow for Django explained line by line, with common errors.", "url": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django testing guide: unittest, pytest, mock, Selenium, CI", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/"}, {"@type": "ListItem", "position": 3, "name": "GitHub Actions for Django: a Python CI/CD pipeline example", "item": "https://nikoriak.dev/notes_chat_app/en/08_testing_and_quality/ci_cd_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CI/CD
+              GitHub Actions for Django: a Python CI/CD pipeline example
             
           </span>
         </div>
@@ -5814,9 +5814,10 @@
   
 
 
-<h1 id="cicd-and-github-actions-automated-testing-of-a-django-project">CI/CD and GitHub Actions: automated testing of a Django project<a class="headerlink" href="#cicd-and-github-actions-automated-testing-of-a-django-project" title="Permanent link">&para;</a></h1>
+<h1 id="github-actions-for-django-a-python-cicd-pipeline-example">GitHub Actions for Django: a Python CI/CD pipeline example<a class="headerlink" href="#github-actions-for-django-a-python-cicd-pipeline-example" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> CI/CD means that code is checked and delivered automatically after every change. In GitHub Actions a file in <code>.github/workflows/</code> describes it: when to run, which Python version to use and which commands to execute, for example <code>python manage.py test</code>.</p>
 <p>What you already have: tests from models to Selenium that you run by hand. What this page adds: <strong>CI/CD and GitHub Actions</strong> — the same tests run automatically on every <code>git push</code>.</p>
 <blockquote>
 <p>This file is a self-contained reference on CI/CD in the context of Django Testing.
@@ -6536,6 +6537,9 @@ you are already writing.</p>
 
 
 
+
+  
+  
 
 
 
