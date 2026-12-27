@@ -1,4 +1,11 @@
-# URLs and Views
+---
+title: "Django Hello World example: first view and URL route"
+description: "Your first Django page: a function in views.py, HttpResponse and a path() route in urls.py. Hello World code and URL parameters explained."
+---
+
+# Django Hello World example: first view and URL route
+
+**In short.** To make Django show a page, write a function in `views.py` that returns `HttpResponse("Hello, Django!")` and add a `path()` for it in `urls.py`. The function receives the request, and the route says which address calls it.
 
 What you already have: the request path and the `hello_app` app created with `startapp`. What this page adds: **the first view functions and URL routes** — the `/` and `/about/` pages.
 

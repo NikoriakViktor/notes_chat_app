@@ -1,4 +1,11 @@
-# Domain design
+---
+title: "Django database design: from requirements to models.py"
+description: "Start not with code but with a description: which things exist, who owns them and how they are related."
+---
+
+# Django database design: from requirements to models.py
+
+**In short.** Start not with code but with a description: which things exist, who owns them and how they are related. Turn the list of entities into a table schema, decide the relations and `on_delete`, and only then write `models.py`.
 
 What you already have: a CRUD for a single `Note` model from Step 2. What this page adds: **designing the domain before the code** — which entities we need (notebooks, tags, reminders, lists) and how they relate.
 

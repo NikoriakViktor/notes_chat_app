@@ -1,4 +1,11 @@
-# Views детально — повний HTTP цикл
+---
+title: "Django view детально: request, redirect, get_object_or_404"
+description: "View отримує request і повертає відповідь: сторінку через render(), перехід через redirect() або помилку 404 через get_object_or_404()."
+---
+
+# Django view детально: request, redirect, get_object_or_404
+
+**Коротко.** View отримує `request` і повертає відповідь: сторінку через `render()`, перехід через `redirect()` або помилку 404 через `get_object_or_404()`. Після збереження даних завжди роби `redirect`, а повідомлення показуй через `messages`.
 
 Що вже є: selectors для читання і services для запису. Що додає ця сторінка: **view детально** — повний цикл запиту, `request`, GET і POST, `redirect` і тонкий view, що лише викликає шари.
 

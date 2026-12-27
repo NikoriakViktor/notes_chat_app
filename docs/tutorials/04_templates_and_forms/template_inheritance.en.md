@@ -1,4 +1,11 @@
-# Template Inheritance
+---
+title: "Django base template: extends, block and include, 3 levels"
+description: "Build Django templates in three levels: base.html, a dashboard layout and a page. The extends, block, include and block.super tags with errors."
+---
+
+# Django base template: extends, block and include, 3 levels
+
+**In short.** Shared HTML lives in `base.html`, the layout with the menu in `layouts/dashboard.html`, and each page fills only its own `{% block content %}`. The `{% extends %}` tag inherits a layout, `{% include %}` inserts a small fragment.
 
 What you already have: the notes CRUD from Step 3 and `base.html` from Step 2. What this page adds: **a three-level template hierarchy**, `base` → `layout` → page, so the navigation is not copied into every file.
 

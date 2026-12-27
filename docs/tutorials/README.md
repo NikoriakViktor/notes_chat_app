@@ -1,4 +1,11 @@
-# Zero to Hero — Шлях від нуля до production
+---
+title: "Django tutorial українською: 10 кроків від нуля до деплою"
+description: "Це покроковий туторіал із Django: від встановлення й першої сторінки до застосунку з входом, тестами, чатом, Docker і REST API."
+---
+
+# Django tutorial українською: 10 кроків від нуля до деплою
+
+**Коротко.** Це покроковий туторіал із Django: від встановлення й першої сторінки до застосунку з входом, тестами, чатом, Docker і REST API. Кожен крок додає одну можливість і лишає робочий застосунок. Потрібне лише знання Python.
 
 Цей маршрут проведе тебе від порожньої директорії до production-ready Django-застосунку з WebSocket-чатом, Docker Compose, автентифікацією та CI.
 
@@ -189,7 +196,7 @@ python manage.py createsuperuser
 
 **Що будуємо:** `notes_project` — CRUD з `selectors.py` та `services.py`, PostgreSQL.
 
-**Педагогічна еволюція:**
+**Як до цього доходить код:**
 
 ```text
 def note_list(request):
@@ -356,7 +363,7 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 
 **Проблема:** HTTP request/response не підходить для real-time — 100 клієнтів = 100 requests/sec при polling.
 
-**Педагогічна еволюція:**
+**Як до цього доходить код:**
 
 ```text
 HTTP polling

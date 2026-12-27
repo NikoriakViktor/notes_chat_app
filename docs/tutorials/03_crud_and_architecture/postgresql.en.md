@@ -1,4 +1,11 @@
-# PostgreSQL
+---
+title: "Django: migrate from SQLite to PostgreSQL with your data"
+description: "To switch to PostgreSQL, start the database in Docker, install the driver, change DATABASES in settings.py and run migrate."
+---
+
+# Django: migrate from SQLite to PostgreSQL with your data
+
+**In short.** To switch to PostgreSQL, start the database in Docker, install the driver, change `DATABASES` in `settings.py` and run `migrate`. The commands `dumpdata` and `loaddata` move the old records.
 
 What you already have: `notes_project` on SQLite with optimized queries and transactions. What this page adds: **the move to PostgreSQL** in Docker, the database the final application will run on.
 

@@ -1,4 +1,11 @@
-# Django Admin
+---
+title: "Django first model: makemigrations, migrate and the admin"
+description: "How to create your first Django model: fields in models.py, makemigrations, migrate, admin.py, a note added at /admin/ and ORM queries in the shell."
+---
+
+# Django first model: makemigrations, migrate and the admin
+
+**In short.** A model is a class in `models.py` from which Django creates a table. Describe the fields, run `makemigrations` and `migrate`, register the model in `admin.py`, and you can add notes on the `/admin/` page.
 
 What you already have: the `/` and `/about/` pages and the `note_list.html` template. What this page adds: **the first `Note` model, migrations and the admin panel**, where Dmytro saves a note to the database for the first time.
 

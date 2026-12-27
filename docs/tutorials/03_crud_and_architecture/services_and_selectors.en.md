@@ -1,4 +1,11 @@
-# Services and Selectors
+---
+title: "Django services.py and selectors.py: refactor a fat view"
+description: "Refactor a fat Django view step by step: reading goes to selectors.py, changes to services.py. Full code of all the layers and request diagrams."
+---
+
+# Django services.py and selectors.py: refactor a fat view
+
+**In short.** If a view itself searches, filters and saves data, it is hard to test and reuse. Move reading into `selectors.py`, changes into `services.py`, and leave only the request, the form and the response in the view.
 
 What you already have: models and tables for notes, notebooks and tags. What this page adds: **the selectors (read) and services (write) layers**, so the view only coordinates the request. The theory of the layers is in [Part VI](../../06_application_architecture/README.md).
 

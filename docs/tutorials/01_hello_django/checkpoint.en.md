@@ -1,4 +1,11 @@
-# Checkpoint: step 1
+---
+title: "Django first project checklist: common errors and practice"
+description: "Step 1 is done if python manage.py check finds no errors, the pages /, /about/ and /notes/ answer 200, and a note from the admin is visible on the site."
+---
+
+# Django first project checklist: common errors and practice
+
+**In short.** Step 1 is done if `python manage.py check` finds no errors, the pages `/`, `/about/` and `/notes/` answer `200`, and a note from the admin is visible on the site. Below are common errors, practice and questions to check yourself.
 
 ## Check that the step works { #check }
 
@@ -46,7 +53,7 @@ Verified with Django 5.2.19 and Python 3.12 in a clean folder: `startproject hel
 
     # 2. Install Django
     pip install -r requirements.txt
-    # or: pip install django
+    # or: pip install "django>=5.2,<6"
 
     # 3. Create the project (the dot matters!)
     django-admin startproject hello_project .

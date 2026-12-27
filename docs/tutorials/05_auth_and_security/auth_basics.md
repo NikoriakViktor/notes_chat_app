@@ -1,4 +1,11 @@
-# Auth Basics — Автентифікація vs Авторизація
+---
+title: "Django login_required і request.user: як працює вхід"
+description: "Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає request.user."
+---
+
+# Django login_required і request.user: як працює вхід
+
+**Коротко.** Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає `request.user`. Декоратор `@login_required` пускає на сторінку лише тих, хто ввійшов, решту перенаправляє на сторінку входу.
 
 Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: **вхід і сесія** — як Django дізнається, хто прийшов.
 

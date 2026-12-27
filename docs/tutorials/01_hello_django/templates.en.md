@@ -1,4 +1,11 @@
-# Templates
+---
+title: "Django template example: show database data in HTML"
+description: "Your first Django template: the templates folder, render(), a for loop and variables. The full path of data from a database table to an HTML page."
+---
+
+# Django template example: show database data in HTML
+
+**In short.** Put an HTML file in `hello_app/templates/hello_app/`, then call `render()` in the view and pass a dictionary with the data. In the template the loop `{% for note in notes %}` prints every note, and `{{ note.title }}` prints its title.
 
 What you already have: `/` and `/about/` answer with `HttpResponse`, and the notes are in a table and visible in the admin. What this page adds: **a template**, an HTML file that `render()` fills with data, and the `/notes/` page. It reads the `Note` model from the previous page, [Django Admin](admin.md) (steps B1–B4). If `/notes/` fails with `OperationalError`, there is no table yet: go back to step B4.
 

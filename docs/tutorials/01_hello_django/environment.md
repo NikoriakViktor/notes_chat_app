@@ -1,4 +1,11 @@
-# Середовище та запуск
+---
+title: "Як встановити Django і створити перший проєкт: venv, pip"
+description: "Встановлення Django крок за кроком: віртуальне середовище, pip, startproject, міграції, runserver і startapp. Яка версія Python потрібна для Django 5.2."
+---
+
+# Як встановити Django і створити перший проєкт: venv, pip
+
+**Коротко.** Створи віртуальне середовище `python -m venv venv`, активуй його та встанови Django командою `pip install "django>=5.2,<6"`. Потім `django-admin startproject` створить проєкт, а `python manage.py runserver` відкриє його на `http://localhost:8000/`.
 
 Що вже є: Python і термінал ([Крок 0 — Середовище](../../00_getting_started/local_setup.md)). Що додає ця сторінка: **віртуальне середовище, встановлений Django і перший запуск** порожнього проєкту `hello_project`.
 
@@ -6,9 +13,9 @@
 >
 > | Python | Django | Примітка |
 > |--------|--------|----------|
-> | 3.10 – 3.13 | 5.1.x або 5.2.x | Стабільна пара |
-> | 3.14+ | тільки 5.2+ | 5.1 не підтримує Python 3.14 |
-> | 3.9 | 4.2.x (LTS) | Старий, але підтримується |
+> | 3.10 – 3.14 | 5.2 LTS | На цій версії написана книга; виправлення безпеки виходять до квітня 2028 |
+> | 3.12 – 3.14 | 6.0 | Новіша версія |
+> | 3.12 – 3.15 | 6.1 | Найновіша версія; `pip install django` без номера ставить саме 6.1 |
 >
 > Перевір: `python --version`
 
@@ -64,11 +71,11 @@ where python    # Windows
 # Оновити pip (рекомендовано)
 python -m pip install --upgrade pip
 
-# Встановити Django (остання стабільна)
-pip install django
+# Встановити Django 5.2, як у книзі
+pip install "django>=5.2,<6"
 
-# Або конкретну версію:
-pip install django==5.2.2
+# Без номера pip поставить найновішу версію (зараз 6.1):
+# pip install django
 ```
 
 ```bash
@@ -252,7 +259,7 @@ source venv/bin/activate      # Linux/Mac
 
 # 2. Встановити Django
 pip install -r requirements.txt
-# або: pip install django
+# або: pip install "django>=5.2,<6"
 
 # 3. Створити проєкт (крапка важлива!)
 django-admin startproject hello_project .

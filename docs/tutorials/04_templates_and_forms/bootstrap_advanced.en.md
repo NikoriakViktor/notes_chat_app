@@ -1,4 +1,11 @@
-# Bootstrap Advanced
+---
+title: "Django Bootstrap 5 tutorial: cards, forms, Unfold, Debug Toolbar"
+description: "You add Bootstrap 5 in base.html, and then cards, the grid and forms work on every page."
+---
+
+# Django Bootstrap 5 tutorial: cards, forms, Unfold, Debug Toolbar
+
+**In short.** You add Bootstrap 5 in `base.html`, and then cards, the grid and forms work on every page. Here it is done in a separate project, together with the modern Unfold admin and the Debug Toolbar panel.
 
 What you already have: a dashboard with components. What this page adds: **a separate hands-on project, `django_bootstrap_project`** — Bootstrap 5 step by step, Unfold Admin and Debug Toolbar. This is a deep dive: if your dashboard already works, you can do this page later.
 

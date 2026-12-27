@@ -1,4 +1,11 @@
-# Step 3. CRUD and architecture
+---
+title: "Django project architecture tutorial: models to PostgreSQL"
+description: "Step 3: from a database schema to a working Django architecture. Models, migrations, selectors, services, thin views and a move to PostgreSQL."
+---
+
+# Django project architecture tutorial: models to PostgreSQL
+
+**In short.** In step 3 notes get notebooks, tags and reminders. First we draw the database schema, then write the models, move reading into selectors and changes into services, remove extra queries and switch to PostgreSQL.
 
 **Where we are in the story.** Dmytro has more and more notes: he wants to sort them into notebooks and label them with tags. Together with the new models, the code in the views grows too: queries, saving and HTTP get mixed up in one function. In this step Dmytro first designs the domain, then moves reads into selectors and changes into services.
 

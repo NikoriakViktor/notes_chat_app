@@ -1,4 +1,11 @@
-# QuerySet глибоко: N+1, нормалізація, транзакції
+---
+title: "Повільні запити Django: N+1, F(), нормалізація, atomic"
+description: "Якщо сторінка робить десятки запитів, причина часто в N+1. Для ForeignKey додай select_related, для ManyToMany – prefetch_related."
+---
+
+# Повільні запити Django: N+1, F(), нормалізація, atomic
+
+**Коротко.** Якщо сторінка робить десятки запитів, причина часто в N+1. Для `ForeignKey` додай `select_related`, для `ManyToMany` – `prefetch_related`. Лічильник змінюй через `F()`, а кілька пов'язаних змін загортай у `transaction.atomic()`.
 
 Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: **QuerySet глибоко** — нормалізація, проблема N+1, `select_related`/`prefetch_related` і транзакції.
 

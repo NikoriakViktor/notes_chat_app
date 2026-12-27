@@ -1,4 +1,11 @@
-# Notes Chat App Auth — Project specifics
+---
+title: "Django registration form: UserCreationForm and auto login"
+description: "Build a registration page in Django: a view with UserCreationForm, automatic login, a template and URLs. Code from an application that runs in Docker."
+---
+
+# Django registration form: UserCreationForm and auto login
+
+**In short.** There is no registration page in `django.contrib.auth.urls`, so you write it yourself. Take `UserCreationForm`, check `is_valid()`, save the user with `form.save()` and let them in at once with the `login()` function.
 
 What you already have: login, IDOR protection, groups and settings, on the learning `crispy_notes_project`. What this page adds: **the same in `notes_chat_app`** — Docker, `DATABASE_URL`, registration and URL configuration. From here on the route continues on this application.
 

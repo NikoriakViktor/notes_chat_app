@@ -1,4 +1,11 @@
-# Class-Based Views (CBV)
+---
+title: "Class-based views у Django: ListView, CreateView, mixins"
+description: "Класові views прибирають повторення: ListView показує список, CreateView і UpdateView обробляють форму, DeleteView видаляє."
+---
+
+# Class-based views у Django: ListView, CreateView, mixins
+
+**Коротко.** Класові views прибирають повторення: `ListView` показує список, `CreateView` і `UpdateView` обробляють форму, `DeleteView` видаляє. `LoginRequiredMixin` став першим у списку класів, а записи користувача обмежуй у `get_queryset()`.
 
 Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: **класові views (CBV)** — той самий результат з меншим дублюванням.
 

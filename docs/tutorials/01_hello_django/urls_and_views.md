@@ -1,4 +1,11 @@
-# URLs та Views
+---
+title: "Django Hello World: перша view і маршрут в urls.py"
+description: "Перша сторінка на Django: функція у views.py, HttpResponse і маршрут path() в urls.py. Готовий код Hello World і розбір параметрів в адресі."
+---
+
+# Django Hello World: перша view і маршрут в urls.py
+
+**Коротко.** Щоб Django показав сторінку, напиши у `views.py` функцію, яка повертає `HttpResponse("Hello, Django!")`, і додай для неї `path()` в `urls.py`. Функція отримує запит, а маршрут каже, на яку адресу її викликати.
 
 Що вже є: шлях запиту і додаток `hello_app`, створений командою `startapp`. Що додає ця сторінка: **перші view-функції й URL-маршрути** — сторінки `/` і `/about/`.
 

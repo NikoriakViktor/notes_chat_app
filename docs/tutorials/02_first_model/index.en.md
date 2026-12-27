@@ -1,4 +1,11 @@
-# Step 2. Bootstrap Notes
+---
+title: "Django CRUD app tutorial with Bootstrap 5: a notes project"
+description: "Build a Django notes app with full CRUD: a model, a ModelForm, create, edit and delete pages, success messages and Bootstrap 5, step by step."
+---
+
+# Django CRUD app tutorial with Bootstrap 5: a notes project
+
+**In short.** CRUD means creating, reading, updating and deleting records. In step 2 the `bootstrap_notes` project gets a `ModelForm`, four actions on notes, success messages and pages styled with Bootstrap 5.
 
 **Where we are in the story.** The notes are in the database, and `/notes/` shows them. But a note can be added only in the admin, with the administrator's password: the site itself has no form and no "Edit" button. In the learning project `bootstrap_notes` Dmytro takes the `Note` model apart and adds a form, pages to create, change and delete a note, and Bootstrap cards.
 

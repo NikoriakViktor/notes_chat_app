@@ -1,4 +1,11 @@
-# Django Admin
+---
+title: "Налаштування адмінки Django: колонки, пошук, format_html"
+description: "Клас ModelAdmin керує виглядом моделі в адмінці: list_display задає колонки, search_fields – пошук, list_filter – фільтри."
+---
+
+# Налаштування адмінки Django: колонки, пошук, format_html
+
+**Коротко.** Клас `ModelAdmin` керує виглядом моделі в адмінці: `list_display` задає колонки, `search_fields` – пошук, `list_filter` – фільтри. Власну колонку додає метод, а безпечний HTML у ній створює `format_html`.
 
 > У Кроці 1 ти вже реєстрував `NoteAdmin` простою командою `@admin.register(Note)`.
 > Тут ми розширимо його до повноцінного адмін-класу з кастомними колонками,

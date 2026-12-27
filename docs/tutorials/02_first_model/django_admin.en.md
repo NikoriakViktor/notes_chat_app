@@ -1,4 +1,11 @@
-# Django Admin
+---
+title: "Django ModelAdmin example: list_display, search, format_html"
+description: "The ModelAdmin class controls how a model looks in the admin: list_display sets the columns, search_fields the search, list_filter the filters."
+---
+
+# Django ModelAdmin example: list_display, search, format_html
+
+**In short.** The `ModelAdmin` class controls how a model looks in the admin: `list_display` sets the columns, `search_fields` the search, `list_filter` the filters. A method adds your own column, and `format_html` creates safe HTML in it.
 
 > In Step 1 you already registered `NoteAdmin` with a simple `@admin.register(Note)`.
 > Here we will extend it into a full-fledged admin class with custom columns,

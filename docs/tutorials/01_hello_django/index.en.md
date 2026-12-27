@@ -1,4 +1,11 @@
-# Step 1. Hello Django
+---
+title: "Django first app tutorial: a page, a model and the admin"
+description: "In step 1 you install Django, open the first page, “Hello, Django!”, save a note in the database through the admin and show it in an HTML template."
+---
+
+# Django first app tutorial: a page, a model and the admin
+
+**In short.** In step 1 you install Django, open the first page, “Hello, Django!”, save a note in the database through the admin and show it in an HTML template. The result is a small working project, `hello_project`.
 
 **Where we are in the story.** Dmytro's notes are scattered: paper scraps on the fridge, "Saved Messages" in a messenger, three different apps, and the shopping list for his mother gets lost in a chat nobody rereads. Dmytro knows Python and decides to build his own place for notes, and to learn Django along the way. But first he has to understand how a browser talks to a server at all, so the first step is the smallest possible site, in a separate learning project.
 
