@@ -76,7 +76,7 @@ graph LR
 |-----|---------|
 | Beginner | [00. Getting started](00_getting_started/README.md) → Book (01–11) → [Project](12_final_project/README.md) |
 | I want practice | [Tutorials](tutorials/README.md) or [Labs](labs/README.md) |
-| I need a reference | [Reference](reference/README.md) · [Glossary](GLOSSARY.md) · [Troubleshooting](TROUBLESHOOTING.md) |
+| I need a reference | [Reference](reference/README.md) · [Glossary](GLOSSARY.md) · [Django errors](reference/django_errors.md) |
 
 ---
 
@@ -99,7 +99,7 @@ Notes Chat App is a full-featured Django application with:
 | [Book](00_getting_started/README.md) | 12 sequential parts, from Web basics to deployment |
 | [Notes Chat App](12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
 | [Practice](tutorials/README.md) | Tutorials and labs with hands-on exercises |
-| [Reference](reference/README.md) | Cheatsheets, glossary, troubleshooting |
+| [Reference](reference/README.md) | ORM and testing cheat sheets, settings, common errors, glossary |
 
 **Next →** [Introduction: where Django begins](00_getting_started/README.md) — what Dmytro is going to build and how to set up a workspace for it.
 

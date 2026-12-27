@@ -1,4 +1,11 @@
-# Glossary
+---
+title: "Django glossary: key terms explained"
+description: "An alphabetical Django glossary: ASGI, CSRF, middleware, migration, N+1, ORM, QuerySet, session, WebSocket and more. One or two sentences for each term."
+---
+
+# Django glossary: key terms explained
+
+**In short.** This is a glossary of Django terms: each one is explained in a sentence or two. Open it when you meet an unfamiliar word in a chapter. The terms are in alphabetical order.
 
 Terms from the Django book and Notes Chat App. Sorted alphabetically (by English letter).
 

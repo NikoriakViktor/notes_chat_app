@@ -46,16 +46,39 @@ Prod:  Uvicorn + nginx → ASGI, кілька workers, static без Python
 - [ ] `.env` у `.gitignore` — перевір `git status` перед push
 - [ ] Паролі у `.env`, не у коді чи Dockerfile
 
-### Налаштування HTTPS у settings.py
+### Налаштування HTTPS через .env
+
+Код міняти не треба: у проєкті ці налаштування вмикаються змінними середовища, тож локально вони не заважають.
+
+```bash
+# .env на сервері, коли вже є сертифікат:
+DJANGO_SECURE=1            # cookie лише через HTTPS, вмикає HSTS
+DJANGO_HSTS_SECONDS=3600   # почни з години; після перевірки – 31536000 (рік)
+DJANGO_SSL_REDIRECT=0      # 1 лише якщо HTTP → HTTPS не робить nginx
+```
 
 ```python
-# settings.py — розкоментуй коли є SSL сертифікат:
-SESSION_COOKIE_SECURE = True    # cookie тільки через HTTPS
-CSRF_COOKIE_SECURE = True
-SECURE_SSL_REDIRECT = True      # HTTP → HTTPS redirect
-SECURE_HSTS_SECONDS = 31536000  # браузер запам'ятовує HTTPS на 1 рік
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
+# notes_project/settings.py
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE
+CSRF_COOKIE_SECURE = _SECURE
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
+```
+
+Сертифікат і перехід з HTTP на HTTPS бере на себе nginx:
+
+```nginx
+# nginx.conf
+server {
+    listen 443 ssl;
+    ssl_certificate     /etc/nginx/ssl/cert.pem;
+    ssl_certificate_key /etc/nginx/ssl/key.pem;
+}
+server {
+    listen 80;
+    return 301 https://$host$request_uri;
+}
 ```
 
 ---
@@ -283,10 +306,14 @@ docker compose exec web python manage.py migrate notes_app 0005
 
 ## Типові помилки при першому деплої
 
+Помилки самого Django з поясненням причин: [довідник помилок](../../reference/django_errors.md).
+
 | Помилка | Причина | Виправлення |
 |---------|---------|-------------|
 | `403 CSRF verification failed` | Домен не в `CSRF_TRUSTED_ORIGINS` | Додати домен в `settings.py` + env |
 | `DisallowedHost` | Домен не в `ALLOWED_HOSTS` | Додати домен + перезапустити |
+| Не вдається увійти по `http://` | `DJANGO_SECURE=1` без HTTPS: браузер не надсилає `Secure`-cookie | Локально `DJANGO_SECURE=0` |
+| Після збою SSL браузер не відкриває сайт по HTTP | одразу великий `SECURE_HSTS_SECONDS` | Старт з `DJANGO_HSTS_SECONDS=3600`, рік – після перевірки |
 | `WebSocket 403` | Auth не передається через nginx | Перевірити `proxy_set_header` у `nginx.conf` |
 | `Static files 404` | `collectstatic` не запустився | Перевірити `entrypoint.sh` + volume mount |
 | `ERR_NGROK_8012` | ngrok не знаходить nginx | Перевірити що обидва в `app-net` |

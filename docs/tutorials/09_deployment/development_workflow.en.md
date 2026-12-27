@@ -96,6 +96,17 @@ For templates (`.html`) and static files (`.css`, `.js`) — reload the browser 
 
 ---
 
+## The server without Docker
+
+If PostgreSQL and Redis are already running and `DATABASE_URL` and `REDIS_URL` are set, you can start the server directly:
+
+```bash
+uvicorn notes_project.asgi:application --reload --port 8001
+uvicorn notes_project.asgi:application --reload --port 8001 --log-level debug   # a detailed log
+```
+
+---
+
 ## A new migration
 
 ```bash
@@ -175,6 +186,8 @@ docker compose exec web python manage.py check --deploy
 ```bash
 docker compose exec web python manage.py check --deploy    # production readiness check
 docker compose exec web python manage.py showmigrations     # migration state
+docker compose exec web python manage.py sqlmigrate notes_app 0001  # the SQL a migration will run
+docker compose exec web python manage.py migrate --fake    # only mark as applied, tables do not change
 docker compose exec web python manage.py createsuperuser    # admin access
 docker compose exec web python manage.py dbshell           # psql into PostgreSQL
 docker compose exec web python manage.py collectstatic     # collect static manually

@@ -1,4 +1,11 @@
-# ORM Cheatsheet — Django QuerySet API
+---
+title: "Django ORM cheat sheet: QuerySet examples"
+description: "Django ORM cheat sheet: filter, Q and F objects, annotate, select_related, prefetch_related, transactions and raw SQL, each with a short example."
+---
+
+# Django ORM cheat sheet: QuerySet examples
+
+**In short.** A Django query starts with `Model.objects`: `filter()` picks rows, `annotate()` adds a computed field, and `select_related()` with `prefetch_related()` remove extra queries. Below is a ready example for every action, and the shortest list is near the end of the page.
 
 > A quick reference for all the main Django ORM operations.
 > The examples are adapted for `notes_chat_app` (models: `Note`, `Notebook`, `Tag`, `TodoItem`, `User`).

@@ -96,6 +96,17 @@ web-1  | INFO:     Application startup complete.
 
 ---
 
+## Сервер без Docker
+
+Якщо PostgreSQL і Redis уже працюють, а `DATABASE_URL` і `REDIS_URL` задано, сервер можна запустити прямо:
+
+```bash
+uvicorn notes_project.asgi:application --reload --port 8001
+uvicorn notes_project.asgi:application --reload --port 8001 --log-level debug   # докладний журнал
+```
+
+---
+
 ## Нова міграція
 
 ```bash
@@ -175,6 +186,8 @@ docker compose exec web python manage.py check --deploy
 ```bash
 docker compose exec web python manage.py check --deploy    # перевірка production readiness
 docker compose exec web python manage.py showmigrations     # стан міграцій
+docker compose exec web python manage.py sqlmigrate notes_app 0001  # який SQL виконає міграція
+docker compose exec web python manage.py migrate --fake    # лише позначити виконаними, таблиці не змінюються
 docker compose exec web python manage.py createsuperuser    # admin access
 docker compose exec web python manage.py dbshell           # psql до PostgreSQL
 docker compose exec web python manage.py collectstatic     # зібрати static вручну

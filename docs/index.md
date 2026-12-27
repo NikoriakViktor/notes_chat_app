@@ -76,7 +76,7 @@ graph LR
 |-----|---------|
 | Новачок | [00. Початок роботи](00_getting_started/README.md) → Книга (01–11) → [Проєкт](12_final_project/README.md) |
 | Хочу практику | [Туторіали](tutorials/README.md) або [Labs](labs/README.md) |
-| Потрібна довідка | [Довідник](reference/README.md) · [Глосарій](GLOSSARY.md) · [Troubleshooting](TROUBLESHOOTING.md) |
+| Потрібна довідка | [Довідник](reference/README.md) · [Глосарій](GLOSSARY.md) · [Помилки Django](reference/django_errors.md) |
 
 ---
 
@@ -99,7 +99,7 @@ Notes Chat App — повноцінний Django-застосунок із:
 | [Книга](00_getting_started/README.md) | 12 послідовних частин від основ Web до деплойменту |
 | [Notes Chat App](12_final_project/README.md) | Архітектура, моделі, тести, деплоймент фінального проєкту |
 | [Практика](tutorials/README.md) | Туторіали та labs з практичними завданнями |
-| [Довідник](reference/README.md) | Cheatsheets, глосарій, troubleshooting |
+| [Довідник](reference/README.md) | Шпаргалки ORM і тестів, налаштування, часті помилки, глосарій |
 
 **Далі →** [Вступ: де починається Django](00_getting_started/README.md) — що Дмитро будуватиме і як підготувати для цього робоче місце.
 

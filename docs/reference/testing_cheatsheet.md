@@ -1,8 +1,11 @@
 ---
+title: "Тести Django: шпаргалка з командами й прикладами"
 description: "Шпаргалка з тестування Django: запуск тестів у Docker, базові патерни, WebSocket consumer, Selenium, assert-методи, HTTP client і coverage."
 ---
 
-# Testing Cheatsheet
+# Тести Django: шпаргалка з командами й прикладами
+
+**Коротко.** Тести Django запускає `python manage.py test`, а в Docker – `docker compose run --rm web python manage.py test`. Для моделей, форм і views бери `TestCase`, для WebSocket – `TransactionTestCase`. Нижче команди, приклади кожного виду тестів і таблиця assert-методів.
 
 ---
 
@@ -45,6 +48,9 @@ notes_app/tests/
 ├── test_forms.py        ← NoteFormTest (IDOR prevention, queryset security)
 ├── test_views.py        ← NoteListViewTest, NoteDetailViewTest, IDOR checks
 ├── test_consumers.py    ← GroupChatConsumerTest (WebsocketCommunicator)
+├── test_api.py          ← REST API нотаток
+├── test_tasks.py        ← задачі Celery
+├── test_deploy.py       ← налаштування для розгортання
 └── test_selenium.py     ← Selenium E2E (_DockerLiveServerMixin)
 ```
 

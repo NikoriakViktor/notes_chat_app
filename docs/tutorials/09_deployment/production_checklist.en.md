@@ -46,16 +46,39 @@ Prod:  Uvicorn + nginx → ASGI, several workers, static without Python
 - [ ] `.env` is in `.gitignore` — check `git status` before pushing
 - [ ] Passwords are in `.env`, not in the code or the Dockerfile
 
-### HTTPS settings in settings.py
+### HTTPS settings through .env
+
+The code does not change: in this project the settings are switched on by environment variables, so they do not get in the way locally.
+
+```bash
+# .env on the server, once you have a certificate:
+DJANGO_SECURE=1            # cookies over HTTPS only, turns HSTS on
+DJANGO_HSTS_SECONDS=3600   # start with an hour; after checking, 31536000 (a year)
+DJANGO_SSL_REDIRECT=0      # 1 only if nginx does not do HTTP → HTTPS
+```
 
 ```python
-# settings.py — uncomment when you have an SSL certificate:
-SESSION_COOKIE_SECURE = True    # cookie over HTTPS only
-CSRF_COOKIE_SECURE = True
-SECURE_SSL_REDIRECT = True      # HTTP → HTTPS redirect
-SECURE_HSTS_SECONDS = 31536000  # the browser remembers HTTPS for 1 year
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
+# notes_project/settings.py
+_SECURE = os.environ.get("DJANGO_SECURE", "0") == "1"
+SESSION_COOKIE_SECURE = _SECURE
+CSRF_COOKIE_SECURE = _SECURE
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600")) if _SECURE else 0
+SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
+```
+
+nginx takes care of the certificate and the move from HTTP to HTTPS:
+
+```nginx
+# nginx.conf
+server {
+    listen 443 ssl;
+    ssl_certificate     /etc/nginx/ssl/cert.pem;
+    ssl_certificate_key /etc/nginx/ssl/key.pem;
+}
+server {
+    listen 80;
+    return 301 https://$host$request_uri;
+}
 ```
 
 ---
@@ -283,10 +306,14 @@ docker compose exec web python manage.py migrate notes_app 0005
 
 ## Common mistakes on the first deploy
 
+Errors of Django itself, with their causes: [the error reference](../../reference/django_errors.md).
+
 | Error | Cause | Fix |
 |---------|---------|-------------|
 | `403 CSRF verification failed` | Domain not in `CSRF_TRUSTED_ORIGINS` | Add the domain in `settings.py` + env |
 | `DisallowedHost` | Domain not in `ALLOWED_HOSTS` | Add the domain + restart |
+| Cannot log in over `http://` | `DJANGO_SECURE=1` without HTTPS: the browser does not send `Secure` cookies | `DJANGO_SECURE=0` locally |
+| After an SSL failure the browser will not open the site over HTTP | a large `SECURE_HSTS_SECONDS` from day one | Start with `DJANGO_HSTS_SECONDS=3600`, a year only after checking |
 | `WebSocket 403` | Auth is not passed through nginx | Check `proxy_set_header` in `nginx.conf` |
 | `Static files 404` | `collectstatic` did not run | Check `entrypoint.sh` + volume mount |
 | `ERR_NGROK_8012` | ngrok cannot find nginx | Check that both are in `app-net` |
