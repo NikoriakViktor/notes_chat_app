@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: login, permissions and groups in the code. What this page adds: security settings in settings.py: what is off for local…">
+        <meta name="description" content="On a server DEBUG must be False, ALLOWED_HOSTS must contain your domain, and SECRET_KEY must come from an environment variable.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Security Settings — What and Why — Django</title>
+        <title>Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Security Settings — What and Why — Django">
-<meta property="og:description" content="What you already have: login, permissions and groups in the code. What this page adds: security settings in settings.py: what is off for local…">
+<meta property="og:title" content="Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins">
+<meta property="og:description" content="On a server DEBUG must be False, ALLOWED_HOSTS must contain your domain, and SECRET_KEY must come from an environment variable.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Security Settings — What and Why — Django">
-<meta name="twitter:description" content="What you already have: login, permissions and groups in the code. What this page adds: security settings in settings.py: what is off for local…">
+<meta name="twitter:title" content="Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins">
+<meta name="twitter:description" content="On a server DEBUG must be False, ALLOWED_HOSTS must contain your domain, and SECRET_KEY must come from an environment variable.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/#chapter", "headline": "Security Settings — What and Why", "name": "Security Settings — What and Why", "description": "What you already have: login, permissions and groups in the code. What this page adds: security settings in settings.py: what is off for local…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 5. Auth and Security", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Security Settings — What and Why", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/#chapter", "headline": "Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins", "name": "Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins", "description": "On a server DEBUG must be False, ALLOWED_HOSTS must contain your domain, and SECRET_KEY must come from an environment variable.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django authentication tutorial: login, groups and passwords", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/security_settings/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Settings
+              Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins
             
           </span>
         </div>
@@ -4790,9 +4790,10 @@
   
 
 
-<h1 id="security-settings--what-and-why">Security Settings — What and Why<a class="headerlink" href="#security-settings--what-and-why" title="Permanent link">&para;</a></h1>
+<h1 id="django-security-settings-debug-allowed_hosts-csrf-origins">Django security settings: DEBUG, ALLOWED_HOSTS, CSRF origins<a class="headerlink" href="#django-security-settings-debug-allowed_hosts-csrf-origins" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> On a server <code>DEBUG</code> must be <code>False</code>, <code>ALLOWED_HOSTS</code> must contain your domain, and <code>SECRET_KEY</code> must come from an environment variable. With HTTPS turn on secure cookies and HSTS, and add the external address to <code>CSRF_TRUSTED_ORIGINS</code>.</p>
 <p>What you already have: login, permissions and groups in the code. What this page adds: <strong>security settings</strong> in <code>settings.py</code>: what is off for local development and what to turn on on the server.</p>
 <blockquote>
 <p>Django has plenty of security settings. Most of them are "off" by default
@@ -5253,6 +5254,9 @@ Locally keep <code>DJANGO_SECURE=0</code>: the browser does not send <code>Secur
 
 
 
+
+  
+  
 
 
 

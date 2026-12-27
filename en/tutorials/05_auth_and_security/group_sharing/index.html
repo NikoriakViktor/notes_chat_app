@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: everyone sees only their own data. What this page adds: sharing through a group — Django&#x27;s Group and the Q filter &quot;mine or my…">
+        <meta name="description" content="To let several people see a shared list, add a ForeignKey to Group in the model and find records with Q(user=user) | Q(group__in=user.groups.all()).">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Group Sharing — Shared access via Django Groups</title>
+        <title>Django groups example: share notes between users with Q</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Group Sharing — Shared access via Django Groups">
-<meta property="og:description" content="What you already have: everyone sees only their own data. What this page adds: sharing through a group — Django&#x27;s Group and the Q filter &quot;mine or my…">
+<meta property="og:title" content="Django groups example: share notes between users with Q">
+<meta property="og:description" content="To let several people see a shared list, add a ForeignKey to Group in the model and find records with Q(user=user) | Q(group__in=user.groups.all()).">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Group Sharing — Shared access via Django Groups">
-<meta name="twitter:description" content="What you already have: everyone sees only their own data. What this page adds: sharing through a group — Django&#x27;s Group and the Q filter &quot;mine or my…">
+<meta name="twitter:title" content="Django groups example: share notes between users with Q">
+<meta name="twitter:description" content="To let several people see a shared list, add a ForeignKey to Group in the model and find records with Q(user=user) | Q(group__in=user.groups.all()).">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/#chapter", "headline": "Group Sharing — Shared access via Django Groups", "name": "Group Sharing — Shared access via Django Groups", "description": "What you already have: everyone sees only their own data. What this page adds: sharing through a group — Django's Group and the Q filter \"mine or my…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 5. Auth and Security", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Group Sharing — Shared access via Django Groups", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/#chapter", "headline": "Django groups example: share notes between users with Q", "name": "Django groups example: share notes between users with Q", "description": "To let several people see a shared list, add a ForeignKey to Group in the model and find records with Q(user=user) | Q(group__in=user.groups.all()).", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django authentication tutorial: login, groups and passwords", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Django groups example: share notes between users with Q", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/group_sharing/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Group Sharing
+              Django groups example: share notes between users with Q
             
           </span>
         </div>
@@ -4992,9 +4992,10 @@
   
 
 
-<h1 id="group-sharing--shared-access-via-django-groups">Group Sharing — Shared access via Django Groups<a class="headerlink" href="#group-sharing--shared-access-via-django-groups" title="Permanent link">&para;</a></h1>
+<h1 id="django-groups-example-share-notes-between-users-with-q">Django groups example: share notes between users with Q<a class="headerlink" href="#django-groups-example-share-notes-between-users-with-q" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> To let several people see a shared list, add a <code>ForeignKey</code> to <code>Group</code> in the model and find records with <code>Q(user=user) | Q(group__in=user.groups.all())</code>. Group members read the record, and only its owner can change it.</p>
 <p>What you already have: everyone sees only their own data. What this page adds: <strong>sharing through a group</strong> — Django's <code>Group</code> and the Q filter "mine or my groups'".</p>
 <blockquote>
 <p><strong>Idea:</strong> Dmytro wants to share the shopping list and reminders with his mother.
@@ -5997,6 +5998,9 @@ An outsider (not a member) gets a 404 — for them the group "does not exist".</
 
 
 
+
+  
+  
 
 
 

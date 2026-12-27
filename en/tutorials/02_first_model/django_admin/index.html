@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="In Step 1 you already registered NoteAdmin with a simple @admin.register(Note). Here we will extend it into a full-fledged admin class with custom…">
+        <meta name="description" content="The ModelAdmin class controls how a model looks in the admin: list_display sets the columns, search_fields the search, list_filter the filters.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Admin: Step 2. Bootstrap Notes</title>
+        <title>Django ModelAdmin example: list_display, search, format_html</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Admin: Step 2. Bootstrap Notes">
-<meta property="og:description" content="In Step 1 you already registered NoteAdmin with a simple @admin.register(Note). Here we will extend it into a full-fledged admin class with custom…">
+<meta property="og:title" content="Django ModelAdmin example: list_display, search, format_html">
+<meta property="og:description" content="The ModelAdmin class controls how a model looks in the admin: list_display sets the columns, search_fields the search, list_filter the filters.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Admin: Step 2. Bootstrap Notes">
-<meta name="twitter:description" content="In Step 1 you already registered NoteAdmin with a simple @admin.register(Note). Here we will extend it into a full-fledged admin class with custom…">
+<meta name="twitter:title" content="Django ModelAdmin example: list_display, search, format_html">
+<meta name="twitter:description" content="The ModelAdmin class controls how a model looks in the admin: list_display sets the columns, search_fields the search, list_filter the filters.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/#chapter", "headline": "Django Admin", "name": "Django Admin", "description": "In Step 1 you already registered NoteAdmin with a simple @admin.register(Note). Here we will extend it into a full-fledged admin class with custom…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/"}, {"@type": "ListItem", "position": 4, "name": "Django Admin", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/#chapter", "headline": "Django ModelAdmin example: list_display, search, format_html", "name": "Django ModelAdmin example: list_display, search, format_html", "description": "The ModelAdmin class controls how a model looks in the admin: list_display sets the columns, search_fields the search, list_filter the filters.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django CRUD app tutorial with Bootstrap 5: a notes project", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/"}, {"@type": "ListItem", "position": 4, "name": "Django ModelAdmin example: list_display, search, format_html", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/02_first_model/django_admin/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Admin
+              Django ModelAdmin example: list_display, search, format_html
             
           </span>
         </div>
@@ -4584,9 +4584,10 @@
   
 
 
-<h1 id="django-admin">Django Admin<a class="headerlink" href="#django-admin" title="Permanent link">&para;</a></h1>
+<h1 id="django-modeladmin-example-list_display-search-format_html">Django ModelAdmin example: list_display, search, format_html<a class="headerlink" href="#django-modeladmin-example-list_display-search-format_html" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The <code>ModelAdmin</code> class controls how a model looks in the admin: <code>list_display</code> sets the columns, <code>search_fields</code> the search, <code>list_filter</code> the filters. A method adds your own column, and <code>format_html</code> creates safe HTML in it.</p>
 <blockquote>
 <p>In Step 1 you already registered <code>NoteAdmin</code> with a simple <code>@admin.register(Note)</code>.
 Here we will extend it into a full-fledged admin class with custom columns,
@@ -4752,6 +4753,9 @@ search, filters and computed fields.</p>
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Нотаток у Дмитра стає дедалі більше: їх хочеться розкласти по блокнотах і позначити тегами. Разом із новими моделями росте й код у views…">
+        <meta name="description" content="Крок 3: від схеми бази до робочої архітектури Django. Моделі, міграції, selectors, services, тонкі views, класові views і перехід на PostgreSQL.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Крок 3. CRUD і архітектура — Django</title>
+        <title>Архітектура Django-проєкту: крок 3, моделі й PostgreSQL</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Крок 3. CRUD і архітектура — Django">
-<meta property="og:description" content="Де ми в історії. Нотаток у Дмитра стає дедалі більше: їх хочеться розкласти по блокнотах і позначити тегами. Разом із новими моделями росте й код у views…">
+<meta property="og:title" content="Архітектура Django-проєкту: крок 3, моделі й PostgreSQL">
+<meta property="og:description" content="Крок 3: від схеми бази до робочої архітектури Django. Моделі, міграції, selectors, services, тонкі views, класові views і перехід на PostgreSQL.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Крок 3. CRUD і архітектура — Django">
-<meta name="twitter:description" content="Де ми в історії. Нотаток у Дмитра стає дедалі більше: їх хочеться розкласти по блокнотах і позначити тегами. Разом із новими моделями росте й код у views…">
+<meta name="twitter:title" content="Архітектура Django-проєкту: крок 3, моделі й PostgreSQL">
+<meta name="twitter:description" content="Крок 3: від схеми бази до робочої архітектури Django. Моделі, міграції, selectors, services, тонкі views, класові views і перехід на PostgreSQL.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/#chapter", "headline": "Крок 3. CRUD і архітектура", "name": "Крок 3. CRUD і архітектура", "description": "Де ми в історії. Нотаток у Дмитра стає дедалі більше: їх хочеться розкласти по блокнотах і позначити тегами. Разом із новими моделями росте й код у views…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 3. CRUD і архітектура", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/#chapter", "headline": "Архітектура Django-проєкту: крок 3, моделі й PostgreSQL", "name": "Архітектура Django-проєкту: крок 3, моделі й PostgreSQL", "description": "Крок 3: від схеми бази до робочої архітектури Django. Моделі, міграції, selectors, services, тонкі views, класові views і перехід на PostgreSQL.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Архітектура Django-проєкту: крок 3, моделі й PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд
+              Архітектура Django-проєкту: крок 3, моделі й PostgreSQL
             
           </span>
         </div>
@@ -4339,9 +4339,10 @@
   
 
 
-<h1 id="крок-3-crud-і-архітектура">Крок 3. CRUD і архітектура<a class="headerlink" href="#крок-3-crud-і-архітектура" title="Permanent link">&para;</a></h1>
+<h1 id="архітектура-django-проєкту-крок-3-моделі-й-postgresql">Архітектура Django-проєкту: крок 3, моделі й PostgreSQL<a class="headerlink" href="#архітектура-django-проєкту-крок-3-моделі-й-postgresql" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У кроці 3 нотатки отримують блокноти, теги й нагадування. Спершу малюємо схему бази, потім пишемо моделі, виносимо читання в selectors, зміни в services, прибираємо зайві запити й переходимо на PostgreSQL.</p>
 <p><strong>Де ми в історії.</strong> Нотаток у Дмитра стає дедалі більше: їх хочеться розкласти по блокнотах і позначити тегами. Разом із новими моделями росте й код у views — запити, збереження і HTTP перемішуються в одній функції. У цьому кроці Дмитро спершу проєктує домен, а потім виносить читання в selectors, а зміни — в services.</p>
 <blockquote>
 <p><strong>Навчальний проєкт:</strong> <code>notes_project</code> — standalone застосунок, що починає з SQLite і переходить на PostgreSQL.
@@ -4450,6 +4451,9 @@
 
 
 
+
+  
+  
 
 
 

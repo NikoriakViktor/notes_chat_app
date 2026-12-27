@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: класові views (CBV) — той самий результат з…">
+        <meta name="description" content="Класові views прибирають повторення: ListView показує список, CreateView і UpdateView обробляють форму, DeleteView видаляє.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Class-Based Views (CBV) — Django</title>
+        <title>Class-based views у Django: ListView, CreateView, mixins</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Class-Based Views (CBV) — Django">
-<meta property="og:description" content="Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: класові views (CBV) — той самий результат з…">
+<meta property="og:title" content="Class-based views у Django: ListView, CreateView, mixins">
+<meta property="og:description" content="Класові views прибирають повторення: ListView показує список, CreateView і UpdateView обробляють форму, DeleteView видаляє.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Class-Based Views (CBV) — Django">
-<meta name="twitter:description" content="Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: класові views (CBV) — той самий результат з…">
+<meta name="twitter:title" content="Class-based views у Django: ListView, CreateView, mixins">
+<meta name="twitter:description" content="Класові views прибирають повторення: ListView показує список, CreateView і UpdateView обробляють форму, DeleteView видаляє.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/#chapter", "headline": "Class-Based Views (CBV)", "name": "Class-Based Views (CBV)", "description": "Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: класові views (CBV) — той самий результат з…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 3. CRUD і архітектура", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "Class-Based Views (CBV)", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/#chapter", "headline": "Class-based views у Django: ListView, CreateView, mixins", "name": "Class-based views у Django: ListView, CreateView, mixins", "description": "Класові views прибирають повторення: ListView показує список, CreateView і UpdateView обробляють форму, DeleteView видаляє.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Архітектура Django-проєкту: крок 3, моделі й PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "Class-based views у Django: ListView, CreateView, mixins", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/cbv/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              FBV → CBV
+              Class-based views у Django: ListView, CreateView, mixins
             
           </span>
         </div>
@@ -5896,9 +5896,10 @@
   
 
 
-<h1 id="class-based-views-cbv">Class-Based Views (CBV)<a class="headerlink" href="#class-based-views-cbv" title="Permanent link">&para;</a></h1>
+<h1 id="class-based-views-у-django-listview-createview-mixins">Class-based views у Django: ListView, CreateView, mixins<a class="headerlink" href="#class-based-views-у-django-listview-createview-mixins" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Класові views прибирають повторення: <code>ListView</code> показує список, <code>CreateView</code> і <code>UpdateView</code> обробляють форму, <code>DeleteView</code> видаляє. <code>LoginRequiredMixin</code> став першим у списку класів, а записи користувача обмежуй у <code>get_queryset()</code>.</p>
 <p>Що вже є: робочий CRUD на функціях (FBV) поверх selectors і services, на PostgreSQL. Що додає ця сторінка: <strong>класові views (CBV)</strong> — той самий результат з меншим дублюванням.</p>
 <blockquote>
 <p><strong>Структура глави:</strong> спочатку повний робочий FBV (функціональні view) для CRUD нотаток.
@@ -7047,6 +7048,9 @@ models, forms, selectors, services, templates — без жодних змін.<
 
 
 
+
+  
+  
 
 
 

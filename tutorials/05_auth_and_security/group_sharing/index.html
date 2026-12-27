@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: кожен бачить лише своє. Що додає ця сторінка: спільне через групу — Django Group і Q-фільтр «моє або моїх груп».">
+        <meta name="description" content="Як поділитися нотаткою з групою в Django: поле group у моделі, умова Q, власник групи, запрошення учасників, сторінки груп і типові помилки.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Group Sharing — Спільний доступ через Django Groups</title>
+        <title>Спільний доступ у Django через групи: нотатки для сім&#x27;ї</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Group Sharing — Спільний доступ через Django Groups">
-<meta property="og:description" content="Що вже є: кожен бачить лише своє. Що додає ця сторінка: спільне через групу — Django Group і Q-фільтр «моє або моїх груп».">
+<meta property="og:title" content="Спільний доступ у Django через групи: нотатки для сім&#x27;ї">
+<meta property="og:description" content="Як поділитися нотаткою з групою в Django: поле group у моделі, умова Q, власник групи, запрошення учасників, сторінки груп і типові помилки.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Group Sharing — Спільний доступ через Django Groups">
-<meta name="twitter:description" content="Що вже є: кожен бачить лише своє. Що додає ця сторінка: спільне через групу — Django Group і Q-фільтр «моє або моїх груп».">
+<meta name="twitter:title" content="Спільний доступ у Django через групи: нотатки для сім&#x27;ї">
+<meta name="twitter:description" content="Як поділитися нотаткою з групою в Django: поле group у моделі, умова Q, власник групи, запрошення учасників, сторінки груп і типові помилки.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/#chapter", "headline": "Group Sharing — Спільний доступ через Django Groups", "name": "Group Sharing — Спільний доступ через Django Groups", "description": "Що вже є: кожен бачить лише своє. Що додає ця сторінка: спільне через групу — Django Group і Q-фільтр «моє або моїх груп».", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 5. Auth і Безпека", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Group Sharing — Спільний доступ через Django Groups", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/#chapter", "headline": "Спільний доступ у Django через групи: нотатки для сім'ї", "name": "Спільний доступ у Django через групи: нотатки для сім'ї", "description": "Як поділитися нотаткою з групою в Django: поле group у моделі, умова Q, власник групи, запрошення учасників, сторінки груп і типові помилки.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Вхід користувачів у Django: крок 5, права, групи, паролі", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Спільний доступ у Django через групи: нотатки для сім'ї", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/group_sharing/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Group Sharing
+              Спільний доступ у Django через групи: нотатки для сім'ї
             
           </span>
         </div>
@@ -4992,9 +4992,10 @@
   
 
 
-<h1 id="group-sharing--спільний-доступ-через-django-groups">Group Sharing — Спільний доступ через Django Groups<a class="headerlink" href="#group-sharing--спільний-доступ-через-django-groups" title="Permanent link">&para;</a></h1>
+<h1 id="спільний-доступ-у-django-через-групи-нотатки-для-сімї">Спільний доступ у Django через групи: нотатки для сім'ї<a class="headerlink" href="#спільний-доступ-у-django-через-групи-нотатки-для-сімї" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Щоб кілька людей бачили спільний список, додай у модель <code>ForeignKey</code> на <code>Group</code> і шукай записи умовою <code>Q(user=user) | Q(group__in=user.groups.all())</code>. Учасники групи читають запис, а змінювати його може лише власник.</p>
 <p>Що вже є: кожен бачить лише своє. Що додає ця сторінка: <strong>спільне через групу</strong> — Django <code>Group</code> і Q-фільтр «моє або моїх груп».</p>
 <blockquote>
 <p><strong>Ідея:</strong> Дмитро хоче ділитися списком покупок і нагадуваннями з мамою.
@@ -5997,6 +5998,9 @@
 
 
 
+
+  
+  
 
 
 

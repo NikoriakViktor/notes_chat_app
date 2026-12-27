@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: QuerySet глибоко — нормалізація, проблема N+1, select_related / prefetch_related…">
+        <meta name="description" content="Якщо сторінка робить десятки запитів, причина часто в N+1. Для ForeignKey додай select_related, для ManyToMany – prefetch_related.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>QuerySet глибоко: N+1, нормалізація, транзакції</title>
+        <title>Повільні запити Django: N+1, F(), нормалізація, atomic</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="QuerySet глибоко: N+1, нормалізація, транзакції">
-<meta property="og:description" content="Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: QuerySet глибоко — нормалізація, проблема N+1, select_related / prefetch_related…">
+<meta property="og:title" content="Повільні запити Django: N+1, F(), нормалізація, atomic">
+<meta property="og:description" content="Якщо сторінка робить десятки запитів, причина часто в N+1. Для ForeignKey додай select_related, для ManyToMany – prefetch_related.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QuerySet глибоко: N+1, нормалізація, транзакції">
-<meta name="twitter:description" content="Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: QuerySet глибоко — нормалізація, проблема N+1, select_related / prefetch_related…">
+<meta name="twitter:title" content="Повільні запити Django: N+1, F(), нормалізація, atomic">
+<meta name="twitter:description" content="Якщо сторінка робить десятки запитів, причина часто в N+1. Для ForeignKey додай select_related, для ManyToMany – prefetch_related.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/#chapter", "headline": "QuerySet глибоко: N+1, нормалізація, транзакції", "name": "QuerySet глибоко: N+1, нормалізація, транзакції", "description": "Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: QuerySet глибоко — нормалізація, проблема N+1, select_related / prefetch_related…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 3. CRUD і архітектура", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "QuerySet глибоко: N+1, нормалізація, транзакції", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/#chapter", "headline": "Повільні запити Django: N+1, F(), нормалізація, atomic", "name": "Повільні запити Django: N+1, F(), нормалізація, atomic", "description": "Якщо сторінка робить десятки запитів, причина часто в N+1. Для ForeignKey додай select_related, для ManyToMany – prefetch_related.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Архітектура Django-проєкту: крок 3, моделі й PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "Повільні запити Django: N+1, F(), нормалізація, atomic", "item": "https://nikoriak.dev/notes_chat_app/tutorials/03_crud_and_architecture/queryset_deep/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              QuerySet поглиблено
+              Повільні запити Django: N+1, F(), нормалізація, atomic
             
           </span>
         </div>
@@ -4920,9 +4920,10 @@
   
 
 
-<h1 id="queryset-глибоко-n1-нормалізація-транзакції">QuerySet глибоко: N+1, нормалізація, транзакції<a class="headerlink" href="#queryset-глибоко-n1-нормалізація-транзакції" title="Permanent link">&para;</a></h1>
+<h1 id="повільні-запити-django-n1-f-нормалізація-atomic">Повільні запити Django: N+1, F(), нормалізація, atomic<a class="headerlink" href="#повільні-запити-django-n1-f-нормалізація-atomic" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Якщо сторінка робить десятки запитів, причина часто в N+1. Для <code>ForeignKey</code> додай <code>select_related</code>, для <code>ManyToMany</code> – <code>prefetch_related</code>. Лічильник змінюй через <code>F()</code>, а кілька пов'язаних змін загортай у <code>transaction.atomic()</code>.</p>
 <p>Що вже є: тонкі views, що читають через selectors. Що додає ця сторінка: <strong>QuerySet глибоко</strong> — нормалізація, проблема N+1, <code>select_related</code>/<code>prefetch_related</code> і транзакції.</p>
 <blockquote>
 <p>Цей розділ охоплює три ключові концепції: нормалізацію схеми БД, вирішення N+1 проблеми та атомарні операції.</p>
@@ -5383,6 +5384,9 @@
 
 
 
+
+  
+  
 
 
 

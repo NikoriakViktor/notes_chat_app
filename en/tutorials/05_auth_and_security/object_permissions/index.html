@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: everyone logs in under their own name. What this page adds: checking the object&#x27;s owner, so Taras cannot open Dmytro&#x27;s note just…">
+        <meta name="description" content="IDOR opens someone else&#x27;s record after a change of the id in the address. How to check the owner in Django, share by group and return 404.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Object Permissions — Protecting Against IDOR</title>
+        <title>IDOR in Django: object permissions so users see only their own</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Object Permissions — Protecting Against IDOR">
-<meta property="og:description" content="What you already have: everyone logs in under their own name. What this page adds: checking the object&#x27;s owner, so Taras cannot open Dmytro&#x27;s note just…">
+<meta property="og:title" content="IDOR in Django: object permissions so users see only their own">
+<meta property="og:description" content="IDOR opens someone else's record after a change of the id in the address. How to check the owner in Django, share by group and return 404.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Object Permissions — Protecting Against IDOR">
-<meta name="twitter:description" content="What you already have: everyone logs in under their own name. What this page adds: checking the object&#x27;s owner, so Taras cannot open Dmytro&#x27;s note just…">
+<meta name="twitter:title" content="IDOR in Django: object permissions so users see only their own">
+<meta name="twitter:description" content="IDOR opens someone else's record after a change of the id in the address. How to check the owner in Django, share by group and return 404.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/#chapter", "headline": "Object Permissions — Protecting Against IDOR", "name": "Object Permissions — Protecting Against IDOR", "description": "What you already have: everyone logs in under their own name. What this page adds: checking the object's owner, so Taras cannot open Dmytro's note just…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 5. Auth and Security", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Object Permissions — Protecting Against IDOR", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/#chapter", "headline": "IDOR in Django: object permissions so users see only their own", "name": "IDOR in Django: object permissions so users see only their own", "description": "IDOR opens someone else's record after a change of the id in the address. How to check the owner in Django, share by group and return 404.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django authentication tutorial: login, groups and passwords", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "IDOR in Django: object permissions so users see only their own", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/object_permissions/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Object-Level Permissions
+              IDOR in Django: object permissions so users see only their own
             
           </span>
         </div>
@@ -4556,9 +4556,10 @@
   
 
 
-<h1 id="object-permissions--protecting-against-idor">Object Permissions — Protecting Against IDOR<a class="headerlink" href="#object-permissions--protecting-against-idor" title="Permanent link">&para;</a></h1>
+<h1 id="idor-in-django-object-permissions-so-users-see-only-their-own">IDOR in Django: object permissions so users see only their own<a class="headerlink" href="#idor-in-django-object-permissions-so-users-see-only-their-own" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> IDOR is a vulnerability in which someone else's record opens after a simple change of the id in the address. Look up the object together with its owner: <code>get_object_or_404(Note, pk=pk, user=request.user)</code>. Then the server returns <code>404</code> for someone else's note.</p>
 <p>What you already have: everyone logs in under their own name. What this page adds: <strong>checking the object's owner</strong>, so Taras cannot open Dmytro's note just by changing the id in the address (IDOR).</p>
 <blockquote>
 <p><strong>The most common vulnerability in web applications (OWASP A01):</strong>
@@ -4962,6 +4963,9 @@ So that a list shown in the overview always opens and can be worked with, the ru
 
 
 
+
+  
+  
 
 
 

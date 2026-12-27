@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: шаблони й crispy-форми. Що додає ця сторінка: SaaS-дашборд — sidebar, topbar і контент у layouts/dashboard.html.">
+        <meta name="description" content="Макет дашборда складається з меню збоку, верхньої панелі та місця для вмісту й лежить в одному файлі layouts&#x2f;dashboard.html.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Dashboard Architecture — Django</title>
+        <title>Sidebar у Django: макет дашборда з активним пунктом меню</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Dashboard Architecture — Django">
-<meta property="og:description" content="Що вже є: шаблони й crispy-форми. Що додає ця сторінка: SaaS-дашборд — sidebar, topbar і контент у layouts/dashboard.html.">
+<meta property="og:title" content="Sidebar у Django: макет дашборда з активним пунктом меню">
+<meta property="og:description" content="Макет дашборда складається з меню збоку, верхньої панелі та місця для вмісту й лежить в одному файлі layouts/dashboard.html.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dashboard Architecture — Django">
-<meta name="twitter:description" content="Що вже є: шаблони й crispy-форми. Що додає ця сторінка: SaaS-дашборд — sidebar, topbar і контент у layouts/dashboard.html.">
+<meta name="twitter:title" content="Sidebar у Django: макет дашборда з активним пунктом меню">
+<meta name="twitter:description" content="Макет дашборда складається з меню збоку, верхньої панелі та місця для вмісту й лежить в одному файлі layouts/dashboard.html.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/#chapter", "headline": "Dashboard Architecture", "name": "Dashboard Architecture", "description": "Що вже є: шаблони й crispy-форми. Що додає ця сторінка: SaaS-дашборд — sidebar, topbar і контент у layouts/dashboard.html.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 4. Templates і Forms", "item": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/"}, {"@type": "ListItem", "position": 4, "name": "Dashboard Architecture", "item": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/#chapter", "headline": "Sidebar у Django: макет дашборда з активним пунктом меню", "name": "Sidebar у Django: макет дашборда з активним пунктом меню", "description": "Макет дашборда складається з меню збоку, верхньої панелі та місця для вмісту й лежить в одному файлі layouts/dashboard.html.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django дашборд: крок 4, шаблони, форми, меню збоку", "item": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/"}, {"@type": "ListItem", "position": 4, "name": "Sidebar у Django: макет дашборда з активним пунктом меню", "item": "https://nikoriak.dev/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Dashboard архітектура
+              Sidebar у Django: макет дашборда з активним пунктом меню
             
           </span>
         </div>
@@ -4504,9 +4504,10 @@
   
 
 
-<h1 id="dashboard-architecture">Dashboard Architecture<a class="headerlink" href="#dashboard-architecture" title="Permanent link">&para;</a></h1>
+<h1 id="sidebar-у-django-макет-дашборда-з-активним-пунктом-меню">Sidebar у Django: макет дашборда з активним пунктом меню<a class="headerlink" href="#sidebar-у-django-макет-дашборда-з-активним-пунктом-меню" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Макет дашборда складається з меню збоку, верхньої панелі та місця для вмісту й лежить в одному файлі <code>layouts/dashboard.html</code>. Активний пункт меню визначають за назвою маршруту: <code>request.resolver_match.url_name</code>.</p>
 <p>Що вже є: шаблони й crispy-форми. Що додає ця сторінка: <strong>SaaS-дашборд</strong> — sidebar, topbar і контент у <code>layouts/dashboard.html</code>.</p>
 <blockquote>
 <p><strong>SaaS Dashboard</strong> — UI-паттерн для застосунків:
@@ -4867,6 +4868,9 @@ Gmail, Notion, Linear — всі побудовані на цьому патте
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="In this step you build crispy_notes (the hello_app app). The same templates, forms and context processor live in this repository, in templates/ and…">
+        <meta name="description" content="Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Checkpoint: step 4 — Django</title>
+        <title>Django templates and forms checklist: errors and practice</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Checkpoint: step 4 — Django">
-<meta property="og:description" content="In this step you build crispy_notes (the hello_app app). The same templates, forms and context processor live in this repository, in templates/ and…">
+<meta property="og:title" content="Django templates and forms checklist: errors and practice">
+<meta property="og:description" content="Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Checkpoint: step 4 — Django">
-<meta name="twitter:description" content="In this step you build crispy_notes (the hello_app app). The same templates, forms and context processor live in this repository, in templates/ and…">
+<meta name="twitter:title" content="Django templates and forms checklist: errors and practice">
+<meta name="twitter:description" content="Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/#chapter", "headline": "Checkpoint: step 4", "name": "Checkpoint: step 4", "description": "In this step you build crispy_notes (the hello_app app). The same templates, forms and context processor live in this repository, in templates/ and…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 4. Templates and Forms", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/"}, {"@type": "ListItem", "position": 4, "name": "Checkpoint: step 4", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/#chapter", "headline": "Django templates and forms checklist: errors and practice", "name": "Django templates and forms checklist: errors and practice", "description": "Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django dashboard tutorial: templates, forms and a sidebar", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/"}, {"@type": "ListItem", "position": 4, "name": "Django templates and forms checklist: errors and practice", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/checkpoint/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Checkpoint
+              Django templates and forms checklist: errors and practice
             
           </span>
         </div>
@@ -4570,9 +4570,10 @@
   
 
 
-<h1 id="checkpoint-step-4">Checkpoint: step 4<a class="headerlink" href="#checkpoint-step-4" title="Permanent link">&para;</a></h1>
+<h1 id="django-templates-and-forms-checklist-errors-and-practice">Django templates and forms checklist: errors and practice<a class="headerlink" href="#django-templates-and-forms-checklist-errors-and-practice" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Step 4 is done if the list page is built from three templates, the menu is on every page with no code in the view, and the form has Bootstrap classes. Below are real output, common errors, practice and questions.</p>
 <h2 id="check">Check that the step works<a class="headerlink" href="#check" title="Permanent link">&para;</a></h2>
 <p>In this step you build <code>crispy_notes</code> (the <code>hello_app</code> app). The same templates, forms and context processor live in this repository, in <code>templates/</code> and <code>notes_app/</code>, so compare your work against them. Real output on this repository (PostgreSQL 16, <code>DATABASE_URL</code> set):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ python manage.py check
@@ -4876,6 +4877,9 @@
 
 
 
+
+  
+  
 
 
 

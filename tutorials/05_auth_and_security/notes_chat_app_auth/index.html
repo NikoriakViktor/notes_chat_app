@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному crispy_notes_project. Що додає ця сторінка: те саме в notes_chat_app — Docker…">
+        <meta name="description" content="Як зробити реєстрацію в Django: view з UserCreationForm, автоматичний вхід, шаблон і адреси. Код із застосунку, що працює в Docker.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Notes Chat App Auth — Специфіка проєкту — Django</title>
+        <title>Реєстрація користувачів у Django: UserCreationForm і login</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Notes Chat App Auth — Специфіка проєкту — Django">
-<meta property="og:description" content="Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному crispy_notes_project. Що додає ця сторінка: те саме в notes_chat_app — Docker…">
+<meta property="og:title" content="Реєстрація користувачів у Django: UserCreationForm і login">
+<meta property="og:description" content="Як зробити реєстрацію в Django: view з UserCreationForm, автоматичний вхід, шаблон і адреси. Код із застосунку, що працює в Docker.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Notes Chat App Auth — Специфіка проєкту — Django">
-<meta name="twitter:description" content="Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному crispy_notes_project. Що додає ця сторінка: те саме в notes_chat_app — Docker…">
+<meta name="twitter:title" content="Реєстрація користувачів у Django: UserCreationForm і login">
+<meta name="twitter:description" content="Як зробити реєстрацію в Django: view з UserCreationForm, автоматичний вхід, шаблон і адреси. Код із застосунку, що працює в Docker.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/#chapter", "headline": "Notes Chat App Auth — Специфіка проєкту", "name": "Notes Chat App Auth — Специфіка проєкту", "description": "Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному crispy_notes_project. Що додає ця сторінка: те саме в notes_chat_app — Docker…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 5. Auth і Безпека", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Notes Chat App Auth — Специфіка проєкту", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/#chapter", "headline": "Реєстрація користувачів у Django: UserCreationForm і login", "name": "Реєстрація користувачів у Django: UserCreationForm і login", "description": "Як зробити реєстрацію в Django: view з UserCreationForm, автоматичний вхід, шаблон і адреси. Код із застосунку, що працює в Docker.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Вхід користувачів у Django: крок 5, права, групи, паролі", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Реєстрація користувачів у Django: UserCreationForm і login", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/notes_chat_app_auth/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              notes_chat_app Auth
+              Реєстрація користувачів у Django: UserCreationForm і login
             
           </span>
         </div>
@@ -4580,9 +4580,10 @@
   
 
 
-<h1 id="notes-chat-app-auth--специфіка-проєкту">Notes Chat App Auth — Специфіка проєкту<a class="headerlink" href="#notes-chat-app-auth--специфіка-проєкту" title="Permanent link">&para;</a></h1>
+<h1 id="реєстрація-користувачів-у-django-usercreationform-і-login">Реєстрація користувачів у Django: UserCreationForm і login<a class="headerlink" href="#реєстрація-користувачів-у-django-usercreationform-і-login" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Сторінки реєстрації в <code>django.contrib.auth.urls</code> немає, її пишуть самі. Візьми <code>UserCreationForm</code>, перевір <code>is_valid()</code>, збережи користувача через <code>form.save()</code> і одразу впусти його функцією <code>login()</code>.</p>
 <p>Що вже є: вхід, захист від IDOR, групи й налаштування — на навчальному <code>crispy_notes_project</code>. Що додає ця сторінка: <strong>те саме в <code>notes_chat_app</code></strong> — Docker, <code>DATABASE_URL</code>, реєстрація й URL-конфігурація. Звідси маршрут далі йде на цьому застосунку.</p>
 <blockquote>
 <p>Ця глава описує деталі реалізації автентифікації специфічно для <code>notes_chat_app</code> —
@@ -5023,6 +5024,9 @@ production-like стеку з Docker, PostgreSQL, Redis і WebSocket чатом.
 
 
 
+
+  
+  
 
 
 

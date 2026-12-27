@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: / and /about/ answer with HttpResponse, and the notes are in a table and visible in the admin. What this page adds: a template, an…">
+        <meta name="description" content="Your first Django template: the templates folder, render(), a for loop and variables. The full path of data from a database table to an HTML page.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Templates — Django</title>
+        <title>Django template example: show database data in HTML</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Templates — Django">
-<meta property="og:description" content="What you already have: / and /about/ answer with HttpResponse, and the notes are in a table and visible in the admin. What this page adds: a template, an…">
+<meta property="og:title" content="Django template example: show database data in HTML">
+<meta property="og:description" content="Your first Django template: the templates folder, render(), a for loop and variables. The full path of data from a database table to an HTML page.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Templates — Django">
-<meta name="twitter:description" content="What you already have: / and /about/ answer with HttpResponse, and the notes are in a table and visible in the admin. What this page adds: a template, an…">
+<meta name="twitter:title" content="Django template example: show database data in HTML">
+<meta name="twitter:description" content="Your first Django template: the templates folder, render(), a for loop and variables. The full path of data from a database table to an HTML page.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/#chapter", "headline": "Templates", "name": "Templates", "description": "What you already have: / and /about/ answer with HttpResponse, and the notes are in a table and visible in the admin. What this page adds: a template, an…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 1. Hello Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "Templates", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/#chapter", "headline": "Django template example: show database data in HTML", "name": "Django template example: show database data in HTML", "description": "Your first Django template: the templates folder, render(), a for loop and variables. The full path of data from a database table to an HTML page.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django first app tutorial: a page, a model and the admin", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "Django template example: show database data in HTML", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/templates/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Templates
+              Django template example: show database data in HTML
             
           </span>
         </div>
@@ -4532,9 +4532,10 @@
   
 
 
-<h1 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h1>
+<h1 id="django-template-example-show-database-data-in-html">Django template example: show database data in HTML<a class="headerlink" href="#django-template-example-show-database-data-in-html" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Put an HTML file in <code>hello_app/templates/hello_app/</code>, then call <code>render()</code> in the view and pass a dictionary with the data. In the template the loop <code>{% for note in notes %}</code> prints every note, and <code>{{ note.title }}</code> prints its title.</p>
 <p>What you already have: <code>/</code> and <code>/about/</code> answer with <code>HttpResponse</code>, and the notes are in a table and visible in the admin. What this page adds: <strong>a template</strong>, an HTML file that <code>render()</code> fills with data, and the <code>/notes/</code> page. It reads the <code>Note</code> model from the previous page, <a href="../admin/">Django Admin</a> (steps B1–B4). If <code>/notes/</code> fails with <code>OperationalError</code>, there is no table yet: go back to step B4.</p>
 <blockquote>
 <p><code>HttpResponse("text")</code> is the simplest response.
@@ -4761,6 +4762,9 @@ In <strong>Step 4 (Templates and Forms)</strong> you will build:</p>
 
 
 
+
+  
+  
 
 
 

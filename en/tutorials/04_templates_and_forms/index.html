@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is…">
+        <meta name="description" content="In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Step 4. Templates and Forms — Django</title>
+        <title>Django dashboard tutorial: templates, forms and a sidebar</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Step 4. Templates and Forms — Django">
-<meta property="og:description" content="Where we are in the story. Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is…">
+<meta property="og:title" content="Django dashboard tutorial: templates, forms and a sidebar">
+<meta property="og:description" content="In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Step 4. Templates and Forms — Django">
-<meta name="twitter:description" content="Where we are in the story. Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is…">
+<meta name="twitter:title" content="Django dashboard tutorial: templates, forms and a sidebar">
+<meta name="twitter:description" content="In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/#chapter", "headline": "Step 4. Templates and Forms", "name": "Step 4. Templates and Forms", "description": "Where we are in the story. Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 4. Templates and Forms", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/#chapter", "headline": "Django dashboard tutorial: templates, forms and a sidebar", "name": "Django dashboard tutorial: templates, forms and a sidebar", "description": "In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django dashboard tutorial: templates, forms and a sidebar", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/04_templates_and_forms/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django dashboard tutorial: templates, forms and a sidebar
             
           </span>
         </div>
@@ -4335,9 +4335,10 @@
   
 
 
-<h1 id="step-4-templates-and-forms">Step 4. Templates and Forms<a class="headerlink" href="#step-4-templates-and-forms" title="Permanent link">&para;</a></h1>
+<h1 id="django-dashboard-tutorial-templates-forms-and-a-sidebar">Django dashboard tutorial: templates, forms and a sidebar<a class="headerlink" href="#django-dashboard-tutorial-templates-forms-and-a-sidebar" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In step 4 the application becomes convenient on a phone and a computer: a shared page layout, a sidebar with notebooks and tags, and forms with crispy-forms. The logic in services does not change.</p>
 <p><strong>Where we are in the story.</strong> Dmytro adds notes mostly from his phone: in a queue, on a minibus. A form with new fields (notebook, tags, priority) is awkward on a small screen, and the lists of notebooks and tags for the menu have to be passed from every view. So he builds a responsive dashboard with a sidebar and assembles the forms with crispy-forms.</p>
 <blockquote>
 <p><strong>Tutorial project:</strong> <code>crispy_notes</code> — a standalone application on SQLite, without authentication.
@@ -4448,6 +4449,9 @@ This is the fourth step of the evolution: we build a SaaS Dashboard with 3-level
 
 
 
+
+  
+  
 
 
 

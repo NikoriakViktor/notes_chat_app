@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: login, logout and the session. What this page adds: passwords — resetting and changing them, and how Django stores them (PBKDF2).">
+        <meta name="description" content="Password reset in Django: ready URLs, five templates, email settings and why the letter does not arrive. How PBKDF2 stores passwords.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Password Security — Resetting and Changing a Password</title>
+        <title>Django password reset by email: templates and settings</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Password Security — Resetting and Changing a Password">
-<meta property="og:description" content="What you already have: login, logout and the session. What this page adds: passwords — resetting and changing them, and how Django stores them (PBKDF2).">
+<meta property="og:title" content="Django password reset by email: templates and settings">
+<meta property="og:description" content="Password reset in Django: ready URLs, five templates, email settings and why the letter does not arrive. How PBKDF2 stores passwords.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Password Security — Resetting and Changing a Password">
-<meta name="twitter:description" content="What you already have: login, logout and the session. What this page adds: passwords — resetting and changing them, and how Django stores them (PBKDF2).">
+<meta name="twitter:title" content="Django password reset by email: templates and settings">
+<meta name="twitter:description" content="Password reset in Django: ready URLs, five templates, email settings and why the letter does not arrive. How PBKDF2 stores passwords.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/#chapter", "headline": "Password Security — Resetting and Changing a Password", "name": "Password Security — Resetting and Changing a Password", "description": "What you already have: login, logout and the session. What this page adds: passwords — resetting and changing them, and how Django stores them (PBKDF2).", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 5. Auth and Security", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Password Security — Resetting and Changing a Password", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/#chapter", "headline": "Django password reset by email: templates and settings", "name": "Django password reset by email: templates and settings", "description": "Password reset in Django: ready URLs, five templates, email settings and why the letter does not arrive. How PBKDF2 stores passwords.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django authentication tutorial: login, groups and passwords", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Django password reset by email: templates and settings", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/password_security/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Password Security
+              Django password reset by email: templates and settings
             
           </span>
         </div>
@@ -4900,9 +4900,10 @@
   
 
 
-<h1 id="password-security--resetting-and-changing-a-password">Password Security — Resetting and Changing a Password<a class="headerlink" href="#password-security--resetting-and-changing-a-password" title="Permanent link">&para;</a></h1>
+<h1 id="django-password-reset-by-email-templates-and-settings">Django password reset by email: templates and settings<a class="headerlink" href="#django-password-reset-by-email-templates-and-settings" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Password reset is already in Django: include <code>include('django.contrib.auth.urls')</code>, add the templates and set up email. The user gets a letter with a one-time link that works for three days. Passwords themselves are stored as a PBKDF2 hash.</p>
 <p>What you already have: login, logout and the session. What this page adds: <strong>passwords</strong> — resetting and changing them, and how Django stores them (PBKDF2).</p>
 <blockquote>
 <p>Django provides a <strong>complete password management system "out of the box"</strong> through <code>django.contrib.auth</code>.
@@ -5388,6 +5389,9 @@ POST requires a CSRF token → it cannot be performed from another site.</p>
 
 
 
+
+  
+  
 
 
 

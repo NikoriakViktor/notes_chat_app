@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: Python and a terminal (Step 0 — Environment). What this page adds: a virtual environment, Django installed, and the first run of…">
+        <meta name="description" content="Install Django step by step: virtual environment, pip, startproject, migrations, runserver and startapp. Which Python version Django 5.2 needs.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Environment and First Run — Django</title>
+        <title>How to install Django and create a project: venv, startproject</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Environment and First Run — Django">
-<meta property="og:description" content="What you already have: Python and a terminal (Step 0 — Environment). What this page adds: a virtual environment, Django installed, and the first run of…">
+<meta property="og:title" content="How to install Django and create a project: venv, startproject">
+<meta property="og:description" content="Install Django step by step: virtual environment, pip, startproject, migrations, runserver and startapp. Which Python version Django 5.2 needs.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Environment and First Run — Django">
-<meta name="twitter:description" content="What you already have: Python and a terminal (Step 0 — Environment). What this page adds: a virtual environment, Django installed, and the first run of…">
+<meta name="twitter:title" content="How to install Django and create a project: venv, startproject">
+<meta name="twitter:description" content="Install Django step by step: virtual environment, pip, startproject, migrations, runserver and startapp. Which Python version Django 5.2 needs.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/#chapter", "headline": "Environment and first run", "name": "Environment and first run", "description": "What you already have: Python and a terminal (Step 0 — Environment). What this page adds: a virtual environment, Django installed, and the first run of…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 1. Hello Django", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "Environment and first run", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/#chapter", "headline": "How to install Django and create a project: venv, startproject", "name": "How to install Django and create a project: venv, startproject", "description": "Install Django step by step: virtual environment, pip, startproject, migrations, runserver and startapp. Which Python version Django 5.2 needs.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django first app tutorial: a page, a model and the admin", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/"}, {"@type": "ListItem", "position": 4, "name": "How to install Django and create a project: venv, startproject", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/01_hello_django/environment/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Environment and First Run
+              How to install Django and create a project: venv, startproject
             
           </span>
         </div>
@@ -4590,9 +4590,10 @@
   
 
 
-<h1 id="environment-and-first-run">Environment and first run<a class="headerlink" href="#environment-and-first-run" title="Permanent link">&para;</a></h1>
+<h1 id="how-to-install-django-and-create-a-project-venv-startproject">How to install Django and create a project: venv, startproject<a class="headerlink" href="#how-to-install-django-and-create-a-project-venv-startproject" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Create a virtual environment with <code>python -m venv venv</code>, activate it and run <code>pip install "django&gt;=5.2,&lt;6"</code>. Then <code>django-admin startproject</code> creates the project, and <code>python manage.py runserver</code> opens it at <code>http://localhost:8000/</code>.</p>
 <p>What you already have: Python and a terminal (<a href="../../../00_getting_started/local_setup/">Step 0 — Environment</a>). What this page adds: <strong>a virtual environment, Django installed, and the first run</strong> of the empty <code>hello_project</code>.</p>
 <blockquote>
 <p><strong>Python and Django compatibility:</strong></p>
@@ -4606,19 +4607,19 @@
 </thead>
 <tbody>
 <tr>
-<td>3.10 – 3.13</td>
-<td>5.1.x or 5.2.x</td>
-<td>A stable pair</td>
+<td>3.10 – 3.14</td>
+<td>5.2 LTS</td>
+<td>The book is written for this version; security fixes until April 2028</td>
 </tr>
 <tr>
-<td>3.14+</td>
-<td>5.2+ only</td>
-<td>5.1 does not support Python 3.14</td>
+<td>3.12 – 3.14</td>
+<td>6.0</td>
+<td>A newer version</td>
 </tr>
 <tr>
-<td>3.9</td>
-<td>4.2.x (LTS)</td>
-<td>Old, but still supported</td>
+<td>3.12 – 3.15</td>
+<td>6.1</td>
+<td>The newest version; <code>pip install django</code> without a number installs 6.1</td>
 </tr>
 </tbody>
 </table>
@@ -4661,11 +4662,11 @@ Forgot to activate it? <code>pip install django</code> will install into the sys
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Upgrade pip (recommended)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Install Django (latest stable)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>pip<span class="w"> </span>install<span class="w"> </span>django
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Install Django 5.2, as in the book</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"django&gt;=5.2,&lt;6"</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Or a specific version:</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">django</span><span class="o">==</span><span class="m">5</span>.2.2
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Without a number pip installs the newest version (now 6.1):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># pip install django</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Save the dependencies to requirements.txt</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
@@ -4843,7 +4844,7 @@ Without this:</p>
 <a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
 <a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1"># 2. Install Django</span>
 <a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># or: pip install django</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># or: pip install "django&gt;=5.2,&lt;6"</span>
 <a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
 <a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="c1"># 3. Create the project (the dot matters!)</span>
 <a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>django-admin<span class="w"> </span>startproject<span class="w"> </span>hello_project<span class="w"> </span>.
@@ -4872,6 +4873,9 @@ Without this:</p>
 
 
 
+
+  
+  
 
 
 

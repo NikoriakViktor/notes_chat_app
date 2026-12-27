@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: модель Note, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: власний CRUD для користувачів — форма на основі…">
+        <meta name="description" content="Для CRUD у Django потрібні форма ModelForm, функції для списку, створення, зміни й видалення та їхні адреси в urls.py.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>ModelForm і CRUD — Django</title>
+        <title>Django CRUD приклад: ModelForm, views, шаблони Bootstrap</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="ModelForm і CRUD — Django">
-<meta property="og:description" content="Що вже є: модель Note, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: власний CRUD для користувачів — форма на основі…">
+<meta property="og:title" content="Django CRUD приклад: ModelForm, views, шаблони Bootstrap">
+<meta property="og:description" content="Для CRUD у Django потрібні форма ModelForm, функції для списку, створення, зміни й видалення та їхні адреси в urls.py.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ModelForm і CRUD — Django">
-<meta name="twitter:description" content="Що вже є: модель Note, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: власний CRUD для користувачів — форма на основі…">
+<meta name="twitter:title" content="Django CRUD приклад: ModelForm, views, шаблони Bootstrap">
+<meta name="twitter:description" content="Для CRUD у Django потрібні форма ModelForm, функції для списку, створення, зміни й видалення та їхні адреси в urls.py.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/#chapter", "headline": "ModelForm і CRUD", "name": "ModelForm і CRUD", "description": "Що вже є: модель Note, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: власний CRUD для користувачів — форма на основі…", "url": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 2. Bootstrap Notes", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/"}, {"@type": "ListItem", "position": 4, "name": "ModelForm і CRUD", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/#chapter", "headline": "Django CRUD приклад: ModelForm, views, шаблони Bootstrap", "name": "Django CRUD приклад: ModelForm, views, шаблони Bootstrap", "description": "Для CRUD у Django потрібні форма ModelForm, функції для списку, створення, зміни й видалення та їхні адреси в urls.py.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django CRUD з Bootstrap 5: крок 2, застосунок нотаток", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/"}, {"@type": "ListItem", "position": 4, "name": "Django CRUD приклад: ModelForm, views, шаблони Bootstrap", "item": "https://nikoriak.dev/notes_chat_app/tutorials/02_first_model/modelform_and_crud/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ModelForm і CRUD
+              Django CRUD приклад: ModelForm, views, шаблони Bootstrap
             
           </span>
         </div>
@@ -5084,9 +5084,10 @@
   
 
 
-<h1 id="modelform-і-crud">ModelForm і CRUD<a class="headerlink" href="#modelform-і-crud" title="Permanent link">&para;</a></h1>
+<h1 id="django-crud-приклад-modelform-views-шаблони-bootstrap">Django CRUD приклад: ModelForm, views, шаблони Bootstrap<a class="headerlink" href="#django-crud-приклад-modelform-views-шаблони-bootstrap" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Для CRUD у Django потрібні форма <code>ModelForm</code>, функції для списку, створення, зміни й видалення та їхні адреси в <code>urls.py</code>. Після успішного POST роби <code>redirect</code>, щоб оновлення сторінки не створило запис удруге.</p>
 <p>Що вже є: модель <code>Note</code>, міграції й адмінка, де Дмитро вже додав кілька нотаток. Що додає ця сторінка: <strong>власний CRUD для користувачів</strong> — форма на основі моделі, створення, редагування й видалення з Bootstrap-шаблонами.</p>
 <blockquote>
 <p>На цій сторінці ти побудуєш повноцінний CRUD для <code>Note</code>:
@@ -6043,6 +6044,9 @@ Flash-повідомлення і Bootstrap-шаблони.</p>
 
 
 
+
+  
+  
 
 
 

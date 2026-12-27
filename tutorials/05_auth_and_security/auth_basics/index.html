@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: вхід і сесія — як Django дізнається, хто прийшов.">
+        <meta name="description" content="Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає request.user.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Auth Basics — Автентифікація vs Авторизація</title>
+        <title>Django login_required і request.user: як працює вхід</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Auth Basics — Автентифікація vs Авторизація">
-<meta property="og:description" content="Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: вхід і сесія — як Django дізнається, хто прийшов.">
+<meta property="og:title" content="Django login_required і request.user: як працює вхід">
+<meta property="og:description" content="Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає request.user.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Auth Basics — Автентифікація vs Авторизація">
-<meta name="twitter:description" content="Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: вхід і сесія — як Django дізнається, хто прийшов.">
+<meta name="twitter:title" content="Django login_required і request.user: як працює вхід">
+<meta name="twitter:description" content="Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає request.user.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/#chapter", "headline": "Auth Basics — Автентифікація vs Авторизація", "name": "Auth Basics — Автентифікація vs Авторизація", "description": "Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: вхід і сесія — як Django дізнається, хто прийшов.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero — Шлях від нуля до production", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Крок 5. Auth і Безпека", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Auth Basics — Автентифікація vs Авторизація", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/#chapter", "headline": "Django login_required і request.user: як працює вхід", "name": "Django login_required і request.user: як працює вхід", "description": "Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає request.user.", "url": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial українською: 10 кроків від нуля до деплою", "item": "https://nikoriak.dev/notes_chat_app/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Вхід користувачів у Django: крок 5, права, групи, паролі", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/"}, {"@type": "ListItem", "position": 4, "name": "Django login_required і request.user: як працює вхід", "item": "https://nikoriak.dev/notes_chat_app/tutorials/05_auth_and_security/auth_basics/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Auth Basics та Sessions
+              Django login_required і request.user: як працює вхід
             
           </span>
         </div>
@@ -4590,9 +4590,10 @@
   
 
 
-<h1 id="auth-basics--автентифікація-vs-авторизація">Auth Basics — Автентифікація vs Авторизація<a class="headerlink" href="#auth-basics--автентифікація-vs-авторизація" title="Permanent link">&para;</a></h1>
+<h1 id="django-login_required-і-requestuser-як-працює-вхід">Django login_required і request.user: як працює вхід<a class="headerlink" href="#django-login_required-і-requestuser-як-працює-вхід" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Після входу Django зберігає в cookie ключ сесії, а middleware за ним визначає <code>request.user</code>. Декоратор <code>@login_required</code> пускає на сторінку лише тих, хто ввійшов, решту перенаправляє на сторінку входу.</p>
 <p>Що вже є: дашборд із CRUD нотаток із Кроку 4 — але без входу, тож кожен бачить усе. Що додає ця сторінка: <strong>вхід і сесія</strong> — як Django дізнається, хто прийшов.</p>
 <blockquote>
 <p><strong>Головне питання:</strong> Хто ти і що тобі можна?</p>
@@ -4828,6 +4829,9 @@ Django відповідає на них через дві різні систе�
 
 
 
+
+  
+  
 
 
 

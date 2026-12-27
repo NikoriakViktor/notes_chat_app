@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="After designing the domain (Steps 0–3), it is time to write code. models.py is the Python representation of the ER schema you have already drawn.">
+        <meta name="description" content="Write models from a ready schema: one class for a table, a ForeignKey or ManyToManyField for a relation, __str__ for the name and Meta for the order.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Django Models and ORM</title>
+        <title>Django models.py example: related models and ORM queries</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Django Models and ORM">
-<meta property="og:description" content="After designing the domain (Steps 0–3), it is time to write code. models.py is the Python representation of the ER schema you have already drawn.">
+<meta property="og:title" content="Django models.py example: related models and ORM queries">
+<meta property="og:description" content="Write models from a ready schema: one class for a table, a ForeignKey or ManyToManyField for a relation, __str__ for the name and Meta for the order.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Django Models and ORM">
-<meta name="twitter:description" content="After designing the domain (Steps 0–3), it is time to write code. models.py is the Python representation of the ER schema you have already drawn.">
+<meta name="twitter:title" content="Django models.py example: related models and ORM queries">
+<meta name="twitter:description" content="Write models from a ready schema: one class for a table, a ForeignKey or ManyToManyField for a relation, __str__ for the name and Meta for the order.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/#chapter", "headline": "Django models", "name": "Django models", "description": "After designing the domain (Steps 0–3), it is time to write code. models.py is the Python representation of the ER schema you have already drawn.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 3. CRUD and architecture", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "Django models", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/#chapter", "headline": "Django models.py example: related models and ORM queries", "name": "Django models.py example: related models and ORM queries", "description": "Write models from a ready schema: one class for a table, a ForeignKey or ManyToManyField for a relation, __str__ for the name and Meta for the order.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django project architecture tutorial: models to PostgreSQL", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/"}, {"@type": "ListItem", "position": 4, "name": "Django models.py example: related models and ORM queries", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/03_crud_and_architecture/models/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django Models and ORM
+              Django models.py example: related models and ORM queries
             
           </span>
         </div>
@@ -4574,9 +4574,10 @@
   
 
 
-<h1 id="django-models">Django models<a class="headerlink" href="#django-models" title="Permanent link">&para;</a></h1>
+<h1 id="django-modelspy-example-related-models-and-orm-queries">Django models.py example: related models and ORM queries<a class="headerlink" href="#django-modelspy-example-related-models-and-orm-queries" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Write models from a ready schema: one class for a table, a <code>ForeignKey</code> or <code>ManyToManyField</code> for a relation, <code>__str__</code> for the name and <code>Meta</code> for the order. Here is the full <code>models.py</code> of a notes application and ORM queries to it.</p>
 <blockquote>
 <p>After designing the domain (Steps 0–3), it is time to write code.
 <code>models.py</code> is the <strong>Python representation of the ER schema</strong> you have already drawn.</p>
@@ -4919,6 +4920,9 @@ In addition, <code>notes_chat_app.Note</code> has a <code>group = ForeignKey(Gro
 
 
 
+
+  
+  
 
 
 

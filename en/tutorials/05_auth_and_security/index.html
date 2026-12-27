@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. His mother Olena saw the app and asked: &quot;Can I keep my shopping list there too?&quot; Taras wants in as well, for the shared notes…">
+        <meta name="description" content="In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Step 5. Auth and Security — Django</title>
+        <title>Django authentication tutorial: login, groups and passwords</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Step 5. Auth and Security — Django">
-<meta property="og:description" content="Where we are in the story. His mother Olena saw the app and asked: &quot;Can I keep my shopping list there too?&quot; Taras wants in as well, for the shared notes…">
+<meta property="og:title" content="Django authentication tutorial: login, groups and passwords">
+<meta property="og:description" content="In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Step 5. Auth and Security — Django">
-<meta name="twitter:description" content="Where we are in the story. His mother Olena saw the app and asked: &quot;Can I keep my shopping list there too?&quot; Taras wants in as well, for the shared notes…">
+<meta name="twitter:title" content="Django authentication tutorial: login, groups and passwords">
+<meta name="twitter:description" content="In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/#chapter", "headline": "Step 5. Auth and Security", "name": "Step 5. Auth and Security", "description": "Where we are in the story. His mother Olena saw the app and asked: \"Can I keep my shopping list there too?\" Taras wants in as well, for the shared notes…", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Zero to Hero: the path from zero to production", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Step 5. Auth and Security", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/#chapter", "headline": "Django authentication tutorial: login, groups and passwords", "name": "Django authentication tutorial: login, groups and passwords", "description": "In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group.", "url": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django tutorial for beginners: 10 steps from zero to deploy", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Django authentication tutorial: login, groups and passwords", "item": "https://nikoriak.dev/notes_chat_app/en/tutorials/05_auth_and_security/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Django authentication tutorial: login, groups and passwords
             
           </span>
         </div>
@@ -4322,9 +4322,10 @@
   
 
 
-<h1 id="step-5-auth-and-security">Step 5. Auth and Security<a class="headerlink" href="#step-5-auth-and-security" title="Permanent link">&para;</a></h1>
+<h1 id="django-authentication-tutorial-login-groups-and-passwords">Django authentication tutorial: login, groups and passwords<a class="headerlink" href="#django-authentication-tutorial-login-groups-and-passwords" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In step 5 every user logs in under their own name and sees only their own notes, plus shared ones through a group. We also add a password reset, security settings and registration in the <code>notes_chat_app</code> application.</p>
 <p><strong>Where we are in the story.</strong> His mother Olena saw the app and asked: "Can I keep my shopping list there too?" Taras wants in as well, for the shared notes of their group. Now the app has several people, and each one must see only their own data: his mother's list must not open from someone else's link, and shared things must be visible only to group members. This is where sign-in, protecting objects from IDOR, and groups based on Django's <code>Group</code> come in.</p>
 <blockquote>
 <p>This step covers two projects: <strong>crispy_notes_project</strong> (Steps 1–6) and <strong>notes_chat_app</strong> (Steps 7–11).
@@ -4426,6 +4427,9 @@ The second is a production-like stack with Docker, PostgreSQL, Redis, Group shar
 
 
 
+
+  
+  
 
 
 
