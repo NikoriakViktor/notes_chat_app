@@ -1,4 +1,11 @@
-# pytest: short tests, fixtures, and pytest-django
+---
+title: "Pytest fixtures, parametrize and pytest-django explained"
+description: "pytest runs test_… functions with a plain assert and shows in detail what did not match."
+---
+
+# Pytest fixtures, parametrize and pytest-django explained
+
+**In short.** pytest runs `test_…` functions with a plain `assert` and shows in detail what did not match. Fixtures prepare shared data, `@pytest.mark.parametrize` checks many cases, and `@pytest.mark.django_db` gives access to the Django database.
 
 What you already have: tests with `unittest`, `setUp()` and the assert methods. What this page adds: **pytest** — shorter syntax, fixtures, parametrization and connecting it to Django with `pytest-django`.
 

@@ -1,4 +1,11 @@
-# Testing Strategy
+---
+title: "Рівні тестування Django: unit, integration, consumer, E2E"
+description: "У Django-проєкті є чотири рівні тестів: unit для моделей і сервісів, integration для сторінок через test client, окремі тести для WebSocket consumers і E2E у браузері."
+---
+
+# Рівні тестування Django: unit, integration, consumer, E2E
+
+**Коротко.** У Django-проєкті є чотири рівні тестів: unit для моделей і сервісів, integration для сторінок через test client, окремі тести для WebSocket consumers і E2E у браузері. Обирай найнижчий рівень, на якому видно помилку.
 
 > Testing pyramid допомагає вибрати правильний рівень перевірки.
 

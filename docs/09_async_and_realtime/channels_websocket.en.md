@@ -1,4 +1,11 @@
-# Channels and WebSocket
+---
+title: "Django Channels and WebSocket: group chat, Redis, security"
+description: "A WebSocket keeps the connection open, so the server can send new messages by itself."
+---
+
+# Django Channels and WebSocket: group chat, Redis, security
+
+**In short.** A WebSocket keeps the connection open, so the server can send new messages by itself. In Django a Consumer from the Channels library handles it, and a Redis channel layer passes a message to the whole group, even between processes.
 
 What you already have: the event loop, ASGI, async views and `sync_to_async`. What this page adds: **WebSocket and Django Channels** — a long-lived connection over which the server itself sends his mother's "I've already bought the milk" to everyone in the group. The chat is built step by step in [Step 7](../tutorials/07_async_django/index.md).
 
@@ -6,10 +13,10 @@ What you already have: the event loop, ASGI, async views and `sync_to_async`. Wh
 
 ## What you will learn
 
-- the basic mental model of the topic;
-- how the topic works in Django;
-- where to see it in the final project;
-- how to check that the understanding is not just theoretical.
+- what path a message takes from the browser to the whole group;
+- why you need a channel layer and when `InMemoryChannelLayer` is enough;
+- why a WebSocket has no CSRF protection and what to check instead;
+- how to close the chat for someone who has been removed from the group.
 
 ## Prerequisites
 

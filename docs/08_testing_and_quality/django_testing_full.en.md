@@ -1,4 +1,11 @@
-# Testing a Django application: the complete reference
+---
+title: "Django testing tutorial: TestCase, test client, views, forms"
+description: "Run Django tests with python manage.py test. The command creates a separate test database, so your real data does not change."
+---
+
+# Django testing tutorial: TestCase, test client, views, forms
+
+**In short.** Run Django tests with `python manage.py test`. The command creates a separate test database, so your real data does not change. `TestCase` rolls back the changes after each test, and `self.client` sends requests to pages without a browser.
 
 What you already have: `unittest` and `pytest` on plain functions. What this page adds: **Django's `TestCase`** — a separate test database, the test `Client`, and checks for models, forms, views and permissions (User A does not see User B's notes). The sections on mocks and Selenium are short here; each has its own page next.
 

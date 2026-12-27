@@ -1,4 +1,11 @@
-# 05 — Async ORM: why an async view does not make the database asynchronous
+---
+title: "Django async ORM: aget, async for, SynchronousOnlyOperation"
+description: "Why the ORM raises SynchronousOnlyOperation in an async view and how to fix it: aget, acount, asave, async for. A replacement table and limits."
+---
+
+# Django async ORM: aget, async for, SynchronousOnlyOperation
+
+**In short.** A plain `Note.objects.get()` inside `async def` raises `SynchronousOnlyOperation`. Use the methods that start with `a`: `aget()`, `acount()`, `asave()`, and go through a list with `async for`. `filter()` is safe because it runs no SQL itself.
 
 ## Why this matters
 

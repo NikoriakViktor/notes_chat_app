@@ -1,4 +1,11 @@
-# CI/CD and GitHub Actions: automated testing of a Django project
+---
+title: "GitHub Actions for Django: a Python CI/CD pipeline example"
+description: "CI/CD means automatic checks and delivery after every change. A GitHub Actions workflow for Django explained line by line, with common errors."
+---
+
+# GitHub Actions for Django: a Python CI/CD pipeline example
+
+**In short.** CI/CD means that code is checked and delivered automatically after every change. In GitHub Actions a file in `.github/workflows/` describes it: when to run, which Python version to use and which commands to execute, for example `python manage.py test`.
 
 What you already have: tests from models to Selenium that you run by hand. What this page adds: **CI/CD and GitHub Actions** — the same tests run automatically on every `git push`.
 

@@ -1,4 +1,11 @@
-# Continuous Integration
+---
+title: "Continuous Integration: які тести запускає GitHub Actions"
+description: "Continuous Integration запускає перевірки після push або pull request, без участі людини."
+---
+
+# Continuous Integration: які тести запускає GitHub Actions
+
+**Коротко.** Continuous Integration запускає перевірки після `push` або pull request, без участі людини. У цьому проєкті GitHub Actions має два завдання: unit, integration і consumer тести та окремо Selenium у браузері.
 
 > CI запускає checks автоматично після push або pull request.
 

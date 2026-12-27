@@ -1,9 +1,11 @@
 ---
-title: "What is ASGI: how Django runs async code"
-description: "What ASGI is and how it works in Django: the request lifecycle, async views, asgi.py, Uvicorn and Daphne, and why Gunicorn alone is not enough."
+title: "ASGI vs WSGI: the difference and how Django runs async code"
+description: "WSGI handles one request in one thread, ASGI supports async views, WebSocket and streaming. How asgi.py works and when to pick Uvicorn or Daphne."
 ---
 
-# 03 — WSGI and ASGI: how Django got async support
+# ASGI vs WSGI: the difference and how Django runs async code
+
+**In short.** WSGI handles one request in one thread and cannot hold a WebSocket. ASGI is the asynchronous standard: it supports async views, long connections and streaming responses. It needs a server such as Uvicorn, Daphne or Hypercorn.
 
 ## Why this matters
 

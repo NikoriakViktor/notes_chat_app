@@ -1,4 +1,11 @@
-# Practice project: testing notes_chat_app from model to Selenium
+---
+title: "Django unit test example: from models to Selenium and CI"
+description: "We test one notes application completely: the model, the form, the URL, the page, the owner's rights, a service with a mocked email and a browser scenario."
+---
+
+# Django unit test example: from models to Selenium and CI
+
+**In short.** We test one notes application completely: the model, the form, the URL, the page, the owner's rights, a service with a mocked email and a browser scenario. At the end we measure coverage and run all the tests in GitHub Actions.
 
 What you already have: separate tools: `TestCase`, mocks, fixtures, Selenium, CI. What this page adds: **one end-to-end route** for testing a notes app, where they all work together.
 

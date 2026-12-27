@@ -1,4 +1,11 @@
-# 07 — Async HTTP Clients: making external requests the right way
+---
+title: "httpx AsyncClient vs aiohttp vs requests in Django"
+description: "requests blocks the event loop in an async view. How to use httpx.AsyncClient, send several requests with gather and compare it with aiohttp."
+---
+
+# httpx AsyncClient vs aiohttp vs requests in Django
+
+**In short.** `requests` blocks the event loop, so in an async view use `httpx.AsyncClient`: its API is almost the same. `asyncio.gather()` sends several requests at once, and the page waits only as long as the slowest of them.
 
 ## Why this matters
 
@@ -65,7 +72,7 @@ If the external API takes 3 seconds to respond, your whole server is frozen for 
 | Mode | Sync only | Sync and async | Async only |
 | API similarity | — | Almost identical to `requests` | Its own API |
 | ASGI compatibility | ❌ Blocks the event loop | ✅ Full | ✅ Full |
-| HTTP/2 | ❌ | ✅ | Partial |
+| HTTP/2 | ❌ | ✅ | ❌ |
 | Migration effort | — | Minimal | Requires learning |
 | Recommendation | Legacy WSGI apps | Modern ASGI Django | High-performance async |
 

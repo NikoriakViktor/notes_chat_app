@@ -1,4 +1,11 @@
-# Mock and patch: how to substitute email, APIs, and payments in tests
+---
+title: "Python mock patch: return_value, side_effect, where to patch"
+description: "A mock is a stand-in object that replaces email, a payment or an external API in a test. patch puts it in place while the test runs."
+---
+
+# Python mock patch: return_value, side_effect, where to patch
+
+**In short.** A mock is a stand-in object that replaces email, a payment or an external API in a test. `patch` puts it in place while the test runs. Patch the name where it is used, not where the function is defined.
 
 What you already have: Django tests for models, forms and views. What this page adds: **mock and `patch`** — how to replace email, an external API or a payment so the test does not depend on the outside world.
 

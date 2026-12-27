@@ -1,4 +1,11 @@
-# Part VIII. Testing and Quality
+---
+title: "Django testing guide: unittest, pytest, mock, Selenium, CI"
+description: "Django tests check models, forms, pages and permissions automatically after every code change."
+---
+
+# Django testing guide: unittest, pytest, mock, Selenium, CI
+
+**In short.** Django tests check models, forms, pages and permissions automatically after every code change. Start with `unittest` and `TestCase`, then come pytest, mock, test data, Selenium and running it all in GitHub Actions.
 
 **Where we are in the story.** Dmytro's mother and Taras now use his app every day. One bad change in a selector, and his mother's shopping list disappears or, worse, a stranger can see it. Dmytro can no longer check everything by hand after each change, so he writes tests: they catch a breakage before his mother notices it.
 

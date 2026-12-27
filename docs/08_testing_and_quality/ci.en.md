@@ -1,4 +1,11 @@
-# Continuous Integration
+---
+title: "Continuous integration: which tests GitHub Actions runs"
+description: "Continuous integration runs the checks after a push or a pull request, with no one's help."
+---
+
+# Continuous integration: which tests GitHub Actions runs
+
+**In short.** Continuous integration runs the checks after a `push` or a pull request, with no one's help. In this project GitHub Actions has two jobs: unit, integration and consumer tests, and separately Selenium in a browser.
 
 > CI runs checks automatically after a push or a pull request.
 

@@ -1,4 +1,11 @@
-# Asyncio: Кооперативна Багатозадачність та Архітектура Event Loop
+---
+title: "Event loop у Python: як працює asyncio всередині"
+description: "Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли."
+---
+
+# Event loop у Python: як працює asyncio всередині
+
+**Коротко.** Event loop – це цикл в одному потоці, який по черзі виконує готові задачі й питає операційну систему, які з'єднання вже відповіли. Задачі перемикаються лише на `await`, тому один блокуючий виклик зупиняє всі.
 
 Що вже є: `async def`, `await`, `gather()` і правило «не блокуй event loop». Що додає ця сторінка: **як event loop влаштований усередині** — кооперативна багатозадачність, черга задач, селектор. Це поглиблення: при першому читанні його можна пропустити й повернутися, коли знадобиться.
 
@@ -202,7 +209,7 @@ task.result()      # Повертає результат або кидає ви�
 task.cancel()      # Надсилає CancelledError у задачу
 
 # Поточний Event Loop
-loop = asyncio.get_event_loop()
+loop = asyncio.get_running_loop()  # лише всередині async def
 
 # Делегування blocking коду
 result = await loop.run_in_executor(executor, sync_func, *args)
@@ -245,7 +252,7 @@ process_pool = concurrent.futures.ProcessPoolExecutor()
 thread_pool = concurrent.futures.ThreadPoolExecutor()
 
 async def handle_request():
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
 
     # CPU-bound → ProcessPoolExecutor (обходить GIL)
     result = await loop.run_in_executor(process_pool, heavy_computation)
@@ -383,7 +390,7 @@ async def process():
 
 # ПРАВИЛЬНО
 async def process():
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     result = await loop.run_in_executor(process_pool, heavy_sync_func)
 ```
 
@@ -495,8 +502,10 @@ asyncio.run(main(), debug=True)
 def handle_exception(loop, context):
     logger.error(f"Unhandled exception: {context}")
 
-loop = asyncio.get_event_loop()
-loop.set_exception_handler(handle_exception)
+async def main():
+    loop = asyncio.get_running_loop()
+    loop.set_exception_handler(handle_exception)
+    ...
 ```
 
 ### Що виявляє debug mode

@@ -1,4 +1,11 @@
-# Testing foundations: a complete study guide
+---
+title: "Testing pyramid explained: types of tests with Python examples"
+description: "The testing pyramid says: write many fast unit tests, fewer integration tests and only a few E2E tests in a browser."
+---
+
+# Testing pyramid explained: types of tests with Python examples
+
+**In short.** The testing pyramid says: write many fast unit tests, fewer integration tests and only a few E2E tests in a browser. Tests do not prove that there are no bugs, but they give confidence that a change has not broken what already worked.
 
 What you already have: an application with login, permissions and groups that his mother and Taras use every day. What this page adds: **why tests exist and how to think about them**. This is a large reference chapter: on a first read the sections on philosophy and mindset are enough; `unittest`, `pytest`, Django tests and Selenium have their own shorter pages next.
 

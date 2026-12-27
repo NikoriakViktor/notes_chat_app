@@ -1,4 +1,11 @@
-# unittest: first tests with standard Python tools
+---
+title: "Python unittest example: assertions, setUp and discovery"
+description: "unittest is the testing module of the Python standard library, so there is nothing to install."
+---
+
+# Python unittest example: assertions, setUp and discovery
+
+**In short.** `unittest` is the testing module of the Python standard library, so there is nothing to install. Create a class from `unittest.TestCase`, name the methods `test_…`, compare results with `assertEqual` and run `python -m unittest`.
 
 What you already have: an understanding of why tests exist. What this page adds: **your first test with `unittest`**, the standard library whose ideas Django's `TestCase` is built on.
 
