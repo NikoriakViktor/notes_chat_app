@@ -1,6 +1,7 @@
 # Tutorial 08 — Celery and background tasks
 
-> **This is an older version of step 8, in one file.** The updated step starts here: [Django Celery Redis tutorial: scheduled email reminders](08_background_tasks/index.md). It splits the material into pages and adds a result check and practice.
+!!! info "This is an older version of step 8, in one file"
+    The updated step starts here: [Django Celery Redis tutorial: scheduled email reminders](08_background_tasks/index.md). It splits the material into pages and adds a result check and practice.
 
 **Goal:** understand why Django cannot run long operations inside an HTTP request, how Celery solves this problem, and implement a complete reminder system with email delivery and browser notifications in `notes_chat_app`.
 

@@ -1,6 +1,7 @@
 # Tutorial 09 — Deployment: Docker, nginx, ngrok
 
-> **This is an older version of step 9, in one file.** The updated step starts here: [Django Docker deployment tutorial: the whole stack in containers](09_deployment/index.md). It splits the material into pages and adds a result check and practice.
+!!! info "This is an older version of step 9, in one file"
+    The updated step starts here: [Django Docker deployment tutorial: the whole stack in containers](09_deployment/index.md). It splits the material into pages and adds a result check and practice.
 
 **Goal:** understand how notes_chat_app runs in Docker Compose, how nginx acts as a reverse proxy, how ngrok opens public access, and what needs to be checked before a production deployment.
 

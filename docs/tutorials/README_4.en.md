@@ -1,6 +1,7 @@
 # notes_project_cbv — Class-Based Views
 
-> **This is an older version of step 3, in one file.** The updated step starts here: [Django class-based views tutorial: ListView, CreateView, mixins](03_crud_and_architecture/cbv.md). It splits the material into pages and adds a result check and practice.
+!!! info "This is an older version of step 3, in one file"
+    The updated step starts here: [Django class-based views tutorial: ListView, CreateView, mixins](03_crud_and_architecture/cbv.md). It splits the material into pages and adds a result check and practice.
 
 > The same notes platform as in `notes_project/`, but **views.py and urls.py are completely rewritten as CBVs**.
 >

@@ -1,6 +1,7 @@
 # CrispyNotes — Final Project: Production Stack
 
-> **This is an older version of step 9, in one file.** The updated step starts here: [Django Docker deployment tutorial: the whole stack in containers](09_deployment/index.md). It splits the material into pages and adds a result check and practice.
+!!! info "This is an older version of step 9, in one file"
+    The updated step starts here: [Django Docker deployment tutorial: the whole stack in containers](09_deployment/index.md). It splits the material into pages and adds a result check and practice.
 
 > This tutorial walks you through a **full production-ready stack**:
 > PostgreSQL → Django → Redis → Channels → nginx → ngrok.
