@@ -199,7 +199,7 @@ ShoppingList ──1:N──► ShopItem
 Group ──1:N──► ChatMessage
 ```
 
-Детальніше: [03 — CRUD та моделі](../tutorials/03_crud.md)
+Детальніше: [03 — CRUD та моделі](../tutorials/03_crud_and_architecture/index.md)
 
 ---
 
@@ -265,4 +265,4 @@ docker compose up --build
 
 **Далі →** [Необхідні знання](prerequisites.md) — перш ніж запускати стек, перевір, чи вистачає Python, HTML, терміналу й Git, і встанови Docker. Після вступних сторінок книга переходить до [Частини I. Web foundations](../01_web_foundations/README.md): HTTP, браузер, DNS.
 
-Або одразу до туторіалів: [01 — Перший Django view](../tutorials/01_first_django_page.md)
+Або одразу до туторіалів: [01 — Перший Django view](../tutorials/01_hello_django/index.md)

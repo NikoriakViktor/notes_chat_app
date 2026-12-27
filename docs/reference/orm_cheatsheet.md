@@ -734,7 +734,7 @@ with transaction.atomic(): ...                  # ROLLBACK при виняток
 
 ## Дивись також
 
-- [Туторіал 03 — Domain Design і ORM](../tutorials/03_crud.md)
+- [Туторіал 03 — Domain Design і ORM](../tutorials/03_crud_and_architecture/domain_design.md)
 - [Django ORM Документація](https://docs.djangoproject.com/en/5.2/topics/db/queries/)
 - [QuerySet API Reference](https://docs.djangoproject.com/en/5.2/ref/models/querysets/)
 

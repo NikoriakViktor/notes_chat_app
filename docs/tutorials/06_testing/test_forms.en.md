@@ -1,4 +1,11 @@
-# test_forms.py — Testing forms
+---
+title: "Django test forms: is_valid, errors and cleaned_data"
+description: "Create a form with a dictionary of data and check is_valid(), then form.errors or cleaned_data."
+---
+
+# Django test forms: is_valid, errors and cleaned_data
+
+**In short.** Create a form with a dictionary of data and check `is_valid()`, then `form.errors` or `cleaned_data`. For choice fields add a security test: the form must not accept another user's notebook.
 
 What you already have: model and service tests. What this page adds: **form tests** — validation and a safe queryset in choice fields.
 

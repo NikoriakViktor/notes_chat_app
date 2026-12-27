@@ -1,4 +1,11 @@
-# Checkpoint: step 10
+---
+title: "Django REST API checklist: 400, 403 and 404 errors"
+description: "Step 10 is done if the API is closed without login, the list shows only the notes you may see, and you cannot pin someone else's group note: the answer is 403."
+---
+
+# Django REST API checklist: 400, 403 and 404 errors
+
+**In short.** Step 10 is done if the API is closed without login, the list shows only the notes you may see, and you cannot pin someone else's group note: the answer is `403`. Below are real test output, common errors and questions.
 
 ## Check that the step works { #check }
 

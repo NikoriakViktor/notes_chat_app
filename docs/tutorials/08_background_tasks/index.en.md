@@ -1,4 +1,11 @@
-# Step 8. Background Tasks: Celery + Redis + Browser Notifications
+---
+title: "Django Celery Redis tutorial: scheduled email reminders"
+description: "In step 8 a reminder about a note works by itself, even when nobody has opened the site."
+---
+
+# Django Celery Redis tutorial: scheduled email reminders
+
+**In short.** In step 8 a reminder about a note works by itself, even when nobody has opened the site. Every minute Celery Beat puts a task in a Redis queue, a worker sends the email, and the browser shows a pop-up message.
 
 **Where we are in the story.** His mother wrote a note "Doctor's appointment at 10:00" and still forgot. The note needs a reminder that fires by itself, even when nobody has the site open. That can't happen inside an HTTP request, so Dmytro moves the work to the background: Celery Beat checks the reminders, a worker sends the email, and the browser shows a toast.
 

@@ -1,4 +1,11 @@
-# Redis і Channel Layer
+---
+title: "Redis для Django Channels у Docker: навіщо channel layer"
+description: "Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам."
+---
+
+# Redis для Django Channels у Docker: навіщо channel layer
+
+**Коротко.** Кожен процес сервера має власну пам'ять, тому повідомлення чату з одного процесу не потрапить до іншого. Redis передає його всім процесам. У проєкті Channels використовує базу Redis 0, а Celery – базу 1.
 
 Що вже є: Django і PostgreSQL у Compose. Що додає ця сторінка: **Redis як channel layer** — щоб повідомлення чату доходили між процесами.
 
@@ -80,14 +87,14 @@ web:
 
 ## Redis DB 0 vs DB 1 — чому різні
 
-У цьому проєкті використовується тільки Redis DB `0`. В проєктах з Celery часто виділяють окремі бази:
+У цьому проєкті Channels і Celery працюють з одним Redis, але в різних базах:
 
 ```
 Redis DB 0 → Channels (WebSocket pub/sub)
   REDIS_URL=redis://redis:6379/0
   → CHANNEL_LAYERS config → channels_redis
 
-Redis DB 1 → Celery (task queue) — якщо б Celery використовувався
+Redis DB 1 → Celery (task queue) — нагадування з кроку 8
   CELERY_BROKER_URL=redis://redis:6379/1
   → celery.app.conf.broker_url
 ```

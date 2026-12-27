@@ -1,5 +1,8 @@
 # Tutorial 03 — Domain Design, ORM and the selectors/services architecture
 
+!!! info "This is an older version of step 3, in one file"
+    The updated step starts here: [Django project architecture tutorial: models to PostgreSQL](03_crud_and_architecture/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial walks you through the **full cycle** from database design to a finished application:
 > the DOMAIN→SCHEMA methodology → relationship types → Django models → migrations →
 > QuerySet API → selectors/services architecture → thin views.

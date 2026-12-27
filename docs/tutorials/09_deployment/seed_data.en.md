@@ -1,4 +1,11 @@
-# Seed Data
+---
+title: "Django seed data: a management command to seed the database"
+description: "To keep the application from being empty after the start, write a manage.py command that creates users and records."
+---
+
+# Django seed data: a management command to seed the database
+
+**In short.** To keep the application from being empty after the start, write a `manage.py` command that creates users and records. Here it is `python manage.py seed_demo_data`: it adds three users, notes, a group and chat messages.
 
 What you already have: the stack and the tests in Docker. What this page adds: **demo data** — the `seed_demo_data` command with users for Dmytro, Olena and Taras.
 

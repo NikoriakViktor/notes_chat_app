@@ -1,4 +1,11 @@
-# Реалізація
+---
+title: "Як підключити Celery до Django: celery.py, tasks.py, Docker"
+description: "Створи celery.py поруч із settings.py, вкажи адресу Redis у CELERY_BROKER_URL, напиши функцію з @shared_task і додай розклад."
+---
+
+# Як підключити Celery до Django: celery.py, tasks.py, Docker
+
+**Коротко.** Створи `celery.py` поруч із `settings.py`, вкажи адресу Redis у `CELERY_BROKER_URL`, напиши функцію з `@shared_task` і додай розклад. У Docker Compose запусти окремо worker і beat, причому beat – лише один.
 
 Що вже є: схема Celery — worker, Beat і Redis як broker. Що додає ця сторінка: **реалізація** — `celery.py`, задача, налаштування і два нові сервіси в `docker-compose.yml`.
 

@@ -201,7 +201,7 @@ docker compose exec web cat notes_project/routing.py
 
 More about Channels, async consumers and WebSocket:
 
-- [07 — Async and the WebSocket chat](../tutorials/07_async.md)
+- [07 — Async and the WebSocket chat](../tutorials/07_async_django/index.md)
 - [Async and Realtime](../09_async_and_realtime/README.md)
 
 ---

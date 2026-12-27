@@ -1,4 +1,11 @@
-# Entrypoint
+---
+title: "Docker entrypoint.sh для Django: migrate, collectstatic, exec"
+description: "Повний entrypoint.sh для Django в Docker: міграції, collectstatic, запуск Uvicorn. Навіщо set -e та exec і чим production відрізняється від розробки."
+---
+
+# Docker entrypoint.sh для Django: migrate, collectstatic, exec
+
+**Коротко.** `entrypoint.sh` виконується під час кожного старту контейнера: застосовує міграції, збирає статику й запускає сервер. `set -e` зупиняє запуск після помилки, а `exec` передає серверу сигнал зупинки від Docker.
 
 Що вже є: увесь стек, доступний ззовні. Що додає ця сторінка: **`entrypoint.sh`** — міграції, `collectstatic` і запуск Uvicorn при кожному старті контейнера.
 

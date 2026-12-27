@@ -1,4 +1,11 @@
-# 7A. Benchmark and testing
+---
+title: "Test Django async views: AsyncClient and a load test"
+description: "How to test Django async views with AsyncClient, compare sync and async under a Locust load, and which conclusions from a benchmark are wrong."
+---
+
+# Test Django async views: AsyncClient and a load test
+
+**In short.** Test an async view with `AsyncClient` in an `async def test_...` method. Compare speed under load, not on one request, and do not draw conclusions on SQLite: this database allows only one write at a time.
 
 What you already have: an async layer next to the sync one. What this page adds: **tests and measurement** — `AsyncClient` and a benchmark, to check whether async paid off.
 

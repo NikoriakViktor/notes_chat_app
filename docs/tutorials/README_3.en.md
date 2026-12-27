@@ -1,5 +1,8 @@
 # Notes Project — from model design to PostgreSQL
 
+!!! info "This is an older version of step 3, in one file"
+    The updated step starts here: [Django project architecture tutorial: models to PostgreSQL](03_crud_and_architecture/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial walks you through the **full cycle**:
 > come up with a data structure → draw the schema → write the models → migrations → queries → selectors/services → templates → switch from SQLite to PostgreSQL.
 >

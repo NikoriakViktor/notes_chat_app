@@ -1,4 +1,11 @@
-# Тести API
+---
+title: "Тести Django REST API: APITestCase і force_authenticate"
+description: "APITestCase дає клієнта, який надсилає JSON через format='json' і входить через force_authenticate."
+---
+
+# Тести Django REST API: APITestCase і force_authenticate
+
+**Коротко.** `APITestCase` дає клієнта, який надсилає JSON через `format="json"` і входить через `force_authenticate`. Перевір щонайменше три речі: без входу API закрите, чужих нотаток не видно, а змінити чужу нотатку не можна.
 
 Що вже є: робоче API нотаток. Що додає ця сторінка: **тести API** — `APITestCase` і перевірка, що чужі нотатки недоступні.
 

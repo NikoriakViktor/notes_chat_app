@@ -1,5 +1,8 @@
 # Туторіал 07 — Async, ASGI та WebSocket чат
 
+!!! info "Це давня версія кроку 7, одним файлом"
+    Оновлений крок починається тут: [Чат на Django: крок 7, async views і WebSocket](07_async_django/index.md). У ньому матеріал поділено на сторінки, є перевірка результату й практика.
+
 **Мета:** зрозуміти чому HTTP не підходить для real-time, як WebSocket вирішує цю проблему, що таке asyncio event loop, і як Django Channels реалізує груповий чат у notes_chat_app.
 
 ---

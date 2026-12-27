@@ -1,4 +1,11 @@
-# test_selenium.py — E2E tests through the browser
+---
+title: "Django Selenium testing: StaticLiveServerTestCase example"
+description: "StaticLiveServerTestCase starts a real Django server on a temporary port, and Selenium opens it in Chrome."
+---
+
+# Django Selenium testing: StaticLiveServerTestCase example
+
+**In short.** `StaticLiveServerTestCase` starts a real Django server on a temporary port, and Selenium opens it in Chrome. To avoid filling in the login form in every test, give the browser the session cookie.
 
 What you already have: tests that run without a browser. What this page adds: **E2E tests** — Selenium opens a real Chrome and walks through a scenario the way his mother would.
 

@@ -1,4 +1,11 @@
-# 7A. Async Views and the ORM
+---
+title: "Django async view example: await, aget and sync_to_async"
+description: "An async view is an async def function in which database queries wait with await: aget() for one record or async for for a list."
+---
+
+# Django async view example: await, aget and sync_to_async
+
+**In short.** An async view is an `async def` function in which database queries wait with `await`: `aget()` for one record or `async for` for a list. A synchronous service with a transaction is called through `sync_to_async`.
 
 What you already have: the overview of project 7A and the table of sync and async routes. What this page adds: **async selectors, services and views**, line by line next to their sync counterparts.
 

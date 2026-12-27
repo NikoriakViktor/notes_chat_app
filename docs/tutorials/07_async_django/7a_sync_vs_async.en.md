@@ -1,4 +1,11 @@
-# 7A. Sync vs Async Django: an overview
+---
+title: "Django sync or async: the same application in two versions"
+description: "The same Django notes app written twice, sync and async: architecture, runserver and Uvicorn, a table of URLs, and when async is worth the effort."
+---
+
+# Django sync or async: the same application in two versions
+
+**In short.** For ordinary pages with a database synchronous Django is enough. Async helps when the server waits a long time: a chat, several requests to external APIs, a streamed response. Here both versions run side by side and you can compare them.
 
 What you already have: `notes_chat_app` with tests, where every request is synchronous. What this page adds: **async next to sync** on the separate 7A project, to see the difference on the same notes before building the chat.
 

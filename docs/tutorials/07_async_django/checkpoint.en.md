@@ -1,4 +1,11 @@
-# Checkpoint: step 7
+---
+title: "Django WebSocket checklist: chat errors and how to fix them"
+description: "Step 7 is done if two users in two windows see messages at once and an outsider cannot connect to the group chat."
+---
+
+# Django WebSocket checklist: chat errors and how to fix them
+
+**In short.** Step 7 is done if two users in two windows see messages at once and an outsider cannot connect to the group chat. Below are real test output, common errors, practice and questions.
 
 ## Check that the step works { #check }
 

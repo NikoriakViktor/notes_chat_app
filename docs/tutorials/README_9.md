@@ -1,5 +1,8 @@
 # CrispyNotes — Фінальний Проєкт: Production Stack
 
+!!! info "Це давня версія кроку 9, одним файлом"
+    Оновлений крок починається тут: [Деплой Django через Docker: крок 9, весь стек разом](09_deployment/index.md). У ньому матеріал поділено на сторінки, є перевірка результату й практика.
+
 > Цей туторіал проводить тебе через **повний production-ready стек**:
 > PostgreSQL → Django → Redis → Channels → nginx → ngrok.
 >

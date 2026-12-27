@@ -1,4 +1,11 @@
-# Docker Compose
+---
+title: "Docker Compose Django example: healthcheck and depends_on"
+description: "A working docker-compose.yml for Django with PostgreSQL, Redis, Celery and Nginx: healthcheck, depends_on, volumes, a network and the Dockerfile."
+---
+
+# Docker Compose Django example: healthcheck and depends_on
+
+**In short.** In `docker-compose.yml` every part of the application is a separate service. `healthcheck` checks whether a service is ready, and `depends_on` with the condition `service_healthy` keeps Django from starting before the database.
 
 What you already have: `notes_chat_app` with the chat and reminders, which Dmytro runs on his laptop. What this page adds: **the whole stack in Docker Compose** and the start order of services through health checks.
 

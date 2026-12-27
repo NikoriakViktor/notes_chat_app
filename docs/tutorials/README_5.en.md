@@ -1,5 +1,8 @@
 # CrispyNotes — Django Templates + Crispy Forms
 
+!!! info "This is an older version of step 4, in one file"
+    The updated step starts here: [Django dashboard tutorial: templates, forms and a sidebar](04_templates_and_forms/index.md). It splits the material into pages and adds a result check and practice.
+
 > This tutorial walks you through the **evolution of Django forms**:
 > HTML by hand → widget attrs → FormHelper + Layout.
 >

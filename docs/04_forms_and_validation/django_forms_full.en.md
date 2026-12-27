@@ -20,7 +20,7 @@ description: "A Django form checks data in is_valid() and puts the result in cle
 > |---|---|
 > | ModelForm + FK choices (queryset for the choices) | `NoteForm(user=u).fields["notebook"].queryset` |
 > | `form.cleaned_data` → ORM (Trust Boundary) | `f = NoteForm({"title": "T", "priority": "2"}, user=u)` → `f.is_valid()` → `f.cleaned_data` |
-> | PRG pattern after POST | [WRITE flow](../tutorials/README_3.md#write-flow--tracing-post-notescreate) |
+> | PRG pattern after POST | [WRITE flow](../tutorials/03_crud_and_architecture/services_and_selectors.md#write-flow--tracing-post-notescreate) |
 
 
 !!! tip "Interactive diagram"

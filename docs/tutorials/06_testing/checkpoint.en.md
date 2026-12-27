@@ -1,4 +1,11 @@
-# Checkpoint: step 6
+---
+title: "Django tests checklist: common errors and tests not found"
+description: "Check your Django tests: how many must be found, why a test is not discovered, common errors with explanations, practice tasks and questions."
+---
+
+# Django tests checklist: common errors and tests not found
+
+**In short.** Step 6 is done if all tests are found and they end with the line `OK`. If Django does not see the tests, check the file `tests/__init__.py` and that the methods start with `test_`. Below are real output, errors and practice.
 
 ## Check that the step works { #check }
 

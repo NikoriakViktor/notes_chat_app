@@ -1,4 +1,11 @@
-# Nginx
+---
+title: "Django Nginx Docker config: static files and WebSocket proxy"
+description: "Nginx receives browser requests, serves files from /static/ itself and passes the rest to Uvicorn."
+---
+
+# Django Nginx Docker config: static files and WebSocket proxy
+
+**In short.** Nginx receives browser requests, serves files from `/static/` itself and passes the rest to Uvicorn. For the chat to work, the proxy needs HTTP/1.1 and the `Upgrade` and `Connection` headers.
 
 What you already have: web, PostgreSQL and Redis in Compose. What this page adds: **nginx as a reverse proxy** — static files, proxying to Uvicorn and the WebSocket upgrade.
 

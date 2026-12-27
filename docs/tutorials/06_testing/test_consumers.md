@@ -1,4 +1,11 @@
-# test_consumers.py — WebSocket тести
+---
+title: "Як тестувати Django Channels: WebsocketCommunicator"
+description: "WebsocketCommunicator під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь."
+---
+
+# Як тестувати Django Channels: WebsocketCommunicator
+
+**Коротко.** `WebsocketCommunicator` під'єднується до consumer без браузера й сервера: можна надіслати повідомлення та перевірити відповідь. Для таких тестів потрібен `TransactionTestCase`, а запити до бази загортають у `database_sync_to_async`.
 
 Що вже є: тести всього HTTP-шару. Що додає ця сторінка: **тести WebSocket consumer** чату групи. Сам `GroupChatConsumer` будується в [Кроці 7](../07_async_django/index.md); якщо його код тобі ще незнайомий, повернися до цієї сторінки після Кроку 7.
 

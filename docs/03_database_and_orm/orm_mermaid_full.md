@@ -25,7 +25,7 @@ description: "Схеми Django ORM: як пов'язані таблиці, ко
 > | N+1 vs select_related | [ORM-лабораторія](../labs/orm_lab.md#частина-2--знайдіть-n1) |
 > | select_related vs prefetch_related | [ORM-лабораторія](../labs/orm_lab.md#в2-select_related-vs-prefetch_related--де-межа) |
 > | transaction.atomic() SQL lifecycle | [Транзакції і конкурентність](transactions_concurrency_full.md) |
-> | Services/Selectors архітектура | [03 · APPLICATION LAYERS](../tutorials/README_3.md#03--application-layers) |
+> | Services/Selectors архітектура | [03 · APPLICATION LAYERS](../tutorials/03_crud_and_architecture/services_and_selectors.md) |
 
 
 

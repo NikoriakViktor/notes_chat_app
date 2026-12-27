@@ -20,7 +20,7 @@ description: "Форма Django перевіряє дані в is_valid() і с�
 > |---|---|
 > | ModelForm + FK choices (queryset для вибору) | `NoteForm(user=u).fields["notebook"].queryset` |
 > | `form.cleaned_data` → ORM (Trust Boundary) | `f = NoteForm({"title": "T", "priority": "2"}, user=u)` → `f.is_valid()` → `f.cleaned_data` |
-> | PRG pattern після POST | [WRITE flow](../tutorials/README_3.md#write-flow--трасування-post-notescreate) |
+> | PRG pattern після POST | [WRITE flow](../tutorials/03_crud_and_architecture/services_and_selectors.md#write-flow--трасування-post-notescreate) |
 
 
 !!! tip "Інтерактивна схема"

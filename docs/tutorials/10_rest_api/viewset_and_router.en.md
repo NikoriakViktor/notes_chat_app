@@ -1,4 +1,11 @@
-# ViewSet and router
+---
+title: "DRF ViewSet and router example: API URLs from one class"
+description: "A ViewSet keeps all actions on notes in one class: list, retrieve, create and a custom action, pin."
+---
+
+# DRF ViewSet and router example: API URLs from one class
+
+**In short.** A `ViewSet` keeps all actions on notes in one class: `list`, `retrieve`, `create` and a custom action, `pin`. The router creates the addresses for them itself, for example `/api/notes/` and `/api/notes/5/pin/`.
 
 What you already have: `NoteSerializer`. What this page adds: **`NoteViewSet` and the router** — the `/api/notes/` URLs on top of the same selectors and services.
 

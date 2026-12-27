@@ -1,4 +1,11 @@
-# test_views.py — Integration тести через Test Client
+---
+title: "Тести Django views: test client, force_login, коди 302 і 404"
+description: "Test Client надсилає запит до сторінки без браузера. Увійди через self.client.force_login(user), виклич get або post і перевір код відповіді, шаблон та дані."
+---
+
+# Тести Django views: test client, force_login, коди 302 і 404
+
+**Коротко.** Test Client надсилає запит до сторінки без браузера. Увійди через `self.client.force_login(user)`, виклич `get` або `post` і перевір код відповіді, шаблон та дані. Для чужого запису чекай `404`, без входу – `302`.
 
 Що вже є: unit-тести моделей, сервісів і форм. Що додає ця сторінка: **integration-тести views** через Test Client — запит, вхід, права, відповідь.
 

@@ -1,4 +1,11 @@
-# API tests
+---
+title: "Django REST Framework testing: APITestCase, force_authenticate"
+description: "APITestCase gives you a client that sends JSON with format='json' and logs in with force_authenticate."
+---
+
+# Django REST Framework testing: APITestCase, force_authenticate
+
+**In short.** `APITestCase` gives you a client that sends JSON with `format="json"` and logs in with `force_authenticate`. Check at least three things: the API is closed without login, someone else's notes are not visible, and they cannot be changed.
 
 What you already have: a working notes API. What this page adds: **API tests** — `APITestCase` and a check that other people's notes are out of reach.
 

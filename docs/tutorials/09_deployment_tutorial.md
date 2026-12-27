@@ -1,4 +1,7 @@
-# Туторіал 08 — Deployment: Docker, nginx, ngrok
+# Туторіал 09 — Deployment: Docker, nginx, ngrok
+
+!!! info "Це давня версія кроку 9, одним файлом"
+    Оновлений крок починається тут: [Деплой Django через Docker: крок 9, весь стек разом](09_deployment/index.md). У ньому матеріал поділено на сторінки, є перевірка результату й практика.
 
 **Мета:** зрозуміти як notes_chat_app запускається у Docker Compose, як nginx виступає reverse proxy, як ngrok відкриває публічний доступ, і що потрібно перевірити перед production deployment.
 

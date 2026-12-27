@@ -1,4 +1,11 @@
-# Production Checklist
+---
+title: "Django check --deploy: security, backup and rollback steps"
+description: "What to check before launching a Django site: check --deploy, SECRET_KEY, HTTPS settings, migrations, static files, logs, backup and rollback."
+---
+
+# Django check --deploy: security, backup and rollback steps
+
+**In short.** Before launch run `python manage.py check --deploy`: Django shows unsafe settings. Also check the tests, migrations, static files, environment variables, a database backup and a plan for going back to the previous version.
 
 What you already have: a stack that works and is reachable from outside. What this page adds: **a checklist before real users** — security, performance, monitoring.
 

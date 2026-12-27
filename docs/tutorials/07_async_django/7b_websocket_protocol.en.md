@@ -1,4 +1,11 @@
-# 7B. The WebSocket protocol and asyncio
+---
+title: "WebSocket vs HTTP for a Django chat: how the handshake works"
+description: "WebSocket and HTTP compared for a Django chat: the handshake, a permanent two-way connection, the event loop, and why a chat needs async."
+---
+
+# WebSocket vs HTTP for a Django chat: how the handshake works
+
+**In short.** Over HTTP the server only answers the browser's requests and cannot write first. WebSocket opens one permanent connection through which both sides send messages at any time. That is why a chat uses WebSocket.
 
 What you already have: async views and the event loop from 7A. What this page adds: **WebSocket** — why HTTP does not fit a chat where "I've already bought the milk" must arrive at once, and how a long-lived connection works. This is where 7B starts: the chat in `notes_chat_app`.
 

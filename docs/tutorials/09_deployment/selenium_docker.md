@@ -1,4 +1,11 @@
-# Selenium у Docker
+---
+title: "Selenium у Docker для Django: Remote WebDriver і live server"
+description: "Коли Chrome працює в окремому контейнері, localhost для нього – це він сам. Тому тест відкриває Django за назвою сервісу web, а браузером керує через webdriver.Remote."
+---
+
+# Selenium у Docker для Django: Remote WebDriver і live server
+
+**Коротко.** Коли Chrome працює в окремому контейнері, `localhost` для нього – це він сам. Тому тест відкриває Django за назвою сервісу `web`, а браузером керує через `webdriver.Remote`. Запускай такі тести через `docker compose exec`.
 
 Що вже є: Selenium-тести з [Кроку 6](../06_testing/test_selenium.md) і стек у Docker. Що додає ця сторінка: **Selenium в окремому контейнері** — Remote WebDriver і чому `localhost` у різних контейнерах різний.
 

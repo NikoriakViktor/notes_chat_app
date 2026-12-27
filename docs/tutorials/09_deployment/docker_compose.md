@@ -1,4 +1,11 @@
-# Docker Compose
+---
+title: "Приклад docker-compose.yml для Django: healthcheck, Dockerfile"
+description: "Робочий docker-compose.yml для Django з PostgreSQL, Redis, Celery й Nginx: healthcheck, depends_on, volumes, мережа і Dockerfile з поясненням."
+---
+
+# Приклад docker-compose.yml для Django: healthcheck, Dockerfile
+
+**Коротко.** У `docker-compose.yml` кожна частина застосунку – окремий сервіс. `healthcheck` перевіряє, чи сервіс готовий, а `depends_on` з умовою `service_healthy` не дає Django стартувати раніше за базу.
 
 Що вже є: `notes_chat_app` з чатом і нагадуваннями, який Дмитро запускає на ноутбуці. Що додає ця сторінка: **увесь стек у Docker Compose** і порядок старту сервісів через health checks.
 

@@ -1,4 +1,11 @@
-# 7B. Consumer
+---
+title: "Django Channels consumer: код групового чату з поясненням"
+description: "Consumer – це клас, який обслуговує одне WebSocket-з'єднання: connect перевіряє доступ, receive зберігає повідомлення, group_send розсилає його всій групі."
+---
+
+# Django Channels consumer: код групового чату з поясненням
+
+**Коротко.** Consumer – це клас, який обслуговує одне WebSocket-з'єднання: `connect` перевіряє доступ, `receive` зберігає повідомлення, `group_send` розсилає його всій групі. Запити до бази загортають у `database_sync_to_async`.
 
 Що вже є: ASGI-стек і channel layer. Що додає ця сторінка: **`GroupChatConsumer`** — код, який приймає, зберігає й розсилає повідомлення групи.
 

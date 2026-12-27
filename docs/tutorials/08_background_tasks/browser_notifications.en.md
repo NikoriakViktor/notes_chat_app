@@ -1,4 +1,11 @@
-# Browser Notifications
+---
+title: "Django notifications in the browser: JSON, polling and toast"
+description: "The simplest way to show a reminder on a page is to ask the server once a minute with fetch."
+---
+
+# Django notifications in the browser: JSON, polling and toast
+
+**In short.** The simplest way to show a reminder on a page is to ask the server once a minute with `fetch`. The view returns JSON with the reminders, and JavaScript shows each one once as a Bootstrap pop-up message.
 
 What you already have: Celery sends reminders by email. What this page adds: **a toast in the browser** — a JSON endpoint and polling from JavaScript.
 
