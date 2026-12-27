@@ -1,4 +1,11 @@
-# ORM Cheatsheet — Django QuerySet API
+---
+title: "Django ORM: шпаргалка з прикладами запитів"
+description: "Шпаргалка Django ORM: filter, Q і F, annotate, select_related, prefetch_related, транзакції та raw SQL. До кожного запиту короткий приклад."
+---
+
+# Django ORM: шпаргалка з прикладами запитів
+
+**Коротко.** Запит у Django починається з `Model.objects`: `filter()` вибирає рядки, `annotate()` додає обчислене поле, `select_related()` і `prefetch_related()` прибирають зайві запити. Нижче готові приклади для кожної дії; найкоротший перелік – у розділі «Швидка шпаргалка».
 
 > Швидка довідка по всіх основних операціях Django ORM.
 > Приклади адаптовані для `notes_chat_app` (моделі: `Note`, `Notebook`, `Tag`, `TodoItem`, `User`).

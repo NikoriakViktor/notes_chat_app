@@ -34,6 +34,12 @@ MOVED = {
     "tutorials/README_7/": "tutorials/06_testing/",
     "tutorials/README_8/": "tutorials/07_async_django/",
     "tutorials/README_9/": "tutorials/09_deployment/",
+    # Reference pages that repeated the steps.
+    "ARCHITECTURE/": "02_django_core/django_mermaid_full/",
+    "TROUBLESHOOTING/": "reference/django_errors/",
+    "reference/commands/": "tutorials/09_deployment/development_workflow/",
+    "reference/deployment_cheatsheet/": "tutorials/09_deployment/production_checklist/",
+    "reference/git_cheatsheet/": "00_getting_started/prerequisites/",
 }
 
 PAGE = """<!doctype html>

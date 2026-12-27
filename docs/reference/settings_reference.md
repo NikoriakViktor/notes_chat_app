@@ -1,4 +1,11 @@
-# Settings Reference — notes_project/settings.py
+---
+title: "Django settings.py: основні налаштування з прикладами"
+description: "Що означають налаштування Django: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, база даних, статика, CSRF і HTTPS. Приклади зі справжнього проєкту."
+---
+
+# Django settings.py: основні налаштування з прикладами
+
+**Коротко.** `settings.py` – це звичайний Python-файл із налаштуваннями проєкту. Перед запуском на сервері обов'язкові чотири речі: власний `SECRET_KEY`, `DEBUG = False`, список `ALLOWED_HOSTS` і адреса бази. Секрети й те, що відрізняється між комп'ютером і сервером, бери зі змінних середовища.
 
 Повний розбір всіх налаштувань у `notes_project/settings.py`.
 
@@ -22,17 +29,20 @@
 
 ```python
 INSTALLED_APPS = [
-    'daphne',                         # ← ПЕРШИЙ: override runserver → ASGI
-    'channels',                       # Django Channels (WebSocket)
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'crispy_forms',                   # Bootstrap форми
-    'crispy_bootstrap5',              # Bootstrap 5 тема
-    'notes_app',                      # наш додаток
+    "daphne",                  # ← ПЕРШИЙ: runserver працює через ASGI
+    "unfold",                  # оформлення адмінки: до django.contrib.admin
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "crispy_forms",            # форми Bootstrap 5
+    "crispy_bootstrap5",
+    "debug_toolbar",           # панель налагодження
+    "channels",                # WebSocket
+    "rest_framework",          # REST API
+    "notes_app",               # застосунок книги
 ]
 ```
 
@@ -44,21 +54,20 @@ INSTALLED_APPS = [
 ## База даних
 
 ```python
-import dj_database_url
-import os
+from notes_project.database_url import database_from_url
 
-DATABASE_URL = os.environ.get('DATABASE_URL')
-
-if not DATABASE_URL:
+_DATABASE_URL = os.environ.get("DATABASE_URL")
+if not _DATABASE_URL:
     raise Exception("DATABASE_URL не встановлено. Запускай через docker compose.")
 
-DATABASES = {'default': dj_database_url.parse(DATABASE_URL)}
+# notes_project/database_url.py: розбирає адресу разом із параметрами після ?, як-от sslmode
+DATABASES = {"default": database_from_url(_DATABASE_URL)}
 ```
 
 > ⚠️ **Важливо:** SQLite-fallback відсутній. Запуск Django без `DATABASE_URL` негайно підіймає
 > `Exception`. Це навмисне рішення — проєкт вимагає PostgreSQL.
 > Якщо ти бачиш цю помилку, запускай через `docker compose up` або встанови `DATABASE_URL`.
-> Дивись [TROUBLESHOOTING.md](../TROUBLESHOOTING.md).
+> Дивись [Помилки Django](django_errors.md#notes-chat-app).
 
 **DATABASE_URL формат:** `postgres://user:password@host:5432/dbname`
 
@@ -143,9 +152,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'   # collectstatic кладе сюди
 
-# STATICFILES_DIRS — додаткові директорії (зазвичай пусто):
-# Django автоматично знаходить <app>/static/
-STATICFILES_DIRS = []
+STATICFILES_DIRS = [BASE_DIR / "static"]   # спільні CSS проєкту; <app>/static/ Django знаходить сам
 ```
 
 **Як статика роздається:**
@@ -206,10 +213,13 @@ SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "0") == "1"
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/notes/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+```
 
-# Session engine (БД за замовчуванням):
+Ці два значення – стандартні, у settings.py їх можна не писати:
+
+```python
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
-SESSION_COOKIE_AGE = 1209600   # 2 тижні (секунди)
+SESSION_COOKIE_AGE = 1209600   # 2 тижні в секундах
 ```
 
 ---
@@ -225,26 +235,14 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 ## Logging
 
+У `settings.py` проєкту журнал не налаштовано, тож діє стандартний: з `DEBUG = True` помилки видно в консолі, без нього – ні. Щоб бачити їх на сервері, додай:
+
 ```python
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
-        },
-    },
-    'root': {
-        'handlers': ['console'],
-        'level': 'WARNING',
-    },
-    'loggers': {
-        'notes_app': {
-            'handlers': ['console'],
-            'level': 'DEBUG',    # DEBUG: всі логи з notes_app
-            'propagate': False,
-        },
-    },
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "INFO"},   # помилки 500 з traceback, попередження
 }
 ```
 
@@ -253,8 +251,8 @@ LOGGING = {
 ## Інтернаціоналізація
 
 ```python
-LANGUAGE_CODE = 'uk'      # Ukrainian
-TIME_ZONE = 'Europe/Kyiv'
+LANGUAGE_CODE = 'uk'      # українська
+TIME_ZONE = 'UTC'         # час показуємо в UTC; для Києва – "Europe/Kyiv"
 USE_I18N = True
 USE_TZ = True             # Timezone-aware datetimes у БД
 ```

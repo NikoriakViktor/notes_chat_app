@@ -1,4 +1,11 @@
-# Settings Reference — notes_project/settings.py
+---
+title: "Django settings.py explained, with examples"
+description: "What Django settings mean: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, the database, static files, CSRF and HTTPS. Examples from a real project."
+---
+
+# Django settings.py explained, with examples
+
+**In short.** `settings.py` is an ordinary Python file with the project settings. Four things are required before you run on a server: your own `SECRET_KEY`, `DEBUG = False`, the `ALLOWED_HOSTS` list and the database address. Read secrets, and whatever differs between your computer and the server, from environment variables.
 
 A complete breakdown of all settings in `notes_project/settings.py`.
 
@@ -22,17 +29,20 @@ A complete breakdown of all settings in `notes_project/settings.py`.
 
 ```python
 INSTALLED_APPS = [
-    'daphne',                         # ← FIRST: overrides runserver → ASGI
-    'channels',                       # Django Channels (WebSocket)
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'crispy_forms',                   # Bootstrap forms
-    'crispy_bootstrap5',              # Bootstrap 5 theme
-    'notes_app',                      # our app
+    "daphne",                  # ← FIRST: runserver works through ASGI
+    "unfold",                  # admin theme: before django.contrib.admin
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "crispy_forms",            # Bootstrap 5 forms
+    "crispy_bootstrap5",
+    "debug_toolbar",           # debug panel
+    "channels",                # WebSocket
+    "rest_framework",          # REST API
+    "notes_app",               # the book's app
 ]
 ```
 
@@ -44,21 +54,20 @@ Without this, `python manage.py runserver` starts WSGI and WebSocket does not wo
 ## Database
 
 ```python
-import dj_database_url
-import os
+from notes_project.database_url import database_from_url
 
-DATABASE_URL = os.environ.get('DATABASE_URL')
-
-if not DATABASE_URL:
+_DATABASE_URL = os.environ.get("DATABASE_URL")
+if not _DATABASE_URL:
     raise Exception("DATABASE_URL не встановлено. Запускай через docker compose.")
 
-DATABASES = {'default': dj_database_url.parse(DATABASE_URL)}
+# notes_project/database_url.py: parses the address with the parameters after ?, such as sslmode
+DATABASES = {"default": database_from_url(_DATABASE_URL)}
 ```
 
 > ⚠️ **Important:** there is no SQLite fallback. Starting Django without `DATABASE_URL` immediately raises
 > an `Exception`. This is a deliberate decision — the project requires PostgreSQL.
 > If you see this error, run via `docker compose up` or set `DATABASE_URL`.
-> See [TROUBLESHOOTING.md](../TROUBLESHOOTING.md).
+> See [Django errors](django_errors.md#notes-chat-app).
 
 **DATABASE_URL format:** `postgres://user:password@host:5432/dbname`
 
@@ -143,9 +152,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'   # collectstatic puts files here
 
-# STATICFILES_DIRS — extra directories (usually empty):
-# Django finds <app>/static/ automatically
-STATICFILES_DIRS = []
+STATICFILES_DIRS = [BASE_DIR / "static"]   # project-wide CSS; Django finds <app>/static/ itself
 ```
 
 **How static files are served:**
@@ -206,10 +213,13 @@ Documentation: [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/5.2/ref/setti
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/notes/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+```
 
-# Session engine (DB by default):
+These two values are the defaults, so settings.py does not need them:
+
+```python
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
-SESSION_COOKIE_AGE = 1209600   # 2 weeks (seconds)
+SESSION_COOKIE_AGE = 1209600   # 2 weeks in seconds
 ```
 
 ---
@@ -225,26 +235,14 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 ## Logging
 
+The project's `settings.py` does not configure logging, so the default applies: with `DEBUG = True` errors appear in the console, without it they do not. To see them on a server, add:
+
 ```python
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
-        },
-    },
-    'root': {
-        'handlers': ['console'],
-        'level': 'WARNING',
-    },
-    'loggers': {
-        'notes_app': {
-            'handlers': ['console'],
-            'level': 'DEBUG',    # DEBUG: all logs from notes_app
-            'propagate': False,
-        },
-    },
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "INFO"},   # 500 errors with a traceback, warnings
 }
 ```
 
@@ -254,7 +252,7 @@ LOGGING = {
 
 ```python
 LANGUAGE_CODE = 'uk'      # Ukrainian
-TIME_ZONE = 'Europe/Kyiv'
+TIME_ZONE = 'UTC'         # times are shown in UTC; for Kyiv use "Europe/Kyiv"
 USE_I18N = True
 USE_TZ = True             # Timezone-aware datetimes in the DB
 ```

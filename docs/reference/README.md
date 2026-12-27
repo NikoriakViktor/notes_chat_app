@@ -1,15 +1,19 @@
-# Reference — Швидкі довідники
-
-Шпаргалки і довідники для роботи з notes_chat_app.
-Відкривай потрібний коли потрібна конкретна команда чи параметр — без читання теорії.
-
+---
+title: "Довідник Django: шпаргалки, помилки, налаштування"
+description: "Швидкі відповіді про Django: шпаргалка ORM, команди тестів, налаштування settings.py, часті помилки з виправленнями й словник термінів."
 ---
 
-| Довідник | Що всередині |
-|----------|-------------|
-| [Commands](commands.md) | Docker Compose, manage.py, тести, git — всі команди в одному місці |
-| [ORM Cheatsheet](orm_cheatsheet.md) | Повний API QuerySet: lookups, Q/F objects, aggregate, annotate, транзакції |
-| [Settings Reference](settings_reference.md) | Всі параметри settings.py: INSTALLED_APPS, CHANNEL_LAYERS, DATABASE_URL, CSRF |
-| [Testing Cheatsheet](testing_cheatsheet.md) | Запуск тестів, патерни TestCase, Consumer тести, assert методи |
-| [Deployment Cheatsheet](deployment_cheatsheet.md) | Production checklist, .env змінні, Docker команди, nginx WebSocket |
-| [Git Cheatsheet](git_cheatsheet.md) | Базові команди, stash, commit conventions, .gitignore |
+# Довідник Django: шпаргалки, помилки, налаштування
+
+**Коротко.** Довідник для тих, хто вже читав книгу й шукає конкретну річ: як записати запит, запустити тест, назвати налаштування або прибрати помилку. Пояснення «чому так» лишилися в главах і кроках.
+
+| Що треба | Сторінка |
+|---|---|
+| Django показав помилку | [Помилки Django](django_errors.md) – точний текст, причина, виправлення |
+| Записати запит до бази | [Шпаргалка ORM](orm_cheatsheet.md) – `filter`, `Q`, `F`, `annotate`, транзакції |
+| Запустити або написати тест | [Шпаргалка тестів](testing_cheatsheet.md) – команди, приклади, assert-методи |
+| Зрозуміти налаштування | [settings.py](settings_reference.md) – що означає кожне і що змінити на сервері |
+| Згадати термін | [Глосарій](../GLOSSARY.md) – одне-два речення на слово |
+| Команди Docker, бази й nginx | [Щоденна розробка](../tutorials/09_deployment/development_workflow.md) |
+| Запустити на сервері | [Перевірка перед запуском](../tutorials/09_deployment/production_checklist.md) |
+| Побачити все одним поглядом | [Схеми Django](../02_django_core/django_mermaid_full.md) |

@@ -1,8 +1,11 @@
 ---
+title: "Django testing cheat sheet: commands and examples"
 description: "Django testing cheat sheet: running tests in Docker, basic patterns, WebSocket consumers, Selenium, assert methods, the HTTP client and coverage."
 ---
 
-# Testing Cheatsheet
+# Django testing cheat sheet: commands and examples
+
+**In short.** Django tests run with `python manage.py test`, or in Docker with `docker compose run --rm web python manage.py test`. Use `TestCase` for models, forms and views, and `TransactionTestCase` for WebSocket. Below are the commands, an example of each kind of test and a table of assert methods.
 
 ---
 
@@ -45,6 +48,9 @@ notes_app/tests/
 ├── test_forms.py        ← NoteFormTest (IDOR prevention, queryset security)
 ├── test_views.py        ← NoteListViewTest, NoteDetailViewTest, IDOR checks
 ├── test_consumers.py    ← GroupChatConsumerTest (WebsocketCommunicator)
+├── test_api.py          ← notes REST API
+├── test_tasks.py        ← Celery tasks
+├── test_deploy.py       ← deployment settings
 └── test_selenium.py     ← Selenium E2E (_DockerLiveServerMixin)
 ```
 
