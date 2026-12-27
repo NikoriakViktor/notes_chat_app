@@ -13,14 +13,14 @@ description: "Якщо завдання не виконується, перев�
 
 ```text
 $ python manage.py test notes_app.tests.test_tasks -v 2
-Found 18 test(s).
+Found 21 test(s).
 ...
-Ran 18 tests in 4.767s
+Ran 21 tests in 4.352s
 
 OK
 ```
 
-Зараз у `test_tasks` 21 тест: до наведених 18 додано `SendReminderIdempotencyTest` (3). Запуск у Docker разом із consumer-тестами кроку 7:
+Запуск у Docker разом із consumer-тестами кроку 7:
 
 ```bash
 docker compose run --rm web python manage.py test notes_app.tests.test_consumers notes_app.tests.test_tasks -v 2

@@ -88,4 +88,4 @@ Implement an async view for the note list:
 
 **Next →** [The notes route on FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/) — the story goes on. Taras got his JSON, and Dmytro noticed that most of the new code is serializers and input validation, while Taras needs neither templates nor forms. He tries a framework made precisely for APIs: the same notes, Pydantic schemas instead of serializers and SQLAlchemy instead of the Django ORM (the News Hub book).
 
-Practice without step-by-step hints: the [Labs](../labs/README.md).
+Shorter tasks with solutions are at the end of steps [3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks), [4](../tutorials/04_templates_and_forms/checkpoint.md#tasks), [6](../tutorials/06_testing/checkpoint.md#try-yourself) and [7](../tutorials/07_async_django/checkpoint.md#tasks) of the tutorial.

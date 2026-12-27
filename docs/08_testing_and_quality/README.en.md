@@ -9,7 +9,7 @@ description: "Django tests check models, forms, pages and permissions automatica
 
 **Where we are in the story.** Dmytro's mother and Taras now use his app every day. One bad change in a selector, and his mother's shopping list disappears or, worse, a stranger can see it. Dmytro can no longer check everything by hand after each change, so he writes tests: they catch a breakage before his mother notices it.
 
-Tests turn a learning project into a system you can change without fear. Notes Chat App has ~205 tests in 6 files — from unit tests to Selenium E2E.
+Tests turn a learning project into a system you can change without fear. Notes Chat App has 250+ tests in `notes_app/tests/` — from unit tests to Selenium E2E.
 
 **Prerequisites:** Parts II–VII.
 **Level:** Intermediate → Advanced.
@@ -37,11 +37,11 @@ Tests turn a learning project into a system you can change without fear. Notes C
 **The Notes Chat App test pyramid:**
 
 ```
-         E2E (Selenium)         ← 10 tests, slow, brittle
-        Consumer Tests           ← 30 tests, TransactionTestCase!
-       View Tests (Client)       ← 70 tests, status codes, redirects
-      Service/Form Tests         ← 65 tests, no HTTP
-    Model Tests                  ← 30 tests, constraints, __str__
+         E2E (Selenium)         ← 23 tests, slow, brittle
+        Consumer Tests           ← 15 tests, TransactionTestCase!
+       View Tests (Client)       ← 114 tests, status codes, redirects
+      Service/Form Tests         ← 95 tests, no HTTP
+    Model Tests                  ← 25 tests, constraints, __str__
 ```
 
 **Test file structure:**
@@ -93,10 +93,10 @@ def test_alice_cannot_read_bobs_note(self):
 **CRITICAL: TransactionTestCase for consumer tests:**
 
 ```python
-# ❌ TestCase for a consumer → setUp objects "disappear"
-# Reason: TestCase wraps each test in a transaction → rollback afterwards.
-# The async consumer reads the DB from a separate worker thread —
-# that thread cannot see TestCase's uncommitted transaction.
+# ❌ TestCase for a consumer → InterfaceError: connection already closed
+# TestCase keeps the test in one unfinished transaction without autocommit.
+# Channels closes "old" connections before and after every consumer query,
+# and under TestCase it closes this very one: InterfaceError: connection already closed.
 
 # ✅ ALWAYS use TransactionTestCase for WebSocket tests
 class GroupChatConsumerTest(TransactionTestCase):
@@ -168,7 +168,7 @@ Part VIII: TestCase ← Part II (Django)
 
 **Zero to Hero:** [Step 6. Testing](../tutorials/06_testing/index.md) — write your first test, an IDOR test, a consumer test, CI.
 
-**Lab:** [Testing Lab](../labs/testing_lab.md) — service test + IDOR test + consumer test.
+**Tasks with solutions:** [step 6](../tutorials/06_testing/checkpoint.md#try-yourself) — a closed page with an open POST; a green test on broken code; `TestCase` for the chat.
 
 ---
 

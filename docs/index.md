@@ -75,7 +75,7 @@ graph LR
 | Тип | Маршрут |
 |-----|---------|
 | Новачок | [00. Початок роботи](00_getting_started/README.md) → Книга (01–11) → [Проєкт](12_final_project/README.md) |
-| Хочу практику | [Туторіали](tutorials/README.md) або [Labs](labs/README.md) |
+| Хочу практику | [Туторіал](tutorials/README.md): задачі з розв'язками в кінці кроків [3](tutorials/03_crud_and_architecture/checkpoint.md#tasks), [4](tutorials/04_templates_and_forms/checkpoint.md#tasks), [6](tutorials/06_testing/checkpoint.md#try-yourself) і [7](tutorials/07_async_django/checkpoint.md#tasks) |
 | Потрібна довідка | [Довідник](reference/README.md) · [Глосарій](GLOSSARY.md) · [Помилки Django](reference/django_errors.md) |
 
 ---

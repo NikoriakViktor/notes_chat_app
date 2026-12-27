@@ -15,18 +15,18 @@ In this step you build `crispy_notes` (the `hello_app` app). The same templates,
 $ python manage.py check
 System check identified no issues (0 silenced).
 $ python manage.py test notes_app.tests.test_forms notes_app.tests.test_views.NoteCreateViewTest notes_app.tests.test_views.NoteEditViewTest
-Found 31 test(s).
+Found 32 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-...............................
+................................
 ----------------------------------------------------------------------
-Ran 31 tests in 14.984s
+Ran 32 tests in 13.930s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-22 form tests (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 9 tests that create and edit a note through the view.
+22 form tests (`TagFormTest`, `NoteFormSecurityTest`, `NoteFormValidationTest`, `GroupCreateFormTest`) + 10 tests that create and edit a note through the view.
 
 What a logged-in user sees (Django test client, `demo_dmytro` from `seed_demo_data`):
 
@@ -169,6 +169,89 @@ The first line is exactly the 3 levels of inheritance: page → layout → `base
 Add a `sidebar_today_count` key to `sidebar_context`: the number of the current user's notes created today (`created_at__date=timezone.localdate()`), and show it as a badge next to «Нотатки» (Notes).
 
 **Success criteria:** an anonymous user gets `0` without any DB queries; after you create a note the number goes up by 1; `python manage.py test notes_app.tests.test_views` passes; Debug Toolbar shows +1 SQL query per page, no more.
+
+### Tasks with solutions { #tasks }
+
+A form is the door through which other people's data enters the application. Try to answer first without running anything.
+
+**1. Someone else's notebook.** In the browser Dmytro changed a `value` in the notebook list to the id of Olena's notebook and pressed Save. What will this form do?
+
+```python
+class LooseNoteForm(forms.ModelForm):
+    class Meta:
+        model = Note
+        fields = ['title', 'priority', 'notebook']
+```
+
+??? success "Solution"
+
+    It accepts it: `is_valid()` returns `True`, and `cleaned_data['notebook']` holds Olena's notebook «Рецепти» (Recipes). By default a `ModelForm` allows any existing record.
+
+    The project's `NoteForm` receives `user` and narrows the choice: `self.fields['notebook'].queryset = Notebook.objects.filter(user=user)`. For the same data it answers `False`. The project runs in Ukrainian, so the message reads "Make a valid choice, this one is not available":
+
+    ```text
+    * notebook
+      * Зробить коректний вибір. Такого варіанту нема серед доступних.
+    ```
+
+    And when someone forgets to pass `user`, `Notebook.objects.none()` leaves nothing to choose. A programmer's mistake closes the door instead of opening it.
+
+**2. A title with rules.** Add a `clean_title()` method to `NoteForm`: strip the spaces at the ends, reject a title shorter than 3 characters and a link used instead of a name.
+
+??? success "Solution"
+
+    ```python
+    def clean_title(self):
+        title = self.cleaned_data['title'].strip()
+        if len(title) < 3:
+            raise forms.ValidationError('The title must be at least 3 characters long.')
+        if title.lower().startswith(('http://', 'https://')):
+            raise forms.ValidationError('Give the note a name and put the link in the text.')
+        return title
+    ```
+
+    | Entered | `is_valid()` | What happens |
+    |---|---|---|
+    | `Ok` | `False` | too short |
+    | `␣␣␣ab␣␣␣` | `False` | spaces do not count |
+    | `https://nikoriak.dev` | `False` | it is a link |
+    | `␣␣Buy bread␣␣` | `True` | `Buy bread` is saved |
+
+    The method must **return** the value: this is what ends up in `cleaned_data`. A forgotten `return` turns the title into `None`.
+
+**3. The same tag again.** Dmytro already has the tag `хліб` (bread). He types « Хліб ». Will `TagForm` notice? Will the database?
+
+??? success "Solution"
+
+    The form will not notice: `clean_name()` turns the input into `хліб` and `is_valid()` returns `True`. It knows neither the user nor their tags. If you then called `form.save()`, the database would stop it:
+
+    ```text
+    IntegrityError: duplicate key value violates unique constraint "notes_app_tag_user_id_name_7b110e9e_uniq"
+    ```
+
+    This is `unique_together = [('user', 'name')]` in the `Tag` model at work. That is why the view does not save the form itself but calls `services.create_or_get_tag()`: for an existing tag it returns the tag and `False`, and the page says "already exists" instead of a 500 error.
+
+    The rule: the database guarantees that there is no duplicate under any circumstances, while the form and the service make sure a person sees a clear answer.
+
+**4. Past the form.** The form does not accept an empty title. What will `services.create_note(user=user, title='')` do if an import command calls it?
+
+??? success "Solution"
+
+    It creates a note with an empty title. `objects.create()` does not run validators, and for the database an empty string is ordinary text. `Note(user=user, title='').full_clean()` would find the error: "This field cannot be blank."
+
+    As long as only the form creates notes, its check is enough. As soon as there is a second entrance (an API, an import, a Celery task), a rule that protects the data itself has to live in the service or the model. The form keeps what helps a person fill in the fields.
+
+**5. Sharing with someone who does not exist.** `ShareForm` takes a username. Will it be valid for `nobody`, who is not in the database? And why is it a `forms.Form` and not a `ModelForm`?
+
+??? success "Solution"
+
+    Yes, `is_valid()` returns `True`: the form only checks that the text has at most 150 characters. The service looks for the user, and it answers without an exception. The text means "User «nobody» was not found":
+
+    ```text
+    services.share_todo_list(todo, 'nobody')  →  (False, 'Користувача «nobody» не знайдено.')
+    ```
+
+    A `ModelForm` creates or changes a model record. Here no record with a `username` field appears: the form only asks for a name, and the service adds the `shared_with` link. For login, search and actions on several objects use `Form`.
 
 ## Summary { #summary }
 

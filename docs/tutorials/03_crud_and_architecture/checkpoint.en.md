@@ -21,18 +21,18 @@ notes_app
  [X] 0003_note_group_shoppinglist_group
  [X] 0004_chatmessage
 $ python manage.py test notes_app.tests.test_models notes_app.tests.test_services
-Found 90 test(s).
+Found 98 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-..........................................................................................
+..................................................................................................
 ----------------------------------------------------------------------
-Ran 90 tests in 33.692s
+Ran 98 tests in 32.933s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-The time depends on your machine. 90 = 25 model tests (`test_models.py`: `unique_together` for tags, `SET_NULL` when a notebook or a group is deleted, `__str__`) + 65 service tests (`test_services.py`: `transaction.atomic()`, isolation between users, `F()` toggles).
+The time depends on your machine. 98 = 25 model tests (`test_models.py`: `unique_together` for tags, `SET_NULL` when a notebook or a group is deleted, `__str__`) + 73 service tests (`test_services.py`: `transaction.atomic()`, isolation between users, `F()` toggles).
 
 What a selector gives you compared with a "naive" loop — on the demo data (`python manage.py seed_demo_data --force`, user `demo_dmytro`), the number of SQL queries measured with `CaptureQueriesContext`:
 
@@ -73,7 +73,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 - [ ] `selectors.py` only reads; `selectors.get_user_notes(user)` makes 2 SQL queries instead of N+1.
 - [ ] `services.py` makes all the changes; `create_note`, `create_notebook`, `update_notebook`, `complete_todo_list` are wrapped in `transaction.atomic()`; `toggle_pin_note` does `update(is_pinned=~F('is_pinned'))`.
 - [ ] `views.py` contains no `Model.objects.*` for business operations — it calls selectors and services.
-- [ ] `python manage.py test notes_app.tests.test_models notes_app.tests.test_services` → `Ran 90 tests` and `OK`.
+- [ ] `python manage.py test notes_app.tests.test_models notes_app.tests.test_services` → `Ran 98 tests` and `OK`.
 
 **CBV and PostgreSQL**
 
@@ -223,6 +223,112 @@ Task: the list page shows the notebook title and the tags for every note. How ma
 7. Install `django-debug-toolbar` and check the number of queries on the book list page.
 
 **Success criteria:** `python manage.py check` reports no errors; `makemigrations --check --dry-run` → `No changes detected`; the book list page makes a constant number of queries (2–3) regardless of the number of books; an error in the middle of `create_book` does not leave a "half-book" without genres.
+
+### Tasks with solutions { #tasks }
+
+Name the number first, then measure it, and only then open the solution. The measurements below were made on PostgreSQL 16 with 20 notebooks and 20 notes, three tags on each. `CaptureQueriesContext` counts the queries:
+
+```python
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+
+with CaptureQueriesContext(connection) as queries:
+    notes = list(selectors.get_user_notes(user))
+print(len(queries))
+```
+
+**1. A number next to every notebook.** The menu shows how many notes a notebook has. How many queries does each version make for 20 notebooks?
+
+```python
+# A
+for notebook in Notebook.objects.filter(user=user):
+    print(notebook.title, notebook.notes.filter(is_archived=False).count())
+
+# B
+for notebook in selectors.get_user_notebooks(user):
+    print(notebook.title, notebook.note_count)
+```
+
+??? success "Solution"
+
+    Version A makes **21** queries: one for the list and one `COUNT` for every notebook. Version B makes **1**: the selector adds `annotate(note_count=Count('notes', filter=Q(notes__is_archived=False)))`, and the database counts everything itself with `GROUP BY`.
+
+    Version A is fine when there is only one notebook, for example on its own page. As soon as there is a loop, the database should do the counting.
+
+**2. `prefetch_related` is there, yet there are many queries again.** The selector has already loaded the tags. Which of these two lines spoils everything?
+
+```python
+for note in selectors.get_user_notes(user):
+    note.tags.count()
+    note.tags.filter(name='bread')
+```
+
+??? success "Solution"
+
+    `count()` uses the ready list, so the loop stays at **2** queries. `filter()` builds a new QuerySet that the prefetched tags know nothing about, so every note goes to the database again: **22** queries in total once you read the result.
+
+    There are two ways to fix it. If there are few tags, pick them in Python:
+
+    ```python
+    bread = [tag for tag in note.tags.all() if tag.name == 'bread']
+    ```
+
+    If there are many, filter in advance with `Prefetch('tags', queryset=Tag.objects.filter(name='bread'), to_attr='bread_tags')`. `get_note_detail` prepares `upcoming_reminders` the same way.
+
+**3. What if you swap them?** In the selector the notebook goes through `select_related` and the tags through `prefetch_related`. What happens with `select_related('tags')`? And with `prefetch_related('notebook')`?
+
+??? success "Solution"
+
+    The first one does not run:
+
+    ```text
+    FieldError: Invalid field name(s) given in select_related: 'tags'. Choices are: user, group, notebook
+    ```
+
+    `select_related` joins one row to one row, and a note has many tags. The second one works but makes **2** queries instead of one: first the notes, then their notebooks.
+
+    The rule: one related object means `select_related`, many mean `prefetch_related`.
+
+**4. Pin the number with a test.** `get_group_with_members` returns a group with its members. Write a test that fails as soon as the number of queries starts to depend on the number of members.
+
+??? success "Solution"
+
+    ```python
+    from django.contrib.auth.models import Group, User
+    from django.test import TestCase
+
+    from notes_app import selectors
+
+
+    class GroupMembersQueryCountTest(TestCase):
+        def test_ten_members_cost_three_queries(self):
+            group = Group.objects.create(name='family')
+            for i in range(10):
+                group.user_set.add(User.objects.create_user(f'member{i}'))
+            first = User.objects.get(username='member0')
+
+            with self.assertNumQueries(3):
+                found = selectors.get_group_with_members(group.pk, first)
+                names = [user.username for user in found.user_set.all()]
+
+            self.assertEqual(len(names), 10)
+    ```
+
+    The three queries are the group, its members and the check that `member0` is one of them. Add ten more members: the number stays the same. `assertNumQueries` requires the exact count, so the test notices both an extra query and a missing one.
+
+    Now remove `prefetch_related('user_set')`: there are still three queries. For one group the members are read in one query anyway. The gain appears when there are many groups.
+
+**5. Where does the fourth query come from?** `get_shopping_list_detail` reads a list with 50 items in 3 queries: the list, the items, `shared_with`. Yet the list page makes one more. Find the reason in `shopping_list_detail` in `views.py`.
+
+??? success "Solution"
+
+    The line `'is_owner': sl.user == request.user` loads the whole owner just to compare two users. The owner's id is already in the list itself:
+
+    ```python
+    'is_owner': sl.user_id == request.user.id,
+    ```
+
+    If the page also shows the owner's name, add `select_related('user')` to the selector: then it arrives in the very first query.
 
 ## Summary { #summary }
 

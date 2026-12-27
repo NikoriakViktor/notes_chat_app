@@ -21,18 +21,18 @@ notes_app
  [X] 0003_note_group_shoppinglist_group
  [X] 0004_chatmessage
 $ python manage.py test notes_app.tests.test_models notes_app.tests.test_services
-Found 90 test(s).
+Found 98 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-..........................................................................................
+..................................................................................................
 ----------------------------------------------------------------------
-Ran 90 tests in 33.692s
+Ran 98 tests in 32.933s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-Час залежить від машини. 90 = 25 тестів моделей (`test_models.py`: `unique_together` тегів, `SET_NULL` при видаленні записника й групи, `__str__`) + 65 тестів сервісів (`test_services.py`: `transaction.atomic()`, ізоляція між користувачами, `F()`-перемикачі).
+Час залежить від машини. 98 = 25 тестів моделей (`test_models.py`: `unique_together` тегів, `SET_NULL` при видаленні записника й групи, `__str__`) + 73 тестів сервісів (`test_services.py`: `transaction.atomic()`, ізоляція між користувачами, `F()`-перемикачі).
 
 Що дає селектор замість «наївного» циклу — на демо-даних (`python manage.py seed_demo_data --force`, користувач `demo_dmytro`), кількість SQL-запитів через `CaptureQueriesContext`:
 
@@ -73,7 +73,7 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 - [ ] `selectors.py` — тільки читання; `selectors.get_user_notes(user)` дає 2 SQL-запити замість N+1.
 - [ ] `services.py` — усі зміни; `create_note`, `create_notebook`, `update_notebook`, `complete_todo_list` загорнуті в `transaction.atomic()`; `toggle_pin_note` робить `update(is_pinned=~F('is_pinned'))`.
 - [ ] `views.py` не містить `Model.objects.*` для бізнес-операцій — викликає selectors і services.
-- [ ] `python manage.py test notes_app.tests.test_models notes_app.tests.test_services` → `Ran 90 tests` і `OK`.
+- [ ] `python manage.py test notes_app.tests.test_models notes_app.tests.test_services` → `Ran 98 tests` і `OK`.
 
 **CBV і PostgreSQL**
 
@@ -223,6 +223,112 @@ ALTER TABLE "notes_app_note" ADD COLUMN "group_id" integer NULL CONSTRAINT "note
 7. Встанови `django-debug-toolbar` і перевір кількість запитів на сторінці списку книг.
 
 **Критерії перевірки:** `python manage.py check` без помилок; `makemigrations --check --dry-run` → `No changes detected`; сторінка списку книг робить сталу кількість запитів (2–3) незалежно від кількості книг; помилка посеред `create_book` не залишає «напівкнигу» без жанрів.
+
+### Задачі з розв'язками { #tasks }
+
+Спершу назви число, потім виміряй, і лише тоді відкривай розв'язок. Виміри нижче зроблено на PostgreSQL 16: 20 записників, 20 нотаток, по три теги на кожній. Запити рахує `CaptureQueriesContext`:
+
+```python
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+
+with CaptureQueriesContext(connection) as queries:
+    notes = list(selectors.get_user_notes(user))
+print(len(queries))
+```
+
+**1. Число біля кожного записника.** Меню показує, скільки нотаток у записнику. Скільки запитів зробить кожен варіант для 20 записників?
+
+```python
+# А
+for notebook in Notebook.objects.filter(user=user):
+    print(notebook.title, notebook.notes.filter(is_archived=False).count())
+
+# Б
+for notebook in selectors.get_user_notebooks(user):
+    print(notebook.title, notebook.note_count)
+```
+
+??? success "Розв'язок"
+
+    Варіант А – **21** запит: один на список і по одному `COUNT` на кожен записник. Варіант Б – **1**: селектор додає `annotate(note_count=Count('notes', filter=Q(notes__is_archived=False)))`, і база рахує все сама через `GROUP BY`.
+
+    Варіант А прийнятний, коли записник один, наприклад на його власній сторінці. Щойно з'являється цикл, рахувати має база.
+
+**2. `prefetch_related` є, а запитів знову багато.** Селектор уже завантажив теги. Який із двох рядків усе зіпсує?
+
+```python
+for note in selectors.get_user_notes(user):
+    note.tags.count()
+    note.tags.filter(name='хліб')
+```
+
+??? success "Розв'язок"
+
+    `count()` бере готовий список: цикл лишається на **2** запитах. `filter()` будує новий QuerySet, про який підготовлені теги нічого не знають, тож кожна нотатка знову йде в базу: разом **22** запити, якщо результат прочитати.
+
+    Є два способи це виправити. Якщо тегів мало, відбери їх у Python:
+
+    ```python
+    bread = [tag for tag in note.tags.all() if tag.name == 'хліб']
+    ```
+
+    Якщо багато, відфільтруй заздалегідь через `Prefetch('tags', queryset=Tag.objects.filter(name='хліб'), to_attr='bread_tags')`. Так само `get_note_detail` готує `upcoming_reminders`.
+
+**3. А якщо поміняти їх місцями?** У селекторі записник іде через `select_related`, а теги – через `prefetch_related`. Що станеться з `select_related('tags')`? А з `prefetch_related('notebook')`?
+
+??? success "Розв'язок"
+
+    Перше не запуститься:
+
+    ```text
+    FieldError: Invalid field name(s) given in select_related: 'tags'. Choices are: user, group, notebook
+    ```
+
+    `select_related` приєднує один рядок до одного рядка, а тегів у нотатки багато. Друге спрацює, але зробить **2** запити замість одного: спершу нотатки, потім їхні записники.
+
+    Правило: один пов'язаний об'єкт – `select_related`, багато – `prefetch_related`.
+
+**4. Зафіксуй число тестом.** `get_group_with_members` повертає групу з учасниками. Напиши тест, який упаде, щойно число запитів почне залежати від кількості учасників.
+
+??? success "Розв'язок"
+
+    ```python
+    from django.contrib.auth.models import Group, User
+    from django.test import TestCase
+
+    from notes_app import selectors
+
+
+    class GroupMembersQueryCountTest(TestCase):
+        def test_ten_members_cost_three_queries(self):
+            group = Group.objects.create(name='family')
+            for i in range(10):
+                group.user_set.add(User.objects.create_user(f'member{i}'))
+            first = User.objects.get(username='member0')
+
+            with self.assertNumQueries(3):
+                found = selectors.get_group_with_members(group.pk, first)
+                names = [user.username for user in found.user_set.all()]
+
+            self.assertEqual(len(names), 10)
+    ```
+
+    Три запити – це група, її учасники й перевірка, чи `member0` у ній є. Додай ще десять учасників: число не зміниться. `assertNumQueries` вимагає точної кількості, тож тест помітить і зайвий запит, і зниклий.
+
+    А тепер прибери `prefetch_related('user_set')`: запитів лишиться три. Для однієї групи учасники й так читаються одним запитом. Виграш з'явиться, коли груп багато.
+
+**5. Звідки четвертий запит?** `get_shopping_list_detail` читає список із 50 товарами за 3 запити: список, товари, `shared_with`. А сторінка списку робить на один більше. Знайди причину в `shopping_list_detail` у `views.py`.
+
+??? success "Розв'язок"
+
+    Рядок `'is_owner': sl.user == request.user` завантажує власника цілком, щоб порівняти двох користувачів. Номер власника вже лежить у самому списку:
+
+    ```python
+    'is_owner': sl.user_id == request.user.id,
+    ```
+
+    Якщо сторінка ще й показує ім'я власника, додай у селектор `select_related('user')`: тоді він прийде в першому ж запиті.
 
 ## Підсумок { #summary }
 

@@ -22,7 +22,7 @@ description: "A database index is an ordered structure that lets PostgreSQL find
 > | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
 > | `.query` — viewing the generated SQL | `print(Note.objects.filter(is_pinned=True).query)` |
 > | `connection.queries` — all SQL queries of the session | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
-> | N+1 → indexes solve part of the problem | [ORM lab](../labs/orm_lab.md#part-2--find-the-n1) |
+> | N+1 → indexes solve part of the problem | [the tasks of step 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 
 
 

@@ -153,7 +153,7 @@ Terms from the Django book and Notes Chat App. Sorted alphabetically (by English
 | **Template** | An HTML file with Django template language `{{ }}` and `{% %}` tags |
 | **TestCase** | A Django test class: wraps each test in a transaction (rollback after each test) |
 | **Transaction** | A group of DB operations that either completes entirely or is rolled back; guarantees integrity |
-| **TransactionTestCase** | A Django class: does not wrap tests in a transaction → data is visible from all threads. Required for async consumer tests |
+| **TransactionTestCase** | A Django class: does not wrap tests in a transaction → the data is really saved and `on_commit()` fires. Required for async consumer tests |
 
 ## U
 

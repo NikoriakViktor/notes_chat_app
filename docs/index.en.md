@@ -75,7 +75,7 @@ graph LR
 | Type | Path |
 |-----|---------|
 | Beginner | [00. Getting started](00_getting_started/README.md) → Book (01–11) → [Project](12_final_project/README.md) |
-| I want practice | [Tutorials](tutorials/README.md) or [Labs](labs/README.md) |
+| I want practice | [Tutorial](tutorials/README.md): tasks with solutions at the end of steps [3](tutorials/03_crud_and_architecture/checkpoint.md#tasks), [4](tutorials/04_templates_and_forms/checkpoint.md#tasks), [6](tutorials/06_testing/checkpoint.md#try-yourself) and [7](tutorials/07_async_django/checkpoint.md#tasks) |
 | I need a reference | [Reference](reference/README.md) · [Glossary](GLOSSARY.md) · [Django errors](reference/django_errors.md) |
 
 ---

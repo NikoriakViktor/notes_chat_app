@@ -146,7 +146,7 @@ class GroupChatConsumerTest(TransactionTestCase):
         ...
 ```
 
-`TransactionTestCase` (not `TestCase`) is used because `TestCase` wraps each test in a transaction that the `database_sync_to_async` worker thread cannot see. `TransactionTestCase` does not wrap → the data is visible from all threads.
+`TransactionTestCase` (not `TestCase`) is needed because `TestCase` keeps the test in one unfinished transaction without autocommit, and Channels closes such connections around every query: `InterfaceError: connection already closed`. With `TransactionTestCase` the data is really saved.
 
 ---
 

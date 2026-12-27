@@ -22,8 +22,8 @@ description: "Django ORM diagrams: how tables are connected, when a QuerySet run
 > | ER diagram / table schema | `Note._meta.db_table`, `[f.name for f in Note._meta.get_fields()]` |
 > | ORM → SQL Lifecycle | `print(Note.objects.filter(is_pinned=True).query)` |
 > | Lazy Evaluation flow | `qs = Note.objects.all()` — no query yet; `list(qs)` — here it is |
-> | N+1 vs select_related | [ORM lab](../labs/orm_lab.md#part-2--find-the-n1) |
-> | select_related vs prefetch_related | [ORM lab](../labs/orm_lab.md#q2-select_related-vs-prefetch_related-where-is-the-line) |
+> | N+1 vs select_related | [the tasks of step 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
+> | select_related vs prefetch_related | [the tasks of step 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 > | transaction.atomic() SQL lifecycle | [Transactions and concurrency](transactions_concurrency_full.md) |
 > | Services/Selectors architecture | [03 · APPLICATION LAYERS](../tutorials/03_crud_and_architecture/services_and_selectors.md) |
 

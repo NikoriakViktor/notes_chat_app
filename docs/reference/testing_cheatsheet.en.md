@@ -112,8 +112,8 @@ from channels.db import database_sync_to_async
 from django.test import TransactionTestCase, override_settings  # not TestCase!
 from notes_project.asgi import application
 
-# TransactionTestCase: the async consumer reads the DB from a separate thread.
-# TestCase wraps the test in a transaction — it is invisible to that thread.
+# With TestCase, Channels closes the connection that holds the test transaction:
+# InterfaceError: connection already closed.
 @override_settings(CHANNEL_LAYERS={"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}})
 class ConsumerTest(TransactionTestCase):
 

@@ -15,28 +15,28 @@ description: "Крок 6 готовий, якщо всі тести знайде
 $ python manage.py check
 System check identified no issues (0 silenced).
 $ python manage.py test notes_app.tests.test_models notes_app.tests.test_services notes_app.tests.test_forms notes_app.tests.test_views notes_app.tests.test_consumers notes_app.tests.test_api
-Found 209 test(s).
+Found 254 test(s).
 Creating test database for alias 'default'...
 System check identified no issues (0 silenced).
-.................................................................................................................................................................................................................
+..............................................................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 209 tests in 84.685s
+Ran 254 tests in 98.927s
 
 OK
 Destroying test database for alias 'default'...
 ```
 
-Перевірено з PostgreSQL 16 (`postgres:16-alpine`, той самий образ, що в CI і `docker-compose.yml`), Python 3.12, без `REDIS_URL` (consumer-тести працюють з `InMemoryChannelLayer`). Час залежить від машини. З чого складаються 209 — кожен модуль окремо, `-v 2`:
+Перевірено з PostgreSQL 16 (`postgres:16-alpine`, той самий образ, що в CI і `docker-compose.yml`), Python 3.12, без `REDIS_URL` (consumer-тести працюють з `InMemoryChannelLayer`). Час залежить від машини. З чого складаються 254 — кожен модуль окремо, `-v 2`:
 
 | Модуль | Тестів | Рівень |
 |---|---|---|
 | `test_models` | 25 | unit: constraints, `__str__`, `SET_NULL`, валідатори через `full_clean()` |
-| `test_services` | 65 | unit: бізнес-логіка, ізоляція користувачів, транзакції |
+| `test_services` | 73 | unit: бізнес-логіка, ізоляція користувачів, транзакції |
 | `test_forms` | 22 | unit: валідація, queryset-безпека полів |
-| `test_views` | 84 | integration: HTTP, redirects, ownership, групи |
-| `test_consumers` | 9 | WebSocket: connect / broadcast / history / ізоляція груп |
-| `test_api` | 4 | REST API `/api/notes/` |
-| `test_tasks` | 18 | Celery-задачі (крок 8; у CI-списку не перелічений) |
+| `test_views` | 114 | integration: HTTP, redirects, ownership, групи |
+| `test_consumers` | 15 | WebSocket: connect / broadcast / history / ізоляція груп |
+| `test_api` | 5 | REST API `/api/notes/` |
+| `test_tasks` | 21 | Celery-задачі (крок 8; у CI-списку не перелічений) |
 | `test_selenium` | 23 | E2E у браузері (окремий job) |
 
 ??? note "Навчальний `crispy_notes_project` (кроки 1–6, SQLite): який вивід описує глава"
@@ -91,7 +91,7 @@ docker compose --profile test run --rm selenium-tests
 
 - [ ] `notes_app/tests/__init__.py` існує (без нього `manage.py test` не знайде модулі).
 - [ ] Кожен тест-метод починається з `test_`; `setUp()` дочірнього класу, що перевизначає батьківський, викликає `super().setUp()` (`BaseServiceTest`, `BaseViewTest`, `BaseFormTest`).
-- [ ] CI-набір (6 модулів) → `Found 209 test(s)` і `OK`.
+- [ ] CI-набір (6 модулів) → `Found 254 test(s)` і `OK`.
 
 **Unit (models, services, forms)**
 
@@ -109,7 +109,7 @@ docker compose --profile test run --rm selenium-tests
 **Consumers**
 
 - [ ] `TransactionTestCase`, а не `TestCase`; `communicator.scope['user']` і `scope['url_route']` задані до `connect()`; `await communicator.disconnect()` у кожному тесті.
-- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 9 tests`, `OK`.
+- [ ] `python manage.py test notes_app.tests.test_consumers` → `Ran 15 tests`, `OK`.
 
 **Selenium і CI**
 
@@ -127,7 +127,7 @@ docker compose --profile test run --rm selenium-tests
 | `AttributeError: 'XTest' object has no attribute 'alice'` | `setUp()` дочірнього класу не викликає `super().setUp()` | `super().setUp()` першим рядком |
 | Тест валідатора зелений, хоча значення некоректне | `.objects.create()` не викликає валідатори | `obj.full_clean()` і `assertRaises(ValidationError)` |
 | Після `group.delete()` у тесті `note.group` все ще не `None` | об'єкт у пам'яті не оновився | `note.refresh_from_db()` |
-| Consumer не бачить користувача / групу з `setUp()` | `TestCase` тримає дані в незакоміченій транзакції, consumer працює в іншому потоці | `TransactionTestCase` |
+| `InterfaceError: connection already closed` у consumer-тестах | Channels навколо кожного запиту закриває з'єднання, у якому `TestCase` тримає свою транзакцію | `TransactionTestCase` |
 | `connected` → `False` для учасника групи | у `scope` немає `user` або `url_route` | `communicator.scope['user'] = user`, `scope['url_route'] = {'kwargs': {'group_pk': str(pk)}}` |
 | `selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED` | браузер у контейнері не досягає test server (його `localhost` ≠ твій) | `WEB_HOST` = ім'я, за яким контейнер бачить test server (`selenium-tests` у Compose, `host.docker.internal` у CI) |
 | `skipped 'external Docker Selenium smoke tests require SELENIUM_EXTERNAL_BASE_URL'` | smoke-тести стеку потребують запущений nginx | очікувано поза `selenium-tests`; у Compose змінну задано (`http://nginx`) |
@@ -183,10 +183,139 @@ def test_todo_items_deleted_when_todo_list_deleted(self):
 async def test_nonexistent_group_rejects_connection(self):
     communicator = _make_communicator(999, self.user)
     connected, _ = await communicator.connect()
-    self.assertFalse(connected)
+    ...  # як дізнатися, що з'єднання відхилено?
 ```
 
-**Критерії перевірки:** нові тести проходять разом з рештою (CI-набір більше не 209 — порахуй, скільки стало); навмисно зламаний код (`on_delete=SET_NULL` замість `CASCADE` у `TodoItem.todo_list`) робить тест 1 червоним.
+**Критерії перевірки:** нові тести проходять разом з рештою (CI-набір більше не 254 — порахуй, скільки стало); навмисно зламаний код (`on_delete=SET_NULL` замість `CASCADE` у `TodoItem.todo_list`) робить тест 1 червоним.
+
+??? success "Розв'язок"
+
+    **Завдання 1.** `0`. `TodoItem.todo_list` має `on_delete=models.CASCADE`, тож пункти зникають разом зі списком.
+
+    **Завдання 2.** Consumer відмовляє так: спершу `accept()`, потім `close(code=4004)`, щоб браузер побачив причину. Тому `connected` тут `True`, а перевіряти треба закриття:
+
+    ```python
+    async def test_nonexistent_group_closes_with_4004(self):
+        communicator = _make_communicator(999, self.user)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output['code'], 4004)
+    ```
+
+**Завдання 3 – сторінка закрита, а POST?** Дмитро не бачить сторінку редагування нотатки Олени: `GET` повертає `404`. Чи досить цього тесту? Напиши той, якого бракує.
+
+??? success "Розв'язок"
+
+    Не досить. Зловмисник не відкриває сторінку, а одразу надсилає `POST`. І статусу мало: перевір, що нотатка не змінилася.
+
+    ```python
+    from django.contrib.auth.models import User
+    from django.test import TestCase
+    from django.urls import reverse
+
+    from notes_app.models import Note
+
+
+    class ForeignNoteTest(TestCase):
+        def test_post_does_not_change_foreign_note(self):
+            dmytro = User.objects.create_user('dmytro')
+            olena = User.objects.create_user('olena')
+            note = Note.objects.create(user=olena, title='Recipe', content='flour')
+            self.client.force_login(dmytro)
+
+            response = self.client.post(
+                reverse('notes_app:note_edit', args=[note.pk]),
+                {'title': 'hacked', 'priority': 1},
+            )
+
+            self.assertEqual(response.status_code, 404)
+            note.refresh_from_db()
+            self.assertEqual(note.title, 'Recipe')
+    ```
+
+    Для учасника спільної групи відповідь інша: `302` назад на нотатку з повідомленням, бо читати її він має право. Заголовок теж лишається тим самим, і це варто перевірити окремим тестом.
+
+**Завдання 4 – зелений тест на зламаному коді.** Сервіс загубив `content`. Який із двох тестів це помітить?
+
+```python
+from unittest.mock import patch
+
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from notes_app.models import Note
+
+
+def broken_create_note(*, user, title, content=''):
+    return Note.objects.create(user=user, title=title)
+
+
+class LostContentTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('dmytro')
+
+    def test_with_mock(self):
+        with patch('notes_app.models.Note.objects.create') as create:
+            broken_create_note(user=self.user, title='T', content='bread')
+        create.assert_called_once()
+
+    def test_with_database(self):
+        note = broken_create_note(user=self.user, title='T', content='bread')
+        note.refresh_from_db()
+        self.assertEqual(note.content, 'bread')
+```
+
+??? success "Розв'язок"
+
+    Помітить лише другий:
+
+    ```text
+    AssertionError: '' != 'bread'
+    ```
+
+    Перший перевіряє, що функцію викликали, а не що збереглося. Тестова база в Django створюється сама, тож підміняти ORM зазвичай немає потреби. Підміняй те, що виходить за межі твого застосунку: пошту, чужий API, платіж.
+
+**Завдання 5 – чужий тег у списку.** `create_note(tag_ids=[...])` отримав номер тегу Олени й номер тегу Дмитра. Що має лишитися в нотатці? Напиши тест.
+
+??? success "Розв'язок"
+
+    ```python
+    from django.contrib.auth.models import User
+    from django.test import TestCase
+
+    from notes_app import services
+    from notes_app.models import Tag
+
+
+    class ForeignTagTest(TestCase):
+        def test_only_own_tags_are_attached(self):
+            dmytro = User.objects.create_user('dmytro')
+            olena = User.objects.create_user('olena')
+            own = Tag.objects.create(user=dmytro, name='own')
+            foreign = Tag.objects.create(user=olena, name='foreign')
+
+            note = services.create_note(user=dmytro, title='T', tag_ids=[own.pk, foreign.pk])
+
+            self.assertEqual(list(note.tags.all()), [own])
+    ```
+
+    Сервіс відбирає `Tag.objects.filter(id__in=tag_ids, user=user)`, і чужий тег мовчки відпадає. Прибери з цього рядка `user=user`: тест має стати червоним. Якщо не став, він нічого не береже.
+
+**Завдання 6 – `TestCase` для чату.** Заміни в `test_consumers.py` `TransactionTestCase` на `TestCase` і запусти файл. Що саме зламається?
+
+??? success "Розв'язок"
+
+    У перевірці з 15 тестів упало 12, і всі з однією помилкою:
+
+    ```text
+    django.db.utils.InterfaceError: connection already closed
+    ```
+
+    `database_sync_to_async` до й після кожного запиту закриває «старі» з'єднання з базою. `TestCase` тримає весь тест в одній незавершеній транзакції, автокоміт у ній вимкнено, і Django вважає таке з'єднання непридатним. Закривається саме те, у якому живуть дані `setUp()`. Залежно від моменту тест може й пройти, а це ще гірше: він то зелений, то червоний.
+
+    Друга причина: у `TestCase` транзакція ніколи не завершується, тож `transaction.on_commit()` не спрацьовує, і подія «учасника виключено» не надсилається.
 
 ## Підсумок { #summary }
 
@@ -230,7 +359,7 @@ async def test_nonexistent_group_rejects_connection(self):
 ??? success "Відповіді"
 
     1. Рівень визначає, скільки шарів проходить тест, а не наявність бази. Unit кличе одну функцію (модель, сервіс, форму); integration проходить URL → middleware → view → шаблон через Test Client.
-    2. `TestCase` загортає тест у транзакцію з rollback; consumer працює через `database_sync_to_async` в іншому потоці й незакомічених даних `setUp()` не бачить. `TransactionTestCase` комітить реально, а потім очищає таблиці — повільніше.
+    2. `TestCase` тримає тест в одній незавершеній транзакції, а Channels навколо кожного запиту consumer закриває таке з'єднання: `connection already closed`. Ще в ньому не спрацьовує `on_commit()`. `TransactionTestCase` справді зберігає дані, а потім очищає таблиці, тому повільніший.
     3. `create()` викликає лише `save()`; валідатори полів працюють у `full_clean()` (його викликають форми). База обмеження на кшталт «пріоритет ≤ 4» не знає.
     4. Вони повільні й потребують браузер. Якщо базова логіка вже червона, E2E нічого нового не скажуть, лише витратять хвилини.
     5. Ті, що запустились, пройшли; 3 не запускались зовсім (тут — smoke-тести без `SELENIUM_EXTERNAL_BASE_URL`). Пропущений тест нічого не доводить — перевір причину skip.

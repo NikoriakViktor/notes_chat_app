@@ -70,7 +70,7 @@ System check identified 5 issues (0 silenced).
 
 This is expected for a local stack without HTTPS: each warning is an item of the [production checklist](production_checklist.md). Before a real deployment `W009` must go away (your own `SECRET_KEY` in `.env`), and the rest go away once HTTPS is on.
 
-The tests are the same set as in CI (`Found 209 test(s)` … `OK`, see [step 6](../06_testing/checkpoint.md#check)).
+The tests are the same set as in CI (`Found 254 test(s)` … `OK`, see [step 6](../06_testing/checkpoint.md#check)).
 
 The full stack `docker compose up --build`, nginx on `http://localhost`, ngrok and `docker compose --profile test run --rm selenium-tests` were **not run** for this checkpoint: on the machine used for the check, ports 80 and 8001 were taken by another stack, and the `notes-chat-app` project containers could not be restarted. Check the checklist items below that concern a running stack on your own machine.
 
@@ -157,7 +157,7 @@ The local `entrypoint.sh` run from the "Check" section is step 2 without `collec
 
 Prepare a production `.env` and the settings so that `python manage.py check --deploy` with `DJANGO_DEBUG=0` does not show `W009`, and `W004`, `W008`, `W012`, `W016` are switched on by environment variables only under HTTPS.
 
-**Success criteria:** the local stack without HTTPS works as before; with the production variables `check --deploy` → `System check identified no issues (0 silenced).`; the 209 tests of the CI set pass.
+**Success criteria:** the local stack without HTTPS works as before; with the production variables `check --deploy` → `System check identified no issues (0 silenced).`; the 254 tests of the CI set pass.
 
 ## Summary { #summary }
 

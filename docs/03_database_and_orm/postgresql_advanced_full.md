@@ -20,7 +20,7 @@ description: "Щоб підключити Django до PostgreSQL, запусти
 > | Концепція | Запусти сам |
 > |---|---|
 > | `queryset.explain(analyze=True)` — query plan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
-> | `connection.queries` — логування SQL | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` або [ORM-лабораторія](../labs/orm_lab.md#увімкнення-sql-логування) |
+> | `connection.queries` — логування SQL | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` або [задачі кроку 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 > | Raw SQL через `cursor.execute()` | `cur = connection.cursor()` → `cur.execute("SELECT count(*) FROM notes_app_note WHERE user_id = %s", [1])` → `cur.fetchone()` |
 
 

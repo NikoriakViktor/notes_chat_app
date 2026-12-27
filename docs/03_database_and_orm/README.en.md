@@ -235,7 +235,7 @@ Part III: Transactions → Part VIII: test isolation (TransactionTestCase)
 
 **Zero to Hero:** Step 2 — the first model and the first migration. Step 3 — ORM in CRUD via selectors.
 
-**Lab:** [ORM Lab](../labs/orm_lab.md) — Q queries, investigating N+1, `EXPLAIN ANALYZE`.
+**Tasks with solutions:** [step 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) — count the queries, a `prefetch_related` that did not work, a test for the number of queries.
 
 ---
 

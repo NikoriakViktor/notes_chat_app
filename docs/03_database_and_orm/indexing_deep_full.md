@@ -22,7 +22,7 @@ description: "Індекс у базі даних – це впорядкова�
 > | `queryset.explain(analyze=True)` — Index Scan vs Seq Scan | `print(Note.objects.filter(user__username="demo_dmytro").explain(analyze=True))` |
 > | `.query` — перегляд згенерованого SQL | `print(Note.objects.filter(is_pinned=True).query)` |
 > | `connection.queries` — всі SQL запити сесії | `connection.force_debug_cursor = True` → `list(Note.objects.all())` → `connection.queries` |
-> | N+1 → індекси вирішують частину проблеми | [ORM-лабораторія](../labs/orm_lab.md#частина-2--знайдіть-n1) |
+> | N+1 → індекси вирішують частину проблеми | [задачі кроку 3](../tutorials/03_crud_and_architecture/checkpoint.md#tasks) |
 
 
 

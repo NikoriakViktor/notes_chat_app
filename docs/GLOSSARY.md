@@ -153,7 +153,7 @@ description: "Словник термінів Django за абеткою: ASGI, 
 | **Template** | HTML-файл з Django template language `{{ }}` і `{% %}` тегами |
 | **TestCase** | Django клас для тестів: загортає кожен тест у транзакцію (rollback після кожного тесту) |
 | **Transaction** | Група DB operations, яка або виконується повністю, або відкочується; гарантує цілісність |
-| **TransactionTestCase** | Django клас: не загортає в транзакцію → дані видимі з усіх потоків. Обов'язковий для async consumer тестів |
+| **TransactionTestCase** | Django клас: не загортає тест у транзакцію → дані справді збережено, `on_commit()` спрацьовує. Обов'язковий для async consumer тестів |
 
 ## U
 

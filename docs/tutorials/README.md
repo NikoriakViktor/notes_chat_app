@@ -333,9 +333,9 @@ test_selenium.py  — E2E у реальному браузері (StaticLiveServ
 **Критично — TransactionTestCase для consumer-тестів:**
 
 ```text
-TestCase огортає кожен тест у транзакцію → rollback після тесту.
-Async consumer читає БД з окремого worker-потоку —
-  ця транзакція невидима йому → setUp-об'єкти «зникають».
+TestCase тримає тест в одній незавершеній транзакції без автокоміту.
+Channels до й після кожного запиту consumer закриває «старі» з'єднання,
+  і під TestCase закриває саме це: InterfaceError: connection already closed.
 ЗАВЖДИ використовуй TransactionTestCase для consumer-тестів.
 ```
 
@@ -550,7 +550,7 @@ POST /api/notes/<id>/pin/   закріпити / відкріпити
 
 - **[Notes Chat App Deep Dive](../12_final_project/README.md)** — повний архітектурний розбір фінального застосунку
 - **[Книга Django](../index.md)** — теоретична база для поглиблення знань
-- **[Лабораторні роботи](../labs/README.md)** — практика без покрокових підказок
+- **Задачі з розв'язками** — у кінці кроків [3](03_crud_and_architecture/checkpoint.md#tasks), [4](04_templates_and_forms/checkpoint.md#tasks), [6](06_testing/checkpoint.md#try-yourself) і [7](07_async_django/checkpoint.md#tasks)
 - **[Маршрут нотаток на FastAPI](https://nikoriak.dev/news_hub/notes_tutorial/)** — продовження історії: Дмитро пробує фреймворк, створений саме для API (книга News Hub)
 
 ---

@@ -425,10 +425,9 @@ the browser sees the reason in `event.code`, and `group_chat.js` does not reconn
 **Why `TransactionTestCase` for consumers:**
 
 ```text
-TestCase wraps each test in a transaction → rollback afterwards.
-The async consumer reads the DB from a separate worker thread —
-  that thread does not see TestCase's uncommitted transaction.
-→ setUp objects "disappear" for the consumer.
+TestCase keeps the test in one unfinished transaction without autocommit.
+Channels closes "old" connections before and after every consumer query,
+  and under TestCase it closes this very one: InterfaceError: connection already closed.
 → ALWAYS use TransactionTestCase for WebSocket tests.
 ```
 
@@ -526,7 +525,7 @@ Browser JS                 Nginx      Uvicorn   GroupChatConsumer    Redis
 |----------|---------|---------|
 | Lazy QuerySet from an async consumer | `SynchronousOnlyOperation` | `list()` inside `database_sync_to_async` |
 | `get_asgi_application()` after importing notes_app | `AppRegistryNotReady` | reorder the imports in `asgi.py` |
-| `TestCase` for a consumer | setUp objects disappear | `TransactionTestCase` |
+| `TestCase` for a consumer | `connection already closed` | `TransactionTestCase` |
 | Redis `socket_timeout` is not `None` | `TimeoutError` on an idle WS | `"socket_timeout": None` in `CONFIG` |
 | `DebugExceptionMiddleware` without `if DEBUG:` | traceback in the HTTP response in prod | wrap it in `if DEBUG:` in `settings.py` |
 | `note.group = group_instance; note.save()` in a selector | layer violation (mutation) | move it to `services.py` |

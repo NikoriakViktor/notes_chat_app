@@ -154,7 +154,7 @@ Status: https://github.com/NikoriakViktor/notes_chat_app/actions
 |--------|------|
 | [Book](docs/00_getting_started/README.md) | 12 modules: Web → Django → DB → Forms → Frontend → Architecture → Auth → Testing → Async → Linux → Deploy |
 | [Notes Chat App](docs/12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
-| [Practice](docs/tutorials/README.md) | Tutorials and labs |
+| [Practice](docs/tutorials/README.md) | Tutorial and tasks with solutions |
 | [Reference](docs/reference/README.md) | Cheatsheets, glossary, troubleshooting |
 
 ## Learning path

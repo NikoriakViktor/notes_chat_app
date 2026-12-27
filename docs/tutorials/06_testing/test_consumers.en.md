@@ -25,16 +25,16 @@ from django.test import TransactionTestCase  # not TestCase!
 
 ```
 TestCase:
-  Wraps each test in a transaction with a ROLLBACK after the test.
-  The async consumer reads the database from a separate worker thread via database_sync_to_async.
-  That thread does NOT SEE the uncommitted TestCase transaction
-  → setUp objects "disappear" for the consumer
-  → The test fails with DoesNotExist or empty querysets.
+  Keeps the whole test in one transaction and rolls it back at the end. Autocommit is off.
+  database_sync_to_async closes "old" connections before and after every query,
+  and Django considers a connection without autocommit unusable.
+  → the connection that holds the setUp() data is the one that gets closed
+  → InterfaceError: connection already closed, and not the same way in every run.
+  transaction.on_commit() does not fire either: the transaction never finishes.
 
 TransactionTestCase:
-  Does NOT wrap tests in a transaction.
-  The data is VISIBLE to all threads (the database_sync_to_async worker thread sees it too).
-  The cost: after each test, all tables are TRUNCATEd (slower).
+  Does NOT wrap the test in a transaction: the data is really saved, the connection can be reopened.
+  The cost: after each test all tables are flushed (slower).
   For consumer tests this is the right choice.
 ```
 
@@ -50,21 +50,13 @@ TransactionTestCase:
 
 ```
 WebsocketCommunicator
-    ↓
-ASGI application (asgi.py)
-    ↓
-ProtocolTypeRouter → WebSocket scope
-    ↓
-AuthMiddlewareStack (but in tests we set scope['user'] manually)
-    ↓
-URLRouter → /ws/groups/<pk>/chat/
-    ↓
+    ↓  scope['user'], scope['url_route']
 GroupChatConsumer.connect()
               .receive()
               .disconnect()
 ```
 
-The key feature: `communicator.scope['user'] = self.alice` — we bypass `AuthMiddlewareStack` and set the user directly. This is reliable and avoids having to emulate a cookie or session in the test.
+The test talks to the consumer directly, past `AuthMiddlewareStack` and `URLRouter`, so we set `scope['user']` and `scope['url_route']` ourselves. No cookie or session is needed. The full `application` also checks `Origin`: without that header it rejects the connection.
 
 ---
 
@@ -92,135 +84,90 @@ exists = await database_sync_to_async(
 
 ---
 
-## Full test_consumers.py code
+## Full code: chat tests
 
 ```python
-# notes_app/tests/test_consumers.py
+# notes_app/tests/test_chat.py
 from channels.testing import WebsocketCommunicator
-from channels.db import database_sync_to_async
-from django.contrib.auth.models import Group, User
+from django.contrib.auth.models import AnonymousUser, Group, User
 from django.test import TransactionTestCase  # not TestCase!
 
+from notes_app.consumers import GroupChatConsumer
 from notes_app.models import ChatMessage
-from notes_project.asgi import application   # ← ASGI app for WebSocket tests
 
 
-class GroupChatConsumerTest(TransactionTestCase):
-    """
-    Testing GroupChatConsumer via WebsocketCommunicator.
+def make_communicator(group_pk, user):
+    """A connection with the scope that middleware and URLRouter fill in on a server."""
+    communicator = WebsocketCommunicator(
+        GroupChatConsumer.as_asgi(), f'/ws/groups/{group_pk}/chat/',
+    )
+    communicator.scope['user'] = user
+    communicator.scope['url_route'] = {'kwargs': {'group_pk': str(group_pk)}}
+    return communicator
 
-    Why TransactionTestCase:
-      TestCase wraps each test in a transaction.
-      The async consumer reads the database from a separate worker thread via database_sync_to_async.
-      That thread doesn't see the uncommitted TestCase transaction → setUp objects "disappear".
-      TransactionTestCase doesn't wrap in a transaction → the data is visible to all threads.
-    """
 
+class GroupChatTest(TransactionTestCase):
     def setUp(self):
         self.alice = User.objects.create_user('alice', password='pass123')
-        self.bob   = User.objects.create_user('bob',   password='pass123')
+        self.bob = User.objects.create_user('bob', password='pass123')
         self.group = Group.objects.create(name='TestGroup')
-        self.group.user_set.add(self.alice)
-        # bob is not a group member (for the non-member test)
+        self.group.user_set.add(self.alice)   # bob is not in the group
 
-    async def test_authenticated_member_can_connect(self):
-        """A logged-in group member can connect to the chat."""
-        communicator = WebsocketCommunicator(
-            application,
-            f'/ws/groups/{self.group.pk}/chat/',
-        )
-        communicator.scope['user'] = self.alice   # AuthMiddlewareStack bypass
-
-        connected, subprotocol = await communicator.connect()
+    async def assert_closed_with(self, communicator, code):
+        """A refusal: accept() first, then close(code), so that the browser sees the reason."""
+        connected, _ = await communicator.connect()
         self.assertTrue(connected)
+        output = await communicator.receive_output(timeout=2)
+        self.assertEqual(output['type'], 'websocket.close')
+        self.assertEqual(output['code'], code)
 
+    async def test_member_can_connect(self):
+        communicator = make_communicator(self.group.pk, self.alice)
+        connected, _ = await communicator.connect()
+        self.assertTrue(connected)
+        self.assertTrue(await communicator.receive_nothing())   # not closed, and the history is empty
         await communicator.disconnect()
 
-    async def test_non_member_cannot_connect(self):
-        """Bob is not a group member → the consumer closes the WS (code 4404)."""
-        communicator = WebsocketCommunicator(
-            application,
-            f'/ws/groups/{self.group.pk}/chat/',
+    async def test_non_member_is_closed_with_4003(self):
+        await self.assert_closed_with(make_communicator(self.group.pk, self.bob), 4003)
+
+    async def test_anonymous_is_closed_with_4001(self):
+        await self.assert_closed_with(make_communicator(self.group.pk, AnonymousUser()), 4001)
+
+    async def test_member_receives_history(self):
+        # Arrange: the message is already in the database
+        await ChatMessage.objects.acreate(
+            group=self.group, author=self.alice, content='Hello world',
         )
-        communicator.scope['user'] = self.bob   # not a member
-
-        connected, code = await communicator.connect()
-        self.assertFalse(connected)
-
-        await communicator.disconnect()
-
-    async def test_anonymous_cannot_connect(self):
-        """AnonymousUser → the consumer closes (code 4403)."""
-        from django.contrib.auth.models import AnonymousUser
-        communicator = WebsocketCommunicator(
-            application,
-            f'/ws/groups/{self.group.pk}/chat/',
-        )
-        communicator.scope['user'] = AnonymousUser()
-
-        connected, code = await communicator.connect()
-        self.assertFalse(connected)
-
-        await communicator.disconnect()
-
-    async def test_connected_member_receives_history(self):
-        """After connect, the consumer sends the message history."""
-        # Arrange: add a message to the database
-        await database_sync_to_async(ChatMessage.objects.create)(
-            group=self.group,
-            author=self.alice,
-            content='Hello world'
-        )
-
-        communicator = WebsocketCommunicator(
-            application,
-            f'/ws/groups/{self.group.pk}/chat/',
-        )
-        communicator.scope['user'] = self.alice
-
+        communicator = make_communicator(self.group.pk, self.alice)
         await communicator.connect()
 
-        # Act: receive the first message
+        # Act: the first thing the consumer sends
         response = await communicator.receive_json_from()
 
         # Assert: it is history
         self.assertEqual(response['type'], 'history')
         self.assertEqual(response['content'], 'Hello world')
         self.assertEqual(response['author'], 'alice')
-
         await communicator.disconnect()
 
-    async def test_send_message_saves_to_db_and_broadcasts(self):
-        """The message is saved to the database and sent back."""
-        self.group.user_set.add(self.bob)   # bob is in the group too
+    async def test_message_is_saved_and_broadcast(self):
+        await self.group.user_set.aadd(self.bob)   # bob is in the group too
+        alice = make_communicator(self.group.pk, self.alice)
+        bob = make_communicator(self.group.pk, self.bob)
+        await alice.connect()
+        await bob.connect()
 
-        comm_alice = WebsocketCommunicator(
-            application, f'/ws/groups/{self.group.pk}/chat/'
-        )
-        comm_bob = WebsocketCommunicator(
-            application, f'/ws/groups/{self.group.pk}/chat/'
-        )
-        comm_alice.scope['user'] = self.alice
-        comm_bob.scope['user']   = self.bob
+        await alice.send_json_to({'content': 'Hello Bob!'})
 
-        await comm_alice.connect()
-        await comm_bob.connect()
+        message = await bob.receive_json_from()
+        self.assertEqual(message['type'], 'message')
+        self.assertEqual(message['content'], 'Hello Bob!')
+        self.assertEqual(message['author'], 'alice')
+        self.assertEqual(await ChatMessage.objects.acount(), 1)   # and saved in the database
 
-        # Alice sends a message
-        await comm_alice.send_json_to({'content': 'Hello Bob!'})
-
-        # Bob receives the broadcast
-        bob_msg = await comm_bob.receive_json_from()
-        self.assertEqual(bob_msg['type'], 'message')
-        self.assertEqual(bob_msg['content'], 'Hello Bob!')
-        self.assertEqual(bob_msg['author'], 'alice')
-
-        # Check that it was saved to the database
-        count = await database_sync_to_async(ChatMessage.objects.count)()
-        self.assertEqual(count, 1)
-
-        await comm_alice.disconnect()
-        await comm_bob.disconnect()
+        await alice.disconnect()
+        await bob.disconnect()
 ```
 
 ---
@@ -233,7 +180,7 @@ docker compose run --rm web python manage.py test notes_app.tests.test_consumers
 
 # A specific test:
 docker compose run --rm web python manage.py test \
-  notes_app.tests.test_consumers.GroupChatConsumerTest.test_non_member_cannot_connect -v 2
+  notes_app.tests.test_chat.GroupChatTest.test_non_member_is_closed_with_4003 -v 2
 ```
 
 !!! note "Redis in tests"
@@ -247,9 +194,9 @@ docker compose run --rm web python manage.py test \
 - [ ] `TransactionTestCase` is used, not `TestCase`
 - [ ] `setUp()` is synchronous (not `asyncSetUp`)
 - [ ] `communicator.scope['user']` is set before `connect()`
-- [ ] `await communicator.disconnect()` in every test (even if `connected=False`)
+- [ ] `await communicator.disconnect()` in every test
 - [ ] Database access from async code goes through `database_sync_to_async`
-- [ ] `application` is imported from `notes_project.asgi`, not from views
+- [ ] A refusal is checked by its close code (`4001`, `4003`, `4004`), not by `connected=False`
 
 ---
 
