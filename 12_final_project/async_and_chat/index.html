@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: загальні потоки запитів. Що додає ця сторінка: чат детально — файли, GroupChatConsumer, channel layer і клієнт.">
+        <meta name="description" content="Чат групи працює через GroupChatConsumer: він перевіряє доступ під час підключення, зберігає повідомлення в базі й розсилає його групі через Redis.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Async та Chat — Django</title>
+        <title>Чат на Django Channels: consumer, Redis, WebSocket і тести</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Async та Chat — Django">
-<meta property="og:description" content="Що вже є: загальні потоки запитів. Що додає ця сторінка: чат детально — файли, GroupChatConsumer, channel layer і клієнт.">
+<meta property="og:title" content="Чат на Django Channels: consumer, Redis, WebSocket і тести">
+<meta property="og:description" content="Чат групи працює через GroupChatConsumer: він перевіряє доступ під час підключення, зберігає повідомлення в базі й розсилає його групі через Redis.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Async та Chat — Django">
-<meta name="twitter:description" content="Що вже є: загальні потоки запитів. Що додає ця сторінка: чат детально — файли, GroupChatConsumer, channel layer і клієнт.">
+<meta name="twitter:title" content="Чат на Django Channels: consumer, Redis, WebSocket і тести">
+<meta name="twitter:description" content="Чат групи працює через GroupChatConsumer: він перевіряє доступ під час підключення, зберігає повідомлення в базі й розсилає його групі через Redis.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/#chapter", "headline": "Async і Chat", "name": "Async і Chat", "description": "Що вже є: загальні потоки запитів. Що додає ця сторінка: чат детально — файли, GroupChatConsumer, channel layer і клієнт.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Async і Chat", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/#chapter", "headline": "Чат на Django Channels: consumer, Redis, WebSocket і тести", "name": "Чат на Django Channels: consumer, Redis, WebSocket і тести", "description": "Чат групи працює через GroupChatConsumer: він перевіряє доступ під час підключення, зберігає повідомлення в базі й розсилає його групі через Redis.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Чат на Django Channels: consumer, Redis, WebSocket і тести", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/async_and_chat/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Async та Chat
+              Чат на Django Channels: consumer, Redis, WebSocket і тести
             
           </span>
         </div>
@@ -1962,9 +1962,10 @@
   
 
 
-<h1 id="async-і-chat">Async і Chat<a class="headerlink" href="#async-і-chat" title="Permanent link">&para;</a></h1>
+<h1 id="чат-на-django-channels-consumer-redis-websocket-і-тести">Чат на Django Channels: consumer, Redis, WebSocket і тести<a class="headerlink" href="#чат-на-django-channels-consumer-redis-websocket-і-тести" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Чат групи працює через <code>GroupChatConsumer</code>: він перевіряє доступ під час підключення, зберігає повідомлення в базі й розсилає його групі через Redis. Тут розібрано весь шлях повідомлення та тести для нього.</p>
 <p>Що вже є: загальні потоки запитів. Що додає ця сторінка: <strong>чат детально</strong> — файли, <code>GroupChatConsumer</code>, channel layer і клієнт.</p>
 <p>WebSocket-чат є основним async-компонентом проєкту.</p>
 <hr />
@@ -2116,6 +2117,9 @@
 
 
 
+
+  
+  
 
 
 

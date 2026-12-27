@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: стан деплою — що готово і що доопрацювати перед production.">
+        <meta name="description" content="Стан Docker-стека Django-проєкту: сервіси, entrypoint, Nginx і CI. Що вже працює та що змінити перед production: ключ, домен, HTTPS, копії бази.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Деплоймент — Django</title>
+        <title>Docker-стек Django: що готово і що змінити для production</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Деплоймент — Django">
-<meta property="og:description" content="Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: стан деплою — що готово і що доопрацювати перед production.">
+<meta property="og:title" content="Docker-стек Django: що готово і що змінити для production">
+<meta property="og:description" content="Стан Docker-стека Django-проєкту: сервіси, entrypoint, Nginx і CI. Що вже працює та що змінити перед production: ключ, домен, HTTPS, копії бази.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/deployment/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Деплоймент — Django">
-<meta name="twitter:description" content="Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: стан деплою — що готово і що доопрацювати перед production.">
+<meta name="twitter:title" content="Docker-стек Django: що готово і що змінити для production">
+<meta name="twitter:description" content="Стан Docker-стека Django-проєкту: сервіси, entrypoint, Nginx і CI. Що вже працює та що змінити перед production: ключ, домен, HTTPS, копії бази.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/#chapter", "headline": "Deployment", "name": "Deployment", "description": "Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: стан деплою — що готово і що доопрацювати перед production.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/#chapter", "headline": "Docker-стек Django: що готово і що змінити для production", "name": "Docker-стек Django: що готово і що змінити для production", "description": "Стан Docker-стека Django-проєкту: сервіси, entrypoint, Nginx і CI. Що вже працює та що змінити перед production: ключ, домен, HTTPS, копії бази.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Docker-стек Django: що готово і що змінити для production", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/deployment/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Деплоймент
+              Docker-стек Django: що готово і що змінити для production
             
           </span>
         </div>
@@ -1840,9 +1840,10 @@
   
 
 
-<h1 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h1>
+<h1 id="docker-стек-django-що-готово-і-що-змінити-для-production">Docker-стек Django: що готово і що змінити для production<a class="headerlink" href="#docker-стек-django-що-готово-і-що-змінити-для-production" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Проєкт запускається в Docker Compose з PostgreSQL, Redis, Nginx, Uvicorn і Celery. Перед production треба задати <code>SECRET_KEY</code> і домен, увімкнути HTTPS, вимкнути <code>--reload</code> і налаштувати резервні копії.</p>
 <p>Що вже є: застосунок, що проходить тести локально й у CI. Що додає ця сторінка: <strong>стан деплою</strong> — що готово і що доопрацювати перед production.</p>
 <hr />
 <h2 id="поточний-стан">Поточний стан<a class="headerlink" href="#поточний-стан" title="Permanent link">&para;</a></h2>
@@ -1904,24 +1905,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SECRET_KEY</code> з environment</td>
-<td>наразі може бути hardcoded в dev</td>
+<td><code>SECRET_KEY</code></td>
+<td>задати в <code>.env</code>: без нього <code>settings.py</code> бере відомий усім ключ для розробки</td>
 </tr>
 <tr>
-<td><code>DEBUG=False</code></td>
-<td>з обов'язковим <code>ALLOWED_HOSTS</code></td>
+<td><code>DJANGO_DEBUG=0</code></td>
+<td>так за замовчуванням; домен — у <code>DJANGO_ALLOWED_HOSTS</code></td>
 </tr>
 <tr>
 <td>HTTPS і secure cookies</td>
-<td><code>SECURE_SSL_REDIRECT</code>, <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code></td>
+<td><code>DJANGO_SECURE=1</code> вмикає <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code> і HSTS</td>
 </tr>
 <tr>
 <td>Uvicorn без <code>--reload</code></td>
 <td><code>--reload</code> тільки для dev (<code>UVICORN_RELOAD=0</code>)</td>
 </tr>
 <tr>
-<td><code>DebugExceptionMiddleware</code> видалити</td>
-<td>повертає traceback клієнтам (security issue)</td>
+<td><code>DebugExceptionMiddleware</code></td>
+<td>показує traceback, тому працює лише з <code>DJANGO_DEBUG=1</code></td>
 </tr>
 <tr>
 <td>Backup / rollback plan</td>
@@ -1986,6 +1987,9 @@
 
 
 
+
+  
+  
 
 
 

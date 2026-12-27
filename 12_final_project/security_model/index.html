@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: усі функції застосунку. Що додає ця сторінка: модель безпеки — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.">
+        <meta name="description" content="Користувач бачить лише свої нотатки й нотатки своїх груп: це перевіряє кожен selector. Чужа нотатка повертає 404.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Security Model — Django</title>
+        <title>Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Security Model — Django">
-<meta property="og:description" content="Що вже є: усі функції застосунку. Що додає ця сторінка: модель безпеки — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.">
+<meta property="og:title" content="Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket">
+<meta property="og:description" content="Користувач бачить лише свої нотатки й нотатки своїх груп: це перевіряє кожен selector. Чужа нотатка повертає 404.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/security_model/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Security Model — Django">
-<meta name="twitter:description" content="Що вже є: усі функції застосунку. Що додає ця сторінка: модель безпеки — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.">
+<meta name="twitter:title" content="Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket">
+<meta name="twitter:description" content="Користувач бачить лише свої нотатки й нотатки своїх груп: це перевіряє кожен selector. Чужа нотатка повертає 404.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/#chapter", "headline": "Security Model", "name": "Security Model", "description": "Що вже є: усі функції застосунку. Що додає ця сторінка: модель безпеки — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Security Model", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/#chapter", "headline": "Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket", "name": "Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket", "description": "Користувач бачить лише свої нотатки й нотатки своїх груп: це перевіряє кожен selector. Чужа нотатка повертає 404.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/security_model/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Model
+              Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket
             
           </span>
         </div>
@@ -1940,9 +1940,10 @@
   
 
 
-<h1 id="security-model">Security Model<a class="headerlink" href="#security-model" title="Permanent link">&para;</a></h1>
+<h1 id="безпека-django-проєкту-хто-бачить-нотатки-idor-websocket">Безпека Django-проєкту: хто бачить нотатки, IDOR, WebSocket<a class="headerlink" href="#безпека-django-проєкту-хто-бачить-нотатки-idor-websocket" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Користувач бачить лише свої нотатки й нотатки своїх груп: це перевіряє кожен selector. Чужа нотатка повертає <code>404</code>. У чаті членство в групі перевіряється і під час підключення, і для кожного повідомлення.</p>
 <p>Що вже є: усі функції застосунку. Що додає ця сторінка: <strong>модель безпеки</strong> — хто що бачить: вхід, IDOR, Q-фільтр груп, WebSocket.</p>
 <hr />
 <h2 id="автентифікація">Автентифікація<a class="headerlink" href="#автентифікація" title="Permanent link">&para;</a></h2>
@@ -2246,6 +2247,9 @@
 
 
 
+
+  
+  
 
 
 

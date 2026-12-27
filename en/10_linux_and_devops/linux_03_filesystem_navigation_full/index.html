@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the terminal and the shape of a command. What this page adds: the filesystem — the tree from /, navigation, where to look for…">
+        <meta name="description" content="In Linux all files live in one tree that starts at the root &#x2f;: settings in &#x2f;etc, logs in &#x2f;var&#x2f;log, your files in &#x2f;home.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>03. The Filesystem and Navigation — Django</title>
+        <title>Linux file system structure explained: cd, ls, cp and find</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="03. The Filesystem and Navigation — Django">
-<meta property="og:description" content="What you already have: the terminal and the shape of a command. What this page adds: the filesystem — the tree from /, navigation, where to look for…">
+<meta property="og:title" content="Linux file system structure explained: cd, ls, cp and find">
+<meta property="og:description" content="In Linux all files live in one tree that starts at the root /: settings in /etc, logs in /var/log, your files in /home.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="03. The Filesystem and Navigation — Django">
-<meta name="twitter:description" content="What you already have: the terminal and the shape of a command. What this page adds: the filesystem — the tree from /, navigation, where to look for…">
+<meta name="twitter:title" content="Linux file system structure explained: cd, ls, cp and find">
+<meta name="twitter:description" content="In Linux all files live in one tree that starts at the root /: settings in /etc, logs in /var/log, your files in /home.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/#chapter", "headline": "03. The Filesystem and Navigation", "name": "03. The Filesystem and Navigation", "description": "What you already have: the terminal and the shape of a command. What this page adds: the filesystem — the tree from /, navigation, where to look for…", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "03. The Filesystem and Navigation", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/#chapter", "headline": "Linux file system structure explained: cd, ls, cp and find", "name": "Linux file system structure explained: cd, ls, cp and find", "description": "In Linux all files live in one tree that starts at the root /: settings in /etc, logs in /var/log, your files in /home.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Linux file system structure explained: cd, ls, cp and find", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_03_filesystem_navigation_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Filesystem
+              Linux file system structure explained: cd, ls, cp and find
             
           </span>
         </div>
@@ -5628,9 +5628,10 @@
   
 
 
-<h1 id="03-the-filesystem-and-navigation">03. The Filesystem and Navigation<a class="headerlink" href="#03-the-filesystem-and-navigation" title="Permanent link">&para;</a></h1>
+<h1 id="linux-file-system-structure-explained-cd-ls-cp-and-find">Linux file system structure explained: cd, ls, cp and find<a class="headerlink" href="#linux-file-system-structure-explained-cd-ls-cp-and-find" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> In Linux all files live in one tree that starts at the root <code>/</code>: settings in <code>/etc</code>, logs in <code>/var/log</code>, your files in <code>/home</code>. An absolute path starts with <code>/</code>, a relative one with the current folder. <code>find</code> looks for a file by name.</p>
 <p>What you already have: the terminal and the shape of a command. What this page adds: <strong>the filesystem</strong> — the tree from <code>/</code>, navigation, where to look for configs and logs.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>On a server there are no folders with icons and no files you can drag with the mouse. There is only the terminal. To find a config file, go into the project directory, copy or delete a file — you need to know the basic navigation commands.</p>
@@ -5925,6 +5926,9 @@ What did these commands find?</p>
 
 
 
+
+  
+  
 
 
 

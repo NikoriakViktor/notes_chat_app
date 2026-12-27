@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Linux, SSH,.env і скрипти з попередніх сторінок. Що додає ця сторінка: покроковий деплой Django — від git clone до працюючого сайту на сервері.">
+        <meta name="description" content="Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи .env, виконай migrate та collectstatic.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>11. Деплой Django на Linux</title>
+        <title>Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="11. Деплой Django на Linux">
-<meta property="og:description" content="Що вже є: Linux, SSH,.env і скрипти з попередніх сторінок. Що додає ця сторінка: покроковий деплой Django — від git clone до працюючого сайту на сервері.">
+<meta property="og:title" content="Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx">
+<meta property="og:description" content="Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи .env, виконай migrate та collectstatic.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="11. Деплой Django на Linux">
-<meta name="twitter:description" content="Що вже є: Linux, SSH,.env і скрипти з попередніх сторінок. Що додає ця сторінка: покроковий деплой Django — від git clone до працюючого сайту на сервері.">
+<meta name="twitter:title" content="Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx">
+<meta name="twitter:description" content="Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи .env, виконай migrate та collectstatic.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/#chapter", "headline": "11. Деплой Django на Linux", "name": "11. Деплой Django на Linux", "description": "Що вже є: Linux, SSH,.env і скрипти з попередніх сторінок. Що додає ця сторінка: покроковий деплой Django — від git clone до працюючого сайту на сервері.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "11. Деплой Django на Linux", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/#chapter", "headline": "Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx", "name": "Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx", "description": "Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи .env, виконай migrate та collectstatic.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_11_django_on_linux_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Django на Linux
+              Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx
             
           </span>
         </div>
@@ -5394,9 +5394,10 @@
   
 
 
-<h1 id="11-деплой-django-на-linux">11. Деплой Django на Linux<a class="headerlink" href="#11-деплой-django-на-linux" title="Permanent link">&para;</a></h1>
+<h1 id="деплой-django-на-сервер-ubuntu-gunicorn-systemd-nginx">Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx<a class="headerlink" href="#деплой-django-на-сервер-ubuntu-gunicorn-systemd-nginx" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи <code>.env</code>, виконай <code>migrate</code> та <code>collectstatic</code>. Застосунок запускає Gunicorn як служба systemd, а запити з інтернету приймає Nginx.</p>
 <p>Що вже є: Linux, SSH, <code>.env</code> і скрипти з попередніх сторінок. Що додає ця сторінка: <strong>покроковий деплой Django</strong> — від <code>git clone</code> до працюючого сайту на сервері.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Ти написав Django-проєкт. Він працює на ноутбуці. Тепер треба зробити так, щоб його побачили реальні користувачі — через інтернет, 24/7. Це і є <strong>деплой</strong>.</p>
@@ -5515,17 +5516,18 @@
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="na">Group</span><span class="o">=</span><span class="s">www-data</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/var/www/myapp</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="na">EnvironmentFile</span><span class="o">=</span><span class="s">/var/www/myapp/.env</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/var/www/myapp/.venv/bin/gunicorn </span>\
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="s">myapp.wsgi:application </span>\
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="s">--workers 3 </span>\
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="s">--bind unix:/run/myapp.sock </span>\
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="s">--log-file /var/log/myapp/gunicorn.log </span>\
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="s">--access-logfile /var/log/myapp/access.log</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="na">RestartSec</span><span class="o">=</span><span class="s">5</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="k">[Install]</span>
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="na">RuntimeDirectory</span><span class="o">=</span><span class="s">myapp</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="na">ExecStart</span><span class="o">=</span><span class="s">/var/www/myapp/.venv/bin/gunicorn </span>\
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="s">myapp.wsgi:application </span>\
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="s">--workers 3 </span>\
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="s">--bind unix:/run/myapp/myapp.sock </span>\
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="s">--log-file /var/log/myapp/gunicorn.log </span>\
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">    </span><span class="s">--access-logfile /var/log/myapp/access.log</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="na">RestartSec</span><span class="o">=</span><span class="s">5</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="k">[Install]</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Створити директорію для логів</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/log/myapp
@@ -5541,7 +5543,8 @@
 <a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>myapp
 </code></pre></div>
 <blockquote>
-<p><code>--bind unix:/run/myapp.sock</code> — Gunicorn слухає на Unix socket замість TCP-порту. Це швидше і безпечніше для local-комунікації з Nginx.</p>
+<p><code>--bind unix:/run/myapp/myapp.sock</code> — Gunicorn слухає на Unix socket замість TCP-порту. Це швидше і безпечніше для local-комунікації з Nginx.</p>
+<p><code>RuntimeDirectory=myapp</code> — під час старту служби systemd створює теку <code>/run/myapp/</code> і віддає її користувачу <code>www-data</code>. У сам <code>/run</code> пише лише root, тому сокет <code>/run/myapp.sock</code> Gunicorn не створив би: <code>[Errno 13] Permission denied</code>, а в браузері — <code>502 Bad Gateway</code>.</p>
 </blockquote>
 <hr />
 <h2 id="nginx-конфігурація">Nginx конфігурація<a class="headerlink" href="#nginx-конфігурація" title="Permanent link">&para;</a></h2>
@@ -5560,12 +5563,13 @@
 <a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp.sock</span><span class="p">;</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp/myapp.sock</span><span class="p">;</span>
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
 <a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Real-IP</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span>
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="p">}</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-Proto</span><span class="w"> </span><span class="nv">$scheme</span><span class="p">;</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="p">}</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Активувати конфіг</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/etc/nginx/sites-available/myapp<span class="w"> </span>/etc/nginx/sites-enabled/
@@ -5654,6 +5658,9 @@
 
 
 
+
+  
+  
 
 
 

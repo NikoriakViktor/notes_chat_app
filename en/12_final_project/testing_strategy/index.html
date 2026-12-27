@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: a running application. What this page adds: the testing strategy — the test modules, base classes and CI.">
+        <meta name="description" content="The tests of the application live in notes_app&#x2f;tests&#x2f; and are split by layer: models, services, forms, pages, chat and browser.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Testing Strategy — Django</title>
+        <title>Tests in a real Django project: structure, classes and CI</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Testing Strategy — Django">
-<meta property="og:description" content="What you already have: a running application. What this page adds: the testing strategy — the test modules, base classes and CI.">
+<meta property="og:title" content="Tests in a real Django project: structure, classes and CI">
+<meta property="og:description" content="The tests of the application live in notes_app/tests/ and are split by layer: models, services, forms, pages, chat and browser.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Testing Strategy — Django">
-<meta name="twitter:description" content="What you already have: a running application. What this page adds: the testing strategy — the test modules, base classes and CI.">
+<meta name="twitter:title" content="Tests in a real Django project: structure, classes and CI">
+<meta name="twitter:description" content="The tests of the application live in notes_app/tests/ and are split by layer: models, services, forms, pages, chat and browser.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/#chapter", "headline": "Testing Strategy", "name": "Testing Strategy", "description": "What you already have: a running application. What this page adds: the testing strategy — the test modules, base classes and CI.", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Testing Strategy", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/#chapter", "headline": "Tests in a real Django project: structure, classes and CI", "name": "Tests in a real Django project: structure, classes and CI", "description": "The tests of the application live in notes_app/tests/ and are split by layer: models, services, forms, pages, chat and browser.", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django project example: notes, chat, Celery and Docker", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Tests in a real Django project: structure, classes and CI", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/testing_strategy/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Testing
+              Tests in a real Django project: structure, classes and CI
             
           </span>
         </div>
@@ -1862,9 +1862,10 @@
   
 
 
-<h1 id="testing-strategy">Testing Strategy<a class="headerlink" href="#testing-strategy" title="Permanent link">&para;</a></h1>
+<h1 id="tests-in-a-real-django-project-structure-classes-and-ci">Tests in a real Django project: structure, classes and CI<a class="headerlink" href="#tests-in-a-real-django-project-structure-classes-and-ci" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> The tests of the application live in <code>notes_app/tests/</code> and are split by layer: models, services, forms, pages, chat and browser. The chat needs <code>TransactionTestCase</code>, for the rest <code>TestCase</code> is enough.</p>
 <p>What you already have: a running application. What this page adds: <strong>the testing strategy</strong> — the test modules, base classes and CI.</p>
 <p>The tests live in <code>notes_app/tests/</code>.</p>
 <hr />
@@ -2005,6 +2006,9 @@ That thread <strong>does not see</strong> <code>TestCase</code>'s uncommitted tr
 
 
 
+
+  
+  
 
 
 

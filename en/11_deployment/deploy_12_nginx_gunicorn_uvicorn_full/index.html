@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: Django running on a server. What this page adds: Nginx + Gunicorn/Uvicorn — who accepts the request, who serves static files and…">
+        <meta name="description" content="Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>12. Nginx, Gunicorn and Uvicorn — Django</title>
+        <title>Gunicorn vs Uvicorn for Django, and where Nginx fits in</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="12. Nginx, Gunicorn and Uvicorn — Django">
-<meta property="og:description" content="What you already have: Django running on a server. What this page adds: Nginx + Gunicorn/Uvicorn — who accepts the request, who serves static files and…">
+<meta property="og:title" content="Gunicorn vs Uvicorn for Django, and where Nginx fits in">
+<meta property="og:description" content="Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="12. Nginx, Gunicorn and Uvicorn — Django">
-<meta name="twitter:description" content="What you already have: Django running on a server. What this page adds: Nginx + Gunicorn/Uvicorn — who accepts the request, who serves static files and…">
+<meta name="twitter:title" content="Gunicorn vs Uvicorn for Django, and where Nginx fits in">
+<meta name="twitter:description" content="Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/#chapter", "headline": "12. Nginx, Gunicorn and Uvicorn", "name": "12. Nginx, Gunicorn and Uvicorn", "description": "What you already have: Django running on a server. What this page adds: Nginx + Gunicorn/Uvicorn — who accepts the request, who serves static files and…", "url": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "12. Nginx, Gunicorn and Uvicorn", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/#chapter", "headline": "Gunicorn vs Uvicorn for Django, and where Nginx fits in", "name": "Gunicorn vs Uvicorn for Django, and where Nginx fits in", "description": "Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough.", "url": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django deployment guide: settings and production checklist", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Gunicorn vs Uvicorn for Django, and where Nginx fits in", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Nginx + Gunicorn/Uvicorn
+              Gunicorn vs Uvicorn for Django, and where Nginx fits in
             
           </span>
         </div>
@@ -5496,9 +5496,10 @@
   
 
 
-<h1 id="12-nginx-gunicorn-and-uvicorn">12. Nginx, Gunicorn and Uvicorn<a class="headerlink" href="#12-nginx-gunicorn-and-uvicorn" title="Permanent link">&para;</a></h1>
+<h1 id="gunicorn-vs-uvicorn-for-django-and-where-nginx-fits-in">Gunicorn vs Uvicorn for Django, and where Nginx fits in<a class="headerlink" href="#gunicorn-vs-uvicorn-for-django-and-where-nginx-fits-in" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Nginx receives requests from the internet and serves static files, while Gunicorn or Uvicorn runs the Python code. For ordinary Django, Gunicorn is enough. WebSocket and async need Uvicorn, because it supports ASGI.</p>
 <p>What you already have: Django running on a server. What this page adds: <strong>Nginx + Gunicorn/Uvicorn</strong> — who accepts the request, who serves static files and who runs Python. Uvicorn matters for Notes Chat App: it serves both HTTP and the chat's WebSocket.</p>
 <h2 id="why-you-need-this">Why you need this<a class="headerlink" href="#why-you-need-this" title="Permanent link">&para;</a></h2>
 <p>Django on its own is just a Python application. For it to handle thousands of requests in parallel, serve static files quickly, and communicate over HTTPS, you need a combination: <strong>Nginx + Gunicorn/Uvicorn</strong>.</p>
@@ -5557,7 +5558,7 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="c1"># Everything else goes to Django through Gunicorn</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp.sock</span><span class="p">;</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp/myapp.sock</span><span class="p">;</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Real-IP</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>
@@ -5579,7 +5580,7 @@
 <h3 id="running-gunicorn">Running Gunicorn<a class="headerlink" href="#running-gunicorn" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gunicorn<span class="w"> </span>myapp.wsgi:application<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--workers<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp.sock<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp/myapp.sock<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>--log-level<span class="w"> </span>info<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>--access-logfile<span class="w"> </span>/var/log/myapp/access.log<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span>--error-logfile<span class="w"> </span>/var/log/myapp/error.log
@@ -5602,7 +5603,7 @@
 <td>Number of parallel processes</td>
 </tr>
 <tr>
-<td><code>--bind unix:/run/myapp.sock</code></td>
+<td><code>--bind unix:/run/myapp/myapp.sock</code></td>
 <td>Listen on a Unix socket</td>
 </tr>
 <tr>
@@ -5635,7 +5636,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>gunicorn<span class="w"> </span>myapp.asgi:application<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-k<span class="w"> </span>uvicorn.workers.UvicornWorker<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp.sock
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp/myapp.sock
 </code></pre></div>
 <hr />
 <h2 id="wsgi-vs-asgi">WSGI vs ASGI<a class="headerlink" href="#wsgi-vs-asgi" title="Permanent link">&para;</a></h2>
@@ -5696,7 +5697,7 @@
 </blockquote>
 <p><strong>Mistake 3:</strong> Gunicorn started, but Nginx does not see the socket</p>
 <blockquote>
-<p>Check the socket path. The Nginx worker and Gunicorn must have permissions on the <code>/run/</code> directory</p>
+<p>Check the socket path. systemd creates the <code>/run/myapp/</code> folder if the service file has <code>RuntimeDirectory=myapp</code>: the user <code>www-data</code> cannot write to <code>/run/</code> itself</p>
 </blockquote>
 <p><strong>Mistake 4:</strong> <code>ModuleNotFoundError</code> in Gunicorn</p>
 <blockquote>
@@ -5734,6 +5735,9 @@ Run it and look at the output. How many worker processes started?</p>
 
 
 
+
+  
+  
 
 
 

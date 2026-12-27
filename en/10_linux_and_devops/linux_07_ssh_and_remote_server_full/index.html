@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: local Linux: commands, permissions, processes, packages. What this page adds: SSH — how to connect to a remote server safely with…">
+        <meta name="description" content="You connect to a server with ssh user@address. A key pair is better than a password: ssh-keygen -t ed25519 creates it and ssh-copy-id puts the public key on the server.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>07. SSH and Connecting to a Server — Django</title>
+        <title>SSH key setup: how to connect to a remote Linux server</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="07. SSH and Connecting to a Server — Django">
-<meta property="og:description" content="What you already have: local Linux: commands, permissions, processes, packages. What this page adds: SSH — how to connect to a remote server safely with…">
+<meta property="og:title" content="SSH key setup: how to connect to a remote Linux server">
+<meta property="og:description" content="You connect to a server with ssh user@address. A key pair is better than a password: ssh-keygen -t ed25519 creates it and ssh-copy-id puts the public key on the server.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="07. SSH and Connecting to a Server — Django">
-<meta name="twitter:description" content="What you already have: local Linux: commands, permissions, processes, packages. What this page adds: SSH — how to connect to a remote server safely with…">
+<meta name="twitter:title" content="SSH key setup: how to connect to a remote Linux server">
+<meta name="twitter:description" content="You connect to a server with ssh user@address. A key pair is better than a password: ssh-keygen -t ed25519 creates it and ssh-copy-id puts the public key on the server.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/#chapter", "headline": "07. SSH and Connecting to a Server", "name": "07. SSH and Connecting to a Server", "description": "What you already have: local Linux: commands, permissions, processes, packages. What this page adds: SSH — how to connect to a remote server safely with…", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "07. SSH and Connecting to a Server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/#chapter", "headline": "SSH key setup: how to connect to a remote Linux server", "name": "SSH key setup: how to connect to a remote Linux server", "description": "You connect to a server with ssh user@address. A key pair is better than a password: ssh-keygen -t ed25519 creates it and ssh-copy-id puts the public key on the server.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "SSH key setup: how to connect to a remote Linux server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_07_ssh_and_remote_server_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SSH and Servers
+              SSH key setup: how to connect to a remote Linux server
             
           </span>
         </div>
@@ -5540,9 +5540,10 @@
   
 
 
-<h1 id="07-ssh-and-connecting-to-a-server">07. SSH and Connecting to a Server<a class="headerlink" href="#07-ssh-and-connecting-to-a-server" title="Permanent link">&para;</a></h1>
+<h1 id="ssh-key-setup-how-to-connect-to-a-remote-linux-server">SSH key setup: how to connect to a remote Linux server<a class="headerlink" href="#ssh-key-setup-how-to-connect-to-a-remote-linux-server" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> You connect to a server with <code>ssh user@address</code>. A key pair is better than a password: <code>ssh-keygen -t ed25519</code> creates it and <code>ssh-copy-id</code> puts the public key on the server. Never give the private key to anyone.</p>
 <p>What you already have: local Linux: commands, permissions, processes, packages. What this page adds: <strong>SSH</strong> — how to connect to a remote server safely with a key.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>The server sits in a data center thousands of kilometers away. To work on it, you need <strong>SSH</strong> (Secure Shell). It is a protocol that lets you securely connect to a remote server and control it through the terminal, as if you were sitting right next to it.</p>
@@ -5740,6 +5741,9 @@ Try connecting with the key.</p>
 
 
 
+
+  
+  
 
 
 

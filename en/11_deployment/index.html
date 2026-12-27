@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the…">
+        <meta name="description" content="Before you publish a Django site, turn off DEBUG, pass SECRET_KEY through an environment variable, put the domain in ALLOWED_HOSTS and turn on HTTPS.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Deployment Overview — Django</title>
+        <title>Django deployment guide: settings and production checklist</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Deployment Overview — Django">
-<meta property="og:description" content="Where we are in the story. Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the…">
+<meta property="og:title" content="Django deployment guide: settings and production checklist">
+<meta property="og:description" content="Before you publish a Django site, turn off DEBUG, pass SECRET_KEY through an environment variable, put the domain in ALLOWED_HOSTS and turn on HTTPS.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/11_deployment/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deployment Overview — Django">
-<meta name="twitter:description" content="Where we are in the story. Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the…">
+<meta name="twitter:title" content="Django deployment guide: settings and production checklist">
+<meta name="twitter:description" content="Before you publish a Django site, turn off DEBUG, pass SECRET_KEY through an environment variable, put the domain in ALLOWED_HOSTS and turn on HTTPS.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/11_deployment/#chapter", "headline": "Deployment", "name": "Deployment", "description": "Where we are in the story. Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the…", "url": "https://nikoriak.dev/notes_chat_app/en/11_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/11_deployment/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/11_deployment/#chapter", "headline": "Django deployment guide: settings and production checklist", "name": "Django deployment guide: settings and production checklist", "description": "Before you publish a Django site, turn off DEBUG, pass SECRET_KEY through an environment variable, put the domain in ALLOWED_HOSTS and turn on HTTPS.", "url": "https://nikoriak.dev/notes_chat_app/en/11_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/11_deployment/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django deployment guide: settings and production checklist", "item": "https://nikoriak.dev/notes_chat_app/en/11_deployment/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Deployment Overview
+              Django deployment guide: settings and production checklist
             
           </span>
         </div>
@@ -5052,9 +5052,10 @@
   
 
 
-<h1 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h1>
+<h1 id="django-deployment-guide-settings-and-production-checklist">Django deployment guide: settings and production checklist<a class="headerlink" href="#django-deployment-guide-settings-and-production-checklist" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Before you publish a Django site, turn off <code>DEBUG</code>, pass <code>SECRET_KEY</code> through an environment variable, put the domain in <code>ALLOWED_HOSTS</code> and turn on HTTPS. The command <code>python manage.py check --deploy</code> tells you what is missing.</p>
 <p><strong>Where we are in the story.</strong> Dmytro moves the app to a server: now his mother opens the shopping list from her phone at any time, and Taras writes in the group chat even at night. This section shows exactly how the Notes Chat App stack runs with production settings and what to check before you hand the link to your family.</p>
 <p>Deployment means running the application stack on a server with production settings. Notes Chat App is deployed with Docker Compose using Uvicorn (ASGI) + Nginx + PostgreSQL + Redis + Celery.</p>
 <p>This section is part of <a href="../10_linux_and_devops/">Part X. Linux, DevOps and Deployment</a>.</p>
@@ -5137,7 +5138,7 @@
 </tr>
 <tr>
 <td><code>ALLOWED_HOSTS</code></td>
-<td><code>['*']</code></td>
+<td><code>localhost</code>, <code>127.0.0.1</code></td>
 <td>specific domains</td>
 </tr>
 <tr>
@@ -5158,7 +5159,7 @@
 <tr>
 <td><code>DebugExceptionMiddleware</code></td>
 <td>active</td>
-<td>only <code>if DEBUG:</code></td>
+<td>off (works only with <code>DEBUG</code>)</td>
 </tr>
 <tr>
 <td>Logs</td>
@@ -5213,6 +5214,9 @@
 
 
 
+
+  
+  
 
 
 

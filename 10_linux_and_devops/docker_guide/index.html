@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Linux-основи й коротка модель Docker з попередньої сторінки. Що додає ця сторінка: повний довідник Docker — від ментальних моделей до…">
+        <meta name="description" content="Docker запускає програму в контейнері разом з усім, що їй потрібно. docker build створює образ, docker run запускає контейнер, docker logs показує його вивід.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Docker: Повний практичний посібник — Django</title>
+        <title>Docker: встановлення, команди, volumes, мережі, помилки</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Docker: Повний практичний посібник — Django">
-<meta property="og:description" content="Що вже є: Linux-основи й коротка модель Docker з попередньої сторінки. Що додає ця сторінка: повний довідник Docker — від ментальних моделей до…">
+<meta property="og:title" content="Docker: встановлення, команди, volumes, мережі, помилки">
+<meta property="og:description" content="Docker запускає програму в контейнері разом з усім, що їй потрібно. docker build створює образ, docker run запускає контейнер, docker logs показує його вивід.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docker: Повний практичний посібник — Django">
-<meta name="twitter:description" content="Що вже є: Linux-основи й коротка модель Docker з попередньої сторінки. Що додає ця сторінка: повний довідник Docker — від ментальних моделей до…">
+<meta name="twitter:title" content="Docker: встановлення, команди, volumes, мережі, помилки">
+<meta name="twitter:description" content="Docker запускає програму в контейнері разом з усім, що їй потрібно. docker build створює образ, docker run запускає контейнер, docker logs показує його вивід.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/#chapter", "headline": "Docker: Повний практичний посібник", "name": "Docker: Повний практичний посібник", "description": "Що вже є: Linux-основи й коротка модель Docker з попередньої сторінки. Що додає ця сторінка: повний довідник Docker — від ментальних моделей до…", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина X. Linux, DevOps і Deployment", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Docker: Повний практичний посібник", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/#chapter", "headline": "Docker: встановлення, команди, volumes, мережі, помилки", "name": "Docker: встановлення, команди, volumes, мережі, помилки", "description": "Docker запускає програму в контейнері разом з усім, що їй потрібно. docker build створює образ, docker run запускає контейнер, docker logs показує його вивід.", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Linux і Docker для Django: від термінала до сервера", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Docker: встановлення, команди, volumes, мережі, помилки", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_guide/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Docker: повний посібник
+              Docker: встановлення, команди, volumes, мережі, помилки
             
           </span>
         </div>
@@ -6750,9 +6750,10 @@
   
 
 
-<h1 id="docker-повний-практичний-посібник">Docker: Повний практичний посібник<a class="headerlink" href="#docker-повний-практичний-посібник" title="Permanent link">&para;</a></h1>
+<h1 id="docker-встановлення-команди-volumes-мережі-помилки">Docker: встановлення, команди, volumes, мережі, помилки<a class="headerlink" href="#docker-встановлення-команди-volumes-мережі-помилки" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Docker запускає програму в контейнері разом з усім, що їй потрібно. <code>docker build</code> створює образ, <code>docker run</code> запускає контейнер, <code>docker logs</code> показує його вивід. Дані бази тримай у volume, інакше вони зникнуть разом із контейнером.</p>
 <p>Що вже є: Linux-основи й коротка модель Docker з попередньої сторінки. Що додає ця сторінка: <strong>повний довідник Docker</strong> — від ментальних моделей до продакшн-патернів. Він глибший за решту частини: якщо Docker для тебе новий, спершу пройди <a href="../../11_deployment/deploy_14_docker_basics_full/">Docker основи</a> і <a href="../../11_deployment/deploy_15_docker_compose_full/">Docker Compose</a>, а сюди повертайся як до довідника.</p>
 <blockquote>
 <p><strong>Віктор Нікоряк</strong><br />
@@ -8100,6 +8101,9 @@ Daemon використовує образи як незмінні базові 
 
 
 
+
+  
+  
 
 
 

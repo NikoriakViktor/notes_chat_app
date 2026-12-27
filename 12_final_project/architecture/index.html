@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
+        <meta name="description" content="Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл asgi.py розводить HTTP і WebSocket.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Архітектура Notes Chat App — Django</title>
+        <title>Структура Django-проєкту: views, services, selectors, ASGI</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Архітектура Notes Chat App — Django">
-<meta property="og:description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
+<meta property="og:title" content="Структура Django-проєкту: views, services, selectors, ASGI">
+<meta property="og:description" content="Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл asgi.py розводить HTTP і WebSocket.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/architecture/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Архітектура Notes Chat App — Django">
-<meta name="twitter:description" content="Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.">
+<meta name="twitter:title" content="Структура Django-проєкту: views, services, selectors, ASGI">
+<meta name="twitter:description" content="Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл asgi.py розводить HTTP і WebSocket.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/#chapter", "headline": "Архітектура Notes Chat App", "name": "Архітектура Notes Chat App", "description": "Що вже є: загальна картина проєкту. Що додає ця сторінка: компоненти й шари — settings, ASGI-маршрутизація, views, selectors, services, channel layer.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Архітектура Notes Chat App", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/#chapter", "headline": "Структура Django-проєкту: views, services, selectors, ASGI", "name": "Структура Django-проєкту: views, services, selectors, ASGI", "description": "Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл asgi.py розводить HTTP і WebSocket.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Структура Django-проєкту: views, services, selectors, ASGI", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/architecture/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Архітектура
+              Структура Django-проєкту: views, services, selectors, ASGI
             
           </span>
         </div>
@@ -1806,9 +1806,10 @@
   
 
 
-<h1 id="архітектура-notes-chat-app">Архітектура Notes Chat App<a class="headerlink" href="#архітектура-notes-chat-app" title="Permanent link">&para;</a></h1>
+<h1 id="структура-django-проєкту-views-services-selectors-asgi">Структура Django-проєкту: views, services, selectors, ASGI<a class="headerlink" href="#структура-django-проєкту-views-services-selectors-asgi" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Код поділено на шари: view приймає запит, форма перевіряє дані, selector читає з бази, service змінює. Файл <code>asgi.py</code> розводить HTTP і WebSocket. Завдяки цьому правило доступу записане в одному місці.</p>
 <p>Що вже є: загальна картина проєкту. Що додає ця сторінка: <strong>компоненти й шари</strong> — settings, ASGI-маршрутизація, views, selectors, services, channel layer.</p>
 <hr />
 <h2 id="компоненти-і-відповідальність">Компоненти і відповідальність<a class="headerlink" href="#компоненти-і-відповідальність" title="Permanent link">&para;</a></h2>
@@ -2008,6 +2009,9 @@ WebSocket — через <code>AuthMiddlewareStack</code>, який читає �
 
 
 
+
+  
+  
 
 
 

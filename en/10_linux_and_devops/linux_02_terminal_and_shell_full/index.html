@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: an understanding of what Linux is and why a server needs it. What this page adds: the terminal and the shell — how any command is…">
+        <meta name="description" content="A terminal command consists of a name, options and arguments, for example ls -la &#x2f;var&#x2f;log. To start, pwd, ls, cd, cat and grep are enough.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>02. The Terminal and the Shell — Django</title>
+        <title>Linux terminal commands for beginners: stdin, stdout, exit code</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="02. The Terminal and the Shell — Django">
-<meta property="og:description" content="What you already have: an understanding of what Linux is and why a server needs it. What this page adds: the terminal and the shell — how any command is…">
+<meta property="og:title" content="Linux terminal commands for beginners: stdin, stdout, exit code">
+<meta property="og:description" content="A terminal command consists of a name, options and arguments, for example ls -la /var/log. To start, pwd, ls, cd, cat and grep are enough.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="02. The Terminal and the Shell — Django">
-<meta name="twitter:description" content="What you already have: an understanding of what Linux is and why a server needs it. What this page adds: the terminal and the shell — how any command is…">
+<meta name="twitter:title" content="Linux terminal commands for beginners: stdin, stdout, exit code">
+<meta name="twitter:description" content="A terminal command consists of a name, options and arguments, for example ls -la /var/log. To start, pwd, ls, cd, cat and grep are enough.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/#chapter", "headline": "02. The Terminal and the Shell", "name": "02. The Terminal and the Shell", "description": "What you already have: an understanding of what Linux is and why a server needs it. What this page adds: the terminal and the shell — how any command is…", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "02. The Terminal and the Shell", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/#chapter", "headline": "Linux terminal commands for beginners: stdin, stdout, exit code", "name": "Linux terminal commands for beginners: stdin, stdout, exit code", "description": "A terminal command consists of a name, options and arguments, for example ls -la /var/log. To start, pwd, ls, cd, cat and grep are enough.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Linux terminal commands for beginners: stdin, stdout, exit code", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_02_terminal_and_shell_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Terminal and Shell
+              Linux terminal commands for beginners: stdin, stdout, exit code
             
           </span>
         </div>
@@ -5450,9 +5450,10 @@
   
 
 
-<h1 id="02-the-terminal-and-the-shell">02. The Terminal and the Shell<a class="headerlink" href="#02-the-terminal-and-the-shell" title="Permanent link">&para;</a></h1>
+<h1 id="linux-terminal-commands-for-beginners-stdin-stdout-exit-code">Linux terminal commands for beginners: stdin, stdout, exit code<a class="headerlink" href="#linux-terminal-commands-for-beginners-stdin-stdout-exit-code" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A terminal command consists of a name, options and arguments, for example <code>ls -la /var/log</code>. To start, <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>cat</code> and <code>grep</code> are enough. Exit code <code>0</code> means success, any other number means an error.</p>
 <p>What you already have: an understanding of what Linux is and why a server needs it. What this page adds: <strong>the terminal and the shell</strong> — how any command is read.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>The terminal is your main tool for working with Linux. Everything you'll do on a server — connecting, running programs, viewing files, managing services — happens through the terminal.</p>
@@ -5771,6 +5772,9 @@ What did this command do? Break down its structure: where is the command, where 
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Where we are in the story. As long as the app runs on Dmytro&#x27;s laptop, his mother can&#x27;t open the shopping list when the laptop is closed, and Taras&#x27;s…">
+        <meta name="description" content="Linux, Docker and deployment for Django developers: the terminal, permissions, SSH, environment variables, Bash, Docker Compose and Nginx in order.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Part X. Linux, DevOps and Deployment — Django</title>
+        <title>Linux and Docker for Django: from the terminal to a server</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Part X. Linux, DevOps and Deployment — Django">
-<meta property="og:description" content="Where we are in the story. As long as the app runs on Dmytro&#x27;s laptop, his mother can&#x27;t open the shopping list when the laptop is closed, and Taras&#x27;s…">
+<meta property="og:title" content="Linux and Docker for Django: from the terminal to a server">
+<meta property="og:description" content="Linux, Docker and deployment for Django developers: the terminal, permissions, SSH, environment variables, Bash, Docker Compose and Nginx in order.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part X. Linux, DevOps and Deployment — Django">
-<meta name="twitter:description" content="Where we are in the story. As long as the app runs on Dmytro&#x27;s laptop, his mother can&#x27;t open the shopping list when the laptop is closed, and Taras&#x27;s…">
+<meta name="twitter:title" content="Linux and Docker for Django: from the terminal to a server">
+<meta name="twitter:description" content="Linux, Docker and deployment for Django developers: the terminal, permissions, SSH, environment variables, Bash, Docker Compose and Nginx in order.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/#chapter", "headline": "Part X. Linux, DevOps and Deployment", "name": "Part X. Linux, DevOps and Deployment", "description": "Where we are in the story. As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and Taras's…", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/#chapter", "headline": "Linux and Docker for Django: from the terminal to a server", "name": "Linux and Docker for Django: from the terminal to a server", "description": "Linux, Docker and deployment for Django developers: the terminal, permissions, SSH, environment variables, Bash, Docker Compose and Nginx in order.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Linux Overview
+              Linux and Docker for Django: from the terminal to a server
             
           </span>
         </div>
@@ -4816,10 +4816,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#teaching-connection" class="md-nav__link">
+  <a href="#how-it-connects-with-other-parts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Teaching connection
+        How it connects with other parts
       </span>
     </span>
   </a>
@@ -5044,9 +5044,10 @@
   
 
 
-<h1 id="part-x-linux-devops-and-deployment">Part X. Linux, DevOps and Deployment<a class="headerlink" href="#part-x-linux-devops-and-deployment" title="Permanent link">&para;</a></h1>
+<h1 id="linux-and-docker-for-django-from-the-terminal-to-a-server">Linux and Docker for Django: from the terminal to a server<a class="headerlink" href="#linux-and-docker-for-django-from-the-terminal-to-a-server" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> For a Django site to work around the clock, it needs a Linux server. This part leads from the first terminal commands, permissions and SSH to Docker, Nginx and automatic code checks. You can start with no Linux experience.</p>
 <p><strong>Where we are in the story.</strong> As long as the app runs on Dmytro's laptop, his mother can't open the shopping list when the laptop is closed, and Taras's chat messages go nowhere. The app has to run all the time, on a server. For that Dmytro needs Linux, Docker, Docker Compose and nginx, and that is what this part is made of.</p>
 <p>An application that runs only on a developer's laptop is not production. This part covers Linux basics, Docker, Docker Compose, Nginx and CI.</p>
 <p><strong>Prerequisites:</strong> a general understanding of the project.
@@ -5338,7 +5339,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="teaching-connection">Teaching connection<a class="headerlink" href="#teaching-connection" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-connects-with-other-parts">How it connects with other parts<a class="headerlink" href="#how-it-connects-with-other-parts" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Linux basics → Docker → Docker Compose → Nginx → GitHub Actions CI
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Part X covers the entire Notes Chat App deployment stack (Step 9 of Zero to Hero)
 </code></pre></div>
@@ -5374,6 +5375,9 @@
 
 
 
+
+  
+  
 
 
 

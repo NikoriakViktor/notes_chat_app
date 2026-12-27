@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: один контейнер з Django. Що додає ця сторінка: Docker Compose — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.">
+        <meta name="description" content="Docker Compose запускає весь проєкт однією командою docker compose up. У файлі docker-compose.yml описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>15. Docker Compose — Django</title>
+        <title>Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="15. Docker Compose — Django">
-<meta property="og:description" content="Що вже є: один контейнер з Django. Що додає ця сторінка: Docker Compose — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.">
+<meta property="og:title" content="Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx">
+<meta property="og:description" content="Docker Compose запускає весь проєкт однією командою docker compose up. У файлі docker-compose.yml описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="15. Docker Compose — Django">
-<meta name="twitter:description" content="Що вже є: один контейнер з Django. Що додає ця сторінка: Docker Compose — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.">
+<meta name="twitter:title" content="Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx">
+<meta name="twitter:description" content="Docker Compose запускає весь проєкт однією командою docker compose up. У файлі docker-compose.yml описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/#chapter", "headline": "15. Docker Compose", "name": "15. Docker Compose", "description": "Що вже є: один контейнер з Django. Що додає ця сторінка: Docker Compose — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "15. Docker Compose", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/#chapter", "headline": "Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx", "name": "Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx", "description": "Docker Compose запускає весь проєкт однією командою docker compose up. У файлі docker-compose.yml описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15_docker_compose_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Docker Compose
+              Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx
             
           </span>
         </div>
@@ -5450,9 +5450,10 @@
   
 
 
-<h1 id="15-docker-compose">15. Docker Compose<a class="headerlink" href="#15-docker-compose" title="Permanent link">&para;</a></h1>
+<h1 id="docker-compose-для-django-postgresql-redis-celery-nginx">Docker Compose для Django: PostgreSQL, Redis, Celery, Nginx<a class="headerlink" href="#docker-compose-для-django-postgresql-redis-celery-nginx" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Docker Compose запускає весь проєкт однією командою <code>docker compose up</code>. У файлі <code>docker-compose.yml</code> описані сервіси: Django, PostgreSQL, Redis, Celery і Nginx. Один сервіс звертається до іншого за назвою, наприклад <code>db</code>.</p>
 <p>Що вже є: один контейнер з Django. Що додає ця сторінка: <strong>Docker Compose</strong> — увесь стек (Django, PostgreSQL, Redis, Celery) однією командою.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Django-проєкт — це не один контейнер. Це зазвичай:</p>
@@ -5532,7 +5533,7 @@
 <a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env.db</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">$POSTGRES_USER</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">$POSTGRES_DB"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">$$POSTGRES_USER</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">$$POSTGRES_DB"</span><span class="p p-Indicator">]</span>
 <a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
 <a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
 <a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
@@ -5571,6 +5572,7 @@
 </code></pre></div>
 <hr />
 <h2 id="ключові-поля-docker-composeyml">Ключові поля docker-compose.yml<a class="headerlink" href="#ключові-поля-docker-composeyml" title="Permanent link">&para;</a></h2>
+<p><code>$$POSTGRES_USER</code> у <code>healthcheck</code> — не помилка. З одним <code>$</code> Compose підставив би значення сам, ще до запуску контейнера, і не знайшов би його, бо змінна лежить у <code>.env.db</code>. Два <code>$$</code> передають у контейнер звичайний <code>$</code>, і значення підставляє вже shell усередині.</p>
 <h3 id="services">services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h3>
 <p>Кожен ключ всередині <code>services:</code> — це ім'я контейнера:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">services</span><span class="p">:</span>
@@ -5721,6 +5723,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: запуск через Docker Compose. Notes Chat App потребує PostgreSQL і Redis.…">
+        <meta name="description" content="Скопіюй .env.example у .env і виконай docker compose up --build. Міграції та демо-дані застосуються самі, а сайт відкриється на http:&#x2f;&#x2f;localhost.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Запуск Notes Chat App — Django</title>
+        <title>Як запустити Django-проєкт у Docker Compose: .env і тести</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Запуск Notes Chat App — Django">
-<meta property="og:description" content="Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: запуск через Docker Compose. Notes Chat App потребує PostgreSQL і Redis.…">
+<meta property="og:title" content="Як запустити Django-проєкт у Docker Compose: .env і тести">
+<meta property="og:description" content="Скопіюй .env.example у .env і виконай docker compose up --build. Міграції та демо-дані застосуються самі, а сайт відкриється на http://localhost.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/setup/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Запуск Notes Chat App — Django">
-<meta name="twitter:description" content="Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: запуск через Docker Compose. Notes Chat App потребує PostgreSQL і Redis.…">
+<meta name="twitter:title" content="Як запустити Django-проєкт у Docker Compose: .env і тести">
+<meta name="twitter:description" content="Скопіюй .env.example у .env і виконай docker compose up --build. Міграції та демо-дані застосуються самі, а сайт відкриється на http://localhost.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/#chapter", "headline": "Запуск Notes Chat App", "name": "Запуск Notes Chat App", "description": "Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: запуск через Docker Compose. Notes Chat App потребує PostgreSQL і Redis.…", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Запуск Notes Chat App", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/#chapter", "headline": "Як запустити Django-проєкт у Docker Compose: .env і тести", "name": "Як запустити Django-проєкт у Docker Compose: .env і тести", "description": "Скопіюй .env.example у .env і виконай docker compose up --build. Міграції та демо-дані застосуються самі, а сайт відкриється на http://localhost.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Як запустити Django-проєкт у Docker Compose: .env і тести", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/setup/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Налаштування
+              Як запустити Django-проєкт у Docker Compose: .env і тести
             
           </span>
         </div>
@@ -1896,9 +1896,10 @@
   
 
 
-<h1 id="запуск-notes-chat-app">Запуск Notes Chat App<a class="headerlink" href="#запуск-notes-chat-app" title="Permanent link">&para;</a></h1>
+<h1 id="як-запустити-django-проєкт-у-docker-compose-env-і-тести">Як запустити Django-проєкт у Docker Compose: .env і тести<a class="headerlink" href="#як-запустити-django-проєкт-у-docker-compose-env-і-тести" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Скопіюй <code>.env.example</code> у <code>.env</code> і виконай <code>docker compose up --build</code>. Міграції та демо-дані застосуються самі, а сайт відкриється на <code>http://localhost</code>. Тести запускаються окремою командою.</p>
 <p>Що вже є: розуміння, як застосунок влаштований. Що додає ця сторінка: <strong>запуск</strong> через Docker Compose.</p>
 <h2 id="docker--єдиний-підтримуваний-спосіб">Docker — єдиний підтримуваний спосіб<a class="headerlink" href="#docker--єдиний-підтримуваний-спосіб" title="Permanent link">&para;</a></h2>
 <p>Notes Chat App потребує PostgreSQL і Redis. <code>settings.py</code> піднімає <code>Exception</code> якщо <code>DATABASE_URL</code> не встановлено — SQLite fallback відсутній.</p>
@@ -2053,6 +2054,9 @@
 
 
 
+
+  
+  
 
 
 

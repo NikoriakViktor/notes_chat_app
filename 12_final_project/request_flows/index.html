@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: перелік функцій. Що додає ця сторінка: наскрізні сценарії — шлях запиту від браузера до бази й назад для CRUD, входу і WebSocket.">
+        <meta name="description" content="Схеми повного шляху запиту в Django-проєкті: створення нотатки, перевірка доступу, вхід і повідомлення в чаті через WebSocket, крок за кроком.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Request Flows — Django</title>
+        <title>Шлях запиту в Django: від браузера до бази на прикладах</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Request Flows — Django">
-<meta property="og:description" content="Що вже є: перелік функцій. Що додає ця сторінка: наскрізні сценарії — шлях запиту від браузера до бази й назад для CRUD, входу і WebSocket.">
+<meta property="og:title" content="Шлях запиту в Django: від браузера до бази на прикладах">
+<meta property="og:description" content="Схеми повного шляху запиту в Django-проєкті: створення нотатки, перевірка доступу, вхід і повідомлення в чаті через WebSocket, крок за кроком.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Request Flows — Django">
-<meta name="twitter:description" content="Що вже є: перелік функцій. Що додає ця сторінка: наскрізні сценарії — шлях запиту від браузера до бази й назад для CRUD, входу і WebSocket.">
+<meta name="twitter:title" content="Шлях запиту в Django: від браузера до бази на прикладах">
+<meta name="twitter:description" content="Схеми повного шляху запиту в Django-проєкті: створення нотатки, перевірка доступу, вхід і повідомлення в чаті через WebSocket, крок за кроком.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/#chapter", "headline": "Request Flows", "name": "Request Flows", "description": "Що вже є: перелік функцій. Що додає ця сторінка: наскрізні сценарії — шлях запиту від браузера до бази й назад для CRUD, входу і WebSocket.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Request Flows", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/#chapter", "headline": "Шлях запиту в Django: від браузера до бази на прикладах", "name": "Шлях запиту в Django: від браузера до бази на прикладах", "description": "Схеми повного шляху запиту в Django-проєкті: створення нотатки, перевірка доступу, вхід і повідомлення в чаті через WebSocket, крок за кроком.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Шлях запиту в Django: від браузера до бази на прикладах", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/request_flows/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Request Flows
+              Шлях запиту в Django: від браузера до бази на прикладах
             
           </span>
         </div>
@@ -1806,9 +1806,10 @@
   
 
 
-<h1 id="request-flows">Request Flows<a class="headerlink" href="#request-flows" title="Permanent link">&para;</a></h1>
+<h1 id="шлях-запиту-в-django-від-браузера-до-бази-на-прикладах">Шлях запиту в Django: від браузера до бази на прикладах<a class="headerlink" href="#шлях-запиту-в-django-від-браузера-до-бази-на-прикладах" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Запит створення нотатки йде так: URL, view, форма, service, база, переспрямування. На схемах показано цей шлях для нотаток, входу та повідомлення в чаті через WebSocket.</p>
 <p>Що вже є: перелік функцій. Що додає ця сторінка: <strong>наскрізні сценарії</strong> — шлях запиту від браузера до бази й назад для CRUD, входу і WebSocket.</p>
 <p>Наскрізні сценарії: від браузера до БД і назад.</p>
 <hr />
@@ -1935,6 +1936,9 @@ Read — власник <strong>або</strong> члени групи (<code>Q(g
 
 
 
+
+  
+  
 
 
 

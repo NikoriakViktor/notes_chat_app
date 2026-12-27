@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: компоненти й шари. Що додає ця сторінка: модель даних — ER-діаграма, поля і що відбувається при видаленні.">
+        <meta name="description" content="У застосунку є моделі нотаток, записників, тегів, справ, списків покупок і повідомлень чату.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Domain Model — Django</title>
+        <title>Моделі Django на прикладі: ER-діаграма, зв&#x27;язки, on_delete</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Domain Model — Django">
-<meta property="og:description" content="Що вже є: компоненти й шари. Що додає ця сторінка: модель даних — ER-діаграма, поля і що відбувається при видаленні.">
+<meta property="og:title" content="Моделі Django на прикладі: ER-діаграма, зв&#x27;язки, on_delete">
+<meta property="og:description" content="У застосунку є моделі нотаток, записників, тегів, справ, списків покупок і повідомлень чату.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Domain Model — Django">
-<meta name="twitter:description" content="Що вже є: компоненти й шари. Що додає ця сторінка: модель даних — ER-діаграма, поля і що відбувається при видаленні.">
+<meta name="twitter:title" content="Моделі Django на прикладі: ER-діаграма, зв&#x27;язки, on_delete">
+<meta name="twitter:description" content="У застосунку є моделі нотаток, записників, тегів, справ, списків покупок і повідомлень чату.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/#chapter", "headline": "Domain Model", "name": "Domain Model", "description": "Що вже є: компоненти й шари. Що додає ця сторінка: модель даних — ER-діаграма, поля і що відбувається при видаленні.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Domain Model", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/#chapter", "headline": "Моделі Django на прикладі: ER-діаграма, зв'язки, on_delete", "name": "Моделі Django на прикладі: ER-діаграма, зв'язки, on_delete", "description": "У застосунку є моделі нотаток, записників, тегів, справ, списків покупок і повідомлень чату.", "url": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Приклад Django-проєкту: нотатки, чат, Celery, Docker", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Моделі Django на прикладі: ER-діаграма, зв'язки, on_delete", "item": "https://nikoriak.dev/notes_chat_app/12_final_project/domain_model/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Domain Model
+              Моделі Django на прикладі: ER-діаграма, зв'язки, on_delete
             
           </span>
         </div>
@@ -1994,9 +1994,10 @@
   
 
 
-<h1 id="domain-model">Domain Model<a class="headerlink" href="#domain-model" title="Permanent link">&para;</a></h1>
+<h1 id="моделі-django-на-прикладі-er-діаграма-звязки-on_delete">Моделі Django на прикладі: ER-діаграма, зв'язки, on_delete<a class="headerlink" href="#моделі-django-на-прикладі-er-діаграма-звязки-on_delete" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> У застосунку є моделі нотаток, записників, тегів, справ, списків покупок і повідомлень чату. На ER-діаграмі видно зв'язки між ними, а таблиця <code>on_delete</code> пояснює, що станеться з нотатками, коли видалити записник або групу.</p>
 <p>Що вже є: компоненти й шари. Що додає ця сторінка: <strong>модель даних</strong> — ER-діаграма, поля і що відбувається при видаленні.</p>
 <p>Джерело: <code>notes_app/models.py</code>.</p>
 <hr />
@@ -2508,6 +2509,9 @@
 
 
 
+
+  
+  
 
 
 

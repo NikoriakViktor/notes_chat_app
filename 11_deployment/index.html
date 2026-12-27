@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Де ми в історії. Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі.…">
+        <meta name="description" content="Перед публікацією Django-сайту вимкни DEBUG, передай SECRET_KEY через змінну середовища, впиши домен у ALLOWED_HOSTS і ввімкни HTTPS.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Огляд Deployment — Django</title>
+        <title>Деплой Django: чек-лист налаштувань для production</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Огляд Deployment — Django">
-<meta property="og:description" content="Де ми в історії. Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі.…">
+<meta property="og:title" content="Деплой Django: чек-лист налаштувань для production">
+<meta property="og:description" content="Перед публікацією Django-сайту вимкни DEBUG, передай SECRET_KEY через змінну середовища, впиши домен у ALLOWED_HOSTS і ввімкни HTTPS.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Огляд Deployment — Django">
-<meta name="twitter:description" content="Де ми в історії. Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі.…">
+<meta name="twitter:title" content="Деплой Django: чек-лист налаштувань для production">
+<meta name="twitter:description" content="Перед публікацією Django-сайту вимкни DEBUG, передай SECRET_KEY через змінну середовища, впиши домен у ALLOWED_HOSTS і ввімкни HTTPS.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/#chapter", "headline": "Deployment", "name": "Deployment", "description": "Де ми в історії. Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі.…", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/#chapter", "headline": "Деплой Django: чек-лист налаштувань для production", "name": "Деплой Django: чек-лист налаштувань для production", "description": "Перед публікацією Django-сайту вимкни DEBUG, передай SECRET_KEY через змінну середовища, впиши домен у ALLOWED_HOSTS і ввімкни HTTPS.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Огляд Deployment
+              Деплой Django: чек-лист налаштувань для production
             
           </span>
         </div>
@@ -5052,9 +5052,10 @@
   
 
 
-<h1 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h1>
+<h1 id="деплой-django-чек-лист-налаштувань-для-production">Деплой Django: чек-лист налаштувань для production<a class="headerlink" href="#деплой-django-чек-лист-налаштувань-для-production" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Перед публікацією Django-сайту вимкни <code>DEBUG</code>, передай <code>SECRET_KEY</code> через змінну середовища, впиши домен у <code>ALLOWED_HOSTS</code> і ввімкни HTTPS. Команда <code>python manage.py check --deploy</code> підкаже, що пропущено.</p>
 <p><strong>Де ми в історії.</strong> Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі. У цьому розділі — як саме стек Notes Chat App запускається з production-налаштуваннями і що перевірити, перш ніж давати посилання рідним.</p>
 <p>Deployment — це запуск application stack на сервері з production settings. Notes Chat App розгортається через Docker Compose з Uvicorn (ASGI) + Nginx + PostgreSQL + Redis + Celery.</p>
 <p>Цей розділ є частиною <a href="../10_linux_and_devops/">Частини X. Linux, DevOps і Deployment</a>.</p>
@@ -5137,7 +5138,7 @@
 </tr>
 <tr>
 <td><code>ALLOWED_HOSTS</code></td>
-<td><code>['*']</code></td>
+<td><code>localhost</code>, <code>127.0.0.1</code></td>
 <td>конкретні домени</td>
 </tr>
 <tr>
@@ -5158,7 +5159,7 @@
 <tr>
 <td><code>DebugExceptionMiddleware</code></td>
 <td>активний</td>
-<td>тільки <code>if DEBUG:</code></td>
+<td>вимкнений (працює лише з <code>DEBUG</code>)</td>
 </tr>
 <tr>
 <td>Logs</td>
@@ -5213,6 +5214,9 @@
 
 
 
+
+  
+  
 
 
 

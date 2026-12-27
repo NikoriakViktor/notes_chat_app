@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: розуміння, що таке Linux і навіщо він серверу. Що додає ця сторінка: термінал і shell — як читається будь-яка команда.">
+        <meta name="description" content="Команда в терміналі складається з назви, опцій і аргументів, наприклад ls -la &#x2f;var&#x2f;log. Для старту вистачить pwd, ls, cd, cat і grep.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>02. Термінал і Shell — Django</title>
+        <title>Термінал Linux: основні команди, stdin, stdout, exit code</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="02. Термінал і Shell — Django">
-<meta property="og:description" content="Що вже є: розуміння, що таке Linux і навіщо він серверу. Що додає ця сторінка: термінал і shell — як читається будь-яка команда.">
+<meta property="og:title" content="Термінал Linux: основні команди, stdin, stdout, exit code">
+<meta property="og:description" content="Команда в терміналі складається з назви, опцій і аргументів, наприклад ls -la /var/log. Для старту вистачить pwd, ls, cd, cat і grep.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="02. Термінал і Shell — Django">
-<meta name="twitter:description" content="Що вже є: розуміння, що таке Linux і навіщо він серверу. Що додає ця сторінка: термінал і shell — як читається будь-яка команда.">
+<meta name="twitter:title" content="Термінал Linux: основні команди, stdin, stdout, exit code">
+<meta name="twitter:description" content="Команда в терміналі складається з назви, опцій і аргументів, наприклад ls -la /var/log. Для старту вистачить pwd, ls, cd, cat і grep.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/#chapter", "headline": "02. Термінал і Shell", "name": "02. Термінал і Shell", "description": "Що вже є: розуміння, що таке Linux і навіщо він серверу. Що додає ця сторінка: термінал і shell — як читається будь-яка команда.", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина X. Linux, DevOps і Deployment", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "02. Термінал і Shell", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/#chapter", "headline": "Термінал Linux: основні команди, stdin, stdout, exit code", "name": "Термінал Linux: основні команди, stdin, stdout, exit code", "description": "Команда в терміналі складається з назви, опцій і аргументів, наприклад ls -la /var/log. Для старту вистачить pwd, ls, cd, cat і grep.", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Linux і Docker для Django: від термінала до сервера", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Термінал Linux: основні команди, stdin, stdout, exit code", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/linux_02_terminal_and_shell_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Термінал та shell
+              Термінал Linux: основні команди, stdin, stdout, exit code
             
           </span>
         </div>
@@ -5450,9 +5450,10 @@
   
 
 
-<h1 id="02-термінал-і-shell">02. Термінал і Shell<a class="headerlink" href="#02-термінал-і-shell" title="Permanent link">&para;</a></h1>
+<h1 id="термінал-linux-основні-команди-stdin-stdout-exit-code">Термінал Linux: основні команди, stdin, stdout, exit code<a class="headerlink" href="#термінал-linux-основні-команди-stdin-stdout-exit-code" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Команда в терміналі складається з назви, опцій і аргументів, наприклад <code>ls -la /var/log</code>. Для старту вистачить <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>cat</code> і <code>grep</code>. Код виходу <code>0</code> означає успіх, будь-яке інше число – помилку.</p>
 <p>Що вже є: розуміння, що таке Linux і навіщо він серверу. Що додає ця сторінка: <strong>термінал і shell</strong> — як читається будь-яка команда.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Термінал — це твій основний інструмент роботи з Linux. Все, що ти будеш робити на сервері: підключатися, запускати програми, переглядати файли, керувати сервісами — все це відбувається через термінал.</p>
@@ -5771,6 +5772,9 @@
 
 
 
+
+  
+  
 
 
 

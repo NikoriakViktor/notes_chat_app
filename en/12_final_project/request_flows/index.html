@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: the list of features. What this page adds: end-to-end scenarios — the path of a request from the browser to the database and back…">
+        <meta name="description" content="A request that creates a note goes like this: URL, view, form, service, database, redirect.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Request Flows — Django</title>
+        <title>Django request flow examples: from the browser to the database</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Request Flows — Django">
-<meta property="og:description" content="What you already have: the list of features. What this page adds: end-to-end scenarios — the path of a request from the browser to the database and back…">
+<meta property="og:title" content="Django request flow examples: from the browser to the database">
+<meta property="og:description" content="A request that creates a note goes like this: URL, view, form, service, database, redirect.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Request Flows — Django">
-<meta name="twitter:description" content="What you already have: the list of features. What this page adds: end-to-end scenarios — the path of a request from the browser to the database and back…">
+<meta name="twitter:title" content="Django request flow examples: from the browser to the database">
+<meta name="twitter:description" content="A request that creates a note goes like this: URL, view, form, service, database, redirect.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/#chapter", "headline": "Request Flows", "name": "Request Flows", "description": "What you already have: the list of features. What this page adds: end-to-end scenarios — the path of a request from the browser to the database and back…", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Request Flows", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/#chapter", "headline": "Django request flow examples: from the browser to the database", "name": "Django request flow examples: from the browser to the database", "description": "A request that creates a note goes like this: URL, view, form, service, database, redirect.", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django project example: notes, chat, Celery and Docker", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Django request flow examples: from the browser to the database", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/request_flows/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Request Flows
+              Django request flow examples: from the browser to the database
             
           </span>
         </div>
@@ -1806,9 +1806,10 @@
   
 
 
-<h1 id="request-flows">Request Flows<a class="headerlink" href="#request-flows" title="Permanent link">&para;</a></h1>
+<h1 id="django-request-flow-examples-from-the-browser-to-the-database">Django request flow examples: from the browser to the database<a class="headerlink" href="#django-request-flow-examples-from-the-browser-to-the-database" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A request that creates a note goes like this: URL, view, form, service, database, redirect. The diagrams show this path for notes, for login and for a chat message over WebSocket.</p>
 <p>What you already have: the list of features. What this page adds: <strong>end-to-end scenarios</strong> — the path of a request from the browser to the database and back for CRUD, login and WebSocket.</p>
 <p>End-to-end scenarios: from the browser to the database and back.</p>
 <hr />
@@ -1935,6 +1936,9 @@ Read access is for the owner <strong>or</strong> group members (<code>Q(group__i
 
 
 
+
+  
+  
 
 
 

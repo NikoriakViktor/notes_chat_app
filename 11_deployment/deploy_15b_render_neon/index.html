@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є. Застосунок запускається однією командою через Docker Compose. Що додає ця сторінка: адресу в інтернеті, яку можна надіслати мамі або другові…">
+        <meta name="description" content="Django-проєкт можна викласти в інтернет без оплати: застосунок працює на Render, а база PostgreSQL – у Neon.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Безкоштовно у хмару: Render і Neon — Django</title>
+        <title>Деплой Django безкоштовно: Render і PostgreSQL від Neon</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Безкоштовно у хмару: Render і Neon — Django">
-<meta property="og:description" content="Що вже є. Застосунок запускається однією командою через Docker Compose. Що додає ця сторінка: адресу в інтернеті, яку можна надіслати мамі або другові…">
+<meta property="og:title" content="Деплой Django безкоштовно: Render і PostgreSQL від Neon">
+<meta property="og:description" content="Django-проєкт можна викласти в інтернет без оплати: застосунок працює на Render, а база PostgreSQL – у Neon.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Безкоштовно у хмару: Render і Neon — Django">
-<meta name="twitter:description" content="Що вже є. Застосунок запускається однією командою через Docker Compose. Що додає ця сторінка: адресу в інтернеті, яку можна надіслати мамі або другові…">
+<meta name="twitter:title" content="Деплой Django безкоштовно: Render і PostgreSQL від Neon">
+<meta name="twitter:description" content="Django-проєкт можна викласти в інтернет без оплати: застосунок працює на Render, а база PostgreSQL – у Neon.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/#chapter", "headline": "Безкоштовно у хмару: Render і Neon", "name": "Безкоштовно у хмару: Render і Neon", "description": "Що вже є. Застосунок запускається однією командою через Docker Compose. Що додає ця сторінка: адресу в інтернеті, яку можна надіслати мамі або другові…", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Безкоштовно у хмару: Render і Neon", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/#chapter", "headline": "Деплой Django безкоштовно: Render і PostgreSQL від Neon", "name": "Деплой Django безкоштовно: Render і PostgreSQL від Neon", "description": "Django-проєкт можна викласти в інтернет без оплати: застосунок працює на Render, а база PostgreSQL – у Neon.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Деплой Django безкоштовно: Render і PostgreSQL від Neon", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_15b_render_neon/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Безкоштовно у хмару: Render і Neon
+              Деплой Django безкоштовно: Render і PostgreSQL від Neon
             
           </span>
         </div>
@@ -5262,9 +5262,10 @@
   
 
 
-<h1 id="безкоштовно-у-хмару-render-і-neon">Безкоштовно у хмару: Render і Neon<a class="headerlink" href="#безкоштовно-у-хмару-render-і-neon" title="Permanent link">&para;</a></h1>
+<h1 id="деплой-django-безкоштовно-render-і-postgresql-від-neon">Деплой Django безкоштовно: Render і PostgreSQL від Neon<a class="headerlink" href="#деплой-django-безкоштовно-render-і-postgresql-від-neon" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Django-проєкт можна викласти в інтернет без оплати: застосунок працює на Render, а база PostgreSQL – у Neon. Потрібні репозиторій на GitHub, адреса бази та кілька змінних середовища. На безкоштовному плані сайт засинає без відвідувачів.</p>
 <p><strong>Що вже є.</strong> Застосунок запускається однією командою через <a href="../deploy_15_docker_compose_full/">Docker Compose</a>. Що додає ця сторінка: <strong>адресу в інтернеті</strong>, яку можна надіслати мамі або другові, без власного сервера й без оплати.</p>
 <hr />
 <h2 id="ноутбук-закрили-і-сайт-зник">Ноутбук закрили, і сайт зник<a class="headerlink" href="#ноутбук-закрили-і-сайт-зник" title="Permanent link">&para;</a></h2>
@@ -5537,6 +5538,9 @@
 
 
 
+
+  
+  
 
 
 

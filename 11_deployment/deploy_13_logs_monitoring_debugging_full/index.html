@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Django за Nginx на сервері. Що додає ця сторінка: логи й дебаг — де шукати причину, коли сайт упав. Сайт впав. Що робити? Без логів ти сліпий…">
+        <meta name="description" content="Якщо сайт не відкривається, перевір по черзі службу, порт, Nginx і логи. journalctl -u myapp -f показує вивід Django, &#x2f;var&#x2f;log&#x2f;nginx&#x2f;error.log – помилки Nginx.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>13. Логи, моніторинг і дебаггінг — Django</title>
+        <title>Логи Django і Nginx: чому сайт не відкривається</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="13. Логи, моніторинг і дебаггінг — Django">
-<meta property="og:description" content="Що вже є: Django за Nginx на сервері. Що додає ця сторінка: логи й дебаг — де шукати причину, коли сайт упав. Сайт впав. Що робити? Без логів ти сліпий…">
+<meta property="og:title" content="Логи Django і Nginx: чому сайт не відкривається">
+<meta property="og:description" content="Якщо сайт не відкривається, перевір по черзі службу, порт, Nginx і логи. journalctl -u myapp -f показує вивід Django, /var/log/nginx/error.log – помилки Nginx.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="13. Логи, моніторинг і дебаггінг — Django">
-<meta name="twitter:description" content="Що вже є: Django за Nginx на сервері. Що додає ця сторінка: логи й дебаг — де шукати причину, коли сайт упав. Сайт впав. Що робити? Без логів ти сліпий…">
+<meta name="twitter:title" content="Логи Django і Nginx: чому сайт не відкривається">
+<meta name="twitter:description" content="Якщо сайт не відкривається, перевір по черзі службу, порт, Nginx і логи. journalctl -u myapp -f показує вивід Django, /var/log/nginx/error.log – помилки Nginx.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/#chapter", "headline": "13. Логи, моніторинг і дебаггінг", "name": "13. Логи, моніторинг і дебаггінг", "description": "Що вже є: Django за Nginx на сервері. Що додає ця сторінка: логи й дебаг — де шукати причину, коли сайт упав. Сайт впав. Що робити? Без логів ти сліпий…", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "13. Логи, моніторинг і дебаггінг", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/#chapter", "headline": "Логи Django і Nginx: чому сайт не відкривається", "name": "Логи Django і Nginx: чому сайт не відкривається", "description": "Якщо сайт не відкривається, перевір по черзі службу, порт, Nginx і логи. journalctl -u myapp -f показує вивід Django, /var/log/nginx/error.log – помилки Nginx.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Логи Django і Nginx: чому сайт не відкривається", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_13_logs_monitoring_debugging_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Логи та моніторинг
+              Логи Django і Nginx: чому сайт не відкривається
             
           </span>
         </div>
@@ -5496,9 +5496,10 @@
   
 
 
-<h1 id="13-логи-моніторинг-і-дебаггінг">13. Логи, моніторинг і дебаггінг<a class="headerlink" href="#13-логи-моніторинг-і-дебаггінг" title="Permanent link">&para;</a></h1>
+<h1 id="логи-django-і-nginx-чому-сайт-не-відкривається">Логи Django і Nginx: чому сайт не відкривається<a class="headerlink" href="#логи-django-і-nginx-чому-сайт-не-відкривається" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Якщо сайт не відкривається, перевір по черзі службу, порт, Nginx і логи. <code>journalctl -u myapp -f</code> показує вивід Django, <code>/var/log/nginx/error.log</code> – помилки Nginx. Власні записи додає налаштування <code>LOGGING</code>.</p>
 <p>Що вже є: Django за Nginx на сервері. Що додає ця сторінка: <strong>логи й дебаг</strong> — де шукати причину, коли сайт упав.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Сайт впав. Що робити? Без логів ти сліпий — не знаєш, де сталася помилка, о котрій годині, і чому. З логами — у тебе є відповіді.</p>
@@ -5776,6 +5777,9 @@
 
 
 
+
+  
+  
 
 
 

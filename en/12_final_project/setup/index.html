@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: an understanding of how the application is built. What this page adds: running it with Docker Compose.">
+        <meta name="description" content="Copy .env.example to .env and run docker compose up --build. Migrations and demo data are applied automatically, and the site opens at http:&#x2f;&#x2f;localhost.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Running Notes Chat App — Django</title>
+        <title>How to run a Django project with Docker Compose: .env, tests</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Running Notes Chat App — Django">
-<meta property="og:description" content="What you already have: an understanding of how the application is built. What this page adds: running it with Docker Compose.">
+<meta property="og:title" content="How to run a Django project with Docker Compose: .env, tests">
+<meta property="og:description" content="Copy .env.example to .env and run docker compose up --build. Migrations and demo data are applied automatically, and the site opens at http://localhost.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Running Notes Chat App — Django">
-<meta name="twitter:description" content="What you already have: an understanding of how the application is built. What this page adds: running it with Docker Compose.">
+<meta name="twitter:title" content="How to run a Django project with Docker Compose: .env, tests">
+<meta name="twitter:description" content="Copy .env.example to .env and run docker compose up --build. Migrations and demo data are applied automatically, and the site opens at http://localhost.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/#chapter", "headline": "Running Notes Chat App", "name": "Running Notes Chat App", "description": "What you already have: an understanding of how the application is built. What this page adds: running it with Docker Compose.", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Notes Chat App — Deep Dive", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "Running Notes Chat App", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/#chapter", "headline": "How to run a Django project with Docker Compose: .env, tests", "name": "How to run a Django project with Docker Compose: .env, tests", "description": "Copy .env.example to .env and run docker compose up --build. Migrations and demo data are applied automatically, and the site opens at http://localhost.", "url": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django project example: notes, chat, Celery and Docker", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/"}, {"@type": "ListItem", "position": 3, "name": "How to run a Django project with Docker Compose: .env, tests", "item": "https://nikoriak.dev/notes_chat_app/en/12_final_project/setup/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Setup
+              How to run a Django project with Docker Compose: .env, tests
             
           </span>
         </div>
@@ -1896,9 +1896,10 @@
   
 
 
-<h1 id="running-notes-chat-app">Running Notes Chat App<a class="headerlink" href="#running-notes-chat-app" title="Permanent link">&para;</a></h1>
+<h1 id="how-to-run-a-django-project-with-docker-compose-env-tests">How to run a Django project with Docker Compose: .env, tests<a class="headerlink" href="#how-to-run-a-django-project-with-docker-compose-env-tests" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Copy <code>.env.example</code> to <code>.env</code> and run <code>docker compose up --build</code>. Migrations and demo data are applied automatically, and the site opens at <code>http://localhost</code>. A separate command runs the tests.</p>
 <p>What you already have: an understanding of how the application is built. What this page adds: <strong>running it</strong> with Docker Compose.</p>
 <h2 id="docker-the-only-supported-way">Docker: the only supported way<a class="headerlink" href="#docker-the-only-supported-way" title="Permanent link">&para;</a></h2>
 <p>Notes Chat App requires PostgreSQL and Redis. <code>settings.py</code> raises an <code>Exception</code> if <code>DATABASE_URL</code> is not set; there is no SQLite fallback.</p>
@@ -2053,6 +2054,9 @@
 
 
 
+
+  
+  
 
 
 

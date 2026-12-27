@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: moving around the filesystem. What this page adds: permissions and users — chmod, chown, owner and group.">
+        <meta name="description" content="What 755, 644 and 600 mean in Linux, how to read rwx, change permissions with chmod and the owner with chown. An example for a Django server.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>04. Files, Permissions, and Users — Django</title>
+        <title>Linux file permissions explained: chmod 755, 644, 600, chown</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="04. Files, Permissions, and Users — Django">
-<meta property="og:description" content="What you already have: moving around the filesystem. What this page adds: permissions and users — chmod, chown, owner and group.">
+<meta property="og:title" content="Linux file permissions explained: chmod 755, 644, 600, chown">
+<meta property="og:description" content="What 755, 644 and 600 mean in Linux, how to read rwx, change permissions with chmod and the owner with chown. An example for a Django server.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="04. Files, Permissions, and Users — Django">
-<meta name="twitter:description" content="What you already have: moving around the filesystem. What this page adds: permissions and users — chmod, chown, owner and group.">
+<meta name="twitter:title" content="Linux file permissions explained: chmod 755, 644, 600, chown">
+<meta name="twitter:description" content="What 755, 644 and 600 mean in Linux, how to read rwx, change permissions with chmod and the owner with chown. An example for a Django server.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/#chapter", "headline": "04. Files, Permissions, and Users", "name": "04. Files, Permissions, and Users", "description": "What you already have: moving around the filesystem. What this page adds: permissions and users — chmod, chown, owner and group.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "04. Files, Permissions, and Users", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/#chapter", "headline": "Linux file permissions explained: chmod 755, 644, 600, chown", "name": "Linux file permissions explained: chmod 755, 644, 600, chown", "description": "What 755, 644 and 600 mean in Linux, how to read rwx, change permissions with chmod and the owner with chown. An example for a Django server.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Linux file permissions explained: chmod 755, 644, 600, chown", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_04_files_permissions_users_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Files and Permissions
+              Linux file permissions explained: chmod 755, 644, 600, chown
             
           </span>
         </div>
@@ -5450,9 +5450,10 @@
   
 
 
-<h1 id="04-files-permissions-and-users">04. Files, Permissions, and Users<a class="headerlink" href="#04-files-permissions-and-users" title="Permanent link">&para;</a></h1>
+<h1 id="linux-file-permissions-explained-chmod-755-644-600-chown">Linux file permissions explained: chmod 755, 644, 600, chown<a class="headerlink" href="#linux-file-permissions-explained-chmod-755-644-600-chown" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> Linux permissions are set separately for the owner, the group and everyone else: <code>r</code> is read (4), <code>w</code> is write (2), <code>x</code> is execute (1). <code>755</code> is usual for a folder, <code>644</code> for a file, <code>600</code> for a secret <code>.env</code>. <code>chmod</code> changes permissions, <code>chown</code> changes the owner.</p>
 <p>What you already have: moving around the filesystem. What this page adds: <strong>permissions and users</strong> — <code>chmod</code>, <code>chown</code>, owner and group.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>Linux is a multi-user system. Several people, several programs, and several services can all work on one server. To keep them from getting in each other's way and from accessing each other's data, Linux uses a permissions system.</p>
@@ -5743,6 +5744,9 @@ Explain what you did and why these permissions are the right choice for secret f
 
 
 
+
+  
+  
 
 
 

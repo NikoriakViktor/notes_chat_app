@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: Docker як опис runtime — коротка ментальна модель і де…">
+        <meta name="description" content="Notes Chat App збирає один образ із Dockerfile, а docker-compose.yml запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>Docker and Runtime — Django</title>
+        <title>Docker у проєкті Django: Dockerfile, Compose, entrypoint</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Docker and Runtime — Django">
-<meta property="og:description" content="Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: Docker як опис runtime — коротка ментальна модель і де…">
+<meta property="og:title" content="Docker у проєкті Django: Dockerfile, Compose, entrypoint">
+<meta property="og:description" content="Notes Chat App збирає один образ із Dockerfile, а docker-compose.yml запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docker and Runtime — Django">
-<meta name="twitter:description" content="Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: Docker як опис runtime — коротка ментальна модель і де…">
+<meta name="twitter:title" content="Docker у проєкті Django: Dockerfile, Compose, entrypoint">
+<meta name="twitter:description" content="Notes Chat App збирає один образ із Dockerfile, а docker-compose.yml запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/#chapter", "headline": "Docker and Runtime", "name": "Docker and Runtime", "description": "Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: Docker як опис runtime — коротка ментальна модель і де…", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Частина X. Linux, DevOps і Deployment", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Docker and Runtime", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/#chapter", "headline": "Docker у проєкті Django: Dockerfile, Compose, entrypoint", "name": "Docker у проєкті Django: Dockerfile, Compose, entrypoint", "description": "Notes Chat App збирає один образ із Dockerfile, а docker-compose.yml запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx.", "url": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Linux і Docker для Django: від термінала до сервера", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Docker у проєкті Django: Dockerfile, Compose, entrypoint", "item": "https://nikoriak.dev/notes_chat_app/10_linux_and_devops/docker_and_runtime/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Docker та Runtime
+              Docker у проєкті Django: Dockerfile, Compose, entrypoint
             
           </span>
         </div>
@@ -5162,9 +5162,10 @@
   
 
 
-<h1 id="docker-and-runtime">Docker and Runtime<a class="headerlink" href="#docker-and-runtime" title="Permanent link">&para;</a></h1>
+<h1 id="docker-у-проєкті-django-dockerfile-compose-entrypoint">Docker у проєкті Django: Dockerfile, Compose, entrypoint<a class="headerlink" href="#docker-у-проєкті-django-dockerfile-compose-entrypoint" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Notes Chat App збирає один образ із <code>Dockerfile</code>, а <code>docker-compose.yml</code> запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx. Що саме виконати під час старту контейнера, вирішує <code>entrypoint.sh</code>.</p>
 <p>Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: <strong>Docker як опис runtime</strong> — коротка ментальна модель і де вона в Notes Chat App.</p>
 <blockquote>
 <p>Docker описує runtime, але runtime має відповідати реальній структурі репозиторію.</p>
@@ -5227,6 +5228,9 @@
 
 
 
+
+  
+  
 
 
 

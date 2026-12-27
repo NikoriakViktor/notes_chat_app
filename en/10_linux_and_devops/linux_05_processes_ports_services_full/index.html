@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="What you already have: files and permissions. What this page adds: processes, ports and services — what happens when runserver &quot;listens&quot; on port 8000.">
+        <meta name="description" content="A process is a running program with a PID number, and a port is the number on which it waits for connections. ps aux shows processes, ss -tulpn shows open ports.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>05. Processes, Ports, and Services — Django</title>
+        <title>Linux processes and ports: ps, kill, ss and systemd services</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="05. Processes, Ports, and Services — Django">
-<meta property="og:description" content="What you already have: files and permissions. What this page adds: processes, ports and services — what happens when runserver &quot;listens&quot; on port 8000.">
+<meta property="og:title" content="Linux processes and ports: ps, kill, ss and systemd services">
+<meta property="og:description" content="A process is a running program with a PID number, and a port is the number on which it waits for connections. ps aux shows processes, ss -tulpn shows open ports.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="05. Processes, Ports, and Services — Django">
-<meta name="twitter:description" content="What you already have: files and permissions. What this page adds: processes, ports and services — what happens when runserver &quot;listens&quot; on port 8000.">
+<meta name="twitter:title" content="Linux processes and ports: ps, kill, ss and systemd services">
+<meta name="twitter:description" content="A process is a running program with a PID number, and a port is the number on which it waits for connections. ps aux shows processes, ss -tulpn shows open ports.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/#chapter", "headline": "05. Processes, Ports, and Services", "name": "05. Processes, Ports, and Services", "description": "What you already have: files and permissions. What this page adds: processes, ports and services — what happens when runserver \"listens\" on port 8000.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Part X. Linux, DevOps and Deployment", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "05. Processes, Ports, and Services", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/#chapter", "headline": "Linux processes and ports: ps, kill, ss and systemd services", "name": "Linux processes and ports: ps, kill, ss and systemd services", "description": "A process is a running program with a PID number, and a port is the number on which it waits for connections. ps aux shows processes, ss -tulpn shows open ports.", "url": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Linux and Docker for Django: from the terminal to a server", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/"}, {"@type": "ListItem", "position": 3, "name": "Linux processes and ports: ps, kill, ss and systemd services", "item": "https://nikoriak.dev/notes_chat_app/en/10_linux_and_devops/linux_05_processes_ports_services_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Processes and Ports
+              Linux processes and ports: ps, kill, ss and systemd services
             
           </span>
         </div>
@@ -5496,9 +5496,10 @@
   
 
 
-<h1 id="05-processes-ports-and-services">05. Processes, Ports, and Services<a class="headerlink" href="#05-processes-ports-and-services" title="Permanent link">&para;</a></h1>
+<h1 id="linux-processes-and-ports-ps-kill-ss-and-systemd-services">Linux processes and ports: ps, kill, ss and systemd services<a class="headerlink" href="#linux-processes-and-ports-ps-kill-ss-and-systemd-services" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> A process is a running program with a PID number, and a port is the number on which it waits for connections. <code>ps aux</code> shows processes, <code>ss -tulpn</code> shows open ports. To start Django by itself after a reboot, make it a systemd service.</p>
 <p>What you already have: files and permissions. What this page adds: <strong>processes, ports and services</strong> — what happens when <code>runserver</code> "listens" on port 8000.</p>
 <h2 id="why-this-matters">Why this matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
 <p>When you run <code>python manage.py runserver</code>, a <strong>process</strong> starts — Django listens on <strong>port</strong> 8000. When you deploy to a server, Nginx and Gunicorn are processes too. To understand why "the site won't open" or "the port is already in use", you need to know how to manage processes and services.</p>
@@ -5760,6 +5761,9 @@ What changed after <code>start</code>?</p>
 
 
 
+
+  
+  
 
 
 

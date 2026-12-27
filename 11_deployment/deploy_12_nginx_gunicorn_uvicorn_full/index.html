@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
+        <meta name="description" content="Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -37,7 +37,7 @@
     
     
       
-        <title>12. Nginx, Gunicorn і Uvicorn — Django</title>
+        <title>Nginx, Gunicorn і Uvicorn для Django: різниця й приклади</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="12. Nginx, Gunicorn і Uvicorn — Django">
-<meta property="og:description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
+<meta property="og:title" content="Nginx, Gunicorn і Uvicorn для Django: різниця й приклади">
+<meta property="og:description" content="Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — книга Django · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="12. Nginx, Gunicorn і Uvicorn — Django">
-<meta name="twitter:description" content="Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…">
+<meta name="twitter:title" content="Nginx, Gunicorn і Uvicorn для Django: різниця й приклади">
+<meta name="twitter:description" content="Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/#chapter", "headline": "12. Nginx, Gunicorn і Uvicorn", "name": "12. Nginx, Gunicorn і Uvicorn", "description": "Що вже є: Django, запущений на сервері. Що додає ця сторінка: Nginx + Gunicorn/Uvicorn — хто приймає запит, хто роздає статику і хто виконує Python. Для…", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "12. Nginx, Gunicorn і Uvicorn", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/#chapter", "headline": "Nginx, Gunicorn і Uvicorn для Django: різниця й приклади", "name": "Nginx, Gunicorn і Uvicorn для Django: різниця й приклади", "description": "Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn.", "url": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/", "image": "https://nikoriak.dev/notes_chat_app/assets/og-card.png", "inLanguage": "uk", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Віктор Нікоряк"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — книга Django", "item": "https://nikoriak.dev/notes_chat_app/"}, {"@type": "ListItem", "position": 2, "name": "Деплой Django: чек-лист налаштувань для production", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/"}, {"@type": "ListItem", "position": 3, "name": "Nginx, Gunicorn і Uvicorn для Django: різниця й приклади", "item": "https://nikoriak.dev/notes_chat_app/11_deployment/deploy_12_nginx_gunicorn_uvicorn_full/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Nginx + Gunicorn/Uvicorn
+              Nginx, Gunicorn і Uvicorn для Django: різниця й приклади
             
           </span>
         </div>
@@ -5496,9 +5496,10 @@
   
 
 
-<h1 id="12-nginx-gunicorn-і-uvicorn">12. Nginx, Gunicorn і Uvicorn<a class="headerlink" href="#12-nginx-gunicorn-і-uvicorn" title="Permanent link">&para;</a></h1>
+<h1 id="nginx-gunicorn-і-uvicorn-для-django-різниця-й-приклади">Nginx, Gunicorn і Uvicorn для Django: різниця й приклади<a class="headerlink" href="#nginx-gunicorn-і-uvicorn-для-django-різниця-й-приклади" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Автор: <a rel="author" href="https://nikoriak.dev/about/">Віктор Нікоряк</a></div>
 
+<p><strong>Коротко.</strong> Nginx приймає запити з інтернету й роздає статичні файли, а Python-код виконує Gunicorn або Uvicorn. Для звичайного Django вистачить Gunicorn. Для WebSocket і async потрібен Uvicorn, бо він підтримує ASGI.</p>
 <p>Що вже є: Django, запущений на сервері. Що додає ця сторінка: <strong>Nginx + Gunicorn/Uvicorn</strong> — хто приймає запит, хто роздає статику і хто виконує Python. Для Notes Chat App важливий Uvicorn: він обслуговує і HTTP, і WebSocket чату.</p>
 <h2 id="навіщо-це-потрібно">Навіщо це потрібно<a class="headerlink" href="#навіщо-це-потрібно" title="Permanent link">&para;</a></h2>
 <p>Django сам по собі — це лише Python-додаток. Щоб він міг обробляти тисячі запитів паралельно, роздавати статичні файли швидко і спілкуватися через HTTPS — потрібна зв'язка: <strong>Nginx + Gunicorn/Uvicorn</strong>.</p>
@@ -5557,7 +5558,7 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
 <a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="c1"># Все інше — до Django через Gunicorn</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp.sock</span><span class="p">;</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://unix:/run/myapp/myapp.sock</span><span class="p">;</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
 <a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Real-IP</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>
@@ -5579,7 +5580,7 @@
 <h3 id="запуск-gunicorn">Запуск Gunicorn<a class="headerlink" href="#запуск-gunicorn" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gunicorn<span class="w"> </span>myapp.wsgi:application<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--workers<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp.sock<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp/myapp.sock<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>--log-level<span class="w"> </span>info<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>--access-logfile<span class="w"> </span>/var/log/myapp/access.log<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span>--error-logfile<span class="w"> </span>/var/log/myapp/error.log
@@ -5602,7 +5603,7 @@
 <td>Кількість паралельних процесів</td>
 </tr>
 <tr>
-<td><code>--bind unix:/run/myapp.sock</code></td>
+<td><code>--bind unix:/run/myapp/myapp.sock</code></td>
 <td>Слухати на Unix socket</td>
 </tr>
 <tr>
@@ -5635,7 +5636,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>gunicorn<span class="w"> </span>myapp.asgi:application<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-k<span class="w"> </span>uvicorn.workers.UvicornWorker<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp.sock
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--bind<span class="w"> </span>unix:/run/myapp/myapp.sock
 </code></pre></div>
 <hr />
 <h2 id="wsgi-vs-asgi">WSGI vs ASGI<a class="headerlink" href="#wsgi-vs-asgi" title="Permanent link">&para;</a></h2>
@@ -5696,7 +5697,7 @@
 </blockquote>
 <p><strong>Помилка 3:</strong> Gunicorn запустився але Nginx не бачить сокет</p>
 <blockquote>
-<p>Перевір шлях сокета. Nginx worker і Gunicorn мають мати права на директорію <code>/run/</code></p>
+<p>Перевір шлях сокета. Теку <code>/run/myapp/</code> створює systemd, якщо у файлі служби є <code>RuntimeDirectory=myapp</code>: у сам <code>/run/</code> користувач <code>www-data</code> писати не може</p>
 </blockquote>
 <p><strong>Помилка 4:</strong> <code>ModuleNotFoundError</code> в Gunicorn</p>
 <blockquote>
@@ -5734,6 +5735,9 @@
 
 
 
+
+  
+  
 
 
 
