@@ -155,7 +155,7 @@ async def reject(self, code):
 
 ---
 
-## Pedagogical connection
+## How it connects with other parts
 
 ```text
 Part VII: @login_required + Q-scoped selector

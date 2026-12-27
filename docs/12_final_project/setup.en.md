@@ -1,4 +1,11 @@
-# Running Notes Chat App
+---
+title: "How to run a Django project with Docker Compose: .env, tests"
+description: "Copy .env.example to .env and run docker compose up --build. Migrations and demo data are applied automatically, and the site opens at http://localhost."
+---
+
+# How to run a Django project with Docker Compose: .env, tests
+
+**In short.** Copy `.env.example` to `.env` and run `docker compose up --build`. Migrations and demo data are applied automatically, and the site opens at `http://localhost`. A separate command runs the tests.
 
 What you already have: an understanding of how the application is built. What this page adds: **running it** with Docker Compose.
 

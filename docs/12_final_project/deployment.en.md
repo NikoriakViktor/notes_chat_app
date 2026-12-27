@@ -1,4 +1,11 @@
-# Deployment
+---
+title: "Django Docker stack: what is ready and what production needs"
+description: "The project runs in Docker Compose with PostgreSQL, Redis, Nginx, Uvicorn and Celery."
+---
+
+# Django Docker stack: what is ready and what production needs
+
+**In short.** The project runs in Docker Compose with PostgreSQL, Redis, Nginx, Uvicorn and Celery. Before production set `SECRET_KEY` and the domain, turn on HTTPS, turn off `--reload` and set up backups.
 
 What you already have: an application that passes its tests locally and in CI. What this page adds: **the state of the deploy** — what is ready and what to finish before production.
 
@@ -26,11 +33,11 @@ The project has a Docker stack configured for local development. Production-read
 
 | Task | Detail |
 |--------|--------|
-| `SECRET_KEY` from the environment | currently may be hardcoded in dev |
-| `DEBUG=False` | with a mandatory `ALLOWED_HOSTS` |
-| HTTPS and secure cookies | `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` |
+| `SECRET_KEY` | set it in `.env`: without it `settings.py` uses a development key that everyone knows |
+| `DJANGO_DEBUG=0` | this is the default; the domain goes in `DJANGO_ALLOWED_HOSTS` |
+| HTTPS and secure cookies | `DJANGO_SECURE=1` turns on `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` and HSTS |
 | Uvicorn without `--reload` | `--reload` is for dev only (`UVICORN_RELOAD=0`) |
-| Remove `DebugExceptionMiddleware` | returns tracebacks to clients (security issue) |
+| `DebugExceptionMiddleware` | shows tracebacks, so it works only with `DJANGO_DEBUG=1` |
 | Backup / rollback plan | DB + media |
 | Logging and monitoring | structured logs, health endpoint |
 

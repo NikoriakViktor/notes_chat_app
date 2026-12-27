@@ -1,4 +1,11 @@
-# 15. Docker Compose
+---
+title: "Django Docker Compose with PostgreSQL, Redis and Nginx"
+description: "Working docker-compose.yml files for Django: a minimal one with PostgreSQL and a production one with Redis, Celery and Nginx, with healthchecks."
+---
+
+# Django Docker Compose with PostgreSQL, Redis and Nginx
+
+**In short.** Docker Compose starts the whole project with one command, `docker compose up`. The file `docker-compose.yml` describes the services: Django, PostgreSQL, Redis, Celery and Nginx. One service reaches another by its name, for example `db`.
 
 What you already have: one container with Django. What this page adds: **Docker Compose** — the whole stack (Django, PostgreSQL, Redis, Celery) with one command.
 
@@ -90,7 +97,7 @@ services:
       - .env.db
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -131,6 +138,8 @@ volumes:
 ---
 
 ## Key fields of docker-compose.yml
+
+`$$POSTGRES_USER` in the `healthcheck` is not a typo. With a single `$` Compose would substitute the value itself, before the container starts, and would not find it, because the variable is in `.env.db`. Two `$$` pass an ordinary `$` into the container, and the shell inside substitutes the value.
 
 ### services
 

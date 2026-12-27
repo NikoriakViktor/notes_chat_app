@@ -1,4 +1,11 @@
-# Async and Chat
+---
+title: "Django chat app with Channels: consumer, Redis and tests"
+description: "The group chat works through GroupChatConsumer: it checks access on connection, saves the message in the database and sends it to the group through Redis."
+---
+
+# Django chat app with Channels: consumer, Redis and tests
+
+**In short.** The group chat works through `GroupChatConsumer`: it checks access on connection, saves the message in the database and sends it to the group through Redis. This page follows the whole path of a message and its tests.
 
 What you already have: the general request flows. What this page adds: **the chat in detail** — the files, `GroupChatConsumer`, the channel layer and the client.
 

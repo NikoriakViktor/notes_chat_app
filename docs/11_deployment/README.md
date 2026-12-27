@@ -1,4 +1,11 @@
-# Deployment
+---
+title: "Деплой Django: чек-лист налаштувань для production"
+description: "Перед публікацією Django-сайту вимкни DEBUG, передай SECRET_KEY через змінну середовища, впиши домен у ALLOWED_HOSTS і ввімкни HTTPS."
+---
+
+# Деплой Django: чек-лист налаштувань для production
+
+**Коротко.** Перед публікацією Django-сайту вимкни `DEBUG`, передай `SECRET_KEY` через змінну середовища, впиши домен у `ALLOWED_HOSTS` і ввімкни HTTPS. Команда `python manage.py check --deploy` підкаже, що пропущено.
 
 **Де ми в історії.** Дмитро переносить застосунок на сервер: тепер мама відкриває список покупок з телефона будь-коли, а Тарас пише в чат групи навіть уночі. У цьому розділі — як саме стек Notes Chat App запускається з production-налаштуваннями і що перевірити, перш ніж давати посилання рідним.
 
@@ -36,11 +43,11 @@ docker compose exec web python manage.py check --deploy
 | `DEBUG` | `True` | **`False`** |
 | `SECRET_KEY` | у settings.py | з env, мінімум 50 символів |
 | `DATABASE_URL` | PG з docker compose (обов'язковий, SQLite не підтримується) | PG з env, відсутність → Exception |
-| `ALLOWED_HOSTS` | `['*']` | конкретні домени |
+| `ALLOWED_HOSTS` | `localhost`, `127.0.0.1` | конкретні домени |
 | Static files | Django dev server | Nginx `/static/` → volume |
 | `SESSION_COOKIE_SECURE` | False | **True** (HTTPS) |
 | `CSRF_COOKIE_SECURE` | False | **True** |
-| `DebugExceptionMiddleware` | активний | тільки `if DEBUG:` |
+| `DebugExceptionMiddleware` | активний | вимкнений (працює лише з `DEBUG`) |
 | Logs | console | файл / Sentry |
 
 ---

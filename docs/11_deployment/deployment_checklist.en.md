@@ -1,4 +1,11 @@
-# Deployment Checklist
+---
+title: "Django deployment checklist: what to check before launch"
+description: "What to check before you launch a Django site: DEBUG, SECRET_KEY, ALLOWED_HOSTS, HTTPS, secure cookies, backups, logs and check --deploy."
+---
+
+# Django deployment checklist: what to check before launch
+
+**In short.** Before the launch check that `DEBUG` is off, `SECRET_KEY` is set from outside, the domain is in `ALLOWED_HOSTS`, HTTPS works, the database has backups and the server runs without `--reload`. Start with `python manage.py check --deploy`.
 
 > A production checklist separates what is ready from what is merely desired.
 
@@ -30,7 +37,7 @@
 
 ## Do not claim production-ready
 
-Until the Docker mismatch and the hardcoded settings are fixed, the deployment docs should be a checklist, not a guarantee of a ready server.
+Until every item above is done and checked, the application is not ready for real users. `docker compose up` by itself starts the development version: Uvicorn runs with `--reload`, and without `SECRET_KEY` in `.env` the development key is used.
 
 ## Where to find it in the final project
 

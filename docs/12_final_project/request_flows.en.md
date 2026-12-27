@@ -1,4 +1,11 @@
-# Request Flows
+---
+title: "Django request flow examples: from the browser to the database"
+description: "A request that creates a note goes like this: URL, view, form, service, database, redirect."
+---
+
+# Django request flow examples: from the browser to the database
+
+**In short.** A request that creates a note goes like this: URL, view, form, service, database, redirect. The diagrams show this path for notes, for login and for a chat message over WebSocket.
 
 What you already have: the list of features. What this page adds: **end-to-end scenarios** — the path of a request from the browser to the database and back for CRUD, login and WebSocket.
 

@@ -144,7 +144,7 @@ def update_note(note, *, title=None, content=None, priority=None,
 
 ---
 
-## Pedagogical connections
+## How it connects with other parts
 
 ```text
 Part VI: Selectors/Services

@@ -1,4 +1,11 @@
-# Background Tasks та Browser Notifications
+---
+title: "Нагадування в Django: Celery Beat, email і сповіщення"
+description: "Celery Beat щохвилини шукає нотатки, для яких настав час нагадування, а worker надсилає лист."
+---
+
+# Нагадування в Django: Celery Beat, email і сповіщення
+
+**Коротко.** Celery Beat щохвилини шукає нотатки, для яких настав час нагадування, а worker надсилає лист. Паралельно браузер сам запитує сервер про нові нагадування і показує сповіщення на сторінці.
 
 Що вже є: чат на WebSocket. Що додає ця сторінка: **нагадування** — Celery worker і Beat для email та polling для toast у браузері.
 

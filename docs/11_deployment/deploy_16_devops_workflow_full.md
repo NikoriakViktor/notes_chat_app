@@ -1,4 +1,11 @@
-# 16. DevOps workflow
+---
+title: "Що таке DevOps простими словами: CI, CD, staging, rollback"
+description: "DevOps простими словами: шлях коду від git push до сервера, чим CI відрізняється від CD, навіщо staging і як швидко повернути попередню версію."
+---
+
+# Що таке DevOps простими словами: CI, CD, staging, rollback
+
+**Коротко.** DevOps – це спосіб швидко й безпечно доставляти зміни від розробника до користувача. CI запускає тести після кожного `git push`, CD викладає код на сервер, staging дає перевірити зміну перед production, а rollback повертає попередню версію.
 
 Що вже є: стек у Docker Compose і тести в CI. Що додає ця сторінка: **DevOps workflow** — від `git push` до production: CI, CD, staging.
 

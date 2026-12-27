@@ -1,4 +1,11 @@
-# Docker and Runtime
+---
+title: "Docker у проєкті Django: Dockerfile, Compose, entrypoint"
+description: "Notes Chat App збирає один образ із Dockerfile, а docker-compose.yml запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx."
+---
+
+# Docker у проєкті Django: Dockerfile, Compose, entrypoint
+
+**Коротко.** Notes Chat App збирає один образ із `Dockerfile`, а `docker-compose.yml` запускає з нього сайт і Celery поруч із PostgreSQL, Redis та Nginx. Що саме виконати під час старту контейнера, вирішує `entrypoint.sh`.
 
 Що вже є: Linux-інструменти, щоб запустити застосунок на сервері вручну. Що додає ця сторінка: **Docker як опис runtime** — коротка ментальна модель і де вона в Notes Chat App.
 

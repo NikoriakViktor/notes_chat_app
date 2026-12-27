@@ -1,4 +1,11 @@
-# 18. Roadmap and next steps
+---
+title: "DevOps roadmap for Python developers: what to learn next"
+description: "After Linux, SSH and Docker, go on by levels: run a backend project on a server, write scripts and automate, use containers, set up CI/CD, then move to the cloud."
+---
+
+# DevOps roadmap for Python developers: what to learn next
+
+**In short.** After Linux, SSH and Docker, go on by levels: run a backend project on a server, write scripts and automate, use containers, set up CI/CD, then move to the cloud. Each level here has a list of skills and what exactly to practise.
 
 ## You have completed this path
 

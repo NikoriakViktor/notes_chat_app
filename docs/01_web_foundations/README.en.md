@@ -79,7 +79,7 @@ sequenceDiagram
 
 ---
 
-## How it connects pedagogically
+## How it connects with other parts
 
 ```text
 HTTP request lifecycle   (Part I)

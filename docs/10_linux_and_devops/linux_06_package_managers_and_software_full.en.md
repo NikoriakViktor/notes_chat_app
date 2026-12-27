@@ -1,4 +1,11 @@
-# 06. Package Managers and Installing Software
+---
+title: "How to install software on Linux: apt install, pip and venv"
+description: "On Ubuntu sudo apt install installs system programs, and pip in a virtual environment installs Python libraries."
+---
+
+# How to install software on Linux: apt install, pip and venv
+
+**In short.** On Ubuntu `sudo apt install` installs system programs, and `pip` in a virtual environment installs Python libraries. Before `apt install`, refresh the package list with `sudo apt update`. Create a separate `.venv` for each project.
 
 What you already have: processes and services. What this page adds: **package managers** — `apt` for system programs and `pip` in a virtualenv for Python libraries.
 

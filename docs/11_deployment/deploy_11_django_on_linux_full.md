@@ -1,4 +1,11 @@
-# 11. Деплой Django на Linux
+---
+title: "Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx"
+description: "Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи .env, виконай migrate та collectstatic."
+---
+
+# Деплой Django на сервер Ubuntu: Gunicorn, systemd, Nginx
+
+**Коротко.** Щоб викласти Django на VPS, встанови Python, PostgreSQL і Nginx, склонуй проєкт, створи `.env`, виконай `migrate` та `collectstatic`. Застосунок запускає Gunicorn як служба systemd, а запити з інтернету приймає Nginx.
 
 Що вже є: Linux, SSH, `.env` і скрипти з попередніх сторінок. Що додає ця сторінка: **покроковий деплой Django** — від `git clone` до працюючого сайту на сервері.
 
@@ -164,10 +171,11 @@ User=www-data
 Group=www-data
 WorkingDirectory=/var/www/myapp
 EnvironmentFile=/var/www/myapp/.env
+RuntimeDirectory=myapp
 ExecStart=/var/www/myapp/.venv/bin/gunicorn \
     myapp.wsgi:application \
     --workers 3 \
-    --bind unix:/run/myapp.sock \
+    --bind unix:/run/myapp/myapp.sock \
     --log-file /var/log/myapp/gunicorn.log \
     --access-logfile /var/log/myapp/access.log
 Restart=always
@@ -192,7 +200,9 @@ sudo systemctl enable myapp
 sudo systemctl status myapp
 ```
 
-> `--bind unix:/run/myapp.sock` — Gunicorn слухає на Unix socket замість TCP-порту. Це швидше і безпечніше для local-комунікації з Nginx.
+> `--bind unix:/run/myapp/myapp.sock` — Gunicorn слухає на Unix socket замість TCP-порту. Це швидше і безпечніше для local-комунікації з Nginx.
+>
+> `RuntimeDirectory=myapp` — під час старту служби systemd створює теку `/run/myapp/` і віддає її користувачу `www-data`. У сам `/run` пише лише root, тому сокет `/run/myapp.sock` Gunicorn не створив би: `[Errno 13] Permission denied`, а в браузері — `502 Bad Gateway`.
 
 ---
 
@@ -216,10 +226,11 @@ server {
     }
 
     location / {
-        proxy_pass http://unix:/run/myapp.sock;
+        proxy_pass http://unix:/run/myapp/myapp.sock;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```

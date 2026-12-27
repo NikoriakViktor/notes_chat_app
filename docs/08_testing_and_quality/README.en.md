@@ -157,7 +157,7 @@ jobs:
 
 ---
 
-## Pedagogical connections
+## How it connects with other parts
 
 ```text
 Part VIII: TestCase ← Part II (Django)

@@ -225,7 +225,7 @@ Group ──1:N──► ChatMessage  (author CASCADE, group CASCADE)
 
 ---
 
-## Педагогічний зв'язок
+## Зв'язок з іншими частинами
 
 ```text
 Частина III: Models/ORM → Частина VI: Selectors (read-only ORM)

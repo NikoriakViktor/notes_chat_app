@@ -1,4 +1,11 @@
-# Notes Chat App — Deep Dive
+---
+title: "Django project example: notes, chat, Celery and Docker"
+description: "Notes Chat App is a complete open-source Django project: notes, shopping lists, groups, a WebSocket chat, reminders through Celery, a REST API and tests."
+---
+
+# Django project example: notes, chat, Celery and Docker
+
+**In short.** Notes Chat App is a complete open-source Django project: notes, shopping lists, groups, a WebSocket chat, reminders through Celery, a REST API and tests. Here you see how its code is organised and how a request passes through all the layers.
 
 **Where we are in the story.** Everything Dmytro built over the book is gathered here: his own place for notes instead of paper scraps and "Saved Messages" in a messenger, a shopping list shared with his mother, reminders, a group chat, tests and Docker. At the end Taras asks: "Give me JSON, and I'll show your notes in my mobile app." That is how the [REST API](../tutorials/10_rest_api/index.md) appears, and with it the thought the FastAPI book starts from: [the notes route in News Hub](https://nikoriak.dev/news_hub/notes_tutorial/).
 

@@ -1,4 +1,11 @@
-# Practice Tasks
+---
+title: "Django practice exercises: three levels on a real project"
+description: "Three levels of tasks on a finished application: add a field to a model, build a notes archive with a service and a test, prepare Docker for production."
+---
+
+# Django practice exercises: three levels on a real project
+
+**In short.** Three levels of tasks on a finished application: add a field to a model, build a notes archive with a service and a test, prepare Docker for production. Each has steps and signs that show it worked.
 
 What you already have: the whole application, its architecture and its tests. What this page adds: **tasks at three levels** — changing the application yourself.
 
@@ -17,7 +24,7 @@ Add a new field to the `Note` model, create and apply a migration, and show the 
 3. Apply it: `docker compose run --rm web python manage.py migrate`.
 4. Show the field in `templates/notes_app/note_detail.html`.
 
-**Criteria:**
+**Done when:**
 
 - The migration file exists in `notes_app/migrations/`.
 - `manage.py check` passes without errors.
@@ -39,7 +46,7 @@ Add an archive/unarchive flow through a service, a view, a URL, and a test.
 5. Add a URL in `notes_app/urls.py`.
 6. Add a test in `notes_app/tests/test_services.py` or `test_views.py`.
 
-**Criteria:**
+**Done when:**
 
 - The business logic lives in `services.py` (not in the view).
 - The read query lives in `selectors.py`.
@@ -50,7 +57,7 @@ Add an archive/unarchive flow through a service, a view, a URL, and a test.
 
 ## Level 3 — Advanced
 
-Restore the async HTTP demo or fix the Docker production blockers.
+Restore the async HTTP demo or prepare Docker for production.
 
 ### Option A: Async HTTP demo
 
@@ -65,13 +72,13 @@ Implement an async view for the note list:
 
 ### Option B: Production Docker
 
-1. Move `SECRET_KEY` into an environment variable.
-2. Add a `DEBUG=False` mode with a correct `ALLOWED_HOSTS`.
-3. Remove `DebugExceptionMiddleware` or restrict it with an `if settings.DEBUG` condition.
-4. Replace `uvicorn --reload` with a production command.
+1. Without `SECRET_KEY`, `settings.py` silently uses a development key. Make the application refuse to start with `DJANGO_DEBUG=0` and no `SECRET_KEY`.
+2. Set `DJANGO_ALLOWED_HOSTS` and `DJANGO_SECURE=1` and run `python manage.py check --deploy`.
+3. Write a test: with `DJANGO_DEBUG=0` the 500 error page shows no traceback.
+4. Turn off `--reload`: `UVICORN_RELOAD=0`.
 5. Document all the changes.
 
-**Criteria (both options):**
+**Done when (both options):**
 
 - The command is documented.
 - Tests / checks pass, or the blocker is described honestly.
