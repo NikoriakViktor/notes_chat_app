@@ -126,7 +126,7 @@ python -c "import django; print(django.__version__)"  # 5.2.x
 
 ## Крок 1. Hello Django
 
-> **Крок 1:** [Перший Django-проєкт: сторінка, модель і адмінка за крок 1](01_hello_django/index.md) · **Давня версія:** [01 — Перша Django-сторінка](01_first_django_page.md) · [README_1](README_1.md)
+> **Крок 1:** [Перший Django-проєкт: сторінка, модель і адмінка за крок 1](01_hello_django/index.md)
 
 **Проблема:** як змусити браузер отримати відповідь від Python?
 
@@ -156,7 +156,7 @@ Browser → urls.py → view function → HttpResponse
 
 ## Крок 2. Перша модель
 
-> **Крок 2:** [Django CRUD з Bootstrap 5: крок 2, застосунок нотаток](02_first_model/index.md) · **Давня версія:** [02 — Перша модель](02_first_model_tutorial.md) · [README_2](README_2.md)
+> **Крок 2:** [Django CRUD з Bootstrap 5: крок 2, застосунок нотаток](02_first_model/index.md)
 
 **Проблема:** нотатки є в базі, але додати чи змінити їх можна лише в адмінці.
 
@@ -190,7 +190,7 @@ python manage.py createsuperuser
 
 ## Крок 3. CRUD і архітектура
 
-> **Крок 3:** [Архітектура Django-проєкту: крок 3, моделі й PostgreSQL](03_crud_and_architecture/index.md) · **Давня версія:** [03 — CRUD](03_crud.md) · [README_3](README_3.md) · **CBV:** [README_4](README_4.md)
+> **Крок 3:** [Архітектура Django-проєкту: крок 3, моделі й PostgreSQL](03_crud_and_architecture/index.md)
 
 **Проблема:** view стає жирним — ORM-запити, validation і HTTP-логіка змішані в одній функції.
 
@@ -233,7 +233,7 @@ PostgreSQL: transactions, indexes, ON DELETE CASCADE/SET NULL, UNIQUE constraint
 
 ## Крок 4. Форми та Bootstrap
 
-> **Крок 4:** [Django дашборд: крок 4, шаблони, форми, меню збоку](04_templates_and_forms/index.md) · **Давня версія:** [04 — Шаблони + Bootstrap](04_templates_bootstrap.md) · [README_5](README_5.md)
+> **Крок 4:** [Django дашборд: крок 4, шаблони, форми, меню збоку](04_templates_and_forms/index.md)
 
 **Проблема:** форму незручно заповнювати з телефона, а дані для меню передає кожен view.
 
@@ -274,7 +274,7 @@ CBV: CreateView, UpdateView — менше boilerplate, але складніш�
 
 ## Крок 5. Автентифікація та безпека
 
-> **Крок 5:** [Вхід користувачів у Django: крок 5, права, групи, паролі](05_auth_and_security/index.md) · **Давня версія:** [05 — Auth та безпека](05_authentication.md) · [README_6](README_6.md)
+> **Крок 5:** [Вхід користувачів у Django: крок 5, права, групи, паролі](05_auth_and_security/index.md)
 
 **Проблема:** будь-хто може читати і редагувати чужі нотатки (IDOR).
 
@@ -315,7 +315,7 @@ def get_note_for_user(pk, user):
 
 ## Крок 6. Тестування
 
-> **Крок 6:** [Тестування Django-застосунку: крок 6, від моделей до Selenium](06_testing/index.md) · **Давня версія:** [06 — Тестування](06_testing_tutorial.md) · [README_7](README_7.md)
+> **Крок 6:** [Тестування Django-застосунку: крок 6, від моделей до Selenium](06_testing/index.md)
 
 **Проблема:** рефакторинг ламає речі, які ніхто не помітив.
 
@@ -359,7 +359,7 @@ docker compose exec web python manage.py test notes_app.tests.test_selenium -v 2
 
 ## Крок 7. Async та WebSocket
 
-> **Крок 7:** [Чат на Django: крок 7, async views і WebSocket](07_async_django/index.md) · **Давня версія:** [07 — Async та WebSocket](07_async.md) · [README_8](README_8.md) · [README_9](README_9.md)
+> **Крок 7:** [Чат на Django: крок 7, async views і WebSocket](07_async_django/index.md)
 
 **Проблема:** HTTP request/response не підходить для real-time — 100 клієнтів = 100 requests/sec при polling.
 
@@ -417,7 +417,7 @@ CHANNEL_LAYERS = {
 
 ## Крок 8. Celery та фонові задачі
 
-> **Крок 8:** [Нагадування на Django: крок 8, Celery, Redis та email](08_background_tasks/index.md) · **Давня версія:** [08 — Celery та фонові задачі](08_celery.md)
+> **Крок 8:** [Нагадування на Django: крок 8, Celery, Redis та email](08_background_tasks/index.md)
 
 **Проблема:** Django не може надіслати email рівно о запланованому часі — view виконується лише у відповідь на запит.
 
@@ -458,7 +458,7 @@ celery-beat:
 
 ## Крок 9. Deployment та CI
 
-> **Крок 9:** [Деплой Django через Docker: крок 9, весь стек разом](09_deployment/index.md) · **Давня версія:** [09 — Deployment](09_deployment_tutorial.md) · [README_9](README_9.md)
+> **Крок 9:** [Деплой Django через Docker: крок 9, весь стек разом](09_deployment/index.md)
 
 **Проблема:** застосунок працює тільки локально.
 

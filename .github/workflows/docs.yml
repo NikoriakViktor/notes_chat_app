@@ -17,6 +17,8 @@ on:
       - 'tools/language_seo.py'
       - 'tools/test_language_seo.py'
       - 'tools/page_descriptions.py'
+      - 'tools/redirects.py'
+      - 'tools/test_redirects.py'
       - 'requirements-docs.txt'
       - 'requirements-mkdocs.txt'
       - '.github/workflows/docs.yml'
@@ -29,6 +31,8 @@ on:
       - 'tools/language_seo.py'
       - 'tools/test_language_seo.py'
       - 'tools/page_descriptions.py'
+      - 'tools/redirects.py'
+      - 'tools/test_redirects.py'
       - 'requirements-docs.txt'
       - 'requirements-mkdocs.txt'
       - '.github/workflows/docs.yml'
@@ -58,8 +62,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test bilingual SEO
-        run: python -m unittest discover -s tools -p test_language_seo.py
+      - name: Test the site tools
+        run: python -m unittest discover -s tools
 
       - name: Build with Zensical
         if: env.BUILDER == 'zensical'
@@ -82,6 +86,9 @@ jobs:
 
       - name: Date every page of the sitemap by its last commit
         run: python tools/sitemap_dates.py site
+
+      - name: Redirect the old addresses of merged pages
+        run: python tools/redirects.py site
 
       - name: Publish to GitHub Pages
         if: github.event_name != 'pull_request'

@@ -1172,6 +1172,7 @@ class NoteDeleteView(LoginRequiredMixin, UserQuerySetMixin, DeleteView):
 - [Django: Generic editing views](https://docs.djangoproject.com/en/5.2/ref/class-based-views/generic-editing/) — CreateView, UpdateView, DeleteView
 - [Django: Mixins](https://docs.djangoproject.com/en/5.2/topics/class-based-views/mixins/) — LoginRequiredMixin, UserPassesTestMixin
 - [Django: Method Resolution Order](https://docs.djangoproject.com/en/5.2/topics/class-based-views/mixins/#mixin-classes-and-python-s-method-resolution-order) — MRO and the order of Mixins
+- [Classy Class-Based Views](https://ccbv.co.uk/) — all the methods and attributes of every class-based view on one page
 
 ---
 

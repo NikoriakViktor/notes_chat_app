@@ -34,7 +34,7 @@ description: "У кроці 7 ти спершу порівняєш звичай�
 | **База даних** | SQLite | PostgreSQL (Docker) |
 | **ASGI сервер** | Uvicorn | Uvicorn (у Docker) |
 | **Channel layer** | InMemoryChannelLayer | RedisChannelLayer |
-| **WebSocket** | Демо у розділі 18 README_8 | `GroupChatConsumer` (повна реалізація) |
+| **WebSocket** | Лише async views (7A) | `GroupChatConsumer` (повна реалізація) |
 | **Daphne** | Необов'язково | Перший у `INSTALLED_APPS` |
 | **Redis** | Не потрібен | `REDIS_URL` → RedisChannelLayer |
 | **Мета** | Порівняти sync і async views архітектурно | Показати де async — єдина можлива архітектура |

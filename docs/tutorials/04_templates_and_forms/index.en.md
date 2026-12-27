@@ -70,12 +70,13 @@ http://127.0.0.1:8000/admin/           →  Django Admin (Unfold)
 
 1. **[Template Inheritance](template_inheritance.md)** — Template Soup, the 3-level hierarchy, `{% block %}`, `{% block.super %}`
 2. **[Forms Evolution](forms_evolution.md)** — Tier 1 (Raw) / Tier 2 (Manual Bootstrap) / Tier 3 (Crispy)
-3. **[Crispy Forms](crispy_forms.md)** — FormHelper, Layout, Layout Elements, `form_tag = False`
-4. **[Dashboard Architecture](dashboard_architecture.md)** — Dashboard structure, Sidebar, Topbar, pages
-5. **[Context Processor](context_processor.md)** — how it works, the `context_processors.py` code, Static Files
-6. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
-7. **[Bootstrap Advanced](bootstrap_advanced.md)** — Adding Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
-8. **[Checkpoint](checkpoint.md)** — file structure, checklist, common mistakes, practical exercise
+3. **[Tags as buttons](tags_color_next.md)** — `CheckboxSelectMultiple`, a color picker with a preview, a safe `next`
+4. **[Crispy Forms](crispy_forms.md)** — FormHelper, Layout, Layout Elements, `form_tag = False`
+5. **[Dashboard Architecture](dashboard_architecture.md)** — Dashboard structure, Sidebar, Topbar, pages
+6. **[Context Processor](context_processor.md)** — how it works, the `context_processors.py` code, Static Files
+7. **[Components](components.md)** — `empty_state`, `pagination`, `confirm_modal`, Template Tags/Filters
+8. **[Bootstrap Advanced](bootstrap_advanced.md)** — Adding Bootstrap 5, `base.html`, Cards, Unfold Admin, Debug Toolbar
+9. **[Checkpoint](checkpoint.md)** — file structure, checklist, common mistakes, practical exercise
 
 ---
 

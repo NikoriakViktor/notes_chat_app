@@ -34,7 +34,7 @@ description: "In step 7 you first compare ordinary and asynchronous Django pages
 | **Database** | SQLite | PostgreSQL (Docker) |
 | **ASGI server** | Uvicorn | Uvicorn (in Docker) |
 | **Channel layer** | InMemoryChannelLayer | RedisChannelLayer |
-| **WebSocket** | Demo in section 18 of README_8 | `GroupChatConsumer` (full implementation) |
+| **WebSocket** | Async views only (7A) | `GroupChatConsumer` (full implementation) |
 | **Daphne** | Optional | First in `INSTALLED_APPS` |
 | **Redis** | Not needed | `REDIS_URL` → RedisChannelLayer |
 | **Goal** | Compare sync and async views architecturally | Show where async is the only possible architecture |

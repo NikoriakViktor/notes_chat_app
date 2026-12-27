@@ -115,7 +115,7 @@ Composite: GPU складає шари
 
 **Практичні проєкти:**
 
-- [README_2 — Bootstrap Notes](../../tutorials/README_2.md) — CRUD-нотатки: Navbar, Card Grid, Forms, Messages, Debug Toolbar
+- [README_2 — Bootstrap Notes](../../tutorials/02_first_model/index.md) — CRUD-нотатки: Navbar, Card Grid, Forms, Messages, Debug Toolbar
 - [README репозиторію notes_chat_app](https://github.com/NikoriakViktor/notes_chat_app#readme) — Notes CRUD з `django-crispy-forms` FormHelper+Layout, SaaS Dashboard (`layouts/` + `components/`), порівняння 3 рівнів рендерингу форм
 
 ---

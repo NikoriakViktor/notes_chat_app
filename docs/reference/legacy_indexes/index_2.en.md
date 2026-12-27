@@ -115,7 +115,7 @@ You see the page! 🎉
 
 **Practical projects:**
 
-- [README_2 — Bootstrap Notes](../../tutorials/README_2.md) — CRUD notes: Navbar, Card Grid, Forms, Messages, Debug Toolbar
+- [README_2 — Bootstrap Notes](../../tutorials/02_first_model/index.md) — CRUD notes: Navbar, Card Grid, Forms, Messages, Debug Toolbar
 - [The notes_chat_app repository README](https://github.com/NikoriakViktor/notes_chat_app#readme) — Notes CRUD with `django-crispy-forms` FormHelper+Layout, a SaaS Dashboard (`layouts/` + `components/`), a comparison of 3 levels of form rendering
 
 ---
