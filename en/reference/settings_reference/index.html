@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A complete breakdown of all settings in notes_project/settings.py. Why daphne comes first: it overrides Django&#x27;s runserver command so that it runs via…">
+        <meta name="description" content="What Django settings mean: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, the database, static files, CSRF and HTTPS. Examples from a real project.">
       
       
         <meta name="author" content="Viktor Nikoriak">
@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../deployment_cheatsheet/">
+        <link rel="prev" href="../testing_cheatsheet/">
       
       
-        <link rel="next" href="../../interactive/">
+        <link rel="next" href="../../GLOSSARY/">
       
       
         
@@ -37,7 +37,7 @@
     
     
       
-        <title>Settings Reference — notes_project/settings.py</title>
+        <title>Django settings.py explained, with examples</title>
       
     
     
@@ -81,8 +81,8 @@
     <meta property="og:type" content="article">
 <meta property="og:site_name" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Settings Reference — notes_project/settings.py">
-<meta property="og:description" content="A complete breakdown of all settings in notes_project/settings.py. Why daphne comes first: it overrides Django&#x27;s runserver command so that it runs via…">
+<meta property="og:title" content="Django settings.py explained, with examples">
+<meta property="og:description" content="What Django settings mean: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, the database, static files, CSRF and HTTPS. Examples from a real project.">
 <meta property="article:author" content="https://nikoriak.dev/about/">
 <meta property="og:url" content="https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/">
 <meta property="og:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
@@ -90,11 +90,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Notes Chat App — Django book · Viktor Nikoriak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Settings Reference — notes_project/settings.py">
-<meta name="twitter:description" content="A complete breakdown of all settings in notes_project/settings.py. Why daphne comes first: it overrides Django&#x27;s runserver command so that it runs via…">
+<meta name="twitter:title" content="Django settings.py explained, with examples">
+<meta name="twitter:description" content="What Django settings mean: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, the database, static files, CSRF and HTTPS. Examples from a real project.">
 <meta name="twitter:image" content="https://nikoriak.dev/notes_chat_app/en/assets/og-card.png">
 
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/#chapter", "headline": "Settings Reference — notes_project/settings.py", "name": "Settings Reference — notes_project/settings.py", "description": "A complete breakdown of all settings in notes_project/settings.py. Why daphne comes first: it overrides Django's runserver command so that it runs via…", "url": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Reference — Quick references", "item": "https://nikoriak.dev/notes_chat_app/en/reference/"}, {"@type": "ListItem", "position": 3, "name": "Settings Reference — notes_project/settings.py", "item": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "Chapter"], "@id": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/#chapter", "headline": "Django settings.py explained, with examples", "name": "Django settings.py explained, with examples", "description": "What Django settings mean: SECRET_KEY, DEBUG, ALLOWED_HOSTS, INSTALLED_APPS, the database, static files, CSRF and HTTPS. Examples from a real project.", "url": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/", "mainEntityOfPage": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/", "image": "https://nikoriak.dev/notes_chat_app/en/assets/og-card.png", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@id": "https://nikoriak.dev/notes_chat_app/en/#book"}, "author": {"@type": "Person", "@id": "https://nikoriak.dev/about/#person", "url": "https://nikoriak.dev/about/", "name": "Viktor Nikoriak"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notes Chat App — Django book", "item": "https://nikoriak.dev/notes_chat_app/en/"}, {"@type": "ListItem", "position": 2, "name": "Django cheat sheets: ORM, tests, settings, errors", "item": "https://nikoriak.dev/notes_chat_app/en/reference/"}, {"@type": "ListItem", "position": 3, "name": "Django settings.py explained, with examples", "item": "https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/"}]}]}</script>
 </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Settings Reference
+              Django settings.py explained, with examples
             
           </span>
         </div>
@@ -533,14 +533,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1057,14 +1049,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
@@ -1130,14 +1114,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../commands/" class="md-nav__link">
+      <a href="../django_errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Commands
+  Django Errors
 
     
   </span>
@@ -1164,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-  ORM Cheatsheet
+  ORM Cheat Sheet
 
     
   </span>
@@ -1191,61 +1175,7 @@
   <span class="md-ellipsis">
     
   
-  Testing Cheatsheet
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../git_cheatsheet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Git Cheatsheet
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../deployment_cheatsheet/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Deployment Cheatsheet
+  Testing Cheat Sheet
 
     
   </span>
@@ -1281,7 +1211,7 @@
   <span class="md-ellipsis">
     
   
-  Settings Reference
+  settings.py Explained
 
     
   </span>
@@ -1298,7 +1228,7 @@
   <span class="md-ellipsis">
     
   
-  Settings Reference
+  settings.py Explained
 
     
   </span>
@@ -1493,6 +1423,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../interactive/" class="md-nav__link">
         
   
@@ -1528,87 +1485,6 @@
     
   
   Deployment Checklist
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ARCHITECTURE/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Architecture
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../GLOSSARY/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Glossary
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../TROUBLESHOOTING/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Troubleshooting
 
     
   </span>
@@ -1885,14 +1761,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
@@ -1924,9 +1792,10 @@
   
 
 
-<h1 id="settings-reference--notes_projectsettingspy">Settings Reference — notes_project/settings.py<a class="headerlink" href="#settings-reference--notes_projectsettingspy" title="Permanent link">&para;</a></h1>
+<h1 id="django-settingspy-explained-with-examples">Django settings.py explained, with examples<a class="headerlink" href="#django-settingspy-explained-with-examples" title="Permanent link">&para;</a></h1>
 <div class="nk-author">Author: <a rel="author" href="https://nikoriak.dev/en/about/">Viktor Nikoriak</a></div>
 
+<p><strong>In short.</strong> <code>settings.py</code> is an ordinary Python file with the project settings. Four things are required before you run on a server: your own <code>SECRET_KEY</code>, <code>DEBUG = False</code>, the <code>ALLOWED_HOSTS</code> list and the database address. Read secrets, and whatever differs between your computer and the server, from environment variables.</p>
 <p>A complete breakdown of all settings in <code>notes_project/settings.py</code>.</p>
 <hr />
 <h2 id="critical-settings">Critical settings<a class="headerlink" href="#critical-settings" title="Permanent link">&para;</a></h2>
@@ -1987,38 +1856,40 @@
 <hr />
 <h2 id="installed_apps--order-matters">INSTALLED_APPS — order matters<a class="headerlink" href="#installed_apps--order-matters" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s1">'daphne'</span><span class="p">,</span>                         <span class="c1"># ← FIRST: overrides runserver → ASGI</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s1">'channels'</span><span class="p">,</span>                       <span class="c1"># Django Channels (WebSocket)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s1">'django.contrib.admin'</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s1">'django.contrib.auth'</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s1">'django.contrib.contenttypes'</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s1">'django.contrib.sessions'</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s1">'django.contrib.messages'</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s1">'django.contrib.staticfiles'</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s1">'crispy_forms'</span><span class="p">,</span>                   <span class="c1"># Bootstrap forms</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s1">'crispy_bootstrap5'</span><span class="p">,</span>              <span class="c1"># Bootstrap 5 theme</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s1">'notes_app'</span><span class="p">,</span>                      <span class="c1"># our app</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"daphne"</span><span class="p">,</span>                  <span class="c1"># ← FIRST: runserver works through ASGI</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"unfold"</span><span class="p">,</span>                  <span class="c1"># admin theme: before django.contrib.admin</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"django.contrib.admin"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"django.contrib.auth"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"django.contrib.contenttypes"</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"django.contrib.sessions"</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"django.contrib.messages"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"django.contrib.staticfiles"</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"crispy_forms"</span><span class="p">,</span>            <span class="c1"># Bootstrap 5 forms</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"crispy_bootstrap5"</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s2">"debug_toolbar"</span><span class="p">,</span>           <span class="c1"># debug panel</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">"channels"</span><span class="p">,</span>                <span class="c1"># WebSocket</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="s2">"rest_framework"</span><span class="p">,</span>          <span class="c1"># REST API</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="s2">"notes_app"</span><span class="p">,</span>               <span class="c1"># the book's app</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">]</span>
 </code></pre></div>
 <p><strong>Why <code>daphne</code> comes first:</strong> it overrides Django's <code>runserver</code> command so that it runs via ASGI.
 Without this, <code>python manage.py runserver</code> starts WSGI and WebSocket does not work.</p>
 <hr />
 <h2 id="database">Database<a class="headerlink" href="#database" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">dj_database_url</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">DATABASE_URL</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'DATABASE_URL'</span><span class="p">)</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">DATABASE_URL</span><span class="p">:</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"DATABASE_URL не встановлено. Запускай через docker compose."</span><span class="p">)</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'default'</span><span class="p">:</span> <span class="n">dj_database_url</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">DATABASE_URL</span><span class="p">)}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">notes_project.database_url</span><span class="w"> </span><span class="kn">import</span> <span class="n">database_from_url</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">_DATABASE_URL</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DATABASE_URL"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">_DATABASE_URL</span><span class="p">:</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"DATABASE_URL не встановлено. Запускай через docker compose."</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># notes_project/database_url.py: parses the address with the parameters after ?, such as sslmode</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"default"</span><span class="p">:</span> <span class="n">database_from_url</span><span class="p">(</span><span class="n">_DATABASE_URL</span><span class="p">)}</span>
 </code></pre></div>
 <blockquote>
 <p>⚠️ <strong>Important:</strong> there is no SQLite fallback. Starting Django without <code>DATABASE_URL</code> immediately raises
 an <code>Exception</code>. This is a deliberate decision — the project requires PostgreSQL.
 If you see this error, run via <code>docker compose up</code> or set <code>DATABASE_URL</code>.
-See <a href="../../TROUBLESHOOTING/">TROUBLESHOOTING.md</a>.</p>
+See <a href="../django_errors/#notes-chat-app">Django errors</a>.</p>
 </blockquote>
 <p><strong>DATABASE_URL format:</strong> <code>postgres://user:password@host:5432/dbname</code></p>
 <hr />
@@ -2108,9 +1979,7 @@ See <a href="../../TROUBLESHOOTING/">TROUBLESHOOTING.md</a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">STATIC_URL</span> <span class="o">=</span> <span class="s1">'/static/'</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">STATIC_ROOT</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s1">'staticfiles'</span>   <span class="c1"># collectstatic puts files here</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># STATICFILES_DIRS — extra directories (usually empty):</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Django finds &lt;app&gt;/static/ automatically</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[</span><span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"static"</span><span class="p">]</span>   <span class="c1"># project-wide CSS; Django finds &lt;app&gt;/static/ itself</span>
 </code></pre></div>
 <p><strong>How static files are served:</strong></p>
 <ul>
@@ -2186,69 +2055,56 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allo
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">LOGIN_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/notes/'</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">LOGOUT_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Session engine (DB by default):</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">SESSION_ENGINE</span> <span class="o">=</span> <span class="s1">'django.contrib.sessions.backends.db'</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">SESSION_COOKIE_AGE</span> <span class="o">=</span> <span class="mi">1209600</span>   <span class="c1"># 2 weeks (seconds)</span>
+</code></pre></div>
+<p>These two values are the defaults, so settings.py does not need them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">SESSION_ENGINE</span> <span class="o">=</span> <span class="s1">'django.contrib.sessions.backends.db'</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">SESSION_COOKIE_AGE</span> <span class="o">=</span> <span class="mi">1209600</span>   <span class="c1"># 2 weeks in seconds</span>
 </code></pre></div>
 <hr />
 <h2 id="crispy-forms">Crispy Forms<a class="headerlink" href="#crispy-forms" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">CRISPY_ALLOWED_TEMPLATE_PACKS</span> <span class="o">=</span> <span class="s1">'bootstrap5'</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">CRISPY_TEMPLATE_PACK</span> <span class="o">=</span> <span class="s1">'bootstrap5'</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">CRISPY_ALLOWED_TEMPLATE_PACKS</span> <span class="o">=</span> <span class="s1">'bootstrap5'</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">CRISPY_TEMPLATE_PACK</span> <span class="o">=</span> <span class="s1">'bootstrap5'</span>
 </code></pre></div>
 <hr />
 <h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="s1">'version'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="s1">'disable_existing_loggers'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="s1">'console'</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.StreamHandler'</span><span class="p">,</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="p">},</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="p">},</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="s1">'root'</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'console'</span><span class="p">],</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'WARNING'</span><span class="p">,</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="p">},</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="s1">'loggers'</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="s1">'notes_app'</span><span class="p">:</span> <span class="p">{</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'console'</span><span class="p">],</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'DEBUG'</span><span class="p">,</span>    <span class="c1"># DEBUG: all logs from notes_app</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="p">},</span>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="p">},</span>
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="p">}</span>
+<p>The project's <code>settings.py</code> does not configure logging, so the default applies: with <code>DEBUG = True</code> errors appear in the console, without it they do not. To see them on a server, add:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="s2">"version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="s2">"disable_existing_loggers"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="s2">"handlers"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"console"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"logging.StreamHandler"</span><span class="p">}},</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="s2">"root"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"handlers"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"console"</span><span class="p">],</span> <span class="s2">"level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">},</span>   <span class="c1"># 500 errors with a traceback, warnings</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">}</span>
 </code></pre></div>
 <hr />
 <h2 id="internationalization">Internationalization<a class="headerlink" href="#internationalization" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s1">'uk'</span>      <span class="c1"># Ukrainian</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">TIME_ZONE</span> <span class="o">=</span> <span class="s1">'Europe/Kyiv'</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">USE_I18N</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">USE_TZ</span> <span class="o">=</span> <span class="kc">True</span>             <span class="c1"># Timezone-aware datetimes in the DB</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s1">'uk'</span>      <span class="c1"># Ukrainian</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">TIME_ZONE</span> <span class="o">=</span> <span class="s1">'UTC'</span>         <span class="c1"># times are shown in UTC; for Kyiv use "Europe/Kyiv"</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">USE_I18N</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">USE_TZ</span> <span class="o">=</span> <span class="kc">True</span>             <span class="c1"># Timezone-aware datetimes in the DB</span>
 </code></pre></div>
 <p><strong>USE_TZ = True</strong> — all datetimes are stored in the DB in UTC.
 <code>timezone.now()</code> returns a UTC datetime; on display it is converted to TIME_ZONE.</p>
 <hr />
 <h2 id="default_auto_field">DEFAULT_AUTO_FIELD<a class="headerlink" href="#default_auto_field" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">DEFAULT_AUTO_FIELD</span> <span class="o">=</span> <span class="s1">'django.db.models.BigAutoField'</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># → PRIMARY KEY is automatically BigInteger (64-bit) instead of Integer (32-bit)</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Prevents overflow with billions of records</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">DEFAULT_AUTO_FIELD</span> <span class="o">=</span> <span class="s1">'django.db.models.BigAutoField'</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># → PRIMARY KEY is automatically BigInteger (64-bit) instead of Integer (32-bit)</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Prevents overflow with billions of records</span>
 </code></pre></div>
 <hr />
 <h2 id="quick-reference--what-is-set-where">Quick reference — what is set where<a class="headerlink" href="#quick-reference--what-is-set-where" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>.env file:
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT, CSRF_TRUSTED_ORIGINS,
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  NGROK_DOMAIN, NGROK_AUTHTOKEN, SEED_DEMO_DATA
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>settings.py (reads from os.environ):
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>  all of the above + INSTALLED_APPS, MIDDLEWARE, CHANNEL_LAYERS, CELERY_*, STATIC_ROOT, ...
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>docker-compose.yml (passes into the container):
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>  DATABASE_URL, REDIS_URL, SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS,
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT,
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>  CSRF_TRUSTED_ORIGINS, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST (selenium-tests service only),
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>  DJANGO_SETTINGS_MODULE (for celery-worker and celery-beat)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>.env file:
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS, DATABASE_URL, REDIS_URL,
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT, CSRF_TRUSTED_ORIGINS,
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  NGROK_DOMAIN, NGROK_AUTHTOKEN, SEED_DEMO_DATA
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>settings.py (reads from os.environ):
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  all of the above + INSTALLED_APPS, MIDDLEWARE, CHANNEL_LAYERS, CELERY_*, STATIC_ROOT, ...
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>docker-compose.yml (passes into the container):
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>  DATABASE_URL, REDIS_URL, SECRET_KEY, DJANGO_DEBUG, DJANGO_ALLOWED_HOSTS,
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>  DJANGO_SECURE, DJANGO_HSTS_SECONDS, DJANGO_SSL_REDIRECT,
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>  CSRF_TRUSTED_ORIGINS, NGROK_DOMAIN, SEED_DEMO_DATA, WEB_HOST (selenium-tests service only),
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>  DJANGO_SETTINGS_MODULE (for celery-worker and celery-beat)
 </code></pre></div>
 <hr />
 <h2 id="mistakes-and-problems">Mistakes and problems<a class="headerlink" href="#mistakes-and-problems" title="Permanent link">&para;</a></h2>
@@ -2297,6 +2153,9 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allo
 
 
 
+  
+  
+
 
 
 
@@ -2305,17 +2164,17 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allo
                 
 <aside class="nk-help" aria-label="Feedback">
   <span class="nk-help__label">Was this page helpful?</span>
-  <a class="nk-help__btn" href="https://github.com/NikoriakViktor/notes_chat_app/issues/new?template=mistake-en.yml&amp;title=Mistake%3A%20Settings%20Reference&amp;page=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener nofollow">🐞 Report a mistake</a>
+  <a class="nk-help__btn" href="https://github.com/NikoriakViktor/notes_chat_app/issues/new?template=mistake-en.yml&amp;title=Mistake%3A%20settings.py%20Explained&amp;page=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener nofollow">🐞 Report a mistake</a>
   <a class="nk-help__btn" href="https://nikoriak.dev/en/contact/">✉️ Write to the author</a>
 </aside>
-<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/" data-nk-share-title="Settings Reference — Notes Chat App — Django book · Viktor Nikoriak">
+<aside class="nk-share" aria-label="Share this page" data-nk-share-url="https://nikoriak.dev/notes_chat_app/en/reference/settings_reference/" data-nk-share-title="settings.py Explained — Notes Chat App — Django book · Viktor Nikoriak">
   <span class="nk-share__label">Share</span>
-  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/&text=Settings%20Reference%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
-  <a class="nk-share__btn" href="viber://forward?text=Settings%20Reference%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
-  <a class="nk-share__btn" href="https://wa.me/?text=Settings%20Reference%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
+  <a class="nk-share__btn" href="https://t.me/share/url?url=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/&text=settings.py%20Explained%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg></a>
+  <a class="nk-share__btn" href="viber://forward?text=settings.py%20Explained%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" title="Viber" aria-label="Viber"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M444.3 49.9C431.6 38.2 380.2.9 265.6.4c0 0-135.1-8.1-200.9 52.3C28.1 89.3 15.2 143 13.8 209.5s-3.1 191.1 117 224.9h.1l-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5M458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9.4-85.7.4-85.7-101.8-28.2-95.8-134.3-94.7-189.8s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9.4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1m-139-80.8c.4 8.6-12.5 9.2-12.9.6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4.7-12.9 27.9 1.5 43.4 17.5 44.8 46.2m20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5.9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3m47 13.4c.1 8.6-12.9 8.7-12.9.1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7.5 133 51.4 133.7 139.2M375.2 329v.2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8h.2c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1.8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6"/></svg></a>
+  <a class="nk-share__btn" href="https://wa.me/?text=settings.py%20Explained%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak%20https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157m-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6m101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6"/></svg></a>
   <a class="nk-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"/></svg></a>
   <a class="nk-share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg></a>
-  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/&text=Settings%20Reference%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
+  <a class="nk-share__btn" href="https://x.com/intent/post?url=https%3A//nikoriak.dev/notes_chat_app/en/reference/settings_reference/&text=settings.py%20Explained%20%E2%80%94%20Notes%20Chat%20App%20%E2%80%94%20Django%20book%20%C2%B7%20Viktor%20Nikoriak" target="_blank" rel="noopener" title="X" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></a>
   <button class="nk-share__btn nk-share__copy" type="button" title="Copy link" aria-label="Copy link" data-nk-done="Link copied"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></button>
   <button class="nk-share__btn nk-share__native" type="button" hidden title="Share…" aria-label="Share…"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg></button>
   <span class="nk-share__status" role="status" aria-live="polite"></span>
@@ -2337,7 +2196,7 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allo
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../deployment_cheatsheet/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Deployment Cheatsheet">
+          <a href="../testing_cheatsheet/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Testing Cheat Sheet">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2347,20 +2206,20 @@ Documentation: <a href="https://docs.djangoproject.com/en/5.2/ref/settings/#allo
                 Previous
               </span>
               <div class="md-ellipsis">
-                Deployment Cheatsheet
+                Testing Cheat Sheet
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../interactive/" class="md-footer__link md-footer__link--next" aria-label="Next: Interactive Diagrams">
+          <a href="../../GLOSSARY/" class="md-footer__link md-footer__link--next" aria-label="Next: Glossary">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Interactive Diagrams
+                Glossary
               </div>
             </div>
             <div class="md-footer__button md-icon">
