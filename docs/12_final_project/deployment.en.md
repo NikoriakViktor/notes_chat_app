@@ -103,4 +103,4 @@ Job 1 (unit + integration, ubuntu-latest) → Job 2 (Selenium, only if Job 1 ✅
 
 ---
 
-**Next →** [ORM Architecture Board](orm_architecture_board.md) — an interactive map of the models to see every relationship at once.
+**Next →** [Django SSO with Ricochet](ricochet.md) — JWT, JWKS, middleware and WebSocket sessions.

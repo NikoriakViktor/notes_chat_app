@@ -103,4 +103,4 @@ Job 1 (unit + integration, ubuntu-latest) → Job 2 (Selenium, тільки як
 
 ---
 
-**Далі →** [ORM Architecture Board](orm_architecture_board.md) — інтерактивна карта моделей, щоб побачити всі зв'язки разом.
+**Далі →** [Єдиний вхід Django через Ricochet](ricochet.md) — JWT, JWKS, middleware та сесії WebSocket.

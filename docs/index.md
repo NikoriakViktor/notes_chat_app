@@ -98,6 +98,7 @@ Notes Chat App — повноцінний Django-застосунок із:
 |--------|------|
 | [Книга](00_getting_started/README.md) | 12 послідовних частин від основ Web до деплойменту |
 | [Notes Chat App](12_final_project/README.md) | Архітектура, моделі, тести, деплоймент фінального проєкту |
+| [Єдиний вхід Django через Ricochet](12_final_project/ricochet.md) | JWT, JWKS, middleware та сесії WebSocket |
 | [Практика](tutorials/README.md) | Туторіали та labs з практичними завданнями |
 | [Довідник](reference/README.md) | Шпаргалки ORM і тестів, налаштування, часті помилки, глосарій |
 

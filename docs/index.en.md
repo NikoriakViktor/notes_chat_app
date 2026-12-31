@@ -98,6 +98,7 @@ Notes Chat App is a full-featured Django application with:
 |--------|------|
 | [Book](00_getting_started/README.md) | 12 sequential parts, from Web basics to deployment |
 | [Notes Chat App](12_final_project/README.md) | Architecture, models, tests, and deployment of the final project |
+| [Django SSO with Ricochet](12_final_project/ricochet.md) | JWT, JWKS, middleware and WebSocket sessions |
 | [Practice](tutorials/README.md) | Tutorials and labs with hands-on exercises |
 | [Reference](reference/README.md) | ORM and testing cheat sheets, settings, common errors, glossary |
 

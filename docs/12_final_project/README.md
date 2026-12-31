@@ -28,6 +28,7 @@ description: "Notes Chat App – повний Django-проєкт із відк�
 | **[Testing Strategy](testing_strategy.md)** | 7 test файлів, 200+ тестів, TransactionTestCase |
 | **[Setup](setup.md)** | запуск через Docker Compose |
 | **[Deployment](deployment.md)** | Docker сервіси, production checklist |
+| **[Єдиний вхід Django через Ricochet](ricochet.md)** | JWT, JWKS, middleware та сесії WebSocket |
 | **[Завдання для практики](student_tasks.md)** | практичні завдання 3 рівнів |
 
 ---

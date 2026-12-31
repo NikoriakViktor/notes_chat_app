@@ -28,6 +28,7 @@ description: "Notes Chat App is a complete open-source Django project: notes, sh
 | **[Testing Strategy](testing_strategy.md)** | 7 test files, 200+ tests, TransactionTestCase |
 | **[Setup](setup.md)** | running with Docker Compose |
 | **[Deployment](deployment.md)** | Docker services, production checklist |
+| **[Django SSO with Ricochet](ricochet.md)** | JWT, JWKS, middleware and WebSocket sessions |
 | **[Practice Tasks](student_tasks.md)** | practical tasks at 3 levels |
 
 ---
